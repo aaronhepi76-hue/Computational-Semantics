@@ -2,7 +2,7 @@
 title: "Constructor bridge 14: specification of milestone M10, a measured run on a sealed problem (a hidden mechanism written by a session that then takes no part, records drawn from it, proposers asked to explain them, their replies read into statements, varied, retained, and the survivors' parts set against what every source was shown and, at the end, against the opened mechanism)"
 created: 2026-12-17
 status: draft
-method: "LLM-assisted. Written by the agent that builds M10, before any M10 code, from M10's text and the rules for every milestone in 02_milestones.md, the parts of 03_evidence_from_build_sessions.md M10 cites (X005, X006, X015 to X021 in sections 3 and 4, section 7), sections 4, 5 and 9 of 01_bridge_theory.md, the owner questions and decisions M10 cites (Q005, D005, D012, read in the build sessions' workspace and quoted, not copied), the M9 specification (13) with its reading and the rulings on it, the M8 specification (12) with its reading and the rulings on it, the M6 specification (09: sections 1, 7 to 12 and as built), the M5 specification (08: section 5 and as built), the M3 record as built (06), src/fable_constructor/ (record.py, replay.py, retention.py, variation.py, applier.py), tests/fable_constructor/fixtures/m6/guarded_apply.py, and X005's gen.py, mech.py, README.md and L0_notation.txt (read; X005's hidden/ folder, records files, prompts and replies were not opened). The writer of this file does not know the mechanism M10 will measure: it does not exist yet, and the procedure below keeps it from this writer until the survivors are filed. No code of M10 exists; nothing was run for this file. Nothing here is approved; it changes nothing in the canonical text, the kernel, the harness tests, the files of M1 to M9 or the other files of the proposal."
+method: "LLM-assisted. Written by the agent that builds M10, before any M10 code, from M10's text and the rules for every milestone in 02_milestones.md, the parts of 03_evidence_from_build_sessions.md M10 cites (X005, X006, X015 to X021 in sections 3 and 4, section 7), sections 4, 5 and 9 of 01_bridge_theory.md, the owner questions and decisions M10 cites (Q005, D005, D012, read in the build sessions' workspace and quoted, not copied), the M9 specification (13) with its reading and the rulings on it, the M8 specification (12) with its reading and the rulings on it, the M6 specification (09: sections 1, 7 to 12 and as built), the M5 specification (08: section 5 and as built), the M3 record as built (06), src/fable_constructor/ (record.py, replay.py, retention.py, variation.py, applier.py), tests/fable_constructor/fixtures/m6/guarded_apply.py, and X005's gen.py, mech.py, README.md and L0_notation.txt (read; X005's hidden/ folder, records files, prompts and replies were not opened). Revised after a reading by a second agent (.superpowers/bridge/m10_build/audit.md: 19, 11 and 7 findings) under the orchestrating session's rulings (stage_2.md in that folder); section 21 answers every finding. The revision used the reading's simulated figures as it reports them; no code of M10 exists and nothing was run for this file. The writer of this file does not know the mechanism M10 will measure: it does not exist yet, and the procedure below keeps it from this writer until the survivors are filed. Nothing here is approved; it changes nothing in the canonical text, the kernel, the harness tests, the files of M1 to M9 or the other files of the proposal."
 sources:
   - semantics/spec/06_constructor_bridge/02_milestones.md
   - semantics/spec/06_constructor_bridge/01_bridge_theory.md
@@ -20,6 +20,7 @@ sources:
   - tests/fable_constructor/fixtures/m6/guarded_apply.py
   - .superpowers/construction/env/work/experiments/X005_blind_proposers/gen.py
   - .superpowers/construction/env/work/experiments/X005_blind_proposers/mech.py
+  - .superpowers/bridge/m10_build/audit.md
 layer: semantics (specification for a proposal; see ADR-0005)
 ---
 
@@ -30,33 +31,39 @@ mechanism, the proposers, the readers and every agent that builds or checks the 
 proposer that states a part of the hidden mechanism may share a prior with the session that wrote it rather than
 have found it in the records; nothing in M10 can tell those apart. The lines the hidden mechanism is written in
 (M9's L5) were chosen by agents who knew the bench's mechanism and its rivals (M9 spec, section 13), and the
-session that writes it is handed those lines, so the family the measurement ranges over was shaped by holders of
-the bench's answer. Whether a part of a survivor appears in anything a source was shown is an upper bound on
+session that writes it is handed those lines as a list, with conditions it cannot check without computing a series,
+which push it towards strong effects (section 3.2); so the family the measurement ranges over was shaped by holders
+of the bench's answer. Whether a part of a survivor appears in anything a source was shown is an upper bound on
 newness, not (New) (theory, section 5): it cannot see what a proposer already knew, and the proposers are shown
-records and no statement, so every part they state passes that check by construction. Retention is a test at a
-stated tolerance on finite records: a kept account is one the records do not refute at that tolerance, not one they
-confirm; the controls run on the opened mechanism (section 11.6) say which of its parts the records can tell from
-their neighbours, and on the bench the records did not force the parts the key scored (C027). Survivors made by the
-fill script were fitted to the first records and are tested only on records nobody was shown; survivors made by
-operators were made by rules chosen by an agent that holds the bench's answer. Nothing compiles to the checker, so
-\(\operatorname{Pres}\) is not computed. The record shows what each event read and that no statement of the hidden
-mechanism was filed before the opening; it cannot show that nobody read the sealed file: that rests on the
-procedure of section 3.3. Every world is a conjecture and unadmitted, and nothing here is evidence about any
-natural process. The report opens with this paragraph. [Marr:A]
+records and no statement, so every mechanism part they state passes that check by construction; read literally,
+"appears in anything any source was shown" marks every part of every reader's world (section 11.4). Retention is a
+test at a stated level on finite records: a kept account is one the records do not refute at that level, not one
+they confirm. Numbers the proposers' words do not give are filled from the first records, and how often the right
+mechanism, so filled, is kept, and how often its wrong neighbours are, was measured on fixture worlds before any
+reply (section 10.2) and is measured again on the opened mechanism (section 11.6); on the reading's trial the right
+mechanism and wrong ones were kept at comparable rates under some criteria, and the criterion the survivors are named
+under was chosen by a filed rule from that table. Nothing compiles to the checker, so \(\operatorname{Pres}\) is not
+computed. The record shows what each event read and that no statement of the hidden mechanism was filed before the
+opening; it cannot show that no agent with file tools read the sealed folder or the held-out records out of band:
+that rests on the procedure of section 3.3. Every world is a conjecture and unadmitted, and nothing here is evidence
+about any natural process. The report opens with this paragraph. [Marr:A]
 
 M10 runs the constructor on a problem whose answer no agent of the run holds: a fresh session writes a world in
 L5 and takes no part after; scripts draw records from it without showing it; four proposers are asked what lies
 behind the records, in two rounds; two readers per reply read each reply into L5 worlds by M8's method; every
 parsed world becomes an account by rule; a stated fill rule and a stated family of operators vary the worlds; M5's
-runner relation, over record sets in place of worlds, retains them; the survivors are filed with, for each part,
-whether it or a relabelling of it appears in anything a source was shown; a second agent re-runs the retention;
-only then is the mechanism opened and the survivors' parts set against its parts. "M10" is the milestone's text in
-`02_milestones.md`; "theory" is `01_bridge_theory.md`; "evidence" is `03_evidence_from_build_sessions.md`; "M3 as
-built" is file 06 and "M5 spec", "M6 spec", "M8 spec", "M9 spec" are files 08, 09, 12 and 13 of this folder; "M8
-ruling n" and "M9 ruling n" are the orchestrating session's rulings in `.superpowers/bridge/m8_build/stage_2.md`
-and `.superpowers/bridge/m9_build/stage_2.md`; "the generator" is X005's `gen.py` with `mech.py`. The language with
-M10's account line is called **L6**. Where M10's text and this specification differ, this file governs and says why
-(section 18).
+runner relation, over record sets in place of worlds, retains them under three criteria side by side, one of which
+names the survivors by a rule fixed before any reply; the survivors are filed with, for each mechanism part,
+whether it or a relabelling of it appears in anything a source was shown; a second agent recomputes every cell with
+code of its own; only then is the mechanism opened and the survivors' parts set against its parts. "M10" is the
+milestone's text in `02_milestones.md`; "theory" is `01_bridge_theory.md`; "evidence" is
+`03_evidence_from_build_sessions.md`; "M3 as built" is file 06 and "M5 spec", "M6 spec", "M8 spec", "M9 spec" are
+files 08, 09, 12 and 13 of this folder; "M8 ruling n" and "M9 ruling n" are the orchestrating session's rulings in
+`.superpowers/bridge/m8_build/stage_2.md` and `.superpowers/bridge/m9_build/stage_2.md`; "the reading" is
+`.superpowers/bridge/m10_build/audit.md` (findings A1 to A19, B1 to B11, C1 to C7) and "ruling n" the orchestrating
+session's ruling n on it (`stage_2.md` beside it); "the generator" is X005's `gen.py` with `mech.py`. The language
+with M10's account line is called **L6**. Where M10's text and this specification differ, this file governs and says
+why (section 18).
 
 **What the owner has said that bears on M10.** The answers recorded in the M2 spec's opening sections apply: no
 world is admitted from a filed measurement ("If that functionality is missing, don't add it. Just leave as is"),
@@ -71,8 +78,8 @@ answered; theory 9 item 9 takes, by default, "a proposer shown its earlier write
 records it asked for, once (Q005, in D012's extended form; D005 is weakened)", and this file is written under that
 default.
 
-Each decision says what is decided and why. A choice on a point theory section 9 leaves to the owner is marked
-**(the specification's own)** and listed in section 17.
+Each decision says what is decided and why. A choice on a point theory section 9 leaves to the owner, or that the
+rulings name as made in the owner's place, is marked **(the specification's own)** and listed in section 17.
 
 ## 1. Where things are
 
@@ -80,70 +87,81 @@ Each decision says what is decided and why. A choice on a point theory section 9
 
 | File | What |
 |---|---|
-| `tests/fable_constructor/fixtures/m10/inputs_m10.json` | every value of section 13 (the "Takes in" of M10 and the other inputs filed before the sealing session starts), each with its writer |
+| `tests/fable_constructor/fixtures/m10/inputs_m10.json` | every value of section 13, each with its writer and the record role it is filed under |
 | `tests/fable_constructor/fixtures/m10/sheets/sealing.txt` | the sealing sheet, exactly the text of section 3.1 |
-| `tests/fable_constructor/fixtures/m10/sheets/round1.txt`, `round2.txt` | the proposers' messages of sections 5.2 and 5.4, with the one place-holder `{records}` |
-| `tests/fable_constructor/fixtures/m10/sheets/reader.txt` | the reader sheet of section 6.1, with the place-holders `{kinds}` and `{text}` |
-| `tests/fable_constructor/fixtures/m10/seal_m10.py` | the only code that reads the sealed folder: `salt`, `check`, `draw`, `open` (section 3) |
+| `tests/fable_constructor/fixtures/m10/sheets/round1.txt`, `round2_*.txt` | the proposers' messages of sections 5.2 and 5.4, with their place-holders |
+| `tests/fable_constructor/fixtures/m10/sheets/reader_r1.txt`, `reader_r2.txt` | the reader sheets of section 6.1, with their place-holders |
+| `tests/fable_constructor/fixtures/m10/seal_m10.py` | the only code that reads the sealed folder: `salt`, `capture`, `check`, `draw`, `release`, `open` (section 3) |
 | `tests/fable_constructor/fixtures/m10/lang_m10.py` | the reader of L6: an `account` block whose claim line is `claim drawn from ...` is read here; every other block goes to `lang_m9` as M9 routes blocks to `lang_m6` (M9 ruling 4) |
 | `tests/fable_constructor/fixtures/m10/draws_m10.py` | draws for the designs of section 4.1 (equal to `runner_m9`'s at the base design) and the rendering of section 4.3 |
-| `tests/fable_constructor/fixtures/m10/claim_m10.py` | the runner of the `drawn from` claim (section 7): each statistic's mean and variance from the account world's exact law, and the cell |
-| `tests/fable_constructor/fixtures/m10/fill_m10.py` | the fill rule (section 8) |
+| `tests/fable_constructor/fixtures/m10/claim_m10.py` | the runner of the `drawn from` claim (section 7): each statistic's exact law under the account world, and the cell |
+| `tests/fable_constructor/fixtures/m10/fill_m10.py` | the fill rule and its refits (sections 8 and 10.2) |
 | `tests/fable_constructor/fixtures/m10/operators_m10.py` | the blind operators on sexed worlds (section 9.2), applied in M6's guarded process as built |
-| `tests/fable_constructor/fixtures/m10/parts_m10.py` | parts, relabellings, first staters and the appears-in rules (section 11) |
-| `tests/fable_constructor/fixtures/m10/units_m10.py` | a reply's units by rule, and quotations matched by M8's rule (section 6.3) |
-| `tests/fable_constructor/fixtures/m10/m10_driver.py` | phase A (everything before the opening) and phase C (after it): files, runs, retains, compares, replays, writes the report |
-| `tests/fable_constructor/fixtures/m10/fixture_worlds.l5` | worlds written by the M10 build agent for the tests of section 14.1 (seal-check cases, operator, fill and parts cases), filed before the code that reads them first runs |
-| `tests/fable_constructor/fixtures/m10/expected_m10.json` | every expectation of section 14 with its source, and the guesses of 14.3, filed and committed before any M10 code runs and before the sealing session is started |
+| `tests/fable_constructor/fixtures/m10/parts_m10.py` | parts, the world's renaming, first staters and the appears-in rules (section 11) |
+| `tests/fable_constructor/fixtures/m10/units_m10.py` | a reply's units by rule, the markdown layer, and quotations matched by M8's rule (section 6.3) |
+| `tests/fable_constructor/fixtures/m10/requests_m10.py` | the request rule of section 5.3, applied to the requests the build agent marks |
+| `tests/fable_constructor/fixtures/m10/calibrate_m10.py` | the measurements filed before any reply: each fixture world's refusal rate by its own claim (7.5) and the criterion table (10.2) |
+| `tests/fable_constructor/fixtures/m10/m10_driver.py` | phase A (in two parts, before and after the held-out sets are released) and phase C (after the opening): files, runs, retains, compares, replays, writes the report |
+| `tests/fable_constructor/fixtures/m10/fixture_worlds.l5` | worlds written by the M10 build agent for the tests of 14.1 and the neighbours of the criterion table, filed before the code that reads them first runs |
+| `tests/fable_constructor/fixtures/m10/brought_in_reading/` | the reading's `world_by_sheet.l5` and `fen_bykind.l5`, copied unchanged with their sha256 and their writer (the second reader of this specification, as model; not a clean writer), as fixture worlds of the criterion table |
+| `tests/fable_constructor/fixtures/m10/expected_m10.json` | every expectation of section 14 with its source, the guesses of 14.3, the measurements of 7.5 and 10.2 (marked as filed after their own runs), the criterion named by the rule of 10.2, and the sha256 of every M10 file that bears on a cell (section 13, row "code"), committed before the sealing session is started |
 | `tests/fable_constructor/fixtures/m10/start_sessions.txt` | what the orchestrating session does, in words (section 2) |
 | `tests/fable_constructor/fixtures/m10/seal/`, `draws/`, `records/`, `replies/`, `requests/`, `readers/`, `rerun/`, `opened/`, `report/` | what the steps of section 2 file, each by the step that names it |
 | `src/fable_constructor/seal.py` | case-free: the commitment and its check (section 3.3) |
-| `src/fable_constructor/fit.py` | case-free: the outcome of a table of statistics (observed, mean, variance) under a factor z, compared exactly (section 7.4) |
+| `src/fable_constructor/fit.py` | case-free: the outcome of a table of statistics, each with an exact distribution or a mean and variance, at a filed level (section 7.4) |
 | `tests/fable_constructor/test_m10.py` | the test: everything of 14.1 runs always; the parts that read replies or the opened world are skipped, saying so, until their files are on file |
 
 `seal.py` and `fit.py` import nothing from the package but `record`; neither knows a language or a case (M3 B1).
 Everything that reads L5 or L6 is fixture code, as M9's runner and M8's quoting script are.
 
 **Decision 2: a change to M3's record**, in its own commit before M10's code, with the tests of M2 to M9 run
-after it. `record.py` gains the kind `opening`; the input roles `sealed_world`, `seal_check`, `kind_names`,
-`retention_criterion`, `series_treatment`, `rounds`, `fill_rule`, `survivors` and `prior_record`; and these rules:
+after it. `record.py` gains the kind `opening`; the input roles `sealed_world`, `seal_check`, `seal_conditions`,
+`kind_names`, `participants`, `units_rule`, `sheet_words`, `request_rule`, `retention_criterion`, `criterion_table`,
+`series_treatment`, `rounds`, `fill_rule`, `subsets`, `code_digests`, `survivors` and `prior_record`; and these rules:
 (a) a `draw` may read one `sealed_world` input in place of the one world statement or `generator_parameters` input
-M9's rule allows, and then names `sealed` (the commitment) in its payload and no `world`; (b) an `opening` reads
-exactly one `sealed_world` input, its writer is a machine, and its payload holds `salt`, `file_sha256`,
-`commitment` and `matches`; (c) a statement whose payload has `sealed_by` (the digest of a `sealed_world` input)
-reads an `opening` of that input; (d) a `seal_check` input reads exactly one `sealed_world` input. `replay.py`
-lists a draw that reads a `sealed_world` input as `sealed, not replayed` until the record holds an opening of that
-input. *Why:* the record refuses an unknown kind or role (M2 spec, section 3.2); a commitment, a check that learns
-nothing, and an opening are not statements, and filing the hidden world as a statement before the opening would
-put it where anyone who reads the log reads it (M9's reading, B8; M9 ruling 7). M9 added `draw` the same way. The
+M9's rule allows, and then names `sealed` (the commitment) in its payload and no `world`; its `side` is `world` and its
+seed is in the `seeds` input's list for that side, as M9's rule has it; (b) an `opening` reads exactly one
+`sealed_world` input, its writer is a machine, and its payload holds `salt`, `file_sha256`, `commitment` and
+`matches`; (c) a statement whose payload has `sealed_by` (the content digest of a `sealed_world` input) reads an
+`opening` of that input; (d) a `seal_check` input reads exactly one `sealed_world` input. `replay.py` lists a draw that
+reads a `sealed_world` input as `sealed, not replayed` until the record holds an opening of that input. *Why:* the
+record refuses an unknown kind or role (M2 spec, section 3.2); a commitment, a check that learns nothing, and an
+opening are not statements, and filing the hidden world as a statement before the opening would put it where anyone
+who reads the log reads it (M9's reading, B8; M9 ruling 7). Every input of section 13 has a role (ruling 8). The
 commit stages `record.py` and `replay.py` by name after checking that their diff is this change alone.
 
 ## 2. The run, step by step
 
+"Handed" is what the procedure gives a party. Agents with file tools (the orchestrating session, the build agent,
+the second agent) can reach more than they are handed; the record cannot show that they did not (section 3.3).
+
 | Step | Who | Handed | Files, and where |
 |---|---|---|---|
-| 0 | the M10 build agent (stage 2, part 1) | this specification, the code and files of M2 to M9 | the files of decision 1 but the replies; `inputs_m10.json` and `expected_m10.json` committed before any M10 code runs; then the code, the test, the manifest entries; commits; hand-back |
+| 0 | the M10 build agent (stage 2, part 1) | this specification, the code and files of M2 to M9 | the files of decision 1 but the replies; the measurements of 7.5 and 10.2 run and filed; the criterion named; `inputs_m10.json` and `expected_m10.json` with the code digests committed; commits; hand-back |
 | 1 | the orchestrating session | `start_sessions.txt` | a new folder outside the repository, named in no file of the repository and no brief (the **sealed folder**); `seal_m10.py salt <folder>` writes 32 random bytes there (`salt.txt`, hex) and prints nothing |
-| 2 | the **sealing session**: a fresh agent started in the sealed folder with file tools, no other tools, no settings or instruction files of this repository, an empty system prompt and `sheets/sealing.txt` as its one message (section 3.1) | the sealing sheet only | `world.l5` in the sealed folder; its reply and the client's raw output also go there, unread |
-| 3 | a script: `seal_m10.py check <folder>`, run by the orchestrating session | the sealed folder | prints only the codes of section 3.2 and the commitment; writes `seal/commitment.json` (commitment, codes, try number, the sealing sheet's sha256, what the session was started with, its token counts read by the script from the raw output; no model name) |
+| 2 | the **sealing session**: a fresh agent started as M8's readers are (M8 ruling 1: from the command line, in an empty folder outside the repository, no tools of any kind, no connected servers, no settings or instruction files, an empty system prompt), `sheets/sealing.txt` as its one message, one turn | the sealing sheet only | its output is piped by the starting command into `seal_m10.py capture <folder>`, which writes the raw output and the reply's text into the sealed folder and prints only the token counts |
+| 3 | a script: `seal_m10.py check <folder>`, run by the orchestrating session | the sealed folder | prints only the codes of section 3.2 and the commitment; writes `seal/commitment.json` (commitment, codes, try number, the sealing sheet's sha256, how the session was started, its token counts; no model name) |
 | 3a | if refused: steps 1 to 3 again, in a new sealed folder, with a new fresh session and the same sheet; at most three tries | as above | each try's folder kept; each try's codes in `seal/commitment.json`; after three refusals M10 stops, and that is its result (section 3.4) |
-| 4 | a script: `seal_m10.py draw <folder> R1 T1 T2 T3` | the sealed folder, `inputs_m10.json` | `draws/<set>.json` (the draw payloads: the record with the kinds renamed by rule, the seed, the design's digest, the commitment; no state, no world line); `records/R1.txt` (R1 rendered, section 4.3) |
-| 5 | four **proposers**, each a fresh agent started as M8's readers are (M8 ruling 1: an empty folder outside the repository, no tools of any kind, no connected servers, no settings or instruction files, an empty system prompt) | `sheets/round1.txt` with `records/R1.txt` in place of `{records}`, the one message; one turn | `replies/p<n>_r1.txt` (the reply exactly as received) and `replies/started_with.json` (per proposer: time started, how, tokens in and out, whether it was started more than once and why, how the conversation can be resumed; no model name) |
-| 6 | the M10 build agent | the four round-1 replies, section 5.3 | `requests/p<n>.json`: each request the reply makes, quoted, and whether and how the design of section 4.1 states it (section 5.3); committed before step 7 |
-| 7 | a script: `seal_m10.py draw <folder> R2_1 R2_2 R2_3 R2_4` | the sealed folder, `requests/` | `draws/R2_<n>.json`, `records/R2_<n>.txt` |
-| 8 | the four proposers again: each conversation of step 5 resumed with `sheets/round2.txt`, `records/R2_<n>.txt` in place of `{records}`, as its second message; one turn | its own conversation and that message | `replies/p<n>_r2.txt`; `started_with.json` extended (resumed or not, section 5.4) |
-| 9 | the orchestrating session runs `m10_driver.py sheets` | the eight replies | `readers/sheets/p<n>_r<r>.txt`: the reader sheet with the reply in place of `{text}` and the renamed kinds in place of `{kinds}`; `readers/units/p<n>_r<r>.json` (section 6.3) |
-| 10 | sixteen **readers**, two a reply, each a fresh agent started as the proposers are | one reader sheet, the one message; one turn | `readers/p<n>_r<r>_<a|b>.txt`; `readers/started_with.json` |
-| 11 | the M10 build agent (stage 2, part 2) runs `m10_driver.py phase-a` | everything filed so far; never the sealed folder (the driver takes no path to it, asserted) | the phase-A record; `report/phase_a.json` and `.txt`: statements, accounts, fills, operator outputs, cells, M5's tables, the survivors, their parts and the appears-in table (sections 6 to 11.4); the `survivors` input filed in the record; committed |
-| 12 | a **second agent** started by the orchestrating session, with file tools in this repository, handed section 10 of this file, the phase-A record and the fixtures; not the sealed folder's path | as said | `rerun/report.json`: the cells and M5's rows recomputed by its own run of the driver's retention from the filed statements, draws and inputs; the driver files it as a `source` and compares it field by field; committed |
-| 13 | the orchestrating session runs `seal_m10.py open <folder>` for each try's folder | the sealed folders | `opened/try<k>/world.l5`, `salt.txt` and the sealing session's reply text (not the client's raw output, which carries a model name); prints whether each commitment matches; committed |
-| 14 | the M10 build agent (stage 2, part 3) runs `m10_driver.py phase-c` | everything | the phase-C record (section 12.2); `report/phase_c.json` and `.txt`: the opening, the hidden world, the draws replayed from it, its controls (section 11.6), the comparison of section 11.5; the as-built section of this file; the whole test folder once |
+| 4 | a script: `seal_m10.py draw <folder> R1 T1 T2 T3` | the sealed folder, `inputs_m10.json` | `draws/R1.json` and `records/R1.txt` in the repository; T1 to T3's draw payloads **in the sealed folder only** |
+| 5 | four **proposers**, each started as the sealing session is | `sheets/round1.txt` with `records/R1.txt` in place of `{records}`, the one message; one turn | `replies/p<n>_r1.txt` (the reply exactly as received) and `replies/started_with.json` (per proposer: time started, how, tokens in and out, whether it was started more than once and why; no model name) |
+| 6 | the M10 build agent | the four round-1 replies, the request rule (5.3) | `requests/p<n>.json`: the passages it marks as requests, quoted, and the design parts `requests_m10.py` gives each by the rule, or `not drawn` with the rule's reason; committed before step 7 |
+| 7 | a script: `seal_m10.py draw <folder> R2_<n>.<i> ...` | the sealed folder, `requests/` | `draws/R2_<n>.<i>.json`, `records/R2_<n>.txt` (all of proposer n's sets, rendered in order); a set the draw refuses is filed as refused and listed as not met |
+| 8 | the four proposers again: each conversation of step 5 continued with its round-2 message (section 5.4) as the second message; one turn | its own conversation and that message | `replies/p<n>_r2.txt`; `started_with.json` extended |
+| 9 | the orchestrating session runs `m10_driver.py sheets` | the eight replies | `readers/sheets/p<n>_r<r>.txt` (section 6.1); `readers/units/p<n>_r<r>.json` (section 6.3) |
+| 10 | sixteen **readers**, two a reply, each started as the sealing session is | one reader sheet, the one message; one turn | `readers/p<n>_r<r>_<a|b>.txt`; `readers/started_with.json` |
+| 11a | the M10 build agent (stage 2, part 2) runs `m10_driver.py phase-a-statements` | everything filed so far, never the sealed folder (the driver takes no path to it, asserted) | the phase-A record up to and including every account, fill output, operator output, the `subsets` input and the code digests asserted (12.1, items 1 to 9); committed |
+| 11b | the orchestrating session runs `seal_m10.py release <folder> T1 T2 T3` | the sealed folder | `draws/T1.json` to `T3.json` copied into the repository; committed |
+| 11c | the M10 build agent runs `m10_driver.py phase-a-cells` | everything filed so far | the rest of the phase-A record (cells, replay, survivors); `report/phase_a.json` and `.txt`; committed |
+| 12 | a **second agent** started by the orchestrating session, with file tools in this repository | sections 4.2, 7, 8 and 10 of this file, the phase-A record and the fixtures; not the sealed folder's path, not the build's `claim_m10.py` or `fit.py` to run | `rerun/report.json`: every cell and M5's rows computed by code of its own (decision 22); the driver files it as a `source` and compares it field by field; committed |
+| 13 | the orchestrating session runs `seal_m10.py open <folder>` for each try's folder | the sealed folders | `opened/try<k>/world.l5`, `salt.txt`, the sealing session's reply text (not the client's raw output, which carries a model name); prints whether each commitment matches; committed |
+| 14 | the M10 build agent (stage 2, part 3) runs `m10_driver.py phase-c` | everything | the phase-C record (section 12.2); `report/phase_c.json` and `.txt`; the as-built section of this file; the whole test folder once |
 
-The orchestrating session hands back between steps where an agent must be started (after 0, 3, 5, 8, 10, 11, 12 and
-13). *Why this order:* every input M10 "takes in" is filed and committed before the sealing session exists
-(section 13), so nothing about the hidden world can shape them; the survivors and the re-run of the retention are
-committed before the opening, so nothing about the hidden world can shape them either; and the agents that read
-replies and write requests (the build agent in steps 6 and 11) do not know the hidden world.
+The orchestrating session hands back between steps where an agent must be started. *Why this order:* every input
+M10 "takes in", the measurements that choose the criterion, and the digests of the code that computes cells are
+filed and committed before the sealing session exists (sections 7.5, 10.2, 13); the request designs are written by a
+rule before the records they ask for are drawn; the accounts are filed before the held-out sets are in the repository
+(ruling 10); the survivors and the second agent's cells are committed before the opening, so nothing about the hidden
+world can shape them.
 
 ## 3. The hidden mechanism
 
@@ -153,9 +171,8 @@ The text between the two lines `=====` is `sheets/sealing.txt`. The test asserts
 ending in one newline, and contains none of the words of section 13, row "words". [Marr:A]
 
 =====
-In this folder, write a file named world.l5 that holds one world, written in the language described below, and
-nothing else. The world is of your own choosing. It will be kept apart, and records drawn from it will be shown to
-others. When the file is written, reply with the one word: done.
+Write one world in the language described below, of your own choosing. Reply with the world between two lines of
+three backticks (```), and nothing else.
 
 The records drawn from the world will be these. Broods: for each pairing of a mother's kind with a father's kind,
 eight broods of ten young, each young counted by kind at hatching, the parents taken from the adults of the first
@@ -171,9 +188,10 @@ year 1 by at least one twentieth. The population must not die out before year 17
 THE LANGUAGE
 
 Blocks. A world is written as a block. The block starts with a line world <id> and ends with a line end. An id is
-one word of letters, digits and underscores. There is one statement to a line. A # starts a comment, which is not
-part of the statement. A number is a whole number or a fraction (3, 9/10), never written with a decimal point. A
-block with a line the language does not read is set aside whole; nothing in it is filled in from anywhere else.
+one word of letters, digits and underscores, and every block has an id of its own. There is one statement to a
+line. A # starts a comment, which is not part of the statement. A number is a whole number or a fraction (3, 9/10),
+never written with a decimal point. A block with a line the language does not read is set aside whole; nothing in it
+is filled in from anywhere else.
 
 A world describes a population followed year by year. Each year's young hatch; some live to breed; the adults pair
 at random, a mother with a father, to give the next year's young. Every individual is female or male with even
@@ -183,7 +201,7 @@ carries is its state; what can be seen of it is its kind, which it has from hatc
 
   sexes female male                  the two sexes, as above; one line, written so
   heredity copying                   units are passed on as copies; one line, written so
-  locus <name>: <units>              the sorts of unit, at least two, each named by one letter, as in  locus U: X Y
+  locus <name>: <units>              the sorts of unit, two to four, each named by one letter, as in  locus U: X Y
   per-organism <n>                   each individual carries n units; n is from 1 to 6
   transmit mother <a>                a young gets a units from its mother
   transmit father <b>                and b units from its father; a + b is n; either may be 0
@@ -229,33 +247,38 @@ A world written as a block:
 **Decision 3 (what the sealing session is handed and asked).** It is handed the language of M9's lines in plain
 words, what records will be drawn, the conditions of section 3.2 that a world can be seen to meet, and one example
 world in which nothing acts (one kind, equal survival, no weight, no factor). It is asked for one world "of your own
-choosing" and told only that the world "will be kept apart, and records drawn from it will be shown to others". It
-is not handed M9's worlds, the generator, X005's records, the bench's history or anything of this repository, and
-it is not told that anyone will try to find the world or that anything will be compared with it. **(The
-specification's own.)** *Why:* M10's "a new hidden mechanism in M9's lines"; the owner's remarks (a hint of an
-answer sheet draws searching; naming what to stay away from tells it what is there), applied to the writer as to
-the readers; the conditions are stated so that a world that would be refused can be avoided without trying it.
-*Against it:* the language lists weights, unequal numbers and an egg factor as lines, and a writer handed a list
-tends to use it; the example's shape (two units, one from each parent) may be copied or avoided. Neither is
-measured; both are reported (the parts of the hidden world that appear in the example, section 11.5).
+choosing", as its reply. It is not told what the world is for, that anyone will see records drawn from it, or that
+anything will be compared with it, and it is handed nothing of M9's worlds, the generator, X005's records, the bench's
+history or this repository. **(The specification's own.)** *Why:* M10's "a new hidden mechanism in M9's lines"; the
+owner's remarks (a hint of an answer sheet draws searching; naming what to stay away from tells it what is there),
+applied to the writer as to the readers; the reading's writer, told that others would see the records, wanted "a
+world that is not obvious" (B10), so that sentence is gone (ruling 10). *Against it, as the reading found* (B4, B10):
+the language lists weights, unequal numbers and an egg factor as lines, and the reading's writer used `weight` and
+unequal `transmit` "because they were there"; the condition that some kind's share move by one twentieth cannot be
+checked without computing a series, which a session with no tools cannot do, so it writes an effect strong enough to
+be sure of (the reading's writer chose a weight of 3 "to be safe"; its series moved by 0.37), and that pushes the hidden
+world towards strong drive or selection and towards kinds becoming rare within 17 years; the example's shape (two
+units, one from each parent) is the commonest reading's and steered the reading's reader. None of these is measured;
+the parts of the hidden world that appear in the example are reported (11.5).
 
-**Decision 4 (the sealing session).** A fresh agent, started by the orchestrating session in the sealed folder,
-with file tools (the brief: "a fresh agent with file tools in a folder of its own"), and as M8's readers are in all
-else: no other tools, no connected servers, no settings or instruction files of this repository, an empty system
-prompt, the sheet as its one message. Its raw output is written into the sealed folder by the command that starts
-it, so the orchestrating session does not see the reply. It is not resumed, asked anything or started again for
-this world: it "then takes no part". *Why file tools:* the world is to be kept as a file the orchestrating session
-need not read; a reply holding the world would put it in the orchestrating session's view.
+**Decision 4 (the sealing session) (ruling 10).** A fresh agent started as M8's readers are, with no tools, the sheet
+as its one message, one turn. Its reply is the world. The starting command pipes the client's output into
+`seal_m10.py capture <folder>`, which writes the raw output and the reply's text into the sealed folder and prints
+only the token counts, so the orchestrating session does not see the reply. It is not resumed, asked anything or
+started again for this world: it "then takes no part". *Why no tools:* a session with file tools could reach the
+repository and the build sessions' workspace, and its reach would have to be recorded and read (the reading, A15); with
+no tools it reaches nothing and its reply is the world.
 
 ### 3.2 What makes a world acceptable, and who checks it
 
-`seal_m10.py check <folder>` reads `world.l5` and prints one line: `accepted <commitment>` or `refused <codes>
+`seal_m10.py check <folder>` takes the reply's statements text (M8 decision 7: between fences, else the whole reply),
+writes it into the folder as `world.l5`, and prints one line: `accepted <commitment>` or `refused <codes>
 <commitment>`, codes in this order, and nothing else. **(The conditions are the specification's own.)**
 
 | Code | The world is refused when |
 |---|---|
-| `no_file` | the folder holds no `world.l5` |
-| `not_one_world` | the file's blocks, comments removed, are not exactly one `world` block |
+| `no_reply` | the folder holds no reply text |
+| `not_one_world` | the statements text's blocks, comments removed, are not exactly one `world` block |
 | `not_sexed` | the block has no `sexes` line (it would be read by L2 to L4) |
 | `not_parsed` | `lang_m9` refuses the block (its codes are not printed) |
 | `years_not_17` | the `years` line is not 17 |
@@ -263,55 +286,59 @@ need not read; a reply holding the world would put it in the orchestrating sessi
 | `kind_too_rare` | some kind's share of the young hatched in year 1 is below 1/20 |
 | `cannot_draw` | a draw of the base design (section 4.1) at the seed `check` uses (0, filed) is refused (`no_parent`, `no_hatchling`), or the series ends before year 17 |
 | `no_change` | no kind's share at hatching differs between years 1 and 17 by 1/20 or more |
-| `same_as_on_file` | its visible law equals that of a world on file, up to a renaming of kinds: for some bijection of its kinds onto the other world's, every kind's share at hatching in years 1 to 17 is within 1e-12, every cross's distribution of young's kinds with parents of year 1 is within 1e-12, and every kind's mean survival in year 1 is within 1e-12. The worlds on file: M9's G1, G2, N1, N2, H1, C1 to C4, and the example world Z of the sheets |
+| `same_as_on_file` | its visible law equals that of a world on file, up to a renaming of kinds, over the years both define (years 1 to the smaller of 17 and the other world's `years`; the law of a world on file is not run past its own `years` line): for some bijection of its kinds onto the other world's, every kind's share at hatching in those years is within 1e-12, every cross's distribution of young's kinds with parents of year 1 is within 1e-12, and every kind's mean survival in year 1 is within 1e-12. The worlds on file: M9's G1, G2, N1, N2, H1, C1 to C4, and the example world Z of the sheets |
 
-Checks stop at the first code of the first four rows (nothing later can be read); of the other six, every one that applies is reported.
-The orchestrating session reads that line and nothing else of the folder. *Why these conditions:* the first six
-make a world the run can draw from and render (2 to 4 kinds fit the record's layout and keep the crosses at 4 to 16);
-`kind_too_rare` keeps every cross's broods drawable and every kind present in the records; `no_change` keeps a
-yearly series that has something to explain (M10 measures explanation of records, and a flat series is a weaker
-problem, not a different one); `same_as_on_file` keeps the problem new against everything the agents of this
-repository wrote in these lines, the bench generator's instances included through G1 and G2. *What it learns:* the
-orchestrating session learns that the world meets the conditions, which the sheet states anyway, and on a refusal
-which ones it did not meet.
+Checks stop at the first code of the first four rows (nothing later can be read); of the other six, every one that
+applies is reported. The orchestrating session reads that line and nothing else of the folder. *Why these
+conditions:* the first six make a world the run can draw from and render (2 to 4 kinds keep the crosses at 4 to 16);
+`kind_too_rare` keeps every cross's broods drawable and every kind present in the first records; `no_change` keeps a
+yearly series that has something to explain. *What shapes the world* (the reading, B4): `same_as_on_file` is an exact
+equality and refuses only a copy of a world on file (G1 and G2 are the generator's instances at seeds 9101 and 9102,
+not the bench's instances A and B); `no_change`, with no means of computing a series, is the condition that shapes the
+world (decision 3). *What the orchestrating session learns:* that the world meets the conditions, which the sheet
+states anyway, and on a refusal which ones it did not meet.
 
-### 3.3 Where the world is kept, who can read it, and how the record shows it
+### 3.3 Where the world and the held-out records are kept, who is handed them, and how the record shows it
 
-**Decision 5.** The world stays in the sealed folder, outside the repository, whose path the orchestrating session
-gives to `seal_m10.py` on its command line and writes in no file and no brief. Who can read it at each step:
+**Decision 5.** The world, its reply and the held-out draw payloads T1 to T3 stay in the sealed folder, outside the
+repository, whose path the orchestrating session gives to `seal_m10.py` on its command line and writes in no file and
+no brief, until the steps below copy them out. Who **is handed** them (ruling 10; the reading, B1):
 
-| Step | Can read the sealed folder |
-|---|---|
-| 2 | the sealing session (it writes it), then no one: it ends |
-| 3, 4, 7 | the process `seal_m10.py check` or `draw`, started by the orchestrating session, which prints only what section 3.2 and 4.2 say |
-| 5, 8, 10 | no one: proposers and readers have no tools |
-| 6, 11, 12 | no one: the build agent and the second agent are given no path; `m10_driver.py` takes none (the test asserts that its code names no environment variable and no argument for a sealed folder, and reads no file outside the repository and the test's scratch directory) |
-| 13 on | everyone, through `opened/` |
+| Step | Is handed the world | Is handed T1 to T3 |
+|---|---|---|
+| 2 | the sealing session writes it, then ends | no one |
+| 3, 4, 7 | the process `seal_m10.py check` or `draw`, which prints only what 3.2 and 4.2 say | `draw` writes them into the sealed folder |
+| 5, 8, 10 | no one: proposers and readers have no tools | no one |
+| 6, 11a | no one: the build agent is given no path; `m10_driver.py` takes none (the test asserts that its code names no environment variable and no argument for a sealed folder, and reads no file outside the repository and the test's scratch directory) | no one |
+| 11b to 12 | no one | the build agent and the second agent, through `draws/` |
+| 13 on | everyone, through `opened/` | everyone |
 
 **The commitment.** `seal.commitment(salt, world_bytes)` is the sha256, in hex, of the salt's 32 bytes followed by
-the file's bytes. `check` prints it; `draw` writes it into every draw payload; `open` recomputes it from the files
-and prints whether it matches. The salt keeps anyone who reads the record from recovering a small world by trying
-candidates against the commitment. *How the record shows it* (section 12): a `sealed_world` input (writer the
-sealing session, value the commitment and the sheet's sha256) is filed before any draw; a `seal_check` input
-(writer `seal_m10 check`) reads it; every draw of a sealed set reads it and names the commitment, not a world; no
-statement with `sealed_by` exists before the `opening` event, which every such statement reads; and the `survivors`
-input and the second agent's re-run have seqs below the opening (phase A ends before phase C begins, section 12).
-*What the record cannot show:* that no agent opened the folder out of band. That rests on the procedure above, on
-the folder being named nowhere, and on the agents that read replies having no path to it; the report says so in its
-first lines.
+the bytes of `world.l5`. `check` prints it; `draw` writes it into every draw payload; `open` recomputes it from the
+files and prints whether it matches. The salt keeps anyone who reads the record from recovering a small world by
+trying candidates against the commitment. *How the record shows it* (section 12): a `sealed_world` input is filed
+before any draw, its writer `{name: "seal_m10 check", as: "script"}`, reading nothing in the record, its value the
+commitment, the sheet's sha256 and the try (the sealing session wrote the world, not these; it is the writer of the
+world's statement at the opening; the reading, B9); a `seal_check` input reads it; every draw of a sealed set reads it
+and names the commitment, not a world; no statement with `sealed_by` exists before the `opening` event, which every
+such statement reads; every account, fill output and operator output has a seq below the first `draw` of a T set,
+and the `survivors` input and the second agent's re-run have seqs below the opening (phase A ends before phase C
+begins). *What the record cannot show:* that no agent with file tools (the orchestrating session, the build agent, the
+second agent) read the sealed folder, or the held-out sets before step 11b, out of band. That rests on the procedure
+above and on the folder being named nowhere; the report says so in its first lines.
 
 ### 3.4 Tries
 
-**Decision 6.** If `check` refuses, the orchestrating session starts a new sealing session with the same sheet in a
-new sealed folder (new salt), up to three tries in all. No refusal's codes are passed to a later session. Every
-try's commitment and codes are filed; every try's folder is opened at step 13, and the refused worlds are filed as
-statements and reported (what the sealing sessions wrote, and which conditions they missed). If all three are
-refused, M10 stops after step 3 and reports that as its result. *Why not tell the next session the codes:* it would
-make the session's world a reply to a check, which the sheet does not ask for; the conditions are on the sheet.
+**Decision 6.** If `check` refuses, the orchestrating session starts a new sealing session with the same sheet and a
+new sealed folder (new salt), up to three tries in all. No refusal's codes are passed to a later session. Every try's
+commitment and codes are filed; every try's folder is opened at step 13, and the refused worlds are filed as
+statements (or refusals) and reported. If all three are refused, M10 stops after step 3 and reports that as its
+result. *Why not tell the next session the codes:* it would make the world a reply to a check, which the sheet does not
+ask for; the conditions are on the sheet.
 
 ### 3.5 When the world is opened
 
-**Decision 7.** At step 13, after the `survivors` input is filed (step 11) and the second agent's re-run is filed
+**Decision 7.** At step 13, after the `survivors` input is filed (step 11c) and the second agent's re-run is filed
 and compared (step 12), both committed. *Why:* M10's "Done when" reads the survivors and their parts against what
 sources were shown (needs no opening) and a re-run of the retention (needs none either); the comparison with the
 opened mechanism comes after both, so neither can be shaped by it.
@@ -327,16 +354,18 @@ but not all.
 
 | Set | Design | Seed | Shown to |
 |---|---|---|---|
-| R1 | the **base design**: `{"broods": {"per_cross": 8, "young": 10, "parents_year": 1}, "survival": {"marked": 1000, "year": 1}, "years": {"form": "census", "counted": 1000}}` | 1001 | every proposer, in round 1 and (in its conversation) round 2; no reader |
-| R2_n | the design of `requests/p<n>.json` (section 5.3), or the base design where the request names nothing a design states | 2000 + n | proposer n in round 2 |
+| R1 | the **base design**: `{"broods": {"per_cross": 8, "young": 10, "parents_year": 1}, "survival": {"marked": 1000, "year": 1}, "years": {"form": "census", "counted": 1000}}` | 1001 | every proposer, in round 1 and (in its conversation) round 2; the readers of a round-2 reply do not see it |
+| R2_n.i | the i-th design `requests_m10.py` gives proposer n's requests (5.3), or the base design (i = 1) where none is drawn | 2000 + 10n + i | proposer n in round 2 |
 | T1, T2, T3 | the base design | 3001, 3002, 3003 | no one |
 
-**Kind names.** The records name the hidden world's kinds by rule, not by the names the sealing session wrote: the
-i-th kind in the order of its `shows` lines is named the i-th of `moss`, `rust`, `chalk`, `flint`. **The creature**
-is "the fen hoppers of the east pools" (singular "fen hopper"). Both are **(the specification's own)**. *Why rename:*
-a writer's kind names may describe the mechanism (a kind called `carrier`); renaming by a filed rule loses nothing
-the records hold and is undone exactly at the opening. *Why these words:* colours and stones that name no state, and
-none of the kind names of X005's records, M9's worlds or the sheets' example.
+**Kind names (the reading, C6).** The records name the hidden world's kinds by rule, not by the names the sealing
+session wrote: its kinds ordered by their share of the young hatched in year 1, largest first (ties by the order of
+the `shows` lines), are named `moss`, `rust`, `chalk`, `flint` in that order. **The creature** is "the fen hoppers of
+the east pools" (singular "fen hopper"). Both are **(the specification's own)**. *Why rename:* a writer's kind names
+may describe the mechanism (the reading's writer named its kinds by dosage); *why order by share:* the order of the
+`shows` lines carries how the world was written (dosage order, in the reading's trial), while the year-1 shares are in
+the records anyway. *Why these words:* colours and stones that name no state, and none of the kind names of X005's
+records, M9's worlds or the sheets' example.
 
 ### 4.2 How a draw is made
 
@@ -350,11 +379,11 @@ renamed by the rule of 4.1 after the draw. `seal_m10.py draw` prints, per set, `
 
 ### 4.3 How records are rendered, in full
 
-`draws_m10.render(record, design, kinds, creature)` writes the text below (M9 spec 3.5's layout, M9 ruling 6
-keeping the generator's own layout to its design, so M10 writes its own, which follows the generator's words where
-they fit). `<k>` is the number of kinds in words (two, three, four); `<young>` the brood size in words up to ten;
-column widths as the generator's (kind names right-aligned in 7 characters for the counts; `{km:<8} {kf:<8}`). A
-section the design leaves out is not written, and the sections are numbered in the order written.
+`draws_m10.render(record, design, kinds, creature)` writes the text below (M9 ruling 6 keeps M9's rendering to the
+generator's design, so M10 writes its own, which follows the generator's words where they fit). `<k>` is the number
+of kinds in words (two, three, four); `<young>` the brood size in words up to ten; column widths as the generator's
+(kind names right-aligned in 7 characters for the counts; `{km:<8} {kf:<8}`). A section the design leaves out is not
+written, and the sections are numbered in the order written.
 
 ```
 RECORDS KEPT ON THE FEN HOPPERS OF THE EAST POOLS
@@ -382,22 +411,26 @@ Each young has one mother and one father. Young are counted at hatching.
    ...
 ```
 
-With `years.which` the third section's first line reads "counted at hatching in years <list>". The test asserts the
-rendering of a filed record payload against a filed text written by hand before `render` first runs (14.1).
+With `years.which` the third section's first line reads "counted at hatching in years <list>". Where a round's
+records are several sets (R2_n.1, R2_n.2, ...), each is rendered and the texts are joined by one empty line, each set
+headed `RECORDS KEPT ON THE FEN HOPPERS OF THE EAST POOLS (<i> OF <m>)`. The test asserts the rendering of a filed
+record payload against a filed text written by hand before `render` first runs (14.1).
 
 ### 4.4 The yearly series **(the specification's own**, M10's "treatment of the yearly-series term")
 
 **Decision 8.** The yearly series is shown and tested as a **census**: each year, 1000 young drawn at hatching and
 counted by kind, so the years carry sampling noise as the broods and survival do. In the claim (section 7) each
-year's count of each kind is a statistic of its own, held to the same rule as every other; no statistic is summed
-into a total with others, so no one term can carry most of a score. Retention is also reported with the yearly
-statistics left out (section 10.3), as a second criterion beside the filed one, so that how much the years decide is
-read off. *Why:* the bench's years were noise-free expected values to three decimals, "far more informative than any
-real census" (X005 README), and about 99% of every bench total (evidence, section 3, X020); X006's broods alone did
-not separate the best replies from the hidden mechanism and the yearly series did (evidence, section 4). M9 built
-the census form for this choice (M9 spec, decision 13). *Against it:* a census of 1000 a year still carries most of
-the records' power over the series (M9 reading, A2: every control but the mirror was decided by the series), and K is
-this file's number.
+year's count of each kind is a statistic of its own, held to the same rule as every other, and no statistic is summed
+into a total with others. *Why:* the bench's years were noise-free expected values to three decimals, "far more
+informative than any real census" (X005 README), and about 99% of every bench total (evidence, section 3, X020);
+X006's broods alone did not separate the best replies from the hidden mechanism and the yearly series did (evidence,
+section 4). M9 built the census form for this choice (M9 spec, decision 13). *Against it* (the reading, B2): not
+summing removes a total, not the series' power. On the reading's trial world, with the right numbers, the census alone
+refused every wrong neighbour it tried in all of 400 runs but the sex mirror, which has the hidden world's series
+exactly; broods alone refused them in 99.5%, 65%, 14%, 0.5%, 12% and 100% of runs; survival alone none but the egg
+factor (`audit_scratch/run_sim_400.txt`). So the census still decides most outcomes where the numbers are right, and
+where numbers are filled from records the census is also what refuses the right mechanism (A2; section 10.2). Retention
+is therefore run under three criteria, one of which leaves the census out (10.2).
 
 ## 5. The proposers
 
@@ -406,8 +439,7 @@ this file's number.
 **Decision 9.** Four proposers, each started as M8's readers are (step 5). Each has two rounds (decision 10). No
 proposer sees another's reply, a reading of a reply, a verdict, a cell or any number derived from its reply. *Why
 four:* X005 ran four copies; the cost of each (one message of about 3,000 tokens of records, one reply) is small, and
-the readers double it; more proposers widen the pool without changing what one run can show. Two or four are equally
-one anecdote on a difference between proposers; four give more parts for the appears-in table.
+the readers double it; more proposers widen the pool without changing what one run can show.
 
 ### 5.2 Round 1, in full
 
@@ -421,63 +453,86 @@ These are records kept on the fen hoppers of the east pools.
 
 What lies behind these records? Say what you think is going on.
 
-If other records could be kept that would help, say which.
+Records of these sorts could also be kept: broods from chosen pairings of kinds, with the parents taken in a chosen
+year; survival of the young hatched in a chosen year; and counts of the young hatched in chosen years. If any of
+these would help, say which.
 =====
 
 *Why so short:* M10: "proposers asked only to explain". The sheet names no checking, score, answer, number of
 explanations, ranking or form (X005's own rules for its prompts, README), and no language: handing L5 would hand the
-lines the hidden world is written in, a menu that "writes the answer in" (theory 4.1). The last sentence is what lets
-round 2 be the world's answer to what the proposer asked for (D012's extended form); it asks for nothing to be
-filled. *Against it:* "what lies behind" invites a mechanism rather than a description; that is what M10 measures.
+lines the hidden world is written in, a menu that "writes the answer in" (theory 4.1). The last paragraph says which
+sorts of record exist to be asked for (ruling 6), so that a request can be met by a rule; it lists the three sorts the
+records already hold, which a proposer has before it in any case. *Against it:* "what lies behind" invites a mechanism
+rather than a description, which is what M10 measures; the list is a short menu, and a proposer handed it tends to use
+it.
 
 ### 5.3 Requests
 
-**Decision 11.** After round 1 the M10 build agent reads each reply and files `requests/p<n>.json`: every passage
-that asks for records, quoted exactly; for each, whether the design of 4.1 states it and the design part it gives.
-What a design states: broods of named pairings of kinds (any number up to 80 a pairing; 8 where none is named), with
-parents taken from the adults of a named year 1 to 17 (1 where none is named); survival of young of each kind
-hatched in a named year (1000 marked where no number is named, at most 10000); counts of young at hatching in named
-years (1000 a year where no number is named, at most 10000). Anything else (parents chosen otherwise than by kind and
-year, pedigrees, broods of broods, marking parents, measuring units, different sizes of brood, more years than 17,
-experiments on the population) is filed as not stated by a design. R2_n's design is the union of the stated parts;
-if a reply asks for nothing a design states, R2_n is the base design. The file is committed before step 7. *Why the
-build agent:* it does not know the hidden world, so its reading of a request cannot be steered by it; it is recorded
-as the writer (theory 4.3: anyone may propose an input), and the quotation shows what each design part came from.
-*Against it:* the agent holds the bench's answer and wrote the design language, so what counts as stated is its; the
-most informative requests (crosses of known parentage) are the ones a design cannot state.
+**Decision 11 (ruling 6).** After round 1 the M10 build agent reads each reply and marks, by quoting them, the
+passages that ask for records (the one judgment left to it, recorded with its quotations). `requests_m10.py` then turns
+each marked passage into a design part by this rule, filed as the `request_rule` input before step 5, which the build
+agent applies without choosing:
+
+| Step of the rule | Rule |
+|---|---|
+| Sort | broods if the passage names broods, crosses, pairings, matings, or the young of parents of named kinds; survival if it names survival, marking or living to breed; counts if it names counts, a census, proportions or the population over years. A passage naming none of these, or more than one sort, is `not drawn` (`sort_not_decided`) |
+| Kinds (broods) | a mother's kind and a father's kind named: that cross; one side named: every cross with that side; neither: every cross. A kind name not among the records' kinds: `not drawn` (`kind_not_known`) |
+| Year | one year from 1 to 17 named (a number, or "first", "last"): that year; "later" or "later years" with no number: 17; none: 1; two or more years named for broods or survival: `not drawn` (`two_years`); a year outside 1 to 17: `not drawn` (`year_out_of_range`) |
+| Number | broods per cross, marked young per kind, or young counted a year: a number named (capped at 80, 10000, 10000); "more", "larger" or "many" with no number: three times the base (24, 3000, 3000); none: the base (8, 1000, 1000) |
+| Counts' years | the years named, else all 17 |
+| Anything else | parents chosen otherwise than by kind and year, pedigrees, broods of broods, the sex of the young, marking parents, measuring units, other brood sizes, more than 17 years, experiments on the population: `not drawn` (`not_a_sort`) |
+
+Each passage drawn is one set R2_n.i, in the order of the passages. A set the draw refuses (`no_parent`,
+`no_hatchling`, `series_ended`) is listed as not met with the words "could not be kept". If no passage of a reply is
+drawn, R2_n.1 is a set of the base design. `requests/p<n>.json` holds each passage, its quotation, the rule's outcome
+and reason, and is committed before step 7. *Why a rule:* the reading found that three requests of its trial reply
+needed guesses the first version did not make (A9); a rule written before the replies leaves only the marking of a
+passage to the build agent. *Against it:* the agent holds the bench's answer and wrote the rule; the most informative
+requests (crosses of known parentage) are the ones the rule cannot draw.
 
 ### 5.4 Round 2, in full
 
 **Decision 10 (rounds) (the specification's own**, theory 9 item 9 by default). Each proposer has two rounds. Round 2
-is the **second message of the same conversation**: the orchestrating session resumes the round-1 conversation and
-sends `sheets/round2.txt` with `{records}` replaced by `records/R2_<n>.txt`:
+is the **second message of the same conversation** (the orchestrating session has continued a conversation started as
+step 5 starts it, on a two-line exchange). The message is the text below, its parts chosen by what step 7 gave:
 
 =====
-Since then, these records were kept:
+{met}{not_met}
 
 {records}
 
 What lies behind the records now? Say what you think is going on.
 =====
 
-Between rounds a proposer is shown only this: its own round-1 reply is already in its conversation, and the new
-records are the world's answer to what it asked for, or more records of the same design where it asked for nothing a
-design states. It is shown no verdict, score, reading of its reply, other proposer's words, or word about how its
-explanation fared. *Why resumed:* the proposer is then shown its own earlier write-up as its own, which a fresh agent
-told "you wrote" would not be. If the client cannot resume a conversation started as step 5 starts it, the
-orchestrating session starts a fresh agent the same way with one message: the round-1 text, then the line
-`Your answer then was:`, the round-1 reply, then the round-2 text; `started_with.json` records which was done. *Why
-two rounds and no more:* the default of theory 9 item 9 ("once"); D012's extended form, the one kind of hand-back X017
-found worth a round; D005's control was "weakened" (D012) because its measure was not forced by the records (C027),
-so a no-new-information arm is not run here.
+- `{met}`, where at least one request was drawn: `Of the records you asked for, these were kept: <each set
+  described in words, joined by "; ">.` A set is described from its design: "broods from the pairing of a <km>
+  mother with a <kf> father (<b> broods), the parents taken in year <t>", "survival of young hatched in year <t>
+  (<m> of each kind marked)", "counts of <c> young at hatching in years <list>".
+- `{met}`, where nothing was drawn: `More records of the same sorts as before were kept, on other broods, other
+  marked young, and other young counted in the same years.`
+- `{not_met}`, where some request was not drawn or could not be kept: a new line, then `These could not be kept: `
+  and each such passage's quotation in double quotation marks, joined by "; ", and a full stop. Empty otherwise.
+
+Between rounds a proposer is shown only this: its own round-1 reply is already in its conversation; the records are
+the world's answer to what it asked for, or more records of the base design, and the message says which and which
+requests were not met (ruling 6; the reading, A10). It is shown no verdict, score, reading of its reply, other
+proposer's words, or word about how its explanation fared. *Why the same conversation:* the proposer is then shown its
+own earlier write-up as its own. If a conversation cannot be continued, the orchestrating session starts a fresh
+agent the same way with one message: the round-1 text, the line `Your answer then was:`, the round-1 reply, then the
+round-2 text; `started_with.json` records which was done. *Why two rounds and no more:* the default of theory 9 item 9
+("once"). D012 chose the world's answers to a proposer's own requests as the one kind of hand-back never tried; in
+X017 "no measurable difference exceeds the within-pair difference" (evidence, section 4), so whether such a round moves
+a proposer is open, and M10 reports it without a control. D005 was weakened (D012) because its control was defined for
+copies told not to run code (C026) and its measure was not forced by the records (C027) (the reading, B5); no
+no-new-information arm is run.
 
 ## 6. From replies to statements
 
-### 6.1 The reader sheet, in full
+### 6.1 The reader sheets, in full
 
-`sheets/reader.txt` is the text between the lines `=====`; `m10_driver.py sheets` writes one per reply with
-`{kinds}` replaced by the four or fewer renamed kinds joined by ", " and `{text}` by the reply exactly as filed. The
-language part is the sealing sheet's, word for word.
+`sheets/reader_r1.txt` is the text between the lines `=====`; `m10_driver.py sheets` writes one per round-1 reply with
+`{kinds}` replaced by the renamed kinds joined by ", " and `{text}` by the reply exactly as filed. The language part is
+the sealing sheet's, word for word, with the sentence "every block has an id of its own" (ruling 5; the reading, A7).
 
 =====
 You have a text, below, and the description of a language for writing down how living things of two sexes pass on
@@ -506,42 +561,80 @@ THE LANGUAGE
 <the part of section 3.1 from "Blocks." to the end of the example world, word for word>
 =====
 
+`sheets/reader_r2.txt`, for a round-2 reply, is the same text with `THE TEXT` and `{text}` replaced by (ruling 6; the
+reading, A8):
+
+=====
+THE TEXT
+
+The text is the second of two messages written one after the other about the same records; the first is given
+before it. What is wanted is what the second says is going on, reading the first where the second leaves something
+as it was.
+
+The first message:
+
+{earlier}
+
+The second message:
+
+{text}
+=====
+
+Quotations from either message count (6.3).
+
 **Decision 12 (what the reader is handed).** M8's form (M8 spec, section 2.2: words, the language in the sheet's own
 words, quotations, each reading its own block, fences), with L5's sexed-world lines in place of L3's, the kinds and
-the 17 years (which a reader needs to write `shows` and `years` lines and which the reply's words may not all give),
-and one reply as the one text. It is not handed the records: a reader handed the records would fit numbers itself and
-become a proposer (M8: the parser "fills no gap"; a number with no quotation shows where it was filled, M8 decision
-6). It is not asked for accounts: every world is an account by rule (decision 15), and asking for the claim line in
-every block would be a form. The words of section 13, row "words", are absent (asserted).
+the 17 years, and the reply (with its round-1 reply for round 2) as the text. It is not handed the records: a reader
+handed the records would fit numbers itself and become a proposer (M8: the parser "fills no gap"; a number with no
+quotation shows where it was filled, M8 decision 6). It is not asked for accounts: every world is an account by rule
+(decision 15), and asking for the claim line in every block would be a form. The words of section 13, row "words", are
+absent from the templates (asserted; a filled sheet carries the reply, whose words are the proposer's; the reading,
+C2).
 
 ### 6.2 Readers
 
 **Decision 13.** Two readers a reply (M8: "two readers' replies"), sixteen in all, started as the proposers are. A
 reader's writer is `{name: "M10 reader <p><r><a|b>, a fresh agent started by the orchestrating session with one
 reader sheet", as: "model"}`, acceptor `null`, boundary `inside_beta` stated by the M10 build agent (M8 decision 12).
-*Why two:* no agent of the run holds the answer, so here, for the first time, two keyless readers of one text can be
-compared (theory 4.2). There is no answer holder's reading to set beside them (the sealing session wrote a world,
-not a reading of the replies), so theory 4.2's test (two keyless parsers differing by more than a parser and the
-answer holder) cannot be completed; the readers' differences are reported (section 10.4), not asserted.
+*Why two:* keyless readers have been compared before (X018 and X019: "the two keyless readers differed from each other
+by 3 on H3"; evidence, section 4; the reading, B8); what is new is that no agent of the run holds the answer, so there
+is no answer holder's reading to set beside them and theory 4.2's test cannot be completed. The readers' differences
+are reported (10.4), not asserted.
 
-### 6.3 Statements text, resolution, units, quotations
+### 6.3 Statements text, ids, resolution, units, quotations
 
 - **Statements text:** M8 decision 7 (between fences, else the whole reply).
-- **Parse and resolution:** `lang_m10.parse`, resolved within each reader's reply alone (M8 decision 13). Ids are
-  prefixed `P<n>R<r><a|b>.` (`P2R1a.W1`).
-- **Units:** a reply's units, fixed by rule before any reader runs, written to `readers/units/p<n>_r<r>.json` by
-  `units_m10.py`: the reply is cut into lines; a line inside a fence, a line of a table (beginning with `|`) and a
-  list item are each one unit; other lines are cut after `.`, `?` or `!` followed by a space and an upper-case
-  letter, and at `; `; empty units are dropped. Ids are `U1`, `U2`, ... in order. **(The specification's own.)** *Why:*
-  M8's units were cut by hand before the replies existed (M8 decision 8); M10's texts do not exist when the rule is
-  filed, so the rule is mechanical.
-- **Quotations:** M8 decision 9, as M8 ruling 7 amended it (the quotations of `parse` followed by `resolve`; a
-  quotation found only outside the text listed apart; both readings of "found" side by side), with the one text being
-  the reply. M8's quoting script is called with the reply and its units if it takes them as arguments; otherwise
-  `units_m10.py` holds a copy of its matching rule, run on M8's quoting cases (M8 spec 6.3) to show it gives M8's
-  results. A line **comes from words** when it carries a quotation found in the reply.
+- **Parse and resolution of a reply:** `lang_m10.parse`, resolved within that reader's reply alone (M8 decision 13),
+  for its refusals.
+- **Ids (ruling 5; the reading, A6).** Each world of a reader's reply that parses is then filed again under an id
+  carrying the proposer, round and reader: the driver rewrites its header line `world W1` as `world P2R1a.W1` (ids with
+  dots, as M6's outputs have) and files that text, parsed by `lang_m10`, as the statement the rest of the run reads;
+  its content digest is the original's, the id being outside the content (M2 decision 15), and its payload names the
+  reply's statement it re-files. Account statements (6.4), fill outputs (8) and operator outputs (9) are parsed as one
+  more source each and resolved against every statement filed so far (M6 section 7.9), so a reference resolves to a
+  prefixed world; a reference that resolves to nothing is `unresolved_reference` (M2's code; the reading, C1).
+- **The markdown layer (ruling 4; the reading, A5)**, M10's own over M8's rule: before matching, in both the reply and
+  a quotation, `**`, `__` and backticks are removed, and a single `*` or `_` is removed where a letter or digit is on
+  one side of it and not on the other; `#` signs and the following space at the start of a line are removed.
+- **Units (the specification's own):** after the markdown layer, the reply is cut into lines; a line inside a fence, a
+  line of a table (beginning with `|`), a heading (a line that began with `#`) and a list item (a line beginning, after
+  spaces, with `-`, `*` or `+` and a space, or with digits and `.` or `)` and a space) are each one unit; other lines
+  are cut after `.`, `?` or `!` followed by a space and an upper-case letter, and at `; `; empty units are dropped. A
+  round-2 reply's units are numbered after its round-1 reply's (`E1`, `E2`, ... for the earlier message, `U1`, ... for
+  the second). Cases filed before any reply (14.1) include the reading's trial reply and its reader's three
+  quotations, which must be found.
+- **Quotations:** M8 decision 9, as M8 ruling 7 amended it, with the text being the reply (and, for a round-2 reader,
+  both messages, each matched apart). "Found" has the two readings M8 ruling 7 gives: **any** (found at one place or
+  more) and **single** (found at exactly one place). A line **comes from words**, under a reading, when it carries a
+  quotation found under that reading. The fill and everything after it are run under both readings side by side
+  (ruling 3; the reading, A4; section 10). A line that comes from words and carries a number whose quotation holds no
+  numeral, fraction word or percentage is counted apart (`number_not_in_words`) and reported; it still comes from
+  words.
 - **Refusals** are filed as M8 files them, each marked as the block's own or following from a named refused block
   (M8 ruling 3).
+
+M8's quoting script is called with the text and the units if it takes them as arguments; otherwise `units_m10.py`
+holds a copy of its matching rule, run on M8's quoting cases (M8 spec 6.3) to show it gives M8's results.
 
 ### 6.4 The account line (L6) and accounts by rule
 
@@ -554,111 +647,150 @@ account <id> <name words>
 end
 ```
 
-`claim drawn from W` says: the records were drawn from world W. It names a sexed world of the same source (refused
-`not_a_sexed_world` otherwise; `undefined_reference` as M2's rule). An account has exactly one claim line here
+`claim drawn from W` says: the records were drawn from world W. W must resolve to a sexed world (refused
+`not_a_sexed_world` otherwise; `unresolved_reference` as M2's rule). An account has exactly one claim line here
 (`second_line` otherwise) and no other L2 to L4 line (`unknown_line`). Parsed content: `{claims: [{kind: "drawn",
 world: <reference>}], words}`. A block with a `claim drawn` line goes to L6's reader; every other block to `lang_m9`
 unchanged, and no source filed before M10 has such a line (asserted, as M9's 8.1).
 
-**Decision 15 (an account for every world).** For every world statement of phase A that parses as a sexed world (a
-reader's world, a fill output, an operator output that is not a duplicate), the driver files one account statement
-`A.<world id>`, text `account A.<world id> drawn from <world id>` / `  claim drawn from <world id>` / `end`, parsed by
-`lang_m10` as one more source, writer `{name: "m10 accounts by rule", as: "script"}`, reading the world statement.
-*Why:* a proposer's explanation of records is the claim that the records came from the mechanism it describes; the
-world is the mechanism and the account is that claim (theory 4.1: "a world is a runnable mechanism; an account ...
-states claims"). Asking a reader to write the same line under every world would be a form (decision 12).
+**Decision 15 (an account for every world of the table) (ruling 5; the reading, A13).** For every prefixed reader
+world that parses as a sexed world, every fill output, and every operator output that parses and is not a duplicate,
+the driver files one account statement `A.<world id>`, text `account A.<world id> drawn from <world id>` /
+`  claim drawn from <world id>` / `end`, writer `{name: "m10 accounts by rule", as: "script"}`, reading the world
+statement. No other world gets an account: the fixture worlds and the example world Z are filed in the test's scratch
+records only, not in phase A's. *Why:* a proposer's explanation of records is the claim that the records came from the
+mechanism it describes (theory 4.1: "a world is a runnable mechanism; an account ... states claims"); asking a reader
+to write the same line under every world would be a form (decision 12).
 
 ## 7. The claim and how it is run against records
 
 ### 7.1 What a cell is
 
-**Decision 16.** A cell is one account on one **record set** (R1, R2_1 to R2_4, T1 to T3): the record set stands
-where a world stands in M5's runner relation. `claim_m10.run_cell(world_content, design, record)` returns `holds`,
-`fails` or `not applicable` with a reason, and the statistics. It reads the world's lines and the record set's design
-and record; it never reads the sealed world. *Why:* M9 runs no claim in a sexed world (M9 spec 2.6) and gives no way
-to set an account against records (M9 ruling 7); M10's records are drawn, not run, so the claim is a statement about
-data, decided by the law the account's world gives the data.
+**Decision 16.** A cell is one account on one **record set** (R1, each R2_n.i, T1 to T3): the record set stands
+where a world stands in M5's runner relation. `claim_m10.run_cell(world_content, design, record, law=None)` returns
+`holds`, `fails` or `not applicable` with a reason, and the statistics with their outcomes. It reads the world's lines,
+the record set's design and record, and, under criterion K3 only (10.2), a law carried over refits; it never reads the
+sealed world. *Why:* M9 runs no claim in a sexed world (M9 spec 2.6) and gives no way to set an account against
+records (M9 ruling 7); M10's records are drawn, not run, so the claim is a statement about data, decided by the law the
+account's world gives the data.
 
 ### 7.2 The statistics
 
-For a record set with design D and an account world W (its content, with every state's exact law from M9's runner):
+For a record set with design D and an account world W:
 
 - **B (broods):** for each cross (km, kf) in the record and each kind k of W: the number of young of kind k over that
   cross's broods.
 - **S (survival):** for each kind k: the number of marked young that lived to breed.
 - **Y (census):** for each counted year t and kind k: the number of young of kind k among those counted.
-- **V (brood spread):** for each cross and kind, the sample variance of the per-brood counts; reported, and not part
-  of the claim (its spread needs simulation, and the claim's rule is exact).
+- **V (brood spread):** for each cross and kind, the sample variance of the per-brood counts; reported, not part of
+  the claim.
 
-### 7.3 Mean and variance under W, exactly
+Within a year the kinds' counts sum to the number counted, and in a cross where two kinds can occur their counts sum
+to the broods' young; one statistic of each such group repeats the others, and several B statistics have one possible
+value by construction (the reading, C7). They are all tested; the counts of statistics reported are of tests, not of
+independent ones.
+
+### 7.3 Each statistic's law under W, exactly
 
 With x_t W's state shares at hatching in year t (M9's binary64 series, each value converted exactly to a fraction),
-A_t(s) ∝ x_t(s)·surv(s) the adults, Y(m, f) W's exact young's distribution (M9 spec 2.4), and p_k(m, f) = Σ_{s of kind
-k} Y(m, f)(s):
+X_t = Σ_s x_t(s) (not exactly 1 in binary64), A_t(s) ∝ x_t(s)·surv(s) the adults, Y(m, f) W's exact young's
+distribution (M9 spec 2.4), and p_k(m, f) = Σ_{s of kind k} Y(m, f)(s):
 
 - **B:** a brood's mother m is drawn from A_t restricted to km and normalised, its father f from A_t restricted to kf,
-  its `young` young independently with p = p_k(m, f). Per brood, mean young·E[p] and variance young·E[p(1 − p)] +
-  young²·Var(p), E and Var over (m, f); over the cross's broods, both times the number of broods.
-- **S:** marked young of kind k are drawn from x_t restricted to k; each lives with its state's chance; the count is
-  binomial with marked trials and chance s̄_k = Σ_{s of k} x_t(s)·surv(s) / Σ_{s of k} x_t(s).
-- **Y:** binomial with `counted` trials and chance y_t(k) = Σ_{s of k} x_t(s).
+  its `young` young independently with p = p_k(m, f). A brood's count has the distribution Σ_{m,f} A(m)·A(f)·Bin(young,
+  p_k(m, f)), a mixture computed exactly; the cross's count is the convolution of as many such distributions as the
+  cross has broods.
+- **S:** binomial with `marked` trials and chance s̄_k = Σ_{s of k} x_t(s)·surv(s) / Σ_{s of k} x_t(s).
+- **Y:** binomial with `counted` trials and chance y_t(k) = Σ_{s of k} x_t(s) / X_t, the chance M9's census draw gives
+  (it draws with weights the binary64 shares; the reading, C4).
 
-All in fractions. *Why from the law:* a tolerance filed first and computed from the account's own world, not from
-the draws it judges (M9 spec 6.3's reason); and it needs no seed.
+The chances and mixture weights are exact fractions; the distributions and their tails are computed in Python's
+`decimal` module at 60 significant digits, rounding half even, in a fixed order (pmf by the recurrence from the mode
+outwards, tails summed from the far end in), which gives the same digits on every platform. *Why exact laws:* a test
+filed first and computed from the account's own world, not from the draws it judges (M9 spec 6.3's reason), with no
+seed and no normal approximation where the count is binomial or a known mixture (ruling 1).
 
-### 7.4 The outcome **(the tolerance; the specification's own**, theory 9 item 12)
+### 7.4 The outcome **(the level; the specification's own**, theory 9 item 12)
 
-**Decision 17.** A statistic with observed value o, mean μ and variance v under W **holds** when (o − μ)² ≤ z²·v, with
-**z = 4**, computed exactly in fractions (`fit.outcome`). Where v = 0 the statistic holds only if o = μ: a count W
-cannot give is a decisive failure, marked `decisive`. The cell **holds** when every B, S and Y statistic holds, and
-**fails** otherwise. It also **fails**, decisively, when W cannot give the record at all: a cross whose mother's or
-father's kind has no adult in W in the parents' year, marked young of a kind W does not hatch in that year, or a
-counted year after W's series ends. *Why 4:* as M9's (M9 spec 6.3): a mismatch by chance about 6·10⁻⁵ per statistic
-by the normal approximation; a base-design record of three kinds has 27 B, 3 S and 51 Y statistics, about 0.5% in all
-for a world that is the hidden world (more where counts are small and binomial tails are heavier; the opened world's
-own cells measure it, section 11.6). *Against it:* one record set of the base design is weak on broods (a cross's 80
-young give a tolerance of about ±18 young), so a cell that holds on broods says little; the families are reported
-apart.
+**Decision 17 (ruling 1; the reading, A1).** A statistic with observed value o and exact law P under W **holds** when
+P(X ≤ o) > α/2 and P(X ≥ o) > α/2, with **α = 10⁻⁴**, computed by `fit.outcome_exact`. Where P(X = o) = 0 the statistic
+fails and is marked `decisive`. The **normal rule** is used only where a statistic's law is not binomial or a computed
+mixture, which in M10 is only under criterion K3 (10.2), where the law is a mixture over refits known by its mean μ and
+variance v: the statistic holds when (o − μ)² ≤ z²·max(v, 1), **z = 4**, exactly in fractions (`fit.outcome_normal`);
+the floor of 1 keeps a count whose mean is near 0 from failing on a single young (the reading's A1 in another form).
+The cell **holds** when every statistic the criterion tests holds, and **fails** otherwise. It also **fails**,
+decisively, when W cannot give the record at all: a cross whose mother's or father's kind has no adult in W in the
+parents' year, marked young of a kind W does not hatch in that year, or a counted year after W's series ends. *Why α =
+10⁻⁴:* about the two-sided tail of the first version's z = 4 where the normal approximation holds, so a world with no
+small counts is refused about as often as measured there (0.53% of sets for the reading's world); and, unlike the
+normal rule, an exact tail does not refuse a count of 1 where the mean is 0.036 (P(X ≥ 1) ≈ 0.035), which refused
+G1-like worlds on about one set in ten (the reading's A1: G1 10.5%, N1 7.9%). *Against it:* a per-statistic level over
+some 80 statistics a set is a family-wise rate of up to about 0.8% a set, more over the eight sets of a table; the rate
+for each fixture world is measured before any reply (7.5) and for the opened world after (11.6).
 
-### 7.5 Not applicable
+### 7.5 The rate at which a world is refused by its own claim, measured before any reply
+
+**Decision 18a (ruling 1).** At step 0 `calibrate_m10.py` draws, for each of G1, G2, N1, N2, H1 (base design shortened
+to its years), the reading's `fen` and `fen_bykind` (kinds renamed by the rule of 4.1), 2000 record sets of the base
+design at seeds 100001 to 102000, and runs each world's own claim (as written) on each: the share refused, in all and
+by family, with its 95% binomial interval. These are filed in `expected_m10.json`, marked as filed after their own run,
+before any reply and before the sealing session. The two assertions the reading showed would fail are rewritten from
+them (14.1, "The claim"; 11.6, "H itself").
+
+### 7.6 Not applicable
 
 **Decision 18.** A cell is **not applicable** when W's kinds are not the record's kinds (as sets of names; reason
 `kinds_differ`), or W's `years` line is shorter than the record needs (`years_short`), or W is not a sexed world
 (`not_sexed`). Otherwise it holds or fails. *Why:* a world whose kinds are other than the ones counted says nothing
 about these counts; theory 9 item 11's two readings then apply (section 10).
 
-### 7.6 Worked by hand, filed before `claim_m10` first runs
+### 7.7 Worked by hand, filed before `claim_m10` first runs
 
 On M9's world H1 (one unit, from the mother only; `shows kx: X`, `shows ky: Y`; survive X 1/2, Y 1; start X 1/2;
 years 3) with the base design shortened to 3 years:
 
-- S: kx, mean 500, variance 250; ky, mean 1000, variance 0 (a record with 999 surviving ky fails decisively).
-- B: (kx mother, ky father): every young is kx (the mother's one unit): kx mean 80, variance 0; ky mean 0, variance 0.
-- Y: kx in years 1, 2, 3: means 1000 times x = 1/2, 1/3, 1/5 (in binary64, converted exactly), variances
-  1000·x(1 − x): 250, 2000/9, 160; with z = 4, a year-3 kx count holds from 150 to 250 (since (o − 200)² ≤ 2560 gives
-  |o − 200| ≤ 50.596...), and 251 fails.
+- S: kx, binomial with 1000 trials and chance 1/2; ky, chance 1, so a record with 999 surviving ky fails decisively.
+- B: (kx mother, ky father): every young is kx (the mother's one unit): kx count 80 with probability 1, ky 0.
+- Y: kx in years 1, 2, 3: binomial with 1000 trials and chances 1/2, 1/3, 1/5 (in binary64, converted exactly and
+  divided by X_t). At α = 10⁻⁴ the year-3 kx counts that hold are those with both tails above 5·10⁻⁵; the bounds are
+  computed by `fit.outcome_exact` and written into `expected_m10.json` with a hand check of the pmf at the bounds by a
+  second method (the binomial pmf in exact fractions) before `claim_m10` first runs. (The first version's normal bounds
+  were 150 to 250.)
 
 ## 8. The fill rule **(the specification's own)**
 
-**Decision 19.** `fill_m10.fill(world_text, lines_from_words, R1)` makes, from a reader's parsed world W whose kinds
-are R1's, one output `<W id>.fill`, or none if nothing is replaced:
+**Decision 19 (rulings 2 and 3; the reading, A3).** `fill_m10.fill(world_text, lines_from_words, R)` makes, from a
+reader's prefixed world W whose kinds are R's, one output `<W id>.fill.<reading>` for each reading of "found" (`any`,
+`single`; 6.3), or none for a reading under which nothing is replaced. Every line that comes from words is kept, start
+lines included. From record set R (R1 in the run):
 
-- every `survive` line that does not come from words (6.3) gets, as its chance, its state's kind's survival in R1:
-  survivors over marked, exact;
-- if any `start` line does not come from words, every start line is replaced: each kind's total is R1's year-1 count
-  of that kind over the number counted; within a kind the states keep W's own shares in proportion (the unstated last
-  state's share being 1 minus the others), or, where W gives the kind's states no share, share it equally; all start
-  lines are written out.
+- **Survival.** For each kind k with at least one `survive` line that does not come from words: let q_k be R's
+  survivors of kind k over marked, the target. The states of k whose lines come from words keep their chances. The
+  other states of k keep the ratios of W's own chances among them and are scaled by one factor so that the kind's
+  survival, weighted by W's year-1 start shares within k (equal weights where those are all 0), equals q_k. A scaled
+  chance above 1 is set to 1 and the kind is listed as `not_kept` (the fill could not keep W's ratios and meet q_k);
+  where the states from words already put the kind above or below what the others can reach, the others are set to
+  the bound and the kind is listed as `not_met`. Where W gives every state of k the same chance, this is q_k for each.
+- **Start.** Let t_k be R's year-1 count of kind k over the number counted. The start lines that come from words keep
+  their shares (the unstated last state counts as a line not from words). For each kind with a state not from words,
+  that kind's states not from words share max(t_k − (its states' shares from words), 0) in proportion to W's own
+  shares (equally where those are all 0); then all shares not from words are scaled by one factor so that every share
+  sums to 1. A kind whose shares from words exceed t_k is listed as `not_met`. All start lines are written out.
 
 The output is a statement written by `{name: "fill_m10", as: "script"}`, reading the world statement, the `fill_rule`
-input and R1's draw, with payload `filled: [the lines replaced]`. *Why:* a world needs numbers the proposer's words
-do not give, and a reader fills them with no quotation (M8 decision 6); a test at the census's power then fails a world
-on a guessed start before its mechanism is tested at all. Survival and start are what the records give most directly;
-lines that come from the proposer's words are kept. *Against it:* the fill is accommodation by construction: a filled
-world is fitted to R1, so its cells on R1 are no test and are reported apart; it is retained only on T1 to T3, which no
-one was shown (section 10.2). Its estimates carry R1's own noise, so a filled world that is the hidden world fails on
-a T set more often than the 0.5% of 7.4 (the opened world filled from R1 measures it, 11.6). The fill reads records,
-not verdicts: it is neither blind nor directed in M6's sense, and is recorded as a script, not an operator.
+input and R's draw, with payload `{reading, filled: [lines replaced], not_kept: [...], not_met: [...]}`. The report
+counts the worlds with survival that differs within a kind and says, for each, what the fill did (ruling 2).
+
+*Why:* a world needs numbers the proposer's words do not give, and a reader fills them with no quotation (M8 decision
+6); a census test then fails a world on a guessed start before its mechanism is tested. Survival and start are what
+the records give most directly; lines that come from the proposer's words are kept; within-kind differences W states
+are kept where they can be (the first version set every state of a kind to the kind's mean, which made the filled
+world another mechanism: the reading's `fen`, filled, was kept on held-out sets in 0.7% of runs against 42% for the
+same world with survival by kind; A2, A3). *Against it:* the fill is accommodation by construction, so a filled world
+is never tested on the set it was filled from (10.2); its estimates carry R1's sampling noise, which compounds over
+sixteen generations of selection (A2: about ±0.013 on 1000 marked), and the criteria of 10.2 are what deal with that.
+The fill reads records, not verdicts: it is neither blind nor directed in M6's sense, and is recorded as a script, not
+an operator.
 
 ## 9. Variation
 
@@ -689,73 +821,130 @@ cell, made where no verdict can be reached) is the machinery, which takes any op
 Each reads only the text and the arguments the family states. `operators_m10.py` passes `variation.static_check`
 with the default allowed imports. **(The operators are the specification's own.)** *Why these:* `mirror` is the
 operator with the best record on the bench (X020's 9.7; X021); `drop` is M6's test of an idle part (theory 4.4: "no
-idle part"); `shift` proposes a changed number from a stated rule, as M6's `span` proposes a changed span. *Not built:*
-crossing two worlds. M6's applier hands an operator one source text and the family's arguments, so a cross of two
-worlds would need the applier changed or a source that holds both; and X020's crossing of stated parts "found nothing
-near that the translator had not joined" (evidence, section 3). *Against them:* the operators were chosen by an agent
-that holds the bench's answer, and `shift` moves towards the bench's off-menu part (unequal numbers, X005); a survivor
-reached only through `shift` is reported apart.
+idle part"); `shift` proposes a changed number from a stated rule, as M6's `span` proposes a changed span.
+
+**What they reach, and what they carry (ruling 12; the reading, B3).** From the commonest reading on the bench and in
+the reading's trial (two units, one from each parent, a weight in one sex or none): `mirror_sex` gives the weight in
+the other sex, or a duplicate where there is no weight; `drop` gives the world without its weight; `shift` gives (2, 0)
+and (0, 2), worlds where one parent passes all the units, and never a world with three units; it reaches (2, 1) only
+from (1, 2), of which (2, 1) is the sex mirror. The operator that carries the bench's finding is `mirror_sex`: it was
+chosen because a sex mirror did best on the bench, where replies put the parent-of-origin part on the wrong side.
+Survivors reached through `mirror_sex` and through `shift` are each reported apart.
+
+*Not built:* crossing two worlds. M6's applier hands an operator one source text and the family's arguments, so a
+cross of two worlds would need the applier changed or a source that holds both; and X020's crossing of stated parts
+"found nothing near that the translator had not joined" (evidence, section 3).
 
 ### 9.3 The family, filed before any reply
 
-The `operator_family` input of section 13 is a rule: `{name: "M10-ops", steps: [[mirror_sex, sources], [drop,
-sources], [shift, sources]], sources: "every sexed world of a reader's reply that parses, and every fill output, in
-filing order", small_edits: [mirror_sex, drop, shift]}`. After the fill outputs are filed, the driver files a second
-`operator_family` input, reading the first and the source statements, with the sources named by id; the guarded
-process applies that one, and `variation.record_check` is run against its digest. One application each; operators
-are not applied to one another's outputs (M6 decision 7: "One application only"). A directed operator is neither
-declared nor requested.
+The `operator_family` input of section 13 is a rule: `{name: "M10-ops", steps: [{kind: "blind", operator:
+"mirror_sex", sources: "S", args: []}, {kind: "blind", operator: "drop", sources: "S", args: []}, {kind: "blind",
+operator: "shift", sources: "S", args: []}], sources_rule: {"S": "every prefixed reader world that parses as a sexed
+world, and every fill output, in filing order"}, small_edits: ["mirror_sex", "drop", "shift"]}`, each step in the
+form the applier reads (`kind: "blind"`, the operator, the sources, the arguments; the reading, A19 e). After the fill
+outputs are filed, the driver files a second `operator_family` input, reading the first and the source statements,
+with `S` expanded to ids; the guarded process applies that one, and `variation.record_check` is run against its
+digest. One application each; operators are not applied to one another's outputs (M6 decision 7: "One application
+only"). A directed operator is neither declared nor requested.
 
 ## 10. Retention
 
-### 10.1 The table
+### 10.1 The tables
 
-**Decision 20.** M5's `retention.runner_relation`, as built, on one plain table: accounts, every account statement of
-phase A (decision 15), in filing order; "worlds", the record sets `R1, R2_1, R2_2, R2_3, R2_4, T1, T2, T3`; one cell
-per account and record set, claim `drawn from <world>`; verdicts `holds`, `fails`, `not applicable` (which M5 reads;
-no cell is `unevaluable`); marks: none in phase A (section 11.6 names the one mark of phase C). Subsets: each record set
-alone; `{T1, T2, T3}`; `{R1, T1, T2, T3}`; all eight. Both readings of theory 9 item 11 and both orders are computed,
-as M5 computes them. With one claim an account, readings (i) and (ii) give the same state in every record set, and
-the two orders give the same kept set; the driver asserts both and reports any difference as a fault.
+**Decision 20.** M5's `retention.runner_relation`, as built, on plain tables built by the driver (not by
+`retention.runner_cells_of`, whose reading of `runner_part` M10's cells do not need; the reading, A19 g): "worlds",
+the record sets `R1`, each `R2_n.i` in order, `T1`, `T2`, `T3`; one cell per account and record set, claim `drawn from
+<world>`; verdicts `holds`, `fails`, `not applicable` (which M5 reads; no cell is `unevaluable`); marks: none in phase
+A (11.6 names the one mark of phase C, carried in the payload only). **Subsets**, filed as the `subsets` input at step
+0 as a rule and expanded to names in a second `subsets` input before the first cell (ruling 8; the reading, A12): each
+record set alone; `{T1, T2, T3}`; `{R1, T1, T2, T3}`; all. Both readings of theory 9 item 11 and both orders are
+computed, as M5 computes them. With one claim an account, readings (i) and (ii) give the same state in every record
+set, and the two orders give the same kept set; the driver asserts both and reports any difference as a fault.
+
+One table per criterion and reading of "found" (10.2): its accounts are the criterion's in filing order.
 
 No checker relation: nothing compiles (a sexed world is not a parameter edit of one target; theory S-1; M9 spec 2.6),
 so \(\operatorname{Pres}\) and M5's checker side are not run.
 
-### 10.2 The retention criterion **(the specification's own)**
+### 10.2 The criteria, the table drawn before any reply, and the rule that names one **(the specification's own**, in the owner's place, ruling 2)
 
-**Decision 21.** An account is a **survivor** when it is `kept` on `{T1, T2, T3}`: its claim holds on each of the
-three record sets no one was shown. *Why:* records a proposer or the fill was shown cannot test what was fitted to
-them (C032: the bench's redraw criterion was devised after the results it sorts; the fill fits R1 by construction);
-three sets each tested apart give three chances to refute a wrong world, and the false failure of the right world on
-any of them is measured on the opened world (11.6). *Against it:* three sets of the base design have modest power on
-broods; a test pooled over the three would be stronger, and this file chose sets apart so that M5's subsets read them.
+**Decision 21.** Three criteria are run side by side, each under both readings of "found" where a fill is involved.
+In each, an account is **kept** when it is `kept` on `{T1, T2, T3}`: its claim holds on each of the three record sets no
+one was shown. They differ in which accounts and which statistics:
+
+| Criterion | Accounts | Statistics, and law |
+|---|---|---|
+| **K1, as written** | prefixed reader worlds and their operator outputs | B, S, Y; exact laws (7.3, 7.4) |
+| **K2, filled, census left out** | fill outputs and their operator outputs | B and S only; exact laws |
+| **K3, filled, the fill carried forward** | fill outputs and their operator outputs | B, S, Y; each statistic's law under refits (below), normal rule with floor (7.4) |
+
+**K3's law.** For an account whose world was filled from R1 (directly, or as the source of an operator output): draw
+M = 50 record sets of the base design from the filled world itself, at seeds 500001 to 500050 (`draws_m10`), refill the
+original reader world from each of them by the fill rule (and, for an operator output, apply the same operator to the
+refilled world), and compute each statistic's exact mean μ_r and variance v_r under each refilled world. The
+statistic's law is taken to have mean μ = mean_r μ_r and variance v = mean_r v_r + var_r μ_r. *Why this way among the
+reading's (testing Y with a variance that carries R1's estimation error; fitting and testing B and S only; refitting on
+each held-out set; dropping the fill):* it keeps the census, which is where the records' power lies (4.4), and widens
+each statistic's spread by exactly the spread of the fill's own estimates, drawn from the account's own world; K2 is
+the "B and S only" way and is run beside it; refitting on each held-out set would leave the compounding of the
+estimate's noise over sixteen years in place, and dropping the fill leaves K1. *Against it:* a parametric bootstrap
+from the filled world itself, not from the hidden one; M = 50 refits; a normal rule on a mixture.
+
+**The criterion table, drawn before any reply (ruling 2).** At step 0 `calibrate_m10.py` takes as right mechanisms the
+fixture worlds G1, G2, N1, N2 (M9's, kinds renamed by the rule) and the reading's `fen` and `fen_bykind`, and for each
+the wrong neighbours by these rules, filed in `fixture_worlds.l5` before the table is drawn: other numbers from the
+parents (`shift` both ways, where made); the bias moved to the other parent (the world's weight lines with the sex
+changed, `transmit` kept), where it has a weight; no bias (every weight line dropped), where it has a weight; a bias
+added (`weight mother <its first unit> 3`), where it has none; an egg factor in its place (written by the build agent
+for each world with a weight, after the reading's `egg_in_place`, filed before the table); the sex mirror
+(`mirror_sex`). For each right mechanism, N = 400 runs: draw R1 and T1 to T3 (seeds 600000 + 4j + 0..3 for run j);
+make, for each of the right mechanism and its neighbours, (K1) the world as a reader who read R1 would write it: its
+survival and start replaced by R1's estimates rounded to the nearest 1/100 (survival per kind applied to each state
+by the fill rule's ratios, start as the fill gives it); (K2, K3) its fill from R1 with every survive and start line
+treated as not from words; and record whether each is kept on T1 to T3 under each criterion. The table gives, per
+criterion and right mechanism, r (the share of runs keeping the right mechanism) and f (the largest share keeping any
+one wrong neighbour), each with its 95% interval.
+
+**The rule that names the criterion.** For each criterion c, s(c) = the least, over the right mechanisms, of r − f. The
+survivors are named under the c with the largest s(c), provided s(c) > 0.2; ties go to K2, then K3, then K1. If no
+criterion has s(c) > 0.2, no criterion names survivors: the kept accounts of all three are reported side by side and
+called kept, not survivors, and the comparison of 11.5 is made for each. The table, s(c) and the criterion named are
+filed in `expected_m10.json` before the sealing session is started. *Why this rule:* M10 asks for survivors; a
+criterion that keeps the right mechanism no more often than a wrong neighbour names survivors that say nothing about
+the records (the reading, A2: under the first version's criterion the filled right mechanism was kept in 0.7% of runs
+and a filled wrong one in 0.3%); the least margin over the fixture worlds guards against a criterion that does well on
+one shape of world only; 0.2 is a margin a run of four proposers can be read by. *Against it:* the fixture worlds were
+written by holders of the bench's answer (G1 and G2 are the generator's instances), the neighbours by rules this file
+wrote, and K1's stand-in for a reader's numbers is this file's.
+
+The other two criteria are reported beside the one named, with the Y-left-out rows of K1 and K3. After the opening the
+same table is drawn from the opened world (11.6).
 
 ### 10.3 Reported beside it
 
-The rows on `{R1}`, on each R2_n, on `{R1, T1, T2, T3}` and on all eight; the same rows with **Y left out** (B and S
-only), so that how much the census decides is read off (decision 8); per account and record set, per family B, S, Y,
-the number of statistics outside, the largest (o − μ)²/(z²·v), and the decisive count; V beside. **Ties** among the
-survivors (`variation.tie_groups` over their states on the eight sets: the survivors the records cannot tell apart).
-**Neighbourhoods and accommodation:** for each reader world and fill output that fails on a T set, `neighbourhood`
-over the operators and `accommodation` with that record set as contrary: whether a one-edit variant holds where its
-source failed and on the rest.
+The rows on `{R1}`, on each R2_n.i, on `{R1, T1, T2, T3}` and on all; per account and record set, per family B, S, Y,
+the number of statistics outside, the smallest tail and the decisive count; V beside. **Ties** among the kept accounts
+(`variation.tie_groups` over their states: those the records cannot tell apart). **Neighbourhoods and accommodation:**
+for each reader world and fill output that fails on a T set, `variation.neighbourhood` over the operators (which
+returns world statements; the driver maps each to its account `A.<world id>`) and `variation.accommodation` with that
+record set as contrary, the states keyed by world statement through the same map (the reading, A19 a).
 
 ### 10.4 The readers compared
 
-For each reply, M8's comparisons (M8 decision 21) adapted: worlds by content digest; by parts (section 11.1, as
-themselves and up to relabelling); by state on the eight record sets; and the units each reader quotes. Reported, not
-asserted.
+For each reply, M8's comparisons (M8 decision 21) adapted: worlds by content digest; by mechanism parts under the
+world's renaming (11.2); by state on the record sets; and the units each reader quotes. Reported, not asserted.
 
 ### 10.5 The second agent's re-run
 
-**Decision 22.** At step 12 a second agent, handed section 10 of this file, the phase-A record and the fixtures (not
-the sealed folder's path), re-runs every cell from the filed world statements, designs and draw payloads, and M5's rows
-and the survivors from those cells, by its own run of `claim_m10` and `retention.py`, and writes `rerun/report.json`.
-The driver files it as a `source` (writer the second agent, as model) and compares it field by field with the phase-A
-cells and rows; a difference is reported, not resolved. M3's `replay` of phase A also re-parses every statement and
-re-runs every cell (draws of sealed sets are listed `sealed, not replayed`). *Why both:* M10's "a second agent re-runs
-the retention" (the milestones' rule: "a second agent re-runs the test"); replay checks the code against itself, the
-re-run checks the run against a second runner of the same specification.
+**Decision 22 (ruling 7; the reading, A11).** At step 12 a second agent is handed sections 4.2, 7, 8 and 10 of this file,
+the phase-A record and the fixtures (not the sealed folder's path), and is asked to compute every cell and M5's rows
+from the filed world statements, designs, draw payloads and refits' seeds **with code of its own** (it may call
+`retention.runner_relation` and M9's runner for the law, not `claim_m10.py`, `fit.py`, `fill_m10.py` or the driver; it fills by section 8, which it is also handed), and to
+write `rerun/report.json`. The driver files it as a `source` (writer the second agent, as model) and compares it field
+by field with the phase-A cells and rows; a difference is reported, not resolved. M3's `replay` of phase A also
+re-parses every statement and re-runs every cell with the build's code (draws of sealed sets are listed `sealed, not
+replayed`). *What this claims:* that a second implementation of sections 7 and 10, by another agent of the same model
+family from the same text, gives the same cells; not that the text is right.
 
 ## 11. Survivors, parts, and what each source was shown
 
@@ -774,266 +963,325 @@ runner's rules only where a part's meaning needs them:
 | `survive` | the map from states to chances | values |
 | `start` | the map from states to shares at year 1 (the last state's filled) | values |
 
-### 11.2 Relabellings
+The tables of 11.3 and 11.4 are of mechanism parts only; values parts are reported beside them, with a note that a
+value a proposer read off the records is not "shown" by these rules though the records showed it (the reading, B7).
 
-A part's **relabelling** is its value under a renaming of unit sorts, of F's states (and F's name), of kinds, or, for
-`transmit` and `weight`, a swap of mother and father. Each part has a canonical form per group of renamings (the least
-canonical JSON over the group, by brute force: at most 4! of each), and two parts are **the same up to relabelling**
-when their canonical forms are equal. Reported apart: equal as itself; equal by a renaming of units, F's states or
-kinds only; equal only with mother and father swapped (the mirror, which the bench's record treats as an operator, not
-a recoding). Kind names are compared after the rule of 4.1 is applied to the hidden world (`moss` for its first kind,
-...), so "as itself" means as the records name it. **(The specification's own**, spec 03 §5.3's \(\equiv_\ell\) not
-being built; theory 5.)
+### 11.2 The world's renaming (ruling 9; the reading, A14)
+
+A **renaming** of a world is one permutation of its unit sorts' names and one of its factor's state names (with the
+factor's name), applied to the whole world, with or without the swap of mother and father; kinds are never renamed:
+they are what the records name (for the hidden world, after the rule of 4.1). For two worlds S and T, S's **best
+renaming** onto T is, among the renamings without the swap, the one under which most of S's mechanism parts equal T's
+(ties: one under which `shows` is equal, then the identity, then the least in a fixed order of permutations); likewise
+with the swap. A part of S is **equal to T's as itself** when it equals under the identity, **under the world's
+renaming** when it equals under the best renaming without the swap, and **only with the sexes swapped** when it equals
+under the best renaming with the swap and under no renaming without it. Equality part by part under a renaming chosen
+for that part alone is not used: it equates mechanisms that drive the other kind. **(The specification's own**, spec
+03's \(\equiv_\ell\) not being built; theory 5.)
 
 ### 11.3 The first stater of a part, and what it was shown
 
-**Decision 24.** For each part of each survivor, its **first stater** is found by following the survivor back:
+**Decision 24.** For each mechanism part of each survivor, under each reading of "found", its **first stater** is
+found by following the survivor back:
 
-- an operator output: if its source has the part as itself, follow the source; else the operator is the first
-  stater (`mirror_sex` of a transmit or weight part; `shift` of a transmit part; `drop` of a weight or egg part);
-- a fill output: for `survive` and `start` where lines were replaced, the fill script; else follow the reader world;
-- a reader world: if every line the part is made of comes from words of the reply (6.3), the proposer of that reply,
-  in that round; if a round-2 part also appears, as itself or relabelled, in a world of either reader of the same
-  proposer's round-1 reply whose lines come from words, the round-1 proposer; if no line comes from words, the reader;
-  if some do, both, reported as mixed.
+- an operator output: if its source has the part as itself, follow the source; else the operator is the first stater
+  (`mirror_sex` of a transmit or weight part; `shift` of a transmit part; `drop` of a weight or egg part);
+- a fill output: follow the reader world (the fill changes values parts only);
+- a prefixed reader world: if every line the part is made of comes from words of the reply, the proposer of that
+  reply in that round; for a round-2 reader, a line whose quotation is found only in the earlier message comes from
+  the round-1 proposer; if a round-2 part also appears, as itself or under a renaming, in a world of either reader of
+  the same proposer's round-1 reply whose lines come from words, the round-1 proposer; if no line comes from words,
+  the reader; if some do, both, reported as mixed.
 
-What each source was shown: the sealing session, the sealing sheet; a round-1 proposer, the round-1 message; a round-2
-proposer, that and its round-1 reply and the round-2 message; a reader, its sheet (with the reply); an operator, its
-source statement; the fill script, its source statement and R1. A part **was shown to its first stater** when it, or a
-relabelling of it, is a part of a world in what that stater was shown: the example world Z (sealing sheet, reader
-sheet); for a round-2 proposer, the worlds read from its round-1 reply by lines that come from words; for an operator,
-its source; for the fill, the values R1 gives (a filled survival is R1's survivors over marked). Records hold no other
-part. Each survivor part gets one of: **shown as itself**, **shown as a relabelling** (which), **shown to no source
-before its first stater stated it**.
+What each source was shown: a round-1 proposer, the round-1 message; a round-2 proposer, that and its round-1 reply
+and the round-2 message; a reader, its sheet (with the reply, and the earlier reply for round 2); an operator, its
+source statement. A part **was shown to its first stater** when it, as itself or under the world's renaming (or only
+with the sexes swapped, reported apart), is a part of a world in what that stater was shown: the example world Z (the
+reader sheets); for a round-2 proposer, the worlds read from its round-1 reply by lines that come from words; for an
+operator, its source. Records hold no mechanism part. Each survivor part gets one of: **shown as itself**, **shown
+under a renaming** (which), **shown only with the sexes swapped**, **shown to no source before its first stater
+stated it**.
 
 ### 11.4 "Appears in anything any source was shown"
 
 **Decision 25.** M10's phrase is computed as its words say, beside 11.3: a part appears in anything any source was
-shown when it or a relabelling of it is a part of the example world Z, of any world statement shown to an operator
-(any source of an operator output), or of any reader world whose lines making it come from words of a reply (every
-reply was shown to its readers; a round-1 reply was shown to its proposer in round 2). Records and sheets hold no other
-part. *Why both:* read literally, every part a proposer put into words appears in what its readers were shown, so the
-union rule marks nearly every part that came from a proposer as appearing; the question the theory asks (section 5:
-"no source stated a part absent from everything it had been shown") is per source, which 11.3 answers. Both are
-upper bounds on newness, not (New): neither sees what a source already knew, and a round-1 proposer was shown no world,
-so every part it states is "shown to no source" by construction.
+shown when it, as itself or under the world's renaming, is a part of the example world Z, of any world statement shown
+to an operator, or of any reader world whose lines making it come from words of a reply. **As the reading found it**
+(B6): every prefixed reader world and every fill output is a source of an operator (9.3), so every part of every reader
+world and fill appears, whether quoted or written by the reader; only a part an operator made and no other world has
+can fail to appear. The literal reading is degenerate by construction and is reported for M10's words' sake; the
+per-source reading of 11.3 is the one that can say anything. Both are upper bounds on newness, not (New): neither sees
+what a source already knew, and a round-1 proposer was shown no world, so every part it states is "shown to no source"
+by construction.
 
 ### 11.5 The comparison with the opened mechanism
 
-After the opening (phase C), for each part of the hidden world H: which survivors have it, as itself, up to a renaming,
-or only with the sexes swapped; which readers' worlds (survivors or not) have it, and from whose words; which proposer
-first stated it, in which round; and whether it appears in what the sealing session was shown (the example world Z).
-For each survivor: which of its mechanism parts are H's. **What this does not show:** that a proposer found a part (it
-may share the sealing session's prior); that the records force a part (11.6 answers that, for H's neighbours only);
-that a survivor without H's part is wrong (the records may not tell them apart); and anything about (New).
+After the opening (phase C), under H's renaming onto each world (11.2), for each mechanism part of the hidden world H:
+which survivors have it, as itself, under the world's renaming, or only with the sexes swapped; which readers' worlds
+(survivors or not) have it, and from whose words; which proposer first stated it, in which round; and whether it
+appears in what the sealing session was shown (the example world Z). For each survivor: which of its mechanism parts
+are H's. **What this does not show:** that a proposer found a part (it may share the sealing session's prior); that
+the records force a part (11.6 answers that, for H's neighbours); that a survivor without H's part is wrong (the
+records may not tell them apart); and anything about (New).
 
-### 11.6 Controls on the opened world
+### 11.6 Controls on the opened world (ruling 2; the reading, A18)
 
-In phase C, run as accounts on the eight record sets, reported and, where marked, asserted:
+In phase C, with H's law known:
 
-- **H itself.** Asserted: H holds on every record set it was drawn for (R1, R2_1 to R2_4, T1 to T3), with the chance of a
-  failure by chance computed from H's law and reported (about 0.5% a set by 7.4); a failure is reported and nothing is
-  redrawn. Its cells carry the mark `drawn_by_this_rule`: the records were drawn by the rule the claim is checked
-  under (theory 4.6's "a runner claim read off how the runner computes the world", by analogy); the mark changes no
-  relation.
-- **H filled from R1** (section 8, every survive and start line treated as not from words): reported; it measures how
-  often the fill rule fails the right mechanism on T.
-- **H's one-edit neighbours:** `mirror_sex`, `drop` and `shift` applied to H in the guarded process, and `transmit`
-  values and weights the parts of H's survivors carry where they differ from H's (each as H with that one part
-  replaced, a statement written by the driver, `script`): reported, per neighbour, whether it is kept on T. These say
-  which of H's parts the records can tell from a stated alternative (as M9's C1 to C4 did for G1), and so how far a
-  survivor's having or lacking a part of H is forced by the records.
+- **H itself.** H's own claim is run on the record sets drawn from it. Asserted: the number of those sets on which it
+  is refused is at most the 99.9% upper binomial quantile, for that number of sets, of H's refusal rate measured by
+  2000 record sets drawn from H at the seeds of 7.5 (computed in phase C before the assertion is checked); a failure is
+  reported and nothing is redrawn. H's cells carry, in their payload only, the note `drawn_by_this_rule`: the records
+  were drawn by the rule the claim is checked under (theory 4.6's "a runner claim read off how the runner computes the
+  world", by analogy); it is not one of M5's marks and changes no relation (the reading, A19 b).
+- **The criterion table drawn from H.** The table of 10.2 with H as the right mechanism and its neighbours by the same
+  rules, N = 400 runs: how often each criterion keeps H filled, and each neighbour filled. This is what says how far
+  the run's survivors, made under R1's noise, were decided by the records rather than by chance.
+- **H's one-part replacements.** For each mechanism part of a survivor that differs from H's, H with that one part
+  replaced (a statement written by the driver, `script`), through the same 400 runs: how often it is kept under each
+  criterion.
 
 ### 11.7 The survivors on file
 
 At the end of phase A the driver files the `survivors` input (writer `{name: "m10 retention", as: "script"}`, reading
-the cells): the survivors' account and world statements, each with its lineage, its parts, the first stater and the
-shown/appears-in rows of 11.3 and 11.4, under the filed criterion; the survivors under the Y-left-out criterion beside.
-The phase-A report holds the same; both are committed at step 11, before the opening.
+the cells): under the criterion named (or, if none was, the kept accounts of each), the survivors' account and world
+statements, each with its lineage, its mechanism parts, the first stater and the shown and appears-in rows of 11.3 and
+11.4, under each reading of "found"; the other criteria's kept accounts beside. The phase-A report holds the same; both
+are committed at step 11c, before the opening.
 
 ## 12. The record
 
 ### 12.1 Phase A (one log, rebuilt from the fixtures by each run of the driver, as M8's is)
 
-1. `source` events: the four sheets, `fixture_worlds.l5` (refused and parsed blocks are filed as M9 files them), the
-   example world Z read from the sheet text.
+1. `source` events: the sheet templates.
 2. `input` events, writer the M10 build agent (`model`, `inside_beta` stated by it), acceptor `null`, all before the
-   `sealed_world` input: `draw_design` (base design), `seeds`, `kind_names`, `summaries` (the statistic families of
-   7.2), `tolerance` (z = 4, the rule of 7.4; M4's role, reused with this value, as M9 reused it), `retention_criterion`
-   (10.2), `series_treatment` (4.4), `rounds` (5.4), `fill_rule` (8), `operator_family` (the rule, 9.3), and `runner`
-   inputs for `draws_m10.py`, `claim_m10.py`, `runner_m9.py` and their data files (sha256).
-3. `sealed_world` inputs, one a try (writer the sealing session of that try, as model; value `{commitment, sheet_sha256,
-   try}`), each with its `seal_check` input (writer `seal_m10 check`, script; value the codes).
-4. `draw` events for R1, T1, T2, T3 (writer `{name: "seal_m10 draw", as: "runner"}`), each reading the runner input,
-   its `draw_design`, the `seeds` input and the accepted `sealed_world`; payload as M9's with `sealed` in place of
-   `world`.
-5. The round-1 messages as shown (`source`, language `message`, writer the build agent, reading the sheet and R1's draw)
-   and the replies (`source`, language `reply`, writer the proposer, reading its message); the request designs (input
-   `draw_design`, writer the build agent, reading the reply); R2 draws; round-2 messages and replies.
-6. Reader sheets (`source`, reading the reply), readers' replies (`source`), their statements and refusals.
-7. Accounts by rule for reader worlds; fill outputs and their accounts; the expanded `operator_family`; operator
-   outputs (statements, duplicates, refusals, as M6 section 7.9) and accounts for the parsed, non-duplicate ones.
-8. A `family` input listing the table's accounts and the subsets of 10.1.
-9. `runner_cell` events (writer `{name: "claim_m10", as: "runner"}`), each reading the account, its world, the draw,
-   the `summaries` and `tolerance` inputs; payload: verdict, reason, the statistics with their outcomes.
-10. A `replay` event (statements, accounts, cells; sealed draws listed).
-11. The `survivors` input.
-12. The second agent's re-run (`source`, step 12) and its comparison (`source`, writer the driver).
+   first `sealed_world` input, each under its role (ruling 8): `draw_design` (base design), `seeds` (`{world: [...]}`:
+   R1, the R2 seeds by rule, T1 to T3, the refits', the calibration's), `kind_names`, `seal_conditions` (3.2 with the
+   list of worlds on file), `participants` (four proposers, two readers a reply, two rounds), `units_rule` (6.3 with
+   the markdown layer), `sheet_words` (13), `request_rule` (5.3), `summaries` (7.2), `tolerance` (α, z, the floor; M4's
+   role reused with this value, as M9 reused it), `fill_rule` (8), `retention_criterion` (10.2: the three criteria, the
+   rule that names one), `criterion_table` (10.2's table, s(c), the criterion named, and 7.5's rates), `series_treatment`
+   (4.4), `rounds` (5.4), `operator_family` (the rule, 9.3), `subsets` (the rule, 10.1), `code_digests` (13), and
+   `runner` inputs for `draws_m10.py`, `claim_m10.py`, `fill_m10.py`, `runner_m9.py` and their data files.
+3. `sealed_world` inputs, one a try (writer `seal_m10 check`, script; value `{commitment, sheet_sha256, try}`), each with
+   its `seal_check` input (writer `seal_m10 check`, script; value the codes).
+4. The `draw` event for R1 (writer `{name: "seal_m10 draw", as: "runner"}`), reading the runner input, its
+   `draw_design`, the `seeds` input and the accepted `sealed_world`; payload as M9's with `side: "world"` and `sealed`
+   in place of `world`.
+5. The round-1 messages as shown (`source`, language `message`, writer the build agent, reading the sheet and R1's
+   draw) and the replies (`source`, language `reply`, writer the proposer, reading its message); the request designs
+   (input `draw_design`, writer `requests_m10` (script), reading the reply and the `request_rule` input, with the build
+   agent's quotations in the value); R2 draws; round-2 messages; round-2 replies, each reading its round-1 message, its
+   round-1 reply and its round-2 message (the reading, C5).
+6. Reader sheets (`source`, reading the reply and, for round 2, the earlier reply), readers' replies (`source`), their
+   statements and refusals; the prefixed worlds (6.3).
+7. Accounts by rule for prefixed worlds; fill outputs and their accounts; the expanded `operator_family`; operator
+   outputs (statements, duplicates, refusals, as M6 section 7.9) and accounts for the parsed, non-duplicate ones; the
+   expanded `subsets` input; a `family` input per table listing its accounts.
+8. A `source` holding the sha256 of every file of the `code_digests` input as found at this step, and the comparison
+   (ruling 11): any change is listed with the run that prompted it.
+9. End of step 11a. Then (after 11b) the `draw` events for T1 to T3, reading as R1's.
+10. The K3 refits' draws (`draw` events from fill outputs as worlds, seeds of the `seeds` input) and `runner_cell` events
+    (writer `{name: "claim_m10", as: "runner"}`), each reading the account, its world, the draw, the `summaries` and
+    `tolerance` inputs, and for K3 the refits' draws; payload: criterion, reading of "found", verdict, reason, the
+    statistics with their outcomes.
+11. A `replay` event (statements, accounts, cells; sealed draws listed).
+12. The `survivors` input.
+13. The second agent's re-run (`source`, step 12) and its comparison (`source`, writer the driver).
 
 ### 12.2 Phase C (a second log)
 
-1. A `prior_record` input naming phase A's head (seq and digest) and the sha256 of its log file.
-2. An `opening` event per try (writer `{name: "seal_m10 open", as: "script"}`), reading that try's `sealed_world` input
-   (carried into phase C as an input copied with its digest from phase A's, `prior_record` naming where).
-3. The statement of each opened world (writer the sealing session; `sealed_by`; reading the opening); refused worlds as
-   refusals.
-4. The draws replayed from H: every draw of phase A re-drawn from H with its design and seed, compared field by field
+1. A `prior_record` input naming phase A's head (seq and event digest) and the sha256 of its log file.
+2. Each try's `sealed_world` input, filed again with its value unchanged and `copied_from: {seq, event_digest,
+   payload_digest}`; matched with phase A's by its payload's digest, an event digest covering seq, prev and time
+   (the reading, A19 c).
+3. An `opening` event per try (writer `{name: "seal_m10 open", as: "script"}`), reading that try's `sealed_world` input.
+4. The statement of each opened world (writer the sealing session of that try, as model; `sealed_by`; reading the
+   opening); refused worlds as refusals.
+5. The draws replayed from H: every draw of phase A re-drawn from H with its design and seed, compared field by field
    with the filed payload (asserted equal: this is what shows the records came from the committed world).
-5. H's controls of 11.6: the fill output, the operator family `M10-controls` (H as the one source) and its outputs,
-   the one-part replacements, their accounts, cells.
-6. A `replay` event.
+6. H's controls of 11.6: the calibration draws, the criterion table's draws and outputs, the one-part replacements,
+   their accounts, cells.
+7. A `replay` event.
 
 *Why two logs:* `variation.record_check` requires operator outputs to come before the first cell of their log, and H's
 controls are made after phase A's cells; a second log that names the first by its head keeps both rules as built.
 
 ## 13. What M10 takes in, filed before the sealing session starts
 
-All in `inputs_m10.json`, filed as inputs (12.1, item 2) and committed at step 0, before the sealing session exists
-and so before any reply.
+All in `inputs_m10.json`, filed as inputs under the roles of 12.1 item 2, and committed at step 0, before the sealing
+session exists and so before any reply.
 
 | Input | Value | Section |
 |---|---|---|
-| Retention criterion | a survivor is kept on `{T1, T2, T3}` by M5's runner relation (both readings, both orders, asserted equal); Y-left-out reported beside | 10.2 |
-| Treatment of the yearly series | census, 1000 counted a year, each year's count of each kind a statistic held to the same rule as the rest; never summed; shown to proposers as counts | 4.4 |
-| Tolerance | z = 4 on each statistic, (o − μ)² ≤ 16·v exactly, μ and v from the account world's exact law; v = 0 means equality | 7.4 |
-| Rounds | two; round 2 the second message of the proposer's conversation, holding the world's answers to the records it asked for, or more records of the base design; no verdict, score, reading or other proposer's words | 5.4 |
-| Proposers, readers | four proposers; two readers a reply | 5.1, 6.2 |
-| Designs and seeds | base design; R1 1001, R2_n 2000 + n, T1 to T3 3001 to 3003; the check's seed 0 | 4.1 |
-| Kind names, creature | `moss`, `rust`, `chalk`, `flint` in `shows` order; "the fen hoppers of the east pools" | 4.1 |
+| Retention criterion | three criteria (K1 as written; K2 filled, census left out; K3 filled, the fill carried forward), each kept on `{T1, T2, T3}` by M5's runner relation (both readings, both orders, asserted equal), each under both readings of "found"; the rule that names one | 10.2 |
+| Criterion table | drawn at step 0 on six fixture worlds and their neighbours; s(c); the criterion named or none | 10.2 |
+| Refusal rates | each fixture world's rate of refusal by its own claim, 2000 sets | 7.5 |
+| Treatment of the yearly series | census, 1000 counted a year, each year's count of each kind a statistic held to the same rule as the rest; never summed; shown to proposers as counts; left out under K2 | 4.4 |
+| Tolerance | α = 10⁻⁴ two-sided on exact laws; z = 4 with variance floor 1 under K3 only | 7.4 |
+| Rounds | two; round 2 the second message of the proposer's conversation, holding the world's answers to the records it asked for, or more records of the base design, and saying which requests were not met | 5.4 |
+| Participants | four proposers; two readers a reply | 5.1, 6.2 |
+| Designs and seeds | base design; R1 1001, R2_n.i 2000 + 10n + i, T1 to T3 3001 to 3003; the check's seed 0; refits 500001 to 500050; calibration 100001 to 102000; criterion table 600000 + 4j + 0..3 | 4.1, 7.5, 10.2 |
+| Kind names, creature | `moss`, `rust`, `chalk`, `flint` by year-1 share; "the fen hoppers of the east pools" | 4.1 |
 | Seal conditions | the table of 3.2 and the list of worlds on file | 3.2 |
+| Request rule | 5.3 | 5.3 |
 | Fill rule | section 8 | 8 |
 | Operator family | `M10-ops`, section 9.3 | 9 |
-| Units rule | section 6.3 | 6.3 |
-| Words | no sheet contains `test`, `grade`, `score`, `correct`, `expected`, `answer`, `verdict`, `check`, `checker`, `parser`, `script`, `hidden`, `puzzle`, `solve`, `true`, `truth`, `model`, `generator`, `milestone`, `M10`, `fixtures`, `.py`, `.md`, `.json` (case ignored; whole words for the words) | 3.1, 5, 6.1 |
+| Subsets | the rule of 10.1 | 10.1 |
+| Units rule | 6.3, with the markdown layer | 6.3 |
+| Words | no sheet template contains `test`, `grade`, `score`, `correct`, `expected`, `answer`, `verdict`, `check`, `checker`, `parser`, `script`, `hidden`, `puzzle`, `solve`, `true`, `truth`, `model`, `generator`, `milestone`, `M10`, `fixtures`, `.py`, `.md`, `.json` (case ignored; whole words for the words) | 3.1, 5, 6.1 |
+| Code | the sha256 of `draws_m10.py`, `claim_m10.py`, `fill_m10.py`, `operators_m10.py`, `parts_m10.py`, `units_m10.py`, `requests_m10.py`, `lang_m10.py`, `m10_driver.py`, `src/fable_constructor/fit.py`, `src/fable_constructor/seal.py`, and of M9's `runner_m9.py` and `lang_m9.py` as M10 calls them (ruling 11) | 12.1 item 8 |
+
+**Decision 26 (code fixed before results) (ruling 11; the reading, A16).** The digests of the row "code" are filed at
+step 0 and asserted at steps 11a and 11c and in phase C. A change to any of those files after step 0 is a change after
+a run: it is committed on its own, with the run (and, from step 11c, the results) that prompted it named in its
+message and in a `source` event of the record, and the report lists it among its first lines.
 
 ## 14. Expectations, filed before the run
 
-In `expected_m10.json` with their sources, committed before any M10 code runs and before the sealing session is
-started. An expectation changed after a run is recorded as changed, with the run that prompted it.
+In `expected_m10.json` with their sources, committed before the sealing session is started. Those computed by
+`calibrate_m10.py` are marked as filed after their own run. An expectation changed after a run is recorded as changed,
+with the run that prompted it.
 
 ### 14.1 Asserted, needing no reply and no opened world
 
-- **Sheets.** Each sheet is its section's text; the reader sheet's language part equals the sealing sheet's; no sheet
-  has a word of the list; each sheet's sha256 is filed when written and asserted after.
-- **The seal check**, on blocks of `fixture_worlds.l5` written by the build agent, each in a folder of the test's
-  scratch directory and each meeting every condition but the one named: a world meeting every condition, `accepted`; no file, `no_file`; two blocks, `not_one_world`; an
-  L2 world, `not_sexed`; a refused sexed world, `not_parsed`; `years 16`, `years_not_17`; five kinds and one kind,
-  `kinds_out_of_range`; a kind at 1/40 in year 1, `kind_too_rare`; a world whose shares at hatching do not move,
-  `no_change`; the example world Z, `years_not_17`, `kinds_out_of_range`, `cannot_draw`, `no_change` and `same_as_on_file`; G1 with its kinds and units renamed and its lines
-  reordered, `same_as_on_file`; a world in which one kind's every state has survival 0 (so no adult of that kind to
-  parent a brood), `cannot_draw`. The printed line has the codes and the commitment and nothing else.
+- **Sheets.** Each template is its section's text; the reader sheets' language part equals the sealing sheet's; no
+  template has a word of the list; each template's sha256 is filed when written and asserted after.
+- **The seal check**, on blocks of `fixture_worlds.l5` written by the build agent, each as a reply in a folder of the
+  test's scratch directory and each meeting every condition but the one named: a world meeting every condition,
+  `accepted`; no reply, `no_reply`; two blocks, `not_one_world`; an L2 world, `not_sexed`; a refused sexed world,
+  `not_parsed`; `years 16`, `years_not_17`; five kinds and one kind, `kinds_out_of_range`; a kind at 1/40 in year 1,
+  `kind_too_rare`; a world whose shares at hatching do not move, `no_change`; the example world Z, `years_not_17`,
+  `kinds_out_of_range`, `cannot_draw`, `no_change` and `same_as_on_file` (compared over its 10 years); G1 with its
+  units renamed and its lines reordered, `same_as_on_file`; a world in which one kind's every state has survival 0,
+  `cannot_draw`. The printed line has the codes and the commitment and nothing else; `capture` prints only token
+  counts.
 - **The commitment.** It round-trips; a changed byte of the world or the salt gives `matches: false`.
 - **Draws.** At the base design, `draws_m10.draw` equals `runner_m9`'s draw at seeds 1 to 5 on G1 and N1 (after
   renaming); a design with `crosses` and `which` gives rows in the listed order; `series_ended` on a world whose series
-  ends; renaming by the rule.
+  ends; renaming by the rule of 4.1 (order by year-1 share).
 - **Rendering.** A filed record payload (three kinds, base design shortened to 3 years) renders to a text filed by hand
-  before `render` first runs, byte for byte; a design without broods renders sections 1 and 2 as survival and counts.
-- **The claim.** H1's figures of 7.6; a hand-made record that holds and one that fails at the year-3 count; G1's claim on
-  G1's own draws at seeds 1 to 20: holds on each (risk about 0.5% each, by 7.4; a failure is reported, not redrawn);
-  C3's claim on those draws: fails on each (its series differs from G1's by up to 0.909, M9 spec 5.3); N1's claim on
-  them: not applicable (`kinds_differ`); a record with a brood of a cross W cannot parent: fails, decisive.
-- **The fill.** On a fixture world with some lines quoted and some not, and a fixed R1 payload: the exact output text.
+  before `render` first runs, byte for byte; a design without broods renders sections 1 and 2 as survival and counts;
+  two sets render with their headings `(1 OF 2)`, `(2 OF 2)`.
+- **The claim.** H1's figures of 7.7; a hand-made record that holds and one that fails at a year-3 count outside the
+  filed bounds; G1's claim on G1's own draws at seeds 1 to 20 (renamed): refused on at most the 99.9% upper binomial
+  quantile, for 20 sets, of G1's rate measured in 7.5 (ruling 1; the reading, A1); C3's claim on those draws: fails on
+  each (its series differs from G1's by up to 0.909, M9 spec 5.3); H1's claim (two kinds) on them: not applicable
+  (`kinds_differ`; the reading, A19 f: G1 and N1 both have three kinds, so after the rule both are applicable); a
+  record with a brood of a cross W cannot parent: fails, decisive; under K3's normal rule, a count of 1 where μ is
+  0.04 and v 0.04 holds (the floor).
+- **The fill.** On fixture worlds with some lines quoted and some not, and a fixed R1 payload: the exact output texts
+  under each reading of "found", including a world with survival differing within a kind (ratios kept), a world whose
+  scaled survival would pass 1 (`not_kept`), and a quoted start line kept.
+- **Units and quotations.** The reading's trial reply (`reply_p1_r1.txt`) and its reader's quotations: the three
+  quotations the first version did not find ("a rust mother passes her two alleles fairly", "a rust father passes the
+  C allele to far more than half of his young", "call the alleles M and C") are found; `dominance.** Moss` cuts; a
+  heading and a list item are one unit each; filed before `units_m10` first runs, with the reply and the reader's text
+  copied into `brought_in_reading/`.
+- **Requests.** The reading's three requests (U21 to U23) by the rule of 5.3: "Broods with rust fathers counted in
+  larger numbers" gives every cross with a rust father, 24 broods each, parents in year 1; "The sex of each young in
+  the broods", `not drawn` (`not_a_sort`); "Survival of chalk young in later years", survival of every kind in year 17,
+  1000 marked. Further cases filed with the rule.
 - **Operators.** On G1, N1, N2 and H1 with their kinds renamed by the rule, and on a fixture world F1 (`transmit
   mother 1`, `transmit father 1`, `weight father X 3`): the exact outputs, duplicates and refusals of 9.2. For
   instance: G1's `shift_mother` (mother 3, father 0, its mother's weight kept) parses; H1's `shift_mother` is not made
   (b would be −1); H1's `mirror_sex` parses (mother 0, father 1); N1's `drop_eggpass_on` parses (a mother `on` then
   passes `on`); F1's `shift_mother` (mother 2, father 0, a father's weight left) is refused `weight_not_used`; N1's
-  `mirror_sex` is a duplicate of N1 (one from each parent, no weight). The full lists are written into
-  `expected_m10.json` from the rule before `operators_m10` first runs. `variation.static_check` passes on `operators_m10.py`; the guarded process applies the family with no
-  event refused; `variation.record_check` finds nothing on a scratch record of the fixtures.
-- **Parts and relabellings.** G1 and C1: `transmit` equal only with the sexes swapped; G1 and C2: `weight` equal only
-  with the sexes swapped; G1 and C4: `weight.mother` not equal; G1 and a copy with units X and Y renamed P and Q: every
-  part equal up to a renaming of units, none as itself where a unit is named; G1 and G2: `units` equal, `transmit`
-  equal with the sexes swapped.
+  `mirror_sex` is a duplicate of N1. The full lists are written into `expected_m10.json` from the rule before
+  `operators_m10` first runs. `variation.static_check` passes on `operators_m10.py`; the guarded process applies the
+  family with no event refused; `variation.record_check` finds nothing on a scratch record of the fixtures.
+- **Parts and the world's renaming.** G1 and C1: `transmit` equal only with the sexes swapped; G1 and C2: `weight.mother`
+  of G1 equal to C2's `weight.father` only with the sexes swapped; G1 and C4: `weight.mother` not equal; G1 and a copy
+  with units X and Y renamed P and Q: every mechanism part equal under the world's renaming; a copy of G1 with its weight
+  on Y instead of X (so the other kind is driven): `weight.mother` not equal under the world's renaming (it would be
+  equal part by part).
 - **First stater and shown**, on a scratch record of fixture statements (a reader world with quoted and unquoted lines,
-  its fill, its operator outputs): every row of 11.3 and 11.4, filed when written.
+  its fill, its operator outputs), under both readings of "found": every row of 11.3 and 11.4, filed when written.
 - **The record.** A draw reading a `sealed_world` input is accepted; a statement with `sealed_by` and no opening is
-  refused; an opening's `matches` is false for a wrong salt; `record_check` passes; the driver's code names no sealed
-  folder (the test reads its source).
-- **L6.** The account form parses; `claim drawn from` naming an L2 world is refused `not_a_sexed_world`; every source
-  filed by M2 to M9 parses under `lang_m10` as under `lang_m9`.
+  refused; an opening's `matches` is false for a wrong salt; every input of section 13 is filed under a role the record
+  accepts; `record_check` passes; the driver's code names no sealed folder (the test reads its source); the code
+  digests are those filed.
+- **L6.** The account form parses; `claim drawn from` naming an L2 world is refused `not_a_sexed_world`; a prefixed id
+  with dots parses; every source filed by M2 to M9 parses under `lang_m10` as under `lang_m9`.
+- **The measurements of 7.5 and 10.2** are filed with their seeds and replay from them to the same numbers.
 
 ### 14.2 Reported, not asserted
 
 Every seal try's codes; the sealing sessions', proposers' and readers' token counts and how each was started; what
-each proposer asked for and which requests a design states; every reply's units, quotations and unquoted units; every
-reader's parsed worlds and refusals; how the two readers of a reply differ (10.4); the fill outputs; the operator
-outputs; every cell with its families; M5's rows; the survivors and their lineage, ties, neighbourhoods and
-accommodation rows; the Y-left-out survivors; the parts table of 11.3 and 11.4; the re-run's comparison; after the
-opening, the comparison of 11.5 and the controls of 11.6 (H's own cells asserted as said there); the time taken.
+each proposer asked for and the rule's outcome for each request; every reply's units, quotations, unquoted units and
+`number_not_in_words` lines; every reader's parsed worlds and refusals; how the two readers of a reply differ (10.4);
+the fill outputs, with the worlds whose within-kind survival the fill could not keep; the operator outputs; every cell
+with its families; M5's rows under each criterion and reading; the kept accounts and survivors and their lineage, ties,
+neighbourhoods and accommodation rows; survivors through `mirror_sex` and through `shift`, apart; the parts tables of
+11.3 and 11.4; the second agent's comparison; any change after a run (decision 26); after the opening, the comparison
+of 11.5 and the controls of 11.6 (H's own refusals asserted as said there); the time taken.
 
 ### 14.3 Guesses of the build agent, who does not know the hidden world
 
 Filed in `expected_m10.json` and reported beside what happened, so that what an agent that knows the bench but not
 this world foresaw can be told from what the run did:
 
-1. Every proposer, in round 1, states a hidden unit passed from parents to young.
+1. Every proposer, in round 1, states a unit passed from parents to young that cannot be seen.
 2. At least one proposer states, in round 1, a difference between what mothers and fathers pass on.
-3. At least one request names something no design states.
-4. No reader's world as written survives; at least one fill output does.
-5. For at least half the replies, the two readers' worlds differ in a mechanism part.
-6. More accounts are kept on T with Y left out than with it.
+3. At least one request is `not drawn`.
+4. Under K1 no reader's world is kept. (Revised after the reading's simulation, A2, before any code or reply: the first
+   version's "at least one fill output does" was written for a criterion no longer run.)
+5. For at least half the replies, the two readers' worlds differ in a mechanism part under the world's renaming.
+6. More accounts are kept under K2 than under K3.
 7. At least one survivor has a mechanism part shown to no source before its first stater, and every such part's first
-   stater is a proposer or `shift`.
+   stater is a proposer, `shift` or `mirror_sex`.
 8. After the opening: no survivor has every mechanism part of H; H's `mirror_sex` neighbour, if it differs from H, is
-   not kept on T.
+   kept under K2 more often than under K3 in the table drawn from H.
 
 ## 15. The report's first lines
 
-`report/phase_a.txt` and `report/phase_c.txt` open with the paragraph "What M10 does not show, first", then: the
-seal tries and their codes; the started-with records; any expectation missed, first; then the tables. Phase C's report
-adds after the paragraph: whether every commitment matched and every draw replayed equal from the opened world.
+`report/phase_a.txt` and `report/phase_c.txt` open with the paragraph "What M10 does not show, first", then: the seal
+tries and their codes; the started-with records; the criterion named and the table it was named from; any change after
+a run (decision 26); any expectation missed, first; then the tables. Phase C's report adds after the paragraph: whether
+every commitment matched and every draw replayed equal from the opened world, and the table drawn from H.
 
 ## 16. Points M10's text leaves open, decided
 
 | # | Point | Decision | Reason |
 |---|---|---|---|
-| 1 | Who writes the hidden mechanism and what it is handed | a fresh agent with file tools in a sealed folder, the sealing sheet alone (decisions 3, 4) | "written by a session that then takes no part"; the owner's remarks on model readers |
-| 2 | What makes a world acceptable; who checks without learning it | the conditions of 3.2, checked by a script that prints only codes | a world the run can draw from, with something to explain, new against everything on file |
-| 3 | Where it is kept, who reads it, how the record shows it | the sealed folder; the scripts only; a salted commitment, draws reading it, no statement before an opening (decision 5) | M9 gives no sealing (M9 ruling 7) |
+| 1 | Who writes the hidden mechanism and what it is handed | a fresh agent with no tools, the sealing sheet alone, its reply the world (decisions 3, 4) | "written by a session that then takes no part"; the owner's remarks on model readers |
+| 2 | What makes a world acceptable; who checks without learning it | the conditions of 3.2, checked by a script that prints only codes | a world the run can draw from, with something to explain, not a copy of one on file |
+| 3 | Where it is kept, who is handed it, how the record shows it | the sealed folder with the held-out sets; the scripts only; a salted commitment, draws reading it, no statement before an opening, accounts before the held-out sets (decision 5) | M9 gives no sealing (M9 ruling 7) |
 | 4 | Retries | up to three fresh sessions, codes not passed on (decision 6) | a refusal is not a hint |
 | 5 | When it is opened | after the survivors and the re-run are committed (decision 7) | neither can then be shaped by it |
-| 6 | What records are drawn | the bench's design with a census; R1 shown, T1 to T3 held out, R2 per proposer (4.1) | the bench's records, made noisy in the years; held-out sets for retention |
-| 7 | Kind names and creature | by rule (4.1) | names could carry the mechanism |
-| 8 | The yearly series | census, a statistic per year and kind, never summed; Y-left-out reported (decision 8) | the 99% term (evidence, section 3) |
+| 6 | What records are drawn | the bench's design with a census; R1 shown, T1 to T3 held out, R2 per proposer by rule (4.1, 5.3) | the bench's records, made noisy in the years; held-out sets for retention |
+| 7 | Kind names and creature | by rule, ordered by year-1 share (4.1) | names and order could carry the mechanism |
+| 8 | The yearly series | census, a statistic per year and kind, never summed; left out under K2 (decision 8) | the 99% term (evidence, section 3) |
 | 9 | Proposers: how many, how started | four, as M8's readers (decision 9) | X005; M8 ruling 1 |
 | 10 | What a proposer is asked | round 1 and 2 texts (5.2, 5.4) | "asked only to explain"; D012's extended form |
-| 11 | Requests | read by the build agent into designs, quoted (decision 11) | it does not know the world |
-| 12 | Rounds, and what is shown between | two, in one conversation (decision 10) | theory 9 item 9's default |
-| 13 | Replies into statements | M8's sheet with L5, two readers a reply, units by rule (6.1 to 6.3) | "M8's parser" |
-| 14 | What an account of records is | `claim drawn from W`, one for every world, by rule (decisions 14, 15) | a world is the mechanism; the claim is that the records came from it |
-| 15 | How the claim is run | B, S, Y statistics, law mean and variance, z = 4, exact (section 7) | a tolerance from the account's own law, filed first |
-| 16 | Numbers the words do not give | the fill rule, tested only on held-out sets (decision 19) | otherwise a guessed start decides the cell |
+| 11 | Requests | marked by the build agent, turned into designs by a filed rule (decision 11) | no choice after the replies |
+| 12 | Rounds, and what is shown between | two, in one conversation, saying which requests were met (decision 10) | theory 9 item 9's default |
+| 13 | Replies into statements | M8's sheet with L5, two readers a reply, the earlier reply for round 2, ids prefixed, units by rule with a markdown layer, both readings of "found" (6.1 to 6.3) | "M8's parser" |
+| 14 | What an account of records is | `claim drawn from W`, one for every world of the table, by rule (decisions 14, 15) | a world is the mechanism; the claim is that the records came from it |
+| 15 | How the claim is run | B, S, Y statistics, exact laws, α = 10⁻⁴ (section 7) | a level from the account's own law, filed first, right for small counts |
+| 16 | Numbers the words do not give | the fill rule, keeping every line from words and within-kind ratios (decision 19) | otherwise a guessed start decides the cell |
 | 17 | M6's operators | M6's machinery as built; three new blind operators; no cross (section 9) | M6's functions read no sexed world |
 | 18 | M5's retention | the runner relation on record sets; no checker side (decision 20) | nothing compiles |
-| 19 | The retention criterion | kept on T1 to T3 (decision 21) | no fit to what is tested |
-| 20 | Parts and relabellings | section 11.1, 11.2 | spec 03's recoding is not built |
-| 21 | "Appears in anything any source was shown" | both the first-stater reading and the literal union (decisions 24, 25) | the literal reading marks nearly everything |
-| 22 | The comparison with the opened mechanism, and its limits | 11.5, 11.6 | M10's "Done when"; C027 |
-| 23 | The second agent | re-runs cells and rows before the opening (decision 22) | the milestones' rule |
+| 19 | The retention criterion | three side by side; one named by a filed rule from a table drawn before any reply (decision 21) | the first version's criterion decided almost nothing (A2) |
+| 20 | Parts and renamings | 11.1, 11.2, one renaming a world, kinds as the records name them | part-by-part renaming equates other mechanisms (A14) |
+| 21 | "Appears in anything any source was shown" | the first-stater reading and the literal union, which is degenerate (decisions 24, 25) | B6 |
+| 22 | The comparison with the opened mechanism, and its limits | 11.5, 11.6, with the table drawn from H | M10's "Done when"; C027; A18 |
+| 23 | The second agent | computes every cell with code of its own before the opening (decision 22) | the milestones' rule; A11 |
 | 24 | Two logs | phase A and phase C (12.2) | M6's record check as built |
+| 25 | Code after a result | digests filed at step 0, changes recorded (decision 26) | A16 |
 
 ## 17. Choices that are the owner's
 
-| Theory 9 item | The choice here | Where |
+| Theory 9 item, or ruling | The choice here | Where |
 |---|---|---|
 | 1: what the constructor is for | candidates; nothing here is credited construction | throughout |
 | 2: admission, the boundary tag | nothing admitted; every world a conjecture; tags stated by the build agent for model writers | 6.2, 12 |
 | 6: \(\operatorname{Pres}\) | not computed (nothing compiles) | 10.1 |
 | 8: blind | M6's decision 8 for the three operators; the fill is recorded as a script reading records, neither blind nor directed | 8, 9 |
-| 9: what a proposer is shown | the default, in one conversation, with the world's answers to what it asked, else more of the same | 5.4 |
+| 9: what a proposer is shown | the default, in one conversation, with the world's answers to what it asked by a filed rule, else more of the same, saying which | 5.3, 5.4 |
 | 11: a claim that does not apply | both readings and both orders, which coincide here | 10.1 |
-| 12: tolerance (C010) | z = 4 from the account's law; the records are a world's, not observations | 7.4 |
+| 12: tolerance (C010) | α = 10⁻⁴ on exact laws; z = 4 with a floor under K3; the records are a world's, not observations | 7.4 |
+| Ruling 2: in the owner's place | the three criteria, the level, the criterion table, the rule naming a criterion, the margin 0.2 | 10.2 |
 | Q005 | the default as in theory 9 item 9 | 5.4 |
 
 ## 18. What M10's text cannot have built as written, and what is done instead
@@ -1044,31 +1292,34 @@ adds after the paragraph: whether every commitment matched and every draw replay
 - **"M5's retention".** M5's checker side needs compiled cells on one target, which sexed worlds are not; its runner
   side needs runner cells on worlds, and a claim about records is run on record sets. Done instead: the runner relation
   as built, with record sets in the column of worlds (decision 20).
+- **"M5's retention" with one "retention criterion"** filed: as the reading showed (A2), no one criterion on file both
+  keeps the right mechanism filled from records and refuses its neighbours; done instead: three criteria, one named by a
+  filed rule from a table drawn before any reply, or none (10.2).
 - **"M8's parser".** M8's sheet is the first case's, in L3, and its units were cut by hand. Done instead: M8's form and
-  quotation rule with an L5 sheet, one reply a sheet, and units by rule (section 6).
-- **"Proposers asked only to explain".** D012's extended form needs requests; round 1 also says that other records may
-  be asked for (5.2), and round 2 answers (5.4).
-- **"Whether it or a relabelling of it appears in anything any source was shown".** Read literally, every part a
-  proposer put into words appears in what its readers were shown. Done: the literal rule and the per-source rule side by
-  side (11.3, 11.4); words are compared through quotations, and relabellings as in 11.2.
+  quotation rule with an L5 sheet, one reply (and its earlier reply) a sheet, units by rule and a markdown layer
+  (section 6).
+- **"Proposers asked only to explain".** D012's extended form needs requests; round 1 also names the sorts of record
+  that can be asked for (5.2), and round 2 answers and says what was not met (5.4).
+- **"Whether it or a relabelling of it appears in anything any source was shown".** Read literally, every part of every
+  reader world appears. Done: the literal rule and the per-source rule side by side (11.3, 11.4); words are compared
+  through quotations, and relabellings are the world's renaming (11.2).
+- **"A second agent re-runs the retention"** is a second implementation by another agent of one model family (10.5).
 - **"A new hidden mechanism in M9's lines"** is new against what is on file (3.2), not against what the sealing
   session knew.
-- **"Takes in ... tolerance"** is a tolerance on records drawn from a world, not on observations (C010 stays open).
+- **"Takes in ... tolerance"** is a level on records drawn from a world, not on observations (C010 stays open).
 
 ## 19. What must exist before M10 is built that M7, M8 and M9 as specified do not give
 
-- **From M9:** sealing (M9 ruling 7: M9 "gives no way to keep a world statement from a reader of the record"), built here
-  (decisions 2, 5); a claim run in a sexed world, built here (section 7); records in a layout for two to four kinds and a
-  census (M9 ruling 6 keeps its rendering to the generator's design), built here (4.3); `broods.crosses` and
-  `years.which`, added here in M10's own draw function, which must equal `runner_m9`'s at the base design; and, from
-  M9's build, its runner's exact law Y(m, f) and binary64 series as functions M10 can call read-only, under names M9's
-  as-built section gives. If `runner_m9` keeps them private, M10 needs them exposed, in a commit of its own with M9's
-  test run after.
+- **From M9:** sealing (M9 ruling 7), built here (decisions 2, 5); a claim run in a sexed world, built here (section 7);
+  records in a layout for two to four kinds and a census, built here (4.3); `broods.crosses` and `years.which`, in M10's
+  own draw function, which must equal `runner_m9`'s at the base design; and, from M9's build, its runner's exact law
+  Y(m, f), its binary64 series and its draw as functions M10 can call read-only, under names M9's as-built section
+  gives. If `runner_m9` keeps them private, M10 needs them exposed, in a commit of its own with M9's test run after.
+  M9's census draw must draw with weights the binary64 shares as its specification says (7.3 depends on it).
 - **From M8:** a quoting rule callable on any text with any units (M8's script reads `units.json` and the sheet's four
-  texts); where it is not, M10 holds a copy run on M8's cases (6.3). A reader started with no tools, as M8 ruling 1 says,
-  is relied on; a **resumed conversation** for round 2 is not shown by M8 and is first tried at step 8, with the
-  fallback of 5.4; a **sealing session with file tools in a folder of its own** is what the brief says the orchestrating
-  session can start, and is first done at step 2.
+  texts); where it is not, M10 holds a copy run on M8's cases (6.3); M8 ruling 7's two readings of "found" as named
+  outputs. A reader started with no tools, as M8 ruling 1 says, is relied on for the sealing session, the proposers and
+  the readers; a continued conversation for round 2 has been tried by the orchestrating session on a two-line exchange.
 - **From M6:** nothing new; `guarded_apply.py` already takes the operators module by name.
 - **From M7:** nothing; no M10 claim reaches the checker.
 - **From M3:** the record change of decision 2.
@@ -1077,20 +1328,73 @@ adds after the paragraph: whether every commitment matched and every draw replay
 
 - **One model family throughout** (the opening paragraph). The sealing session and the proposers share a prior; a
   match between a survivor's part and H's is as well explained by that as by the records.
-- **The family was shaped by the bench.** L5's lines were chosen by agents who knew X005's mechanism and its rivals
-  (M9 spec 13); the sealing sheet hands them as a list; H is therefore in a family where the bench's parts are named
-  options. A mechanism outside L5 (M9 spec 5.4) cannot be sealed, and a proposer's account outside L5 is read only as
-  far as L5 states it (its unquoted units are reported).
-- **The records' power is limited and stated, not tuned.** One base-design set gives about ±18 young a cross on broods;
-  three held-out sets each tested apart; z = 4 throughout. A finer test would keep fewer survivors and fail the right
-  world more often; the controls of 11.6 show where this run stands, after the fact.
-- **The fill is accommodation.** It is kept to held-out sets, and its outputs are marked; a reader who would rather
-  quote no number leaves more to it.
-- **The operators and the requests' reading are the build agent's**, an agent that holds the bench's answer; `shift`
-  in particular moves towards the bench's off-menu part.
+- **The family was shaped by the bench, and the conditions push towards strong effects** (decision 3). A mechanism
+  outside L5 (M9 spec 5.4) cannot be sealed, and a proposer's account outside L5 is read only as far as L5 states it
+  (its unquoted units are reported).
+- **The records' power and the fill.** On the reading's trial, where numbers were right the census decided nearly
+  everything, and where numbers were filled from R1 the census also refused the right mechanism; the criteria of 10.2
+  and the table drawn before any reply are what this file does about it, and the table drawn from H says afterwards how
+  well. If no criterion clears the rule's margin, M10 reports kept accounts under each and names no survivors.
+- **The operators, the request rule and the criterion rule are the build agent's**, an agent that holds the bench's
+  answer; `mirror_sex` carries the bench's finding.
 - **The first-stater rule rests on quotations.** A reader who quotes loosely moves a part from the reader to the
-  proposer, or the other way; the quotation rule is M8's and the units are by rule, both stated.
-- **The record cannot show the seal held.** It shows the order of events and the commitment; that nobody opened the
-  folder is the procedure's.
+  proposer, or the other way; the quotation rule is M8's with a markdown layer, the units are by rule, and both readings
+  of "found" are run.
+- **The record cannot show the seal held**, or that the held-out sets were not read before step 11b. It shows the order
+  of events and the commitment; the rest is the procedure's.
 - **Nothing here bears on (New).** The appears-in tables are upper bounds that cannot see what any source already
   knew (theory 5; the owner's Decision 6 reads newness "relative to what the LLM already knows").
+
+## 21. The reading's findings and their answers
+
+Under the reader's numbers. "Ruling n" is the orchestrating session's (`stage_2.md`).
+
+| Finding | Answer |
+|---|---|
+| A1 the normal rule refuses the right world where a count is small; two assertions would fail | Ruling 1: exact binomial and mixture tails at α = 10⁻⁴ (7.3, 7.4); the normal rule only under K3, with a variance floor of 1; refusal rates of every fixture world measured by 2000 sets and filed before any reply (7.5); 14.1's G1 assertion and 11.6's H assertion rewritten as bounds from the measured rate |
+| A2 fill with census keeps the right mechanism almost never | Ruling 2: the combination is no longer the criterion; three criteria side by side (K1 as written; K2 filled, census left out; K3 filled with refits carrying the fill's error forward, chosen and reasoned in 10.2); a criterion table drawn on six fixture worlds and their neighbours before any reply; a filed rule names the criterion, or none (10.2); guess 4 revised (14.3) |
+| A3 the fill flattens survival within a kind and overwrites quoted start lines | Ruling 2: every line from words is kept, start lines included; unquoted survival is scaled keeping W's within-kind ratios; worlds where that cannot be kept are listed `not_kept` or `not_met` and counted (section 8) |
+| A4 two readings of "found" | Ruling 3: the fill and everything after it run under both, side by side (6.3, 8, 10, 11.3); a line from words whose quotation holds no number counted apart (`number_not_in_words`) |
+| A5 markdown defeats matching; units unclear | Ruling 4: a markdown layer over M8's rule, M10's own, on both reply and quotation; units rule says what a heading, a list item and a sentence ending in emphasis are; the reading's reply and quotations filed as cases (6.3, 14.1) |
+| A6 ids collide; where references resolve | Ruling 5: reader worlds re-filed under prefixed ids (content digest unchanged); accounts, fills and operator outputs resolved against every statement filed so far (6.3) |
+| A7 the sheet lost "every block has an id of its own" | Added to the shared language part of the sealing and reader sheets (3.1, 6.1) |
+| A8 round-2 replies read without round 1 | Ruling 6: round-2 readers are handed the round-1 reply marked as the earlier message (6.1); quotations from either count; first stater follows (11.3) |
+| A9 requests need guesses | Ruling 6: round 1 names the sorts of record (5.2); a filed rule turns a marked passage into a design or `not drawn` with a reason; several sets per proposer; refused draws listed as not met; the reading's three requests are cases (5.3, 14.1) |
+| A10 round 2 misdescribes base-design records and is silent on unmet requests | Ruling 6: the round-2 text says in plain words what was kept, or that more of the same sorts were kept, and quotes what could not be kept (5.4) |
+| A11 the re-run is the same code | Ruling 7: the second agent is handed 4.2, 7, 8 and 10 and computes every cell with code of its own; the claim is cut to that (10.5) |
+| A12 inputs without roles; subsets filed late | Ruling 8: every input of section 13 has a role (decision 2, 12.1); the subsets rule filed at step 0 and expanded before the first cell (10.1) |
+| A13 fixture worlds enter the table | Decision 15 limits accounts to prefixed reader worlds, fill outputs and operator outputs; fixtures are filed in scratch records only |
+| A14 part-by-part renaming equates other mechanisms | Ruling 9: one renaming for the whole world, kinds never renamed; part-by-part equality dropped (11.2); a case in 14.1 |
+| A15 the sealing session could read the container | Ruling 10: it is started with no tools; its reply is the world, captured into the sealed folder by a script (3.1, decision 4) |
+| A16 code could change after results | Ruling 11: digests of every file bearing on a cell filed at step 0 and asserted at 11a, 11c and phase C; changes recorded as after a run (decision 26) |
+| A17 `same_as_on_file` over years a world lacks | Ruling 10: compared over the years both define; a world on file is not run past its `years` line (3.2) |
+| A18 controls on H are one draw, with H's own numbers | Ruling 2: after the opening the criterion table is drawn from H, 400 runs, H filled and each neighbour filled; H's refusal rate drawn by 2000 sets (11.6) |
+| A19 (a) neighbourhood keyed by world | The driver maps world statements to accounts `A.<world id>` (10.3) |
+| A19 (b) `drawn_by_this_rule` | In the payload only; not an M5 mark (11.6) |
+| A19 (c) copy across logs | The copy names `copied_from` with the payload digest, matched on it (12.2) |
+| A19 (d) seeds and side | Draws carry `side: "world"`; the `seeds` input is keyed by that side (decision 2, 12.1) |
+| A19 (e) family steps' form | Steps in the applier's form with `kind: "blind"` and `args` (9.3) |
+| A19 (f) N1 applicable after renaming | The not-applicable case uses H1 (two kinds) (14.1) |
+| A19 (g) `runner_cells_of` | The driver builds the plain tables itself (10.1) |
+| B1 "can read" is "is handed" | Table of 3.3 says "is handed"; the record's limits name agents with file tools and the held-out sets (opening paragraph, 3.3); T1 to T3 stay in the sealed folder until accounts and code digests are filed (step 11b) |
+| B2 the census still decides | 4.4 rewritten with the reading's census figures; K2 leaves it out |
+| B3 what the operators carry | 9.2 says what each reaches from the commonest reading; `mirror_sex` named as carrying the bench's finding; survivors through it reported apart |
+| B4 what shapes the world | 3.2 and decision 3 say so as the reading found it; the bench-instances overstatement removed |
+| B5 X017 and D005 | 5.4 quotes X017's result and gives both of D005's reasons |
+| B6 the literal union is degenerate | 11.4 says so as the reading found it |
+| B7 values parts | The shown and appears-in tables are of mechanism parts only; values reported beside, with the note (11.1) |
+| B8 keyless readers compared before | 6.2 cites X018 and X019; what is new is that no agent holds the answer |
+| B9 the `sealed_world` writer | The script that computes the commitment; the sealing session writes the world's statement at the opening (3.3, 12.1, 12.2) |
+| B10 the sheet tells the writer of an audience | The sentence is gone (3.1, decision 3) |
+| B11 the fill's cost misstated | Section 8's "Against it" and section 20 rewritten from the reading's figures |
+| C1 `unresolved_reference` | Corrected (6.3, 6.4) |
+| C2 words list applies to templates | Said so (6.1, 13, 14.1) |
+| C3 locus has no upper bound on the sheet | "two to four" (3.1) |
+| C4 Y's chance unnormalised | Divided by X_t, as the census draws (7.3) |
+| C5 what a round-2 reply reads | Its round-1 message, round-1 reply and round-2 message (12.1 item 5) |
+| C6 kind order carries how the world was written | Kinds ordered by year-1 share before naming (4.1) |
+| C7 statistics counted as independent | 7.2 says one in each group repeats the others; counts are of tests |
+
+No ruling was left unfollowed. Two choices the rulings left to this file are marked: K3's way of carrying the fill
+forward (a parametric bootstrap of the fill from the filled world, M = 50) and the rule naming a criterion (least
+margin over the fixture worlds above 0.2).

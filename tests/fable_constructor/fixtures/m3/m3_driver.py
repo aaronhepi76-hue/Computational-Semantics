@@ -573,15 +573,16 @@ def derive_readings(rec: Record, ctx: dict):
 
 # ------------------------------------------------------------------------------------------------ comparison with M1
 
-def compare_with_m1(t: dict, runner: dict, rec: Record, ctx: dict) -> list[str]:
-    """Field by field against M1's run of record (m1_cells.json) and pinned_from_run_2.json."""
+def compare_with_m1(t: dict, runner: dict, rec: Record, ctx: dict) -> list[dict]:
+    """Field by field against M1's run of record (m1_cells.json) and pinned_from_run_2.json; every difference as
+    {name, got, m1}."""
     R = json.load(open(os.path.join(M1, "report", "m1_cells.json")))
     P = C.load_json("pinned_from_run_2.json")
-    bad: list[str] = []
+    bad: list[dict] = []
 
     def eq(name, got, want):
         if got != want:
-            bad.append(f"{name}: got {json.dumps(got, default=str)[:300]}, M1 {json.dumps(want, default=str)[:300]}")
+            bad.append({"name": name, "got": got, "m1": want})
 
     m1b = {f"{c['run']}/{c['bound']}/{c['variant']}/{c['world']}": c for c in R["b"]["cells"]}
     eq("b cells", sorted(t["b"]), sorted(m1b))

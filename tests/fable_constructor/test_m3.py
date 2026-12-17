@@ -122,12 +122,18 @@ def test_a_replay_gives_m1_tables(m1rec, replayed) -> None:
     runner_res = {d: r for d, r in replayed["results"].items() if "result" not in r}
     t = D.tables(rec, ctx["b_checks"], ctx["b_at_state"], ctx["a_checks"], ctx["a_at_state"], ctx["all_states"],
                  ctx["worlds"], eff=eff)
-    bad = D.compare_with_m1(t, D.runner_table(rec, ctx["runner"], runner_res), rec, ctx)
-    assert (not bad) is E["a"]["compare_with_m1_cells"]["every_field_equal"], "\n".join(bad[:40])
+    want = E["a"]["compare_with_m1_cells"]
+    for label, tt, rt in (("replay", t, runner_res), ("record as filed", None, None)):
+        if tt is None:  # the record as filed gives the same comparison
+            tt = D.tables(rec, ctx["b_checks"], ctx["b_at_state"], ctx["a_checks"], ctx["a_at_state"], ctx["all_states"], ctx["worlds"])
+        bad = D.compare_with_m1(tt, D.runner_table(rec, ctx["runner"], rt), rec, ctx)
+        lines = [f"{d['name']}: got {json.dumps(d['got'], default=str)[:300]}, M1 {json.dumps(d['m1'], default=str)[:300]}" for d in bad]
+        assert (not bad) is want["every_field_equal"], label
+        assert sorted(d["name"] for d in bad) == sorted(want["differences"]), f"{label}:\n" + "\n".join(lines[:40])
+        for d in bad:  # each named difference is the origin's no_receipt alone, the derived rule against M1's stored value
+            assert {k for k in d["m1"] if d["m1"][k] != d["got"].get(k)} == {"no_receipt"}, lines
+            assert (d["got"]["no_receipt"], d["m1"]["no_receipt"]) == tuple(want["difference_values"]["derived_vs_m1"])
     assert (len(t["a"]), len(t["b"])) == (E["a"]["compare_with_pinned"]["a_cells"], E["a"]["compare_with_pinned"]["b_cells"])
-    # the record as filed gives them too
-    t0 = D.tables(rec, ctx["b_checks"], ctx["b_at_state"], ctx["a_checks"], ctx["a_at_state"], ctx["all_states"], ctx["worlds"])
-    assert not D.compare_with_m1(t0, D.runner_table(rec, ctx["runner"]), rec, ctx)
 
 
 def test_a_boundary_tag_through_loader_record(m1rec) -> None:
@@ -141,8 +147,9 @@ def test_a_no_receipt(m1rec) -> None:
     rec, ctx, w = m1rec["rec"], m1rec["ctx"], E["a"]["no_receipt"]
     b = {(c["payload"]["label"]["variant"], DV.no_receipt(rec, c)) for c in ctx["b_checks"]}
     assert {nr for v, nr in b if v == "G"} == {w["G"]} and {nr for v, nr in b if v != "G"} == {w["every_O_variant"]}
-    a = {(c["payload"]["label"]["variant"], DV.no_receipt(rec, c)) for c in ctx["a_checks"]}
-    assert {nr for v, nr in a if v == "G"} == {w["a_G"]} and {nr for v, nr in a if v == "O"} == {w["a_O"]}
+    a = {(c["payload"]["label"]["variant"], c["payload"]["label"]["job"], DV.no_receipt(rec, c)) for c in ctx["a_checks"]}
+    assert {nr for v, j, nr in a if v == "G"} == {w["a_G"]}
+    assert {j: nr for v, j, nr in a if v == "O"} == w["a_O"]
     r = {e["payload"]["key"]: DV.no_receipt(rec, e) for e in ctx["runner"]}
     assert {v for k, v in r.items() if k.startswith("G/follows/")} == {w["runner_G_follows"]}
     assert {v for k, v in r.items() if not k.startswith("G/follows/")} == {w["every_other_runner_cell"]}

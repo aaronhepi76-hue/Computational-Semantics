@@ -3,7 +3,12 @@
  "_filed": "2026-12-17, before any run of src/fable_constructor or tests/fable_constructor/test_m3.py",
  "_writer": "the M3 build agent (LLM-assisted)",
  "_acceptor": null,
- "_changed": [],
+ "_changed": [
+  {"what": "a.no_receipt.a_O, a.compare_with_m1_cells (every_field_equal, differences, difference_values) and a.compare_with_pinned.differences",
+   "was": "a_O false; every field equal with M1's run of record and with the pinned values",
+   "run": "run 2 (2026-12-17, the first run of the whole of test_m3.py, at commit f92df32)",
+   "why": "Decision 14's rule (the candidate's update relation, its prefix removed, is the same text as the target's) gives no_receipt true for O in compile (a)'s W1 and W5, in both modes. In those worlds the passing share is not a knob (W1 and W5 change survivals only), so compile_down writes it into both relations as the constant (1/2), and O's relation is the target's text. M1 stores false for O everywhere, from its own rule (the target is written from G's update). The M2 specification's sentence that the two rules give the same values on M1's cells holds for compile (b) and not for these four cells of compile (a). Reported, not fixed; the specification is not revised here."}
+ ],
 
  "checker": {
   "_source": "M1's run of record (fixtures/m1/report/m1_cells.json); M3 (a): 'at the same commit and versions'",
@@ -34,12 +39,15 @@
    "timeouts": "none expected (M1's run of record had none); a timed-out cell is compared through its re-run (S2)"
   },
   "compare_with_m1_cells": {
+   "differences": ["a strengthened_v1/O/W1 origin", "a strengthened_v1/O/W5 origin", "a strengthened_v2/O/W1 origin", "a strengthened_v2/O/W5 origin",
+                   "pinned a strengthened_v1/O/W1 origin", "pinned a strengthened_v1/O/W5 origin", "pinned a strengthened_v2/O/W1 origin", "pinned a strengthened_v2/O/W5 origin"],
+   "difference_values": {"derived_vs_m1": [true, false]},
    "_fields": "checker cells: status, conjunct_status, nc_failed_clause, counterexample kind, pair, direction, y and z; origin (no_receipt derived by decision 14, target writer and written_from from the target input); readings r1, r1', r2, r3 whole. At-state cells: status, conjunct_status, counterexample and witness_at_state. Runner cells: verdict, failures, checks and origin. Refusals: blocks and line numbers.",
-   "every_field_equal": true
+   "every_field_equal": false
   },
-  "compare_with_pinned": {"every_field_equal": true, "a_cells": 20, "b_cells": 378},
+  "compare_with_pinned": {"every_field_equal": false, "_differences": "the four origin cells named under compare_with_m1_cells", "a_cells": 20, "b_cells": 378},
   "boundary_tag": {"_note": "M1's compilers state no boundary tag; the loader record shows the loader's value as filled", "candidate.author_boundary_tag": "inside_beta"},
-  "no_receipt": {"G": true, "every_O_variant": false, "a_G": true, "a_O": false, "runner_G_follows": true, "every_other_runner_cell": false},
+  "no_receipt": {"G": true, "every_O_variant": false, "a_G": true, "a_O": {"W1": true, "W2": false, "W3": false, "W4": false, "W5": true}, "runner_G_follows": true, "every_other_runner_cell": false},
   "worlds": {"_note": "every world on file is a conjecture and unadmitted (M2 specification, decision 12a)", "every_contract_world_unadmitted": true, "every_contract_world_conjecture": true},
   "completeness": {"one_target_cells": 378, "complete": true},
   "separation": {"_note": "pairs of cells of the same job set, job and mode whose effective statuses differ; derived, not asserted beyond being non-empty in the runs with assignment or v1 and empty in the unassigned run", "nonempty_in": ["strengthened_v1", "strengthened_v2_assigned"], "empty_in": ["strengthened_v2_unassigned"]}

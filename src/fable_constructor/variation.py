@@ -8,8 +8,9 @@ event of the record; states are strings the caller names. Nothing here imports f
 from __future__ import annotations
 
 import ast
-from typing import Any, Callable, Iterable
+from typing import Any, Iterable
 
+from fable_constructor.applier import apply_family  # noqa: F401  (the applier, kept apart: section 9.2, B2)
 from fable_constructor.derive import acceptance
 from fable_constructor.record import Record
 
@@ -19,51 +20,22 @@ NOT_BEFORE = ("check", "runner_cell", "replay", "vary", "search")
 # ------------------------------------------------------------------------------------------------ the applier (7.8)
 
 
-def apply_family(steps: list[dict], sources: dict[str, str], operators: dict[str, Callable | None],
-                 call_log: list | None = None) -> list[dict]:
-    """Apply the blind steps of a family in order. A step is {step, operator, kind, sources, args}: `sources` is a
-    list of ids of `sources`, or {"outputs_of_step": k}, the ids of the texts step k output. Each output is
-    {step, operator, source, args, tag, id, text} or, for an operator's own refusal, {..., code, reason, text: None}.
-    A directed step is not applied (section 9.3). `call_log`, when given, receives every call's arguments."""
-    texts = dict(sources)
-    by_step: dict[int, list[str]] = {}
-    out: list[dict] = []
-    for st in steps:
-        if st.get("kind") != "blind":
-            continue
-        op = operators[st["operator"]]
-        srcs = st["sources"]
-        ids = by_step.get(srcs["outputs_of_step"], []) if isinstance(srcs, dict) else list(srcs)
-        made: list[str] = []
-        for sid in ids:
-            if call_log is not None:
-                call_log.append({"operator": st["operator"], "source": sid, "text": texts[sid], "args": st["args"]})
-            for o in op(sid, texts[sid], st["args"]):
-                row = {"step": st["step"], "operator": st["operator"], "source": sid, "args": st["args"],
-                       "tag": o["tag"], "id": sid + o["tag"]}
-                if "text" in o:
-                    row["text"] = o["text"]
-                    texts[row["id"]] = o["text"]
-                    made.append(row["id"])
-                else:
-                    row.update(text=None, code=o["code"], reason=o["reason"])
-                out.append(row)
-        by_step[st["step"]] = made
-    return out
-
 
 # ------------------------------------------------------------------------------------------------ blind (9.2)
 
-ALLOWED_IMPORTS = ("__future__", "ast", "itertools", "re", "typing", "dataclasses")
+ALLOWED_IMPORTS = ("__future__", "ast", "itertools", "re")
 BANNED_NAMES = ("open", "eval", "exec", "compile", "__import__", "globals", "locals", "vars", "getattr", "setattr",
                 "delattr", "input", "breakpoint", "importlib", "sys", "os", "builtins", "subprocess", "socket",
-                "pathlib", "io", "modules")
+                "pathlib", "io", "modules", "inspect", "linecache", "traceback", "gc", "ctypes", "getmembers",
+                "f_back", "f_locals", "f_globals", "f_builtins", "f_code", "tb_frame", "tb_next", "gi_frame",
+                "cr_frame", "ag_frame")
 
 
 def static_check(source: str, allowed_imports: Iterable[str] = ALLOWED_IMPORTS,
                  banned: Iterable[str] = BANNED_NAMES) -> list[str]:
     """B1: findings in an operators module's code. Empty when it imports only the allowed modules, names no banned
-    name (as a name or an attribute) and reaches no attribute whose name begins and ends with two underscores."""
+    name (as a name or an attribute) and reaches no attribute whose name begins with an underscore (one beginning
+    with two is reported apart, as a dunder attribute)."""
     allowed, banned = set(allowed_imports), set(banned)
     out = []
     for node in ast.walk(ast.parse(source)):
@@ -77,8 +49,10 @@ def static_check(source: str, allowed_imports: Iterable[str] = ALLOWED_IMPORTS,
         elif isinstance(node, ast.Attribute):
             if node.attr in banned:
                 out.append(f"line {node.lineno}: attribute {node.attr}")
-            elif node.attr.startswith("__") and node.attr.endswith("__"):
-                out.append(f"line {node.lineno}: attribute {node.attr}")
+            elif node.attr.startswith("__"):
+                out.append(f"line {node.lineno}: dunder attribute {node.attr}")
+            elif node.attr.startswith("_"):
+                out.append(f"line {node.lineno}: private attribute {node.attr}")
     return out
 
 
@@ -123,10 +97,18 @@ def record_check(rec: Record, family_digest: str) -> list[str]:
 
 # ------------------------------------------------------------------------------------------------ directed (9.3)
 
-def readings_fixed(rec: Record) -> list[dict]:
-    """The steering_reading inputs written or accepted by a person (decision 9)."""
+STATED_READINGS = ("A", "B")
+
+
+def readings_fixed(rec: Record, stated: Iterable[str] = STATED_READINGS) -> list[dict]:
+    """The steering_reading inputs written or accepted by a person (decision 9) whose value names one of the stated
+    readings; an input naming no stated reading fixes nothing."""
+    stated = tuple(stated)
     out = []
     for e in rec.inputs("steering_reading"):
+        value = e["payload"].get("value")
+        if not isinstance(value, dict) or value.get("reading") not in stated:
+            continue
         acc = acceptance(rec, e["digest"])
         by_person = [w for w in acc["by"] if isinstance(w, dict) and w.get("as") == "person"]
         if e["writer"]["as"] == "person" or by_person:
@@ -134,17 +116,35 @@ def readings_fixed(rec: Record) -> list[dict]:
     return out
 
 
-def refuse_directed(rec: Record, operator: str) -> dict:
-    """The answer to a request to apply a directed operator: always a refusal (M6 builds none), named
-    `no_reading_fixed` when no reading is fixed by an event and `directed_not_built` when one is."""
+def refuse_directed(rec: Record, operator: str, directed: Iterable[str] | None = None) -> dict:
+    """The answer to a request to apply a directed operator: always a refusal (M6 builds none). Named
+    `not_a_directed_operator` when `directed` (the family's declared directed operators) is given and does not
+    name it; else `no_reading_fixed` when no stated reading is fixed by an event and `directed_not_built` when one
+    is."""
     fixed = readings_fixed(rec)
     found = []
     for e in rec.inputs("steering_reading"):
         acc = acceptance(rec, e["digest"])
         found.append({"seq": e["seq"], "writer": e["writer"], "acceptance": acc["by"],
-                      "fixes": e in fixed})
-    return {"operator": operator, "kind": "directed", "code": "directed_not_built" if fixed else "no_reading_fixed",
-            "looked_for": "an input of role steering_reading written or accepted by a person", "found": found}
+                      "value": e["payload"].get("value"), "fixes": e in fixed})
+    if directed is not None and operator not in set(directed):
+        code = "not_a_directed_operator"
+    else:
+        code = "directed_not_built" if fixed else "no_reading_fixed"
+    return {"operator": operator, "kind": "directed", "code": code,
+            "looked_for": "an input of role steering_reading, naming reading " + " or ".join(STATED_READINGS)
+                          + ", written or accepted by a person", "found": found}
+
+
+def refuse_step(step: dict) -> dict:
+    """The answer to a step whose kind is neither blind nor directed: refused by name, never skipped."""
+    return {"operator": step.get("operator"), "step": step.get("step"), "kind": step.get("kind"),
+            "code": "unknown_kind", "looked_for": "a step of kind blind or directed"}
+
+
+def unapplied_steps(steps: list[dict]) -> list[dict]:
+    """The steps apply_family does not apply, in order: each is answered by refuse_directed or refuse_step."""
+    return [st for st in steps if st.get("kind") != "blind"]
 
 
 # ------------------------------------------------------------------------------------------------ tables (12)

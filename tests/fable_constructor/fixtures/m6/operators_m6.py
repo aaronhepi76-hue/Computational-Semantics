@@ -15,7 +15,6 @@ from __future__ import annotations
 import ast
 import itertools
 import re
-from typing import Any
 
 PRIMITIVES = ("freq", "survive", "share", "count")
 
@@ -87,7 +86,8 @@ def _is_call(node: ast.AST, prim: str) -> bool:
 
 
 def remove_calls(expr: str, prim: str) -> str:
-    """7.2's removal rule on the expression's syntax tree."""
+    """7.2's removal rule on the expression's syntax tree. `sum` and `run_sum` (the M4 language's running sum) are
+    the calls whose whole argument may be a call of prim; a call of prim inside any other call is not a factor."""
 
     def rw(n: ast.AST) -> ast.AST:
         if isinstance(n, ast.BinOp):
@@ -114,6 +114,8 @@ def remove_calls(expr: str, prim: str) -> str:
             if isinstance(n.func, ast.Name) and n.func.id in ("sum", "run_sum") and len(n.args) == 1:
                 a = n.args[0]
                 return ast.Call(n.func, [ast.Constant(1) if _is_call(a, prim) else rw(a)], [])
+            if any(_is_call(c, prim) for c in ast.walk(n)):
+                raise NotFactor()      # a call of prim inside another call (fix round 1, ruling 6)
             return n
         return n
 
@@ -242,4 +244,4 @@ def transport(source_id: str, text: str, args: dict) -> list[dict]:
 
 BLIND = {"cross": cross, "drop": drop, "mirror": mirror, "stretch": stretch, "span": span, "transport": transport}
 DIRECTED = {"transport_towards": None}       # declared, not built (section 7.7)
-OPERATORS: dict[str, Any] = {**BLIND, **DIRECTED}
+OPERATORS = {**BLIND, **DIRECTED}

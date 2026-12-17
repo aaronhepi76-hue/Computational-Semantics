@@ -60,11 +60,15 @@ def _sign(v: Fraction) -> int:
 
 
 def flags(world_content: dict, states: list[list]) -> dict:
-    """Counts over the states, and the 1-based numbers of the states at which each locus is flagged."""
+    """Counts over the states, and the 1-based numbers of the states at which each locus is flagged. Each state is
+    normalised to sum 1 before the step, so that the change compares a normalised next state with a normalised
+    current state (a binary64 state can be off 1 by a few units in the last place)."""
     P = params(world_content)
     out = {"D": 0, "B": 0, "D_neutral": 0, "B_neutral": 0, "D_flagged_at": [], "B_flagged_at": []}
     for n, x0 in enumerate(states, 1):
         x = [F(v) for v in x0]
+        tot = sum(x)
+        x = [v / tot for v in x]        # fix round 1, ruling 8: the current state normalised, as the next states are
         act = step(x, P["wA"], P["wB"], P["r"], P["s"])
         org = step(x, P["wA"], P["wB"], HALF, HALF)
         for loc, idx in (("D", (0, 1)), ("B", (0, 2))):

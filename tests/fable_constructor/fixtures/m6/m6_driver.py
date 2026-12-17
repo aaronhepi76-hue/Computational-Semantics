@@ -63,6 +63,7 @@ W_SCRIPT = {"name": "the M6 variation script (m6_driver.py)", "as": "script"}
 W_RUNNER = {"name": "runner_m6", "as": "runner"}
 W_TOL = {"name": "X009 (build session 7)", "as": "model"}
 TOLERANCE = "1/1000000000"
+STOPPED_EXIT = 97          # guarded_apply.STOPPED
 
 FROM_L1 = ["P1", "W0", "W1", "W2", "W3", "W4", "W5", "W6", "B1"]
 FROM_M2 = ["P1t", "Wc", "Wt", "Gu", "O_anch"]
@@ -156,19 +157,89 @@ def inp(rec: Record, role: str, value, writer: dict, reads=()) -> dict:
 
 def guarded(steps: list[dict], sources: dict[str, str], module_path: str | None = None, module: str = "operators_m6",
             python: str | None = None) -> dict:
-    """B2: apply the family in a fresh process (-I -B) whose audit hook is in place before the module is imported."""
+    """B2 (fix round 1, ruling 1): apply the family in a fresh process (-I -B) whose hook is installed before the
+    module is imported and ends the process at the first event it does not allow. Returns {stopped, stopped_at,
+    phase, events: {import: [...], apply: [...]}, loaded (the modules loaded before the hook), outputs, calls, error}; `stopped` True means the process was ended
+    by the hook, and then nothing it wrote to standard output is read."""
     module_path = module_path or os.path.join(HERE, "operators_m6.py")
-    req = {"paths": [os.path.dirname(module_path), SRC_DIR], "module": module, "module_path": module_path,
-           "steps": steps, "sources": sources}
+    req = {"paths": [os.path.dirname(module_path)], "module": module, "module_path": module_path,
+           "applier_path": os.path.join(SRC_DIR, "fable_constructor", "applier.py"), "steps": steps, "sources": sources}
     py = python or sys.executable
     res = subprocess.run([py, "-I", "-B", os.path.join(HERE, "guarded_apply.py")], input=json.dumps(req),
                          capture_output=True, text=True, timeout=600)
-    if res.returncode != 0:
-        raise RuntimeError(f"the guarded process failed: {res.stderr[-2000:]}")
-    return json.loads(res.stdout)
+    events: dict = {"setup": [], "import": [], "apply": []}
+    phase, stopped_at, stopped_phase = "setup", None, None
+    loaded: list[str] = []
+    for ln in res.stderr.splitlines():
+        if ln.startswith("--- loaded "):
+            loaded = ln[len("--- loaded "):].split()
+            continue
+        if ln.startswith("--- "):
+            phase = ln[4:].strip()
+            continue
+        if ln.startswith("ok ") or ln.startswith("STOPPED "):
+            ok, rest = ln.split(" ", 1)
+            ev = {"event": rest.split(" ", 1)[0], "args": rest.split(" ", 1)[1] if " " in rest else ""}
+            events.setdefault(phase, []).append(ev)
+            if ok == "STOPPED" and stopped_at is None:
+                stopped_at, stopped_phase = ev, phase
+    out = {"stopped": res.returncode == STOPPED_EXIT, "stopped_at": stopped_at, "phase": stopped_phase,
+           "events": events, "loaded": loaded, "outputs": None, "calls": None, "error": None,
+           "returncode": res.returncode}
+    if res.returncode == 0:
+        body = json.loads(res.stdout)
+        out.update(outputs=body["outputs"], calls=body["calls"])
+    elif not out["stopped"]:
+        out["error"] = res.stderr[-2000:]
+    return out
 
 
 # ------------------------------------------------------------------------------------------------ building
+
+def directed_names(family: dict) -> list[str]:
+    """The directed operators the family declares: the operators of its steps of kind directed."""
+    return [st["operator"] for st in family["steps"] if st.get("kind") == "directed"]
+
+
+def file_outputs(rec: Record, outputs: list[dict], stmt_of: dict[str, str], fam_d: str, pool: list) -> list[dict]:
+    """File the guarded process's outputs in order (8.1): an operator's own refusal (text None) as a refusal; a text
+    the parser refuses as a refusal; else a statement, marked same_content_as an earlier statement of the same
+    content. `stmt_of` maps a source id to its statement's digest and is extended with each statement filed."""
+    filed = []
+    earlier = {e["payload"]["content_digest"]: e["digest"] for e in rec.of_kind("statement")}
+    out_pool = list(pool)
+    for o in outputs:
+        meta = {"name": o["operator"], "kind": "blind", "sources": [stmt_of[o["source"]]], "args": o["args"],
+                "tag": o["tag"], "step": o["step"]}
+        w = {"name": o["operator"], "as": "operator"}
+        reads = [stmt_of[o["source"]], fam_d]
+        if o["text"] is None:
+            e = rec.append("refusal", w, {"operator": meta, "kind": "blind", "source": stmt_of[o["source"]], "args": o["args"],
+                                          "tag": o["tag"], "step": o["step"], "text": None, "parser": None,
+                                          "refusals": [{"block": o["id"], "line_no": None, "line": None, "code": o["code"],
+                                                        "reason": o["reason"]}]}, reads=reads)
+            filed.append(e)
+            continue
+        bs = L4.parse(o["text"])
+        L4.resolve(out_pool + [("out", bs)])
+        out_pool.append(("out:" + o["id"], bs))
+        b = bs[0]
+        if len(bs) != 1 or b.refusals or b.id != o["id"]:
+            e = rec.append("refusal", w, {"operator": meta, "kind": "blind", "source": stmt_of[o["source"]], "args": o["args"],
+                                          "tag": o["tag"], "step": o["step"], "text": o["text"], "parser": PARSER,
+                                          "refusals": L4._plain([r.as_dict() for x in bs for r in x.refusals])}, reads=reads)
+            filed.append(e)
+            continue
+        extra = {"operator": meta}
+        cd = L4.identity(b)
+        if cd in earlier:
+            extra["same_content_as"] = cd
+        e = file_statement(rec, b, w, None, extra, reads)
+        earlier.setdefault(cd, e["digest"])
+        stmt_of[o["id"]] = e["digest"]
+        filed.append(e)
+    return filed
+
 
 def build_record(path: str, progress=None, with_checks: bool = True) -> dict:
     say = progress or (lambda *_: None)
@@ -215,7 +286,7 @@ def build_record(path: str, progress=None, with_checks: bool = True) -> dict:
                     [ev["src"]["run.py"]["digest"], ev["src"]["run_v2_low_pD.py"]["digest"]])
     ev["contrary"] = inp(rec, "contrary", {"runner": ["W3", "XD"], "checker": ["W3"]}, W_M6,
                          [S["W3"]["digest"], S["XD"]["digest"]])
-    ev["contrary_L0"] = inp(rec, "contrary", {"runner": ["L0"], "for": "the locus-grain starts",
+    ev["contrary_L0"] = inp(rec, "contrary", {"runner": ["L0"], "for": "every start, asked at L0; only the locus-grain starts fail there",
                                               "designated_after_results_known": True}, W_M6, [S["L0"]["digest"]])
     ev["runner"] = inp(rec, "runner", RUNNER, {"name": "the M6 build agent's driver (m6_driver.py)", "as": "script"})
     ev["tolerance"] = inp(rec, "tolerance", TOLERANCE, W_TOL)
@@ -225,45 +296,19 @@ def build_record(path: str, progress=None, with_checks: bool = True) -> dict:
     texts = {"NS": S["NS"]["payload"]["text"], "O_anch": S["O_anch"]["payload"]["text"]}
     g = guarded(STEPS, texts)
     ev["guarded"] = g
-    assert g["error"] is None, g["error"]
+    # ruling 3: nothing is filed unless the process ended normally with no event refused
+    assert not g["stopped"] and g["error"] is None and g["outputs"] is not None, (g["stopped_at"], g["error"])
     stmt_of = {"NS": S["NS"]["digest"], "O_anch": S["O_anch"]["digest"]}
-    earlier = {e["payload"]["content_digest"]: e["digest"] for e in rec.of_kind("statement")}
-    out_pool = list(pool)
     fam_d = ev["family_ops"]["digest"]
-    for o in g["outputs"]:
-        meta = {"name": o["operator"], "kind": "blind", "sources": [stmt_of[o["source"]]], "args": o["args"],
-                "tag": o["tag"], "step": o["step"]}
-        w = {"name": o["operator"], "as": "operator"}
-        reads = [stmt_of[o["source"]], fam_d]
-        if o["text"] is None:
-            e = rec.append("refusal", w, {"operator": meta, "kind": "blind", "source": stmt_of[o["source"]], "args": o["args"],
-                                          "tag": o["tag"], "step": o["step"], "text": None, "parser": None,
-                                          "refusals": [{"block": o["id"], "line_no": None, "line": None, "code": o["code"],
-                                                        "reason": o["reason"]}]}, reads=reads)
-            ev["out"].append(e)
-            continue
-        bs = L4.parse(o["text"])
-        L4.resolve(out_pool + [("out", bs)])
-        out_pool.append(("out:" + o["id"], bs))
-        b = bs[0]
-        if len(bs) != 1 or b.refusals or b.id != o["id"]:
-            e = rec.append("refusal", w, {"operator": meta, "kind": "blind", "source": stmt_of[o["source"]], "args": o["args"],
-                                          "tag": o["tag"], "step": o["step"], "text": o["text"], "parser": PARSER,
-                                          "refusals": L4._plain([r.as_dict() for x in bs for r in x.refusals])}, reads=reads)
-            ev["out"].append(e)
-            continue
-        extra = {"operator": meta}
-        cd = L4.identity(b)
-        if cd in earlier:
-            extra["same_content_as"] = cd
-        e = file_statement(rec, b, w, None, extra, reads)
-        earlier.setdefault(cd, e["digest"])
-        stmt_of[o["id"]] = e["digest"]
-        ev["out"].append(e)
+    ev["out"] = file_outputs(rec, g["outputs"], stmt_of, fam_d, list(pool))
 
-    # 5. the directed request
-    ans = V.refuse_directed(rec, "transport_towards")
-    ev["directed"] = rec.append("refusal", {"name": "m6 variation", "as": "script"}, ans, reads=[fam_d])
+    # 5. the steps not applied (ruling 5): each directed step and each step of another kind refused by name
+    ev["unapplied"] = []
+    for st in V.unapplied_steps(STEPS):
+        ans = (V.refuse_directed(rec, st["operator"], directed_names(FAMILY)) if st.get("kind") == "directed"
+               else V.refuse_step(st))
+        ev["unapplied"].append(rec.append("refusal", {"name": "m6 variation", "as": "script"}, ans, reads=[fam_d]))
+    ev["directed"] = ev["unapplied"][0]
 
     # 6. families of variants
     members = [e for e in ev["out"] if e["kind"] == "statement" and "same_content_as" not in e["payload"]]

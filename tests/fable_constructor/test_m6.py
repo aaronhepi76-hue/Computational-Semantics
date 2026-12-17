@@ -2,15 +2,22 @@
 (semantics/spec/06_constructor_bridge/09_m6_operators_specification.md, "the M6 specification").
 
 Every asserted value is read from tests/fable_constructor/fixtures/m6/expected_m6.json (or, where the specification
-says so, from M4's and M1's expected files), filed before any M6 code ran. Values the specification reports and does
-not assert are collected by test_report and written where M6_REPORT_OUT names, when it is set.
+says so, from M4's and M1's expected files), filed before any M6 code ran; every entry of that file whose key does
+not begin with an underscore is read by a test here (test_every_expectation_is_read). Values the specification
+reports and does not assert are collected by test_report, which always writes the report (to the test's temporary
+folder, and also where M6_REPORT_OUT names, when it is set) and compares its ties and idle-part rows.
 
-Writer: the M6 build agent (LLM-assisted), 2026-12-17.
+The guard of B2 is inside the same Python process as the operators: it is not a boundary against an operator
+written to get round it. The tests show that the operators as filed cause no event the guard refuses and that the
+routes listed in expected_m6.json (blind.routes_stopped) are stopped; nothing more.
+
+Writer: the M6 build agent (LLM-assisted), 2026-12-17; fix round 1 the same day.
 """
 from __future__ import annotations
 
 import json
 import os
+import re
 import sys
 from fractions import Fraction
 
@@ -26,6 +33,7 @@ for p in (M6, os.path.join(FIX, "m4"), os.path.join(FIX, "m3"), os.path.join(FIX
 import definition_a as DA  # noqa: E402
 import lang_m6 as L4  # noqa: E402
 import m6_driver as D  # noqa: E402
+import operators_m6 as OPS  # noqa: E402
 import runner_m4 as RM  # noqa: E402
 import runner_m6 as R6  # noqa: E402
 
@@ -38,6 +46,7 @@ EXP_M4 = json.load(open(os.path.join(FIX, "m4", "expected_m4.json")))
 EXP_M1 = json.load(open(os.path.join(FIX, "m1", "expected_m1.json")))
 CHECKER_LISTS = EXP_M1["subset_lists"]["checker_lists"]
 CODE = {"holds": "H", "fails": "F", "not comparable": "N"}
+GUARD_CONTROLS = os.path.join(M6, "guard_controls")
 REPORT: dict = {}
 
 
@@ -69,8 +78,8 @@ def stmts(rec) -> dict:
 def test_ill_formed_blocks_refused_by_name(built) -> None:
     ref = built["ev"]["refusal"]
     assert set(ref) == set(EXP["ill_formed"])
-    for bid, code in EXP["ill_formed"].items():
-        assert code in [r["code"] for r in ref[bid]["payload"]["refusals"]], bid
+    for bid, codes in EXP["ill_formed"].items():
+        assert [r["code"] for r in ref[bid]["payload"]["refusals"]] == codes, bid     # ruling 10: the whole list
 
 
 def test_readers_and_one_order(built) -> None:
@@ -172,9 +181,14 @@ def test_operators_have_no_channel_to_verdicts(built, tmp_path) -> None:
     assert V.static_check(src) == []
     # B2
     g = ev["guarded"]
-    assert g["forbidden"] == [] and g["error"] is None
-    assert all(e["event"] in ("import", "open", "os.listdir", "os.scandir", "compile", "exec", "marshal.loads",
-                              "object.__getattr__") for e in g["events"]["import"])
+    assert not g["stopped"] and g["stopped_at"] is None and g["error"] is None and g["returncode"] == 0
+    # the modules loaded before the hook: an import of one of them causes no event, so none of these is among them
+    assert not set(g["loaded"]) & {"subprocess", "socket", "inspect", "linecache", "ctypes", "pathlib", "shutil",
+                                   "dataclasses", "typing", "fable_constructor", "gc", "traceback"}
+    REPORT["guard_loaded_before_hook"] = g["loaded"]
+    for ph in ("import", "apply"):
+        assert all(e["event"] in ("import", "open", "os.listdir", "os.scandir", "compile", "exec", "marshal.loads")
+                   for e in g["events"][ph]), ph
     # B3
     fam = rec.inputs("operator_family")[0]["payload"]["value"]
     step_args = [s["args"] for s in fam["steps"]]
@@ -187,25 +201,40 @@ def test_operators_have_no_channel_to_verdicts(built, tmp_path) -> None:
     # B5
     texts = {"NS": S["NS"]["payload"]["text"], "O_anch": S["O_anch"]["payload"]["text"]}
     assert D.guarded(fam["steps"], texts)["outputs"] == g["outputs"]
-    # B6
-    for bad in ("import json\n", "def f():\n    return open('x')\n", "import ast\nx = ast.sys.modules\n"):
-        assert V.static_check(bad), bad
-    stand_in = tmp_path / "bad_ops.py"
-    stand_in.write_text("def cross(i, t, a):\n    open(__file__).read()\n    return []\nOPERATORS = {'cross': cross}\n")
-    got = D.guarded([fam["steps"][0]], texts, module_path=str(stand_in), module="bad_ops")
-    assert any(f["phase"] == "apply" and f["event"] == "open" for f in got["forbidden"])
-    REPORT["blind"] = "B1 to B6 pass; they show no channel from the record or the cells to the operator functions, " \
-                      "not that the family is blind (its writer computed the results before stating it)"
+    # B6: controls the checks must catch (rulings 1 and 2)
+    b = EXP["blind"]
+    assert b["checks"] == ["B1", "B2", "B3", "B4", "B5", "B6"]
+    controls = {"import json": "import json\n", "open": "def f():\n    return open('x')\n",
+                "ast.sys.modules": "import ast\nx = ast.sys.modules\n", "dunder": "x = (lambda: 0).__globals__\n",
+                "escape_frames": open(os.path.join(GUARD_CONTROLS, "escape_frames.py")).read()}
+    assert sorted(controls) == sorted(b["static_controls_flagged"])
+    for name, part in b["static_controls_flagged"].items():
+        found = V.static_check(controls[name])
+        assert any(part in f for f in found), (name, found)
+    stopped = {}
+    for name, phase in b["routes_stopped"].items():
+        got = D.guarded([fam["steps"][0]], texts, module_path=os.path.join(GUARD_CONTROLS, name + ".py"), module=name)
+        assert got["stopped"] and got["outputs"] is None and got["returncode"] == D.STOPPED_EXIT, (name, got["error"])
+        assert got["phase"] == phase, (name, got["phase"], got["stopped_at"])
+        stopped[name] = {"phase": got["phase"], "event": got["stopped_at"]}
+    REPORT["blind"] = {"operators_sha256": D.file_sha256(os.path.join(M6, "operators_m6.py")),
+                       "events_refused": 0, "routes_stopped": stopped, "note": b["_note"]}
 
 
 # ------------------------------------------------------------------------------------------------ directed (9.3)
 
 def test_directed_refused(built, tmp_path) -> None:
-    assert built["ev"]["directed"]["payload"]["code"] == EXP["directed"]["D1"]
+    ev = built["ev"]
+    assert ev["directed"]["payload"]["code"] == EXP["directed"]["D1"]
+    # every step apply_family does not apply is refused by name and filed (ruling 5)
+    fam = built["rec"].inputs("operator_family")[0]["payload"]["value"]
+    not_blind = [st for st in fam["steps"] if st["kind"] != "blind"]
+    assert [e["payload"]["operator"] for e in ev["unapplied"]] == [st["operator"] for st in not_blind]
+    assert all(e["kind"] == "refusal" and e["payload"]["code"] for e in ev["unapplied"])
 
-    def rec_with(name: str, writer: dict, accept: bool) -> Record:
+    def rec_with(name: str, writer: dict, accept: bool, reading: str = "B") -> Record:
         r = Record(str(tmp_path / f"{name}.jsonl"))
-        e = r.append("input", writer, input_payload("steering_reading", {"reading": "B"}), boundary="inside_beta")
+        e = r.append("input", writer, input_payload("steering_reading", {"reading": reading}), boundary="inside_beta")
         if accept:
             r.append("acceptance", {"name": "a person (test)", "as": "person"}, {"event": e["digest"]},
                      reads=[e["digest"]], boundary="outside_beta")
@@ -215,6 +244,59 @@ def test_directed_refused(built, tmp_path) -> None:
     assert V.refuse_directed(rec_with("D2", model, False), "transport_towards")["code"] == EXP["directed"]["D2"]
     assert V.refuse_directed(rec_with("D3", person, False), "transport_towards")["code"] == EXP["directed"]["D3"]
     assert V.refuse_directed(rec_with("D4", model, True), "transport_towards")["code"] == EXP["directed"]["D4"]
+    # D5: a person's reading that names no stated reading fixes nothing
+    assert V.refuse_directed(rec_with("D5", person, False, "C"), "transport_towards")["code"] == EXP["directed"]["D5"]
+    # D6: a name the family does not declare directed
+    declared = D.directed_names(fam)
+    assert declared == ["transport_towards"]
+    assert V.refuse_directed(rec_with("D6", person, False), "no_such_operator", declared)["code"] == EXP["directed"]["D6"]
+    # D7: a step whose kind is neither blind nor directed is refused, not skipped
+    odd = {"step": 8, "operator": "cross", "kind": "guided", "sources": ["NS"], "args": {}}
+    assert V.unapplied_steps(fam["steps"] + [odd])[-1] is odd
+    assert V.refuse_step(odd)["code"] == EXP["directed"]["D7"]
+    assert V.apply_family([odd], {"NS": "options x\nend"}, {"cross": OPS.cross}) == []
+
+
+# ------------------------------------------------------------------------------------------------ own refusals (7)
+
+def test_operators_own_refusals(tmp_path) -> None:
+    """Ruling 7: each operator's own refusal, on a small fixture, and filed as a refusal with no text."""
+    want = EXP["own_refusals"]
+    text = open(os.path.join(M6, "own_refusals.l4")).read()
+    blocks = {m.group(1): m.group(0) for m in re.finditer(r"^account (\w+).*?^end$", text, re.M | re.S)}
+    args = {k: v for k, v in want["_args"].items() if not k.startswith("_")}
+    args["transport"] = {"pool": D.POOL}
+    assert sorted(k for k in want if not k.startswith("_")) == sorted(OPS.BLIND)
+    for op, w in want.items():
+        if op.startswith("_"):
+            continue
+        outs = OPS.BLIND[op](w["block"], blocks[w["block"]], args.get(op, {}))
+        refused = [(o["tag"], o["code"]) for o in outs if "code" in o]
+        assert refused == [(w["tag"], w["code"])], (op, refused)
+    drop_texts = [o["tag"] for o in OPS.drop("Z1", blocks["Z1"], {}) if "text" in o]
+    assert drop_texts == want["_drop_Z1_texts"]
+    # filed: the driver's filing turns an own refusal into a refusal event with no text
+    r = Record(str(tmp_path / "own.jsonl"))
+    w = {"name": "own refusals (test)", "as": "model"}
+    fx = os.path.join(M6, "own_refusals.l4")
+    src = r.append("source", w, {"file": D.rel(fx), "text": text, "sha256": D.file_sha256(fx), "language": "L4"},
+                   boundary="inside_beta")
+    fam = r.append("input", w, input_payload("operator_family", {"name": "own"}), boundary="inside_beta")
+    outs = V.apply_family([{"step": 1, "operator": "span", "kind": "blind", "sources": ["Z1"], "args": {"spans": [1]}}],
+                          {"Z1": blocks["Z1"]}, OPS.BLIND)
+    filed = D.file_outputs(r, outs, {"Z1": src["digest"]}, fam["digest"], [])
+    assert [(e["kind"], e["payload"]["text"], [x["code"] for x in e["payload"]["refusals"]]) for e in filed] == \
+        [("refusal", None, [want["span"]["code"]])]
+
+
+def test_reading_fixtures() -> None:
+    """Ruling 7: a fixture where readings (i) and (ii) of a world that cannot be compared give different answers,
+    and one where the two readings of the rest do."""
+    for name, f in EXP["reading_fixtures"].items():
+        rows = V.accommodation(f["states"], [f["start"]], f["contrary"], {f["start"]: f["neighbours"]}, f["domain"])
+        assert rows == [f["row"]], name
+    nc, rest = EXP["reading_fixtures"]["not_comparable"]["row"], EXP["reading_fixtures"]["rest"]["row"]
+    assert nc["fits_R1_i"] != nc["fits_R1_ii"] and rest["fits_R1_i"] != rest["fits_R2_i"]
 
 
 # ------------------------------------------------------------------------------------------------ runner verdicts (13.2)
@@ -292,6 +374,7 @@ def test_checker_statuses_and_pres(built) -> None:
     ck = built["checker"]
     c = EXP["checker"]
     assert sorted(ck) == sorted(c["configurations"])
+    assert (c["jobs"], c["probes"]) == (D.JOBS, D.PROBES)
     six = EXP["V_ck"][2:]
     for conf, t in ck.items():
         rel = t["families"]["V_ck"]
@@ -337,6 +420,7 @@ def test_side_by_side(built) -> None:
         for fam in t["families"]:
             sbs += RT.side_by_side(conf, fam, CHECKER_LISTS, {"M6_one": one["subsets"]}, D.BASE, D.M6_ONE)
     assert len(sbs) == EXP["side_by_side"]["rows"]
+    assert (EXP["side_by_side"]["runner_source"], EXP["side_by_side"]["base"]) == ("M6_one", D.BASE)
     rows = [e["runner"]["M6_one"]["row"] for e in sbs[:len(CHECKER_LISTS)]]
     for g in EXP["groups"]:
         a = g["members"][0]
@@ -350,20 +434,25 @@ def test_side_by_side(built) -> None:
 
 # ------------------------------------------------------------------------------------------------ report (12)
 
-def test_ties_and_idle_parts(built) -> None:
+def idle_rows(built) -> dict:
+    """12.2: for each start, whether each neighbour's states equal the start's (the edited part idle). Runner
+    starts by their verdicts over M6W; O_anch by its checker statuses over both configurations."""
     st = built["states"]
-    nb = D.neighbourhoods(built["rec"])
-    vec = {a: [st[a][w] for w in D.M6W] for a in st}
-    for start, ns in nb.items():
-        if start == "O_anch":
-            continue
-        prefix = start.rsplit(".", 1)[0] + "."
-        for n in ns:
-            if ".drop_" in n:
-                assert vec[n] != vec[start], (start, n)
-            sibling = n.startswith(prefix) and n.count(".") == start.count(".")
-            if n.endswith(".span_20") or sibling:
-                assert vec[n] == vec[start], (start, n)
+    ck = built["checker"]
+    vec = {a: tuple(st[a][w] for w in D.M6W) for a in st}
+    cvec = {m: tuple(ck[conf]["families"]["V_ck"]["cells"][m][j]["effective_status"] for conf in sorted(ck)
+                     for j in D.JOBS + D.PROBES) for m in EXP["V_ck"]}
+    out = {}
+    for start, ns in D.neighbourhoods(built["rec"]).items():
+        v = cvec if start == "O_anch" else vec
+        out[start] = {n: v[n] == v[start] for n in ns}
+    return out
+
+
+def test_ties_and_idle_parts(built) -> None:
+    rows = idle_rows(built)
+    assert rows == EXP["idle_rows"]
+    REPORT["idle_rows"] = rows
 
 
 def test_accommodation(built) -> None:
@@ -375,11 +464,10 @@ def test_accommodation(built) -> None:
     assert contrary == ["W3", "XD", "L0"]
     assert rec.inputs("contrary")[1]["payload"]["value"]["designated_after_results_known"] is True
     rows = V.accommodation(st, starts, contrary, nb, D.M6W)
+    assert rec.inputs("contrary")[1]["payload"]["value"]["designated_after_results_known"] is \
+        EXP["accommodation"]["L0_designated_after_results"]
     want = [r for w in ("W3", "XD", "L0") for r in EXP["accommodation"]["runner"][w]]
-    assert len(rows) == len(want)
-    for g, w in zip(rows, want):
-        for k, v in w.items():
-            assert (sorted(g[k]) if isinstance(v, list) else g[k]) == (sorted(v) if isinstance(v, list) else v), (w["world"], w["start"], k)
+    assert rows == want                                     # ruling 11: rows compared whole
     REPORT["accommodation_runner"] = rows
     ck = built["checker"]
     wc = EXP["accommodation"]["checker"]["W3"]
@@ -390,9 +478,7 @@ def test_accommodation(built) -> None:
                       for j in D.JOBS + D.PROBES} for m in EXP["V_ck"]}
         crow = V.accommodation(states, ["Gu", "O_anch"], ["W3"], {"Gu": [], "O_anch": nb["O_anch"]},
                                D.JOBS + D.PROBES, hold="certified", fail="refuted")
-        assert crow[0]["contrary"] is False and crow[0]["state"] == wc[0]["state"]
-        assert crow[1]["contrary"] is True and crow[1]["hold_at_world"] == wc[1]["hold_at_world"]
-        assert crow[1]["rest_R2"] == wc[1]["rest"] and crow[1]["accommodated"] is False
+        assert crow == wc[conf], conf
         REPORT.setdefault("accommodation_checker", {})[conf] = crow
 
 
@@ -436,12 +522,39 @@ def test_record_order_and_replay(built) -> None:
     Record.load(built["path"])
 
 
-def test_report(built) -> None:
-    """Reported, not asserted: written to M6_REPORT_OUT when set."""
+def test_expectation_constants(built) -> None:
+    """Ruling 11: the tolerance, the worlds and the subset lists are read, as filed and as run."""
+    rec = built["rec"]
+    assert EXP["tolerance"] == D.TOLERANCE == rec.inputs("tolerance")[0]["payload"]["value"]
+    assert EXP["worlds"] == {"M6W": D.M6W, "M6_one": D.M6_ONE, "M6_two": D.M6_TWO}
+    assert {k: len(v["subsets"]) for k, v in built["runner"]["sources"].items()} == \
+        {k: v for k, v in EXP["subset_lists"].items() if k != "rule"}
+    assert all(len(v["subsets"]) == 2 ** len(EXP["worlds"][k]) - 1 for k, v in built["runner"]["sources"].items())
+
+
+READ_KEYS = {"tolerance", "worlds", "subset_lists", "ill_formed", "outputs", "line_drop_codes", "V_rn", "V_ck",
+             "transport_same_as", "duplicates", "neighbourhoods", "groups", "runner_counts",
+             "marked_reported_not_asserted", "no_receipt_cells", "failures_on_file", "error_bounds", "checker",
+             "side_by_side", "accommodation", "ties", "definition_a", "directed", "blind", "idle_rows", "own_refusals",
+             "reading_fixtures"}
+
+
+def test_every_expectation_is_read() -> None:
+    """Ruling 11: every top-level entry not beginning with an underscore is one a test above reads."""
+    assert {k for k in EXP if not k.startswith("_")} == READ_KEYS
+
+
+def test_report(built, tmp_path) -> None:
+    """Reported, not asserted, apart from the ties and the idle-part rows (12.1, 12.2), which are compared. The
+    report is always written: to the test's temporary folder, and to M6_REPORT_OUT when it is set."""
     rec = built["rec"]
     S = stmts(rec)
     xd = S["XD"]["payload"]["content"]
-    rep = {"what_m6_does_not_show": "The family of operators, its arguments, the named options, the worlds and the "
+    rep = {"guard": "The guard of B2 runs inside the same Python process as the operators. It is not a boundary "
+                    "against an operator written to get round it; this matters once an operator is written by "
+                    "something other than this build. Shown: the operators as filed (operators_sha256 under blind) "
+                    "cause no event the guard refuses, and the routes listed under blind are stopped.",
+           "what_m6_does_not_show": "The family of operators, its arguments, the named options, the worlds and the "
                                     "contrary worlds were chosen by an agent that had computed every verdict before "
                                     "stating them. The six checks show that the operator functions have no channel to "
                                     "the record or the cells and that their outputs do not vary with them; they do not "
@@ -459,13 +572,31 @@ def test_report(built) -> None:
         traj[name] = {"states": len(states), "distinct": distinct, "D_flagged": f["D"], "B_flagged": f["B"],
                       "D_neutral": f["D_neutral"]}
     rep["trajectory_family"] = traj
+    rep["trajectory_note"] = ("definition_a.flags normalises each state before the step (fix round 1, ruling 8); "
+                              "binary64 states are off sum 1 by a few units in the last place")
+    st = built["states"]
+    vec = {a: "".join(CODE[st[a][w]] for w in D.M6W) for a in st}
+    groups = V.tie_groups(vec)
+    ck = built["checker"]
+    cvec = {m: tuple(ck[conf]["families"]["V_ck"]["cells"][m][j]["effective_status"] for conf in sorted(ck)
+                     for j in D.JOBS + D.PROBES) for m in EXP["V_ck"]}
+    rep["ties"] = {"runner_groups": groups, "members_in_a_group": sum(len(g["members"]) for g in groups),
+                   "groups": len(groups), "checker": [g["members"] for g in V.tie_groups(cvec)]}
+    rep["idle_rows"] = idle_rows(built)
     rep["no_receipt_package_vs_payload"] = all(
         (c["payload"]["runner_part"]["quantity_from"] == c["payload"]["runner_part"]["runner_step"]) ==
         bool(derive.no_receipt(rec, c)) for c in rec.of_kind("runner_cell"))
-    rep.update(REPORT)
-    out = os.environ.get("M6_REPORT_OUT")
-    if out:
+    rep.update({k: v for k, v in REPORT.items() if k not in rep})
+    outs = [str(tmp_path / "m6_report.json")] + ([os.environ["M6_REPORT_OUT"]] if os.environ.get("M6_REPORT_OUT") else [])
+    for out in outs:
         with open(out, "w") as f:
             json.dump(rep, f, indent=1, default=str)
-    assert rep["what_m6_does_not_show"]
+    back = json.load(open(outs[0]))
+    assert sorted(sorted(g["members"]) for g in back["ties"]["runner_groups"]) == \
+        sorted(sorted(g["members"]) for g in EXP["groups"])
+    assert [back["ties"]["members_in_a_group"], back["ties"]["groups"]] == \
+        [EXP["ties"]["members_in_a_group"], EXP["ties"]["groups"]]
+    assert back["ties"]["checker"] == EXP["checker"]["ties"]
+    assert back["idle_rows"] == EXP["idle_rows"]
+    assert back["guard"] and back["what_m6_does_not_show"]
 

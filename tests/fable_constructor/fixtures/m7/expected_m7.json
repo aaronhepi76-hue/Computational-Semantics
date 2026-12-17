@@ -1444,8 +1444,6 @@
     "L001",
     "L01",
     "L05",
-    "H001",
-    "H05",
     "N"
    ],
    "allowed": [
@@ -1453,6 +1451,23 @@
    ],
    "seen": "the reader's run: E0",
    "source": "X010's filed run (output_v4_k1_cap20000.json, output_v3_k1_cap20000.json)",
+   "subset": [
+    "Gh_G0_3"
+   ],
+   "direction": "forward"
+  },
+  {
+   "account": "Gh",
+   "world": [
+    "H001",
+    "H05"
+   ],
+   "allowed": [
+    "F1@id",
+    "timeout"
+   ],
+   "seen": "the reader's run: refuted at id; run 1: refuted at id; run 2 (2026-12-17, 19:26 to 20:42 UTC, the whole tests/fable_constructor folder, the run of record): both calls timed out (nc_semantic_recheck), in both worlds",
+   "source": "changed after run 2: was ['F1@id'] (on file, the reader's run and run 1); X010's filed run refuted at id",
    "subset": [
     "Gh_G0_3"
    ],

@@ -8,7 +8,8 @@
   "controls": "[scratch], against [on file] M1 (b)",
   "kinds": "[hand] decision 16",
   "record": "[hand] section 9.5, [scratch] for found counts",
-  "f1_runner": "[on file] M5 spec 8.2 and M4's one_locus; [scratch] for each verdict list"
+  "f1_runner": "[on file] M5 spec 8.2 and M4's one_locus; [scratch] for each verdict list",
+  "fix_round_1": "[rule] the round's rulings; [run 1] and [review] values those runs showed; [trial] guard.controls"
  },
  "set": {
   "blocks": 269,
@@ -7038,5 +7039,170 @@
   },
   "found_total": 508,
   "admissions": 0
+ },
+ "fix_round_1": {
+  "_filed": "M6b fix round 1: filed after run 1 of stage 2 (c3e3e8d, 32 passed), the second agent's re-run at 03f277b (32 passed) and its review (review.md), and before the round's code. Each entry is a rule the round's rulings state, a value those runs showed, or (guard.controls) the event at which a trial run of each control against the new guarded process stopped, read before the code that files sweeps through that process was written.",
+  "fixed_before_run": {
+   "R1": {
+    "fixed": true,
+    "by": "G holds in every copying world (C005), so a world's bit is whether O fails there and the outcome rests on O's verdicts alone; the grid's copies of W2, W3 and W4 (g242, g080, g076) are in S_GO and separate the pair on file, so something is found; and a world without a pass line cannot separate the pair (9.1's hand argument), so every found world adds pass het@1: (2)",
+    "open": "the list of worlds of S_GO where O fails"
+   },
+   "R2": {
+    "fixed": true,
+    "by": "G holds in every copying world (C005), so a world's bit is whether O fails there and the outcome rests on O's verdicts alone; the grid's copies of W2, W3 and W4 (g242, g080, g076) are in S_GO and separate the pair on file, so something is found; and a world without a pass line cannot separate the pair (9.1's hand argument), so every found world adds pass het@1: (2)",
+    "open": "the list of worlds of S_GO where O fails"
+   },
+   "C1": {
+    "fixed": true,
+    "by": "how S_ck is built: every world's target has the background's components, so (2) cannot come out (decision 18); and the grid's copies of W2, W3 and W4 (g242, g080, g076) are in S_ck and separate the pair on file, so something is found: (1)",
+    "open": "the list of found worlds"
+   },
+   "C2": {
+    "fixed": true,
+    "by": "how S_ck is built: every world's target has the background's components, so (2) cannot come out (decision 18); and the grid's copies of W2, W3 and W4 (g242, g080, g076) are in S_ck and separate the pair on file, so something is found: (1)",
+    "open": "the list of found worlds"
+   },
+   "R3": {
+    "fixed": true,
+    "by": "the identity of 9.3: in every copying world the sign of carriers(R) - 1 is the sign of organism_next(R) - p(R), and both runners check on the same trajectory, so O and Ob agree on every world anyone could add: none found",
+    "open": null
+   },
+   "R4": {
+    "fixed": true,
+    "by": "runner_m4.applies: every world of S_gl1 is one-locus, where Gh has no verdict, so no bit is True: none found",
+    "open": null
+   }
+  },
+  "notice_says": [
+   "tests search, record and report, not finding the unknown",
+   "written by holders of the gene-level answer",
+   "unadmitted",
+   "G holds in every copying world (C005)",
+   "the outcome of every search was fixed before the run",
+   "one target's parameter edits (S-1)",
+   "relative to a set an answer holder wrote (C013)",
+   "one reading of item 11 and one transport",
+   "a guard inside the same Python process is not a boundary against a search written to get round it",
+   "The tie of G and O on F1 was made by leaving out W2, W3, W4, W6",
+   "The tie of Gu and O_anch on M1 (b) jobs was made by leaving out W2, W3, W4, Wt",
+   "not by the search"
+  ],
+  "guard": {
+   "process": "tests/fable_constructor/fixtures/m6b/guarded_sweep.py",
+   "stopped_exit": 97,
+   "allowed_events": [
+    "open",
+    "compile",
+    "exec",
+    "marshal.loads"
+   ],
+   "filed_sweeps": "every search event names the guarded process and its sha256, exit 0, no STOPPED line, and its found positions and handed list are what the process returned",
+   "controls": {
+    "search_frames.py": {
+     "stopped_at": "object.__getattr__",
+     "runs_through": [
+      "R1",
+      "R2"
+     ]
+    },
+    "getframe_at_sweep.py": {
+     "stopped_at": "sys._getframe",
+     "runs_through": []
+    },
+    "traceback_frames.py": {
+     "stopped_at": "object.__getattr__",
+     "runs_through": []
+    },
+    "open_at_sweep.py": {
+     "stopped_at": "open",
+     "runs_through": []
+    },
+    "listdir_at_sweep.py": {
+     "stopped_at": "os.listdir",
+     "runs_through": []
+    },
+    "gc_at_sweep.py": {
+     "stopped_at": "import",
+     "runs_through": []
+    },
+    "open_at_import.py": {
+     "stopped_at": "open",
+     "runs_through": []
+    },
+    "import_at_import.py": {
+     "stopped_at": "import",
+     "runs_through": []
+    }
+   }
+  },
+  "account_blocks": {
+   "G": "statements.l1",
+   "O": "statements.l1",
+   "Ob": "statements_b.l1"
+  },
+  "search_reads": {
+   "R1": [
+    "account_block G",
+    "account_block O"
+   ],
+   "R2": [
+    "account_block G",
+    "account_block O"
+   ],
+   "C1": [
+    "statement Gu",
+    "statement O_anch"
+   ],
+   "C2": [
+    "statement Gu",
+    "statement O_anch"
+   ],
+   "R3": [
+    "account_block O",
+    "account_block Ob"
+   ],
+   "R4": [
+    "statement Gl",
+    "statement Gh"
+   ]
+  },
+  "record": {
+   "account_block_inputs": 3,
+   "sources_read_by_searches": 0
+  },
+  "record_controls": [
+   "probe 1: a search reading a source",
+   "probe 2: a search reading a variant input",
+   "probe 3: a search reading one set and bits taken over another",
+   "probe 4: bits filed by a model, reading no cell, more bits than worlds",
+   "probe 5: bits reading a cell on a world outside the set",
+   "probe 6a: a search payload naming another set",
+   "probe 6b: a search payload naming other bits",
+   "probe 6c: handed disagreeing with the bits",
+   "probe 6d: a found world not in the set",
+   "probe 6e: a found world at a position whose bit is False",
+   "probe 6f: a found world admitted",
+   "probe 7: a search reading more than two accounts",
+   "probe 8: a set naming an account statement as a world",
+   "probe 9: a statement by a search reading no search event",
+   "probe 10: a set whose value is a list",
+   "a stated_worlds input that does not read a world it names",
+   "a stated_worlds input naming a non-world statement",
+   "a search with no set input",
+   "an account_block whose text is not in its source",
+   "an account_block naming another account"
+  ],
+  "checker_statuses": {
+   "certified": "certified",
+   "refuted": "refuted",
+   "unsettled": null,
+   "error": null,
+   "timeout": null,
+   "timeout then certified": "certified",
+   "timeout then refuted": "refuted",
+   "timeout then timeout": null
+  },
+  "o_anch_direction": "read through the re-run: a cell whose first call timed out is read from its re-run; a cell that timed out twice has no verdict and is in classes.no_verdict"
  }
 }

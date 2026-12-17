@@ -937,4 +937,156 @@ The reading is `.superpowers/bridge/m7_build/audit.md`; its numbers are kept. "D
 
 ## 13. As built
 
-Written after the run of record (stage 2, in a later commit).
+Written after the run of record. "Run 1" is the first run of `test_m7.py` alone (2026-12-17, 18:11 to 19:00 UTC);
+"run 2" is the run of record: the whole `tests/fable_constructor` folder, with `M7_REPORT_DIR` set to
+`fixtures/m7/report/` (19:26 to 20:42 UTC). Both ran on the checker at commit bbe94755 with a clean tree (Python
+3.12.3, z3 5.5.0.0, clingo 5.8.3, pydantic 2.14.4), with `FABLE_SLA_SCALE=2.0`.
+
+### 13.1 What is built
+
+| File | What it is |
+|---|---|
+| `src/fable_constructor/footprint.py` | the footprint rule as an operator (4.2): `footprint_anchors(target, model, target_writes, model_writes, port_map, reading)`, readings a and b, and `FootprintRefusal` (`no_counterpart`, `no_holder`, `no_image`, `reading`) |
+| `tests/fable_constructor/fixtures/brought_in/x010/run.py`, `run_v4.py` | X010's two files, unchanged (sha256 in `MANIFEST.json`, `"for": "M7"`) |
+| `tests/fable_constructor/fixtures/m7/compile_m7.py` | the targets and accounts of 3.1 to 3.3 for each alternative, form and bound setting; the at-state form; the control through `run_v4.build_spec` |
+| `tests/fable_constructor/fixtures/m7/transports_m7.json`, `inputs_m7.json`, `expected_m7.json` | the stated transports (spec form: this writer; X010 form: X010's glossary; both `as: model`), the inputs (with the value shapes of 3.5), the expectations and their counts |
+| `tests/fable_constructor/fixtures/m7/m7_driver.py` | the route of 3.5 through the record, the readings of 5.2 to 5.5, the report, the long second cap, the pinning |
+| `tests/fable_constructor/test_m7.py` | 21 tests: 9 that call no checker, 10 over the run, 2 over stored files (pinned choices, long cap) |
+| `tests/fable_constructor/fixtures/m7/report/` | run 2's `m7_cells.json` (with the record's head, seq 1516), `m7_report.txt`, and `m7_longcap.json` |
+| `tests/fable_constructor/fixtures/m7/pinned_from_run_of_record.json` | what the solver chose in run 2: per main cell the outcome, subset, pair and (r1) to (r3) |
+
+One earlier milestone's file changed, in its own commit: `test_manifest.py`'s exclusion tuple gained
+`"brought_in/x010/"` (one line; 6dd7b67). `src/fable_harness/`, `cells.py` and `record.py` are unchanged.
+
+Choices made in building, not fixed above:
+
+- **The subset (ruling 7)** is kept in M7's own check event, under `m7_subset` (the first call's and the re-run's
+  `F1Counterexample.subset_U`), beside `result`, which is `read_verdict`'s unchanged; `cells.py` is not changed.
+- **`no_receipt` from `run_state`** is read from M4's parse of `fixtures/m4/x009.l3`, filed as a source in the
+  record before any check.
+- **At-state cells:** A3's Gl-A, Gl-B, Gh-N and Gh-R read A0's at-state cells (5.3); A3's own variants get at-state
+  cells of A3's form only where one of their cells needs one (20 calls: Gl-X 10, Gm4-B 10).
+- **S2W** (5.5) is computed beside S2; it differs from S2 only in A2.
+- **Exposure** is read from the counterexample's kind; both `target_port` and `offending_source_ports` are kept.
+
+### 13.2 The first result on two-locus worlds (ruling 4)
+
+**Gm written with the many-to-one anchor list `Gm_M -> [P1, G0_0, G0_1]` (Gm-A) settles in no cell.** In run 2, as in
+run 1, every Gm-A cell times out on both calls at 20 s a call: A0, 20 of 20 (17 in `f1_stage3_bfs_le2`, 3 of the H
+worlds under `box` in `f1_stage1_folded_forward`); A1, 10 of 10; A2, 8 of 8. At the long second cap (60 s a call,
+120 s a loop, once, no re-run; 19:03 to 19:25 UTC) all 20 of A0's cells time out again, every one in
+`f1_stage3_bfs_le2` (`m7_longcap.json`). Beside it, the control's Gm (X010's v4 Gm, glossary to `PM`) returns in
+under a second in every world: NC-2b in E0, L0 to L05 and N, certified in H0 to H05, as filed. [Marr:A]
+
+Against this: the namesake and one-to-one lists settle in well under a second. Gh's (Gh-N, Gh-R) and Gl-B's are
+refuted by `F1` in every world where they do not time out, and X010's own anchor lists of A3 (Gm4-X `Gm_M -> [PM]`,
+Gl-X) settle in all ten. In A3, v4's Gm with reading b's list (Gm4-B: `[P1, G0_0, G0_1, P0]`) is refuted at `id` in
+all ten worlds, subset `[Gm_M]`, by a backward witness whose start shares do not sum to one (`x0_1` is not mentioned
+by v4's `M`, and the witness puts `pA0 = 1/2` with the other three start shares 0): a refutation off the simplex, not
+a statement about the account. Gl-B under `state` in H0 to H05 also times out (A0, A1, A3; in `f1_stage1_folded_forward`
+or `f1_shrink_forward`), where under `box` it is refuted at `id`. So within these caps the present checker does not
+settle a claim whose coarse part answers for several fine parts at once (Gm-A), and settles one-to-one claims at
+the cost of the pair that decides them; the timeouts are this machine's under these caps, and nothing shows that a
+longer cap would not settle them (13.6). [Marr:A]
+
+### 13.3 The thirty checks under each alternative (run 2)
+
+Outcomes per variant, all ten worlds (A2: its eight targets), as returned:
+
+| Alternative | Gm-A | Gl-B | Gl-A | Gh-N | Gh-R |
+|---|---|---|---|---|---|
+| A0, `box` | timeout 10 | F1@id 10 | exposure 10 | F1@id 10 | F1@id 10 |
+| A0, `state` | timeout 10 | F1@id 5, NC 1 (N), timeout 4 (H) | exposure 10 | F1@id 10 | F1@id 10 |
+| A1, `state` | timeout 10 | F1@e 5, NC 1 (N), timeout 4 (H) | exposure 10 | F1@e 10 | F1@e 8, F1@id 1 (L0), timeout 1 (H0) |
+| A2, `state` | timeout 8 | F1@id 8 | exposure 8 | F1@id 8 | F1@id 2 (L0, H0), F1@e 6 |
+
+A3 (X010's form, `state`): Gm4-X NC 6 (E0, L0 to L05, N; NC-2b), certified 4 (H); Gm4-A exposure 10; Gm4-B F1@id 10;
+Gl-X F1@id 10; Gl-A exposure 10; Gl-B F1@id 5, NC 1 (N), timeout 4 (H); Gh-N F1@id 10; Gh-R F1@id 10.
+
+The control (X010's thirty as filed): Gm as filed (NC-2b 6, certified 4); Gl refuted at `id` in all ten, subset
+`[Gl_L0]`, forward, as filed; Gh refuted at `id` (`[Gh_G0_3]`, forward) in eight worlds and timed out on both calls in
+H001 and H05 (`nc_semantic_recheck`). On file, H0 and H01 timed out; in the reader's run H0 timed out and H01 was
+refuted; in run 1 H0 was read through its re-run as refuted and H01 timed out; in run 2 H0 and H01 were refuted on the
+first call. Which of Gh's H cells times out at X010's caps changes from run to run; the others reproduce.
+
+**Pair dependence (ruling 2).** Every Gl-B, Gl-X and Gh-N refutation has a subset whose components and anchors the
+edit does not replace (`pair_dependent` false): the pair it was decided at is the first the portfolio tries, as A1
+shows (the same refutations move from `id` to `e_<tag>` when the order is reversed). Gh-R's refutations depend on the
+pair (`Kr` is replaced): in A1 and A2 they are decided at `e_<tag>` except in L0 and H0, where they are decided at
+`id`, and in A1's H0 in run 2 the cell timed out (in run 1 it was read through its re-run as F1@id). [Marr:A]
+
+**The world-state readings.** (r1) is false for every `F1` refutation of the run; (r1′) is false or vacuous (vacuous
+for Gl-B outside the H worlds, as fixed by the state variables; in A2 for all of Gl-B's). (r2) is `null` at `id`
+under X010's base (A0, A1's `id` cells, A3) and is true only where the refutation was decided at `e_<tag>` (A1) or at
+A2's base world. (r3), from the at-state cells: Gh has no witness at the state of E0, L0, H0 (where its grain-level
+claim holds) and has one in the seven other worlds; Gl-B has one in L0 to L05 and H0 to H05 and none in E0 and N; Gm-A
+has none in any world, under either bound; Gl-A is refused for exposure there too. Of A3's own: Gl-X has a witness in
+eight worlds, none in E0 and N; Gm4-B has none in any. No at-state cell timed out on both calls.
+
+### 13.4 The counts (run 2)
+
+Per alternative, label and bound, as `m7_cells.json` (`counts`) gives them. "(r1′) vac." counts vacuous readings
+apart; "re-run" counts cells read through a re-run. No cell is settled under S1 or S1′ ((r1) and (r1′) are never
+true), so those columns, 0 in every row, are not shown. Counted apart, "settled under S1′ by vacuity only" (under
+either runner reading) is 4 in the rule b and stated rows of A0, A1 and A3 and 8 in A2's: Gl-B's refutations in worlds
+where its claim fails, whose (r1′) is vacuous; (r1) is never vacuous.
+
+| Alternative, label, bound | cells | cert. | timeout | exposure | F1 false | at id | at e | NC | pair indep. | (r1) | (r1′) | (r1′) vac. | (r2) | (r3) | S0 pA | S0 grain | S2 pA | S2 grain | S2W pA | S2W grain | S3 pA | S3 grain | re-run |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| A0, rule a, box | 30 | 0 | 10 | 10 | 10 | 10 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 7 | 0 | 7 | 0 | 0 | 0 | 0 | 0 | 7 | 0 |
+| A0, rule a, state | 30 | 0 | 10 | 10 | 10 | 10 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 7 | 0 | 7 | 0 | 0 | 0 | 0 | 0 | 7 | 0 |
+| A0, rule b, box | 30 | 0 | 10 | 0 | 20 | 20 | 0 | 0 | 10 | 0 | 0 | 6 | 0 | 15 | 8 | 15 | 0 | 0 | 0 | 0 | 8 | 15 | 0 |
+| A0, rule b, state | 30 | 0 | 14 | 0 | 15 | 15 | 0 | 1 | 5 | 0 | 0 | 5 | 0 | 11 | 4 | 11 | 0 | 0 | 0 | 0 | 4 | 11 | 0 |
+| A0, stated, box | 30 | 0 | 10 | 0 | 20 | 20 | 0 | 0 | 20 | 0 | 0 | 6 | 0 | 15 | 8 | 15 | 0 | 0 | 0 | 0 | 8 | 15 | 1 |
+| A0, stated, state | 30 | 0 | 14 | 0 | 15 | 15 | 0 | 1 | 15 | 0 | 0 | 5 | 0 | 11 | 4 | 11 | 0 | 0 | 0 | 0 | 4 | 11 | 1 |
+| A1, rule a, state | 30 | 0 | 11 | 10 | 9 | 1 | 8 | 0 | 0 | 0 | 0 | 0 | 7 | 7 | 0 | 7 | 0 | 7 | 0 | 7 | 0 | 7 | 0 |
+| A1, rule b, state | 30 | 0 | 15 | 0 | 14 | 1 | 13 | 1 | 5 | 0 | 0 | 5 | 11 | 11 | 4 | 11 | 4 | 11 | 4 | 11 | 4 | 11 | 0 |
+| A1, stated, state | 30 | 0 | 14 | 0 | 15 | 0 | 15 | 1 | 15 | 0 | 0 | 5 | 11 | 11 | 4 | 11 | 4 | 11 | 4 | 11 | 4 | 11 | 0 |
+| A2, rule a, state | 24 | 0 | 8 | 8 | 8 | 2 | 6 | 0 | 0 | 0 | 0 | 0 | 8 | 6 | 0 | 6 | 0 | 6 | 0 | 6 | 0 | 6 | 0 |
+| A2, rule b, state | 24 | 0 | 8 | 0 | 16 | 10 | 6 | 0 | 8 | 0 | 0 | 8 | 16 | 14 | 8 | 14 | 8 | 14 | 0 | 6 | 8 | 14 | 0 |
+| A2, stated, state | 24 | 0 | 8 | 0 | 16 | 16 | 0 | 0 | 16 | 0 | 0 | 8 | 10 | 14 | 8 | 14 | 8 | 8 | 0 | 0 | 8 | 14 | 0 |
+| A3, rule a, state | 30 | 0 | 0 | 20 | 10 | 10 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 7 | 0 | 7 | 0 | 0 | 0 | 0 | 0 | 7 | 0 |
+| A3, rule b, state | 30 | 0 | 4 | 0 | 25 | 25 | 0 | 1 | 15 | 0 | 0 | 5 | 0 | 11 | 4 | 11 | 0 | 0 | 0 | 0 | 4 | 11 | 0 |
+| A3, stated, state | 30 | 4 | 0 | 0 | 20 | 20 | 0 | 6 | 20 | 0 | 0 | 6 | 0 | 15 | 8 | 15 | 0 | 0 | 0 | 0 | 8 | 15 | 0 |
+
+Read against 6.7: what was fixed before the run held (S2, S2W and (r2) are 0 in A0 and A3; no certified cell is
+settled, A3's four certificates being Gm4-X's, which carry `no_receipt`; NC-2b where `F1` holds and the edit is r
+alone; exposure for Gl-A and Gm4-A). Run 1's counts differ from run 2's only in A1 (Gh-R in H0: F1@id in run 1, so
+A1's rule a and rule b rows had one more refutation at `id` and one fewer timeout) and in the re-run column. The
+table in 6.7 is as filed before run 1; the ranges the test asserts were regenerated after run 1 (13.5) and are in
+`expected_m7.json`. These counts are set out for the owner's item 7 (6.8); M7 reads none of them as deciding.
+[Marr:A]
+
+### 13.5 Expectations changed after a run
+
+After run 1 (commit 20a2faa, naming it; driver change d3e40c4): Gl-B under `state` in H0 to H05 (A0, A1, A3) was
+filed as refuted at the pair and timed out: now `timeout`; A0's Gh-N in H0 under `state` was filed as timeout (the
+reader's run) and was refuted at `id`: both allowed; Gm4-B was not predicted (timeout, NC or certified allowed) and
+was refuted at `id` in all ten: now F1@id with `pair_dependent` false; the control's Gh in H0 was filed as timeout
+and was read through its re-run as refuted: both allowed; A2's Gl-B (r1′) is vacuous; the counts were regenerated;
+the expected count of cells read through a re-run ranges over all cells.
+
+After run 2 (commit 3c5631c, naming it): the control's Gh in H001 and H05 was filed as refuted at `id` (on file, in the
+reader's run and in run 1) and timed out on both calls: both allowed. Both runs' cells pass the expectations as now
+filed and the pinned choices (checked offline against run 1's stored cells). No other expectation was changed after
+a run.
+
+### 13.6 Run times, test results, and what the tests do not show
+
+Run 1 (`test_m7.py` alone): 49 min, about 2921 s of checker calls, 1517 events; 3 failed (the expectations of 13.5),
+16 passed, 2 skipped. Run 2 (the folder): 76 min 53 s; 308 passed, 1 failed (`test_control_as_filed`, 13.5), 1 skipped
+(`test_pinned_from_run_of_record`, before the pin existed); M7's checker calls took about 3092 s. The long second cap
+took 23 min. `test_m7.py` alone takes about 50 minutes; most of it is Gm-A's timeouts (about 76 calls of 20 s, each
+run twice).
+
+What the tests do not show:
+
+- **Replay.** The record is written so that M3's replay could re-run it; no test replays it.
+- **Timeouts are the machine's.** Between run 1 and run 2 four cells changed between a timeout and a refutation
+  (A1's Gh-R in H0; the control's Gh in H001, H01, H05) and the cells read through a re-run changed; the expectations
+  allow both where a run showed both, and a re-run by a second agent is read through the allowed outcomes and the
+  re-run lists. The reader's timeout of A0's Gh-N in H0 did not recur in either run.
+- **That a longer cap would not settle Gm-A.** Two caps were tried; a third is not run.
+- **That the stated maps are a person's**, or that the rule matches a person's judgment (section 10).
+
+A second agent re-runs the tests after this build (section 11).

@@ -261,6 +261,13 @@ reaches them). `box` is M1's form carried to two loci, not its effect: under `bo
 populations (`x0_* = 0`), a point no world reaches, as the reader's runs show (B4, C3); only `state` gives
 population states. Both are run on the main form, and a difference between them is reported.
 
+**Decision 6's gap (fix round 1, review 1.3).** The simplex goes "in each relation that mentions all four of
+`x0_0` to `x0_3`". v4's `M` and X010's `PM` (A3) mention `x0_0`, `x0_2`, `x0_3` and `pA0`. They write `x0_1` as
+`pA0 − x0_0`, so neither gets the simplex, and the sort of the implicit `x0_1` (`pA0 − x0_0 ≥ 0`) is stated nowhere.
+3.7 says A3's bounds are "as A0" and did not adapt the rule. The compile follows the rule as written. The cells
+`Gm4-Bv` (14.1) write the bound over v4's own ports in `Gm_M`. They show that stating it does not turn Gm4-B's
+refutation into a statement about the account. [Marr:A]
+
 ### 3.4 The question, the mode, the call
 
 **Decision 7.** For world W: question `q_<tag>`, mode `strengthened_v1`, query `{"kind": "production",
@@ -294,9 +301,11 @@ recorded call), with M3's re-run of a timed-out call. Order of filing, all befor
    3.1 and 3.2, read by the footprint rule only; never passed to the checker), each with its writer.
 3. `variant` inputs: each (account, transport) pair (section 4.4), the stated ones written by this writer, the
    rule's by the operator; each reads the source and the inputs it names.
-4. `job_set` events, one per world and bound setting, form `compile_down` (one world's own target against a base,
-   as X008's compile-down); one per world, bound setting and variant of form `at_state` (section 5.3); one per world
-   of form `compile_down` for the control (section 5.6).
+4. `job_set` events, one per alternative, world and bound setting, form `compile_down` (one world's own target
+   against a base, as X008's compile-down). One per form, world and bound setting of form `at_state` (section 5.3),
+   which every variant's at-state compile reads; as built this is one per form, not one per variant (review 3.2).
+   One per world of form `compile_down` for the control (section 5.6). The like-for-like control reads it too, and
+   the Gm4-Bv cells read A3's (fix round 1).
 5. `compile` and `check` events.
 
 *Why:* M7 asks "through which route it reaches `check_account`"; the record's is the constructor's route (M2 spec,
@@ -546,8 +555,10 @@ M1 spec decisions 10 to 13 apply, with what changes for two loci:
 - **The at-state form** (decision 12, rebased): for variant V, world W and bound setting B, W's target with every
   knob component at W's value and no edit but `id`, the model likewise, contract `["id"]`, question `q_at_state`, no
   exclusions; and in every relation of both sides that is not a parameter component, after the bounds, a pin
-  `<port> == <W's value>` for each state variable it mentions and for `pA0` where it is read (`Gl_L0`), in the order
-  `x0_0` to `x0_3`, `pA0`, `r`, `sA1`, `sA2`. A witness exists at W's state iff that call's `F1` is false with direction
+  `<port> == <W's value>` for each state variable it mentions and for `pA0` wherever it is mentioned. That is
+  `Gl_L0`, where it is read, and also `P0`, `Gm_P0`, `Gh_P0`, `PM` and v4's `M`. There the `x0` pins already fix it, so
+  the extra pin changes nothing (review 3.1; the code pins `pA0` in every such relation). The order is `x0_0` to
+  `x0_3`, `pA0`, `r`, `sA1`, `sA2`. A witness exists at W's state iff that call's `F1` is false with direction
   forward or backward; an exposure or empty-anchor failure there is "no witness: exposure" (decision 13).
 - **(r2)** asks it at the world of the reported pair: `e_<tag>` is W; `id` is, with X010's base (A0, A1, A3), the
   state of none of the ten worlds (3.1), so (r2) is reported `null`, "X010's base (not one of the ten worlds)", and
@@ -746,6 +757,10 @@ reads no `check` or `runner_cell` event and precedes every job set and check.
 
 ### 6.7 Counts, and what fixed them before the run
 
+**The table below is the one filed before run 1 (a3d64b9).** Fifty-two of run 2's counts fall outside its ranges (13.4).
+The test asserted ranges regenerated after run 1 (20a2faa). Since fix round 1 it asserts ranges over the settled cells
+of each run (14.2). (Review 3.5.)
+
 The counts per alternative, label and bound were generated from the per-cell rules of 6.1 to 6.4 by
 `m7_driver.expected_count_table()` before any checker call and filed in `expected_m7.json` (`counts`) as
 [least, greatest]; the test asserts each count of the run lies in its range. A selection (a single number where the
@@ -893,7 +908,8 @@ Each choice made here is **(the specification's own)**.
 
 The reader's findings are answered in section 12. Then: X010's two files brought in (4d6c3ca) and the one-line
 change to `test_manifest.py` (6dd7b67); the expectations, the stated transports and the inputs committed (a3d64b9)
-before the code (a20d48d) and before any M7 checker call; the test run once as the run of record
+in a commit before the code's (a20d48d), both in the same second (18:11:35 UTC, when run 1 began), so that the order
+shown is an order of commits only (review 2.8), and before any M7 checker call; the test run once as the run of record
 (`FABLE_SLA_SCALE=2.0 M7_REPORT_DIR=tests/fable_constructor/fixtures/m7/report PYTHONPATH=src .venv/bin/python -m pytest
 tests/fable_constructor/test_m7.py -q -p no:cacheprovider`); the long second cap run once
 (`PYTHONPATH=src .venv/bin/python tests/fable_constructor/fixtures/m7/m7_driver.py longcap
@@ -951,9 +967,10 @@ Written after the run of record. "Run 1" is the first run of `test_m7.py` alone 
 | `tests/fable_constructor/fixtures/m7/compile_m7.py` | the targets and accounts of 3.1 to 3.3 for each alternative, form and bound setting; the at-state form; the control through `run_v4.build_spec` |
 | `tests/fable_constructor/fixtures/m7/transports_m7.json`, `inputs_m7.json`, `expected_m7.json` | the stated transports (spec form: this writer; X010 form: X010's glossary; both `as: model`), the inputs (with the value shapes of 3.5), the expectations and their counts |
 | `tests/fable_constructor/fixtures/m7/m7_driver.py` | the route of 3.5 through the record, the readings of 5.2 to 5.5, the report, the long second cap, the pinning |
-| `tests/fable_constructor/test_m7.py` | 21 tests: 9 that call no checker, 10 over the run, 2 over stored files (pinned choices, long cap) |
-| `tests/fable_constructor/fixtures/m7/report/` | run 2's `m7_cells.json` (with the record's head, seq 1516), `m7_report.txt`, and `m7_longcap.json` |
+| `tests/fable_constructor/test_m7.py` | in stage 2: 21 tests (9 that call no checker, 10 over the run, 2 over stored files). Since fix round 1: 34 tests (14.2). |
+| `tests/fable_constructor/fixtures/m7/report/` | run 2's `m7_cells.json` (with the record's head, seq 1516), `m7_report.txt` and `m7_longcap.json`. Since fix round 1 it also holds run 2's record and the long cap's record, compressed (`m7_record.jsonl.xz`, 234 KB of 67.6 MB; `m7_longcap_record.jsonl.xz`), and sidecars read from those records that name the mode, checker and caps (`provenance.json`, `m7_longcap_provenance.json`). |
 | `tests/fable_constructor/fixtures/m7/pinned_from_run_of_record.json` | what the solver chose in run 2: per main cell the outcome, subset, pair and (r1) to (r3) |
+| fix round 1 | `indep_text_m7.py`, `compiled_digests_m7.json`, `runs_on_hand_m7.json`, `report_run1/m7_cells.json.xz` (run 1's cells, kept by the builder in its scratch space and brought in), `report_run3/` (this round's run); see 14.2 |
 
 One earlier milestone's file changed, in its own commit: `test_manifest.py`'s exclusion tuple gained
 `"brought_in/x010/"` (one line; 6dd7b67). `src/fable_harness/`, `cells.py` and `record.py` are unchanged.
@@ -969,25 +986,82 @@ Choices made in building, not fixed above:
 - **S2W** (5.5) is computed beside S2; it differs from S2 only in A2.
 - **Exposure** is read from the counterexample's kind; both `target_port` and `offending_source_ports` are kept.
 
-### 13.2 The first result on two-locus worlds (ruling 4)
+### 13.2 The first result on two-locus worlds (ruling 4; corrected in fix round 1, rulings 3 and 4)
 
-**Gm written with the many-to-one anchor list `Gm_M -> [P1, G0_0, G0_1]` (Gm-A) settles in no cell.** In run 2, as in
-run 1, every Gm-A cell times out on both calls at 20 s a call: A0, 20 of 20 (17 in `f1_stage3_bfs_le2`, 3 of the H
-worlds under `box` in `f1_stage1_folded_forward`); A1, 10 of 10; A2, 8 of 8. At the long second cap (60 s a call,
-120 s a loop, once, no re-run; 19:03 to 19:25 UTC) all 20 of A0's cells time out again, every one in
-`f1_stage3_bfs_le2` (`m7_longcap.json`). Beside it, the control's Gm (X010's v4 Gm, glossary to `PM`) returns in
-under a second in every world: NC-2b in E0, L0 to L05 and N, certified in H0 to H05, as filed. [Marr:A]
+**Headline.** At these caps, showing the many-to-one identity through the step does not settle, under either
+encoding. Fix round 1 replaced the stage 2 wording, "Gm-A settles in no cell, while the control's Gm settles in
+under a second", because the two calls ask different questions (review 1.2).
 
-Against this: the namesake and one-to-one lists settle in well under a second. Gh's (Gh-N, Gh-R) and Gl-B's are
-refuted by `F1` in every world where they do not time out, and X010's own anchor lists of A3 (Gm4-X `Gm_M -> [PM]`,
-Gl-X) settle in all ten. In A3, v4's Gm with reading b's list (Gm4-B: `[P1, G0_0, G0_1, P0]`) is refuted at `id` in
-all ten worlds, subset `[Gm_M]`, by a backward witness whose start shares do not sum to one (`x0_1` is not mentioned
-by v4's `M`, and the witness puts `pA0 = 1/2` with the other three start shares 0): a refutation off the simplex, not
-a statement about the account. Gl-B under `state` in H0 to H05 also times out (A0, A1, A3; in `f1_stage1_folded_forward`
-or `f1_shrink_forward`), where under `box` it is refuted at `id`. So within these caps the present checker does not
-settle a claim whose coarse part answers for several fine parts at once (Gm-A), and settles one-to-one claims at
-the cost of the pair that decides them; the timeouts are this machine's under these caps, and nothing shows that a
-longer cap would not settle them (13.6). [Marr:A]
+**Gm-A.** Gm is written with the many-to-one anchor list `Gm_M -> [P1, G0_0, G0_1]`. Every Gm-A cell timed out on
+both calls at 20 s a call, in run 1, in run 2 and in the second agent's run:
+- A0: 20 of 20. In run 2, 17 timed out in `f1_stage3_bfs_le2` and 3 of the H worlds under `box` in
+  `f1_stage1_folded_forward`.
+- A1: 10 of 10.
+- A2: 8 of 8.
+
+At the long second cap (60 s a call, 120 s a loop, once, no re-run; 19:03 to 19:25 UTC), all 20 of A0's cells
+time out again, every one in `f1_stage3_bfs_le2` (`m7_longcap.json`). [Marr:A]
+
+**The control's Gm is another question.** It is X010's v4 Gm. Its glossary maps `PM -> Gm_M`. `PM`'s relation is
+`Gm_M`'s text without the prefix, word for word, so the control's F1 compares Gm with a copy of itself, which X010
+added to the target for that purpose. Gm-A's F1 has to show that `Gm_M` equals the sum of two haplotype updates once
+`x1_0`, `x1_1` and r are eliminated (review 1.2).
+
+The control's Gm settled in every world in run 1 and run 2:
+- NC-2b in E0, L0 to L05 and N;
+- certified in H0 to H05.
+
+It is not always fast:
+- X010's filed H001 took 6.01 s.
+- The second agent's run took 5.39 s in H01 and timed out on both calls in H05 (review 2.2).
+
+**The like-for-like control (14.1).** This is X010's encoding with `Gm_M -> [P1, G0_0, G0_1, P0]`. The second agent's
+calls refuted it at E0, at a degenerate point (subset `[Gm_I_1, Gm_M]`, backward), and timed out at H01. Section
+14.1 gives this round's run.
+
+**The reviewer's experiments (review 1.2), none run by the test.** These do not decide the timeout:
+- bounds;
+- sorts;
+- the joint edit;
+- λ against a glossary;
+- adding `Kr` to Gm-A's anchors.
+
+Wherever `Gm_M` must be shown equal to the step, the solver either finds a degenerate point (where `P0` is an
+anchor) or times out. The timeout belongs to the many-to-one anchor list at these caps. It does not belong to the
+claim, which is true by hand and by X010's runner in all ten worlds, and it does not belong to how `compile_m7.py`
+writes the cell. [Marr:A]
+
+**Against this.** Most namesake and one-to-one lists settle in about a second, but not all (review 2.1). In run 2, 40
+of the 219 settled main cells took more than 1 s on the call read, and 41 if the first call of a cell read through its
+re-run counts:
+- Seven of Gh-R's cells in A1 and A2 took 9.2 to 10.5 s.
+- Most of the rest took 1 to 2 s.
+- The longest single calls outside these were A1 Gh-N in H0 (5.8 s) and A3 Gh-R in H001 (5.5 s).
+- Gh in the H worlds sometimes settles only on the re-run. A0 Gh-N H01 settled after first calls of 20.7 s and
+  21.2 s, and the second agent's run read four other Gh cells through a re-run.
+
+Gh-N, Gh-R and Gl-B are refuted by `F1` in every world where they do not time out. X010's own anchor lists of A3
+(Gm4-X `Gm_M -> [PM]`, Gl-X) settle in all ten. Gl-B under `state` in H0 to H05 times out in every run on hand (A0,
+A1, A3); under `box` it is refuted at `id`.
+
+**Gm4-B (A3, rule b) is reported apart.** It is refuted at `id` in all ten worlds, subset `[Gm_M]`. The witness is
+backward and its start shares do not sum to one: `x0_1` is not mentioned by v4's `M`, and the witness puts
+`pA0 = 1/2` with the other three start shares at 0. This is a refutation off the simplex and says nothing about the
+account. Stating the bound does not change that (review 2.6):
+- With the bound over v4's own ports, the second agent's call is still refuted off-world in E0, on subset
+  `[Gm_I_1, Gm_M]`, at a point of no world.
+- It times out in H01.
+
+Section 14.1 gives the cells `Gm4-Bv` of this round's run. Every count that includes Gm4-B's cells is given with them
+and without them (13.4).
+
+So, within these caps, the present checker:
+- does not settle a claim whose coarse part answers for several fine parts at once, under this specification's
+  encoding or X010's;
+- settles one-to-one claims at the cost of the pair that decides them.
+
+The timeouts are this machine's under these caps. Nothing shows that a longer cap would not settle them (13.6).
+[Marr:A]
 
 ### 13.3 The thirty checks under each alternative (run 2)
 
@@ -1007,7 +1081,9 @@ The control (X010's thirty as filed): Gm as filed (NC-2b 6, certified 4); Gl ref
 `[Gl_L0]`, forward, as filed; Gh refuted at `id` (`[Gh_G0_3]`, forward) in eight worlds and timed out on both calls in
 H001 and H05 (`nc_semantic_recheck`). On file, H0 and H01 timed out; in the reader's run H0 timed out and H01 was
 refuted; in run 1 H0 was read through its re-run as refuted and H01 timed out; in run 2 H0 and H01 were refuted on the
-first call. Which of Gh's H cells times out at X010's caps changes from run to run; the others reproduce.
+first call. In the second agent's run, Gh in H001 and H05 was refuted, and the control's Gm in H05 timed out on both
+calls where every other run certified it (review 2.3). Which of the control's H cells time out at X010's caps
+changes from run to run, Gm's as well as Gh's. Gl's cells reproduce, and so do the E0, L and N cells of Gm and Gh.
 
 **Pair dependence (ruling 2).** Every Gl-B, Gl-X and Gh-N refutation has a subset whose components and anchors the
 edit does not replace (`pair_dependent` false): the pair it was decided at is the first the portfolio tries, as A1
@@ -1049,10 +1125,37 @@ where its claim fails, whose (r1′) is vacuous; (r1) is never vacuous.
 | A3, rule b, state | 30 | 0 | 4 | 0 | 25 | 25 | 0 | 1 | 15 | 0 | 0 | 5 | 0 | 11 | 4 | 11 | 0 | 0 | 0 | 0 | 4 | 11 | 0 |
 | A3, stated, state | 30 | 4 | 0 | 0 | 20 | 20 | 0 | 6 | 20 | 0 | 0 | 6 | 0 | 15 | 8 | 15 | 0 | 0 | 0 | 0 | 8 | 15 | 0 |
 
+The "stated" rows are this writer's maps, not a person's. In A0 to A2 they equal rule b's for Gm and Gl, so they
+differ from rule b only for Gh (4.1; review 3.4). In A3 they are X010's glossary.
+
+**Gm4-B apart (ruling 4).** Without Gm4-B's ten cells, A3 rule b `state` has 20 cells, of which:
+- `F1 false` 15, decided at `id` 15;
+- pair-independent 5;
+- (r3) 11;
+- S0 pA 4 and S0 grain 11, the same for S3;
+- the other counts as in the row above.
+
+Gm4-B's cells add 10 refutations at `id` and 10 pair-independent subsets. They add nothing to (r3), S0 or S3: Gm's
+claim holds, and Gm4-B has no witness at any world's state.
+
+**The counts filed first (review 1.5, 2.4).** Fifty-two of run 2's counts fall outside the ranges filed before any
+run (a3d64b9). Among them:
+- S0 pA in A0 and A1, stated and rule b, under `state`: filed 8, returned 4. With S3 and S0 grain, these follow
+  from Gl-B's H cells timing out.
+- A1's (r2), (r3), S2 and S2W.
+- A2's (r1′) vacuous: filed 0, returned 8.
+- A3 rule b's `F1 false`: filed 15 to 19, returned 25, from Gm4-B.
+
+The full list is the second agent's `exp_a3d64b9.json`, recomputed by this builder from the two files. The test of
+stage 2 asserted ranges regenerated after run 1. "With the expected counts filed first" therefore holds as an order
+of filing, not as counts that held.
+
 Read against 6.7: what was fixed before the run held (S2, S2W and (r2) are 0 in A0 and A3; no certified cell is
 settled, A3's four certificates being Gm4-X's, which carry `no_receipt`; NC-2b where `F1` holds and the edit is r
 alone; exposure for Gl-A and Gm4-A). Run 1's counts differ from run 2's only in A1 (Gh-R in H0: F1@id in run 1, so
-A1's rule a and rule b rows had one more refutation at `id` and one fewer timeout) and in the re-run column. The
+A1's rule a and rule b rows had one more refutation at `id` and one fewer timeout) and in the re-run column. Run 1's
+cells are kept since fix round 1 (`report_run1/m7_cells.json.xz`), so a reader can check this; before then no file
+supported it (review 2.5). The
 table in 6.7 is as filed before run 1; the ranges the test asserts were regenerated after run 1 (13.5) and are in
 `expected_m7.json`. These counts are set out for the owner's item 7 (6.8); M7 reads none of them as deciding.
 [Marr:A]
@@ -1068,8 +1171,12 @@ the expected count of cells read through a re-run ranges over all cells.
 
 After run 2 (commit 3c5631c, naming it): the control's Gh in H001 and H05 was filed as refuted at `id` (on file, in the
 reader's run and in run 1) and timed out on both calls: both allowed. Both runs' cells pass the expectations as now
-filed and the pinned choices (checked offline against run 1's stored cells). No other expectation was changed after
-a run.
+filed and the pinned choices. This was checked offline against run 1's cells, which this builder kept in its
+scratch space and which are kept in the repository since fix round 1 (review 2.5). No other expectation was changed
+after a run.
+
+This pattern did not converge: the second agent's run would have needed a third change, for the control's Gm in
+H05 (review 1.1). Fix round 1 replaced it with ruling 1's form of expectation (14.2).
 
 ### 13.6 Run times, test results, and what the tests do not show
 
@@ -1079,14 +1186,223 @@ Run 1 (`test_m7.py` alone): 49 min, about 2921 s of checker calls, 1517 events; 
 took 23 min. `test_m7.py` alone takes about 50 minutes; most of it is Gm-A's timeouts (about 76 calls of 20 s, each
 run twice).
 
+The second agent's run (`test_m7.py` alone, at c113752, 20:48 to 21:38 UTC) took 50 min 01 s, with about 2985 s of
+checker calls. It had 1 failure and 20 passes; the failure was the control's Gm in H05 (review 0). Run 3, this round's
+run, is in 14.3.
+
 What the tests do not show:
 
-- **Replay.** The record is written so that M3's replay could re-run it; no test replays it.
-- **Timeouts are the machine's.** Between run 1 and run 2 four cells changed between a timeout and a refutation
-  (A1's Gh-R in H0; the control's Gh in H001, H01, H05) and the cells read through a re-run changed; the expectations
-  allow both where a run showed both, and a re-run by a second agent is read through the allowed outcomes and the
-  re-run lists. The reader's timeout of A0's Gh-N in H0 did not recur in either run.
+- **Replay.** The record is written so that M3's replay could re-run it. No test replays it. Before fix round 1 the
+  record was not kept, so replay was impossible from what was kept (review 1.6). Since then run 2's record is kept,
+  and the cells are derived from it again with no checker call (14.2).
+- **Timeouts are the machine's.** Over run 1, run 2 and the second agent's run, five cells changed between a timeout
+  and a settled outcome (review 2.7; `runs_on_hand_m7.json`):
+  - A1 Gh-R H0;
+  - the control's Gh in H001, H01 and H05;
+  - the control's Gm in H05.
+
+  No main outcome other than A1 Gh-R H0 moved, and no at-state outcome moved. The cells read through a re-run changed
+  in each run. The reader's timeout of A0's Gh-N in H0 did not recur in any of the three.
+- **The pin test checks reproduction, not correctness (review 1.7).** Its pins are run 2's choices, so against run 2
+  it cannot fail. Against another run it shows whether the solver's choices reproduce where the outcome is the same.
+  In the second agent's run, all 148 F1 witnesses reproduced. It cannot show that a pin is right.
 - **That a longer cap would not settle Gm-A.** Two caps were tried; a third is not run.
 - **That the stated maps are a person's**, or that the rule matches a person's judgment (section 10).
 
 A second agent re-runs the tests after this build (section 11).
+
+### 13.7 "Done when", item by item (fix round 1, ruling 10; review 1.8)
+
+| M7's item | What is shown | What is narrower |
+|---|---|---|
+| "All 30 are run" | Every row is run under every alternative and label. The control and, since fix round 1, the like-for-like control and Gm4-Bv are run too. | Nothing narrower. |
+| "each reported with its verdict" | An outcome for each cell. | 51 of 270 main cells timed out in run 2: A0 24, A1 15, A2 8, A3 4. For the Gm row (10 of the 30) no verdict was returned in any world in this specification's form. Gm4-X's verdicts in A3 are against `PM`, a copy of itself (13.2). |
+| "the pair it was decided at" | The pair of every F1 refutation. | For pair-independent subsets (Gl-B, Gl-X, Gh-N and Gm4-B), the pair is the first one the contract lists (5.2), as A1 shows. |
+| "what it turned on" | One label per cell. | 51 cells carry "timeout". |
+| "M1's three world-state readings" | All three for every F1 refutation. | (r2) is null at every refutation at `id` under X010's base, by construction (A0, A3, and A1's `id` cells). (r1) is never true; (r1′) is false or vacuous. In A0 and A3 only (r3) carries information. For Gh at H0, (r3) rests on at-state calls that finish in 37 to 40 s against a 40 s loop cap. |
+| "with the expected counts filed first" | The counts were filed first, as an order of commits. | 52 of them did not hold and were regenerated after run 1 (13.4). The expectations' commit and the code's were made in the same second (11). Since fix round 1, the counts are asserted over settled cells, as ranges that follow from the per-cell expectations (14.2). |
+| "the footprint rule's variants reported beside the person's" | The rule's variants are reported beside the stated ones. | No person took part. In A0 to A2, the stated maps of Gm and Gl are rule b's, written by a model that knew the rule, so "beside" has content only for Gh (A0 to A2) and in A3 (X010's glossary) (4.1, 10). |
+| "the count decides whether A009's query kind goes to the owner" | Not done, by ruling 1 of stage 2: the query kind is already the owner's open item (6.8). | Not applicable. |
+
+## 14. Fix round 1: what was changed, and run 3
+
+A second agent re-ran `test_m7.py` at c113752 and read the build (`.superpowers/bridge/m7_build/review.md`). Its run
+had 1 failure and 20 passes. The failure was the control's Gm in H05, which timed out on both calls. The coordinator's
+rulings are in `fix_round_1.md`, in the same folder. The changes were committed in this order:
+1. the expectations and controls (bff6a7f);
+2. the code (8517092);
+3. one run, run 3 (b227aa1);
+4. this section and section 13 corrected.
+
+"Run 3" is `test_m7.py` alone at 8517092, 2026-12-17, 22:10 to 23:06 UTC, with `M7_REPORT_DIR` set to
+`fixtures/m7/report_run3/`.
+
+### 14.1 The cells added (rulings 3 and 4)
+
+**The like-for-like control (`control_step`, ten worlds).** This is X010's encoding as `run_v4.build_spec` writes it:
+`PM` in the target, real sorts, no bounds, X010's knob edits and `auto_exclude_other_edits`. Its glossary is
+rewritten as a λ transport, with `Gm_M -> [P1, G0_0, G0_1, P0]` in place of `PM` (`compile_m7.control_step_spec`).
+
+**Gm4-Bv (A3, `state`, ten worlds).** This is Gm4-B's map with decision 6's state bound written over v4's own ports
+in `Gm_M`: `(Gm_pA0 - Gm_x0_0) >= 0` and `Gm_pA0 + Gm_x0_2 + Gm_x0_3 == 1`. `PM` is in no Gm4 anchor list and is
+unchanged.
+
+**What was filed.** Both were filed after the second agent's two calls on each were seen (E0 refuted, H01 timed out).
+For every world the filed outcome, if the cell settles, is `F1@id`. The reason: the backward subset
+`[Gm_I_1, Gm_M]` does not hold `Gm_P0`, so `M`'s implicit `x0_1` (`pA0 − x0_0`) is tied to `Gm_I_1`'s `x0_1` in no
+world.
+
+**Run 3.** Both settled as filed in E0, L0 to L05 and N, and both timed out on both calls in the four H worlds.
+
+| Cells | E0, L0 to L05, N | H0, H001, H01, H05 |
+|---|---|---|
+| like-for-like control | F1@id in under 0.6 s, subset `[Gm_I_1, Gm_M]`, backward | timeout, `f1_stage1_folded_forward` |
+| Gm4-Bv | F1@id in 0.6 to 1.7 s, subset `[Gm_I_1, Gm_M]`, backward | timeout, `f1_stage3_bfs_le2` |
+
+In every one of these witnesses, `pA0 − x0_0` differs from the `x0_1` that `Gm_I_1` writes:
+- E0: the like-for-like control has 0 against 9/20, and Gm4-Bv has 1 against 9/20.
+- L0 to L05 and N: −1 against 0 under real sorts, and 1 against 0 under the bound.
+
+The model's own `P0`, which is not in the subset, forbids such a point. So these refutations are at points the
+model's own organization excludes, and say nothing about the account. Where no such point is found (the H worlds),
+the solver times out.
+
+This holds under X010's encoding (real sorts, no bounds, `PM` in the target) as under this specification's: anchored
+to the step, Gm's claim is not settled at these caps. The control's Gm, anchored to `PM`, settled as filed in all ten
+worlds in run 3 (H01 in 4.5 s). [Marr:A]
+
+### 14.2 What the tests now assert (rulings 1, 2 and 5 to 9)
+
+**Expectations.**
+- Each cell files `settles_as`, the one outcome it must have if it settles, and nothing about whether it settles.
+  A timed-out cell passes, whichever cell it is.
+- Where the filed rule names them, a settled cell must also have its clause (`nc`), its pair-dependence and the
+  vacuity of (r1′).
+- A reading resting on an at-state call that timed out is "not decided" and counts as not true.
+- Gm-A files NC (NC-2b) where the edit is r alone and certified in the H worlds. The claim holds by hand and by the
+  runner, and NC-2b refutes every account whose F1 holds where only r is edited (6.7). This is ruling 1's "certified"
+  read with 6.7.
+- Gl-B's twelve H cells under `state` file their refutation of before run 1. A cell whose rule allowed two outcomes
+  files the settled one of the two.
+- The control's Gh has one rule, with subset `[Gh_G0_3]` and direction forward, in all ten worlds.
+
+**Counts.**
+- The live test computes the counts over the settled cells. It compares them with
+  `expected_count_table(timed_out, at_timed_out)`, the ranges the per-cell expectations give for the cells that
+  settled in that run.
+- `timeout`, `turned on: timeout` and `read through re-run` are reported and asserted by nothing.
+- `expected_m7.json` files the table for the case where every cell settles.
+- A3 rule b is also counted without Gm4-B.
+
+**What run 2 showed** is asserted by static tests over its stored files: the counts (13.4's table), which main,
+at-state and control cells timed out, and the Gm-A line of its report. The same rules and count check are applied
+statically to run 2's and run 3's stored cells.
+
+**The compile.** Two tests fix it:
+- `indep_text_m7.py` compares all 4312 relations of the ten worlds, two forms, four organizations, two bound settings,
+  both bases and the at-state form with `run.py`'s and `run_v4.py`'s text and decision 6's conjuncts, pins, knobs and
+  edit values. The second agent wrote the core of it; it does not import `compile_m7`.
+- A digest of each of the 600 compiled specs, with its caps, is compared with `compiled_digests_m7.json`, taken
+  from the code after it was written.
+
+Run on a copy, the 24 mutations of review 1.4 were all noticed by the M7 tests that call no checker, except the
+manifest's `table_prefix`, which `test_manifest.py` notices. Among the 24 are the ten compile mutations and the four
+static ones that passed before: the writer as "person", the manifest's `for`, the manifest entry removed and Gl's
+update components emptied.
+
+**The record (ruling 6).**
+- Run 2's record and the long cap's are kept, xz-compressed (234 KB and 40 KB). So is run 3's (241 KB).
+- A static test loads each with the stored head as its head file, so M3's `Record.load` checks the chain and the
+  head. It then derives every stored cell from the record with no checker call. Run 2's 270 main, 120 at-state and 30
+  control cells, and run 3's 440 cells, are derived exactly.
+- Run 3's cells file carries a `provenance` block, naming the mode, the checker, the caps, the re-run and the long
+  cap, and every cell names it. Run 2's files predate this, so sidecars read from their records name the same, and a
+  test checks both against the records.
+- The report's first block (filed in `expected_m7.json`, `report_head`) names the mode, commit, versions and caps,
+  and what the milestone does not show. A test compares it whole.
+
+**The runs on hand (ruling 2).** `runs_on_hand_m7.json` (143 KB) gives, per cell, the outcome, timeout stage and
+seconds in run 1, run 2, the second agent's run and run 3. Its writer and source are stated per run.
+
+**The pins (ruling 7).** The pins stay run 2's. The test is a check of reproduction between two runs. Cells whose
+outcome moved against the pins are listed in the report and printed by the test.
+
+**The report (ruling 9).** It now leads with:
+- the filed block;
+- the timeouts of the run;
+- the cells that moved in the runs on hand;
+- the cells that moved against the pins.
+
+Then come the two-locus result as reworded, Gm4-B apart, and Gm4-Bv. Each cell line carries the conjuncts, the
+counterexample kind, the settled marks and where the witness is. Counts are marked with what fixed them before the
+run.
+
+### 14.3 Run 3
+
+**Result:** 31 passed, 3 skipped, in 55 min 39 s, with about 3303 s of checker calls and 1557 events. The three skips
+are the static tests over `report_run3/`, which ran before the run wrote it. After the run, the 22 static tests,
+including those over run 3's files, passed. Then the tests of the folder that call no checker were run (14.4).
+
+**What reproduced.** Every main and at-state outcome is run 2's, except A1 Gh-R in H0. That cell timed out in run 2 and
+in the second agent's run, and was refuted at `id` in run 3, as in run 1. It is the one cell that moved against the
+pins, and the report lists it. Where the outcome matched the pins, every subset, pair and reading matched.
+
+**What timed out:**
+- 50 of the 270 main cells: Gm-A's 38 and Gl-B's 12 H cells under `state`, as in every run.
+- no at-state cell;
+- the control's Gh in H01 and H05;
+- the four H cells of the like-for-like control and of Gm4-Bv.
+
+**What moved.** Over the four runs on hand, five cells moved between a timeout and a settled outcome:
+
+| Cell | run 1 | run 2 | the second agent's run | run 3 |
+|---|---|---|---|---|
+| A1 Gh-R H0 | F1@id | timeout | timeout | F1@id |
+| control Gh H001 | F1@id | timeout | F1@id | F1@id |
+| control Gh H01 | timeout | F1@id | F1@id | timeout |
+| control Gh H05 | F1@id | timeout | F1@id | timeout |
+| control Gm H05 | certified | certified | timeout | certified |
+
+No settled cell had an outcome other than its filed one. No expectation was changed after run 3. [Marr:A]
+
+
+### 14.4 The folder's tests that call no checker
+
+After run 3, at b227aa1, these were run together. They were every test file of `tests/fable_constructor/` but
+`test_m4.py`, `test_m6.py`, `test_m6b.py` and `test_m7.py`, plus `test_m7.py`'s 22 static tests.
+
+**Result:** 177 passed, 12 deselected (the 12 live M7 tests), in 14 min 58 s. The whole folder is the orchestrating
+session's run.
+
+## 15. The second agent's findings, answered (fix round 1)
+
+The review is `.superpowers/bridge/m7_build/review.md`; its numbers are kept. "Done" names where each answer is. The
+rulings are those of `fix_round_1.md`.
+
+| # | Finding | Answer | Done |
+|---|---|---|---|
+| 1.1 | The re-run fails: the control's Gm in H05 timed out on both calls | Accepted (ruling 1). Each cell now files the one outcome it must have if it settles, and nothing about whether it settles. A timed-out cell passes, whichever cell it is. Gm-A's settled outcome is "certified" in the H worlds, and NC (NC-2b) where the edit is r alone, for A0 and A1 (A2: NC everywhere). This departs from the ruling's word "certified" because NC-2b refutes every account whose F1 holds where only r is edited (6.7). | `expected_m7.json` (`settles_as`); 14.2 |
+| 1.2 | Gm-A and the control's Gm ask two questions | Accepted (ruling 3). The control's Gm is checked against `PM`, a copy of itself. The like-for-like control is run as cells of its own, filed after the second agent's two calls were seen. The headline is reworded to what the calls support. | 13.2; 14.1; the report's first block and two-locus lines |
+| 1.3 | Gm4-B's refutations are an artefact, and stating the bound does not rescue them | Accepted (ruling 4). The cells stay as built and are reported apart. Every count that includes them is given with and without them. Gm4-Bv (the bound over v4's ports) is run in the ten worlds, filed after the two calls were seen. Decision 6's gap is stated where decision 6 is. | 3.3; 13.2; 13.4; 14.1 |
+| 1.4 | No test fixes the compiled rows | Accepted (ruling 5). Two static tests were added. The first compares every compiled relation (4312) with the scripts' text, decision 6's conjuncts, the pins and the knob and edit values; its module does not import `compile_m7`. The second compares a digest of each compiled spec (600), with its caps, against a filed value taken from the code. The ten compile mutations are now noticed, and so are the four static ones that passed. | 14.2 |
+| 1.5 | What the expectations fix, and the counts filed first | Accepted (rulings 1, 8). Multi-outcome rules are replaced by one settled outcome each. The control's Gh has one rule, with its subset and direction, in all ten worlds. Counts are asserted over settled cells. The 52 counts that missed the first filing are said and listed. | 13.4; 6.7; 14.2 |
+| 1.6 | The record is not kept, and the stored files do not name the mode | Accepted (ruling 6). Run 2's record (234 KB compressed) and the long cap's are kept. A test derives the stored cells from them with no checker call. Every stored file, or a sidecar read from its record, names the mode, the checker and the caps, and every cell of round 1's files names that block. | 13.1; 13.6; 14.2 |
+| 1.7 | The pin test shows reproduction, not correctness | Accepted (ruling 7). The pins stay run 2's. The test is called a reproduction check. Cells that moved against the pins are listed in the report and printed by the test. | 13.6; 14.2 |
+| 1.8 | "Done when" is narrower than each item | Accepted (ruling 10). | 13.7 |
+| 1.9 | The report lacks what 5.7 and 6.8 say, and its first lines do not say what is not shown | Accepted (ruling 9). Each cell line now carries the conjuncts, the counterexample kind, the settled marks and where the witness is. Counts are marked with what fixed them before the run. The first block (provenance and what is not shown) is filed, and a test compares it whole. | 14.2; `report_run3/m7_report.txt` |
+| 2.1 | "Well under a second" | Corrected. 40 of 219 settled cells took more than 1 s on the call read, and Gh-R in A1 and A2 took about 10 s. | 13.2 |
+| 2.2 | The control's Gm is not always under a second | Corrected. | 13.2 |
+| 2.3 | "The others reproduce" | Corrected. The control's Gm in H05 is named too. | 13.3 |
+| 2.4 | "What was fixed before the run held" says nothing of the 52 | Corrected. | 13.4 |
+| 2.5 | Claims about run 1 that no file supports | Run 1's cells were in this builder's scratch space and are now kept (`report_run1/m7_cells.json.xz`, in `runs_on_hand_m7.json`). | 13.4; 13.5 |
+| 2.6 | Gm4-B with the simplex stated | Added. | 13.2 |
+| 2.7 | Run 2's re-run lists are one draw | Accepted (ruling 2). The runs on hand are given per cell, and the count over three runs is in 13.6. | 13.6; `runs_on_hand_m7.json` |
+| 2.8 | "Filed before the code" | Worded as an order of commits made in the same second. | 11; 13.7 |
+| 3.1 | `pA0` pinned in more relations than 5.3 says | The text is corrected to the code. | 5.3 |
+| 3.2 | At-state job sets are per form, not per variant | The text is corrected to the code. | 3.5 |
+| 3.3 | The pin test's docstring says moved cells are "reported" | They are now reported, in the report and in the test's output. | 14.2 |
+| 3.4 | The stated rows of 13.4's table | Said beside the table. | 13.4 |
+| 3.5 | The table of 6.7 is the one filed before run 1 | Said at the table. | 6.7 |
+| 3.6 | The report's line 2 joins two lines | The first block is now filed whole and compared whole. | 14.2 |
+
+Each answer above is a claim about what the build, its tests and its runs show, not about the account the cells check. [Marr:A]

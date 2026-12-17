@@ -70,7 +70,7 @@ def test_w4_04() -> None:
     got = R.pres_and_boundary(w["members"], w["jobs"], [tuple(x) for x in w["acc"]], [w["F"], w["F_prime"]])
     assert got["rows"][0]["pres_F"] == e["pres_F"]
     assert got["rows"][1]["pres_F"] == e["pres_F_prime"]
-    assert set(got["rows"][1]["pres_F"]) <= set(got["rows"][0]["pres_F"]) is e["inclusion_holds"]
+    assert (set(got["rows"][1]["pres_F"]) <= set(got["rows"][0]["pres_F"])) is e["inclusion_holds"]
     assert got["boundary_pairs"]["p1"] == e["boundary_pairs_p1"]
     assert len(got["boundary_pairs"]["p2"]) == e["boundary_pairs_p2_count"]
     assert len(got["boundary_pairs_union"]) == e["boundary_pairs_union_count"]

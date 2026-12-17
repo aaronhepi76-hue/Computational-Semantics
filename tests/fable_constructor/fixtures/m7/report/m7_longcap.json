@@ -1,0 +1,364 @@
+{
+ "cells": [
+  {
+   "world": "E0",
+   "bound": "box",
+   "variant": "Gm-A",
+   "caps": {
+    "per_call_timeout_ms": 60000,
+    "per_loop_timeout_ms": 120000
+   },
+   "status": "timeout",
+   "outcome": "timeout",
+   "secs": 60.296,
+   "timeout_stage": "f1_stage3_bfs_le2",
+   "partial_subset_checked": [
+    "Gm_I_0",
+    "Gm_M"
+   ],
+   "check": "ev_sha256:47c58f0dd3cf6a48d2cd80ec26247ffaf261a68fb33e941a305cc46f9bb79a68"
+  },
+  {
+   "world": "E0",
+   "bound": "state",
+   "variant": "Gm-A",
+   "caps": {
+    "per_call_timeout_ms": 60000,
+    "per_loop_timeout_ms": 120000
+   },
+   "status": "timeout",
+   "outcome": "timeout",
+   "secs": 60.214,
+   "timeout_stage": "f1_stage3_bfs_le2",
+   "partial_subset_checked": [
+    "Gm_M"
+   ],
+   "check": "ev_sha256:1bcd12100e930fd0eb353048ff81089b8dadac4b1326137522766d035c0a6796"
+  },
+  {
+   "world": "L0",
+   "bound": "box",
+   "variant": "Gm-A",
+   "caps": {
+    "per_call_timeout_ms": 60000,
+    "per_loop_timeout_ms": 120000
+   },
+   "status": "timeout",
+   "outcome": "timeout",
+   "secs": 87.352,
+   "timeout_stage": "f1_stage3_bfs_le2",
+   "partial_subset_checked": [
+    "Gm_M",
+    "Gm_P0"
+   ],
+   "check": "ev_sha256:4b3a099ee6e8f147feaba86f744e903f92d3af528bf546a8b1c732a77d7e82d2"
+  },
+  {
+   "world": "L0",
+   "bound": "state",
+   "variant": "Gm-A",
+   "caps": {
+    "per_call_timeout_ms": 60000,
+    "per_loop_timeout_ms": 120000
+   },
+   "status": "timeout",
+   "outcome": "timeout",
+   "secs": 60.233,
+   "timeout_stage": "f1_stage3_bfs_le2",
+   "partial_subset_checked": [
+    "Gm_M"
+   ],
+   "check": "ev_sha256:ac40c6497ea43e6b6bb06fadcd35f951a913a6f6b786c3b5fb7f04988ad4b999"
+  },
+  {
+   "world": "L001",
+   "bound": "box",
+   "variant": "Gm-A",
+   "caps": {
+    "per_call_timeout_ms": 60000,
+    "per_loop_timeout_ms": 120000
+   },
+   "status": "timeout",
+   "outcome": "timeout",
+   "secs": 87.387,
+   "timeout_stage": "f1_stage3_bfs_le2",
+   "partial_subset_checked": [
+    "Gm_M",
+    "Gm_P0"
+   ],
+   "check": "ev_sha256:2865302ffe75a937ef9796d6c9603aa5df5964e05a1b2db141879d9959734b21"
+  },
+  {
+   "world": "L001",
+   "bound": "state",
+   "variant": "Gm-A",
+   "caps": {
+    "per_call_timeout_ms": 60000,
+    "per_loop_timeout_ms": 120000
+   },
+   "status": "timeout",
+   "outcome": "timeout",
+   "secs": 60.257,
+   "timeout_stage": "f1_stage3_bfs_le2",
+   "partial_subset_checked": [
+    "Gm_M"
+   ],
+   "check": "ev_sha256:823ab0d21364f8756519240c44034c33f1c0254959dcc427927661f4f0088bc0"
+  },
+  {
+   "world": "L01",
+   "bound": "box",
+   "variant": "Gm-A",
+   "caps": {
+    "per_call_timeout_ms": 60000,
+    "per_loop_timeout_ms": 120000
+   },
+   "status": "timeout",
+   "outcome": "timeout",
+   "secs": 86.766,
+   "timeout_stage": "f1_stage3_bfs_le2",
+   "partial_subset_checked": [
+    "Gm_M",
+    "Gm_P0"
+   ],
+   "check": "ev_sha256:a4a4066d1f7a1d8f0b24a6dd2515d437c191a3e3f2cf5d3cd0136b7089b67f5e"
+  },
+  {
+   "world": "L01",
+   "bound": "state",
+   "variant": "Gm-A",
+   "caps": {
+    "per_call_timeout_ms": 60000,
+    "per_loop_timeout_ms": 120000
+   },
+   "status": "timeout",
+   "outcome": "timeout",
+   "secs": 60.229,
+   "timeout_stage": "f1_stage3_bfs_le2",
+   "partial_subset_checked": [
+    "Gm_M"
+   ],
+   "check": "ev_sha256:94bfd9eae64c26a1cf626c1c75af4618560693fb9f0e84cafa9db50fe5da4f19"
+  },
+  {
+   "world": "L05",
+   "bound": "box",
+   "variant": "Gm-A",
+   "caps": {
+    "per_call_timeout_ms": 60000,
+    "per_loop_timeout_ms": 120000
+   },
+   "status": "timeout",
+   "outcome": "timeout",
+   "secs": 86.694,
+   "timeout_stage": "f1_stage3_bfs_le2",
+   "partial_subset_checked": [
+    "Gm_M",
+    "Gm_P0"
+   ],
+   "check": "ev_sha256:a4141a6cdab7ed9bfe2ffb7ddaababa758184d6a0b3a5cce9c5690940adb007f"
+  },
+  {
+   "world": "L05",
+   "bound": "state",
+   "variant": "Gm-A",
+   "caps": {
+    "per_call_timeout_ms": 60000,
+    "per_loop_timeout_ms": 120000
+   },
+   "status": "timeout",
+   "outcome": "timeout",
+   "secs": 60.255,
+   "timeout_stage": "f1_stage3_bfs_le2",
+   "partial_subset_checked": [
+    "Gm_M"
+   ],
+   "check": "ev_sha256:4739c49b96dd9c269b793d36eacaad914ee6dd36eff347b062350f200642c142"
+  },
+  {
+   "world": "H0",
+   "bound": "box",
+   "variant": "Gm-A",
+   "caps": {
+    "per_call_timeout_ms": 60000,
+    "per_loop_timeout_ms": 120000
+   },
+   "status": "timeout",
+   "outcome": "timeout",
+   "secs": 85.389,
+   "timeout_stage": "f1_stage3_bfs_le2",
+   "partial_subset_checked": [
+    "Gm_M"
+   ],
+   "check": "ev_sha256:5e752f6abff16c1e4ae4b0a0c888d6df0753e204207dbc563f1aeb52cd3106d9"
+  },
+  {
+   "world": "H0",
+   "bound": "state",
+   "variant": "Gm-A",
+   "caps": {
+    "per_call_timeout_ms": 60000,
+    "per_loop_timeout_ms": 120000
+   },
+   "status": "timeout",
+   "outcome": "timeout",
+   "secs": 60.864,
+   "timeout_stage": "f1_stage3_bfs_le2",
+   "partial_subset_checked": [
+    "Gm_M"
+   ],
+   "check": "ev_sha256:a2229f0569860f15efaead96daba9c7b4500cd644a8de80638a4dd1e2660ee51"
+  },
+  {
+   "world": "H001",
+   "bound": "box",
+   "variant": "Gm-A",
+   "caps": {
+    "per_call_timeout_ms": 60000,
+    "per_loop_timeout_ms": 120000
+   },
+   "status": "timeout",
+   "outcome": "timeout",
+   "secs": 74.488,
+   "timeout_stage": "f1_stage3_bfs_le2",
+   "partial_subset_checked": [
+    "Gm_M"
+   ],
+   "check": "ev_sha256:94036c6459402d35749aa0d2075a1623620be1f53b68a7383866025b3689c856"
+  },
+  {
+   "world": "H001",
+   "bound": "state",
+   "variant": "Gm-A",
+   "caps": {
+    "per_call_timeout_ms": 60000,
+    "per_loop_timeout_ms": 120000
+   },
+   "status": "timeout",
+   "outcome": "timeout",
+   "secs": 60.835,
+   "timeout_stage": "f1_stage3_bfs_le2",
+   "partial_subset_checked": [
+    "Gm_M"
+   ],
+   "check": "ev_sha256:ae929d1f4b25fec3e04c968db0e0aa6d0c5b00289c5f1b72e03e988d276796f9"
+  },
+  {
+   "world": "H01",
+   "bound": "box",
+   "variant": "Gm-A",
+   "caps": {
+    "per_call_timeout_ms": 60000,
+    "per_loop_timeout_ms": 120000
+   },
+   "status": "timeout",
+   "outcome": "timeout",
+   "secs": 74.389,
+   "timeout_stage": "f1_stage3_bfs_le2",
+   "partial_subset_checked": [
+    "Gm_M"
+   ],
+   "check": "ev_sha256:561ca56ff4e18924731c91dc3478372d734d2678ea8f10468b5e396b6b1c58f9"
+  },
+  {
+   "world": "H01",
+   "bound": "state",
+   "variant": "Gm-A",
+   "caps": {
+    "per_call_timeout_ms": 60000,
+    "per_loop_timeout_ms": 120000
+   },
+   "status": "timeout",
+   "outcome": "timeout",
+   "secs": 60.813,
+   "timeout_stage": "f1_stage3_bfs_le2",
+   "partial_subset_checked": [
+    "Gm_M"
+   ],
+   "check": "ev_sha256:ab16f6e2eabb12f7ebcc30f4f39686301029de44f6ed5022cdcb042200996db4"
+  },
+  {
+   "world": "H05",
+   "bound": "box",
+   "variant": "Gm-A",
+   "caps": {
+    "per_call_timeout_ms": 60000,
+    "per_loop_timeout_ms": 120000
+   },
+   "status": "timeout",
+   "outcome": "timeout",
+   "secs": 85.397,
+   "timeout_stage": "f1_stage3_bfs_le2",
+   "partial_subset_checked": [
+    "Gm_M"
+   ],
+   "check": "ev_sha256:553db93f069ecafdff3d4d9dd726f6ae2a41ae791948f767a5a4f3fdf4c6d421"
+  },
+  {
+   "world": "H05",
+   "bound": "state",
+   "variant": "Gm-A",
+   "caps": {
+    "per_call_timeout_ms": 60000,
+    "per_loop_timeout_ms": 120000
+   },
+   "status": "timeout",
+   "outcome": "timeout",
+   "secs": 60.76,
+   "timeout_stage": "f1_stage3_bfs_le2",
+   "partial_subset_checked": [
+    "Gm_M"
+   ],
+   "check": "ev_sha256:ab7ca0a7e4c0e4a461f46ee3befe88fc97c847be0f677bf979c4bd75829744d7"
+  },
+  {
+   "world": "N",
+   "bound": "box",
+   "variant": "Gm-A",
+   "caps": {
+    "per_call_timeout_ms": 60000,
+    "per_loop_timeout_ms": 120000
+   },
+   "status": "timeout",
+   "outcome": "timeout",
+   "secs": 60.399,
+   "timeout_stage": "f1_stage3_bfs_le2",
+   "partial_subset_checked": [
+    "Gm_M",
+    "Gm_P0"
+   ],
+   "check": "ev_sha256:c8d3bd265e71f5c4a6efb5c686acd61d27b9d817f15a35b82422cde1325a0518"
+  },
+  {
+   "world": "N",
+   "bound": "state",
+   "variant": "Gm-A",
+   "caps": {
+    "per_call_timeout_ms": 60000,
+    "per_loop_timeout_ms": 120000
+   },
+   "status": "timeout",
+   "outcome": "timeout",
+   "secs": 60.559,
+   "timeout_stage": "f1_stage3_bfs_le2",
+   "partial_subset_checked": [
+    "Gm_M"
+   ],
+   "check": "ev_sha256:6948e4c3e7ba1f1ecf71b9d61b194fad5a414d302f48b5b30424a7e30197f2fe"
+  }
+ ],
+ "checker": {
+  "commit": "bbe94755cc4004906eac6f16e4153897c5a04082",
+  "tree_clean": true,
+  "versions": {
+   "python": "3.12.3",
+   "z3-solver": "5.5.0.0",
+   "clingo": "5.8.3",
+   "pydantic": "2.14.4"
+  }
+ },
+ "head": {
+  "seq": 192,
+  "digest": "ev_sha256:6948e4c3e7ba1f1ecf71b9d61b194fad5a414d302f48b5b30424a7e30197f2fe"
+ }
+}

@@ -1,0 +1,2739 @@
+{
+ "_what": "Taken from the run of record (run 2 (2026-12-17, 19:26 to 20:42 UTC, the whole tests/fable_constructor folder)), not foreseen: per cell the outcome, and the subset, pair and world-state readings the solver's witness gave. test_m7.py compares them where a cell's outcome is the pinned one (11_m7_checker_share_specification.md, 5.3 and 6.4; ruling 6).",
+ "_from": {
+  "run": "run 2 (2026-12-17, 19:26 to 20:42 UTC, the whole tests/fable_constructor folder)",
+  "head": {
+   "seq": 1516,
+   "digest": "ev_sha256:d574ef980423a418f2e67528b56374478e2c062bdf06a38d240f1abe44695025",
+   "events": 1517
+  }
+ },
+ "cells": {
+  "A0|E0|box|Gm-A": {
+   "outcome": "timeout",
+   "subset": null,
+   "pair": null,
+   "r1": null,
+   "r1p": null,
+   "r2": null,
+   "r3": null
+  },
+  "A0|E0|box|Gl-B": {
+   "outcome": "F1@id",
+   "subset": [
+    "Gl_L0"
+   ],
+   "pair": "id",
+   "r1": false,
+   "r1p": "vacuous",
+   "r2": null,
+   "r3": false
+  },
+  "A0|E0|box|Gl-A": {
+   "outcome": "exposure",
+   "subset": null,
+   "pair": null,
+   "r1": null,
+   "r1p": null,
+   "r2": null,
+   "r3": null
+  },
+  "A0|E0|box|Gh-N": {
+   "outcome": "F1@id",
+   "subset": [
+    "Gh_G0_3"
+   ],
+   "pair": "id",
+   "r1": false,
+   "r1p": false,
+   "r2": null,
+   "r3": false
+  },
+  "A0|E0|box|Gh-R": {
+   "outcome": "F1@id",
+   "subset": [
+    "Gh_G0_3"
+   ],
+   "pair": "id",
+   "r1": false,
+   "r1p": false,
+   "r2": null,
+   "r3": false
+  },
+  "A0|E0|state|Gm-A": {
+   "outcome": "timeout",
+   "subset": null,
+   "pair": null,
+   "r1": null,
+   "r1p": null,
+   "r2": null,
+   "r3": null
+  },
+  "A0|E0|state|Gl-B": {
+   "outcome": "F1@id",
+   "subset": [
+    "Gl_L0"
+   ],
+   "pair": "id",
+   "r1": false,
+   "r1p": "vacuous",
+   "r2": null,
+   "r3": false
+  },
+  "A0|E0|state|Gl-A": {
+   "outcome": "exposure",
+   "subset": null,
+   "pair": null,
+   "r1": null,
+   "r1p": null,
+   "r2": null,
+   "r3": null
+  },
+  "A0|E0|state|Gh-N": {
+   "outcome": "F1@id",
+   "subset": [
+    "Gh_G0_3"
+   ],
+   "pair": "id",
+   "r1": false,
+   "r1p": false,
+   "r2": null,
+   "r3": false
+  },
+  "A0|E0|state|Gh-R": {
+   "outcome": "F1@id",
+   "subset": [
+    "Gh_G0_3"
+   ],
+   "pair": "id",
+   "r1": false,
+   "r1p": false,
+   "r2": null,
+   "r3": false
+  },
+  "A0|L0|box|Gm-A": {
+   "outcome": "timeout",
+   "subset": null,
+   "pair": null,
+   "r1": null,
+   "r1p": null,
+   "r2": null,
+   "r3": null
+  },
+  "A0|L0|box|Gl-B": {
+   "outcome": "F1@id",
+   "subset": [
+    "Gl_L0"
+   ],
+   "pair": "id",
+   "r1": false,
+   "r1p": "vacuous",
+   "r2": null,
+   "r3": true
+  },
+  "A0|L0|box|Gl-A": {
+   "outcome": "exposure",
+   "subset": null,
+   "pair": null,
+   "r1": null,
+   "r1p": null,
+   "r2": null,
+   "r3": null
+  },
+  "A0|L0|box|Gh-N": {
+   "outcome": "F1@id",
+   "subset": [
+    "Gh_G0_3"
+   ],
+   "pair": "id",
+   "r1": false,
+   "r1p": false,
+   "r2": null,
+   "r3": false
+  },
+  "A0|L0|box|Gh-R": {
+   "outcome": "F1@id",
+   "subset": [
+    "Gh_G0_3"
+   ],
+   "pair": "id",
+   "r1": false,
+   "r1p": false,
+   "r2": null,
+   "r3": false
+  },
+  "A0|L0|state|Gm-A": {
+   "outcome": "timeout",
+   "subset": null,
+   "pair": null,
+   "r1": null,
+   "r1p": null,
+   "r2": null,
+   "r3": null
+  },
+  "A0|L0|state|Gl-B": {
+   "outcome": "F1@id",
+   "subset": [
+    "Gl_L0"
+   ],
+   "pair": "id",
+   "r1": false,
+   "r1p": "vacuous",
+   "r2": null,
+   "r3": true
+  },
+  "A0|L0|state|Gl-A": {
+   "outcome": "exposure",
+   "subset": null,
+   "pair": null,
+   "r1": null,
+   "r1p": null,
+   "r2": null,
+   "r3": null
+  },
+  "A0|L0|state|Gh-N": {
+   "outcome": "F1@id",
+   "subset": [
+    "Gh_G0_3"
+   ],
+   "pair": "id",
+   "r1": false,
+   "r1p": false,
+   "r2": null,
+   "r3": false
+  },
+  "A0|L0|state|Gh-R": {
+   "outcome": "F1@id",
+   "subset": [
+    "Gh_G0_3"
+   ],
+   "pair": "id",
+   "r1": false,
+   "r1p": false,
+   "r2": null,
+   "r3": false
+  },
+  "A0|L001|box|Gm-A": {
+   "outcome": "timeout",
+   "subset": null,
+   "pair": null,
+   "r1": null,
+   "r1p": null,
+   "r2": null,
+   "r3": null
+  },
+  "A0|L001|box|Gl-B": {
+   "outcome": "F1@id",
+   "subset": [
+    "Gl_L0"
+   ],
+   "pair": "id",
+   "r1": false,
+   "r1p": "vacuous",
+   "r2": null,
+   "r3": true
+  },
+  "A0|L001|box|Gl-A": {
+   "outcome": "exposure",
+   "subset": null,
+   "pair": null,
+   "r1": null,
+   "r1p": null,
+   "r2": null,
+   "r3": null
+  },
+  "A0|L001|box|Gh-N": {
+   "outcome": "F1@id",
+   "subset": [
+    "Gh_G0_3"
+   ],
+   "pair": "id",
+   "r1": false,
+   "r1p": false,
+   "r2": null,
+   "r3": true
+  },
+  "A0|L001|box|Gh-R": {
+   "outcome": "F1@id",
+   "subset": [
+    "Gh_G0_3"
+   ],
+   "pair": "id",
+   "r1": false,
+   "r1p": false,
+   "r2": null,
+   "r3": true
+  },
+  "A0|L001|state|Gm-A": {
+   "outcome": "timeout",
+   "subset": null,
+   "pair": null,
+   "r1": null,
+   "r1p": null,
+   "r2": null,
+   "r3": null
+  },
+  "A0|L001|state|Gl-B": {
+   "outcome": "F1@id",
+   "subset": [
+    "Gl_L0"
+   ],
+   "pair": "id",
+   "r1": false,
+   "r1p": "vacuous",
+   "r2": null,
+   "r3": true
+  },
+  "A0|L001|state|Gl-A": {
+   "outcome": "exposure",
+   "subset": null,
+   "pair": null,
+   "r1": null,
+   "r1p": null,
+   "r2": null,
+   "r3": null
+  },
+  "A0|L001|state|Gh-N": {
+   "outcome": "F1@id",
+   "subset": [
+    "Gh_G0_3"
+   ],
+   "pair": "id",
+   "r1": false,
+   "r1p": false,
+   "r2": null,
+   "r3": true
+  },
+  "A0|L001|state|Gh-R": {
+   "outcome": "F1@id",
+   "subset": [
+    "Gh_G0_3"
+   ],
+   "pair": "id",
+   "r1": false,
+   "r1p": false,
+   "r2": null,
+   "r3": true
+  },
+  "A0|L01|box|Gm-A": {
+   "outcome": "timeout",
+   "subset": null,
+   "pair": null,
+   "r1": null,
+   "r1p": null,
+   "r2": null,
+   "r3": null
+  },
+  "A0|L01|box|Gl-B": {
+   "outcome": "F1@id",
+   "subset": [
+    "Gl_L0"
+   ],
+   "pair": "id",
+   "r1": false,
+   "r1p": "vacuous",
+   "r2": null,
+   "r3": true
+  },
+  "A0|L01|box|Gl-A": {
+   "outcome": "exposure",
+   "subset": null,
+   "pair": null,
+   "r1": null,
+   "r1p": null,
+   "r2": null,
+   "r3": null
+  },
+  "A0|L01|box|Gh-N": {
+   "outcome": "F1@id",
+   "subset": [
+    "Gh_G0_3"
+   ],
+   "pair": "id",
+   "r1": false,
+   "r1p": false,
+   "r2": null,
+   "r3": true
+  },
+  "A0|L01|box|Gh-R": {
+   "outcome": "F1@id",
+   "subset": [
+    "Gh_G0_3"
+   ],
+   "pair": "id",
+   "r1": false,
+   "r1p": false,
+   "r2": null,
+   "r3": true
+  },
+  "A0|L01|state|Gm-A": {
+   "outcome": "timeout",
+   "subset": null,
+   "pair": null,
+   "r1": null,
+   "r1p": null,
+   "r2": null,
+   "r3": null
+  },
+  "A0|L01|state|Gl-B": {
+   "outcome": "F1@id",
+   "subset": [
+    "Gl_L0"
+   ],
+   "pair": "id",
+   "r1": false,
+   "r1p": "vacuous",
+   "r2": null,
+   "r3": true
+  },
+  "A0|L01|state|Gl-A": {
+   "outcome": "exposure",
+   "subset": null,
+   "pair": null,
+   "r1": null,
+   "r1p": null,
+   "r2": null,
+   "r3": null
+  },
+  "A0|L01|state|Gh-N": {
+   "outcome": "F1@id",
+   "subset": [
+    "Gh_G0_3"
+   ],
+   "pair": "id",
+   "r1": false,
+   "r1p": false,
+   "r2": null,
+   "r3": true
+  },
+  "A0|L01|state|Gh-R": {
+   "outcome": "F1@id",
+   "subset": [
+    "Gh_G0_3"
+   ],
+   "pair": "id",
+   "r1": false,
+   "r1p": false,
+   "r2": null,
+   "r3": true
+  },
+  "A0|L05|box|Gm-A": {
+   "outcome": "timeout",
+   "subset": null,
+   "pair": null,
+   "r1": null,
+   "r1p": null,
+   "r2": null,
+   "r3": null
+  },
+  "A0|L05|box|Gl-B": {
+   "outcome": "F1@id",
+   "subset": [
+    "Gl_L0"
+   ],
+   "pair": "id",
+   "r1": false,
+   "r1p": "vacuous",
+   "r2": null,
+   "r3": true
+  },
+  "A0|L05|box|Gl-A": {
+   "outcome": "exposure",
+   "subset": null,
+   "pair": null,
+   "r1": null,
+   "r1p": null,
+   "r2": null,
+   "r3": null
+  },
+  "A0|L05|box|Gh-N": {
+   "outcome": "F1@id",
+   "subset": [
+    "Gh_G0_3"
+   ],
+   "pair": "id",
+   "r1": false,
+   "r1p": false,
+   "r2": null,
+   "r3": true
+  },
+  "A0|L05|box|Gh-R": {
+   "outcome": "F1@id",
+   "subset": [
+    "Gh_G0_3"
+   ],
+   "pair": "id",
+   "r1": false,
+   "r1p": false,
+   "r2": null,
+   "r3": true
+  },
+  "A0|L05|state|Gm-A": {
+   "outcome": "timeout",
+   "subset": null,
+   "pair": null,
+   "r1": null,
+   "r1p": null,
+   "r2": null,
+   "r3": null
+  },
+  "A0|L05|state|Gl-B": {
+   "outcome": "F1@id",
+   "subset": [
+    "Gl_L0"
+   ],
+   "pair": "id",
+   "r1": false,
+   "r1p": "vacuous",
+   "r2": null,
+   "r3": true
+  },
+  "A0|L05|state|Gl-A": {
+   "outcome": "exposure",
+   "subset": null,
+   "pair": null,
+   "r1": null,
+   "r1p": null,
+   "r2": null,
+   "r3": null
+  },
+  "A0|L05|state|Gh-N": {
+   "outcome": "F1@id",
+   "subset": [
+    "Gh_G0_3"
+   ],
+   "pair": "id",
+   "r1": false,
+   "r1p": false,
+   "r2": null,
+   "r3": true
+  },
+  "A0|L05|state|Gh-R": {
+   "outcome": "F1@id",
+   "subset": [
+    "Gh_G0_3"
+   ],
+   "pair": "id",
+   "r1": false,
+   "r1p": false,
+   "r2": null,
+   "r3": true
+  },
+  "A0|H0|box|Gm-A": {
+   "outcome": "timeout",
+   "subset": null,
+   "pair": null,
+   "r1": null,
+   "r1p": null,
+   "r2": null,
+   "r3": null
+  },
+  "A0|H0|box|Gl-B": {
+   "outcome": "F1@id",
+   "subset": [
+    "Gl_L0"
+   ],
+   "pair": "id",
+   "r1": false,
+   "r1p": false,
+   "r2": null,
+   "r3": true
+  },
+  "A0|H0|box|Gl-A": {
+   "outcome": "exposure",
+   "subset": null,
+   "pair": null,
+   "r1": null,
+   "r1p": null,
+   "r2": null,
+   "r3": null
+  },
+  "A0|H0|box|Gh-N": {
+   "outcome": "F1@id",
+   "subset": [
+    "Gh_G0_3"
+   ],
+   "pair": "id",
+   "r1": false,
+   "r1p": false,
+   "r2": null,
+   "r3": false
+  },
+  "A0|H0|box|Gh-R": {
+   "outcome": "F1@id",
+   "subset": [
+    "Gh_G0_3"
+   ],
+   "pair": "id",
+   "r1": false,
+   "r1p": false,
+   "r2": null,
+   "r3": false
+  },
+  "A0|H0|state|Gm-A": {
+   "outcome": "timeout",
+   "subset": null,
+   "pair": null,
+   "r1": null,
+   "r1p": null,
+   "r2": null,
+   "r3": null
+  },
+  "A0|H0|state|Gl-B": {
+   "outcome": "timeout",
+   "subset": null,
+   "pair": null,
+   "r1": null,
+   "r1p": null,
+   "r2": null,
+   "r3": null
+  },
+  "A0|H0|state|Gl-A": {
+   "outcome": "exposure",
+   "subset": null,
+   "pair": null,
+   "r1": null,
+   "r1p": null,
+   "r2": null,
+   "r3": null
+  },
+  "A0|H0|state|Gh-N": {
+   "outcome": "F1@id",
+   "subset": [
+    "Gh_G0_3"
+   ],
+   "pair": "id",
+   "r1": false,
+   "r1p": false,
+   "r2": null,
+   "r3": false
+  },
+  "A0|H0|state|Gh-R": {
+   "outcome": "F1@id",
+   "subset": [
+    "Gh_G0_3"
+   ],
+   "pair": "id",
+   "r1": false,
+   "r1p": false,
+   "r2": null,
+   "r3": false
+  },
+  "A0|H001|box|Gm-A": {
+   "outcome": "timeout",
+   "subset": null,
+   "pair": null,
+   "r1": null,
+   "r1p": null,
+   "r2": null,
+   "r3": null
+  },
+  "A0|H001|box|Gl-B": {
+   "outcome": "F1@id",
+   "subset": [
+    "Gl_L0"
+   ],
+   "pair": "id",
+   "r1": false,
+   "r1p": false,
+   "r2": null,
+   "r3": true
+  },
+  "A0|H001|box|Gl-A": {
+   "outcome": "exposure",
+   "subset": null,
+   "pair": null,
+   "r1": null,
+   "r1p": null,
+   "r2": null,
+   "r3": null
+  },
+  "A0|H001|box|Gh-N": {
+   "outcome": "F1@id",
+   "subset": [
+    "Gh_G0_3"
+   ],
+   "pair": "id",
+   "r1": false,
+   "r1p": false,
+   "r2": null,
+   "r3": true
+  },
+  "A0|H001|box|Gh-R": {
+   "outcome": "F1@id",
+   "subset": [
+    "Gh_G0_3"
+   ],
+   "pair": "id",
+   "r1": false,
+   "r1p": false,
+   "r2": null,
+   "r3": true
+  },
+  "A0|H001|state|Gm-A": {
+   "outcome": "timeout",
+   "subset": null,
+   "pair": null,
+   "r1": null,
+   "r1p": null,
+   "r2": null,
+   "r3": null
+  },
+  "A0|H001|state|Gl-B": {
+   "outcome": "timeout",
+   "subset": null,
+   "pair": null,
+   "r1": null,
+   "r1p": null,
+   "r2": null,
+   "r3": null
+  },
+  "A0|H001|state|Gl-A": {
+   "outcome": "exposure",
+   "subset": null,
+   "pair": null,
+   "r1": null,
+   "r1p": null,
+   "r2": null,
+   "r3": null
+  },
+  "A0|H001|state|Gh-N": {
+   "outcome": "F1@id",
+   "subset": [
+    "Gh_G0_3"
+   ],
+   "pair": "id",
+   "r1": false,
+   "r1p": false,
+   "r2": null,
+   "r3": true
+  },
+  "A0|H001|state|Gh-R": {
+   "outcome": "F1@id",
+   "subset": [
+    "Gh_G0_3"
+   ],
+   "pair": "id",
+   "r1": false,
+   "r1p": false,
+   "r2": null,
+   "r3": true
+  },
+  "A0|H01|box|Gm-A": {
+   "outcome": "timeout",
+   "subset": null,
+   "pair": null,
+   "r1": null,
+   "r1p": null,
+   "r2": null,
+   "r3": null
+  },
+  "A0|H01|box|Gl-B": {
+   "outcome": "F1@id",
+   "subset": [
+    "Gl_L0"
+   ],
+   "pair": "id",
+   "r1": false,
+   "r1p": false,
+   "r2": null,
+   "r3": true
+  },
+  "A0|H01|box|Gl-A": {
+   "outcome": "exposure",
+   "subset": null,
+   "pair": null,
+   "r1": null,
+   "r1p": null,
+   "r2": null,
+   "r3": null
+  },
+  "A0|H01|box|Gh-N": {
+   "outcome": "F1@id",
+   "subset": [
+    "Gh_G0_3"
+   ],
+   "pair": "id",
+   "r1": false,
+   "r1p": false,
+   "r2": null,
+   "r3": true
+  },
+  "A0|H01|box|Gh-R": {
+   "outcome": "F1@id",
+   "subset": [
+    "Gh_G0_3"
+   ],
+   "pair": "id",
+   "r1": false,
+   "r1p": false,
+   "r2": null,
+   "r3": true
+  },
+  "A0|H01|state|Gm-A": {
+   "outcome": "timeout",
+   "subset": null,
+   "pair": null,
+   "r1": null,
+   "r1p": null,
+   "r2": null,
+   "r3": null
+  },
+  "A0|H01|state|Gl-B": {
+   "outcome": "timeout",
+   "subset": null,
+   "pair": null,
+   "r1": null,
+   "r1p": null,
+   "r2": null,
+   "r3": null
+  },
+  "A0|H01|state|Gl-A": {
+   "outcome": "exposure",
+   "subset": null,
+   "pair": null,
+   "r1": null,
+   "r1p": null,
+   "r2": null,
+   "r3": null
+  },
+  "A0|H01|state|Gh-N": {
+   "outcome": "F1@id",
+   "subset": [
+    "Gh_G0_3"
+   ],
+   "pair": "id",
+   "r1": false,
+   "r1p": false,
+   "r2": null,
+   "r3": true
+  },
+  "A0|H01|state|Gh-R": {
+   "outcome": "F1@id",
+   "subset": [
+    "Gh_G0_3"
+   ],
+   "pair": "id",
+   "r1": false,
+   "r1p": false,
+   "r2": null,
+   "r3": true
+  },
+  "A0|H05|box|Gm-A": {
+   "outcome": "timeout",
+   "subset": null,
+   "pair": null,
+   "r1": null,
+   "r1p": null,
+   "r2": null,
+   "r3": null
+  },
+  "A0|H05|box|Gl-B": {
+   "outcome": "F1@id",
+   "subset": [
+    "Gl_L0"
+   ],
+   "pair": "id",
+   "r1": false,
+   "r1p": false,
+   "r2": null,
+   "r3": true
+  },
+  "A0|H05|box|Gl-A": {
+   "outcome": "exposure",
+   "subset": null,
+   "pair": null,
+   "r1": null,
+   "r1p": null,
+   "r2": null,
+   "r3": null
+  },
+  "A0|H05|box|Gh-N": {
+   "outcome": "F1@id",
+   "subset": [
+    "Gh_G0_3"
+   ],
+   "pair": "id",
+   "r1": false,
+   "r1p": false,
+   "r2": null,
+   "r3": true
+  },
+  "A0|H05|box|Gh-R": {
+   "outcome": "F1@id",
+   "subset": [
+    "Gh_G0_3"
+   ],
+   "pair": "id",
+   "r1": false,
+   "r1p": false,
+   "r2": null,
+   "r3": true
+  },
+  "A0|H05|state|Gm-A": {
+   "outcome": "timeout",
+   "subset": null,
+   "pair": null,
+   "r1": null,
+   "r1p": null,
+   "r2": null,
+   "r3": null
+  },
+  "A0|H05|state|Gl-B": {
+   "outcome": "timeout",
+   "subset": null,
+   "pair": null,
+   "r1": null,
+   "r1p": null,
+   "r2": null,
+   "r3": null
+  },
+  "A0|H05|state|Gl-A": {
+   "outcome": "exposure",
+   "subset": null,
+   "pair": null,
+   "r1": null,
+   "r1p": null,
+   "r2": null,
+   "r3": null
+  },
+  "A0|H05|state|Gh-N": {
+   "outcome": "F1@id",
+   "subset": [
+    "Gh_G0_3"
+   ],
+   "pair": "id",
+   "r1": false,
+   "r1p": false,
+   "r2": null,
+   "r3": true
+  },
+  "A0|H05|state|Gh-R": {
+   "outcome": "F1@id",
+   "subset": [
+    "Gh_G0_3"
+   ],
+   "pair": "id",
+   "r1": false,
+   "r1p": false,
+   "r2": null,
+   "r3": true
+  },
+  "A0|N|box|Gm-A": {
+   "outcome": "timeout",
+   "subset": null,
+   "pair": null,
+   "r1": null,
+   "r1p": null,
+   "r2": null,
+   "r3": null
+  },
+  "A0|N|box|Gl-B": {
+   "outcome": "F1@id",
+   "subset": [
+    "Gl_L0"
+   ],
+   "pair": "id",
+   "r1": false,
+   "r1p": "vacuous",
+   "r2": null,
+   "r3": false
+  },
+  "A0|N|box|Gl-A": {
+   "outcome": "exposure",
+   "subset": null,
+   "pair": null,
+   "r1": null,
+   "r1p": null,
+   "r2": null,
+   "r3": null
+  },
+  "A0|N|box|Gh-N": {
+   "outcome": "F1@id",
+   "subset": [
+    "Gh_G0_3"
+   ],
+   "pair": "id",
+   "r1": false,
+   "r1p": false,
+   "r2": null,
+   "r3": true
+  },
+  "A0|N|box|Gh-R": {
+   "outcome": "F1@id",
+   "subset": [
+    "Gh_G0_3"
+   ],
+   "pair": "id",
+   "r1": false,
+   "r1p": false,
+   "r2": null,
+   "r3": true
+  },
+  "A0|N|state|Gm-A": {
+   "outcome": "timeout",
+   "subset": null,
+   "pair": null,
+   "r1": null,
+   "r1p": null,
+   "r2": null,
+   "r3": null
+  },
+  "A0|N|state|Gl-B": {
+   "outcome": "NC",
+   "subset": null,
+   "pair": null,
+   "r1": null,
+   "r1p": null,
+   "r2": null,
+   "r3": null
+  },
+  "A0|N|state|Gl-A": {
+   "outcome": "exposure",
+   "subset": null,
+   "pair": null,
+   "r1": null,
+   "r1p": null,
+   "r2": null,
+   "r3": null
+  },
+  "A0|N|state|Gh-N": {
+   "outcome": "F1@id",
+   "subset": [
+    "Gh_G0_3"
+   ],
+   "pair": "id",
+   "r1": false,
+   "r1p": false,
+   "r2": null,
+   "r3": true
+  },
+  "A0|N|state|Gh-R": {
+   "outcome": "F1@id",
+   "subset": [
+    "Gh_G0_3"
+   ],
+   "pair": "id",
+   "r1": false,
+   "r1p": false,
+   "r2": null,
+   "r3": true
+  },
+  "A1|E0|state|Gm-A": {
+   "outcome": "timeout",
+   "subset": null,
+   "pair": null,
+   "r1": null,
+   "r1p": null,
+   "r2": null,
+   "r3": null
+  },
+  "A1|E0|state|Gl-B": {
+   "outcome": "F1@e",
+   "subset": [
+    "Gl_L0"
+   ],
+   "pair": "e_E0",
+   "r1": false,
+   "r1p": "vacuous",
+   "r2": false,
+   "r3": false
+  },
+  "A1|E0|state|Gl-A": {
+   "outcome": "exposure",
+   "subset": null,
+   "pair": null,
+   "r1": null,
+   "r1p": null,
+   "r2": null,
+   "r3": null
+  },
+  "A1|E0|state|Gh-N": {
+   "outcome": "F1@e",
+   "subset": [
+    "Gh_G0_3"
+   ],
+   "pair": "e_E0",
+   "r1": false,
+   "r1p": false,
+   "r2": false,
+   "r3": false
+  },
+  "A1|E0|state|Gh-R": {
+   "outcome": "F1@e",
+   "subset": [
+    "Gh_G0_3"
+   ],
+   "pair": "e_E0",
+   "r1": false,
+   "r1p": false,
+   "r2": false,
+   "r3": false
+  },
+  "A1|L0|state|Gm-A": {
+   "outcome": "timeout",
+   "subset": null,
+   "pair": null,
+   "r1": null,
+   "r1p": null,
+   "r2": null,
+   "r3": null
+  },
+  "A1|L0|state|Gl-B": {
+   "outcome": "F1@e",
+   "subset": [
+    "Gl_L0"
+   ],
+   "pair": "e_L0",
+   "r1": false,
+   "r1p": "vacuous",
+   "r2": true,
+   "r3": true
+  },
+  "A1|L0|state|Gl-A": {
+   "outcome": "exposure",
+   "subset": null,
+   "pair": null,
+   "r1": null,
+   "r1p": null,
+   "r2": null,
+   "r3": null
+  },
+  "A1|L0|state|Gh-N": {
+   "outcome": "F1@e",
+   "subset": [
+    "Gh_G0_3"
+   ],
+   "pair": "e_L0",
+   "r1": false,
+   "r1p": false,
+   "r2": false,
+   "r3": false
+  },
+  "A1|L0|state|Gh-R": {
+   "outcome": "F1@id",
+   "subset": [
+    "Gh_G0_0"
+   ],
+   "pair": "id",
+   "r1": false,
+   "r1p": false,
+   "r2": null,
+   "r3": false
+  },
+  "A1|L001|state|Gm-A": {
+   "outcome": "timeout",
+   "subset": null,
+   "pair": null,
+   "r1": null,
+   "r1p": null,
+   "r2": null,
+   "r3": null
+  },
+  "A1|L001|state|Gl-B": {
+   "outcome": "F1@e",
+   "subset": [
+    "Gl_L0"
+   ],
+   "pair": "e_L001",
+   "r1": false,
+   "r1p": "vacuous",
+   "r2": true,
+   "r3": true
+  },
+  "A1|L001|state|Gl-A": {
+   "outcome": "exposure",
+   "subset": null,
+   "pair": null,
+   "r1": null,
+   "r1p": null,
+   "r2": null,
+   "r3": null
+  },
+  "A1|L001|state|Gh-N": {
+   "outcome": "F1@e",
+   "subset": [
+    "Gh_G0_3"
+   ],
+   "pair": "e_L001",
+   "r1": false,
+   "r1p": false,
+   "r2": true,
+   "r3": true
+  },
+  "A1|L001|state|Gh-R": {
+   "outcome": "F1@e",
+   "subset": [
+    "Gh_G0_3"
+   ],
+   "pair": "e_L001",
+   "r1": false,
+   "r1p": false,
+   "r2": true,
+   "r3": true
+  },
+  "A1|L01|state|Gm-A": {
+   "outcome": "timeout",
+   "subset": null,
+   "pair": null,
+   "r1": null,
+   "r1p": null,
+   "r2": null,
+   "r3": null
+  },
+  "A1|L01|state|Gl-B": {
+   "outcome": "F1@e",
+   "subset": [
+    "Gl_L0"
+   ],
+   "pair": "e_L01",
+   "r1": false,
+   "r1p": "vacuous",
+   "r2": true,
+   "r3": true
+  },
+  "A1|L01|state|Gl-A": {
+   "outcome": "exposure",
+   "subset": null,
+   "pair": null,
+   "r1": null,
+   "r1p": null,
+   "r2": null,
+   "r3": null
+  },
+  "A1|L01|state|Gh-N": {
+   "outcome": "F1@e",
+   "subset": [
+    "Gh_G0_3"
+   ],
+   "pair": "e_L01",
+   "r1": false,
+   "r1p": false,
+   "r2": true,
+   "r3": true
+  },
+  "A1|L01|state|Gh-R": {
+   "outcome": "F1@e",
+   "subset": [
+    "Gh_G0_3"
+   ],
+   "pair": "e_L01",
+   "r1": false,
+   "r1p": false,
+   "r2": true,
+   "r3": true
+  },
+  "A1|L05|state|Gm-A": {
+   "outcome": "timeout",
+   "subset": null,
+   "pair": null,
+   "r1": null,
+   "r1p": null,
+   "r2": null,
+   "r3": null
+  },
+  "A1|L05|state|Gl-B": {
+   "outcome": "F1@e",
+   "subset": [
+    "Gl_L0"
+   ],
+   "pair": "e_L05",
+   "r1": false,
+   "r1p": "vacuous",
+   "r2": true,
+   "r3": true
+  },
+  "A1|L05|state|Gl-A": {
+   "outcome": "exposure",
+   "subset": null,
+   "pair": null,
+   "r1": null,
+   "r1p": null,
+   "r2": null,
+   "r3": null
+  },
+  "A1|L05|state|Gh-N": {
+   "outcome": "F1@e",
+   "subset": [
+    "Gh_G0_3"
+   ],
+   "pair": "e_L05",
+   "r1": false,
+   "r1p": false,
+   "r2": true,
+   "r3": true
+  },
+  "A1|L05|state|Gh-R": {
+   "outcome": "F1@e",
+   "subset": [
+    "Gh_G0_3"
+   ],
+   "pair": "e_L05",
+   "r1": false,
+   "r1p": false,
+   "r2": true,
+   "r3": true
+  },
+  "A1|H0|state|Gm-A": {
+   "outcome": "timeout",
+   "subset": null,
+   "pair": null,
+   "r1": null,
+   "r1p": null,
+   "r2": null,
+   "r3": null
+  },
+  "A1|H0|state|Gl-B": {
+   "outcome": "timeout",
+   "subset": null,
+   "pair": null,
+   "r1": null,
+   "r1p": null,
+   "r2": null,
+   "r3": null
+  },
+  "A1|H0|state|Gl-A": {
+   "outcome": "exposure",
+   "subset": null,
+   "pair": null,
+   "r1": null,
+   "r1p": null,
+   "r2": null,
+   "r3": null
+  },
+  "A1|H0|state|Gh-N": {
+   "outcome": "F1@e",
+   "subset": [
+    "Gh_G0_3"
+   ],
+   "pair": "e_H0",
+   "r1": false,
+   "r1p": false,
+   "r2": false,
+   "r3": false
+  },
+  "A1|H0|state|Gh-R": {
+   "outcome": "timeout",
+   "subset": null,
+   "pair": null,
+   "r1": null,
+   "r1p": null,
+   "r2": null,
+   "r3": null
+  },
+  "A1|H001|state|Gm-A": {
+   "outcome": "timeout",
+   "subset": null,
+   "pair": null,
+   "r1": null,
+   "r1p": null,
+   "r2": null,
+   "r3": null
+  },
+  "A1|H001|state|Gl-B": {
+   "outcome": "timeout",
+   "subset": null,
+   "pair": null,
+   "r1": null,
+   "r1p": null,
+   "r2": null,
+   "r3": null
+  },
+  "A1|H001|state|Gl-A": {
+   "outcome": "exposure",
+   "subset": null,
+   "pair": null,
+   "r1": null,
+   "r1p": null,
+   "r2": null,
+   "r3": null
+  },
+  "A1|H001|state|Gh-N": {
+   "outcome": "F1@e",
+   "subset": [
+    "Gh_G0_3"
+   ],
+   "pair": "e_H001",
+   "r1": false,
+   "r1p": false,
+   "r2": true,
+   "r3": true
+  },
+  "A1|H001|state|Gh-R": {
+   "outcome": "F1@e",
+   "subset": [
+    "Gh_G0_3"
+   ],
+   "pair": "e_H001",
+   "r1": false,
+   "r1p": false,
+   "r2": true,
+   "r3": true
+  },
+  "A1|H01|state|Gm-A": {
+   "outcome": "timeout",
+   "subset": null,
+   "pair": null,
+   "r1": null,
+   "r1p": null,
+   "r2": null,
+   "r3": null
+  },
+  "A1|H01|state|Gl-B": {
+   "outcome": "timeout",
+   "subset": null,
+   "pair": null,
+   "r1": null,
+   "r1p": null,
+   "r2": null,
+   "r3": null
+  },
+  "A1|H01|state|Gl-A": {
+   "outcome": "exposure",
+   "subset": null,
+   "pair": null,
+   "r1": null,
+   "r1p": null,
+   "r2": null,
+   "r3": null
+  },
+  "A1|H01|state|Gh-N": {
+   "outcome": "F1@e",
+   "subset": [
+    "Gh_G0_3"
+   ],
+   "pair": "e_H01",
+   "r1": false,
+   "r1p": false,
+   "r2": true,
+   "r3": true
+  },
+  "A1|H01|state|Gh-R": {
+   "outcome": "F1@e",
+   "subset": [
+    "Gh_G0_3"
+   ],
+   "pair": "e_H01",
+   "r1": false,
+   "r1p": false,
+   "r2": true,
+   "r3": true
+  },
+  "A1|H05|state|Gm-A": {
+   "outcome": "timeout",
+   "subset": null,
+   "pair": null,
+   "r1": null,
+   "r1p": null,
+   "r2": null,
+   "r3": null
+  },
+  "A1|H05|state|Gl-B": {
+   "outcome": "timeout",
+   "subset": null,
+   "pair": null,
+   "r1": null,
+   "r1p": null,
+   "r2": null,
+   "r3": null
+  },
+  "A1|H05|state|Gl-A": {
+   "outcome": "exposure",
+   "subset": null,
+   "pair": null,
+   "r1": null,
+   "r1p": null,
+   "r2": null,
+   "r3": null
+  },
+  "A1|H05|state|Gh-N": {
+   "outcome": "F1@e",
+   "subset": [
+    "Gh_G0_3"
+   ],
+   "pair": "e_H05",
+   "r1": false,
+   "r1p": false,
+   "r2": true,
+   "r3": true
+  },
+  "A1|H05|state|Gh-R": {
+   "outcome": "F1@e",
+   "subset": [
+    "Gh_G0_3"
+   ],
+   "pair": "e_H05",
+   "r1": false,
+   "r1p": false,
+   "r2": true,
+   "r3": true
+  },
+  "A1|N|state|Gm-A": {
+   "outcome": "timeout",
+   "subset": null,
+   "pair": null,
+   "r1": null,
+   "r1p": null,
+   "r2": null,
+   "r3": null
+  },
+  "A1|N|state|Gl-B": {
+   "outcome": "NC",
+   "subset": null,
+   "pair": null,
+   "r1": null,
+   "r1p": null,
+   "r2": null,
+   "r3": null
+  },
+  "A1|N|state|Gl-A": {
+   "outcome": "exposure",
+   "subset": null,
+   "pair": null,
+   "r1": null,
+   "r1p": null,
+   "r2": null,
+   "r3": null
+  },
+  "A1|N|state|Gh-N": {
+   "outcome": "F1@e",
+   "subset": [
+    "Gh_G0_3"
+   ],
+   "pair": "e_N",
+   "r1": false,
+   "r1p": false,
+   "r2": true,
+   "r3": true
+  },
+  "A1|N|state|Gh-R": {
+   "outcome": "F1@e",
+   "subset": [
+    "Gh_G0_3"
+   ],
+   "pair": "e_N",
+   "r1": false,
+   "r1p": false,
+   "r2": true,
+   "r3": true
+  },
+  "A2|L0|state|Gm-A": {
+   "outcome": "timeout",
+   "subset": null,
+   "pair": null,
+   "r1": null,
+   "r1p": null,
+   "r2": null,
+   "r3": null
+  },
+  "A2|L0|state|Gl-B": {
+   "outcome": "F1@id",
+   "subset": [
+    "Gl_L0"
+   ],
+   "pair": "id",
+   "r1": false,
+   "r1p": "vacuous",
+   "r2": true,
+   "r3": true
+  },
+  "A2|L0|state|Gl-A": {
+   "outcome": "exposure",
+   "subset": null,
+   "pair": null,
+   "r1": null,
+   "r1p": null,
+   "r2": null,
+   "r3": null
+  },
+  "A2|L0|state|Gh-N": {
+   "outcome": "F1@id",
+   "subset": [
+    "Gh_G0_3"
+   ],
+   "pair": "id",
+   "r1": false,
+   "r1p": false,
+   "r2": true,
+   "r3": false
+  },
+  "A2|L0|state|Gh-R": {
+   "outcome": "F1@id",
+   "subset": [
+    "Gh_G0_3"
+   ],
+   "pair": "id",
+   "r1": false,
+   "r1p": false,
+   "r2": true,
+   "r3": false
+  },
+  "A2|L001|state|Gm-A": {
+   "outcome": "timeout",
+   "subset": null,
+   "pair": null,
+   "r1": null,
+   "r1p": null,
+   "r2": null,
+   "r3": null
+  },
+  "A2|L001|state|Gl-B": {
+   "outcome": "F1@id",
+   "subset": [
+    "Gl_L0"
+   ],
+   "pair": "id",
+   "r1": false,
+   "r1p": "vacuous",
+   "r2": true,
+   "r3": true
+  },
+  "A2|L001|state|Gl-A": {
+   "outcome": "exposure",
+   "subset": null,
+   "pair": null,
+   "r1": null,
+   "r1p": null,
+   "r2": null,
+   "r3": null
+  },
+  "A2|L001|state|Gh-N": {
+   "outcome": "F1@id",
+   "subset": [
+    "Gh_G0_3"
+   ],
+   "pair": "id",
+   "r1": false,
+   "r1p": false,
+   "r2": false,
+   "r3": true
+  },
+  "A2|L001|state|Gh-R": {
+   "outcome": "F1@e",
+   "subset": [
+    "Gh_G0_0"
+   ],
+   "pair": "e_L001",
+   "r1": false,
+   "r1p": false,
+   "r2": true,
+   "r3": true
+  },
+  "A2|L01|state|Gm-A": {
+   "outcome": "timeout",
+   "subset": null,
+   "pair": null,
+   "r1": null,
+   "r1p": null,
+   "r2": null,
+   "r3": null
+  },
+  "A2|L01|state|Gl-B": {
+   "outcome": "F1@id",
+   "subset": [
+    "Gl_L0"
+   ],
+   "pair": "id",
+   "r1": false,
+   "r1p": "vacuous",
+   "r2": true,
+   "r3": true
+  },
+  "A2|L01|state|Gl-A": {
+   "outcome": "exposure",
+   "subset": null,
+   "pair": null,
+   "r1": null,
+   "r1p": null,
+   "r2": null,
+   "r3": null
+  },
+  "A2|L01|state|Gh-N": {
+   "outcome": "F1@id",
+   "subset": [
+    "Gh_G0_3"
+   ],
+   "pair": "id",
+   "r1": false,
+   "r1p": false,
+   "r2": false,
+   "r3": true
+  },
+  "A2|L01|state|Gh-R": {
+   "outcome": "F1@e",
+   "subset": [
+    "Gh_G0_0"
+   ],
+   "pair": "e_L01",
+   "r1": false,
+   "r1p": false,
+   "r2": true,
+   "r3": true
+  },
+  "A2|L05|state|Gm-A": {
+   "outcome": "timeout",
+   "subset": null,
+   "pair": null,
+   "r1": null,
+   "r1p": null,
+   "r2": null,
+   "r3": null
+  },
+  "A2|L05|state|Gl-B": {
+   "outcome": "F1@id",
+   "subset": [
+    "Gl_L0"
+   ],
+   "pair": "id",
+   "r1": false,
+   "r1p": "vacuous",
+   "r2": true,
+   "r3": true
+  },
+  "A2|L05|state|Gl-A": {
+   "outcome": "exposure",
+   "subset": null,
+   "pair": null,
+   "r1": null,
+   "r1p": null,
+   "r2": null,
+   "r3": null
+  },
+  "A2|L05|state|Gh-N": {
+   "outcome": "F1@id",
+   "subset": [
+    "Gh_G0_3"
+   ],
+   "pair": "id",
+   "r1": false,
+   "r1p": false,
+   "r2": false,
+   "r3": true
+  },
+  "A2|L05|state|Gh-R": {
+   "outcome": "F1@e",
+   "subset": [
+    "Gh_G0_0"
+   ],
+   "pair": "e_L05",
+   "r1": false,
+   "r1p": false,
+   "r2": true,
+   "r3": true
+  },
+  "A2|H0|state|Gm-A": {
+   "outcome": "timeout",
+   "subset": null,
+   "pair": null,
+   "r1": null,
+   "r1p": null,
+   "r2": null,
+   "r3": null
+  },
+  "A2|H0|state|Gl-B": {
+   "outcome": "F1@id",
+   "subset": [
+    "Gl_L0"
+   ],
+   "pair": "id",
+   "r1": false,
+   "r1p": "vacuous",
+   "r2": true,
+   "r3": true
+  },
+  "A2|H0|state|Gl-A": {
+   "outcome": "exposure",
+   "subset": null,
+   "pair": null,
+   "r1": null,
+   "r1p": null,
+   "r2": null,
+   "r3": null
+  },
+  "A2|H0|state|Gh-N": {
+   "outcome": "F1@id",
+   "subset": [
+    "Gh_G0_3"
+   ],
+   "pair": "id",
+   "r1": false,
+   "r1p": false,
+   "r2": true,
+   "r3": false
+  },
+  "A2|H0|state|Gh-R": {
+   "outcome": "F1@id",
+   "subset": [
+    "Gh_G0_3"
+   ],
+   "pair": "id",
+   "r1": false,
+   "r1p": false,
+   "r2": true,
+   "r3": false
+  },
+  "A2|H001|state|Gm-A": {
+   "outcome": "timeout",
+   "subset": null,
+   "pair": null,
+   "r1": null,
+   "r1p": null,
+   "r2": null,
+   "r3": null
+  },
+  "A2|H001|state|Gl-B": {
+   "outcome": "F1@id",
+   "subset": [
+    "Gl_L0"
+   ],
+   "pair": "id",
+   "r1": false,
+   "r1p": "vacuous",
+   "r2": true,
+   "r3": true
+  },
+  "A2|H001|state|Gl-A": {
+   "outcome": "exposure",
+   "subset": null,
+   "pair": null,
+   "r1": null,
+   "r1p": null,
+   "r2": null,
+   "r3": null
+  },
+  "A2|H001|state|Gh-N": {
+   "outcome": "F1@id",
+   "subset": [
+    "Gh_G0_3"
+   ],
+   "pair": "id",
+   "r1": false,
+   "r1p": false,
+   "r2": false,
+   "r3": true
+  },
+  "A2|H001|state|Gh-R": {
+   "outcome": "F1@e",
+   "subset": [
+    "Gh_G0_0"
+   ],
+   "pair": "e_H001",
+   "r1": false,
+   "r1p": false,
+   "r2": true,
+   "r3": true
+  },
+  "A2|H01|state|Gm-A": {
+   "outcome": "timeout",
+   "subset": null,
+   "pair": null,
+   "r1": null,
+   "r1p": null,
+   "r2": null,
+   "r3": null
+  },
+  "A2|H01|state|Gl-B": {
+   "outcome": "F1@id",
+   "subset": [
+    "Gl_L0"
+   ],
+   "pair": "id",
+   "r1": false,
+   "r1p": "vacuous",
+   "r2": true,
+   "r3": true
+  },
+  "A2|H01|state|Gl-A": {
+   "outcome": "exposure",
+   "subset": null,
+   "pair": null,
+   "r1": null,
+   "r1p": null,
+   "r2": null,
+   "r3": null
+  },
+  "A2|H01|state|Gh-N": {
+   "outcome": "F1@id",
+   "subset": [
+    "Gh_G0_3"
+   ],
+   "pair": "id",
+   "r1": false,
+   "r1p": false,
+   "r2": false,
+   "r3": true
+  },
+  "A2|H01|state|Gh-R": {
+   "outcome": "F1@e",
+   "subset": [
+    "Gh_G0_3"
+   ],
+   "pair": "e_H01",
+   "r1": false,
+   "r1p": false,
+   "r2": true,
+   "r3": true
+  },
+  "A2|H05|state|Gm-A": {
+   "outcome": "timeout",
+   "subset": null,
+   "pair": null,
+   "r1": null,
+   "r1p": null,
+   "r2": null,
+   "r3": null
+  },
+  "A2|H05|state|Gl-B": {
+   "outcome": "F1@id",
+   "subset": [
+    "Gl_L0"
+   ],
+   "pair": "id",
+   "r1": false,
+   "r1p": "vacuous",
+   "r2": true,
+   "r3": true
+  },
+  "A2|H05|state|Gl-A": {
+   "outcome": "exposure",
+   "subset": null,
+   "pair": null,
+   "r1": null,
+   "r1p": null,
+   "r2": null,
+   "r3": null
+  },
+  "A2|H05|state|Gh-N": {
+   "outcome": "F1@id",
+   "subset": [
+    "Gh_G0_3"
+   ],
+   "pair": "id",
+   "r1": false,
+   "r1p": false,
+   "r2": false,
+   "r3": true
+  },
+  "A2|H05|state|Gh-R": {
+   "outcome": "F1@e",
+   "subset": [
+    "Gh_G0_0"
+   ],
+   "pair": "e_H05",
+   "r1": false,
+   "r1p": false,
+   "r2": true,
+   "r3": true
+  },
+  "A3|E0|state|Gm4-X": {
+   "outcome": "NC",
+   "subset": null,
+   "pair": null,
+   "r1": null,
+   "r1p": null,
+   "r2": null,
+   "r3": null
+  },
+  "A3|E0|state|Gm4-A": {
+   "outcome": "exposure",
+   "subset": null,
+   "pair": null,
+   "r1": null,
+   "r1p": null,
+   "r2": null,
+   "r3": null
+  },
+  "A3|E0|state|Gm4-B": {
+   "outcome": "F1@id",
+   "subset": [
+    "Gm_M"
+   ],
+   "pair": "id",
+   "r1": false,
+   "r1p": false,
+   "r2": null,
+   "r3": false
+  },
+  "A3|E0|state|Gl-X": {
+   "outcome": "F1@id",
+   "subset": [
+    "Gl_L0"
+   ],
+   "pair": "id",
+   "r1": false,
+   "r1p": "vacuous",
+   "r2": null,
+   "r3": false
+  },
+  "A3|E0|state|Gl-A": {
+   "outcome": "exposure",
+   "subset": null,
+   "pair": null,
+   "r1": null,
+   "r1p": null,
+   "r2": null,
+   "r3": null
+  },
+  "A3|E0|state|Gl-B": {
+   "outcome": "F1@id",
+   "subset": [
+    "Gl_L0"
+   ],
+   "pair": "id",
+   "r1": false,
+   "r1p": "vacuous",
+   "r2": null,
+   "r3": false
+  },
+  "A3|E0|state|Gh-N": {
+   "outcome": "F1@id",
+   "subset": [
+    "Gh_G0_3"
+   ],
+   "pair": "id",
+   "r1": false,
+   "r1p": false,
+   "r2": null,
+   "r3": false
+  },
+  "A3|E0|state|Gh-R": {
+   "outcome": "F1@id",
+   "subset": [
+    "Gh_G0_3"
+   ],
+   "pair": "id",
+   "r1": false,
+   "r1p": false,
+   "r2": null,
+   "r3": false
+  },
+  "A3|L0|state|Gm4-X": {
+   "outcome": "NC",
+   "subset": null,
+   "pair": null,
+   "r1": null,
+   "r1p": null,
+   "r2": null,
+   "r3": null
+  },
+  "A3|L0|state|Gm4-A": {
+   "outcome": "exposure",
+   "subset": null,
+   "pair": null,
+   "r1": null,
+   "r1p": null,
+   "r2": null,
+   "r3": null
+  },
+  "A3|L0|state|Gm4-B": {
+   "outcome": "F1@id",
+   "subset": [
+    "Gm_M"
+   ],
+   "pair": "id",
+   "r1": false,
+   "r1p": false,
+   "r2": null,
+   "r3": false
+  },
+  "A3|L0|state|Gl-X": {
+   "outcome": "F1@id",
+   "subset": [
+    "Gl_L0"
+   ],
+   "pair": "id",
+   "r1": false,
+   "r1p": "vacuous",
+   "r2": null,
+   "r3": true
+  },
+  "A3|L0|state|Gl-A": {
+   "outcome": "exposure",
+   "subset": null,
+   "pair": null,
+   "r1": null,
+   "r1p": null,
+   "r2": null,
+   "r3": null
+  },
+  "A3|L0|state|Gl-B": {
+   "outcome": "F1@id",
+   "subset": [
+    "Gl_L0"
+   ],
+   "pair": "id",
+   "r1": false,
+   "r1p": "vacuous",
+   "r2": null,
+   "r3": true
+  },
+  "A3|L0|state|Gh-N": {
+   "outcome": "F1@id",
+   "subset": [
+    "Gh_G0_3"
+   ],
+   "pair": "id",
+   "r1": false,
+   "r1p": false,
+   "r2": null,
+   "r3": false
+  },
+  "A3|L0|state|Gh-R": {
+   "outcome": "F1@id",
+   "subset": [
+    "Gh_G0_3"
+   ],
+   "pair": "id",
+   "r1": false,
+   "r1p": false,
+   "r2": null,
+   "r3": false
+  },
+  "A3|L001|state|Gm4-X": {
+   "outcome": "NC",
+   "subset": null,
+   "pair": null,
+   "r1": null,
+   "r1p": null,
+   "r2": null,
+   "r3": null
+  },
+  "A3|L001|state|Gm4-A": {
+   "outcome": "exposure",
+   "subset": null,
+   "pair": null,
+   "r1": null,
+   "r1p": null,
+   "r2": null,
+   "r3": null
+  },
+  "A3|L001|state|Gm4-B": {
+   "outcome": "F1@id",
+   "subset": [
+    "Gm_M"
+   ],
+   "pair": "id",
+   "r1": false,
+   "r1p": false,
+   "r2": null,
+   "r3": false
+  },
+  "A3|L001|state|Gl-X": {
+   "outcome": "F1@id",
+   "subset": [
+    "Gl_L0"
+   ],
+   "pair": "id",
+   "r1": false,
+   "r1p": "vacuous",
+   "r2": null,
+   "r3": true
+  },
+  "A3|L001|state|Gl-A": {
+   "outcome": "exposure",
+   "subset": null,
+   "pair": null,
+   "r1": null,
+   "r1p": null,
+   "r2": null,
+   "r3": null
+  },
+  "A3|L001|state|Gl-B": {
+   "outcome": "F1@id",
+   "subset": [
+    "Gl_L0"
+   ],
+   "pair": "id",
+   "r1": false,
+   "r1p": "vacuous",
+   "r2": null,
+   "r3": true
+  },
+  "A3|L001|state|Gh-N": {
+   "outcome": "F1@id",
+   "subset": [
+    "Gh_G0_3"
+   ],
+   "pair": "id",
+   "r1": false,
+   "r1p": false,
+   "r2": null,
+   "r3": true
+  },
+  "A3|L001|state|Gh-R": {
+   "outcome": "F1@id",
+   "subset": [
+    "Gh_G0_3"
+   ],
+   "pair": "id",
+   "r1": false,
+   "r1p": false,
+   "r2": null,
+   "r3": true
+  },
+  "A3|L01|state|Gm4-X": {
+   "outcome": "NC",
+   "subset": null,
+   "pair": null,
+   "r1": null,
+   "r1p": null,
+   "r2": null,
+   "r3": null
+  },
+  "A3|L01|state|Gm4-A": {
+   "outcome": "exposure",
+   "subset": null,
+   "pair": null,
+   "r1": null,
+   "r1p": null,
+   "r2": null,
+   "r3": null
+  },
+  "A3|L01|state|Gm4-B": {
+   "outcome": "F1@id",
+   "subset": [
+    "Gm_M"
+   ],
+   "pair": "id",
+   "r1": false,
+   "r1p": false,
+   "r2": null,
+   "r3": false
+  },
+  "A3|L01|state|Gl-X": {
+   "outcome": "F1@id",
+   "subset": [
+    "Gl_L0"
+   ],
+   "pair": "id",
+   "r1": false,
+   "r1p": "vacuous",
+   "r2": null,
+   "r3": true
+  },
+  "A3|L01|state|Gl-A": {
+   "outcome": "exposure",
+   "subset": null,
+   "pair": null,
+   "r1": null,
+   "r1p": null,
+   "r2": null,
+   "r3": null
+  },
+  "A3|L01|state|Gl-B": {
+   "outcome": "F1@id",
+   "subset": [
+    "Gl_L0"
+   ],
+   "pair": "id",
+   "r1": false,
+   "r1p": "vacuous",
+   "r2": null,
+   "r3": true
+  },
+  "A3|L01|state|Gh-N": {
+   "outcome": "F1@id",
+   "subset": [
+    "Gh_G0_3"
+   ],
+   "pair": "id",
+   "r1": false,
+   "r1p": false,
+   "r2": null,
+   "r3": true
+  },
+  "A3|L01|state|Gh-R": {
+   "outcome": "F1@id",
+   "subset": [
+    "Gh_G0_3"
+   ],
+   "pair": "id",
+   "r1": false,
+   "r1p": false,
+   "r2": null,
+   "r3": true
+  },
+  "A3|L05|state|Gm4-X": {
+   "outcome": "NC",
+   "subset": null,
+   "pair": null,
+   "r1": null,
+   "r1p": null,
+   "r2": null,
+   "r3": null
+  },
+  "A3|L05|state|Gm4-A": {
+   "outcome": "exposure",
+   "subset": null,
+   "pair": null,
+   "r1": null,
+   "r1p": null,
+   "r2": null,
+   "r3": null
+  },
+  "A3|L05|state|Gm4-B": {
+   "outcome": "F1@id",
+   "subset": [
+    "Gm_M"
+   ],
+   "pair": "id",
+   "r1": false,
+   "r1p": false,
+   "r2": null,
+   "r3": false
+  },
+  "A3|L05|state|Gl-X": {
+   "outcome": "F1@id",
+   "subset": [
+    "Gl_L0"
+   ],
+   "pair": "id",
+   "r1": false,
+   "r1p": "vacuous",
+   "r2": null,
+   "r3": true
+  },
+  "A3|L05|state|Gl-A": {
+   "outcome": "exposure",
+   "subset": null,
+   "pair": null,
+   "r1": null,
+   "r1p": null,
+   "r2": null,
+   "r3": null
+  },
+  "A3|L05|state|Gl-B": {
+   "outcome": "F1@id",
+   "subset": [
+    "Gl_L0"
+   ],
+   "pair": "id",
+   "r1": false,
+   "r1p": "vacuous",
+   "r2": null,
+   "r3": true
+  },
+  "A3|L05|state|Gh-N": {
+   "outcome": "F1@id",
+   "subset": [
+    "Gh_G0_3"
+   ],
+   "pair": "id",
+   "r1": false,
+   "r1p": false,
+   "r2": null,
+   "r3": true
+  },
+  "A3|L05|state|Gh-R": {
+   "outcome": "F1@id",
+   "subset": [
+    "Gh_G0_3"
+   ],
+   "pair": "id",
+   "r1": false,
+   "r1p": false,
+   "r2": null,
+   "r3": true
+  },
+  "A3|H0|state|Gm4-X": {
+   "outcome": "certified",
+   "subset": null,
+   "pair": null,
+   "r1": null,
+   "r1p": null,
+   "r2": null,
+   "r3": null
+  },
+  "A3|H0|state|Gm4-A": {
+   "outcome": "exposure",
+   "subset": null,
+   "pair": null,
+   "r1": null,
+   "r1p": null,
+   "r2": null,
+   "r3": null
+  },
+  "A3|H0|state|Gm4-B": {
+   "outcome": "F1@id",
+   "subset": [
+    "Gm_M"
+   ],
+   "pair": "id",
+   "r1": false,
+   "r1p": false,
+   "r2": null,
+   "r3": false
+  },
+  "A3|H0|state|Gl-X": {
+   "outcome": "F1@id",
+   "subset": [
+    "Gl_L0"
+   ],
+   "pair": "id",
+   "r1": false,
+   "r1p": false,
+   "r2": null,
+   "r3": true
+  },
+  "A3|H0|state|Gl-A": {
+   "outcome": "exposure",
+   "subset": null,
+   "pair": null,
+   "r1": null,
+   "r1p": null,
+   "r2": null,
+   "r3": null
+  },
+  "A3|H0|state|Gl-B": {
+   "outcome": "timeout",
+   "subset": null,
+   "pair": null,
+   "r1": null,
+   "r1p": null,
+   "r2": null,
+   "r3": null
+  },
+  "A3|H0|state|Gh-N": {
+   "outcome": "F1@id",
+   "subset": [
+    "Gh_G0_3"
+   ],
+   "pair": "id",
+   "r1": false,
+   "r1p": false,
+   "r2": null,
+   "r3": false
+  },
+  "A3|H0|state|Gh-R": {
+   "outcome": "F1@id",
+   "subset": [
+    "Gh_G0_3"
+   ],
+   "pair": "id",
+   "r1": false,
+   "r1p": false,
+   "r2": null,
+   "r3": false
+  },
+  "A3|H001|state|Gm4-X": {
+   "outcome": "certified",
+   "subset": null,
+   "pair": null,
+   "r1": null,
+   "r1p": null,
+   "r2": null,
+   "r3": null
+  },
+  "A3|H001|state|Gm4-A": {
+   "outcome": "exposure",
+   "subset": null,
+   "pair": null,
+   "r1": null,
+   "r1p": null,
+   "r2": null,
+   "r3": null
+  },
+  "A3|H001|state|Gm4-B": {
+   "outcome": "F1@id",
+   "subset": [
+    "Gm_M"
+   ],
+   "pair": "id",
+   "r1": false,
+   "r1p": false,
+   "r2": null,
+   "r3": false
+  },
+  "A3|H001|state|Gl-X": {
+   "outcome": "F1@id",
+   "subset": [
+    "Gl_L0"
+   ],
+   "pair": "id",
+   "r1": false,
+   "r1p": false,
+   "r2": null,
+   "r3": true
+  },
+  "A3|H001|state|Gl-A": {
+   "outcome": "exposure",
+   "subset": null,
+   "pair": null,
+   "r1": null,
+   "r1p": null,
+   "r2": null,
+   "r3": null
+  },
+  "A3|H001|state|Gl-B": {
+   "outcome": "timeout",
+   "subset": null,
+   "pair": null,
+   "r1": null,
+   "r1p": null,
+   "r2": null,
+   "r3": null
+  },
+  "A3|H001|state|Gh-N": {
+   "outcome": "F1@id",
+   "subset": [
+    "Gh_G0_3"
+   ],
+   "pair": "id",
+   "r1": false,
+   "r1p": false,
+   "r2": null,
+   "r3": true
+  },
+  "A3|H001|state|Gh-R": {
+   "outcome": "F1@id",
+   "subset": [
+    "Gh_G0_3"
+   ],
+   "pair": "id",
+   "r1": false,
+   "r1p": false,
+   "r2": null,
+   "r3": true
+  },
+  "A3|H01|state|Gm4-X": {
+   "outcome": "certified",
+   "subset": null,
+   "pair": null,
+   "r1": null,
+   "r1p": null,
+   "r2": null,
+   "r3": null
+  },
+  "A3|H01|state|Gm4-A": {
+   "outcome": "exposure",
+   "subset": null,
+   "pair": null,
+   "r1": null,
+   "r1p": null,
+   "r2": null,
+   "r3": null
+  },
+  "A3|H01|state|Gm4-B": {
+   "outcome": "F1@id",
+   "subset": [
+    "Gm_M"
+   ],
+   "pair": "id",
+   "r1": false,
+   "r1p": false,
+   "r2": null,
+   "r3": false
+  },
+  "A3|H01|state|Gl-X": {
+   "outcome": "F1@id",
+   "subset": [
+    "Gl_L0"
+   ],
+   "pair": "id",
+   "r1": false,
+   "r1p": false,
+   "r2": null,
+   "r3": true
+  },
+  "A3|H01|state|Gl-A": {
+   "outcome": "exposure",
+   "subset": null,
+   "pair": null,
+   "r1": null,
+   "r1p": null,
+   "r2": null,
+   "r3": null
+  },
+  "A3|H01|state|Gl-B": {
+   "outcome": "timeout",
+   "subset": null,
+   "pair": null,
+   "r1": null,
+   "r1p": null,
+   "r2": null,
+   "r3": null
+  },
+  "A3|H01|state|Gh-N": {
+   "outcome": "F1@id",
+   "subset": [
+    "Gh_G0_3"
+   ],
+   "pair": "id",
+   "r1": false,
+   "r1p": false,
+   "r2": null,
+   "r3": true
+  },
+  "A3|H01|state|Gh-R": {
+   "outcome": "F1@id",
+   "subset": [
+    "Gh_G0_3"
+   ],
+   "pair": "id",
+   "r1": false,
+   "r1p": false,
+   "r2": null,
+   "r3": true
+  },
+  "A3|H05|state|Gm4-X": {
+   "outcome": "certified",
+   "subset": null,
+   "pair": null,
+   "r1": null,
+   "r1p": null,
+   "r2": null,
+   "r3": null
+  },
+  "A3|H05|state|Gm4-A": {
+   "outcome": "exposure",
+   "subset": null,
+   "pair": null,
+   "r1": null,
+   "r1p": null,
+   "r2": null,
+   "r3": null
+  },
+  "A3|H05|state|Gm4-B": {
+   "outcome": "F1@id",
+   "subset": [
+    "Gm_M"
+   ],
+   "pair": "id",
+   "r1": false,
+   "r1p": false,
+   "r2": null,
+   "r3": false
+  },
+  "A3|H05|state|Gl-X": {
+   "outcome": "F1@id",
+   "subset": [
+    "Gl_L0"
+   ],
+   "pair": "id",
+   "r1": false,
+   "r1p": false,
+   "r2": null,
+   "r3": true
+  },
+  "A3|H05|state|Gl-A": {
+   "outcome": "exposure",
+   "subset": null,
+   "pair": null,
+   "r1": null,
+   "r1p": null,
+   "r2": null,
+   "r3": null
+  },
+  "A3|H05|state|Gl-B": {
+   "outcome": "timeout",
+   "subset": null,
+   "pair": null,
+   "r1": null,
+   "r1p": null,
+   "r2": null,
+   "r3": null
+  },
+  "A3|H05|state|Gh-N": {
+   "outcome": "F1@id",
+   "subset": [
+    "Gh_G0_3"
+   ],
+   "pair": "id",
+   "r1": false,
+   "r1p": false,
+   "r2": null,
+   "r3": true
+  },
+  "A3|H05|state|Gh-R": {
+   "outcome": "F1@id",
+   "subset": [
+    "Gh_G0_3"
+   ],
+   "pair": "id",
+   "r1": false,
+   "r1p": false,
+   "r2": null,
+   "r3": true
+  },
+  "A3|N|state|Gm4-X": {
+   "outcome": "NC",
+   "subset": null,
+   "pair": null,
+   "r1": null,
+   "r1p": null,
+   "r2": null,
+   "r3": null
+  },
+  "A3|N|state|Gm4-A": {
+   "outcome": "exposure",
+   "subset": null,
+   "pair": null,
+   "r1": null,
+   "r1p": null,
+   "r2": null,
+   "r3": null
+  },
+  "A3|N|state|Gm4-B": {
+   "outcome": "F1@id",
+   "subset": [
+    "Gm_M"
+   ],
+   "pair": "id",
+   "r1": false,
+   "r1p": false,
+   "r2": null,
+   "r3": false
+  },
+  "A3|N|state|Gl-X": {
+   "outcome": "F1@id",
+   "subset": [
+    "Gl_L0"
+   ],
+   "pair": "id",
+   "r1": false,
+   "r1p": "vacuous",
+   "r2": null,
+   "r3": false
+  },
+  "A3|N|state|Gl-A": {
+   "outcome": "exposure",
+   "subset": null,
+   "pair": null,
+   "r1": null,
+   "r1p": null,
+   "r2": null,
+   "r3": null
+  },
+  "A3|N|state|Gl-B": {
+   "outcome": "NC",
+   "subset": null,
+   "pair": null,
+   "r1": null,
+   "r1p": null,
+   "r2": null,
+   "r3": null
+  },
+  "A3|N|state|Gh-N": {
+   "outcome": "F1@id",
+   "subset": [
+    "Gh_G0_3"
+   ],
+   "pair": "id",
+   "r1": false,
+   "r1p": false,
+   "r2": null,
+   "r3": true
+  },
+  "A3|N|state|Gh-R": {
+   "outcome": "F1@id",
+   "subset": [
+    "Gh_G0_3"
+   ],
+   "pair": "id",
+   "r1": false,
+   "r1p": false,
+   "r2": null,
+   "r3": true
+  }
+ }
+}

@@ -42,8 +42,29 @@ def _load(name: str, path: str):
     return mod
 
 
-A = _load("x009_run", os.path.join(X009, "run.py"))
-B = _load("x009_run_b", os.path.join(X009, "run_b.py"))
+def _load_x009():
+    """X009's run.py and run_b.py, loaded so that nothing of theirs stays on sys.path or in sys.modules and no file
+    is written in their folder (ruling 7 of fix round 1): bytecode writing is off around the load, and run_b's own
+    `import run` is given the run.py just loaded through sys.modules, then both are restored."""
+    path, dwb = list(sys.path), sys.dont_write_bytecode
+    had_run, run_before = "run" in sys.modules, sys.modules.get("run")
+    sys.dont_write_bytecode = True
+    try:
+        a = _load("x009_run", os.path.join(X009, "run.py"))
+        sys.modules["run"] = a
+        b = _load("x009_run_b", os.path.join(X009, "run_b.py"))
+    finally:
+        sys.path[:] = path
+        sys.dont_write_bytecode = dwb
+        if had_run:
+            sys.modules["run"] = run_before
+        else:
+            sys.modules.pop("run", None)
+    assert b.A is a
+    return a, b
+
+
+A, B = _load_x009()
 XW = {wid: w for wid, w in zip(X9, A.worlds())}      # X009's worlds in the order of its worlds() list
 
 
@@ -84,8 +105,11 @@ def test_parses(blocks) -> None:
 
 
 def test_k_blocks_refused_as_filed(blocks) -> None:
-    got = {bid: [[r.line_no, r.code] for r in b.refusals] for bid, b in blocks["ill_formed_m4.l3"].items()}
-    key = lambda x: (-1 if x[0] is None else x[0], x[1])  # noqa: E731
+    """Line refusals by (line, code); block-level refusals by (None, code, reason), so that a block refused for
+    another cause fails (ruling 5 of fix round 1)."""
+    got = {bid: [[r.line_no, r.code] + ([r.reason] if r.line_no is None else []) for r in b.refusals]
+           for bid, b in blocks["ill_formed_m4.l3"].items()}
+    key = lambda x: (-1 if x[0] is None else x[0], *x[1:])  # noqa: E731
     for bid, want in EXP["refusals"].items():
         assert sorted(got[bid], key=key) == sorted(want, key=key), (bid, got[bid])
     assert set(got) == set(EXP["refusals"])
@@ -173,13 +197,26 @@ def test_done_when_figures(cells) -> None:
 
 # ------------------------------------------------------------------------------------------------ origin (6.2)
 
-def test_origins_asserted(cells) -> None:
+def test_origins_by_reading(cells) -> None:
+    """Every cell's origin under each reading against the value filed for that reading (ruling 2 of fix round 1):
+    a check of the rule's code, not an answer to which reading is meant."""
+    n = 0
     for acc, by in EXP["origins"].items():
         for wid, want in by.items():
-            c = cells[(acc, wid)]
-            if EXP["origin_asserted"][acc][wid]:
-                assert origin(c, "T1") == want["T1"] == origin(c, "T2"), (acc, wid)
-            # the others are reported under each reading by test_report, not asserted (ruling 3)
+            for r in ("T1", "T2"):
+                assert origin(cells[(acc, wid)], r) == want[r], (acc, wid, r)
+                n += 1
+    assert n == 2 * 80
+
+
+def test_run_state_every_cell(built) -> None:
+    """run_state depends on neither the reading nor the world (4.1): asserted for every runner cell."""
+    cs = built["rec"].of_kind("runner_cell")
+    assert len(cs) == EXP["record"]["runner_cells"]
+    for c in cs:
+        want = EXP["run_state"][c["payload"]["account"]]
+        for r in ("T1", "T2"):
+            assert ("run_state" in origin(c, r)) is want, (c["payload"]["account"], c["payload"]["world"], r)
 
 
 def test_done_when_origins(cells) -> None:
@@ -191,9 +228,30 @@ def test_done_when_origins(cells) -> None:
 
 def test_no_receipt(built, cells) -> None:
     rec = built["rec"]
+    n = 0
     for acc, by in EXP["no_receipt"].items():
         for wid, want in by.items():
             assert no_receipt(rec, cells[(acc, wid)]) is want, (acc, wid)
+            n += 1
+    assert n == 80
+
+
+def test_respelled_accounts_not_marked(blocks) -> None:
+    """Ruling 3 of fix round 1: accounts equal in value to Gm and Gh and spelled otherwise hold or fail as they do,
+    and carry no `no_receipt`, which is textual (4.3)."""
+    x = blocks["x009.l3"]
+    rs = {b.id: b for b in L3.parse(open(os.path.join(M4, EXP["respelled"]["source"])).read())}
+    for acc in ("Gmo", "Gmx", "Gho"):
+        assert rs[acc].reader == "L3" and not rs[acc].refusals, acc
+        for wid, want in EXP["respelled"][acc].items():
+            out = RM.run_cell(content(x[wid]), content(rs[acc]), 0, EXP["tolerance"])
+            p = out["result"]
+            assert (p["verdict"], p["failures"], p["counts"]) == (want["verdict"], want["failures"],
+                                                                   {"checks": want["checks"]}), (acc, wid)
+            for r in ("T1", "T2"):
+                assert origin(p, r) == want["origin"][r], (acc, wid, r)
+            part = out["runner_part"]
+            assert (part["quantity_from"] == part["runner_step"]) is want["no_receipt"], (acc, wid)
 
 
 def test_gr(cells) -> None:
@@ -223,11 +281,63 @@ def test_span_agrees_with_part_b(blocks) -> None:
 
 
 def test_span_checks(cells) -> None:
+    """The span cells against the 40 counts filed after run 2 (ruling 1 of fix round 1; not part of Done when)."""
     for acc, n in (("Gl5", 5), ("Gh5", 5), ("Gl20", 20), ("Gh20", 20)):
         for wid in X9:
             p = cells[(acc, wid)]["payload"]
             assert p["span"] == n and p["counts"] == {"checks": EXP["span"]["checks"][str(n)]}, (acc, wid)
-            assert p["verdict"] in ("holds", "fails")
+            want = EXP["span"]["failures"][acc][wid]
+            assert p["failures"] == want, (acc, wid)
+            assert p["verdict"] == ("fails" if want else "holds"), (acc, wid)
+
+
+# ------------------------------------------------------------------------------------------------ paths (ruling 4)
+
+@pytest.fixture(scope="module")
+def paths():
+    bs = {b.id: b for b in L3.parse(open(os.path.join(M4, EXP["paths"]["source"])).read())}
+    assert all(b.reader == "L3" and not b.refusals for b in bs.values()), {b.id: b.refusals for b in bs.values()}
+    return {k: content(b) for k, b in bs.items()}
+
+
+def _path_cell(paths, acc: str, wid: str) -> None:
+    want = next(c for c in EXP["paths"]["cells"] if (c["account"], c["world"]) == (acc, wid))
+    out = RM.run_cell(paths[wid], paths[acc], 0, EXP["tolerance"])
+    p = out["result"]
+    json.dumps(p, allow_nan=False)
+    for k in ("verdict", "not_applicable_reason", "span", "counts", "failures", "first_failures", "max_error",
+              "unevaluable_at"):
+        assert p[k] == want[k], (acc, wid, k, p[k])
+    for r in ("T1", "T2"):
+        assert origin(p, r) == want["origin"][r], (acc, wid, r)
+    part = out["runner_part"]
+    assert (part["quantity_from"] == part["runner_step"]) is want["no_receipt"], (acc, wid)
+
+
+def test_unevaluable_unit(paths) -> None:
+    """A quantity that cannot be evaluated for a unit: the cell records that unit."""
+    _path_cell(paths, "Qdiv", "Wabs")
+
+
+def test_unevaluable_run_stops(paths) -> None:
+    """The run itself stops (mean survival 0): the unit is null, and t names the check that cannot be made."""
+    _path_cell(paths, "Qstep", "Wdead")
+    _path_cell(paths, "Qspan5", "Wdead")
+
+
+def test_span_longer_than_run(paths) -> None:
+    _path_cell(paths, "Qspan5", "Wshort")
+
+
+def test_brought_in_left_alone() -> None:
+    """Ruling 7 of fix round 1: loading X009's files leaves nothing of theirs on sys.path or in sys.modules, and
+    writes nothing in their folder."""
+    here = os.path.realpath(X009)
+    assert all(os.path.realpath(p or os.getcwd()) != here for p in sys.path)
+    for name, m in list(sys.modules.items()):
+        f = getattr(m, "__file__", None)
+        assert not (f and os.path.realpath(os.path.dirname(f)) == here), name
+    assert sorted(os.listdir(X009)) == ["run.py", "run_b.py"]
 
 
 # ------------------------------------------------------------------------------------------------ one locus (6.5)

@@ -29,7 +29,12 @@ def gt(al: list[str], a: str, b: str) -> str:
 
 
 class Unevaluable(Exception):
-    pass
+    """A value that cannot be computed. `unit` is the grain's unit whose value it is, or None for the run's own
+    step (section 2.6)."""
+
+    def __init__(self, reason: str, unit: str | None = None):
+        super().__init__(reason)
+        self.unit = unit
 
 
 # ------------------------------------------------------------------------------------------------ worlds
@@ -277,11 +282,17 @@ def evaluate(tree: ast.AST, R: str, grain: Grain, y: dict[str, float], x: list[f
 
 # ------------------------------------------------------------------------------------------------ cells
 
+def reads_run(q: str) -> bool:
+    """Sections 2.4 and 4.2: the quantity reads the run when its parsed expression contains a call of run_sum."""
+    return any(isinstance(n, ast.Call) and isinstance(n.func, ast.Name) and n.func.id == "run_sum"
+               for n in ast.walk(ast.parse(q, mode="eval")))
+
+
 def origin_basis(world: World, account: dict, claim: dict) -> dict:
     """Section 4.2."""
     q = account["quantities"][claim["q"]]
     rep = account.get("replicator")
-    return {"reads_run": "run_sum(" in q,
+    return {"reads_run": reads_run(q),
             "grain": sorted(rep["loci"]) if rep else None,
             "world_loci": sorted(world.locus_names) if world.kind != "blending" else [],
             "r_zero": world.kind in ("one", "two") and world.r_zero()}
@@ -314,6 +325,22 @@ def applies(world: World, account: dict) -> str | None:
     return None
 
 
+def predict(grain: Grain, tree: ast.AST, x: list[float], n: int) -> dict[str, float]:
+    """The predicted shares of the grain's units n generations on from the run's state x: the quantity applied n
+    times at the grain (section 2.6). The one iteration both the cells and the comparison with X009's part B use.
+    Raises Unevaluable naming the unit whose value could not be computed."""
+    y = dict(zip(grain.units, grain.shares(x)))
+    for _ in range(n):
+        nxt = {}
+        for R in grain.units:
+            try:
+                nxt[R] = evaluate(tree, R, grain, y, x)
+            except Unevaluable as e:
+                raise Unevaluable(str(e), R) from None
+        y = nxt
+    return y
+
+
 def run_cell(world_content: dict, account_content: dict, claim_index: int, tol: Fraction | str) -> dict:
     """One runner cell of a `predicts next` claim (section 2.6), with its runner part (section 4.3)."""
     world = World(world_content)
@@ -338,14 +365,12 @@ def run_cell(world_content: dict, account_content: dict, claim_index: int, tol: 
     unev = None
     for t in range(world.run - n + 1):
         if t + n >= len(xs):
-            unev = dict(stop, t=t)
+            unev = dict(stop, t=t)      # t names the check that cannot be made; the unit is None (the run stopped)
             break
         try:
-            y = dict(zip(grain.units, grain.shares(xs[t])))
-            for _ in range(n):
-                y = {R: evaluate(tree, R, grain, y, xs[t]) for R in grain.units}
+            y = predict(grain, tree, xs[t], n)
         except Unevaluable as e:
-            unev = {"t": t, "unit": None, "reason": str(e)}
+            unev = {"t": t, "unit": e.unit, "reason": str(e)}
             break
         truth = dict(zip(grain.units, grain.shares(xs[t + n])))
         err = max(abs(y[R] - truth[R]) for R in grain.units)
@@ -368,7 +393,4 @@ def predicted_at(world_content: dict, account_content: dict, t: int = 0) -> dict
     grain = Grain(world, acc["replicator"])
     tree = ast.parse(acc["quantities"][acc["claims"][0]["q"]], mode="eval")
     xs, _ = world.trajectory()
-    y = dict(zip(grain.units, grain.shares(xs[t])))
-    for _ in range(int(acc["span"])):
-        y = {R: evaluate(tree, R, grain, y, xs[t]) for R in grain.units}
-    return y
+    return predict(grain, tree, xs[t], int(acc["span"]))

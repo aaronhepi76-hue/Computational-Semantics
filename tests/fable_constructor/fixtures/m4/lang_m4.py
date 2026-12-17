@@ -86,8 +86,35 @@ def _num(x: str) -> Fraction:
     return L2._num(x)
 
 
+def _locus_lines(b: Block) -> list:
+    return [(n, s) for n, s in b.lines if s.split()[0] == "locus" and len(s.split()) >= 3 and s.split()[1].endswith(":")]
+
+
+def parse_one_locus3(b: Block) -> None:
+    """Section 2.1: a world with one `locus` line is a one-locus world. Its `recombine` lines are refused
+    (`not_a_locus`) and its `survive-across-loci` lines are not read; the rest is read by L2's world parser, as
+    the same world without those lines would be."""
+    keep = []
+    for n, s in b.lines:
+        w = s.split()
+        if w[0] == "recombine":
+            b.refuse(n, s, "not_a_locus", "recombination needs two loci, and this world has one")
+        elif w[0] == "survive-across-loci":
+            b.refuse(n, s, "unknown_line", "survival across loci in a world with one locus is not read")
+        else:
+            keep.append((n, s))
+    lines = b.lines
+    b.lines = keep
+    try:
+        L2.parse_world(b)
+    finally:
+        b.lines = lines
+
+
 def parse_world3(b: Block) -> None:
-    """Section 2.1: a two-locus world."""
+    """Section 2.1: a two-locus world (a world with one `locus` line goes to parse_one_locus3)."""
+    if len(_locus_lines(b)) == 1:
+        return parse_one_locus3(b)
     p: dict[str, Any] = {"loci": [], "survive": {}, "start": {}}
     seen: set = set()
     survive_lines, start_lines, recombine_line, across_lines = [], [], None, []

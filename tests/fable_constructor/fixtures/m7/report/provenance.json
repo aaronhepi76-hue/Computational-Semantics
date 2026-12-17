@@ -1,0 +1,26 @@
+{
+ "_what": "Fix round 1, ruling 6: the mode, checker and caps of every check, read from the kept record m7_record.jsonl.xz; the files beside it were written before round 1 and name only the checker.",
+ "provenance": {
+  "modes": [
+   "strengthened_v1"
+  ],
+  "checkers": [
+   {
+    "commit": "bbe94755cc4004906eac6f16e4153897c5a04082",
+    "tree_clean": true,
+    "versions": {
+     "clingo": "5.8.3",
+     "pydantic": "2.14.4",
+     "python": "3.12.3",
+     "z3-solver": "5.5.0.0"
+    }
+   }
+  ],
+  "caps": [
+   {
+    "per_call_timeout_ms": 20000,
+    "per_loop_timeout_ms": 40000
+   }
+  ]
+ }
+}

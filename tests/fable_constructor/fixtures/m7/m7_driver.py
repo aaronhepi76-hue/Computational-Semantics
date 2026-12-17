@@ -114,10 +114,11 @@ def variants_of(tag: str, form: str, base: str, kind: str, at_state: bool = Fals
 
 # ------------------------------------------------------------------------------------------------ provenance
 
-def x009_run_state() -> dict:
-    """Decision 14: whether X009's account (by name) reads the run's state, from M4's parse of x009.l3."""
+def x009_run_state(text: str | None = None) -> dict:
+    """Decision 14: whether X009's account (by name) reads the run's state, from M4's parse of x009.l3 (or of the
+    text given, as a record's source event holds it)."""
     import lang_m4 as L3
-    blocks = {b.id: b for b in L3.parse(open(X009_L3).read())}
+    blocks = {b.id: b for b in L3.parse(open(X009_L3).read() if text is None else text)}
     return {a: any(L3.reads_run(t) for t in blocks[a].parsed["quantities"].values()) for a in ("Gm", "Gl", "Gh")}
 
 
@@ -452,9 +453,44 @@ def build_record(path: str, say=None) -> dict:
             ch = fl.compile_and_check(spec, js[("control", tag)], [fl.ev["run_v4.py"]["digest"], *common],
                                       {"alternative": "control", "world": tag, "account": acc}, CONTROL_COMPILER)
             control.append(read_control(ch, tag, acc))
+    # ---- fix round 1: the like-for-like control (ruling 3) and Gm4-B with the bound over v4's ports (ruling 4)
+    extra = INPUTS["run"]["value"]["fix_round_1_cells"]
+    control_step, gm4_bv = [], []
+    for tag in C.TAGS:
+        spec = C.control_step_spec(tag, extra["control_step"]["Gm_M"])
+        say(f"control_step {tag}")
+        ch = fl.compile_and_check(spec, js[("control", tag)], [fl.ev["run_v4.py"]["digest"], *common],
+                                  {"alternative": "control_step", "world": tag, "account": "Gm"}, CONTROL_COMPILER)
+        control_step.append(dict(read_control(ch, tag, "Gm"), alternative="control_step"))
+    for tag in C.TAGS:
+        v = next(x for x in V[("x010", "x010", tag, False, "Gm4")] if x["name"] == extra["gm4_bv"]["lam_as"])
+        spec = C.cell_spec(tag, "x010", "x010", "ie", "state", "Gm4", v["lam"], "Gm4-Bv",
+                           extra_m=extra["gm4_bv"]["conjuncts"])
+        say(f"gm4_bv {tag}")
+        args = {"alternative": "A3", "world": tag, "bound": "state", "variant": "Gm4-Bv", "kind": "Gm4",
+                "form": "x010", "base": "x010", "order": "ie"}
+        ch = fl.compile_and_check(spec, js[("A3", tag, "state")], v["inputs"] + common, args)
+        gm4_bv.append(read_extra(ch, args))
     secs = round(time.time() - t0, 1)
-    return {"rec": fl.rec, "cells": cells, "at": at, "control": control, "variants": V, "checker": checker,
-            "run_state": run_state, "secs": secs, "js": js}
+    return {"rec": fl.rec, "cells": cells, "at": at, "control": control, "control_step": control_step,
+            "gm4_bv": gm4_bv, "variants": V, "checker": checker, "run_state": run_state, "secs": secs, "js": js}
+
+
+def read_extra(ch: dict, args: dict) -> dict:
+    """A cell of fix round 1's Gm4-Bv: outcome, clause, pair, direction, subset and witness; no readings."""
+    p = ch["payload"]
+    eff = CL.effective(p["result"], p["rerun"])
+    ce = eff.get("counterexample") or {}
+    o = outcome_of(eff)
+    sub = p["m7_subset"]["rerun"] if (p["rerun"] is not None and p["result"]["status"] == "timeout") else p["m7_subset"]["result"]
+    return {**{k: args[k] for k in ("alternative", "world", "bound", "variant", "kind")}, "status": eff.get("status"),
+            "outcome": o, "nc": nc_of(eff), "conjuncts": eff.get("conjunct_status"), "ce_kind": ce.get("kind"),
+            "pair": ce.get("pair") if o.startswith("F1") else None, "direction": ce.get("direction"),
+            "subset": sub if o.startswith("F1") else None, "y": ce.get("y"), "z": ce.get("z"),
+            "first_status": p["result"]["status"], "read_through_rerun": p["result"]["status"] == "timeout" and o != "timeout",
+            "secs": [p["result"].get("secs"), (p["rerun"] or {}).get("secs")],
+            "timeout_stage": (ce.get("raw") or {}).get("stage") if o == "timeout" else None, "check": ch["digest"],
+            "provenance": "provenance"}
 
 
 def _at_cell(fl: Filer, js: dict, form: str, tag: str, bound: str, kind: str, v: dict, common: list, say) -> dict:
@@ -467,7 +503,7 @@ def _at_cell(fl: Filer, js: dict, form: str, tag: str, bound: str, kind: str, v:
     return {"form": form, "world": tag, "bound": bound, "variant": v["name"], "kind": kind, "outcome": at_outcome(eff),
             "first_status": p["result"]["status"], "read_through_rerun": p["result"]["status"] == "timeout" and
             eff.get("status") != "timeout", "secs": [p["result"].get("secs"), (p["rerun"] or {}).get("secs")],
-            "check": ch["digest"], "counterexample": eff.get("counterexample")}
+            "check": ch["digest"], "counterexample": eff.get("counterexample"), "provenance": "provenance"}
 
 
 def read_cell(ch: dict, spec: dict, args: dict, v: dict, run_state: dict) -> dict:
@@ -488,7 +524,8 @@ def read_cell(ch: dict, spec: dict, args: dict, v: dict, run_state: dict) -> dic
          "secs": [p["result"].get("secs"), (p["rerun"] or {}).get("secs")], "check": ch["digest"],
          "runner": C.runner_verdicts(args["world"]), "no_receipt": no_receipt(spec, args["kind"], run_state),
          "pair_dependent": None, "lam_update": {u: spec["candidate"]["transport"]["lam"].get(u)
-                                               for u in INPUTS["update_components"][args["kind"]]}}
+                                               for u in INPUTS["update_components"][args["kind"]]},
+         "provenance": "provenance"}
     c["runner"] = {r: c["runner"][r][C.ACCOUNT_KINDS[args["kind"]]] for r in ("pA", "grain")}
     if o.startswith("F1"):
         c["pair_dependent"] = pair_dependence(spec, sub, ce.get("pair"))
@@ -530,7 +567,9 @@ def read_control(ch: dict, tag: str, acc: str) -> dict:
             "first_status": p["result"]["status"], "read_through_rerun": p["result"]["status"] == "timeout" and o != "timeout",
             "secs": [p["result"].get("secs"), (p["rerun"] or {}).get("secs")],
             "timeout_stage": (ce.get("raw") or {}).get("stage") if o == "timeout" else None,
-            "runner": {r: C.runner_verdicts(tag)[r][acc] for r in ("pA", "grain")}}
+            "runner": {r: C.runner_verdicts(tag)[r][acc] for r in ("pA", "grain")},
+            "conjuncts": eff.get("conjunct_status"), "ce_kind": ce.get("kind"), "check": ch["digest"],
+            "provenance": "provenance"}
 
 
 # ------------------------------------------------------------------------------------------------ the long second cap
@@ -604,16 +643,36 @@ def indicators(c: dict) -> dict:
     return {k: int(bool(v)) for k, v in d.items()}
 
 
+APART = "Gm4-B"   # fix round 1, ruling 4: off the simplex; every count that includes its cells is also given without them
+NOT_ASSERTED = ("timeout", "turned on: timeout", "read through re-run")   # ruling 1: the machine's, asserted by nothing
+
+
+def cell_key(c: dict) -> str:
+    return f"{c['alternative']}|{c['world']}|{c['bound']}|{c['variant']}"
+
+
 def count_groups(cells: list[dict]) -> dict:
-    """Per alternative, label and bound: every count of COUNT_KEYS."""
+    """Per alternative, label and bound: every count of COUNT_KEYS; for the groups holding Gm4-B's cells, also the
+    same group without them (key suffix `|without Gm4-B`)."""
     out: dict = {}
     for c in cells:
         for lab in c["labels"]:
             key = f"{c['alternative']}|{lab}|{c['bound']}"
-            g = out.setdefault(key, {k: 0 for k in COUNT_KEYS})
-            for k, v in indicators(c).items():
-                g[k] += v
-    return out
+            keys = [key] + ([] if c["variant"] == APART else [key + "|without " + APART])
+            for k2 in keys:
+                g = out.setdefault(k2, {k: 0 for k in COUNT_KEYS})
+                for k, v in indicators(c).items():
+                    g[k] += v
+    apart_groups = {f"{c['alternative']}|{lab}|{c['bound']}" for c in cells if c["variant"] == APART for lab in c["labels"]}
+    return {k: v for k, v in sorted(out.items()) if "|without " not in k or k.split("|without ")[0] in apart_groups}
+
+
+def settled_cells(cells: list[dict]) -> list[dict]:
+    return [c for c in cells if c["outcome"] != "timeout"]
+
+
+def assertable(counts: dict) -> dict:
+    return {g: {k: v for k, v in cs.items() if k not in NOT_ASSERTED} for g, cs in counts.items()}
 
 
 # ------------------------------------------------------------------------------------------------ expected counts
@@ -627,10 +686,20 @@ def rule_for(rules: list[dict], **cell) -> list[dict]:
     return hits
 
 
-def expected_count_table() -> dict:
-    """From the filed per-cell expectations alone (no checker call): each count's least and greatest value over every
-    allowed outcome of each cell, its at-state cells and its unpredicted readings. Least == greatest where the
-    expectations fix the count."""
+SPEC_AT_VARIANTS = ("Gm-A", "Gl-B", "Gl-A", "Gh-N", "Gh-R")
+
+
+def at_form(variant: str) -> str:
+    """5.3: A3's variants that A0 has too read A0's at-state cells (form spec); A3's own read X010's form's."""
+    return "spec" if variant in SPEC_AT_VARIANTS else "x010"
+
+
+def expected_count_table(timed_out: frozenset = frozenset(), at_timed_out: frozenset = frozenset()) -> dict:
+    """From the filed per-cell expectations alone (no checker call), over the cells that settle (ruling 1): each
+    count's least and greatest value, a cell counted with the outcome it must have if it settles (`settles_as`) and
+    every value its unpredicted readings can take. `timed_out` names the main cells that did not settle in a run
+    (`cell_key`), `at_timed_out` the at-state cells (form, variant, world, bound): a reading resting on one is not
+    derived. With both empty, every cell settles: the table filed in expected_m7.json."""
     exp = expected()
     run_state = x009_run_state()
     lo: dict = {}
@@ -640,114 +709,375 @@ def expected_count_table() -> dict:
             for bound in a["bounds"]:
                 for kind in ACCOUNTS[a["form"]]:
                     for v in variants_of(tag, a["form"], a["base"], kind):
+                        if f"{alt}|{tag}|{bound}|{v['name']}" in timed_out:
+                            continue
                         rr = rule_for(exp["cells"], alternative=alt, variant=v["name"], bound=bound, world=tag)
                         if len(rr) != 1:
                             raise ValueError(f"{alt} {tag} {bound} {v['name']}: {len(rr)} rules")
                         r = rr[0]
+                        o = r["settles_as"]
                         spec = C.cell_spec(tag, a["form"], a["base"], a["order"], bound, kind, v["lam"], v["name"])
+                        f1 = o.startswith("F1")
+                        pair = {"F1@id": "id", "F1@e": f"e_{tag}"}.get(o)
+                        base_c = {"alternative": alt, "world": tag, "bound": bound, "variant": v["name"], "kind": kind,
+                                  "form": a["form"], "labels": v["labels"], "outcome": o,
+                                  "status": {"certified": "certified"}.get(o, "refuted"), "pair": pair,
+                                  "read_through_rerun": False, "no_receipt": no_receipt(spec, kind, run_state),
+                                  "runner": {q: C.runner_verdicts(tag)[q][C.ACCOUNT_KINDS[kind]] for q in ("pA", "grain")},
+                                  "pair_dependent": r.get("pair_dependent") if f1 else None}
+                        r1s = ([r["r1"]] if r.get("r1") is not None else [True, False]) if f1 else [None]
+                        r1ps = ([r["r1p"]] if r.get("r1p") is not None else [True, False]) if f1 else [None]
+                        wp = world_at_pair(alt, tag, pair) if f1 else None
+                        r2s = _at_options(exp, v["name"], wp, bound, at_timed_out) if wp else [None]
+                        r3s = _at_options(exp, v["name"], tag, bound, at_timed_out) if f1 else [None]
                         options = []
-                        for o in r["allowed"]:
-                            base_c = {"alternative": alt, "world": tag, "bound": bound, "variant": v["name"], "kind": kind,
-                                      "form": a["form"], "labels": v["labels"], "outcome": o,
-                                      "status": {"timeout": "timeout", "certified": "certified"}.get(o, "refuted"),
-                                      "pair": {"F1@id": "id", "F1@e": f"e_{tag}"}.get(o),
-                                      "read_through_rerun": False, "no_receipt": no_receipt(spec, kind, run_state),
-                                      "runner": {q: C.runner_verdicts(tag)[q][C.ACCOUNT_KINDS[kind]] for q in ("pA", "grain")},
-                                      "pair_dependent": r.get("pair_dependent") if o.startswith("F1") else None}
-                            r1s = [r.get("r1", None)] if r.get("r1") is not None else ([True, False] if o.startswith("F1") else [None])
-                            r1ps = [r.get("r1p", None)] if r.get("r1p") is not None else ([True, False] if o.startswith("F1") else [None])
-                            if not o.startswith("F1"):
-                                r1s, r1ps = [None], [None]
-                            wp = world_at_pair(alt, tag, {"F1@id": "id", "F1@e": f"e_{tag}"}.get(o, "id")) if o.startswith("F1") else None
-                            r2s = _at_options(exp, a["form"], v["name"], wp, bound) if wp else [None]
-                            r3s = _at_options(exp, a["form"], v["name"], tag, bound) if o.startswith("F1") else [None]
-                            for r1, r1p, r2, r3 in product(r1s, r1ps, r2s, r3s):
-                                c = dict(base_c, r1=r1, r1p=r1p, r2=r2, r3=r3, world_at_pair=wp)
-                                c["turned_on"] = turned_on(c)
-                                c["settled"] = {f"{s}/{q}": settled(c, s, q) for s in ("S0", "S1", "S1'", "S2", "S2W", "S3")
-                                                for q in ("pA", "grain")}
-                                options.append(indicators(c))
+                        for r1, r1p, r2, r3 in product(r1s, r1ps, r2s, r3s):
+                            c = dict(base_c, r1=r1, r1p=r1p, r2=r2, r3=r3, world_at_pair=wp)
+                            c["turned_on"] = turned_on(c)
+                            c["settled"] = {f"{s}/{q}": settled(c, s, q) for s in ("S0", "S1", "S1'", "S2", "S2W", "S3")
+                                            for q in ("pA", "grain")}
+                            options.append(indicators(c))
                         for lab in v["labels"]:
                             key = f"{alt}|{lab}|{bound}"
-                            gl, gh = lo.setdefault(key, {k: 0 for k in COUNT_KEYS}), hi.setdefault(key, {k: 0 for k in COUNT_KEYS})
-                            for k in COUNT_KEYS:
-                                gl[k] += min(op[k] for op in options)
-                                # which calls time out first and settle on the re-run changes between runs on this
-                                # machine (stage_2.md, from M6b): any cell may be read through a re-run
-                                gh[k] += 1 if k == "read through re-run" else max(op[k] for op in options)
-    return {key: {k: [lo[key][k], hi[key][k]] for k in COUNT_KEYS} for key in sorted(lo)}
+                            for k2 in [key] + ([] if v["name"] == APART else [key + "|without " + APART]):
+                                gl = lo.setdefault(k2, {k: 0 for k in COUNT_KEYS})
+                                gh = hi.setdefault(k2, {k: 0 for k in COUNT_KEYS})
+                                for k in COUNT_KEYS:
+                                    gl[k] += min(op[k] for op in options)
+                                    gh[k] += max(op[k] for op in options)
+    has_apart = set()
+    for alt, a in ALTS.items():
+        for tag in a["targets"]:
+            for bound in a["bounds"]:
+                for kind in ACCOUNTS[a["form"]]:
+                    for v in variants_of(tag, a["form"], a["base"], kind):
+                        if v["name"] == APART and f"{alt}|{tag}|{bound}|{v['name']}" not in timed_out:
+                            has_apart |= {f"{alt}|{lab}|{bound}" for lab in v["labels"]}
+    keys = [k for k in sorted(lo) if "|without " not in k or k.split("|without ")[0] in has_apart]
+    return {key: {k: [lo[key][k], hi[key][k]] for k in COUNT_KEYS} for key in keys}
 
 
-def _at_options(exp: dict, form: str, variant: str, tag: str, bound: str) -> list:
+def _at_options(exp: dict, variant: str, tag: str, bound: str, at_timed_out: frozenset) -> list:
+    form = at_form(variant)
+    if (form, variant, tag, bound) in at_timed_out:
+        return ["not decided"]
     rr = rule_for(exp["atstate"], variant=variant, bound=bound, world=tag, form=form)
-    if not rr:
-        rr = rule_for(exp["atstate"], variant=variant, bound=bound, world=tag, form="spec")
     if len(rr) != 1:
         raise ValueError(f"at-state {form} {variant} {tag} {bound}: {len(rr)} rules")
-    return [atstate_value(o) for o in rr[0]["allowed"]]
+    return [atstate_value(rr[0]["settles_as"])]
 
 
 # ------------------------------------------------------------------------------------------------ the report
 
+RUNS_ON_HAND = os.path.join(HERE, "runs_on_hand_m7.json")
+PINNED = os.path.join(HERE, "pinned_from_run_of_record.json")
+DIGESTS = os.path.join(HERE, "compiled_digests_m7.json")
+FIXED_ZERO = ("r2 true", "settled S2/pA", "settled S2/grain", "settled S2W/pA", "settled S2W/grain",
+              "turned on: claim_at_world_state")
+
+
+def provenance_block(checker: dict) -> dict:
+    """Ruling 6: what every stored file and every cell (by the key "provenance") refers to."""
+    return {"mode": "strengthened_v1", "checker": checker, "caps": dict(C.CAPS),
+            "rerun": "a timed-out call is re-run once and the cell read through the re-run",
+            "long_second_cap": dict(C.LONG_CAPS, on="A0's Gm-A cells, once, no re-run")}
+
+
+def run_entries(data: dict) -> dict:
+    """Per cell of a stored m7_cells.json: outcome, timeout stage and seconds (ruling 2)."""
+    out = {}
+    for c in data["cells"]:
+        out[cell_key(c)] = c
+    for c in data["at_state"]:
+        out["at|" + "|".join(c["key"])] = c
+    for c in data["control"]:
+        out[f"control|{c['world']}|{c['account']}"] = c
+    for c in data.get("control_step", []):
+        out[f"control_step|{c['world']}"] = c
+    for c in data.get("gm4_bv", []):
+        out[f"gm4_bv|{c['world']}"] = c
+    return {k: {"outcome": c["outcome"], "stage": c.get("timeout_stage"), "secs": c["secs"]} for k, c in out.items()}
+
+
+def runs_on_hand(current: dict | None = None) -> tuple[list[str], dict]:
+    """The runs on hand (runs_on_hand_m7.json) and, if given, this run's entries, as (run names, per cell per run)."""
+    d = json.load(open(RUNS_ON_HAND)) if os.path.exists(RUNS_ON_HAND) else {"runs": {}, "cells": {}}
+    names = list(d["runs"])
+    cells = {k: dict(v) for k, v in d["cells"].items()}
+    if current is not None:
+        names.append("this run")
+        for k, v in current.items():
+            cells.setdefault(k, {})["this run"] = v
+    return names, cells
+
+
+def moved(names: list[str], cells: dict) -> dict:
+    """Cells whose outcome is not the same in every run on hand that ran them."""
+    return {k: v for k, v in cells.items() if len({e["outcome"] for e in v.values()}) > 1}
+
+
+def moved_against_pins(cells: list[dict]) -> list[tuple]:
+    if not os.path.exists(PINNED):
+        return []
+    pins = json.load(open(PINNED))["cells"]
+    return [(cell_key(c), pins[cell_key(c)]["outcome"], c["outcome"]) for c in cells
+            if cell_key(c) in pins and pins[cell_key(c)]["outcome"] != c["outcome"]]
+
+
+def count_mark(group: str, key: str) -> str:
+    alt = group.split("|")[0]
+    if key in NOT_ASSERTED:
+        return " [this machine's at these caps; asserted by nothing]"
+    if alt in ("A0", "A3") and key in FIXED_ZERO:
+        return " [0 fixed before the run by how A0 and A3 are written: id first, X010's base is no world's state]"
+    if key == "exposure" and "|rule a|" in group + "|":
+        return " [fixed before the run: reading a leaves a read port unexposed]"
+    if key == "r1' vacuous":
+        return " [fixed before the run for Gl by the state variables]"
+    if key == "NC defect (F1 true)":
+        return " [NC-2b where F1 holds and the edit is r alone: fixed before the run]"
+    return ""
+
+
+def _conj(c: dict) -> str:
+    cs = c.get("conjuncts") or {}
+    return ",".join(f"{k}={v}" for k, v in cs.items()) or "none"
+
+
+def _outcomes(cs: list[dict], by=lambda c: c["world"]) -> str:
+    return ", ".join(f"{by(c)} {c['outcome']}" + (f" [{c['nc']}]" if c["outcome"] == "NC" else "") +
+                     f" ({c['secs'][0]} s" + (f", re-run {c['secs'][1]} s" if c['secs'][1] is not None else "") + ")"
+                     for c in cs)
+
+
 def report(b: dict) -> dict:
     cells, at, control = b["cells"], b["at"], b["control"]
+    cstep, bv = b.get("control_step", []), b.get("gm4_bv", [])
     counts = count_groups(cells)
-    gm = [c for c in cells if c["variant"] in ("Gm-A",) and c["alternative"] == "A0"]
-    lines = [
-        "M7: how much of a claim the present checker can settle (11_m7_checker_share_specification.md).",
-        "No person took part; the transports labelled stated were written by an LLM agent holding the gene-level answer "
-        "(A3's stated maps are X010's own glossary, also a model's). Every world is a conjecture and unadmitted.",
-        "",
-        "FIRST RESULT ON TWO-LOCUS WORLDS (ruling 4): Gm written with the many-to-one anchor list "
-        "Gm_M -> [P1, G0_0, G0_1] (variant Gm-A):",
-        f"  A0 cells: {len(gm)}; effective outcomes: " + ", ".join(
-            f"{o} {sum(1 for c in gm if c['outcome'] == o)}" for o in sorted({c['outcome'] for c in gm})),
-        f"  caps: {C.CAPS} with one re-run of a timed-out call; the long second cap is in m7_longcap.json "
-        f"({INPUTS['resource_caps']['value']['long_second_cap']['per_call_timeout_ms']} / "
-        f"{INPUTS['resource_caps']['value']['long_second_cap']['per_loop_timeout_ms']} ms, once).",
-        "  beside it, the control (X010's v4 Gm, a glossary to PM, word for word): " + ", ".join(
-            f"{c['world']} {c['outcome']} ({c['secs'][0]} s)" for c in control if c["account"] == "Gm"),
-        "",
-        "Cells read through a re-run (first call timed out, re-run settled): " + (", ".join(
-            f"{c['alternative']} {c['world']} {c['bound']} {c['variant']}" for c in cells if c["read_through_rerun"]) or "none"),
-        "Control cells read through a re-run: " + (", ".join(
-            f"{c['world']} {c['account']}" for c in control if c["read_through_rerun"]) or "none"),
-        "At-state cells read through a re-run: " + (", ".join(
-            f"{k[0]} {k[2]} {k[3]} {k[1]}" for k, c in at.items() if c["read_through_rerun"]) or "none"),
-        "",
-        "Cells: alternative world bound variant labels | status outcome NC | pair subset pair-dependent | r1 r1' r2 r3 | "
-        "runner pA/grain | no_receipt | turned on | secs"]
+    lines = list(expected()["report_head"]) + [""]
+    # ---- block 2: what timed out in this run, what moved between runs, what moved against the pins (ruling 1)
+    to = [cell_key(c) for c in cells if c["outcome"] == "timeout"]
+    ato = [" ".join(k) for k, c in sorted(at.items()) if c["outcome"] == "timeout"]
+    cto = [f"{c['world']} {c['account']}" for c in control if c["outcome"] == "timeout"]
+    sto = [c["world"] for c in cstep if c["outcome"] == "timeout"]
+    bto = [c["world"] for c in bv if c["outcome"] == "timeout"]
+    lines += [f"TIMEOUTS IN THIS RUN: {len(to)} of {len(cells)} main cells; {len(ato)} of {len(at)} at-state cells; "
+              f"{len(cto)} of {len(control)} control cells; {len(sto)} of {len(cstep)} like-for-like control cells; "
+              f"{len(bto)} of {len(bv)} Gm4-Bv cells.",
+              "  main: " + (", ".join(to) or "none"), "  at-state: " + (", ".join(ato) or "none"),
+              "  control: " + (", ".join(cto) or "none"), "  like-for-like control: " + (", ".join(sto) or "none"),
+              "  Gm4-Bv: " + (", ".join(bto) or "none")]
+    names, oh = runs_on_hand(run_entries(stored_form(b)))
+    mv = moved(names, oh)
+    lines.append(f"CELLS THAT MOVED IN THE RUNS ON HAND ({', '.join(names)}): {len(mv)}")
+    for k, v in sorted(mv.items()):
+        lines.append(f"  {k}: " + "; ".join(f"{n} {v[n]['outcome']}" for n in names if n in v))
+    mp = moved_against_pins(cells)
+    lines.append(f"CELLS WHOSE OUTCOME MOVED AGAINST THE PINS OF RUN 2 (not compared by the pin test): {len(mp)}")
+    lines += [f"  {k}: pinned {p}, this run {o}" for k, p, o in mp]
+    lines.append("")
+    # ---- the first result on two-locus worlds (rulings 3, 4)
+    lines += ["FIRST RESULT ON TWO-LOCUS WORLDS: showing the many-to-one identity through the step does not settle "
+              "at these caps under either encoding.",
+              "  Gm-A (this specification's form, Gm_M -> [P1, G0_0, G0_1]): " + "; ".join(
+                  f"{alt}: " + ", ".join(f"{o} {n}" for o, n in sorted(
+                      {(c['outcome'], sum(1 for d in cells if d['variant'] == 'Gm-A' and d['alternative'] == alt and
+                                          d['outcome'] == c['outcome']))
+                       for c in cells if c["variant"] == "Gm-A" and c["alternative"] == alt}))
+                  for alt in ("A0", "A1", "A2")),
+              "  the like-for-like control (X010's encoding as run_v4.py writes it, Gm_M -> [P1, G0_0, G0_1, P0]): " +
+              (_outcomes(cstep) or "not run"),
+              "  the control's Gm (X010's encoding, Gm_M <- PM by its glossary: checked against PM, a copy of itself, "
+              "which is another question): " + _outcomes([c for c in control if c["account"] == "Gm"]),
+              "  the long second cap on A0's Gm-A: m7_longcap.json of the run of record (60000 / 120000 ms, once).",
+              "GM4-B (A3, rule b), REPORTED APART: off the simplex: says nothing about the account. " + ", ".join(
+                  f"{c['world']} {c['outcome']} {c['subset']}" for c in cells if c["variant"] == APART),
+              "GM4-BV (Gm4-B with the bound written over v4's own ports; under no label): " + (", ".join(
+                  f"{c['world']} {c['outcome']} {c['subset']} {c['direction']}" for c in bv) or "not run"),
+              "",
+              "Cells read through a re-run (first call timed out, re-run settled): " + (", ".join(
+                  cell_key(c) for c in cells if c["read_through_rerun"]) or "none"),
+              "Control cells read through a re-run: " + (", ".join(
+                  f"{c['world']} {c['account']}" for c in control + cstep if c["read_through_rerun"]) or "none"),
+              "At-state cells read through a re-run: " + (", ".join(
+                  " ".join(k) for k, c in sorted(at.items()) if c["read_through_rerun"]) or "none"),
+              "",
+              "Cells: alternative world bound variant labels | status outcome NC | conjuncts | counterexample kind | pair "
+              "subset pair-dependent | r1 r1' r2 r3 | runner pA/grain | no_receipt | turned on | settled (S0 S1 S1' S2 S2W "
+              "S3, pA/grain) | witness | secs"]
     for c in cells:
+        st = " ".join(f"{s_}:{'T' if c['settled'][s_ + '/pA'] is True else ('v' if c['settled'][s_ + '/pA'] == 'vacuous' else '-')}"
+                      f"/{'T' if c['settled'][s_ + '/grain'] is True else ('v' if c['settled'][s_ + '/grain'] == 'vacuous' else '-')}"
+                      for s_ in ("S0", "S1", "S1'", "S2", "S2W", "S3"))
+        wit = "m7_cells.json, this cell's y (model side) and z (target side)" if c["outcome"].startswith("F1") else "none"
         lines.append(
             f"{c['alternative']} {c['world']} {c['bound']} {c['variant']} {'/'.join(c['labels'])} | {c['status']} "
-            f"{c['outcome']} {c['nc']} | {c['pair']} {c['subset']} {c['pair_dependent']} | {c['r1']} {c['r1p']} "
-            f"{c['r2']} {c['r3']} | {c['runner']['pA']}/{c['runner']['grain']} | {c['no_receipt']['no_receipt']} | "
-            f"{c['turned_on']} | {c['secs']}")
+            f"{c['outcome']} {c['nc']} | {_conj(c)} | {c['ce_kind']} | {c['pair']} {c['subset']} {c['pair_dependent']} | "
+            f"{c['r1']} {c['r1p']} {c['r2']} {c['r3']} | {c['runner']['pA']}/{c['runner']['grain']} | "
+            f"{c['no_receipt']['no_receipt']} | {c['turned_on']} | {st} | {wit} | {c['secs']}")
     lines += ["", "At-state cells: form world bound variant | outcome | secs"]
     for k, c in sorted(at.items()):
         lines.append(f"{k[0]} {k[2]} {k[3]} {k[1]} | {c['outcome']} | {c['secs']}")
-    lines += ["", "Control (run_v4.build_spec, unchanged): world account | outcome nc pair subset | secs"]
+    lines += ["", "Control (run_v4.build_spec, unchanged): world account | outcome nc | conjuncts | pair subset direction | secs"]
     for c in control:
-        lines.append(f"{c['world']} {c['account']} | {c['outcome']} {c['nc']} {c['pair']} {c['subset']} | {c['secs']}")
-    lines += ["", "Counts per alternative | label | bound:"]
+        lines.append(f"{c['world']} {c['account']} | {c['outcome']} {c['nc']} | {_conj(c)} | {c['pair']} {c['subset']} "
+                     f"{c['direction']} | {c['secs']}")
+    lines += ["", "Like-for-like control (fix round 1, ruling 3): world | outcome nc | conjuncts | pair subset direction | secs"]
+    for c in cstep:
+        lines.append(f"{c['world']} | {c['outcome']} {c['nc']} | {_conj(c)} | {c['pair']} {c['subset']} {c['direction']} | "
+                     f"{c['secs']}")
+    lines += ["", "Gm4-Bv (fix round 1, ruling 4): world | outcome nc | conjuncts | pair subset direction | secs"]
+    for c in bv:
+        lines.append(f"{c['world']} | {c['outcome']} {c['nc']} | {_conj(c)} | {c['pair']} {c['subset']} {c['direction']} | "
+                     f"{c['secs']}")
+    lines += ["", "Counts per alternative | label | bound, over all cells (a count fixed before the run is marked so; "
+                  "the test asserts the counts over the settled cells, without the marked machine's counts):"]
     for key, g in counts.items():
-        lines.append(f"{key}: " + "; ".join(f"{k} {v}" for k, v in g.items()))
-    return {"lines": lines, "counts": counts, "secs": b["secs"]}
+        lines.append(f"{key}: " + "; ".join(f"{k} {v}{count_mark(key, k)}" for k, v in g.items()))
+    return {"lines": lines, "counts": counts, "secs": b["secs"], "moved_against_pins": mp, "moved": mv}
+
+
+def stored_form(b: dict) -> dict:
+    """The cells as m7_cells.json stores them."""
+    return {"cells": b["cells"], "at_state": [dict(v, key=list(k)) for k, v in sorted(b["at"].items())],
+            "control": b["control"], "control_step": b.get("control_step", []), "gm4_bv": b.get("gm4_bv", [])}
 
 
 def write_report(b: dict, rep: dict, out_dir: str) -> None:
+    """The report, the cells (with the provenance block every cell names) and the record, compressed (ruling 6)."""
+    import lzma
     os.makedirs(out_dir, exist_ok=True)
     rec = b["rec"]
     with open(os.path.join(out_dir, "m7_report.txt"), "w") as f:
         f.write("\n".join(rep["lines"]) + "\n")
-    data = {"cells": b["cells"], "at_state": [dict(v, key=list(k)) for k, v in sorted(b["at"].items())],
-            "control": b["control"], "counts": rep["counts"], "checker": b["checker"], "run_state": b["run_state"],
-            "secs_of_checks": b["secs"],
+    data = {"provenance": provenance_block(b["checker"]), **stored_form(b), "counts": rep["counts"],
+            "checker": b["checker"], "run_state": b["run_state"], "secs_of_checks": b["secs"],
             "variants": {"|".join(map(str, k)): [{x: v[x] for x in ("name", "labels", "lam")} for v in vs]
                          for k, vs in b["variants"].items()},
-            "head": {"seq": rec.events[-1]["seq"], "digest": rec.events[-1]["digest"], "events": len(rec.events)}}
+            "head": {"seq": rec.events[-1]["seq"], "digest": rec.events[-1]["digest"], "events": len(rec.events),
+                     "record": "m7_record.jsonl.xz"}}
     with open(os.path.join(out_dir, "m7_cells.json"), "w") as f:
         json.dump(data, f, indent=1, default=str)
+        f.write("\n")
+    with open(rec.path, "rb") as src, lzma.open(os.path.join(out_dir, "m7_record.jsonl.xz"), "wb", preset=9) as dst:
+        dst.write(src.read())
+
+
+def load_record_xz(path: str, work_dir: str, head: dict) -> Record:
+    """A kept record, loaded as M3's Record.load reads a log: with `head` (seq and digest, as the stored cells file
+    gives it) as the head file, so that the stored head is checked against the record."""
+    import lzma
+    out = os.path.join(work_dir, os.path.basename(path)[:-3])
+    with lzma.open(path, "rb") as src, open(out, "wb") as dst:
+        dst.write(src.read())
+    with open(out + ".head", "w") as f:
+        json.dump({"seq": head["seq"], "digest": head["digest"]}, f)
+    return Record.load(out)
+
+
+def cells_from_record(rec: Record) -> dict:
+    """Ruling 6: the cells derived again from a kept record, with no checker call: each check event's result and kept
+    subset, its compile's spec and arguments, and the labels of the variant inputs the compile reads."""
+    src = {e["payload"]["file"]: e for e in rec.of_kind("source")}
+    l3 = next(e for f, e in src.items() if f.endswith("x009.l3"))
+    run_state = x009_run_state(l3["payload"]["text"])
+    cells, at, control, cstep, bv = [], {}, [], [], []
+    for ch in rec.of_kind("check"):
+        comp = rec.get(ch["reads"][0])
+        spec, args = comp["payload"]["spec"], comp["payload"]["args"]
+        if args.get("long_cap"):
+            continue
+        labels = [rec.get(r)["payload"]["value"]["label"] for r in comp["reads"]
+                  if rec.get(r)["kind"] == "input" and rec.get(r)["payload"]["role"] == "variant"]
+        if args.get("at_state"):
+            p = ch["payload"]
+            eff = CL.effective(p["result"], p["rerun"])
+            at[at_key(args["form"], args["variant"], args["world"], args["bound"])] = {
+                "form": args["form"], "world": args["world"], "bound": args["bound"], "variant": args["variant"],
+                "kind": args["kind"], "outcome": at_outcome(eff), "first_status": p["result"]["status"],
+                "read_through_rerun": p["result"]["status"] == "timeout" and eff.get("status") != "timeout",
+                "secs": [p["result"].get("secs"), (p["rerun"] or {}).get("secs")], "check": ch["digest"],
+                "counterexample": eff.get("counterexample"), "provenance": "provenance"}
+        elif args.get("alternative") == "control":
+            control.append(read_control(ch, args["world"], args["account"]))
+        elif args.get("alternative") == "control_step":
+            cstep.append(dict(read_control(ch, args["world"], args["account"]), alternative="control_step"))
+        elif args.get("variant") == "Gm4-Bv":
+            bv.append(read_extra(ch, args))
+        else:
+            cells.append(read_cell(ch, spec, args, {"labels": labels}, run_state))
+    for c in cells:
+        derive_readings(c, at)
+    return {"cells": cells, "at_state": [dict(v, key=list(k)) for k, v in sorted(at.items())], "control": control,
+            "control_step": cstep, "gm4_bv": bv}
+
+
+def provenance_from_record(rec: Record) -> dict:
+    """What a kept record says of the mode, the checker and the caps of every check in it."""
+    modes = {rec.get(ch["reads"][0])["payload"]["spec"]["question"]["cfs_semantics_mode"] for ch in rec.of_kind("check")}
+    checkers = {json.dumps(ch["payload"]["checker"], sort_keys=True) for ch in rec.of_kind("check")}
+    caps = {json.dumps(ch["payload"]["call"]["caps"]["values"], sort_keys=True) for ch in rec.of_kind("check")}
+    return {"modes": sorted(modes), "checkers": [json.loads(x) for x in sorted(checkers)],
+            "caps": [json.loads(x) for x in sorted(caps)]}
+
+
+def compiled_specs():
+    """Every spec M7 compiles, with the caps it is called with, by a key (ruling 5's digests)."""
+    for alt, a in ALTS.items():
+        for tag in a["targets"]:
+            for bound in a["bounds"]:
+                for kind in ACCOUNTS[a["form"]]:
+                    for v in variants_of(tag, a["form"], a["base"], kind):
+                        yield (f"{alt}|{tag}|{bound}|{v['name']}",
+                               C.cell_spec(tag, a["form"], a["base"], a["order"], bound, kind, v["lam"], v["name"]), C.CAPS)
+    for form in ("spec", "x010"):
+        for tag in C.TAGS:
+            for bound in ("box", "state"):
+                for kind in ACCOUNTS[form]:
+                    for v in variants_of(tag, form, "x010", kind, True):
+                        yield (f"at|{form}|{v['name']}|{tag}|{bound}",
+                               C.cell_spec(tag, form, "x010", "ie", bound, kind, v["lam"], v["name"], at_state=True), C.CAPS)
+    extra = INPUTS["run"]["value"]["fix_round_1_cells"]
+    for tag in C.TAGS:
+        for acc in INPUTS["control_accounts"]:
+            yield f"control|{tag}|{acc}", C.control_spec(tag, acc), C.CAPS
+        yield f"control_step|{tag}", C.control_step_spec(tag, extra["control_step"]["Gm_M"]), C.CAPS
+        v = next(x for x in variants_of(tag, "x010", "x010", "Gm4") if x["name"] == extra["gm4_bv"]["lam_as"])
+        yield (f"gm4_bv|{tag}", C.cell_spec(tag, "x010", "x010", "ie", "state", "Gm4", v["lam"], "Gm4-Bv",
+                                            extra_m=extra["gm4_bv"]["conjuncts"]), C.CAPS)
+    for tag in ALTS["A0"]["targets"]:
+        for bound in ALTS["A0"]["bounds"]:
+            v = next(x for x in variants_of(tag, "spec", "x010", "Gm") if x["name"] == "Gm-A")
+            yield (f"longcap|{tag}|{bound}", C.cell_spec(tag, "spec", "x010", "ie", bound, "Gm", v["lam"], v["name"]),
+                   C.LONG_CAPS)
+
+
+def spec_digests() -> dict:
+    return {k: content_digest("m7_compiled_cell", {"spec": spec, "caps": caps}) for k, spec, caps in compiled_specs()}
+
+
+def load_cells_file(path: str) -> dict:
+    import lzma
+    if path.endswith(".xz"):
+        with lzma.open(path, "rt") as f:
+            return json.load(f)
+    return json.load(open(path))
+
+
+def write_runs_on_hand(runs: list[dict], out_path: str = RUNS_ON_HAND) -> None:
+    """Ruling 2: per cell, the outcome, timeout stage and seconds in each run on hand. `runs` gives, per run, its
+    name, the stored cells file it is read from, its writer, and when it ran."""
+    out = {"_what": "Fix round 1, ruling 2: per cell (main: alternative|world|bound|variant; at|form|variant|world|bound; "
+                    "control|world|account; control_step|world; gm4_bv|world), its outcome, timeout stage and seconds "
+                    "(first call, re-run) in each run on hand, read from the stored cells file named under `runs`.",
+           "_writer": "the M7 build agent (LLM-assisted), 2026-12-17, fix round 1 (m7_driver.py runs-on-hand)",
+           "runs": {}, "cells": {}}
+    for r in runs:
+        out["runs"][r["name"]] = {k: r[k] for k in ("file", "writer", "when", "sha256")}
+        for k, v in run_entries(load_cells_file(r["path"])).items():
+            out["cells"].setdefault(k, {})[r["name"]] = v
+    with open(out_path, "w") as f:
+        json.dump(out, f, indent=1)
         f.write("\n")
 
 
@@ -779,3 +1109,25 @@ if __name__ == "__main__":
             f.write("\n")
     elif what == "pin":
         pin_from_report(sys.argv[2], sys.argv[3], sys.argv[4])
+    elif what == "runs-on-hand":   # ruling 2: a JSON list of runs (name, path, file, writer, when) as argv[2]
+        runs = json.load(open(sys.argv[2]))
+        for r in runs:
+            r["sha256"] = file_sha256(r["path"])
+        write_runs_on_hand(runs)
+    elif what == "digests":   # ruling 5: taken from the code after it was written
+        out = {"_what": "Fix round 1, ruling 5: a content digest of every spec M7 compiles, with the caps it is called "
+                        "with, taken from the code (compile_m7.py, m7_driver.py) after it was written, not foreseen; "
+                        "test_m7.py recomputes each and compares.",
+               "_writer": "the M7 build agent (LLM-assisted), 2026-12-17, fix round 1", "digests": spec_digests()}
+        with open(DIGESTS, "w") as f:
+            json.dump(out, f, indent=1)
+            f.write("\n")
+    elif what == "provenance":   # ruling 6: what a kept record says, as a sidecar of files written before round 1
+        d = tempfile.mkdtemp()
+        rec = load_record_xz(sys.argv[2], d, json.load(open(sys.argv[4]))["head"])
+        out = {"_what": "Fix round 1, ruling 6: the mode, checker and caps of every check, read from the kept record "
+                        + os.path.basename(sys.argv[2]) + "; the files beside it were written before round 1 and name "
+                        "only the checker.", "provenance": provenance_from_record(rec)}
+        with open(sys.argv[3], "w") as f:
+            json.dump(out, f, indent=1)
+            f.write("\n")

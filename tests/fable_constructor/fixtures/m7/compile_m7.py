@@ -230,11 +230,15 @@ def instantiate(template: dict, model_components: list[str]) -> dict[str, list[s
 
 
 def cell_spec(tag: str, form: str, base: str, order: str, bound: str, kind: str, lam: dict, variant: str,
-              at_state: bool = False) -> dict:
+              at_state: bool = False, extra_m: list[str] | None = None) -> dict:
+    """One cell's spec. `extra_m` (fix round 1, ruling 4: the cells Gm4-Bv) are conjuncts appended to the model's
+    `Gm_M`: decision 6's state bound written over v4's own ports."""
     o = Org(tag, base, bound, form, at_state)
     target, _ = o.build("", "true")
     pre = ("Gm" if kind == "Gm4" else kind) + "_"
     model, _ = o.build(pre, kind)
+    if extra_m:
+        model["relations"]["Gm_M"] = model["relations"]["Gm_M"] + " and " + " and ".join(extra_m)
     tau = {"id": "id"} if at_state else {"id": "id", f"e_{tag}": f"{pre}e_{tag}"}
     pi = {p: p[len(pre):] for p in model["ports"]}
     cand = {"candidate_id": f"cand_{variant}", "cfs_semantics_mode": "strengthened_v1", "model_org": model,
@@ -257,6 +261,23 @@ def orgs_for_rule(tag: str, form: str, base: str, bound: str, kind: str) -> dict
 def control_spec(tag: str, account: str) -> dict:
     """The control (decision 16): run_v4.build_spec, unchanged, k = 1, X010's base."""
     spec, _ = V4.build_spec(WORLDS[tag], BASE, account, 1)
+    return spec
+
+
+def control_step_spec(tag: str, gm_m_anchors: list[str]) -> dict:
+    """The like-for-like control (fix round 1, ruling 3): the control's Gm as run_v4.build_spec writes it, with its
+    glossary rewritten as a lam transport and Gm_M anchored to the step (`gm_m_anchors`) instead of to PM. tau is the
+    edit glossary, pi the port glossary inverted, lam the component glossary inverted with Gm_M's entry replaced.
+    Everything else (PM in the target, real sorts, no bounds, X010's knob edits, auto_exclude_other_edits) is
+    run_v4.py's."""
+    spec, _ = V4.build_spec(WORLDS[tag], BASE, "Gm", 1)
+    g = spec["candidate"]["transport"]["glossary"]
+    lam: dict[str, list[str]] = {}
+    for t, m in g["comp_glossary"].items():
+        lam.setdefault(m, []).append(t)
+    lam["Gm_M"] = list(gm_m_anchors)
+    spec["candidate"]["transport"] = {"transport_id": "tr_control_step", "tau": dict(g["edit_glossary"]), "lam": lam,
+                                      "pi": {v: k for k, v in g["port_glossary"].items()}}
     return spec
 
 

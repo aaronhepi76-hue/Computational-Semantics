@@ -1,0 +1,10946 @@
+{
+ "_what": "Fix round 1, ruling 2: per cell (main: alternative|world|bound|variant; at|form|variant|world|bound; control|world|account; control_step|world; gm4_bv|world), its outcome, timeout stage and seconds (first call, re-run) in each run on hand, read from the stored cells file named under `runs`.",
+ "_writer": "the M7 build agent (LLM-assisted), 2026-12-17, fix round 1 (m7_driver.py runs-on-hand)",
+ "runs": {
+  "run 1": {
+   "file": "tests/fable_constructor/fixtures/m7/report_run1/m7_cells.json.xz",
+   "writer": "the M7 build agent's driver, test_m7.py alone at commit a20d48d with the expectations of a3d64b9; the cells file kept by the builder in its scratch space and brought in compressed in fix round 1",
+   "when": "2026-12-17, 18:11 to 19:00 UTC",
+   "sha256": "51e05fd806d8b0b551b66401e120ad8af5bae279cc5b988ca5e5489697de8b49"
+  },
+  "run 2": {
+   "file": "tests/fable_constructor/fixtures/m7/report/m7_cells.json",
+   "writer": "the M7 build agent's driver, the whole tests/fable_constructor folder at commit 20a2faa (the run of record)",
+   "when": "2026-12-17, 19:26 to 20:42 UTC",
+   "sha256": "afdd7a063d4e4c52b577cabfd046ca9b7f5e364908a860049fcbc6a35d4b747e"
+  },
+  "the second agent's run": {
+   "file": ".superpowers/bridge/m7_build/rerun/my_report/m7_cells.json (working material, not in the repository's tracked files)",
+   "writer": "the second agent who re-ran M7 (LLM-assisted), test_m7.py in a worktree at c113752 with M7_REPORT_DIR set",
+   "when": "2026-12-17, 20:48 to 21:38 UTC",
+   "sha256": "199a218059ddd866f0696132fc8832cdc575e82f417e1d9c5e81a90c2a4ba27f"
+  }
+ },
+ "cells": {
+  "A0|E0|box|Gm-A": {
+   "run 1": {
+    "outcome": "timeout",
+    "stage": "f1_stage3_bfs_le2",
+    "secs": [
+     20.38,
+     20.317
+    ]
+   },
+   "run 2": {
+    "outcome": "timeout",
+    "stage": "f1_stage3_bfs_le2",
+    "secs": [
+     20.294,
+     20.427
+    ]
+   },
+   "the second agent's run": {
+    "outcome": "timeout",
+    "stage": "f1_stage3_bfs_le2",
+    "secs": [
+     20.362,
+     20.294
+    ]
+   }
+  },
+  "A0|E0|box|Gl-B": {
+   "run 1": {
+    "outcome": "F1@id",
+    "stage": null,
+    "secs": [
+     0.287,
+     null
+    ]
+   },
+   "run 2": {
+    "outcome": "F1@id",
+    "stage": null,
+    "secs": [
+     0.207,
+     null
+    ]
+   },
+   "the second agent's run": {
+    "outcome": "F1@id",
+    "stage": null,
+    "secs": [
+     0.183,
+     null
+    ]
+   }
+  },
+  "A0|E0|box|Gl-A": {
+   "run 1": {
+    "outcome": "exposure",
+    "stage": null,
+    "secs": [
+     0.175,
+     null
+    ]
+   },
+   "run 2": {
+    "outcome": "exposure",
+    "stage": null,
+    "secs": [
+     0.147,
+     null
+    ]
+   },
+   "the second agent's run": {
+    "outcome": "exposure",
+    "stage": null,
+    "secs": [
+     0.098,
+     null
+    ]
+   }
+  },
+  "A0|E0|box|Gh-N": {
+   "run 1": {
+    "outcome": "F1@id",
+    "stage": null,
+    "secs": [
+     0.611,
+     null
+    ]
+   },
+   "run 2": {
+    "outcome": "F1@id",
+    "stage": null,
+    "secs": [
+     0.584,
+     null
+    ]
+   },
+   "the second agent's run": {
+    "outcome": "F1@id",
+    "stage": null,
+    "secs": [
+     0.474,
+     null
+    ]
+   }
+  },
+  "A0|E0|box|Gh-R": {
+   "run 1": {
+    "outcome": "F1@id",
+    "stage": null,
+    "secs": [
+     0.533,
+     null
+    ]
+   },
+   "run 2": {
+    "outcome": "F1@id",
+    "stage": null,
+    "secs": [
+     0.558,
+     null
+    ]
+   },
+   "the second agent's run": {
+    "outcome": "F1@id",
+    "stage": null,
+    "secs": [
+     0.467,
+     null
+    ]
+   }
+  },
+  "A0|E0|state|Gm-A": {
+   "run 1": {
+    "outcome": "timeout",
+    "stage": "f1_stage3_bfs_le2",
+    "secs": [
+     20.354,
+     20.291
+    ]
+   },
+   "run 2": {
+    "outcome": "timeout",
+    "stage": "f1_stage3_bfs_le2",
+    "secs": [
+     20.306,
+     20.224
+    ]
+   },
+   "the second agent's run": {
+    "outcome": "timeout",
+    "stage": "f1_stage3_bfs_le2",
+    "secs": [
+     20.221,
+     20.244
+    ]
+   }
+  },
+  "A0|E0|state|Gl-B": {
+   "run 1": {
+    "outcome": "F1@id",
+    "stage": null,
+    "secs": [
+     0.451,
+     null
+    ]
+   },
+   "run 2": {
+    "outcome": "F1@id",
+    "stage": null,
+    "secs": [
+     0.339,
+     null
+    ]
+   },
+   "the second agent's run": {
+    "outcome": "F1@id",
+    "stage": null,
+    "secs": [
+     0.251,
+     null
+    ]
+   }
+  },
+  "A0|E0|state|Gl-A": {
+   "run 1": {
+    "outcome": "exposure",
+    "stage": null,
+    "secs": [
+     0.223,
+     null
+    ]
+   },
+   "run 2": {
+    "outcome": "exposure",
+    "stage": null,
+    "secs": [
+     0.134,
+     null
+    ]
+   },
+   "the second agent's run": {
+    "outcome": "exposure",
+    "stage": null,
+    "secs": [
+     0.124,
+     null
+    ]
+   }
+  },
+  "A0|E0|state|Gh-N": {
+   "run 1": {
+    "outcome": "F1@id",
+    "stage": null,
+    "secs": [
+     0.964,
+     null
+    ]
+   },
+   "run 2": {
+    "outcome": "F1@id",
+    "stage": null,
+    "secs": [
+     0.682,
+     null
+    ]
+   },
+   "the second agent's run": {
+    "outcome": "F1@id",
+    "stage": null,
+    "secs": [
+     0.669,
+     null
+    ]
+   }
+  },
+  "A0|E0|state|Gh-R": {
+   "run 1": {
+    "outcome": "F1@id",
+    "stage": null,
+    "secs": [
+     1.34,
+     null
+    ]
+   },
+   "run 2": {
+    "outcome": "F1@id",
+    "stage": null,
+    "secs": [
+     0.692,
+     null
+    ]
+   },
+   "the second agent's run": {
+    "outcome": "F1@id",
+    "stage": null,
+    "secs": [
+     0.677,
+     null
+    ]
+   }
+  },
+  "A0|L0|box|Gm-A": {
+   "run 1": {
+    "outcome": "timeout",
+    "stage": "f1_stage3_bfs_le2",
+    "secs": [
+     20.533,
+     20.503
+    ]
+   },
+   "run 2": {
+    "outcome": "timeout",
+    "stage": "f1_stage3_bfs_le2",
+    "secs": [
+     20.324,
+     20.27
+    ]
+   },
+   "the second agent's run": {
+    "outcome": "timeout",
+    "stage": "f1_stage3_bfs_le2",
+    "secs": [
+     20.252,
+     20.348
+    ]
+   }
+  },
+  "A0|L0|box|Gl-B": {
+   "run 1": {
+    "outcome": "F1@id",
+    "stage": null,
+    "secs": [
+     0.507,
+     null
+    ]
+   },
+   "run 2": {
+    "outcome": "F1@id",
+    "stage": null,
+    "secs": [
+     0.286,
+     null
+    ]
+   },
+   "the second agent's run": {
+    "outcome": "F1@id",
+    "stage": null,
+    "secs": [
+     0.221,
+     null
+    ]
+   }
+  },
+  "A0|L0|box|Gl-A": {
+   "run 1": {
+    "outcome": "exposure",
+    "stage": null,
+    "secs": [
+     0.188,
+     null
+    ]
+   },
+   "run 2": {
+    "outcome": "exposure",
+    "stage": null,
+    "secs": [
+     0.098,
+     null
+    ]
+   },
+   "the second agent's run": {
+    "outcome": "exposure",
+    "stage": null,
+    "secs": [
+     0.115,
+     null
+    ]
+   }
+  },
+  "A0|L0|box|Gh-N": {
+   "run 1": {
+    "outcome": "F1@id",
+    "stage": null,
+    "secs": [
+     0.807,
+     null
+    ]
+   },
+   "run 2": {
+    "outcome": "F1@id",
+    "stage": null,
+    "secs": [
+     0.599,
+     null
+    ]
+   },
+   "the second agent's run": {
+    "outcome": "F1@id",
+    "stage": null,
+    "secs": [
+     0.619,
+     null
+    ]
+   }
+  },
+  "A0|L0|box|Gh-R": {
+   "run 1": {
+    "outcome": "F1@id",
+    "stage": null,
+    "secs": [
+     0.795,
+     null
+    ]
+   },
+   "run 2": {
+    "outcome": "F1@id",
+    "stage": null,
+    "secs": [
+     0.536,
+     null
+    ]
+   },
+   "the second agent's run": {
+    "outcome": "F1@id",
+    "stage": null,
+    "secs": [
+     0.605,
+     null
+    ]
+   }
+  },
+  "A0|L0|state|Gm-A": {
+   "run 1": {
+    "outcome": "timeout",
+    "stage": "f1_stage3_bfs_le2",
+    "secs": [
+     20.496,
+     20.45
+    ]
+   },
+   "run 2": {
+    "outcome": "timeout",
+    "stage": "f1_stage3_bfs_le2",
+    "secs": [
+     20.241,
+     20.285
+    ]
+   },
+   "the second agent's run": {
+    "outcome": "timeout",
+    "stage": "f1_stage3_bfs_le2",
+    "secs": [
+     20.354,
+     20.214
+    ]
+   }
+  },
+  "A0|L0|state|Gl-B": {
+   "run 1": {
+    "outcome": "F1@id",
+    "stage": null,
+    "secs": [
+     0.492,
+     null
+    ]
+   },
+   "run 2": {
+    "outcome": "F1@id",
+    "stage": null,
+    "secs": [
+     0.276,
+     null
+    ]
+   },
+   "the second agent's run": {
+    "outcome": "F1@id",
+    "stage": null,
+    "secs": [
+     0.303,
+     null
+    ]
+   }
+  },
+  "A0|L0|state|Gl-A": {
+   "run 1": {
+    "outcome": "exposure",
+    "stage": null,
+    "secs": [
+     0.259,
+     null
+    ]
+   },
+   "run 2": {
+    "outcome": "exposure",
+    "stage": null,
+    "secs": [
+     0.129,
+     null
+    ]
+   },
+   "the second agent's run": {
+    "outcome": "exposure",
+    "stage": null,
+    "secs": [
+     0.183,
+     null
+    ]
+   }
+  },
+  "A0|L0|state|Gh-N": {
+   "run 1": {
+    "outcome": "F1@id",
+    "stage": null,
+    "secs": [
+     1.438,
+     null
+    ]
+   },
+   "run 2": {
+    "outcome": "F1@id",
+    "stage": null,
+    "secs": [
+     0.723,
+     null
+    ]
+   },
+   "the second agent's run": {
+    "outcome": "F1@id",
+    "stage": null,
+    "secs": [
+     0.74,
+     null
+    ]
+   }
+  },
+  "A0|L0|state|Gh-R": {
+   "run 1": {
+    "outcome": "F1@id",
+    "stage": null,
+    "secs": [
+     1.33,
+     null
+    ]
+   },
+   "run 2": {
+    "outcome": "F1@id",
+    "stage": null,
+    "secs": [
+     0.728,
+     null
+    ]
+   },
+   "the second agent's run": {
+    "outcome": "F1@id",
+    "stage": null,
+    "secs": [
+     0.721,
+     null
+    ]
+   }
+  },
+  "A0|L001|box|Gm-A": {
+   "run 1": {
+    "outcome": "timeout",
+    "stage": "f1_stage3_bfs_le2",
+    "secs": [
+     20.408,
+     20.731
+    ]
+   },
+   "run 2": {
+    "outcome": "timeout",
+    "stage": "f1_stage3_bfs_le2",
+    "secs": [
+     20.26,
+     20.328
+    ]
+   },
+   "the second agent's run": {
+    "outcome": "timeout",
+    "stage": "f1_stage3_bfs_le2",
+    "secs": [
+     20.265,
+     20.283
+    ]
+   }
+  },
+  "A0|L001|box|Gl-B": {
+   "run 1": {
+    "outcome": "F1@id",
+    "stage": null,
+    "secs": [
+     0.419,
+     null
+    ]
+   },
+   "run 2": {
+    "outcome": "F1@id",
+    "stage": null,
+    "secs": [
+     0.264,
+     null
+    ]
+   },
+   "the second agent's run": {
+    "outcome": "F1@id",
+    "stage": null,
+    "secs": [
+     0.208,
+     null
+    ]
+   }
+  },
+  "A0|L001|box|Gl-A": {
+   "run 1": {
+    "outcome": "exposure",
+    "stage": null,
+    "secs": [
+     0.401,
+     null
+    ]
+   },
+   "run 2": {
+    "outcome": "exposure",
+    "stage": null,
+    "secs": [
+     0.168,
+     null
+    ]
+   },
+   "the second agent's run": {
+    "outcome": "exposure",
+    "stage": null,
+    "secs": [
+     0.138,
+     null
+    ]
+   }
+  },
+  "A0|L001|box|Gh-N": {
+   "run 1": {
+    "outcome": "F1@id",
+    "stage": null,
+    "secs": [
+     1.16,
+     null
+    ]
+   },
+   "run 2": {
+    "outcome": "F1@id",
+    "stage": null,
+    "secs": [
+     0.584,
+     null
+    ]
+   },
+   "the second agent's run": {
+    "outcome": "F1@id",
+    "stage": null,
+    "secs": [
+     0.565,
+     null
+    ]
+   }
+  },
+  "A0|L001|box|Gh-R": {
+   "run 1": {
+    "outcome": "F1@id",
+    "stage": null,
+    "secs": [
+     0.98,
+     null
+    ]
+   },
+   "run 2": {
+    "outcome": "F1@id",
+    "stage": null,
+    "secs": [
+     0.608,
+     null
+    ]
+   },
+   "the second agent's run": {
+    "outcome": "F1@id",
+    "stage": null,
+    "secs": [
+     0.576,
+     null
+    ]
+   }
+  },
+  "A0|L001|state|Gm-A": {
+   "run 1": {
+    "outcome": "timeout",
+    "stage": "f1_stage3_bfs_le2",
+    "secs": [
+     20.558,
+     20.291
+    ]
+   },
+   "run 2": {
+    "outcome": "timeout",
+    "stage": "f1_stage3_bfs_le2",
+    "secs": [
+     20.292,
+     20.221
+    ]
+   },
+   "the second agent's run": {
+    "outcome": "timeout",
+    "stage": "f1_stage3_bfs_le2",
+    "secs": [
+     20.266,
+     20.219
+    ]
+   }
+  },
+  "A0|L001|state|Gl-B": {
+   "run 1": {
+    "outcome": "F1@id",
+    "stage": null,
+    "secs": [
+     0.696,
+     null
+    ]
+   },
+   "run 2": {
+    "outcome": "F1@id",
+    "stage": null,
+    "secs": [
+     0.396,
+     null
+    ]
+   },
+   "the second agent's run": {
+    "outcome": "F1@id",
+    "stage": null,
+    "secs": [
+     0.352,
+     null
+    ]
+   }
+  },
+  "A0|L001|state|Gl-A": {
+   "run 1": {
+    "outcome": "exposure",
+    "stage": null,
+    "secs": [
+     0.21,
+     null
+    ]
+   },
+   "run 2": {
+    "outcome": "exposure",
+    "stage": null,
+    "secs": [
+     0.138,
+     null
+    ]
+   },
+   "the second agent's run": {
+    "outcome": "exposure",
+    "stage": null,
+    "secs": [
+     0.13,
+     null
+    ]
+   }
+  },
+  "A0|L001|state|Gh-N": {
+   "run 1": {
+    "outcome": "F1@id",
+    "stage": null,
+    "secs": [
+     1.277,
+     null
+    ]
+   },
+   "run 2": {
+    "outcome": "F1@id",
+    "stage": null,
+    "secs": [
+     0.717,
+     null
+    ]
+   },
+   "the second agent's run": {
+    "outcome": "F1@id",
+    "stage": null,
+    "secs": [
+     0.69,
+     null
+    ]
+   }
+  },
+  "A0|L001|state|Gh-R": {
+   "run 1": {
+    "outcome": "F1@id",
+    "stage": null,
+    "secs": [
+     1.236,
+     null
+    ]
+   },
+   "run 2": {
+    "outcome": "F1@id",
+    "stage": null,
+    "secs": [
+     0.78,
+     null
+    ]
+   },
+   "the second agent's run": {
+    "outcome": "F1@id",
+    "stage": null,
+    "secs": [
+     0.703,
+     null
+    ]
+   }
+  },
+  "A0|L01|box|Gm-A": {
+   "run 1": {
+    "outcome": "timeout",
+    "stage": "f1_stage3_bfs_le2",
+    "secs": [
+     20.495,
+     20.459
+    ]
+   },
+   "run 2": {
+    "outcome": "timeout",
+    "stage": "f1_stage3_bfs_le2",
+    "secs": [
+     20.252,
+     20.236
+    ]
+   },
+   "the second agent's run": {
+    "outcome": "timeout",
+    "stage": "f1_stage3_bfs_le2",
+    "secs": [
+     20.25,
+     20.26
+    ]
+   }
+  },
+  "A0|L01|box|Gl-B": {
+   "run 1": {
+    "outcome": "F1@id",
+    "stage": null,
+    "secs": [
+     0.311,
+     null
+    ]
+   },
+   "run 2": {
+    "outcome": "F1@id",
+    "stage": null,
+    "secs": [
+     0.214,
+     null
+    ]
+   },
+   "the second agent's run": {
+    "outcome": "F1@id",
+    "stage": null,
+    "secs": [
+     0.28,
+     null
+    ]
+   }
+  },
+  "A0|L01|box|Gl-A": {
+   "run 1": {
+    "outcome": "exposure",
+    "stage": null,
+    "secs": [
+     0.169,
+     null
+    ]
+   },
+   "run 2": {
+    "outcome": "exposure",
+    "stage": null,
+    "secs": [
+     0.094,
+     null
+    ]
+   },
+   "the second agent's run": {
+    "outcome": "exposure",
+    "stage": null,
+    "secs": [
+     0.096,
+     null
+    ]
+   }
+  },
+  "A0|L01|box|Gh-N": {
+   "run 1": {
+    "outcome": "F1@id",
+    "stage": null,
+    "secs": [
+     1.046,
+     null
+    ]
+   },
+   "run 2": {
+    "outcome": "F1@id",
+    "stage": null,
+    "secs": [
+     0.499,
+     null
+    ]
+   },
+   "the second agent's run": {
+    "outcome": "F1@id",
+    "stage": null,
+    "secs": [
+     0.517,
+     null
+    ]
+   }
+  },
+  "A0|L01|box|Gh-R": {
+   "run 1": {
+    "outcome": "F1@id",
+    "stage": null,
+    "secs": [
+     1.297,
+     null
+    ]
+   },
+   "run 2": {
+    "outcome": "F1@id",
+    "stage": null,
+    "secs": [
+     0.592,
+     null
+    ]
+   },
+   "the second agent's run": {
+    "outcome": "F1@id",
+    "stage": null,
+    "secs": [
+     0.576,
+     null
+    ]
+   }
+  },
+  "A0|L01|state|Gm-A": {
+   "run 1": {
+    "outcome": "timeout",
+    "stage": "f1_stage3_bfs_le2",
+    "secs": [
+     20.645,
+     20.377
+    ]
+   },
+   "run 2": {
+    "outcome": "timeout",
+    "stage": "f1_stage3_bfs_le2",
+    "secs": [
+     20.211,
+     20.338
+    ]
+   },
+   "the second agent's run": {
+    "outcome": "timeout",
+    "stage": "f1_stage3_bfs_le2",
+    "secs": [
+     20.228,
+     20.281
+    ]
+   }
+  },
+  "A0|L01|state|Gl-B": {
+   "run 1": {
+    "outcome": "F1@id",
+    "stage": null,
+    "secs": [
+     0.414,
+     null
+    ]
+   },
+   "run 2": {
+    "outcome": "F1@id",
+    "stage": null,
+    "secs": [
+     0.279,
+     null
+    ]
+   },
+   "the second agent's run": {
+    "outcome": "F1@id",
+    "stage": null,
+    "secs": [
+     0.282,
+     null
+    ]
+   }
+  },
+  "A0|L01|state|Gl-A": {
+   "run 1": {
+    "outcome": "exposure",
+    "stage": null,
+    "secs": [
+     0.186,
+     null
+    ]
+   },
+   "run 2": {
+    "outcome": "exposure",
+    "stage": null,
+    "secs": [
+     0.132,
+     null
+    ]
+   },
+   "the second agent's run": {
+    "outcome": "exposure",
+    "stage": null,
+    "secs": [
+     0.124,
+     null
+    ]
+   }
+  },
+  "A0|L01|state|Gh-N": {
+   "run 1": {
+    "outcome": "F1@id",
+    "stage": null,
+    "secs": [
+     1.054,
+     null
+    ]
+   },
+   "run 2": {
+    "outcome": "F1@id",
+    "stage": null,
+    "secs": [
+     0.856,
+     null
+    ]
+   },
+   "the second agent's run": {
+    "outcome": "F1@id",
+    "stage": null,
+    "secs": [
+     0.685,
+     null
+    ]
+   }
+  },
+  "A0|L01|state|Gh-R": {
+   "run 1": {
+    "outcome": "F1@id",
+    "stage": null,
+    "secs": [
+     0.932,
+     null
+    ]
+   },
+   "run 2": {
+    "outcome": "F1@id",
+    "stage": null,
+    "secs": [
+     0.796,
+     null
+    ]
+   },
+   "the second agent's run": {
+    "outcome": "F1@id",
+    "stage": null,
+    "secs": [
+     0.735,
+     null
+    ]
+   }
+  },
+  "A0|L05|box|Gm-A": {
+   "run 1": {
+    "outcome": "timeout",
+    "stage": "f1_stage3_bfs_le2",
+    "secs": [
+     20.433,
+     20.345
+    ]
+   },
+   "run 2": {
+    "outcome": "timeout",
+    "stage": "f1_stage3_bfs_le2",
+    "secs": [
+     20.276,
+     20.369
+    ]
+   },
+   "the second agent's run": {
+    "outcome": "timeout",
+    "stage": "f1_stage3_bfs_le2",
+    "secs": [
+     20.323,
+     20.282
+    ]
+   }
+  },
+  "A0|L05|box|Gl-B": {
+   "run 1": {
+    "outcome": "F1@id",
+    "stage": null,
+    "secs": [
+     0.42,
+     null
+    ]
+   },
+   "run 2": {
+    "outcome": "F1@id",
+    "stage": null,
+    "secs": [
+     0.218,
+     null
+    ]
+   },
+   "the second agent's run": {
+    "outcome": "F1@id",
+    "stage": null,
+    "secs": [
+     0.293,
+     null
+    ]
+   }
+  },
+  "A0|L05|box|Gl-A": {
+   "run 1": {
+    "outcome": "exposure",
+    "stage": null,
+    "secs": [
+     0.149,
+     null
+    ]
+   },
+   "run 2": {
+    "outcome": "exposure",
+    "stage": null,
+    "secs": [
+     0.092,
+     null
+    ]
+   },
+   "the second agent's run": {
+    "outcome": "exposure",
+    "stage": null,
+    "secs": [
+     0.096,
+     null
+    ]
+   }
+  },
+  "A0|L05|box|Gh-N": {
+   "run 1": {
+    "outcome": "F1@id",
+    "stage": null,
+    "secs": [
+     0.907,
+     null
+    ]
+   },
+   "run 2": {
+    "outcome": "F1@id",
+    "stage": null,
+    "secs": [
+     0.592,
+     null
+    ]
+   },
+   "the second agent's run": {
+    "outcome": "F1@id",
+    "stage": null,
+    "secs": [
+     0.567,
+     null
+    ]
+   }
+  },
+  "A0|L05|box|Gh-R": {
+   "run 1": {
+    "outcome": "F1@id",
+    "stage": null,
+    "secs": [
+     0.86,
+     null
+    ]
+   },
+   "run 2": {
+    "outcome": "F1@id",
+    "stage": null,
+    "secs": [
+     0.611,
+     null
+    ]
+   },
+   "the second agent's run": {
+    "outcome": "F1@id",
+    "stage": null,
+    "secs": [
+     0.513,
+     null
+    ]
+   }
+  },
+  "A0|L05|state|Gm-A": {
+   "run 1": {
+    "outcome": "timeout",
+    "stage": "f1_stage3_bfs_le2",
+    "secs": [
+     20.544,
+     20.67
+    ]
+   },
+   "run 2": {
+    "outcome": "timeout",
+    "stage": "f1_stage3_bfs_le2",
+    "secs": [
+     20.298,
+     20.222
+    ]
+   },
+   "the second agent's run": {
+    "outcome": "timeout",
+    "stage": "f1_stage3_bfs_le2",
+    "secs": [
+     20.217,
+     20.219
+    ]
+   }
+  },
+  "A0|L05|state|Gl-B": {
+   "run 1": {
+    "outcome": "F1@id",
+    "stage": null,
+    "secs": [
+     0.463,
+     null
+    ]
+   },
+   "run 2": {
+    "outcome": "F1@id",
+    "stage": null,
+    "secs": [
+     0.285,
+     null
+    ]
+   },
+   "the second agent's run": {
+    "outcome": "F1@id",
+    "stage": null,
+    "secs": [
+     0.298,
+     null
+    ]
+   }
+  },
+  "A0|L05|state|Gl-A": {
+   "run 1": {
+    "outcome": "exposure",
+    "stage": null,
+    "secs": [
+     0.182,
+     null
+    ]
+   },
+   "run 2": {
+    "outcome": "exposure",
+    "stage": null,
+    "secs": [
+     0.129,
+     null
+    ]
+   },
+   "the second agent's run": {
+    "outcome": "exposure",
+    "stage": null,
+    "secs": [
+     0.192,
+     null
+    ]
+   }
+  },
+  "A0|L05|state|Gh-N": {
+   "run 1": {
+    "outcome": "F1@id",
+    "stage": null,
+    "secs": [
+     1.754,
+     null
+    ]
+   },
+   "run 2": {
+    "outcome": "F1@id",
+    "stage": null,
+    "secs": [
+     0.718,
+     null
+    ]
+   },
+   "the second agent's run": {
+    "outcome": "F1@id",
+    "stage": null,
+    "secs": [
+     0.717,
+     null
+    ]
+   }
+  },
+  "A0|L05|state|Gh-R": {
+   "run 1": {
+    "outcome": "F1@id",
+    "stage": null,
+    "secs": [
+     1.186,
+     null
+    ]
+   },
+   "run 2": {
+    "outcome": "F1@id",
+    "stage": null,
+    "secs": [
+     0.722,
+     null
+    ]
+   },
+   "the second agent's run": {
+    "outcome": "F1@id",
+    "stage": null,
+    "secs": [
+     0.707,
+     null
+    ]
+   }
+  },
+  "A0|H0|box|Gm-A": {
+   "run 1": {
+    "outcome": "timeout",
+    "stage": "f1_stage1_folded_forward",
+    "secs": [
+     20.573,
+     20.578
+    ]
+   },
+   "run 2": {
+    "outcome": "timeout",
+    "stage": "f1_stage1_folded_forward",
+    "secs": [
+     20.174,
+     20.193
+    ]
+   },
+   "the second agent's run": {
+    "outcome": "timeout",
+    "stage": "f1_stage3_bfs_le2",
+    "secs": [
+     20.173,
+     34.468
+    ]
+   }
+  },
+  "A0|H0|box|Gl-B": {
+   "run 1": {
+    "outcome": "F1@id",
+    "stage": null,
+    "secs": [
+     0.569,
+     null
+    ]
+   },
+   "run 2": {
+    "outcome": "F1@id",
+    "stage": null,
+    "secs": [
+     0.393,
+     null
+    ]
+   },
+   "the second agent's run": {
+    "outcome": "F1@id",
+    "stage": null,
+    "secs": [
+     0.285,
+     null
+    ]
+   }
+  },
+  "A0|H0|box|Gl-A": {
+   "run 1": {
+    "outcome": "exposure",
+    "stage": null,
+    "secs": [
+     0.17,
+     null
+    ]
+   },
+   "run 2": {
+    "outcome": "exposure",
+    "stage": null,
+    "secs": [
+     0.099,
+     null
+    ]
+   },
+   "the second agent's run": {
+    "outcome": "exposure",
+    "stage": null,
+    "secs": [
+     0.175,
+     null
+    ]
+   }
+  },
+  "A0|H0|box|Gh-N": {
+   "run 1": {
+    "outcome": "F1@id",
+    "stage": null,
+    "secs": [
+     1.79,
+     null
+    ]
+   },
+   "run 2": {
+    "outcome": "F1@id",
+    "stage": null,
+    "secs": [
+     0.761,
+     null
+    ]
+   },
+   "the second agent's run": {
+    "outcome": "F1@id",
+    "stage": null,
+    "secs": [
+     21.647,
+     0.765
+    ]
+   }
+  },
+  "A0|H0|box|Gh-R": {
+   "run 1": {
+    "outcome": "F1@id",
+    "stage": null,
+    "secs": [
+     1.546,
+     null
+    ]
+   },
+   "run 2": {
+    "outcome": "F1@id",
+    "stage": null,
+    "secs": [
+     0.889,
+     null
+    ]
+   },
+   "the second agent's run": {
+    "outcome": "F1@id",
+    "stage": null,
+    "secs": [
+     21.46,
+     0.747
+    ]
+   }
+  },
+  "A0|H0|state|Gm-A": {
+   "run 1": {
+    "outcome": "timeout",
+    "stage": "f1_stage3_bfs_le2",
+    "secs": [
+     21.184,
+     21.521
+    ]
+   },
+   "run 2": {
+    "outcome": "timeout",
+    "stage": "f1_stage3_bfs_le2",
+    "secs": [
+     20.765,
+     20.941
+    ]
+   },
+   "the second agent's run": {
+    "outcome": "timeout",
+    "stage": "f1_stage3_bfs_le2",
+    "secs": [
+     20.769,
+     20.791
+    ]
+   }
+  },
+  "A0|H0|state|Gl-B": {
+   "run 1": {
+    "outcome": "timeout",
+    "stage": "f1_stage1_folded_forward",
+    "secs": [
+     20.451,
+     20.267
+    ]
+   },
+   "run 2": {
+    "outcome": "timeout",
+    "stage": "f1_shrink_forward",
+    "secs": [
+     20.202,
+     30.387
+    ]
+   },
+   "the second agent's run": {
+    "outcome": "timeout",
+    "stage": "f1_stage1_folded_forward",
+    "secs": [
+     20.193,
+     20.184
+    ]
+   }
+  },
+  "A0|H0|state|Gl-A": {
+   "run 1": {
+    "outcome": "exposure",
+    "stage": null,
+    "secs": [
+     0.161,
+     null
+    ]
+   },
+   "run 2": {
+    "outcome": "exposure",
+    "stage": null,
+    "secs": [
+     0.142,
+     null
+    ]
+   },
+   "the second agent's run": {
+    "outcome": "exposure",
+    "stage": null,
+    "secs": [
+     0.121,
+     null
+    ]
+   }
+  },
+  "A0|H0|state|Gh-N": {
+   "run 1": {
+    "outcome": "F1@id",
+    "stage": null,
+    "secs": [
+     1.6,
+     null
+    ]
+   },
+   "run 2": {
+    "outcome": "F1@id",
+    "stage": null,
+    "secs": [
+     1.254,
+     null
+    ]
+   },
+   "the second agent's run": {
+    "outcome": "F1@id",
+    "stage": null,
+    "secs": [
+     1.128,
+     null
+    ]
+   }
+  },
+  "A0|H0|state|Gh-R": {
+   "run 1": {
+    "outcome": "F1@id",
+    "stage": null,
+    "secs": [
+     2.337,
+     null
+    ]
+   },
+   "run 2": {
+    "outcome": "F1@id",
+    "stage": null,
+    "secs": [
+     1.465,
+     null
+    ]
+   },
+   "the second agent's run": {
+    "outcome": "F1@id",
+    "stage": null,
+    "secs": [
+     1.319,
+     null
+    ]
+   }
+  },
+  "A0|H001|box|Gm-A": {
+   "run 1": {
+    "outcome": "timeout",
+    "stage": "f1_stage1_folded_forward",
+    "secs": [
+     34.674,
+     20.283
+    ]
+   },
+   "run 2": {
+    "outcome": "timeout",
+    "stage": "f1_stage1_folded_forward",
+    "secs": [
+     20.206,
+     20.314
+    ]
+   },
+   "the second agent's run": {
+    "outcome": "timeout",
+    "stage": "f1_stage1_folded_forward",
+    "secs": [
+     34.456,
+     20.177
+    ]
+   }
+  },
+  "A0|H001|box|Gl-B": {
+   "run 1": {
+    "outcome": "F1@id",
+    "stage": null,
+    "secs": [
+     0.326,
+     null
+    ]
+   },
+   "run 2": {
+    "outcome": "F1@id",
+    "stage": null,
+    "secs": [
+     0.287,
+     null
+    ]
+   },
+   "the second agent's run": {
+    "outcome": "F1@id",
+    "stage": null,
+    "secs": [
+     0.285,
+     null
+    ]
+   }
+  },
+  "A0|H001|box|Gl-A": {
+   "run 1": {
+    "outcome": "exposure",
+    "stage": null,
+    "secs": [
+     0.123,
+     null
+    ]
+   },
+   "run 2": {
+    "outcome": "exposure",
+    "stage": null,
+    "secs": [
+     0.112,
+     null
+    ]
+   },
+   "the second agent's run": {
+    "outcome": "exposure",
+    "stage": null,
+    "secs": [
+     0.096,
+     null
+    ]
+   }
+  },
+  "A0|H001|box|Gh-N": {
+   "run 1": {
+    "outcome": "F1@id",
+    "stage": null,
+    "secs": [
+     1.363,
+     null
+    ]
+   },
+   "run 2": {
+    "outcome": "F1@id",
+    "stage": null,
+    "secs": [
+     1.377,
+     null
+    ]
+   },
+   "the second agent's run": {
+    "outcome": "F1@id",
+    "stage": null,
+    "secs": [
+     1.025,
+     null
+    ]
+   }
+  },
+  "A0|H001|box|Gh-R": {
+   "run 1": {
+    "outcome": "F1@id",
+    "stage": null,
+    "secs": [
+     1.161,
+     null
+    ]
+   },
+   "run 2": {
+    "outcome": "F1@id",
+    "stage": null,
+    "secs": [
+     1.127,
+     null
+    ]
+   },
+   "the second agent's run": {
+    "outcome": "F1@id",
+    "stage": null,
+    "secs": [
+     0.986,
+     null
+    ]
+   }
+  },
+  "A0|H001|state|Gm-A": {
+   "run 1": {
+    "outcome": "timeout",
+    "stage": "f1_stage3_bfs_le2",
+    "secs": [
+     20.905,
+     20.807
+    ]
+   },
+   "run 2": {
+    "outcome": "timeout",
+    "stage": "f1_stage3_bfs_le2",
+    "secs": [
+     20.783,
+     20.894
+    ]
+   },
+   "the second agent's run": {
+    "outcome": "timeout",
+    "stage": "f1_stage3_bfs_le2",
+    "secs": [
+     20.768,
+     20.767
+    ]
+   }
+  },
+  "A0|H001|state|Gl-B": {
+   "run 1": {
+    "outcome": "timeout",
+    "stage": "f1_stage1_folded_forward",
+    "secs": [
+     20.208,
+     20.223
+    ]
+   },
+   "run 2": {
+    "outcome": "timeout",
+    "stage": "f1_shrink_forward",
+    "secs": [
+     20.213,
+     30.452
+    ]
+   },
+   "the second agent's run": {
+    "outcome": "timeout",
+    "stage": "f1_stage1_folded_forward",
+    "secs": [
+     20.187,
+     20.191
+    ]
+   }
+  },
+  "A0|H001|state|Gl-A": {
+   "run 1": {
+    "outcome": "exposure",
+    "stage": null,
+    "secs": [
+     0.124,
+     null
+    ]
+   },
+   "run 2": {
+    "outcome": "exposure",
+    "stage": null,
+    "secs": [
+     0.14,
+     null
+    ]
+   },
+   "the second agent's run": {
+    "outcome": "exposure",
+    "stage": null,
+    "secs": [
+     0.122,
+     null
+    ]
+   }
+  },
+  "A0|H001|state|Gh-N": {
+   "run 1": {
+    "outcome": "F1@id",
+    "stage": null,
+    "secs": [
+     1.481,
+     null
+    ]
+   },
+   "run 2": {
+    "outcome": "F1@id",
+    "stage": null,
+    "secs": [
+     1.27,
+     null
+    ]
+   },
+   "the second agent's run": {
+    "outcome": "F1@id",
+    "stage": null,
+    "secs": [
+     21.451,
+     1.137
+    ]
+   }
+  },
+  "A0|H001|state|Gh-R": {
+   "run 1": {
+    "outcome": "F1@id",
+    "stage": null,
+    "secs": [
+     1.246,
+     null
+    ]
+   },
+   "run 2": {
+    "outcome": "F1@id",
+    "stage": null,
+    "secs": [
+     1.203,
+     null
+    ]
+   },
+   "the second agent's run": {
+    "outcome": "F1@id",
+    "stage": null,
+    "secs": [
+     1.271,
+     null
+    ]
+   }
+  },
+  "A0|H01|box|Gm-A": {
+   "run 1": {
+    "outcome": "timeout",
+    "stage": "f1_stage1_folded_forward",
+    "secs": [
+     34.484,
+     20.183
+    ]
+   },
+   "run 2": {
+    "outcome": "timeout",
+    "stage": "f1_stage3_bfs_le2",
+    "secs": [
+     20.212,
+     34.532
+    ]
+   },
+   "the second agent's run": {
+    "outcome": "timeout",
+    "stage": "f1_stage1_folded_forward",
+    "secs": [
+     20.183,
+     20.265
+    ]
+   }
+  },
+  "A0|H01|box|Gl-B": {
+   "run 1": {
+    "outcome": "F1@id",
+    "stage": null,
+    "secs": [
+     0.268,
+     null
+    ]
+   },
+   "run 2": {
+    "outcome": "F1@id",
+    "stage": null,
+    "secs": [
+     0.3,
+     null
+    ]
+   },
+   "the second agent's run": {
+    "outcome": "F1@id",
+    "stage": null,
+    "secs": [
+     0.289,
+     null
+    ]
+   }
+  },
+  "A0|H01|box|Gl-A": {
+   "run 1": {
+    "outcome": "exposure",
+    "stage": null,
+    "secs": [
+     0.141,
+     null
+    ]
+   },
+   "run 2": {
+    "outcome": "exposure",
+    "stage": null,
+    "secs": [
+     0.195,
+     null
+    ]
+   },
+   "the second agent's run": {
+    "outcome": "exposure",
+    "stage": null,
+    "secs": [
+     0.181,
+     null
+    ]
+   }
+  },
+  "A0|H01|box|Gh-N": {
+   "run 1": {
+    "outcome": "F1@id",
+    "stage": null,
+    "secs": [
+     0.947,
+     null
+    ]
+   },
+   "run 2": {
+    "outcome": "F1@id",
+    "stage": null,
+    "secs": [
+     20.686,
+     0.909
+    ]
+   },
+   "the second agent's run": {
+    "outcome": "F1@id",
+    "stage": null,
+    "secs": [
+     0.783,
+     null
+    ]
+   }
+  },
+  "A0|H01|box|Gh-R": {
+   "run 1": {
+    "outcome": "F1@id",
+    "stage": null,
+    "secs": [
+     0.986,
+     null
+    ]
+   },
+   "run 2": {
+    "outcome": "F1@id",
+    "stage": null,
+    "secs": [
+     1.012,
+     null
+    ]
+   },
+   "the second agent's run": {
+    "outcome": "F1@id",
+    "stage": null,
+    "secs": [
+     0.832,
+     null
+    ]
+   }
+  },
+  "A0|H01|state|Gm-A": {
+   "run 1": {
+    "outcome": "timeout",
+    "stage": "f1_stage3_bfs_le2",
+    "secs": [
+     20.939,
+     20.91
+    ]
+   },
+   "run 2": {
+    "outcome": "timeout",
+    "stage": "f1_stage3_bfs_le2",
+    "secs": [
+     20.926,
+     20.84
+    ]
+   },
+   "the second agent's run": {
+    "outcome": "timeout",
+    "stage": "f1_stage3_bfs_le2",
+    "secs": [
+     20.843,
+     20.818
+    ]
+   }
+  },
+  "A0|H01|state|Gl-B": {
+   "run 1": {
+    "outcome": "timeout",
+    "stage": "f1_stage1_folded_forward",
+    "secs": [
+     20.251,
+     20.197
+    ]
+   },
+   "run 2": {
+    "outcome": "timeout",
+    "stage": "f1_stage1_folded_forward",
+    "secs": [
+     20.217,
+     20.207
+    ]
+   },
+   "the second agent's run": {
+    "outcome": "timeout",
+    "stage": "f1_stage1_folded_forward",
+    "secs": [
+     20.266,
+     20.186
+    ]
+   }
+  },
+  "A0|H01|state|Gl-A": {
+   "run 1": {
+    "outcome": "exposure",
+    "stage": null,
+    "secs": [
+     0.227,
+     null
+    ]
+   },
+   "run 2": {
+    "outcome": "exposure",
+    "stage": null,
+    "secs": [
+     0.217,
+     null
+    ]
+   },
+   "the second agent's run": {
+    "outcome": "exposure",
+    "stage": null,
+    "secs": [
+     0.2,
+     null
+    ]
+   }
+  },
+  "A0|H01|state|Gh-N": {
+   "run 1": {
+    "outcome": "F1@id",
+    "stage": null,
+    "secs": [
+     1.239,
+     null
+    ]
+   },
+   "run 2": {
+    "outcome": "F1@id",
+    "stage": null,
+    "secs": [
+     21.175,
+     1.226
+    ]
+   },
+   "the second agent's run": {
+    "outcome": "F1@id",
+    "stage": null,
+    "secs": [
+     1.793,
+     null
+    ]
+   }
+  },
+  "A0|H01|state|Gh-R": {
+   "run 1": {
+    "outcome": "F1@id",
+    "stage": null,
+    "secs": [
+     1.355,
+     null
+    ]
+   },
+   "run 2": {
+    "outcome": "F1@id",
+    "stage": null,
+    "secs": [
+     1.438,
+     null
+    ]
+   },
+   "the second agent's run": {
+    "outcome": "F1@id",
+    "stage": null,
+    "secs": [
+     1.063,
+     null
+    ]
+   }
+  },
+  "A0|H05|box|Gm-A": {
+   "run 1": {
+    "outcome": "timeout",
+    "stage": "f1_stage1_folded_forward",
+    "secs": [
+     20.184,
+     20.2
+    ]
+   },
+   "run 2": {
+    "outcome": "timeout",
+    "stage": "f1_stage1_folded_forward",
+    "secs": [
+     20.197,
+     20.366
+    ]
+   },
+   "the second agent's run": {
+    "outcome": "timeout",
+    "stage": "f1_stage1_folded_forward",
+    "secs": [
+     20.176,
+     20.184
+    ]
+   }
+  },
+  "A0|H05|box|Gl-B": {
+   "run 1": {
+    "outcome": "F1@id",
+    "stage": null,
+    "secs": [
+     0.273,
+     null
+    ]
+   },
+   "run 2": {
+    "outcome": "F1@id",
+    "stage": null,
+    "secs": [
+     0.273,
+     null
+    ]
+   },
+   "the second agent's run": {
+    "outcome": "F1@id",
+    "stage": null,
+    "secs": [
+     0.261,
+     null
+    ]
+   }
+  },
+  "A0|H05|box|Gl-A": {
+   "run 1": {
+    "outcome": "exposure",
+    "stage": null,
+    "secs": [
+     0.094,
+     null
+    ]
+   },
+   "run 2": {
+    "outcome": "exposure",
+    "stage": null,
+    "secs": [
+     0.206,
+     null
+    ]
+   },
+   "the second agent's run": {
+    "outcome": "exposure",
+    "stage": null,
+    "secs": [
+     0.092,
+     null
+    ]
+   }
+  },
+  "A0|H05|box|Gh-N": {
+   "run 1": {
+    "outcome": "F1@id",
+    "stage": null,
+    "secs": [
+     0.773,
+     null
+    ]
+   },
+   "run 2": {
+    "outcome": "F1@id",
+    "stage": null,
+    "secs": [
+     0.952,
+     null
+    ]
+   },
+   "the second agent's run": {
+    "outcome": "F1@id",
+    "stage": null,
+    "secs": [
+     1.011,
+     null
+    ]
+   }
+  },
+  "A0|H05|box|Gh-R": {
+   "run 1": {
+    "outcome": "F1@id",
+    "stage": null,
+    "secs": [
+     0.962,
+     null
+    ]
+   },
+   "run 2": {
+    "outcome": "F1@id",
+    "stage": null,
+    "secs": [
+     0.926,
+     null
+    ]
+   },
+   "the second agent's run": {
+    "outcome": "F1@id",
+    "stage": null,
+    "secs": [
+     1.148,
+     null
+    ]
+   }
+  },
+  "A0|H05|state|Gm-A": {
+   "run 1": {
+    "outcome": "timeout",
+    "stage": "f1_stage3_bfs_le2",
+    "secs": [
+     20.764,
+     20.912
+    ]
+   },
+   "run 2": {
+    "outcome": "timeout",
+    "stage": "f1_stage3_bfs_le2",
+    "secs": [
+     20.769,
+     20.958
+    ]
+   },
+   "the second agent's run": {
+    "outcome": "timeout",
+    "stage": "f1_stage3_bfs_le2",
+    "secs": [
+     20.759,
+     20.859
+    ]
+   }
+  },
+  "A0|H05|state|Gl-B": {
+   "run 1": {
+    "outcome": "timeout",
+    "stage": "f1_shrink_forward",
+    "secs": [
+     20.219,
+     30.399
+    ]
+   },
+   "run 2": {
+    "outcome": "timeout",
+    "stage": "f1_stage1_folded_forward",
+    "secs": [
+     20.205,
+     20.202
+    ]
+   },
+   "the second agent's run": {
+    "outcome": "timeout",
+    "stage": "f1_stage1_folded_forward",
+    "secs": [
+     20.184,
+     20.268
+    ]
+   }
+  },
+  "A0|H05|state|Gl-A": {
+   "run 1": {
+    "outcome": "exposure",
+    "stage": null,
+    "secs": [
+     0.13,
+     null
+    ]
+   },
+   "run 2": {
+    "outcome": "exposure",
+    "stage": null,
+    "secs": [
+     0.121,
+     null
+    ]
+   },
+   "the second agent's run": {
+    "outcome": "exposure",
+    "stage": null,
+    "secs": [
+     0.116,
+     null
+    ]
+   }
+  },
+  "A0|H05|state|Gh-N": {
+   "run 1": {
+    "outcome": "F1@id",
+    "stage": null,
+    "secs": [
+     1.048,
+     null
+    ]
+   },
+   "run 2": {
+    "outcome": "F1@id",
+    "stage": null,
+    "secs": [
+     1.276,
+     null
+    ]
+   },
+   "the second agent's run": {
+    "outcome": "F1@id",
+    "stage": null,
+    "secs": [
+     1.347,
+     null
+    ]
+   }
+  },
+  "A0|H05|state|Gh-R": {
+   "run 1": {
+    "outcome": "F1@id",
+    "stage": null,
+    "secs": [
+     1.626,
+     null
+    ]
+   },
+   "run 2": {
+    "outcome": "F1@id",
+    "stage": null,
+    "secs": [
+     1.261,
+     null
+    ]
+   },
+   "the second agent's run": {
+    "outcome": "F1@id",
+    "stage": null,
+    "secs": [
+     4.973,
+     null
+    ]
+   }
+  },
+  "A0|N|box|Gm-A": {
+   "run 1": {
+    "outcome": "timeout",
+    "stage": "f1_stage3_bfs_le2",
+    "secs": [
+     20.482,
+     20.416
+    ]
+   },
+   "run 2": {
+    "outcome": "timeout",
+    "stage": "f1_stage3_bfs_le2",
+    "secs": [
+     20.437,
+     20.538
+    ]
+   },
+   "the second agent's run": {
+    "outcome": "timeout",
+    "stage": "f1_stage3_bfs_le2",
+    "secs": [
+     20.527,
+     20.405
+    ]
+   }
+  },
+  "A0|N|box|Gl-B": {
+   "run 1": {
+    "outcome": "F1@id",
+    "stage": null,
+    "secs": [
+     0.202,
+     null
+    ]
+   },
+   "run 2": {
+    "outcome": "F1@id",
+    "stage": null,
+    "secs": [
+     0.316,
+     null
+    ]
+   },
+   "the second agent's run": {
+    "outcome": "F1@id",
+    "stage": null,
+    "secs": [
+     0.191,
+     null
+    ]
+   }
+  },
+  "A0|N|box|Gl-A": {
+   "run 1": {
+    "outcome": "exposure",
+    "stage": null,
+    "secs": [
+     0.104,
+     null
+    ]
+   },
+   "run 2": {
+    "outcome": "exposure",
+    "stage": null,
+    "secs": [
+     0.105,
+     null
+    ]
+   },
+   "the second agent's run": {
+    "outcome": "exposure",
+    "stage": null,
+    "secs": [
+     0.092,
+     null
+    ]
+   }
+  },
+  "A0|N|box|Gh-N": {
+   "run 1": {
+    "outcome": "F1@id",
+    "stage": null,
+    "secs": [
+     0.914,
+     null
+    ]
+   },
+   "run 2": {
+    "outcome": "F1@id",
+    "stage": null,
+    "secs": [
+     0.657,
+     null
+    ]
+   },
+   "the second agent's run": {
+    "outcome": "F1@id",
+    "stage": null,
+    "secs": [
+     0.641,
+     null
+    ]
+   }
+  },
+  "A0|N|box|Gh-R": {
+   "run 1": {
+    "outcome": "F1@id",
+    "stage": null,
+    "secs": [
+     0.7,
+     null
+    ]
+   },
+   "run 2": {
+    "outcome": "F1@id",
+    "stage": null,
+    "secs": [
+     0.65,
+     null
+    ]
+   },
+   "the second agent's run": {
+    "outcome": "F1@id",
+    "stage": null,
+    "secs": [
+     0.646,
+     null
+    ]
+   }
+  },
+  "A0|N|state|Gm-A": {
+   "run 1": {
+    "outcome": "timeout",
+    "stage": "f1_stage3_bfs_le2",
+    "secs": [
+     20.318,
+     20.236
+    ]
+   },
+   "run 2": {
+    "outcome": "timeout",
+    "stage": "f1_stage3_bfs_le2",
+    "secs": [
+     20.198,
+     20.35
+    ]
+   },
+   "the second agent's run": {
+    "outcome": "timeout",
+    "stage": "f1_stage3_bfs_le2",
+    "secs": [
+     20.299,
+     20.203
+    ]
+   }
+  },
+  "A0|N|state|Gl-B": {
+   "run 1": {
+    "outcome": "NC",
+    "stage": null,
+    "secs": [
+     0.429,
+     null
+    ]
+   },
+   "run 2": {
+    "outcome": "NC",
+    "stage": null,
+    "secs": [
+     0.322,
+     null
+    ]
+   },
+   "the second agent's run": {
+    "outcome": "NC",
+    "stage": null,
+    "secs": [
+     0.428,
+     null
+    ]
+   }
+  },
+  "A0|N|state|Gl-A": {
+   "run 1": {
+    "outcome": "exposure",
+    "stage": null,
+    "secs": [
+     0.127,
+     null
+    ]
+   },
+   "run 2": {
+    "outcome": "exposure",
+    "stage": null,
+    "secs": [
+     0.135,
+     null
+    ]
+   },
+   "the second agent's run": {
+    "outcome": "exposure",
+    "stage": null,
+    "secs": [
+     0.133,
+     null
+    ]
+   }
+  },
+  "A0|N|state|Gh-N": {
+   "run 1": {
+    "outcome": "F1@id",
+    "stage": null,
+    "secs": [
+     0.785,
+     null
+    ]
+   },
+   "run 2": {
+    "outcome": "F1@id",
+    "stage": null,
+    "secs": [
+     0.818,
+     null
+    ]
+   },
+   "the second agent's run": {
+    "outcome": "F1@id",
+    "stage": null,
+    "secs": [
+     0.801,
+     null
+    ]
+   }
+  },
+  "A0|N|state|Gh-R": {
+   "run 1": {
+    "outcome": "F1@id",
+    "stage": null,
+    "secs": [
+     0.784,
+     null
+    ]
+   },
+   "run 2": {
+    "outcome": "F1@id",
+    "stage": null,
+    "secs": [
+     0.701,
+     null
+    ]
+   },
+   "the second agent's run": {
+    "outcome": "F1@id",
+    "stage": null,
+    "secs": [
+     0.801,
+     null
+    ]
+   }
+  },
+  "A1|E0|state|Gm-A": {
+   "run 1": {
+    "outcome": "timeout",
+    "stage": "f1_stage3_bfs_le2",
+    "secs": [
+     20.23,
+     20.642
+    ]
+   },
+   "run 2": {
+    "outcome": "timeout",
+    "stage": "f1_stage3_bfs_le2",
+    "secs": [
+     20.237,
+     20.236
+    ]
+   },
+   "the second agent's run": {
+    "outcome": "timeout",
+    "stage": "f1_stage3_bfs_le2",
+    "secs": [
+     20.34,
+     20.225
+    ]
+   }
+  },
+  "A1|E0|state|Gl-B": {
+   "run 1": {
+    "outcome": "F1@e",
+    "stage": null,
+    "secs": [
+     0.423,
+     null
+    ]
+   },
+   "run 2": {
+    "outcome": "F1@e",
+    "stage": null,
+    "secs": [
+     0.36,
+     null
+    ]
+   },
+   "the second agent's run": {
+    "outcome": "F1@e",
+    "stage": null,
+    "secs": [
+     0.339,
+     null
+    ]
+   }
+  },
+  "A1|E0|state|Gl-A": {
+   "run 1": {
+    "outcome": "exposure",
+    "stage": null,
+    "secs": [
+     0.127,
+     null
+    ]
+   },
+   "run 2": {
+    "outcome": "exposure",
+    "stage": null,
+    "secs": [
+     0.147,
+     null
+    ]
+   },
+   "the second agent's run": {
+    "outcome": "exposure",
+    "stage": null,
+    "secs": [
+     0.114,
+     null
+    ]
+   }
+  },
+  "A1|E0|state|Gh-N": {
+   "run 1": {
+    "outcome": "F1@e",
+    "stage": null,
+    "secs": [
+     0.812,
+     null
+    ]
+   },
+   "run 2": {
+    "outcome": "F1@e",
+    "stage": null,
+    "secs": [
+     0.745,
+     null
+    ]
+   },
+   "the second agent's run": {
+    "outcome": "F1@e",
+    "stage": null,
+    "secs": [
+     0.718,
+     null
+    ]
+   }
+  },
+  "A1|E0|state|Gh-R": {
+   "run 1": {
+    "outcome": "F1@e",
+    "stage": null,
+    "secs": [
+     0.715,
+     null
+    ]
+   },
+   "run 2": {
+    "outcome": "F1@e",
+    "stage": null,
+    "secs": [
+     0.717,
+     null
+    ]
+   },
+   "the second agent's run": {
+    "outcome": "F1@e",
+    "stage": null,
+    "secs": [
+     0.751,
+     null
+    ]
+   }
+  },
+  "A1|L0|state|Gm-A": {
+   "run 1": {
+    "outcome": "timeout",
+    "stage": "f1_stage3_bfs_le2",
+    "secs": [
+     20.332,
+     20.546
+    ]
+   },
+   "run 2": {
+    "outcome": "timeout",
+    "stage": "f1_stage3_bfs_le2",
+    "secs": [
+     20.233,
+     20.256
+    ]
+   },
+   "the second agent's run": {
+    "outcome": "timeout",
+    "stage": "f1_stage3_bfs_le2",
+    "secs": [
+     20.339,
+     20.261
+    ]
+   }
+  },
+  "A1|L0|state|Gl-B": {
+   "run 1": {
+    "outcome": "F1@e",
+    "stage": null,
+    "secs": [
+     0.379,
+     null
+    ]
+   },
+   "run 2": {
+    "outcome": "F1@e",
+    "stage": null,
+    "secs": [
+     0.31,
+     null
+    ]
+   },
+   "the second agent's run": {
+    "outcome": "F1@e",
+    "stage": null,
+    "secs": [
+     0.418,
+     null
+    ]
+   }
+  },
+  "A1|L0|state|Gl-A": {
+   "run 1": {
+    "outcome": "exposure",
+    "stage": null,
+    "secs": [
+     0.196,
+     null
+    ]
+   },
+   "run 2": {
+    "outcome": "exposure",
+    "stage": null,
+    "secs": [
+     0.239,
+     null
+    ]
+   },
+   "the second agent's run": {
+    "outcome": "exposure",
+    "stage": null,
+    "secs": [
+     0.128,
+     null
+    ]
+   }
+  },
+  "A1|L0|state|Gh-N": {
+   "run 1": {
+    "outcome": "F1@e",
+    "stage": null,
+    "secs": [
+     0.829,
+     null
+    ]
+   },
+   "run 2": {
+    "outcome": "F1@e",
+    "stage": null,
+    "secs": [
+     0.85,
+     null
+    ]
+   },
+   "the second agent's run": {
+    "outcome": "F1@e",
+    "stage": null,
+    "secs": [
+     0.841,
+     null
+    ]
+   }
+  },
+  "A1|L0|state|Gh-R": {
+   "run 1": {
+    "outcome": "F1@id",
+    "stage": null,
+    "secs": [
+     11.176,
+     null
+    ]
+   },
+   "run 2": {
+    "outcome": "F1@id",
+    "stage": null,
+    "secs": [
+     9.821,
+     null
+    ]
+   },
+   "the second agent's run": {
+    "outcome": "F1@id",
+    "stage": null,
+    "secs": [
+     9.504,
+     null
+    ]
+   }
+  },
+  "A1|L001|state|Gm-A": {
+   "run 1": {
+    "outcome": "timeout",
+    "stage": "f1_stage3_bfs_le2",
+    "secs": [
+     20.221,
+     20.347
+    ]
+   },
+   "run 2": {
+    "outcome": "timeout",
+    "stage": "f1_stage3_bfs_le2",
+    "secs": [
+     20.366,
+     20.252
+    ]
+   },
+   "the second agent's run": {
+    "outcome": "timeout",
+    "stage": "f1_stage3_bfs_le2",
+    "secs": [
+     20.32,
+     20.233
+    ]
+   }
+  },
+  "A1|L001|state|Gl-B": {
+   "run 1": {
+    "outcome": "F1@e",
+    "stage": null,
+    "secs": [
+     0.318,
+     null
+    ]
+   },
+   "run 2": {
+    "outcome": "F1@e",
+    "stage": null,
+    "secs": [
+     0.447,
+     null
+    ]
+   },
+   "the second agent's run": {
+    "outcome": "F1@e",
+    "stage": null,
+    "secs": [
+     0.398,
+     null
+    ]
+   }
+  },
+  "A1|L001|state|Gl-A": {
+   "run 1": {
+    "outcome": "exposure",
+    "stage": null,
+    "secs": [
+     0.142,
+     null
+    ]
+   },
+   "run 2": {
+    "outcome": "exposure",
+    "stage": null,
+    "secs": [
+     0.139,
+     null
+    ]
+   },
+   "the second agent's run": {
+    "outcome": "exposure",
+    "stage": null,
+    "secs": [
+     0.128,
+     null
+    ]
+   }
+  },
+  "A1|L001|state|Gh-N": {
+   "run 1": {
+    "outcome": "F1@e",
+    "stage": null,
+    "secs": [
+     0.814,
+     null
+    ]
+   },
+   "run 2": {
+    "outcome": "F1@e",
+    "stage": null,
+    "secs": [
+     0.751,
+     null
+    ]
+   },
+   "the second agent's run": {
+    "outcome": "F1@e",
+    "stage": null,
+    "secs": [
+     0.749,
+     null
+    ]
+   }
+  },
+  "A1|L001|state|Gh-R": {
+   "run 1": {
+    "outcome": "F1@e",
+    "stage": null,
+    "secs": [
+     0.769,
+     null
+    ]
+   },
+   "run 2": {
+    "outcome": "F1@e",
+    "stage": null,
+    "secs": [
+     0.686,
+     null
+    ]
+   },
+   "the second agent's run": {
+    "outcome": "F1@e",
+    "stage": null,
+    "secs": [
+     0.741,
+     null
+    ]
+   }
+  },
+  "A1|L01|state|Gm-A": {
+   "run 1": {
+    "outcome": "timeout",
+    "stage": "f1_stage3_bfs_le2",
+    "secs": [
+     20.251,
+     20.366
+    ]
+   },
+   "run 2": {
+    "outcome": "timeout",
+    "stage": "f1_stage3_bfs_le2",
+    "secs": [
+     20.221,
+     20.263
+    ]
+   },
+   "the second agent's run": {
+    "outcome": "timeout",
+    "stage": "f1_stage3_bfs_le2",
+    "secs": [
+     20.356,
+     20.226
+    ]
+   }
+  },
+  "A1|L01|state|Gl-B": {
+   "run 1": {
+    "outcome": "F1@e",
+    "stage": null,
+    "secs": [
+     0.292,
+     null
+    ]
+   },
+   "run 2": {
+    "outcome": "F1@e",
+    "stage": null,
+    "secs": [
+     0.296,
+     null
+    ]
+   },
+   "the second agent's run": {
+    "outcome": "F1@e",
+    "stage": null,
+    "secs": [
+     0.292,
+     null
+    ]
+   }
+  },
+  "A1|L01|state|Gl-A": {
+   "run 1": {
+    "outcome": "exposure",
+    "stage": null,
+    "secs": [
+     0.239,
+     null
+    ]
+   },
+   "run 2": {
+    "outcome": "exposure",
+    "stage": null,
+    "secs": [
+     0.122,
+     null
+    ]
+   },
+   "the second agent's run": {
+    "outcome": "exposure",
+    "stage": null,
+    "secs": [
+     0.129,
+     null
+    ]
+   }
+  },
+  "A1|L01|state|Gh-N": {
+   "run 1": {
+    "outcome": "F1@e",
+    "stage": null,
+    "secs": [
+     0.732,
+     null
+    ]
+   },
+   "run 2": {
+    "outcome": "F1@e",
+    "stage": null,
+    "secs": [
+     0.67,
+     null
+    ]
+   },
+   "the second agent's run": {
+    "outcome": "F1@e",
+    "stage": null,
+    "secs": [
+     0.648,
+     null
+    ]
+   }
+  },
+  "A1|L01|state|Gh-R": {
+   "run 1": {
+    "outcome": "F1@e",
+    "stage": null,
+    "secs": [
+     0.623,
+     null
+    ]
+   },
+   "run 2": {
+    "outcome": "F1@e",
+    "stage": null,
+    "secs": [
+     0.778,
+     null
+    ]
+   },
+   "the second agent's run": {
+    "outcome": "F1@e",
+    "stage": null,
+    "secs": [
+     0.781,
+     null
+    ]
+   }
+  },
+  "A1|L05|state|Gm-A": {
+   "run 1": {
+    "outcome": "timeout",
+    "stage": "f1_stage3_bfs_le2",
+    "secs": [
+     20.227,
+     20.239
+    ]
+   },
+   "run 2": {
+    "outcome": "timeout",
+    "stage": "f1_stage3_bfs_le2",
+    "secs": [
+     20.227,
+     20.231
+    ]
+   },
+   "the second agent's run": {
+    "outcome": "timeout",
+    "stage": "f1_stage3_bfs_le2",
+    "secs": [
+     20.222,
+     20.249
+    ]
+   }
+  },
+  "A1|L05|state|Gl-B": {
+   "run 1": {
+    "outcome": "F1@e",
+    "stage": null,
+    "secs": [
+     0.301,
+     null
+    ]
+   },
+   "run 2": {
+    "outcome": "F1@e",
+    "stage": null,
+    "secs": [
+     0.364,
+     null
+    ]
+   },
+   "the second agent's run": {
+    "outcome": "F1@e",
+    "stage": null,
+    "secs": [
+     0.297,
+     null
+    ]
+   }
+  },
+  "A1|L05|state|Gl-A": {
+   "run 1": {
+    "outcome": "exposure",
+    "stage": null,
+    "secs": [
+     0.235,
+     null
+    ]
+   },
+   "run 2": {
+    "outcome": "exposure",
+    "stage": null,
+    "secs": [
+     0.151,
+     null
+    ]
+   },
+   "the second agent's run": {
+    "outcome": "exposure",
+    "stage": null,
+    "secs": [
+     0.244,
+     null
+    ]
+   }
+  },
+  "A1|L05|state|Gh-N": {
+   "run 1": {
+    "outcome": "F1@e",
+    "stage": null,
+    "secs": [
+     0.761,
+     null
+    ]
+   },
+   "run 2": {
+    "outcome": "F1@e",
+    "stage": null,
+    "secs": [
+     0.828,
+     null
+    ]
+   },
+   "the second agent's run": {
+    "outcome": "F1@e",
+    "stage": null,
+    "secs": [
+     0.759,
+     null
+    ]
+   }
+  },
+  "A1|L05|state|Gh-R": {
+   "run 1": {
+    "outcome": "F1@e",
+    "stage": null,
+    "secs": [
+     0.685,
+     null
+    ]
+   },
+   "run 2": {
+    "outcome": "F1@e",
+    "stage": null,
+    "secs": [
+     0.854,
+     null
+    ]
+   },
+   "the second agent's run": {
+    "outcome": "F1@e",
+    "stage": null,
+    "secs": [
+     0.763,
+     null
+    ]
+   }
+  },
+  "A1|H0|state|Gm-A": {
+   "run 1": {
+    "outcome": "timeout",
+    "stage": "f1_stage3_bfs_le2",
+    "secs": [
+     20.929,
+     20.922
+    ]
+   },
+   "run 2": {
+    "outcome": "timeout",
+    "stage": "f1_stage3_bfs_le2",
+    "secs": [
+     20.857,
+     20.873
+    ]
+   },
+   "the second agent's run": {
+    "outcome": "timeout",
+    "stage": "f1_stage3_bfs_le2",
+    "secs": [
+     20.864,
+     20.818
+    ]
+   }
+  },
+  "A1|H0|state|Gl-B": {
+   "run 1": {
+    "outcome": "timeout",
+    "stage": "f1_stage1_folded_forward",
+    "secs": [
+     30.301,
+     20.252
+    ]
+   },
+   "run 2": {
+    "outcome": "timeout",
+    "stage": "f1_stage1_folded_forward",
+    "secs": [
+     20.21,
+     20.22
+    ]
+   },
+   "the second agent's run": {
+    "outcome": "timeout",
+    "stage": "f1_stage1_folded_forward",
+    "secs": [
+     20.308,
+     20.221
+    ]
+   }
+  },
+  "A1|H0|state|Gl-A": {
+   "run 1": {
+    "outcome": "exposure",
+    "stage": null,
+    "secs": [
+     0.226,
+     null
+    ]
+   },
+   "run 2": {
+    "outcome": "exposure",
+    "stage": null,
+    "secs": [
+     0.274,
+     null
+    ]
+   },
+   "the second agent's run": {
+    "outcome": "exposure",
+    "stage": null,
+    "secs": [
+     0.279,
+     null
+    ]
+   }
+  },
+  "A1|H0|state|Gh-N": {
+   "run 1": {
+    "outcome": "F1@e",
+    "stage": null,
+    "secs": [
+     4.173,
+     null
+    ]
+   },
+   "run 2": {
+    "outcome": "F1@e",
+    "stage": null,
+    "secs": [
+     5.754,
+     null
+    ]
+   },
+   "the second agent's run": {
+    "outcome": "F1@e",
+    "stage": null,
+    "secs": [
+     1.207,
+     null
+    ]
+   }
+  },
+  "A1|H0|state|Gh-R": {
+   "run 1": {
+    "outcome": "F1@id",
+    "stage": null,
+    "secs": [
+     40.406,
+     40.22
+    ]
+   },
+   "run 2": {
+    "outcome": "timeout",
+    "stage": "stage4_per_subset",
+    "secs": [
+     40.304,
+     40.29
+    ]
+   },
+   "the second agent's run": {
+    "outcome": "timeout",
+    "stage": "stage4_per_subset",
+    "secs": [
+     40.36,
+     40.374
+    ]
+   }
+  },
+  "A1|H001|state|Gm-A": {
+   "run 1": {
+    "outcome": "timeout",
+    "stage": "f1_stage3_bfs_le2",
+    "secs": [
+     21.391,
+     21.119
+    ]
+   },
+   "run 2": {
+    "outcome": "timeout",
+    "stage": "f1_stage3_bfs_le2",
+    "secs": [
+     21.369,
+     21.556
+    ]
+   },
+   "the second agent's run": {
+    "outcome": "timeout",
+    "stage": "f1_stage3_bfs_le2",
+    "secs": [
+     21.255,
+     21.481
+    ]
+   }
+  },
+  "A1|H001|state|Gl-B": {
+   "run 1": {
+    "outcome": "timeout",
+    "stage": "f1_stage1_folded_forward",
+    "secs": [
+     20.179,
+     20.348
+    ]
+   },
+   "run 2": {
+    "outcome": "timeout",
+    "stage": "f1_stage1_folded_forward",
+    "secs": [
+     30.438,
+     20.184
+    ]
+   },
+   "the second agent's run": {
+    "outcome": "timeout",
+    "stage": "f1_stage1_folded_forward",
+    "secs": [
+     20.232,
+     20.217
+    ]
+   }
+  },
+  "A1|H001|state|Gl-A": {
+   "run 1": {
+    "outcome": "exposure",
+    "stage": null,
+    "secs": [
+     0.126,
+     null
+    ]
+   },
+   "run 2": {
+    "outcome": "exposure",
+    "stage": null,
+    "secs": [
+     0.124,
+     null
+    ]
+   },
+   "the second agent's run": {
+    "outcome": "exposure",
+    "stage": null,
+    "secs": [
+     0.138,
+     null
+    ]
+   }
+  },
+  "A1|H001|state|Gh-N": {
+   "run 1": {
+    "outcome": "F1@e",
+    "stage": null,
+    "secs": [
+     1.499,
+     null
+    ]
+   },
+   "run 2": {
+    "outcome": "F1@e",
+    "stage": null,
+    "secs": [
+     1.182,
+     null
+    ]
+   },
+   "the second agent's run": {
+    "outcome": "F1@e",
+    "stage": null,
+    "secs": [
+     1.342,
+     null
+    ]
+   }
+  },
+  "A1|H001|state|Gh-R": {
+   "run 1": {
+    "outcome": "F1@e",
+    "stage": null,
+    "secs": [
+     1.14,
+     null
+    ]
+   },
+   "run 2": {
+    "outcome": "F1@e",
+    "stage": null,
+    "secs": [
+     1.124,
+     null
+    ]
+   },
+   "the second agent's run": {
+    "outcome": "F1@e",
+    "stage": null,
+    "secs": [
+     1.131,
+     null
+    ]
+   }
+  },
+  "A1|H01|state|Gm-A": {
+   "run 1": {
+    "outcome": "timeout",
+    "stage": "f1_stage3_bfs_le2",
+    "secs": [
+     21.194,
+     21.362
+    ]
+   },
+   "run 2": {
+    "outcome": "timeout",
+    "stage": "f1_stage3_bfs_le2",
+    "secs": [
+     21.154,
+     21.189
+    ]
+   },
+   "the second agent's run": {
+    "outcome": "timeout",
+    "stage": "f1_stage3_bfs_le2",
+    "secs": [
+     21.261,
+     21.284
+    ]
+   }
+  },
+  "A1|H01|state|Gl-B": {
+   "run 1": {
+    "outcome": "timeout",
+    "stage": "f1_stage1_folded_forward",
+    "secs": [
+     20.188,
+     20.16
+    ]
+   },
+   "run 2": {
+    "outcome": "timeout",
+    "stage": "f1_stage1_folded_forward",
+    "secs": [
+     30.596,
+     20.182
+    ]
+   },
+   "the second agent's run": {
+    "outcome": "timeout",
+    "stage": "f1_stage1_folded_forward",
+    "secs": [
+     20.333,
+     20.188
+    ]
+   }
+  },
+  "A1|H01|state|Gl-A": {
+   "run 1": {
+    "outcome": "exposure",
+    "stage": null,
+    "secs": [
+     0.175,
+     null
+    ]
+   },
+   "run 2": {
+    "outcome": "exposure",
+    "stage": null,
+    "secs": [
+     0.121,
+     null
+    ]
+   },
+   "the second agent's run": {
+    "outcome": "exposure",
+    "stage": null,
+    "secs": [
+     0.115,
+     null
+    ]
+   }
+  },
+  "A1|H01|state|Gh-N": {
+   "run 1": {
+    "outcome": "F1@e",
+    "stage": null,
+    "secs": [
+     1.145,
+     null
+    ]
+   },
+   "run 2": {
+    "outcome": "F1@e",
+    "stage": null,
+    "secs": [
+     1.142,
+     null
+    ]
+   },
+   "the second agent's run": {
+    "outcome": "F1@e",
+    "stage": null,
+    "secs": [
+     1.389,
+     null
+    ]
+   }
+  },
+  "A1|H01|state|Gh-R": {
+   "run 1": {
+    "outcome": "F1@e",
+    "stage": null,
+    "secs": [
+     1.519,
+     null
+    ]
+   },
+   "run 2": {
+    "outcome": "F1@e",
+    "stage": null,
+    "secs": [
+     2.096,
+     null
+    ]
+   },
+   "the second agent's run": {
+    "outcome": "F1@e",
+    "stage": null,
+    "secs": [
+     1.19,
+     null
+    ]
+   }
+  },
+  "A1|H05|state|Gm-A": {
+   "run 1": {
+    "outcome": "timeout",
+    "stage": "f1_stage3_bfs_le2",
+    "secs": [
+     21.406,
+     21.262
+    ]
+   },
+   "run 2": {
+    "outcome": "timeout",
+    "stage": "f1_stage3_bfs_le2",
+    "secs": [
+     21.231,
+     21.502
+    ]
+   },
+   "the second agent's run": {
+    "outcome": "timeout",
+    "stage": "f1_stage3_bfs_le2",
+    "secs": [
+     21.244,
+     21.264
+    ]
+   }
+  },
+  "A1|H05|state|Gl-B": {
+   "run 1": {
+    "outcome": "timeout",
+    "stage": "f1_stage1_folded_forward",
+    "secs": [
+     20.348,
+     20.208
+    ]
+   },
+   "run 2": {
+    "outcome": "timeout",
+    "stage": "f1_stage1_folded_forward",
+    "secs": [
+     20.395,
+     20.194
+    ]
+   },
+   "the second agent's run": {
+    "outcome": "timeout",
+    "stage": "f1_shrink_forward",
+    "secs": [
+     20.192,
+     30.407
+    ]
+   }
+  },
+  "A1|H05|state|Gl-A": {
+   "run 1": {
+    "outcome": "exposure",
+    "stage": null,
+    "secs": [
+     0.121,
+     null
+    ]
+   },
+   "run 2": {
+    "outcome": "exposure",
+    "stage": null,
+    "secs": [
+     0.168,
+     null
+    ]
+   },
+   "the second agent's run": {
+    "outcome": "exposure",
+    "stage": null,
+    "secs": [
+     0.128,
+     null
+    ]
+   }
+  },
+  "A1|H05|state|Gh-N": {
+   "run 1": {
+    "outcome": "F1@e",
+    "stage": null,
+    "secs": [
+     1.295,
+     null
+    ]
+   },
+   "run 2": {
+    "outcome": "F1@e",
+    "stage": null,
+    "secs": [
+     1.337,
+     null
+    ]
+   },
+   "the second agent's run": {
+    "outcome": "F1@e",
+    "stage": null,
+    "secs": [
+     1.124,
+     null
+    ]
+   }
+  },
+  "A1|H05|state|Gh-R": {
+   "run 1": {
+    "outcome": "F1@e",
+    "stage": null,
+    "secs": [
+     1.21,
+     null
+    ]
+   },
+   "run 2": {
+    "outcome": "F1@e",
+    "stage": null,
+    "secs": [
+     1.339,
+     null
+    ]
+   },
+   "the second agent's run": {
+    "outcome": "F1@e",
+    "stage": null,
+    "secs": [
+     2.49,
+     null
+    ]
+   }
+  },
+  "A1|N|state|Gm-A": {
+   "run 1": {
+    "outcome": "timeout",
+    "stage": "f1_stage3_bfs_le2",
+    "secs": [
+     20.241,
+     20.234
+    ]
+   },
+   "run 2": {
+    "outcome": "timeout",
+    "stage": "f1_stage3_bfs_le2",
+    "secs": [
+     20.206,
+     20.221
+    ]
+   },
+   "the second agent's run": {
+    "outcome": "timeout",
+    "stage": "f1_stage3_bfs_le2",
+    "secs": [
+     20.213,
+     20.227
+    ]
+   }
+  },
+  "A1|N|state|Gl-B": {
+   "run 1": {
+    "outcome": "NC",
+    "stage": null,
+    "secs": [
+     0.301,
+     null
+    ]
+   },
+   "run 2": {
+    "outcome": "NC",
+    "stage": null,
+    "secs": [
+     0.525,
+     null
+    ]
+   },
+   "the second agent's run": {
+    "outcome": "NC",
+    "stage": null,
+    "secs": [
+     0.542,
+     null
+    ]
+   }
+  },
+  "A1|N|state|Gl-A": {
+   "run 1": {
+    "outcome": "exposure",
+    "stage": null,
+    "secs": [
+     0.122,
+     null
+    ]
+   },
+   "run 2": {
+    "outcome": "exposure",
+    "stage": null,
+    "secs": [
+     0.126,
+     null
+    ]
+   },
+   "the second agent's run": {
+    "outcome": "exposure",
+    "stage": null,
+    "secs": [
+     0.2,
+     null
+    ]
+   }
+  },
+  "A1|N|state|Gh-N": {
+   "run 1": {
+    "outcome": "F1@e",
+    "stage": null,
+    "secs": [
+     0.856,
+     null
+    ]
+   },
+   "run 2": {
+    "outcome": "F1@e",
+    "stage": null,
+    "secs": [
+     0.848,
+     null
+    ]
+   },
+   "the second agent's run": {
+    "outcome": "F1@e",
+    "stage": null,
+    "secs": [
+     0.739,
+     null
+    ]
+   }
+  },
+  "A1|N|state|Gh-R": {
+   "run 1": {
+    "outcome": "F1@e",
+    "stage": null,
+    "secs": [
+     0.793,
+     null
+    ]
+   },
+   "run 2": {
+    "outcome": "F1@e",
+    "stage": null,
+    "secs": [
+     0.964,
+     null
+    ]
+   },
+   "the second agent's run": {
+    "outcome": "F1@e",
+    "stage": null,
+    "secs": [
+     0.893,
+     null
+    ]
+   }
+  },
+  "A2|L0|state|Gm-A": {
+   "run 1": {
+    "outcome": "timeout",
+    "stage": "f1_stage3_bfs_le2",
+    "secs": [
+     20.215,
+     20.397
+    ]
+   },
+   "run 2": {
+    "outcome": "timeout",
+    "stage": "f1_stage3_bfs_le2",
+    "secs": [
+     20.309,
+     20.384
+    ]
+   },
+   "the second agent's run": {
+    "outcome": "timeout",
+    "stage": "f1_stage3_bfs_le2",
+    "secs": [
+     20.367,
+     20.224
+    ]
+   }
+  },
+  "A2|L0|state|Gl-B": {
+   "run 1": {
+    "outcome": "F1@id",
+    "stage": null,
+    "secs": [
+     0.315,
+     null
+    ]
+   },
+   "run 2": {
+    "outcome": "F1@id",
+    "stage": null,
+    "secs": [
+     0.28,
+     null
+    ]
+   },
+   "the second agent's run": {
+    "outcome": "F1@id",
+    "stage": null,
+    "secs": [
+     0.29,
+     null
+    ]
+   }
+  },
+  "A2|L0|state|Gl-A": {
+   "run 1": {
+    "outcome": "exposure",
+    "stage": null,
+    "secs": [
+     0.13,
+     null
+    ]
+   },
+   "run 2": {
+    "outcome": "exposure",
+    "stage": null,
+    "secs": [
+     0.292,
+     null
+    ]
+   },
+   "the second agent's run": {
+    "outcome": "exposure",
+    "stage": null,
+    "secs": [
+     0.149,
+     null
+    ]
+   }
+  },
+  "A2|L0|state|Gh-N": {
+   "run 1": {
+    "outcome": "F1@id",
+    "stage": null,
+    "secs": [
+     0.782,
+     null
+    ]
+   },
+   "run 2": {
+    "outcome": "F1@id",
+    "stage": null,
+    "secs": [
+     0.896,
+     null
+    ]
+   },
+   "the second agent's run": {
+    "outcome": "F1@id",
+    "stage": null,
+    "secs": [
+     0.81,
+     null
+    ]
+   }
+  },
+  "A2|L0|state|Gh-R": {
+   "run 1": {
+    "outcome": "F1@id",
+    "stage": null,
+    "secs": [
+     0.886,
+     null
+    ]
+   },
+   "run 2": {
+    "outcome": "F1@id",
+    "stage": null,
+    "secs": [
+     0.841,
+     null
+    ]
+   },
+   "the second agent's run": {
+    "outcome": "F1@id",
+    "stage": null,
+    "secs": [
+     0.92,
+     null
+    ]
+   }
+  },
+  "A2|L001|state|Gm-A": {
+   "run 1": {
+    "outcome": "timeout",
+    "stage": "f1_stage3_bfs_le2",
+    "secs": [
+     20.225,
+     20.59
+    ]
+   },
+   "run 2": {
+    "outcome": "timeout",
+    "stage": "f1_stage3_bfs_le2",
+    "secs": [
+     20.361,
+     20.257
+    ]
+   },
+   "the second agent's run": {
+    "outcome": "timeout",
+    "stage": "f1_stage3_bfs_le2",
+    "secs": [
+     20.273,
+     20.381
+    ]
+   }
+  },
+  "A2|L001|state|Gl-B": {
+   "run 1": {
+    "outcome": "F1@id",
+    "stage": null,
+    "secs": [
+     0.334,
+     null
+    ]
+   },
+   "run 2": {
+    "outcome": "F1@id",
+    "stage": null,
+    "secs": [
+     0.299,
+     null
+    ]
+   },
+   "the second agent's run": {
+    "outcome": "F1@id",
+    "stage": null,
+    "secs": [
+     0.328,
+     null
+    ]
+   }
+  },
+  "A2|L001|state|Gl-A": {
+   "run 1": {
+    "outcome": "exposure",
+    "stage": null,
+    "secs": [
+     0.344,
+     null
+    ]
+   },
+   "run 2": {
+    "outcome": "exposure",
+    "stage": null,
+    "secs": [
+     0.128,
+     null
+    ]
+   },
+   "the second agent's run": {
+    "outcome": "exposure",
+    "stage": null,
+    "secs": [
+     0.289,
+     null
+    ]
+   }
+  },
+  "A2|L001|state|Gh-N": {
+   "run 1": {
+    "outcome": "F1@id",
+    "stage": null,
+    "secs": [
+     1.091,
+     null
+    ]
+   },
+   "run 2": {
+    "outcome": "F1@id",
+    "stage": null,
+    "secs": [
+     0.726,
+     null
+    ]
+   },
+   "the second agent's run": {
+    "outcome": "F1@id",
+    "stage": null,
+    "secs": [
+     0.975,
+     null
+    ]
+   }
+  },
+  "A2|L001|state|Gh-R": {
+   "run 1": {
+    "outcome": "F1@e",
+    "stage": null,
+    "secs": [
+     11.434,
+     null
+    ]
+   },
+   "run 2": {
+    "outcome": "F1@e",
+    "stage": null,
+    "secs": [
+     10.22,
+     null
+    ]
+   },
+   "the second agent's run": {
+    "outcome": "F1@e",
+    "stage": null,
+    "secs": [
+     9.552,
+     null
+    ]
+   }
+  },
+  "A2|L01|state|Gm-A": {
+   "run 1": {
+    "outcome": "timeout",
+    "stage": "f1_stage3_bfs_le2",
+    "secs": [
+     20.229,
+     20.402
+    ]
+   },
+   "run 2": {
+    "outcome": "timeout",
+    "stage": "f1_stage3_bfs_le2",
+    "secs": [
+     20.401,
+     20.252
+    ]
+   },
+   "the second agent's run": {
+    "outcome": "timeout",
+    "stage": "f1_stage3_bfs_le2",
+    "secs": [
+     20.221,
+     20.377
+    ]
+   }
+  },
+  "A2|L01|state|Gl-B": {
+   "run 1": {
+    "outcome": "F1@id",
+    "stage": null,
+    "secs": [
+     0.306,
+     null
+    ]
+   },
+   "run 2": {
+    "outcome": "F1@id",
+    "stage": null,
+    "secs": [
+     0.353,
+     null
+    ]
+   },
+   "the second agent's run": {
+    "outcome": "F1@id",
+    "stage": null,
+    "secs": [
+     0.261,
+     null
+    ]
+   }
+  },
+  "A2|L01|state|Gl-A": {
+   "run 1": {
+    "outcome": "exposure",
+    "stage": null,
+    "secs": [
+     0.288,
+     null
+    ]
+   },
+   "run 2": {
+    "outcome": "exposure",
+    "stage": null,
+    "secs": [
+     0.144,
+     null
+    ]
+   },
+   "the second agent's run": {
+    "outcome": "exposure",
+    "stage": null,
+    "secs": [
+     0.259,
+     null
+    ]
+   }
+  },
+  "A2|L01|state|Gh-N": {
+   "run 1": {
+    "outcome": "F1@id",
+    "stage": null,
+    "secs": [
+     0.891,
+     null
+    ]
+   },
+   "run 2": {
+    "outcome": "F1@id",
+    "stage": null,
+    "secs": [
+     1.006,
+     null
+    ]
+   },
+   "the second agent's run": {
+    "outcome": "F1@id",
+    "stage": null,
+    "secs": [
+     0.907,
+     null
+    ]
+   }
+  },
+  "A2|L01|state|Gh-R": {
+   "run 1": {
+    "outcome": "F1@e",
+    "stage": null,
+    "secs": [
+     9.452,
+     null
+    ]
+   },
+   "run 2": {
+    "outcome": "F1@e",
+    "stage": null,
+    "secs": [
+     10.138,
+     null
+    ]
+   },
+   "the second agent's run": {
+    "outcome": "F1@e",
+    "stage": null,
+    "secs": [
+     9.84,
+     null
+    ]
+   }
+  },
+  "A2|L05|state|Gm-A": {
+   "run 1": {
+    "outcome": "timeout",
+    "stage": "f1_stage3_bfs_le2",
+    "secs": [
+     20.23,
+     20.388
+    ]
+   },
+   "run 2": {
+    "outcome": "timeout",
+    "stage": "f1_stage3_bfs_le2",
+    "secs": [
+     20.225,
+     20.251
+    ]
+   },
+   "the second agent's run": {
+    "outcome": "timeout",
+    "stage": "f1_stage3_bfs_le2",
+    "secs": [
+     20.211,
+     20.23
+    ]
+   }
+  },
+  "A2|L05|state|Gl-B": {
+   "run 1": {
+    "outcome": "F1@id",
+    "stage": null,
+    "secs": [
+     0.297,
+     null
+    ]
+   },
+   "run 2": {
+    "outcome": "F1@id",
+    "stage": null,
+    "secs": [
+     0.295,
+     null
+    ]
+   },
+   "the second agent's run": {
+    "outcome": "F1@id",
+    "stage": null,
+    "secs": [
+     0.329,
+     null
+    ]
+   }
+  },
+  "A2|L05|state|Gl-A": {
+   "run 1": {
+    "outcome": "exposure",
+    "stage": null,
+    "secs": [
+     0.134,
+     null
+    ]
+   },
+   "run 2": {
+    "outcome": "exposure",
+    "stage": null,
+    "secs": [
+     0.128,
+     null
+    ]
+   },
+   "the second agent's run": {
+    "outcome": "exposure",
+    "stage": null,
+    "secs": [
+     0.179,
+     null
+    ]
+   }
+  },
+  "A2|L05|state|Gh-N": {
+   "run 1": {
+    "outcome": "F1@id",
+    "stage": null,
+    "secs": [
+     0.852,
+     null
+    ]
+   },
+   "run 2": {
+    "outcome": "F1@id",
+    "stage": null,
+    "secs": [
+     0.765,
+     null
+    ]
+   },
+   "the second agent's run": {
+    "outcome": "F1@id",
+    "stage": null,
+    "secs": [
+     0.918,
+     null
+    ]
+   }
+  },
+  "A2|L05|state|Gh-R": {
+   "run 1": {
+    "outcome": "F1@e",
+    "stage": null,
+    "secs": [
+     10.113,
+     null
+    ]
+   },
+   "run 2": {
+    "outcome": "F1@e",
+    "stage": null,
+    "secs": [
+     9.516,
+     null
+    ]
+   },
+   "the second agent's run": {
+    "outcome": "F1@e",
+    "stage": null,
+    "secs": [
+     9.871,
+     null
+    ]
+   }
+  },
+  "A2|H0|state|Gm-A": {
+   "run 1": {
+    "outcome": "timeout",
+    "stage": "f1_stage3_bfs_le2",
+    "secs": [
+     20.707,
+     20.686
+    ]
+   },
+   "run 2": {
+    "outcome": "timeout",
+    "stage": "f1_stage3_bfs_le2",
+    "secs": [
+     20.847,
+     20.684
+    ]
+   },
+   "the second agent's run": {
+    "outcome": "timeout",
+    "stage": "f1_stage3_bfs_le2",
+    "secs": [
+     20.707,
+     20.678
+    ]
+   }
+  },
+  "A2|H0|state|Gl-B": {
+   "run 1": {
+    "outcome": "F1@id",
+    "stage": null,
+    "secs": [
+     0.336,
+     null
+    ]
+   },
+   "run 2": {
+    "outcome": "F1@id",
+    "stage": null,
+    "secs": [
+     0.414,
+     null
+    ]
+   },
+   "the second agent's run": {
+    "outcome": "F1@id",
+    "stage": null,
+    "secs": [
+     0.33,
+     null
+    ]
+   }
+  },
+  "A2|H0|state|Gl-A": {
+   "run 1": {
+    "outcome": "exposure",
+    "stage": null,
+    "secs": [
+     0.142,
+     null
+    ]
+   },
+   "run 2": {
+    "outcome": "exposure",
+    "stage": null,
+    "secs": [
+     0.36,
+     null
+    ]
+   },
+   "the second agent's run": {
+    "outcome": "exposure",
+    "stage": null,
+    "secs": [
+     0.132,
+     null
+    ]
+   }
+  },
+  "A2|H0|state|Gh-N": {
+   "run 1": {
+    "outcome": "F1@id",
+    "stage": null,
+    "secs": [
+     0.843,
+     null
+    ]
+   },
+   "run 2": {
+    "outcome": "F1@id",
+    "stage": null,
+    "secs": [
+     0.862,
+     null
+    ]
+   },
+   "the second agent's run": {
+    "outcome": "F1@id",
+    "stage": null,
+    "secs": [
+     0.839,
+     null
+    ]
+   }
+  },
+  "A2|H0|state|Gh-R": {
+   "run 1": {
+    "outcome": "F1@id",
+    "stage": null,
+    "secs": [
+     0.844,
+     null
+    ]
+   },
+   "run 2": {
+    "outcome": "F1@id",
+    "stage": null,
+    "secs": [
+     0.908,
+     null
+    ]
+   },
+   "the second agent's run": {
+    "outcome": "F1@id",
+    "stage": null,
+    "secs": [
+     0.836,
+     null
+    ]
+   }
+  },
+  "A2|H001|state|Gm-A": {
+   "run 1": {
+    "outcome": "timeout",
+    "stage": "f1_stage3_bfs_le2",
+    "secs": [
+     20.695,
+     20.681
+    ]
+   },
+   "run 2": {
+    "outcome": "timeout",
+    "stage": "f1_stage3_bfs_le2",
+    "secs": [
+     20.682,
+     20.654
+    ]
+   },
+   "the second agent's run": {
+    "outcome": "timeout",
+    "stage": "f1_stage3_bfs_le2",
+    "secs": [
+     20.682,
+     20.646
+    ]
+   }
+  },
+  "A2|H001|state|Gl-B": {
+   "run 1": {
+    "outcome": "F1@id",
+    "stage": null,
+    "secs": [
+     0.3,
+     null
+    ]
+   },
+   "run 2": {
+    "outcome": "F1@id",
+    "stage": null,
+    "secs": [
+     0.317,
+     null
+    ]
+   },
+   "the second agent's run": {
+    "outcome": "F1@id",
+    "stage": null,
+    "secs": [
+     0.311,
+     null
+    ]
+   }
+  },
+  "A2|H001|state|Gl-A": {
+   "run 1": {
+    "outcome": "exposure",
+    "stage": null,
+    "secs": [
+     0.124,
+     null
+    ]
+   },
+   "run 2": {
+    "outcome": "exposure",
+    "stage": null,
+    "secs": [
+     0.169,
+     null
+    ]
+   },
+   "the second agent's run": {
+    "outcome": "exposure",
+    "stage": null,
+    "secs": [
+     0.138,
+     null
+    ]
+   }
+  },
+  "A2|H001|state|Gh-N": {
+   "run 1": {
+    "outcome": "F1@id",
+    "stage": null,
+    "secs": [
+     0.691,
+     null
+    ]
+   },
+   "run 2": {
+    "outcome": "F1@id",
+    "stage": null,
+    "secs": [
+     0.723,
+     null
+    ]
+   },
+   "the second agent's run": {
+    "outcome": "F1@id",
+    "stage": null,
+    "secs": [
+     0.701,
+     null
+    ]
+   }
+  },
+  "A2|H001|state|Gh-R": {
+   "run 1": {
+    "outcome": "F1@e",
+    "stage": null,
+    "secs": [
+     9.613,
+     null
+    ]
+   },
+   "run 2": {
+    "outcome": "F1@e",
+    "stage": null,
+    "secs": [
+     9.206,
+     null
+    ]
+   },
+   "the second agent's run": {
+    "outcome": "F1@e",
+    "stage": null,
+    "secs": [
+     9.587,
+     null
+    ]
+   }
+  },
+  "A2|H01|state|Gm-A": {
+   "run 1": {
+    "outcome": "timeout",
+    "stage": "f1_stage3_bfs_le2",
+    "secs": [
+     20.761,
+     20.711
+    ]
+   },
+   "run 2": {
+    "outcome": "timeout",
+    "stage": "f1_stage3_bfs_le2",
+    "secs": [
+     20.879,
+     20.715
+    ]
+   },
+   "the second agent's run": {
+    "outcome": "timeout",
+    "stage": "f1_stage3_bfs_le2",
+    "secs": [
+     20.644,
+     20.675
+    ]
+   }
+  },
+  "A2|H01|state|Gl-B": {
+   "run 1": {
+    "outcome": "F1@id",
+    "stage": null,
+    "secs": [
+     0.307,
+     null
+    ]
+   },
+   "run 2": {
+    "outcome": "F1@id",
+    "stage": null,
+    "secs": [
+     0.319,
+     null
+    ]
+   },
+   "the second agent's run": {
+    "outcome": "F1@id",
+    "stage": null,
+    "secs": [
+     0.315,
+     null
+    ]
+   }
+  },
+  "A2|H01|state|Gl-A": {
+   "run 1": {
+    "outcome": "exposure",
+    "stage": null,
+    "secs": [
+     0.131,
+     null
+    ]
+   },
+   "run 2": {
+    "outcome": "exposure",
+    "stage": null,
+    "secs": [
+     0.321,
+     null
+    ]
+   },
+   "the second agent's run": {
+    "outcome": "exposure",
+    "stage": null,
+    "secs": [
+     0.132,
+     null
+    ]
+   }
+  },
+  "A2|H01|state|Gh-N": {
+   "run 1": {
+    "outcome": "F1@id",
+    "stage": null,
+    "secs": [
+     0.877,
+     null
+    ]
+   },
+   "run 2": {
+    "outcome": "F1@id",
+    "stage": null,
+    "secs": [
+     0.929,
+     null
+    ]
+   },
+   "the second agent's run": {
+    "outcome": "F1@id",
+    "stage": null,
+    "secs": [
+     0.854,
+     null
+    ]
+   }
+  },
+  "A2|H01|state|Gh-R": {
+   "run 1": {
+    "outcome": "F1@e",
+    "stage": null,
+    "secs": [
+     10.076,
+     null
+    ]
+   },
+   "run 2": {
+    "outcome": "F1@e",
+    "stage": null,
+    "secs": [
+     10.485,
+     null
+    ]
+   },
+   "the second agent's run": {
+    "outcome": "F1@e",
+    "stage": null,
+    "secs": [
+     9.848,
+     null
+    ]
+   }
+  },
+  "A2|H05|state|Gm-A": {
+   "run 1": {
+    "outcome": "timeout",
+    "stage": "f1_stage3_bfs_le2",
+    "secs": [
+     20.666,
+     20.662
+    ]
+   },
+   "run 2": {
+    "outcome": "timeout",
+    "stage": "f1_stage3_bfs_le2",
+    "secs": [
+     20.734,
+     20.745
+    ]
+   },
+   "the second agent's run": {
+    "outcome": "timeout",
+    "stage": "f1_stage3_bfs_le2",
+    "secs": [
+     20.663,
+     20.631
+    ]
+   }
+  },
+  "A2|H05|state|Gl-B": {
+   "run 1": {
+    "outcome": "F1@id",
+    "stage": null,
+    "secs": [
+     0.33,
+     null
+    ]
+   },
+   "run 2": {
+    "outcome": "F1@id",
+    "stage": null,
+    "secs": [
+     0.583,
+     null
+    ]
+   },
+   "the second agent's run": {
+    "outcome": "F1@id",
+    "stage": null,
+    "secs": [
+     0.319,
+     null
+    ]
+   }
+  },
+  "A2|H05|state|Gl-A": {
+   "run 1": {
+    "outcome": "exposure",
+    "stage": null,
+    "secs": [
+     0.129,
+     null
+    ]
+   },
+   "run 2": {
+    "outcome": "exposure",
+    "stage": null,
+    "secs": [
+     0.138,
+     null
+    ]
+   },
+   "the second agent's run": {
+    "outcome": "exposure",
+    "stage": null,
+    "secs": [
+     0.134,
+     null
+    ]
+   }
+  },
+  "A2|H05|state|Gh-N": {
+   "run 1": {
+    "outcome": "F1@id",
+    "stage": null,
+    "secs": [
+     0.786,
+     null
+    ]
+   },
+   "run 2": {
+    "outcome": "F1@id",
+    "stage": null,
+    "secs": [
+     0.912,
+     null
+    ]
+   },
+   "the second agent's run": {
+    "outcome": "F1@id",
+    "stage": null,
+    "secs": [
+     0.733,
+     null
+    ]
+   }
+  },
+  "A2|H05|state|Gh-R": {
+   "run 1": {
+    "outcome": "F1@e",
+    "stage": null,
+    "secs": [
+     10.463,
+     null
+    ]
+   },
+   "run 2": {
+    "outcome": "F1@e",
+    "stage": null,
+    "secs": [
+     9.931,
+     null
+    ]
+   },
+   "the second agent's run": {
+    "outcome": "F1@e",
+    "stage": null,
+    "secs": [
+     9.434,
+     null
+    ]
+   }
+  },
+  "A3|E0|state|Gm4-X": {
+   "run 1": {
+    "outcome": "NC",
+    "stage": null,
+    "secs": [
+     0.771,
+     null
+    ]
+   },
+   "run 2": {
+    "outcome": "NC",
+    "stage": null,
+    "secs": [
+     0.618,
+     null
+    ]
+   },
+   "the second agent's run": {
+    "outcome": "NC",
+    "stage": null,
+    "secs": [
+     0.675,
+     null
+    ]
+   }
+  },
+  "A3|E0|state|Gm4-A": {
+   "run 1": {
+    "outcome": "exposure",
+    "stage": null,
+    "secs": [
+     0.398,
+     null
+    ]
+   },
+   "run 2": {
+    "outcome": "exposure",
+    "stage": null,
+    "secs": [
+     0.172,
+     null
+    ]
+   },
+   "the second agent's run": {
+    "outcome": "exposure",
+    "stage": null,
+    "secs": [
+     0.358,
+     null
+    ]
+   }
+  },
+  "A3|E0|state|Gm4-B": {
+   "run 1": {
+    "outcome": "F1@id",
+    "stage": null,
+    "secs": [
+     0.509,
+     null
+    ]
+   },
+   "run 2": {
+    "outcome": "F1@id",
+    "stage": null,
+    "secs": [
+     0.642,
+     null
+    ]
+   },
+   "the second agent's run": {
+    "outcome": "F1@id",
+    "stage": null,
+    "secs": [
+     0.457,
+     null
+    ]
+   }
+  },
+  "A3|E0|state|Gl-X": {
+   "run 1": {
+    "outcome": "F1@id",
+    "stage": null,
+    "secs": [
+     0.311,
+     null
+    ]
+   },
+   "run 2": {
+    "outcome": "F1@id",
+    "stage": null,
+    "secs": [
+     0.295,
+     null
+    ]
+   },
+   "the second agent's run": {
+    "outcome": "F1@id",
+    "stage": null,
+    "secs": [
+     0.273,
+     null
+    ]
+   }
+  },
+  "A3|E0|state|Gl-A": {
+   "run 1": {
+    "outcome": "exposure",
+    "stage": null,
+    "secs": [
+     0.166,
+     null
+    ]
+   },
+   "run 2": {
+    "outcome": "exposure",
+    "stage": null,
+    "secs": [
+     0.364,
+     null
+    ]
+   },
+   "the second agent's run": {
+    "outcome": "exposure",
+    "stage": null,
+    "secs": [
+     0.153,
+     null
+    ]
+   }
+  },
+  "A3|E0|state|Gl-B": {
+   "run 1": {
+    "outcome": "F1@id",
+    "stage": null,
+    "secs": [
+     0.345,
+     null
+    ]
+   },
+   "run 2": {
+    "outcome": "F1@id",
+    "stage": null,
+    "secs": [
+     0.292,
+     null
+    ]
+   },
+   "the second agent's run": {
+    "outcome": "F1@id",
+    "stage": null,
+    "secs": [
+     0.31,
+     null
+    ]
+   }
+  },
+  "A3|E0|state|Gh-N": {
+   "run 1": {
+    "outcome": "F1@id",
+    "stage": null,
+    "secs": [
+     1.14,
+     null
+    ]
+   },
+   "run 2": {
+    "outcome": "F1@id",
+    "stage": null,
+    "secs": [
+     0.879,
+     null
+    ]
+   },
+   "the second agent's run": {
+    "outcome": "F1@id",
+    "stage": null,
+    "secs": [
+     0.857,
+     null
+    ]
+   }
+  },
+  "A3|E0|state|Gh-R": {
+   "run 1": {
+    "outcome": "F1@id",
+    "stage": null,
+    "secs": [
+     0.646,
+     null
+    ]
+   },
+   "run 2": {
+    "outcome": "F1@id",
+    "stage": null,
+    "secs": [
+     0.865,
+     null
+    ]
+   },
+   "the second agent's run": {
+    "outcome": "F1@id",
+    "stage": null,
+    "secs": [
+     0.646,
+     null
+    ]
+   }
+  },
+  "A3|L0|state|Gm4-X": {
+   "run 1": {
+    "outcome": "NC",
+    "stage": null,
+    "secs": [
+     0.886,
+     null
+    ]
+   },
+   "run 2": {
+    "outcome": "NC",
+    "stage": null,
+    "secs": [
+     0.663,
+     null
+    ]
+   },
+   "the second agent's run": {
+    "outcome": "NC",
+    "stage": null,
+    "secs": [
+     0.83,
+     null
+    ]
+   }
+  },
+  "A3|L0|state|Gm4-A": {
+   "run 1": {
+    "outcome": "exposure",
+    "stage": null,
+    "secs": [
+     0.187,
+     null
+    ]
+   },
+   "run 2": {
+    "outcome": "exposure",
+    "stage": null,
+    "secs": [
+     0.196,
+     null
+    ]
+   },
+   "the second agent's run": {
+    "outcome": "exposure",
+    "stage": null,
+    "secs": [
+     0.196,
+     null
+    ]
+   }
+  },
+  "A3|L0|state|Gm4-B": {
+   "run 1": {
+    "outcome": "F1@id",
+    "stage": null,
+    "secs": [
+     0.54,
+     null
+    ]
+   },
+   "run 2": {
+    "outcome": "F1@id",
+    "stage": null,
+    "secs": [
+     0.661,
+     null
+    ]
+   },
+   "the second agent's run": {
+    "outcome": "F1@id",
+    "stage": null,
+    "secs": [
+     0.443,
+     null
+    ]
+   }
+  },
+  "A3|L0|state|Gl-X": {
+   "run 1": {
+    "outcome": "F1@id",
+    "stage": null,
+    "secs": [
+     0.515,
+     null
+    ]
+   },
+   "run 2": {
+    "outcome": "F1@id",
+    "stage": null,
+    "secs": [
+     0.328,
+     null
+    ]
+   },
+   "the second agent's run": {
+    "outcome": "F1@id",
+    "stage": null,
+    "secs": [
+     0.456,
+     null
+    ]
+   }
+  },
+  "A3|L0|state|Gl-A": {
+   "run 1": {
+    "outcome": "exposure",
+    "stage": null,
+    "secs": [
+     0.17,
+     null
+    ]
+   },
+   "run 2": {
+    "outcome": "exposure",
+    "stage": null,
+    "secs": [
+     0.158,
+     null
+    ]
+   },
+   "the second agent's run": {
+    "outcome": "exposure",
+    "stage": null,
+    "secs": [
+     0.148,
+     null
+    ]
+   }
+  },
+  "A3|L0|state|Gl-B": {
+   "run 1": {
+    "outcome": "F1@id",
+    "stage": null,
+    "secs": [
+     0.557,
+     null
+    ]
+   },
+   "run 2": {
+    "outcome": "F1@id",
+    "stage": null,
+    "secs": [
+     0.377,
+     null
+    ]
+   },
+   "the second agent's run": {
+    "outcome": "F1@id",
+    "stage": null,
+    "secs": [
+     0.49,
+     null
+    ]
+   }
+  },
+  "A3|L0|state|Gh-N": {
+   "run 1": {
+    "outcome": "F1@id",
+    "stage": null,
+    "secs": [
+     0.929,
+     null
+    ]
+   },
+   "run 2": {
+    "outcome": "F1@id",
+    "stage": null,
+    "secs": [
+     0.991,
+     null
+    ]
+   },
+   "the second agent's run": {
+    "outcome": "F1@id",
+    "stage": null,
+    "secs": [
+     0.856,
+     null
+    ]
+   }
+  },
+  "A3|L0|state|Gh-R": {
+   "run 1": {
+    "outcome": "F1@id",
+    "stage": null,
+    "secs": [
+     0.716,
+     null
+    ]
+   },
+   "run 2": {
+    "outcome": "F1@id",
+    "stage": null,
+    "secs": [
+     0.912,
+     null
+    ]
+   },
+   "the second agent's run": {
+    "outcome": "F1@id",
+    "stage": null,
+    "secs": [
+     0.718,
+     null
+    ]
+   }
+  },
+  "A3|L001|state|Gm4-X": {
+   "run 1": {
+    "outcome": "NC",
+    "stage": null,
+    "secs": [
+     0.695,
+     null
+    ]
+   },
+   "run 2": {
+    "outcome": "NC",
+    "stage": null,
+    "secs": [
+     0.707,
+     null
+    ]
+   },
+   "the second agent's run": {
+    "outcome": "NC",
+    "stage": null,
+    "secs": [
+     0.687,
+     null
+    ]
+   }
+  },
+  "A3|L001|state|Gm4-A": {
+   "run 1": {
+    "outcome": "exposure",
+    "stage": null,
+    "secs": [
+     0.341,
+     null
+    ]
+   },
+   "run 2": {
+    "outcome": "exposure",
+    "stage": null,
+    "secs": [
+     0.402,
+     null
+    ]
+   },
+   "the second agent's run": {
+    "outcome": "exposure",
+    "stage": null,
+    "secs": [
+     0.339,
+     null
+    ]
+   }
+  },
+  "A3|L001|state|Gm4-B": {
+   "run 1": {
+    "outcome": "F1@id",
+    "stage": null,
+    "secs": [
+     0.477,
+     null
+    ]
+   },
+   "run 2": {
+    "outcome": "F1@id",
+    "stage": null,
+    "secs": [
+     0.473,
+     null
+    ]
+   },
+   "the second agent's run": {
+    "outcome": "F1@id",
+    "stage": null,
+    "secs": [
+     0.492,
+     null
+    ]
+   }
+  },
+  "A3|L001|state|Gl-X": {
+   "run 1": {
+    "outcome": "F1@id",
+    "stage": null,
+    "secs": [
+     0.366,
+     null
+    ]
+   },
+   "run 2": {
+    "outcome": "F1@id",
+    "stage": null,
+    "secs": [
+     0.36,
+     null
+    ]
+   },
+   "the second agent's run": {
+    "outcome": "F1@id",
+    "stage": null,
+    "secs": [
+     0.325,
+     null
+    ]
+   }
+  },
+  "A3|L001|state|Gl-A": {
+   "run 1": {
+    "outcome": "exposure",
+    "stage": null,
+    "secs": [
+     0.17,
+     null
+    ]
+   },
+   "run 2": {
+    "outcome": "exposure",
+    "stage": null,
+    "secs": [
+     0.161,
+     null
+    ]
+   },
+   "the second agent's run": {
+    "outcome": "exposure",
+    "stage": null,
+    "secs": [
+     0.162,
+     null
+    ]
+   }
+  },
+  "A3|L001|state|Gl-B": {
+   "run 1": {
+    "outcome": "F1@id",
+    "stage": null,
+    "secs": [
+     0.35,
+     null
+    ]
+   },
+   "run 2": {
+    "outcome": "F1@id",
+    "stage": null,
+    "secs": [
+     0.577,
+     null
+    ]
+   },
+   "the second agent's run": {
+    "outcome": "F1@id",
+    "stage": null,
+    "secs": [
+     0.337,
+     null
+    ]
+   }
+  },
+  "A3|L001|state|Gh-N": {
+   "run 1": {
+    "outcome": "F1@id",
+    "stage": null,
+    "secs": [
+     0.892,
+     null
+    ]
+   },
+   "run 2": {
+    "outcome": "F1@id",
+    "stage": null,
+    "secs": [
+     0.893,
+     null
+    ]
+   },
+   "the second agent's run": {
+    "outcome": "F1@id",
+    "stage": null,
+    "secs": [
+     0.878,
+     null
+    ]
+   }
+  },
+  "A3|L001|state|Gh-R": {
+   "run 1": {
+    "outcome": "F1@id",
+    "stage": null,
+    "secs": [
+     0.913,
+     null
+    ]
+   },
+   "run 2": {
+    "outcome": "F1@id",
+    "stage": null,
+    "secs": [
+     0.708,
+     null
+    ]
+   },
+   "the second agent's run": {
+    "outcome": "F1@id",
+    "stage": null,
+    "secs": [
+     0.914,
+     null
+    ]
+   }
+  },
+  "A3|L01|state|Gm4-X": {
+   "run 1": {
+    "outcome": "NC",
+    "stage": null,
+    "secs": [
+     0.682,
+     null
+    ]
+   },
+   "run 2": {
+    "outcome": "NC",
+    "stage": null,
+    "secs": [
+     0.695,
+     null
+    ]
+   },
+   "the second agent's run": {
+    "outcome": "NC",
+    "stage": null,
+    "secs": [
+     0.685,
+     null
+    ]
+   }
+  },
+  "A3|L01|state|Gm4-A": {
+   "run 1": {
+    "outcome": "exposure",
+    "stage": null,
+    "secs": [
+     0.194,
+     null
+    ]
+   },
+   "run 2": {
+    "outcome": "exposure",
+    "stage": null,
+    "secs": [
+     0.378,
+     null
+    ]
+   },
+   "the second agent's run": {
+    "outcome": "exposure",
+    "stage": null,
+    "secs": [
+     0.193,
+     null
+    ]
+   }
+  },
+  "A3|L01|state|Gm4-B": {
+   "run 1": {
+    "outcome": "F1@id",
+    "stage": null,
+    "secs": [
+     0.708,
+     null
+    ]
+   },
+   "run 2": {
+    "outcome": "F1@id",
+    "stage": null,
+    "secs": [
+     0.486,
+     null
+    ]
+   },
+   "the second agent's run": {
+    "outcome": "F1@id",
+    "stage": null,
+    "secs": [
+     0.664,
+     null
+    ]
+   }
+  },
+  "A3|L01|state|Gl-X": {
+   "run 1": {
+    "outcome": "F1@id",
+    "stage": null,
+    "secs": [
+     0.366,
+     null
+    ]
+   },
+   "run 2": {
+    "outcome": "F1@id",
+    "stage": null,
+    "secs": [
+     0.552,
+     null
+    ]
+   },
+   "the second agent's run": {
+    "outcome": "F1@id",
+    "stage": null,
+    "secs": [
+     0.341,
+     null
+    ]
+   }
+  },
+  "A3|L01|state|Gl-A": {
+   "run 1": {
+    "outcome": "exposure",
+    "stage": null,
+    "secs": [
+     0.374,
+     null
+    ]
+   },
+   "run 2": {
+    "outcome": "exposure",
+    "stage": null,
+    "secs": [
+     0.16,
+     null
+    ]
+   },
+   "the second agent's run": {
+    "outcome": "exposure",
+    "stage": null,
+    "secs": [
+     0.322,
+     null
+    ]
+   }
+  },
+  "A3|L01|state|Gl-B": {
+   "run 1": {
+    "outcome": "F1@id",
+    "stage": null,
+    "secs": [
+     0.36,
+     null
+    ]
+   },
+   "run 2": {
+    "outcome": "F1@id",
+    "stage": null,
+    "secs": [
+     0.456,
+     null
+    ]
+   },
+   "the second agent's run": {
+    "outcome": "F1@id",
+    "stage": null,
+    "secs": [
+     0.35,
+     null
+    ]
+   }
+  },
+  "A3|L01|state|Gh-N": {
+   "run 1": {
+    "outcome": "F1@id",
+    "stage": null,
+    "secs": [
+     0.75,
+     null
+    ]
+   },
+   "run 2": {
+    "outcome": "F1@id",
+    "stage": null,
+    "secs": [
+     0.719,
+     null
+    ]
+   },
+   "the second agent's run": {
+    "outcome": "F1@id",
+    "stage": null,
+    "secs": [
+     0.741,
+     null
+    ]
+   }
+  },
+  "A3|L01|state|Gh-R": {
+   "run 1": {
+    "outcome": "F1@id",
+    "stage": null,
+    "secs": [
+     0.9,
+     null
+    ]
+   },
+   "run 2": {
+    "outcome": "F1@id",
+    "stage": null,
+    "secs": [
+     0.797,
+     null
+    ]
+   },
+   "the second agent's run": {
+    "outcome": "F1@id",
+    "stage": null,
+    "secs": [
+     0.937,
+     null
+    ]
+   }
+  },
+  "A3|L05|state|Gm4-X": {
+   "run 1": {
+    "outcome": "NC",
+    "stage": null,
+    "secs": [
+     0.889,
+     null
+    ]
+   },
+   "run 2": {
+    "outcome": "NC",
+    "stage": null,
+    "secs": [
+     0.848,
+     null
+    ]
+   },
+   "the second agent's run": {
+    "outcome": "NC",
+    "stage": null,
+    "secs": [
+     0.992,
+     null
+    ]
+   }
+  },
+  "A3|L05|state|Gm4-A": {
+   "run 1": {
+    "outcome": "exposure",
+    "stage": null,
+    "secs": [
+     0.202,
+     null
+    ]
+   },
+   "run 2": {
+    "outcome": "exposure",
+    "stage": null,
+    "secs": [
+     0.175,
+     null
+    ]
+   },
+   "the second agent's run": {
+    "outcome": "exposure",
+    "stage": null,
+    "secs": [
+     0.241,
+     null
+    ]
+   }
+  },
+  "A3|L05|state|Gm4-B": {
+   "run 1": {
+    "outcome": "F1@id",
+    "stage": null,
+    "secs": [
+     0.689,
+     null
+    ]
+   },
+   "run 2": {
+    "outcome": "F1@id",
+    "stage": null,
+    "secs": [
+     0.677,
+     null
+    ]
+   },
+   "the second agent's run": {
+    "outcome": "F1@id",
+    "stage": null,
+    "secs": [
+     0.716,
+     null
+    ]
+   }
+  },
+  "A3|L05|state|Gl-X": {
+   "run 1": {
+    "outcome": "F1@id",
+    "stage": null,
+    "secs": [
+     0.303,
+     null
+    ]
+   },
+   "run 2": {
+    "outcome": "F1@id",
+    "stage": null,
+    "secs": [
+     0.396,
+     null
+    ]
+   },
+   "the second agent's run": {
+    "outcome": "F1@id",
+    "stage": null,
+    "secs": [
+     0.327,
+     null
+    ]
+   }
+  },
+  "A3|L05|state|Gl-A": {
+   "run 1": {
+    "outcome": "exposure",
+    "stage": null,
+    "secs": [
+     0.39,
+     null
+    ]
+   },
+   "run 2": {
+    "outcome": "exposure",
+    "stage": null,
+    "secs": [
+     0.146,
+     null
+    ]
+   },
+   "the second agent's run": {
+    "outcome": "exposure",
+    "stage": null,
+    "secs": [
+     0.341,
+     null
+    ]
+   }
+  },
+  "A3|L05|state|Gl-B": {
+   "run 1": {
+    "outcome": "F1@id",
+    "stage": null,
+    "secs": [
+     0.383,
+     null
+    ]
+   },
+   "run 2": {
+    "outcome": "F1@id",
+    "stage": null,
+    "secs": [
+     0.345,
+     null
+    ]
+   },
+   "the second agent's run": {
+    "outcome": "F1@id",
+    "stage": null,
+    "secs": [
+     0.356,
+     null
+    ]
+   }
+  },
+  "A3|L05|state|Gh-N": {
+   "run 1": {
+    "outcome": "F1@id",
+    "stage": null,
+    "secs": [
+     0.725,
+     null
+    ]
+   },
+   "run 2": {
+    "outcome": "F1@id",
+    "stage": null,
+    "secs": [
+     0.992,
+     null
+    ]
+   },
+   "the second agent's run": {
+    "outcome": "F1@id",
+    "stage": null,
+    "secs": [
+     0.729,
+     null
+    ]
+   }
+  },
+  "A3|L05|state|Gh-R": {
+   "run 1": {
+    "outcome": "F1@id",
+    "stage": null,
+    "secs": [
+     0.925,
+     null
+    ]
+   },
+   "run 2": {
+    "outcome": "F1@id",
+    "stage": null,
+    "secs": [
+     0.964,
+     null
+    ]
+   },
+   "the second agent's run": {
+    "outcome": "F1@id",
+    "stage": null,
+    "secs": [
+     0.96,
+     null
+    ]
+   }
+  },
+  "A3|H0|state|Gm4-X": {
+   "run 1": {
+    "outcome": "certified",
+    "stage": null,
+    "secs": [
+     0.929,
+     null
+    ]
+   },
+   "run 2": {
+    "outcome": "certified",
+    "stage": null,
+    "secs": [
+     0.686,
+     null
+    ]
+   },
+   "the second agent's run": {
+    "outcome": "certified",
+    "stage": null,
+    "secs": [
+     0.871,
+     null
+    ]
+   }
+  },
+  "A3|H0|state|Gm4-A": {
+   "run 1": {
+    "outcome": "exposure",
+    "stage": null,
+    "secs": [
+     0.181,
+     null
+    ]
+   },
+   "run 2": {
+    "outcome": "exposure",
+    "stage": null,
+    "secs": [
+     0.178,
+     null
+    ]
+   },
+   "the second agent's run": {
+    "outcome": "exposure",
+    "stage": null,
+    "secs": [
+     0.182,
+     null
+    ]
+   }
+  },
+  "A3|H0|state|Gm4-B": {
+   "run 1": {
+    "outcome": "F1@id",
+    "stage": null,
+    "secs": [
+     1.267,
+     null
+    ]
+   },
+   "run 2": {
+    "outcome": "F1@id",
+    "stage": null,
+    "secs": [
+     1.058,
+     null
+    ]
+   },
+   "the second agent's run": {
+    "outcome": "F1@id",
+    "stage": null,
+    "secs": [
+     1.331,
+     null
+    ]
+   }
+  },
+  "A3|H0|state|Gl-X": {
+   "run 1": {
+    "outcome": "F1@id",
+    "stage": null,
+    "secs": [
+     0.386,
+     null
+    ]
+   },
+   "run 2": {
+    "outcome": "F1@id",
+    "stage": null,
+    "secs": [
+     0.348,
+     null
+    ]
+   },
+   "the second agent's run": {
+    "outcome": "F1@id",
+    "stage": null,
+    "secs": [
+     0.352,
+     null
+    ]
+   }
+  },
+  "A3|H0|state|Gl-A": {
+   "run 1": {
+    "outcome": "exposure",
+    "stage": null,
+    "secs": [
+     0.174,
+     null
+    ]
+   },
+   "run 2": {
+    "outcome": "exposure",
+    "stage": null,
+    "secs": [
+     0.152,
+     null
+    ]
+   },
+   "the second agent's run": {
+    "outcome": "exposure",
+    "stage": null,
+    "secs": [
+     0.162,
+     null
+    ]
+   }
+  },
+  "A3|H0|state|Gl-B": {
+   "run 1": {
+    "outcome": "timeout",
+    "stage": "f1_stage1_folded_forward",
+    "secs": [
+     30.29,
+     20.214
+    ]
+   },
+   "run 2": {
+    "outcome": "timeout",
+    "stage": "f1_stage1_folded_forward",
+    "secs": [
+     20.215,
+     20.233
+    ]
+   },
+   "the second agent's run": {
+    "outcome": "timeout",
+    "stage": "f1_stage1_folded_forward",
+    "secs": [
+     30.297,
+     20.221
+    ]
+   }
+  },
+  "A3|H0|state|Gh-N": {
+   "run 1": {
+    "outcome": "F1@id",
+    "stage": null,
+    "secs": [
+     1.592,
+     null
+    ]
+   },
+   "run 2": {
+    "outcome": "F1@id",
+    "stage": null,
+    "secs": [
+     1.391,
+     null
+    ]
+   },
+   "the second agent's run": {
+    "outcome": "F1@id",
+    "stage": null,
+    "secs": [
+     2.034,
+     null
+    ]
+   }
+  },
+  "A3|H0|state|Gh-R": {
+   "run 1": {
+    "outcome": "F1@id",
+    "stage": null,
+    "secs": [
+     1.422,
+     null
+    ]
+   },
+   "run 2": {
+    "outcome": "F1@id",
+    "stage": null,
+    "secs": [
+     1.535,
+     null
+    ]
+   },
+   "the second agent's run": {
+    "outcome": "F1@id",
+    "stage": null,
+    "secs": [
+     1.375,
+     null
+    ]
+   }
+  },
+  "A3|H001|state|Gm4-X": {
+   "run 1": {
+    "outcome": "certified",
+    "stage": null,
+    "secs": [
+     0.68,
+     null
+    ]
+   },
+   "run 2": {
+    "outcome": "certified",
+    "stage": null,
+    "secs": [
+     1.047,
+     null
+    ]
+   },
+   "the second agent's run": {
+    "outcome": "certified",
+    "stage": null,
+    "secs": [
+     0.707,
+     null
+    ]
+   }
+  },
+  "A3|H001|state|Gm4-A": {
+   "run 1": {
+    "outcome": "exposure",
+    "stage": null,
+    "secs": [
+     0.185,
+     null
+    ]
+   },
+   "run 2": {
+    "outcome": "exposure",
+    "stage": null,
+    "secs": [
+     0.168,
+     null
+    ]
+   },
+   "the second agent's run": {
+    "outcome": "exposure",
+    "stage": null,
+    "secs": [
+     0.194,
+     null
+    ]
+   }
+  },
+  "A3|H001|state|Gm4-B": {
+   "run 1": {
+    "outcome": "F1@id",
+    "stage": null,
+    "secs": [
+     1.122,
+     null
+    ]
+   },
+   "run 2": {
+    "outcome": "F1@id",
+    "stage": null,
+    "secs": [
+     1.178,
+     null
+    ]
+   },
+   "the second agent's run": {
+    "outcome": "F1@id",
+    "stage": null,
+    "secs": [
+     1.076,
+     null
+    ]
+   }
+  },
+  "A3|H001|state|Gl-X": {
+   "run 1": {
+    "outcome": "F1@id",
+    "stage": null,
+    "secs": [
+     0.56,
+     null
+    ]
+   },
+   "run 2": {
+    "outcome": "F1@id",
+    "stage": null,
+    "secs": [
+     0.473,
+     null
+    ]
+   },
+   "the second agent's run": {
+    "outcome": "F1@id",
+    "stage": null,
+    "secs": [
+     0.604,
+     null
+    ]
+   }
+  },
+  "A3|H001|state|Gl-A": {
+   "run 1": {
+    "outcome": "exposure",
+    "stage": null,
+    "secs": [
+     0.149,
+     null
+    ]
+   },
+   "run 2": {
+    "outcome": "exposure",
+    "stage": null,
+    "secs": [
+     0.161,
+     null
+    ]
+   },
+   "the second agent's run": {
+    "outcome": "exposure",
+    "stage": null,
+    "secs": [
+     0.152,
+     null
+    ]
+   }
+  },
+  "A3|H001|state|Gl-B": {
+   "run 1": {
+    "outcome": "timeout",
+    "stage": "f1_stage1_folded_forward",
+    "secs": [
+     30.531,
+     20.236
+    ]
+   },
+   "run 2": {
+    "outcome": "timeout",
+    "stage": "f1_stage1_folded_forward",
+    "secs": [
+     30.716,
+     20.218
+    ]
+   },
+   "the second agent's run": {
+    "outcome": "timeout",
+    "stage": "f1_stage1_folded_forward",
+    "secs": [
+     30.517,
+     20.21
+    ]
+   }
+  },
+  "A3|H001|state|Gh-N": {
+   "run 1": {
+    "outcome": "F1@id",
+    "stage": null,
+    "secs": [
+     1.482,
+     null
+    ]
+   },
+   "run 2": {
+    "outcome": "F1@id",
+    "stage": null,
+    "secs": [
+     1.525,
+     null
+    ]
+   },
+   "the second agent's run": {
+    "outcome": "F1@id",
+    "stage": null,
+    "secs": [
+     1.402,
+     null
+    ]
+   }
+  },
+  "A3|H001|state|Gh-R": {
+   "run 1": {
+    "outcome": "F1@id",
+    "stage": null,
+    "secs": [
+     1.23,
+     null
+    ]
+   },
+   "run 2": {
+    "outcome": "F1@id",
+    "stage": null,
+    "secs": [
+     5.504,
+     null
+    ]
+   },
+   "the second agent's run": {
+    "outcome": "F1@id",
+    "stage": null,
+    "secs": [
+     1.266,
+     null
+    ]
+   }
+  },
+  "A3|H01|state|Gm4-X": {
+   "run 1": {
+    "outcome": "certified",
+    "stage": null,
+    "secs": [
+     0.675,
+     null
+    ]
+   },
+   "run 2": {
+    "outcome": "certified",
+    "stage": null,
+    "secs": [
+     0.922,
+     null
+    ]
+   },
+   "the second agent's run": {
+    "outcome": "certified",
+    "stage": null,
+    "secs": [
+     0.825,
+     null
+    ]
+   }
+  },
+  "A3|H01|state|Gm4-A": {
+   "run 1": {
+    "outcome": "exposure",
+    "stage": null,
+    "secs": [
+     0.164,
+     null
+    ]
+   },
+   "run 2": {
+    "outcome": "exposure",
+    "stage": null,
+    "secs": [
+     0.189,
+     null
+    ]
+   },
+   "the second agent's run": {
+    "outcome": "exposure",
+    "stage": null,
+    "secs": [
+     0.177,
+     null
+    ]
+   }
+  },
+  "A3|H01|state|Gm4-B": {
+   "run 1": {
+    "outcome": "F1@id",
+    "stage": null,
+    "secs": [
+     0.971,
+     null
+    ]
+   },
+   "run 2": {
+    "outcome": "F1@id",
+    "stage": null,
+    "secs": [
+     1.261,
+     null
+    ]
+   },
+   "the second agent's run": {
+    "outcome": "F1@id",
+    "stage": null,
+    "secs": [
+     1.046,
+     null
+    ]
+   }
+  },
+  "A3|H01|state|Gl-X": {
+   "run 1": {
+    "outcome": "F1@id",
+    "stage": null,
+    "secs": [
+     0.352,
+     null
+    ]
+   },
+   "run 2": {
+    "outcome": "F1@id",
+    "stage": null,
+    "secs": [
+     0.353,
+     null
+    ]
+   },
+   "the second agent's run": {
+    "outcome": "F1@id",
+    "stage": null,
+    "secs": [
+     0.365,
+     null
+    ]
+   }
+  },
+  "A3|H01|state|Gl-A": {
+   "run 1": {
+    "outcome": "exposure",
+    "stage": null,
+    "secs": [
+     0.146,
+     null
+    ]
+   },
+   "run 2": {
+    "outcome": "exposure",
+    "stage": null,
+    "secs": [
+     0.144,
+     null
+    ]
+   },
+   "the second agent's run": {
+    "outcome": "exposure",
+    "stage": null,
+    "secs": [
+     0.145,
+     null
+    ]
+   }
+  },
+  "A3|H01|state|Gl-B": {
+   "run 1": {
+    "outcome": "timeout",
+    "stage": "f1_stage1_folded_forward",
+    "secs": [
+     20.204,
+     20.196
+    ]
+   },
+   "run 2": {
+    "outcome": "timeout",
+    "stage": "f1_stage1_folded_forward",
+    "secs": [
+     20.201,
+     20.198
+    ]
+   },
+   "the second agent's run": {
+    "outcome": "timeout",
+    "stage": "f1_stage1_folded_forward",
+    "secs": [
+     20.216,
+     20.203
+    ]
+   }
+  },
+  "A3|H01|state|Gh-N": {
+   "run 1": {
+    "outcome": "F1@id",
+    "stage": null,
+    "secs": [
+     21.107,
+     1.332
+    ]
+   },
+   "run 2": {
+    "outcome": "F1@id",
+    "stage": null,
+    "secs": [
+     1.404,
+     null
+    ]
+   },
+   "the second agent's run": {
+    "outcome": "F1@id",
+    "stage": null,
+    "secs": [
+     21.061,
+     1.452
+    ]
+   }
+  },
+  "A3|H01|state|Gh-R": {
+   "run 1": {
+    "outcome": "F1@id",
+    "stage": null,
+    "secs": [
+     1.082,
+     null
+    ]
+   },
+   "run 2": {
+    "outcome": "F1@id",
+    "stage": null,
+    "secs": [
+     1.121,
+     null
+    ]
+   },
+   "the second agent's run": {
+    "outcome": "F1@id",
+    "stage": null,
+    "secs": [
+     1.549,
+     null
+    ]
+   }
+  },
+  "A3|H05|state|Gm4-X": {
+   "run 1": {
+    "outcome": "certified",
+    "stage": null,
+    "secs": [
+     0.685,
+     null
+    ]
+   },
+   "run 2": {
+    "outcome": "certified",
+    "stage": null,
+    "secs": [
+     0.66,
+     null
+    ]
+   },
+   "the second agent's run": {
+    "outcome": "certified",
+    "stage": null,
+    "secs": [
+     0.851,
+     null
+    ]
+   }
+  },
+  "A3|H05|state|Gm4-A": {
+   "run 1": {
+    "outcome": "exposure",
+    "stage": null,
+    "secs": [
+     0.176,
+     null
+    ]
+   },
+   "run 2": {
+    "outcome": "exposure",
+    "stage": null,
+    "secs": [
+     0.162,
+     null
+    ]
+   },
+   "the second agent's run": {
+    "outcome": "exposure",
+    "stage": null,
+    "secs": [
+     0.233,
+     null
+    ]
+   }
+  },
+  "A3|H05|state|Gm4-B": {
+   "run 1": {
+    "outcome": "F1@id",
+    "stage": null,
+    "secs": [
+     1.064,
+     null
+    ]
+   },
+   "run 2": {
+    "outcome": "F1@id",
+    "stage": null,
+    "secs": [
+     0.984,
+     null
+    ]
+   },
+   "the second agent's run": {
+    "outcome": "F1@id",
+    "stage": null,
+    "secs": [
+     1.237,
+     null
+    ]
+   }
+  },
+  "A3|H05|state|Gl-X": {
+   "run 1": {
+    "outcome": "F1@id",
+    "stage": null,
+    "secs": [
+     0.404,
+     null
+    ]
+   },
+   "run 2": {
+    "outcome": "F1@id",
+    "stage": null,
+    "secs": [
+     0.377,
+     null
+    ]
+   },
+   "the second agent's run": {
+    "outcome": "F1@id",
+    "stage": null,
+    "secs": [
+     0.46,
+     null
+    ]
+   }
+  },
+  "A3|H05|state|Gl-A": {
+   "run 1": {
+    "outcome": "exposure",
+    "stage": null,
+    "secs": [
+     0.134,
+     null
+    ]
+   },
+   "run 2": {
+    "outcome": "exposure",
+    "stage": null,
+    "secs": [
+     0.418,
+     null
+    ]
+   },
+   "the second agent's run": {
+    "outcome": "exposure",
+    "stage": null,
+    "secs": [
+     0.18,
+     null
+    ]
+   }
+  },
+  "A3|H05|state|Gl-B": {
+   "run 1": {
+    "outcome": "timeout",
+    "stage": "f1_stage1_folded_forward",
+    "secs": [
+     20.189,
+     20.223
+    ]
+   },
+   "run 2": {
+    "outcome": "timeout",
+    "stage": "f1_stage1_folded_forward",
+    "secs": [
+     20.326,
+     20.211
+    ]
+   },
+   "the second agent's run": {
+    "outcome": "timeout",
+    "stage": "f1_stage1_folded_forward",
+    "secs": [
+     20.232,
+     20.221
+    ]
+   }
+  },
+  "A3|H05|state|Gh-N": {
+   "run 1": {
+    "outcome": "F1@id",
+    "stage": null,
+    "secs": [
+     1.091,
+     null
+    ]
+   },
+   "run 2": {
+    "outcome": "F1@id",
+    "stage": null,
+    "secs": [
+     1.163,
+     null
+    ]
+   },
+   "the second agent's run": {
+    "outcome": "F1@id",
+    "stage": null,
+    "secs": [
+     1.212,
+     null
+    ]
+   }
+  },
+  "A3|H05|state|Gh-R": {
+   "run 1": {
+    "outcome": "F1@id",
+    "stage": null,
+    "secs": [
+     1.11,
+     null
+    ]
+   },
+   "run 2": {
+    "outcome": "F1@id",
+    "stage": null,
+    "secs": [
+     1.344,
+     null
+    ]
+   },
+   "the second agent's run": {
+    "outcome": "F1@id",
+    "stage": null,
+    "secs": [
+     1.384,
+     null
+    ]
+   }
+  },
+  "A3|N|state|Gm4-X": {
+   "run 1": {
+    "outcome": "NC",
+    "stage": null,
+    "secs": [
+     0.806,
+     null
+    ]
+   },
+   "run 2": {
+    "outcome": "NC",
+    "stage": null,
+    "secs": [
+     0.724,
+     null
+    ]
+   },
+   "the second agent's run": {
+    "outcome": "NC",
+    "stage": null,
+    "secs": [
+     0.859,
+     null
+    ]
+   }
+  },
+  "A3|N|state|Gm4-A": {
+   "run 1": {
+    "outcome": "exposure",
+    "stage": null,
+    "secs": [
+     0.164,
+     null
+    ]
+   },
+   "run 2": {
+    "outcome": "exposure",
+    "stage": null,
+    "secs": [
+     0.483,
+     null
+    ]
+   },
+   "the second agent's run": {
+    "outcome": "exposure",
+    "stage": null,
+    "secs": [
+     0.18,
+     null
+    ]
+   }
+  },
+  "A3|N|state|Gm4-B": {
+   "run 1": {
+    "outcome": "F1@id",
+    "stage": null,
+    "secs": [
+     0.688,
+     null
+    ]
+   },
+   "run 2": {
+    "outcome": "F1@id",
+    "stage": null,
+    "secs": [
+     0.504,
+     null
+    ]
+   },
+   "the second agent's run": {
+    "outcome": "F1@id",
+    "stage": null,
+    "secs": [
+     0.653,
+     null
+    ]
+   }
+  },
+  "A3|N|state|Gl-X": {
+   "run 1": {
+    "outcome": "F1@id",
+    "stage": null,
+    "secs": [
+     0.289,
+     null
+    ]
+   },
+   "run 2": {
+    "outcome": "F1@id",
+    "stage": null,
+    "secs": [
+     0.343,
+     null
+    ]
+   },
+   "the second agent's run": {
+    "outcome": "F1@id",
+    "stage": null,
+    "secs": [
+     0.27,
+     null
+    ]
+   }
+  },
+  "A3|N|state|Gl-A": {
+   "run 1": {
+    "outcome": "exposure",
+    "stage": null,
+    "secs": [
+     0.151,
+     null
+    ]
+   },
+   "run 2": {
+    "outcome": "exposure",
+    "stage": null,
+    "secs": [
+     0.152,
+     null
+    ]
+   },
+   "the second agent's run": {
+    "outcome": "exposure",
+    "stage": null,
+    "secs": [
+     0.156,
+     null
+    ]
+   }
+  },
+  "A3|N|state|Gl-B": {
+   "run 1": {
+    "outcome": "NC",
+    "stage": null,
+    "secs": [
+     0.388,
+     null
+    ]
+   },
+   "run 2": {
+    "outcome": "NC",
+    "stage": null,
+    "secs": [
+     0.346,
+     null
+    ]
+   },
+   "the second agent's run": {
+    "outcome": "NC",
+    "stage": null,
+    "secs": [
+     0.354,
+     null
+    ]
+   }
+  },
+  "A3|N|state|Gh-N": {
+   "run 1": {
+    "outcome": "F1@id",
+    "stage": null,
+    "secs": [
+     0.968,
+     null
+    ]
+   },
+   "run 2": {
+    "outcome": "F1@id",
+    "stage": null,
+    "secs": [
+     1.095,
+     null
+    ]
+   },
+   "the second agent's run": {
+    "outcome": "F1@id",
+    "stage": null,
+    "secs": [
+     0.97,
+     null
+    ]
+   }
+  },
+  "A3|N|state|Gh-R": {
+   "run 1": {
+    "outcome": "F1@id",
+    "stage": null,
+    "secs": [
+     0.715,
+     null
+    ]
+   },
+   "run 2": {
+    "outcome": "F1@id",
+    "stage": null,
+    "secs": [
+     1.306,
+     null
+    ]
+   },
+   "the second agent's run": {
+    "outcome": "F1@id",
+    "stage": null,
+    "secs": [
+     0.703,
+     null
+    ]
+   }
+  },
+  "at|spec|Gh-N|E0|box": {
+   "run 1": {
+    "outcome": "no_witness",
+    "stage": null,
+    "secs": [
+     9.472,
+     null
+    ]
+   },
+   "run 2": {
+    "outcome": "no_witness",
+    "stage": null,
+    "secs": [
+     10.537,
+     null
+    ]
+   },
+   "the second agent's run": {
+    "outcome": "no_witness",
+    "stage": null,
+    "secs": [
+     9.866,
+     null
+    ]
+   }
+  },
+  "at|spec|Gh-N|E0|state": {
+   "run 1": {
+    "outcome": "no_witness",
+    "stage": null,
+    "secs": [
+     9.495,
+     null
+    ]
+   },
+   "run 2": {
+    "outcome": "no_witness",
+    "stage": null,
+    "secs": [
+     11.801,
+     null
+    ]
+   },
+   "the second agent's run": {
+    "outcome": "no_witness",
+    "stage": null,
+    "secs": [
+     9.435,
+     null
+    ]
+   }
+  },
+  "at|spec|Gh-N|H0|box": {
+   "run 1": {
+    "outcome": "no_witness",
+    "stage": null,
+    "secs": [
+     37.55,
+     null
+    ]
+   },
+   "run 2": {
+    "outcome": "no_witness",
+    "stage": null,
+    "secs": [
+     40.358,
+     39.382
+    ]
+   },
+   "the second agent's run": {
+    "outcome": "no_witness",
+    "stage": null,
+    "secs": [
+     39.257,
+     null
+    ]
+   }
+  },
+  "at|spec|Gh-N|H0|state": {
+   "run 1": {
+    "outcome": "no_witness",
+    "stage": null,
+    "secs": [
+     39.008,
+     null
+    ]
+   },
+   "run 2": {
+    "outcome": "no_witness",
+    "stage": null,
+    "secs": [
+     40.525,
+     37.278
+    ]
+   },
+   "the second agent's run": {
+    "outcome": "no_witness",
+    "stage": null,
+    "secs": [
+     40.658,
+     37.743
+    ]
+   }
+  },
+  "at|spec|Gh-N|H001|box": {
+   "run 1": {
+    "outcome": "witness",
+    "stage": null,
+    "secs": [
+     0.558,
+     null
+    ]
+   },
+   "run 2": {
+    "outcome": "witness",
+    "stage": null,
+    "secs": [
+     0.566,
+     null
+    ]
+   },
+   "the second agent's run": {
+    "outcome": "witness",
+    "stage": null,
+    "secs": [
+     0.599,
+     null
+    ]
+   }
+  },
+  "at|spec|Gh-N|H001|state": {
+   "run 1": {
+    "outcome": "witness",
+    "stage": null,
+    "secs": [
+     0.606,
+     null
+    ]
+   },
+   "run 2": {
+    "outcome": "witness",
+    "stage": null,
+    "secs": [
+     0.672,
+     null
+    ]
+   },
+   "the second agent's run": {
+    "outcome": "witness",
+    "stage": null,
+    "secs": [
+     0.674,
+     null
+    ]
+   }
+  },
+  "at|spec|Gh-N|H01|box": {
+   "run 1": {
+    "outcome": "witness",
+    "stage": null,
+    "secs": [
+     0.527,
+     null
+    ]
+   },
+   "run 2": {
+    "outcome": "witness",
+    "stage": null,
+    "secs": [
+     0.784,
+     null
+    ]
+   },
+   "the second agent's run": {
+    "outcome": "witness",
+    "stage": null,
+    "secs": [
+     0.49,
+     null
+    ]
+   }
+  },
+  "at|spec|Gh-N|H01|state": {
+   "run 1": {
+    "outcome": "witness",
+    "stage": null,
+    "secs": [
+     0.661,
+     null
+    ]
+   },
+   "run 2": {
+    "outcome": "witness",
+    "stage": null,
+    "secs": [
+     0.95,
+     null
+    ]
+   },
+   "the second agent's run": {
+    "outcome": "witness",
+    "stage": null,
+    "secs": [
+     0.634,
+     null
+    ]
+   }
+  },
+  "at|spec|Gh-N|H05|box": {
+   "run 1": {
+    "outcome": "witness",
+    "stage": null,
+    "secs": [
+     0.53,
+     null
+    ]
+   },
+   "run 2": {
+    "outcome": "witness",
+    "stage": null,
+    "secs": [
+     0.554,
+     null
+    ]
+   },
+   "the second agent's run": {
+    "outcome": "witness",
+    "stage": null,
+    "secs": [
+     0.568,
+     null
+    ]
+   }
+  },
+  "at|spec|Gh-N|H05|state": {
+   "run 1": {
+    "outcome": "witness",
+    "stage": null,
+    "secs": [
+     0.689,
+     null
+    ]
+   },
+   "run 2": {
+    "outcome": "witness",
+    "stage": null,
+    "secs": [
+     0.636,
+     null
+    ]
+   },
+   "the second agent's run": {
+    "outcome": "witness",
+    "stage": null,
+    "secs": [
+     0.642,
+     null
+    ]
+   }
+  },
+  "at|spec|Gh-N|L0|box": {
+   "run 1": {
+    "outcome": "no_witness",
+    "stage": null,
+    "secs": [
+     8.65,
+     null
+    ]
+   },
+   "run 2": {
+    "outcome": "no_witness",
+    "stage": null,
+    "secs": [
+     10.374,
+     null
+    ]
+   },
+   "the second agent's run": {
+    "outcome": "no_witness",
+    "stage": null,
+    "secs": [
+     8.697,
+     null
+    ]
+   }
+  },
+  "at|spec|Gh-N|L0|state": {
+   "run 1": {
+    "outcome": "no_witness",
+    "stage": null,
+    "secs": [
+     9.395,
+     null
+    ]
+   },
+   "run 2": {
+    "outcome": "no_witness",
+    "stage": null,
+    "secs": [
+     13.586,
+     null
+    ]
+   },
+   "the second agent's run": {
+    "outcome": "no_witness",
+    "stage": null,
+    "secs": [
+     9.784,
+     null
+    ]
+   }
+  },
+  "at|spec|Gh-N|L001|box": {
+   "run 1": {
+    "outcome": "witness",
+    "stage": null,
+    "secs": [
+     0.744,
+     null
+    ]
+   },
+   "run 2": {
+    "outcome": "witness",
+    "stage": null,
+    "secs": [
+     0.616,
+     null
+    ]
+   },
+   "the second agent's run": {
+    "outcome": "witness",
+    "stage": null,
+    "secs": [
+     0.786,
+     null
+    ]
+   }
+  },
+  "at|spec|Gh-N|L001|state": {
+   "run 1": {
+    "outcome": "witness",
+    "stage": null,
+    "secs": [
+     0.723,
+     null
+    ]
+   },
+   "run 2": {
+    "outcome": "witness",
+    "stage": null,
+    "secs": [
+     1.39,
+     null
+    ]
+   },
+   "the second agent's run": {
+    "outcome": "witness",
+    "stage": null,
+    "secs": [
+     0.678,
+     null
+    ]
+   }
+  },
+  "at|spec|Gh-N|L01|box": {
+   "run 1": {
+    "outcome": "witness",
+    "stage": null,
+    "secs": [
+     0.56,
+     null
+    ]
+   },
+   "run 2": {
+    "outcome": "witness",
+    "stage": null,
+    "secs": [
+     0.58,
+     null
+    ]
+   },
+   "the second agent's run": {
+    "outcome": "witness",
+    "stage": null,
+    "secs": [
+     0.557,
+     null
+    ]
+   }
+  },
+  "at|spec|Gh-N|L01|state": {
+   "run 1": {
+    "outcome": "witness",
+    "stage": null,
+    "secs": [
+     0.967,
+     null
+    ]
+   },
+   "run 2": {
+    "outcome": "witness",
+    "stage": null,
+    "secs": [
+     0.876,
+     null
+    ]
+   },
+   "the second agent's run": {
+    "outcome": "witness",
+    "stage": null,
+    "secs": [
+     0.988,
+     null
+    ]
+   }
+  },
+  "at|spec|Gh-N|L05|box": {
+   "run 1": {
+    "outcome": "witness",
+    "stage": null,
+    "secs": [
+     0.707,
+     null
+    ]
+   },
+   "run 2": {
+    "outcome": "witness",
+    "stage": null,
+    "secs": [
+     0.561,
+     null
+    ]
+   },
+   "the second agent's run": {
+    "outcome": "witness",
+    "stage": null,
+    "secs": [
+     0.72,
+     null
+    ]
+   }
+  },
+  "at|spec|Gh-N|L05|state": {
+   "run 1": {
+    "outcome": "witness",
+    "stage": null,
+    "secs": [
+     0.92,
+     null
+    ]
+   },
+   "run 2": {
+    "outcome": "witness",
+    "stage": null,
+    "secs": [
+     0.698,
+     null
+    ]
+   },
+   "the second agent's run": {
+    "outcome": "witness",
+    "stage": null,
+    "secs": [
+     1.013,
+     null
+    ]
+   }
+  },
+  "at|spec|Gh-N|N|box": {
+   "run 1": {
+    "outcome": "witness",
+    "stage": null,
+    "secs": [
+     0.771,
+     null
+    ]
+   },
+   "run 2": {
+    "outcome": "witness",
+    "stage": null,
+    "secs": [
+     0.858,
+     null
+    ]
+   },
+   "the second agent's run": {
+    "outcome": "witness",
+    "stage": null,
+    "secs": [
+     0.872,
+     null
+    ]
+   }
+  },
+  "at|spec|Gh-N|N|state": {
+   "run 1": {
+    "outcome": "witness",
+    "stage": null,
+    "secs": [
+     0.935,
+     null
+    ]
+   },
+   "run 2": {
+    "outcome": "witness",
+    "stage": null,
+    "secs": [
+     0.676,
+     null
+    ]
+   },
+   "the second agent's run": {
+    "outcome": "witness",
+    "stage": null,
+    "secs": [
+     0.692,
+     null
+    ]
+   }
+  },
+  "at|spec|Gh-R|E0|box": {
+   "run 1": {
+    "outcome": "no_witness",
+    "stage": null,
+    "secs": [
+     8.902,
+     null
+    ]
+   },
+   "run 2": {
+    "outcome": "no_witness",
+    "stage": null,
+    "secs": [
+     10.964,
+     null
+    ]
+   },
+   "the second agent's run": {
+    "outcome": "no_witness",
+    "stage": null,
+    "secs": [
+     9.202,
+     null
+    ]
+   }
+  },
+  "at|spec|Gh-R|E0|state": {
+   "run 1": {
+    "outcome": "no_witness",
+    "stage": null,
+    "secs": [
+     9.908,
+     null
+    ]
+   },
+   "run 2": {
+    "outcome": "no_witness",
+    "stage": null,
+    "secs": [
+     13.005,
+     null
+    ]
+   },
+   "the second agent's run": {
+    "outcome": "no_witness",
+    "stage": null,
+    "secs": [
+     10.096,
+     null
+    ]
+   }
+  },
+  "at|spec|Gh-R|H0|box": {
+   "run 1": {
+    "outcome": "no_witness",
+    "stage": null,
+    "secs": [
+     37.012,
+     null
+    ]
+   },
+   "run 2": {
+    "outcome": "no_witness",
+    "stage": null,
+    "secs": [
+     40.809,
+     37.198
+    ]
+   },
+   "the second agent's run": {
+    "outcome": "no_witness",
+    "stage": null,
+    "secs": [
+     38.994,
+     null
+    ]
+   }
+  },
+  "at|spec|Gh-R|H0|state": {
+   "run 1": {
+    "outcome": "no_witness",
+    "stage": null,
+    "secs": [
+     40.373,
+     38.41
+    ]
+   },
+   "run 2": {
+    "outcome": "no_witness",
+    "stage": null,
+    "secs": [
+     40.364,
+     38.223
+    ]
+   },
+   "the second agent's run": {
+    "outcome": "no_witness",
+    "stage": null,
+    "secs": [
+     39.144,
+     null
+    ]
+   }
+  },
+  "at|spec|Gh-R|H001|box": {
+   "run 1": {
+    "outcome": "witness",
+    "stage": null,
+    "secs": [
+     0.763,
+     null
+    ]
+   },
+   "run 2": {
+    "outcome": "witness",
+    "stage": null,
+    "secs": [
+     0.653,
+     null
+    ]
+   },
+   "the second agent's run": {
+    "outcome": "witness",
+    "stage": null,
+    "secs": [
+     0.765,
+     null
+    ]
+   }
+  },
+  "at|spec|Gh-R|H001|state": {
+   "run 1": {
+    "outcome": "witness",
+    "stage": null,
+    "secs": [
+     0.631,
+     null
+    ]
+   },
+   "run 2": {
+    "outcome": "witness",
+    "stage": null,
+    "secs": [
+     0.642,
+     null
+    ]
+   },
+   "the second agent's run": {
+    "outcome": "witness",
+    "stage": null,
+    "secs": [
+     0.657,
+     null
+    ]
+   }
+  },
+  "at|spec|Gh-R|H01|box": {
+   "run 1": {
+    "outcome": "witness",
+    "stage": null,
+    "secs": [
+     0.662,
+     null
+    ]
+   },
+   "run 2": {
+    "outcome": "witness",
+    "stage": null,
+    "secs": [
+     0.545,
+     null
+    ]
+   },
+   "the second agent's run": {
+    "outcome": "witness",
+    "stage": null,
+    "secs": [
+     0.777,
+     null
+    ]
+   }
+  },
+  "at|spec|Gh-R|H01|state": {
+   "run 1": {
+    "outcome": "witness",
+    "stage": null,
+    "secs": [
+     0.899,
+     null
+    ]
+   },
+   "run 2": {
+    "outcome": "witness",
+    "stage": null,
+    "secs": [
+     0.759,
+     null
+    ]
+   },
+   "the second agent's run": {
+    "outcome": "witness",
+    "stage": null,
+    "secs": [
+     0.903,
+     null
+    ]
+   }
+  },
+  "at|spec|Gh-R|H05|box": {
+   "run 1": {
+    "outcome": "witness",
+    "stage": null,
+    "secs": [
+     0.561,
+     null
+    ]
+   },
+   "run 2": {
+    "outcome": "witness",
+    "stage": null,
+    "secs": [
+     0.87,
+     null
+    ]
+   },
+   "the second agent's run": {
+    "outcome": "witness",
+    "stage": null,
+    "secs": [
+     0.537,
+     null
+    ]
+   }
+  },
+  "at|spec|Gh-R|H05|state": {
+   "run 1": {
+    "outcome": "witness",
+    "stage": null,
+    "secs": [
+     0.631,
+     null
+    ]
+   },
+   "run 2": {
+    "outcome": "witness",
+    "stage": null,
+    "secs": [
+     0.881,
+     null
+    ]
+   },
+   "the second agent's run": {
+    "outcome": "witness",
+    "stage": null,
+    "secs": [
+     0.951,
+     null
+    ]
+   }
+  },
+  "at|spec|Gh-R|L0|box": {
+   "run 1": {
+    "outcome": "no_witness",
+    "stage": null,
+    "secs": [
+     9.457,
+     null
+    ]
+   },
+   "run 2": {
+    "outcome": "no_witness",
+    "stage": null,
+    "secs": [
+     11.081,
+     null
+    ]
+   },
+   "the second agent's run": {
+    "outcome": "no_witness",
+    "stage": null,
+    "secs": [
+     9.277,
+     null
+    ]
+   }
+  },
+  "at|spec|Gh-R|L0|state": {
+   "run 1": {
+    "outcome": "no_witness",
+    "stage": null,
+    "secs": [
+     10.232,
+     null
+    ]
+   },
+   "run 2": {
+    "outcome": "no_witness",
+    "stage": null,
+    "secs": [
+     11.062,
+     null
+    ]
+   },
+   "the second agent's run": {
+    "outcome": "no_witness",
+    "stage": null,
+    "secs": [
+     10.558,
+     null
+    ]
+   }
+  },
+  "at|spec|Gh-R|L001|box": {
+   "run 1": {
+    "outcome": "witness",
+    "stage": null,
+    "secs": [
+     0.488,
+     null
+    ]
+   },
+   "run 2": {
+    "outcome": "witness",
+    "stage": null,
+    "secs": [
+     0.665,
+     null
+    ]
+   },
+   "the second agent's run": {
+    "outcome": "witness",
+    "stage": null,
+    "secs": [
+     0.528,
+     null
+    ]
+   }
+  },
+  "at|spec|Gh-R|L001|state": {
+   "run 1": {
+    "outcome": "witness",
+    "stage": null,
+    "secs": [
+     0.987,
+     null
+    ]
+   },
+   "run 2": {
+    "outcome": "witness",
+    "stage": null,
+    "secs": [
+     1.11,
+     null
+    ]
+   },
+   "the second agent's run": {
+    "outcome": "witness",
+    "stage": null,
+    "secs": [
+     0.903,
+     null
+    ]
+   }
+  },
+  "at|spec|Gh-R|L01|box": {
+   "run 1": {
+    "outcome": "witness",
+    "stage": null,
+    "secs": [
+     0.788,
+     null
+    ]
+   },
+   "run 2": {
+    "outcome": "witness",
+    "stage": null,
+    "secs": [
+     0.739,
+     null
+    ]
+   },
+   "the second agent's run": {
+    "outcome": "witness",
+    "stage": null,
+    "secs": [
+     0.737,
+     null
+    ]
+   }
+  },
+  "at|spec|Gh-R|L01|state": {
+   "run 1": {
+    "outcome": "witness",
+    "stage": null,
+    "secs": [
+     0.723,
+     null
+    ]
+   },
+   "run 2": {
+    "outcome": "witness",
+    "stage": null,
+    "secs": [
+     1.172,
+     null
+    ]
+   },
+   "the second agent's run": {
+    "outcome": "witness",
+    "stage": null,
+    "secs": [
+     0.684,
+     null
+    ]
+   }
+  },
+  "at|spec|Gh-R|L05|box": {
+   "run 1": {
+    "outcome": "witness",
+    "stage": null,
+    "secs": [
+     0.545,
+     null
+    ]
+   },
+   "run 2": {
+    "outcome": "witness",
+    "stage": null,
+    "secs": [
+     0.615,
+     null
+    ]
+   },
+   "the second agent's run": {
+    "outcome": "witness",
+    "stage": null,
+    "secs": [
+     0.632,
+     null
+    ]
+   }
+  },
+  "at|spec|Gh-R|L05|state": {
+   "run 1": {
+    "outcome": "witness",
+    "stage": null,
+    "secs": [
+     0.688,
+     null
+    ]
+   },
+   "run 2": {
+    "outcome": "witness",
+    "stage": null,
+    "secs": [
+     1.209,
+     null
+    ]
+   },
+   "the second agent's run": {
+    "outcome": "witness",
+    "stage": null,
+    "secs": [
+     0.702,
+     null
+    ]
+   }
+  },
+  "at|spec|Gh-R|N|box": {
+   "run 1": {
+    "outcome": "witness",
+    "stage": null,
+    "secs": [
+     0.515,
+     null
+    ]
+   },
+   "run 2": {
+    "outcome": "witness",
+    "stage": null,
+    "secs": [
+     0.523,
+     null
+    ]
+   },
+   "the second agent's run": {
+    "outcome": "witness",
+    "stage": null,
+    "secs": [
+     0.56,
+     null
+    ]
+   }
+  },
+  "at|spec|Gh-R|N|state": {
+   "run 1": {
+    "outcome": "witness",
+    "stage": null,
+    "secs": [
+     0.699,
+     null
+    ]
+   },
+   "run 2": {
+    "outcome": "witness",
+    "stage": null,
+    "secs": [
+     0.608,
+     null
+    ]
+   },
+   "the second agent's run": {
+    "outcome": "witness",
+    "stage": null,
+    "secs": [
+     0.682,
+     null
+    ]
+   }
+  },
+  "at|spec|Gl-A|E0|box": {
+   "run 1": {
+    "outcome": "exposure",
+    "stage": null,
+    "secs": [
+     0.126,
+     null
+    ]
+   },
+   "run 2": {
+    "outcome": "exposure",
+    "stage": null,
+    "secs": [
+     0.166,
+     null
+    ]
+   },
+   "the second agent's run": {
+    "outcome": "exposure",
+    "stage": null,
+    "secs": [
+     0.124,
+     null
+    ]
+   }
+  },
+  "at|spec|Gl-A|E0|state": {
+   "run 1": {
+    "outcome": "exposure",
+    "stage": null,
+    "secs": [
+     0.149,
+     null
+    ]
+   },
+   "run 2": {
+    "outcome": "exposure",
+    "stage": null,
+    "secs": [
+     0.217,
+     null
+    ]
+   },
+   "the second agent's run": {
+    "outcome": "exposure",
+    "stage": null,
+    "secs": [
+     0.146,
+     null
+    ]
+   }
+  },
+  "at|spec|Gl-A|H0|box": {
+   "run 1": {
+    "outcome": "exposure",
+    "stage": null,
+    "secs": [
+     0.099,
+     null
+    ]
+   },
+   "run 2": {
+    "outcome": "exposure",
+    "stage": null,
+    "secs": [
+     0.136,
+     null
+    ]
+   },
+   "the second agent's run": {
+    "outcome": "exposure",
+    "stage": null,
+    "secs": [
+     0.112,
+     null
+    ]
+   }
+  },
+  "at|spec|Gl-A|H0|state": {
+   "run 1": {
+    "outcome": "exposure",
+    "stage": null,
+    "secs": [
+     0.141,
+     null
+    ]
+   },
+   "run 2": {
+    "outcome": "exposure",
+    "stage": null,
+    "secs": [
+     0.133,
+     null
+    ]
+   },
+   "the second agent's run": {
+    "outcome": "exposure",
+    "stage": null,
+    "secs": [
+     0.218,
+     null
+    ]
+   }
+  },
+  "at|spec|Gl-A|H001|box": {
+   "run 1": {
+    "outcome": "exposure",
+    "stage": null,
+    "secs": [
+     0.413,
+     null
+    ]
+   },
+   "run 2": {
+    "outcome": "exposure",
+    "stage": null,
+    "secs": [
+     0.427,
+     null
+    ]
+   },
+   "the second agent's run": {
+    "outcome": "exposure",
+    "stage": null,
+    "secs": [
+     0.117,
+     null
+    ]
+   }
+  },
+  "at|spec|Gl-A|H001|state": {
+   "run 1": {
+    "outcome": "exposure",
+    "stage": null,
+    "secs": [
+     0.437,
+     null
+    ]
+   },
+   "run 2": {
+    "outcome": "exposure",
+    "stage": null,
+    "secs": [
+     0.143,
+     null
+    ]
+   },
+   "the second agent's run": {
+    "outcome": "exposure",
+    "stage": null,
+    "secs": [
+     0.406,
+     null
+    ]
+   }
+  },
+  "at|spec|Gl-A|H01|box": {
+   "run 1": {
+    "outcome": "exposure",
+    "stage": null,
+    "secs": [
+     0.42,
+     null
+    ]
+   },
+   "run 2": {
+    "outcome": "exposure",
+    "stage": null,
+    "secs": [
+     0.112,
+     null
+    ]
+   },
+   "the second agent's run": {
+    "outcome": "exposure",
+    "stage": null,
+    "secs": [
+     0.381,
+     null
+    ]
+   }
+  },
+  "at|spec|Gl-A|H01|state": {
+   "run 1": {
+    "outcome": "exposure",
+    "stage": null,
+    "secs": [
+     0.152,
+     null
+    ]
+   },
+   "run 2": {
+    "outcome": "exposure",
+    "stage": null,
+    "secs": [
+     0.138,
+     null
+    ]
+   },
+   "the second agent's run": {
+    "outcome": "exposure",
+    "stage": null,
+    "secs": [
+     0.139,
+     null
+    ]
+   }
+  },
+  "at|spec|Gl-A|H05|box": {
+   "run 1": {
+    "outcome": "exposure",
+    "stage": null,
+    "secs": [
+     0.119,
+     null
+    ]
+   },
+   "run 2": {
+    "outcome": "exposure",
+    "stage": null,
+    "secs": [
+     0.11,
+     null
+    ]
+   },
+   "the second agent's run": {
+    "outcome": "exposure",
+    "stage": null,
+    "secs": [
+     0.134,
+     null
+    ]
+   }
+  },
+  "at|spec|Gl-A|H05|state": {
+   "run 1": {
+    "outcome": "exposure",
+    "stage": null,
+    "secs": [
+     0.146,
+     null
+    ]
+   },
+   "run 2": {
+    "outcome": "exposure",
+    "stage": null,
+    "secs": [
+     0.145,
+     null
+    ]
+   },
+   "the second agent's run": {
+    "outcome": "exposure",
+    "stage": null,
+    "secs": [
+     0.146,
+     null
+    ]
+   }
+  },
+  "at|spec|Gl-A|L0|box": {
+   "run 1": {
+    "outcome": "exposure",
+    "stage": null,
+    "secs": [
+     0.13,
+     null
+    ]
+   },
+   "run 2": {
+    "outcome": "exposure",
+    "stage": null,
+    "secs": [
+     0.118,
+     null
+    ]
+   },
+   "the second agent's run": {
+    "outcome": "exposure",
+    "stage": null,
+    "secs": [
+     0.125,
+     null
+    ]
+   }
+  },
+  "at|spec|Gl-A|L0|state": {
+   "run 1": {
+    "outcome": "exposure",
+    "stage": null,
+    "secs": [
+     0.155,
+     null
+    ]
+   },
+   "run 2": {
+    "outcome": "exposure",
+    "stage": null,
+    "secs": [
+     0.328,
+     null
+    ]
+   },
+   "the second agent's run": {
+    "outcome": "exposure",
+    "stage": null,
+    "secs": [
+     0.179,
+     null
+    ]
+   }
+  },
+  "at|spec|Gl-A|L001|box": {
+   "run 1": {
+    "outcome": "exposure",
+    "stage": null,
+    "secs": [
+     0.126,
+     null
+    ]
+   },
+   "run 2": {
+    "outcome": "exposure",
+    "stage": null,
+    "secs": [
+     0.172,
+     null
+    ]
+   },
+   "the second agent's run": {
+    "outcome": "exposure",
+    "stage": null,
+    "secs": [
+     0.123,
+     null
+    ]
+   }
+  },
+  "at|spec|Gl-A|L001|state": {
+   "run 1": {
+    "outcome": "exposure",
+    "stage": null,
+    "secs": [
+     0.155,
+     null
+    ]
+   },
+   "run 2": {
+    "outcome": "exposure",
+    "stage": null,
+    "secs": [
+     0.16,
+     null
+    ]
+   },
+   "the second agent's run": {
+    "outcome": "exposure",
+    "stage": null,
+    "secs": [
+     0.153,
+     null
+    ]
+   }
+  },
+  "at|spec|Gl-A|L01|box": {
+   "run 1": {
+    "outcome": "exposure",
+    "stage": null,
+    "secs": [
+     0.123,
+     null
+    ]
+   },
+   "run 2": {
+    "outcome": "exposure",
+    "stage": null,
+    "secs": [
+     0.443,
+     null
+    ]
+   },
+   "the second agent's run": {
+    "outcome": "exposure",
+    "stage": null,
+    "secs": [
+     0.118,
+     null
+    ]
+   }
+  },
+  "at|spec|Gl-A|L01|state": {
+   "run 1": {
+    "outcome": "exposure",
+    "stage": null,
+    "secs": [
+     0.161,
+     null
+    ]
+   },
+   "run 2": {
+    "outcome": "exposure",
+    "stage": null,
+    "secs": [
+     0.546,
+     null
+    ]
+   },
+   "the second agent's run": {
+    "outcome": "exposure",
+    "stage": null,
+    "secs": [
+     0.166,
+     null
+    ]
+   }
+  },
+  "at|spec|Gl-A|L05|box": {
+   "run 1": {
+    "outcome": "exposure",
+    "stage": null,
+    "secs": [
+     0.113,
+     null
+    ]
+   },
+   "run 2": {
+    "outcome": "exposure",
+    "stage": null,
+    "secs": [
+     0.145,
+     null
+    ]
+   },
+   "the second agent's run": {
+    "outcome": "exposure",
+    "stage": null,
+    "secs": [
+     0.136,
+     null
+    ]
+   }
+  },
+  "at|spec|Gl-A|L05|state": {
+   "run 1": {
+    "outcome": "exposure",
+    "stage": null,
+    "secs": [
+     0.147,
+     null
+    ]
+   },
+   "run 2": {
+    "outcome": "exposure",
+    "stage": null,
+    "secs": [
+     0.146,
+     null
+    ]
+   },
+   "the second agent's run": {
+    "outcome": "exposure",
+    "stage": null,
+    "secs": [
+     0.164,
+     null
+    ]
+   }
+  },
+  "at|spec|Gl-A|N|box": {
+   "run 1": {
+    "outcome": "exposure",
+    "stage": null,
+    "secs": [
+     0.111,
+     null
+    ]
+   },
+   "run 2": {
+    "outcome": "exposure",
+    "stage": null,
+    "secs": [
+     0.114,
+     null
+    ]
+   },
+   "the second agent's run": {
+    "outcome": "exposure",
+    "stage": null,
+    "secs": [
+     0.13,
+     null
+    ]
+   }
+  },
+  "at|spec|Gl-A|N|state": {
+   "run 1": {
+    "outcome": "exposure",
+    "stage": null,
+    "secs": [
+     0.164,
+     null
+    ]
+   },
+   "run 2": {
+    "outcome": "exposure",
+    "stage": null,
+    "secs": [
+     0.152,
+     null
+    ]
+   },
+   "the second agent's run": {
+    "outcome": "exposure",
+    "stage": null,
+    "secs": [
+     0.166,
+     null
+    ]
+   }
+  },
+  "at|spec|Gl-B|E0|box": {
+   "run 1": {
+    "outcome": "no_witness",
+    "stage": null,
+    "secs": [
+     0.23,
+     null
+    ]
+   },
+   "run 2": {
+    "outcome": "no_witness",
+    "stage": null,
+    "secs": [
+     0.319,
+     null
+    ]
+   },
+   "the second agent's run": {
+    "outcome": "no_witness",
+    "stage": null,
+    "secs": [
+     0.233,
+     null
+    ]
+   }
+  },
+  "at|spec|Gl-B|E0|state": {
+   "run 1": {
+    "outcome": "no_witness",
+    "stage": null,
+    "secs": [
+     0.288,
+     null
+    ]
+   },
+   "run 2": {
+    "outcome": "no_witness",
+    "stage": null,
+    "secs": [
+     0.357,
+     null
+    ]
+   },
+   "the second agent's run": {
+    "outcome": "no_witness",
+    "stage": null,
+    "secs": [
+     0.286,
+     null
+    ]
+   }
+  },
+  "at|spec|Gl-B|H0|box": {
+   "run 1": {
+    "outcome": "witness",
+    "stage": null,
+    "secs": [
+     0.238,
+     null
+    ]
+   },
+   "run 2": {
+    "outcome": "witness",
+    "stage": null,
+    "secs": [
+     0.286,
+     null
+    ]
+   },
+   "the second agent's run": {
+    "outcome": "witness",
+    "stage": null,
+    "secs": [
+     0.263,
+     null
+    ]
+   }
+  },
+  "at|spec|Gl-B|H0|state": {
+   "run 1": {
+    "outcome": "witness",
+    "stage": null,
+    "secs": [
+     0.349,
+     null
+    ]
+   },
+   "run 2": {
+    "outcome": "witness",
+    "stage": null,
+    "secs": [
+     0.306,
+     null
+    ]
+   },
+   "the second agent's run": {
+    "outcome": "witness",
+    "stage": null,
+    "secs": [
+     0.331,
+     null
+    ]
+   }
+  },
+  "at|spec|Gl-B|H001|box": {
+   "run 1": {
+    "outcome": "witness",
+    "stage": null,
+    "secs": [
+     0.32,
+     null
+    ]
+   },
+   "run 2": {
+    "outcome": "witness",
+    "stage": null,
+    "secs": [
+     0.451,
+     null
+    ]
+   },
+   "the second agent's run": {
+    "outcome": "witness",
+    "stage": null,
+    "secs": [
+     0.527,
+     null
+    ]
+   }
+  },
+  "at|spec|Gl-B|H001|state": {
+   "run 1": {
+    "outcome": "witness",
+    "stage": null,
+    "secs": [
+     0.313,
+     null
+    ]
+   },
+   "run 2": {
+    "outcome": "witness",
+    "stage": null,
+    "secs": [
+     0.32,
+     null
+    ]
+   },
+   "the second agent's run": {
+    "outcome": "witness",
+    "stage": null,
+    "secs": [
+     0.282,
+     null
+    ]
+   }
+  },
+  "at|spec|Gl-B|H01|box": {
+   "run 1": {
+    "outcome": "witness",
+    "stage": null,
+    "secs": [
+     0.319,
+     null
+    ]
+   },
+   "run 2": {
+    "outcome": "witness",
+    "stage": null,
+    "secs": [
+     0.254,
+     null
+    ]
+   },
+   "the second agent's run": {
+    "outcome": "witness",
+    "stage": null,
+    "secs": [
+     0.253,
+     null
+    ]
+   }
+  },
+  "at|spec|Gl-B|H01|state": {
+   "run 1": {
+    "outcome": "witness",
+    "stage": null,
+    "secs": [
+     0.305,
+     null
+    ]
+   },
+   "run 2": {
+    "outcome": "witness",
+    "stage": null,
+    "secs": [
+     0.61,
+     null
+    ]
+   },
+   "the second agent's run": {
+    "outcome": "witness",
+    "stage": null,
+    "secs": [
+     0.277,
+     null
+    ]
+   }
+  },
+  "at|spec|Gl-B|H05|box": {
+   "run 1": {
+    "outcome": "witness",
+    "stage": null,
+    "secs": [
+     0.263,
+     null
+    ]
+   },
+   "run 2": {
+    "outcome": "witness",
+    "stage": null,
+    "secs": [
+     0.564,
+     null
+    ]
+   },
+   "the second agent's run": {
+    "outcome": "witness",
+    "stage": null,
+    "secs": [
+     0.255,
+     null
+    ]
+   }
+  },
+  "at|spec|Gl-B|H05|state": {
+   "run 1": {
+    "outcome": "witness",
+    "stage": null,
+    "secs": [
+     0.314,
+     null
+    ]
+   },
+   "run 2": {
+    "outcome": "witness",
+    "stage": null,
+    "secs": [
+     0.302,
+     null
+    ]
+   },
+   "the second agent's run": {
+    "outcome": "witness",
+    "stage": null,
+    "secs": [
+     0.29,
+     null
+    ]
+   }
+  },
+  "at|spec|Gl-B|L0|box": {
+   "run 1": {
+    "outcome": "witness",
+    "stage": null,
+    "secs": [
+     0.47,
+     null
+    ]
+   },
+   "run 2": {
+    "outcome": "witness",
+    "stage": null,
+    "secs": [
+     0.359,
+     null
+    ]
+   },
+   "the second agent's run": {
+    "outcome": "witness",
+    "stage": null,
+    "secs": [
+     0.565,
+     null
+    ]
+   }
+  },
+  "at|spec|Gl-B|L0|state": {
+   "run 1": {
+    "outcome": "witness",
+    "stage": null,
+    "secs": [
+     0.312,
+     null
+    ]
+   },
+   "run 2": {
+    "outcome": "witness",
+    "stage": null,
+    "secs": [
+     0.437,
+     null
+    ]
+   },
+   "the second agent's run": {
+    "outcome": "witness",
+    "stage": null,
+    "secs": [
+     0.326,
+     null
+    ]
+   }
+  },
+  "at|spec|Gl-B|L001|box": {
+   "run 1": {
+    "outcome": "witness",
+    "stage": null,
+    "secs": [
+     0.274,
+     null
+    ]
+   },
+   "run 2": {
+    "outcome": "witness",
+    "stage": null,
+    "secs": [
+     0.364,
+     null
+    ]
+   },
+   "the second agent's run": {
+    "outcome": "witness",
+    "stage": null,
+    "secs": [
+     0.27,
+     null
+    ]
+   }
+  },
+  "at|spec|Gl-B|L001|state": {
+   "run 1": {
+    "outcome": "witness",
+    "stage": null,
+    "secs": [
+     0.308,
+     null
+    ]
+   },
+   "run 2": {
+    "outcome": "witness",
+    "stage": null,
+    "secs": [
+     0.343,
+     null
+    ]
+   },
+   "the second agent's run": {
+    "outcome": "witness",
+    "stage": null,
+    "secs": [
+     0.321,
+     null
+    ]
+   }
+  },
+  "at|spec|Gl-B|L01|box": {
+   "run 1": {
+    "outcome": "witness",
+    "stage": null,
+    "secs": [
+     0.26,
+     null
+    ]
+   },
+   "run 2": {
+    "outcome": "witness",
+    "stage": null,
+    "secs": [
+     0.264,
+     null
+    ]
+   },
+   "the second agent's run": {
+    "outcome": "witness",
+    "stage": null,
+    "secs": [
+     0.243,
+     null
+    ]
+   }
+  },
+  "at|spec|Gl-B|L01|state": {
+   "run 1": {
+    "outcome": "witness",
+    "stage": null,
+    "secs": [
+     0.598,
+     null
+    ]
+   },
+   "run 2": {
+    "outcome": "witness",
+    "stage": null,
+    "secs": [
+     0.337,
+     null
+    ]
+   },
+   "the second agent's run": {
+    "outcome": "witness",
+    "stage": null,
+    "secs": [
+     0.564,
+     null
+    ]
+   }
+  },
+  "at|spec|Gl-B|L05|box": {
+   "run 1": {
+    "outcome": "witness",
+    "stage": null,
+    "secs": [
+     0.236,
+     null
+    ]
+   },
+   "run 2": {
+    "outcome": "witness",
+    "stage": null,
+    "secs": [
+     0.335,
+     null
+    ]
+   },
+   "the second agent's run": {
+    "outcome": "witness",
+    "stage": null,
+    "secs": [
+     0.291,
+     null
+    ]
+   }
+  },
+  "at|spec|Gl-B|L05|state": {
+   "run 1": {
+    "outcome": "witness",
+    "stage": null,
+    "secs": [
+     0.322,
+     null
+    ]
+   },
+   "run 2": {
+    "outcome": "witness",
+    "stage": null,
+    "secs": [
+     0.32,
+     null
+    ]
+   },
+   "the second agent's run": {
+    "outcome": "witness",
+    "stage": null,
+    "secs": [
+     0.333,
+     null
+    ]
+   }
+  },
+  "at|spec|Gl-B|N|box": {
+   "run 1": {
+    "outcome": "no_witness",
+    "stage": null,
+    "secs": [
+     0.229,
+     null
+    ]
+   },
+   "run 2": {
+    "outcome": "no_witness",
+    "stage": null,
+    "secs": [
+     0.21,
+     null
+    ]
+   },
+   "the second agent's run": {
+    "outcome": "no_witness",
+    "stage": null,
+    "secs": [
+     0.232,
+     null
+    ]
+   }
+  },
+  "at|spec|Gl-B|N|state": {
+   "run 1": {
+    "outcome": "no_witness",
+    "stage": null,
+    "secs": [
+     0.291,
+     null
+    ]
+   },
+   "run 2": {
+    "outcome": "no_witness",
+    "stage": null,
+    "secs": [
+     0.261,
+     null
+    ]
+   },
+   "the second agent's run": {
+    "outcome": "no_witness",
+    "stage": null,
+    "secs": [
+     0.607,
+     null
+    ]
+   }
+  },
+  "at|spec|Gm-A|E0|box": {
+   "run 1": {
+    "outcome": "no_witness",
+    "stage": null,
+    "secs": [
+     0.954,
+     null
+    ]
+   },
+   "run 2": {
+    "outcome": "no_witness",
+    "stage": null,
+    "secs": [
+     0.935,
+     null
+    ]
+   },
+   "the second agent's run": {
+    "outcome": "no_witness",
+    "stage": null,
+    "secs": [
+     0.886,
+     null
+    ]
+   }
+  },
+  "at|spec|Gm-A|E0|state": {
+   "run 1": {
+    "outcome": "no_witness",
+    "stage": null,
+    "secs": [
+     1.049,
+     null
+    ]
+   },
+   "run 2": {
+    "outcome": "no_witness",
+    "stage": null,
+    "secs": [
+     1.111,
+     null
+    ]
+   },
+   "the second agent's run": {
+    "outcome": "no_witness",
+    "stage": null,
+    "secs": [
+     0.978,
+     null
+    ]
+   }
+  },
+  "at|spec|Gm-A|H0|box": {
+   "run 1": {
+    "outcome": "no_witness",
+    "stage": null,
+    "secs": [
+     1.92,
+     null
+    ]
+   },
+   "run 2": {
+    "outcome": "no_witness",
+    "stage": null,
+    "secs": [
+     2.387,
+     null
+    ]
+   },
+   "the second agent's run": {
+    "outcome": "no_witness",
+    "stage": null,
+    "secs": [
+     2.121,
+     null
+    ]
+   }
+  },
+  "at|spec|Gm-A|H0|state": {
+   "run 1": {
+    "outcome": "no_witness",
+    "stage": null,
+    "secs": [
+     2.498,
+     null
+    ]
+   },
+   "run 2": {
+    "outcome": "no_witness",
+    "stage": null,
+    "secs": [
+     2.11,
+     null
+    ]
+   },
+   "the second agent's run": {
+    "outcome": "no_witness",
+    "stage": null,
+    "secs": [
+     2.461,
+     null
+    ]
+   }
+  },
+  "at|spec|Gm-A|H001|box": {
+   "run 1": {
+    "outcome": "no_witness",
+    "stage": null,
+    "secs": [
+     1.924,
+     null
+    ]
+   },
+   "run 2": {
+    "outcome": "no_witness",
+    "stage": null,
+    "secs": [
+     2.1,
+     null
+    ]
+   },
+   "the second agent's run": {
+    "outcome": "no_witness",
+    "stage": null,
+    "secs": [
+     2.052,
+     null
+    ]
+   }
+  },
+  "at|spec|Gm-A|H001|state": {
+   "run 1": {
+    "outcome": "no_witness",
+    "stage": null,
+    "secs": [
+     2.071,
+     null
+    ]
+   },
+   "run 2": {
+    "outcome": "no_witness",
+    "stage": null,
+    "secs": [
+     2.164,
+     null
+    ]
+   },
+   "the second agent's run": {
+    "outcome": "no_witness",
+    "stage": null,
+    "secs": [
+     1.976,
+     null
+    ]
+   }
+  },
+  "at|spec|Gm-A|H01|box": {
+   "run 1": {
+    "outcome": "no_witness",
+    "stage": null,
+    "secs": [
+     1.919,
+     null
+    ]
+   },
+   "run 2": {
+    "outcome": "no_witness",
+    "stage": null,
+    "secs": [
+     2.005,
+     null
+    ]
+   },
+   "the second agent's run": {
+    "outcome": "no_witness",
+    "stage": null,
+    "secs": [
+     1.919,
+     null
+    ]
+   }
+  },
+  "at|spec|Gm-A|H01|state": {
+   "run 1": {
+    "outcome": "no_witness",
+    "stage": null,
+    "secs": [
+     2.148,
+     null
+    ]
+   },
+   "run 2": {
+    "outcome": "no_witness",
+    "stage": null,
+    "secs": [
+     2.107,
+     null
+    ]
+   },
+   "the second agent's run": {
+    "outcome": "no_witness",
+    "stage": null,
+    "secs": [
+     2.002,
+     null
+    ]
+   }
+  },
+  "at|spec|Gm-A|H05|box": {
+   "run 1": {
+    "outcome": "no_witness",
+    "stage": null,
+    "secs": [
+     1.977,
+     null
+    ]
+   },
+   "run 2": {
+    "outcome": "no_witness",
+    "stage": null,
+    "secs": [
+     2.04,
+     null
+    ]
+   },
+   "the second agent's run": {
+    "outcome": "no_witness",
+    "stage": null,
+    "secs": [
+     1.809,
+     null
+    ]
+   }
+  },
+  "at|spec|Gm-A|H05|state": {
+   "run 1": {
+    "outcome": "no_witness",
+    "stage": null,
+    "secs": [
+     2.46,
+     null
+    ]
+   },
+   "run 2": {
+    "outcome": "no_witness",
+    "stage": null,
+    "secs": [
+     2.146,
+     null
+    ]
+   },
+   "the second agent's run": {
+    "outcome": "no_witness",
+    "stage": null,
+    "secs": [
+     2.105,
+     null
+    ]
+   }
+  },
+  "at|spec|Gm-A|L0|box": {
+   "run 1": {
+    "outcome": "no_witness",
+    "stage": null,
+    "secs": [
+     0.62,
+     null
+    ]
+   },
+   "run 2": {
+    "outcome": "no_witness",
+    "stage": null,
+    "secs": [
+     0.707,
+     null
+    ]
+   },
+   "the second agent's run": {
+    "outcome": "no_witness",
+    "stage": null,
+    "secs": [
+     0.675,
+     null
+    ]
+   }
+  },
+  "at|spec|Gm-A|L0|state": {
+   "run 1": {
+    "outcome": "no_witness",
+    "stage": null,
+    "secs": [
+     0.79,
+     null
+    ]
+   },
+   "run 2": {
+    "outcome": "no_witness",
+    "stage": null,
+    "secs": [
+     0.981,
+     null
+    ]
+   },
+   "the second agent's run": {
+    "outcome": "no_witness",
+    "stage": null,
+    "secs": [
+     0.773,
+     null
+    ]
+   }
+  },
+  "at|spec|Gm-A|L001|box": {
+   "run 1": {
+    "outcome": "no_witness",
+    "stage": null,
+    "secs": [
+     0.667,
+     null
+    ]
+   },
+   "run 2": {
+    "outcome": "no_witness",
+    "stage": null,
+    "secs": [
+     0.92,
+     null
+    ]
+   },
+   "the second agent's run": {
+    "outcome": "no_witness",
+    "stage": null,
+    "secs": [
+     0.657,
+     null
+    ]
+   }
+  },
+  "at|spec|Gm-A|L001|state": {
+   "run 1": {
+    "outcome": "no_witness",
+    "stage": null,
+    "secs": [
+     0.968,
+     null
+    ]
+   },
+   "run 2": {
+    "outcome": "no_witness",
+    "stage": null,
+    "secs": [
+     0.876,
+     null
+    ]
+   },
+   "the second agent's run": {
+    "outcome": "no_witness",
+    "stage": null,
+    "secs": [
+     0.944,
+     null
+    ]
+   }
+  },
+  "at|spec|Gm-A|L01|box": {
+   "run 1": {
+    "outcome": "no_witness",
+    "stage": null,
+    "secs": [
+     0.671,
+     null
+    ]
+   },
+   "run 2": {
+    "outcome": "no_witness",
+    "stage": null,
+    "secs": [
+     0.843,
+     null
+    ]
+   },
+   "the second agent's run": {
+    "outcome": "no_witness",
+    "stage": null,
+    "secs": [
+     0.661,
+     null
+    ]
+   }
+  },
+  "at|spec|Gm-A|L01|state": {
+   "run 1": {
+    "outcome": "no_witness",
+    "stage": null,
+    "secs": [
+     0.741,
+     null
+    ]
+   },
+   "run 2": {
+    "outcome": "no_witness",
+    "stage": null,
+    "secs": [
+     0.772,
+     null
+    ]
+   },
+   "the second agent's run": {
+    "outcome": "no_witness",
+    "stage": null,
+    "secs": [
+     0.75,
+     null
+    ]
+   }
+  },
+  "at|spec|Gm-A|L05|box": {
+   "run 1": {
+    "outcome": "no_witness",
+    "stage": null,
+    "secs": [
+     0.928,
+     null
+    ]
+   },
+   "run 2": {
+    "outcome": "no_witness",
+    "stage": null,
+    "secs": [
+     0.71,
+     null
+    ]
+   },
+   "the second agent's run": {
+    "outcome": "no_witness",
+    "stage": null,
+    "secs": [
+     0.968,
+     null
+    ]
+   }
+  },
+  "at|spec|Gm-A|L05|state": {
+   "run 1": {
+    "outcome": "no_witness",
+    "stage": null,
+    "secs": [
+     0.715,
+     null
+    ]
+   },
+   "run 2": {
+    "outcome": "no_witness",
+    "stage": null,
+    "secs": [
+     0.767,
+     null
+    ]
+   },
+   "the second agent's run": {
+    "outcome": "no_witness",
+    "stage": null,
+    "secs": [
+     0.781,
+     null
+    ]
+   }
+  },
+  "at|spec|Gm-A|N|box": {
+   "run 1": {
+    "outcome": "no_witness",
+    "stage": null,
+    "secs": [
+     0.693,
+     null
+    ]
+   },
+   "run 2": {
+    "outcome": "no_witness",
+    "stage": null,
+    "secs": [
+     0.61,
+     null
+    ]
+   },
+   "the second agent's run": {
+    "outcome": "no_witness",
+    "stage": null,
+    "secs": [
+     0.697,
+     null
+    ]
+   }
+  },
+  "at|spec|Gm-A|N|state": {
+   "run 1": {
+    "outcome": "no_witness",
+    "stage": null,
+    "secs": [
+     0.701,
+     null
+    ]
+   },
+   "run 2": {
+    "outcome": "no_witness",
+    "stage": null,
+    "secs": [
+     0.75,
+     null
+    ]
+   },
+   "the second agent's run": {
+    "outcome": "no_witness",
+    "stage": null,
+    "secs": [
+     0.715,
+     null
+    ]
+   }
+  },
+  "at|x010|Gl-X|E0|state": {
+   "run 1": {
+    "outcome": "no_witness",
+    "stage": null,
+    "secs": [
+     0.293,
+     null
+    ]
+   },
+   "run 2": {
+    "outcome": "no_witness",
+    "stage": null,
+    "secs": [
+     0.633,
+     null
+    ]
+   },
+   "the second agent's run": {
+    "outcome": "no_witness",
+    "stage": null,
+    "secs": [
+     0.289,
+     null
+    ]
+   }
+  },
+  "at|x010|Gl-X|H0|state": {
+   "run 1": {
+    "outcome": "witness",
+    "stage": null,
+    "secs": [
+     0.352,
+     null
+    ]
+   },
+   "run 2": {
+    "outcome": "witness",
+    "stage": null,
+    "secs": [
+     0.35,
+     null
+    ]
+   },
+   "the second agent's run": {
+    "outcome": "witness",
+    "stage": null,
+    "secs": [
+     0.352,
+     null
+    ]
+   }
+  },
+  "at|x010|Gl-X|H001|state": {
+   "run 1": {
+    "outcome": "witness",
+    "stage": null,
+    "secs": [
+     0.329,
+     null
+    ]
+   },
+   "run 2": {
+    "outcome": "witness",
+    "stage": null,
+    "secs": [
+     0.346,
+     null
+    ]
+   },
+   "the second agent's run": {
+    "outcome": "witness",
+    "stage": null,
+    "secs": [
+     0.338,
+     null
+    ]
+   }
+  },
+  "at|x010|Gl-X|H01|state": {
+   "run 1": {
+    "outcome": "witness",
+    "stage": null,
+    "secs": [
+     0.327,
+     null
+    ]
+   },
+   "run 2": {
+    "outcome": "witness",
+    "stage": null,
+    "secs": [
+     0.629,
+     null
+    ]
+   },
+   "the second agent's run": {
+    "outcome": "witness",
+    "stage": null,
+    "secs": [
+     0.343,
+     null
+    ]
+   }
+  },
+  "at|x010|Gl-X|H05|state": {
+   "run 1": {
+    "outcome": "witness",
+    "stage": null,
+    "secs": [
+     0.314,
+     null
+    ]
+   },
+   "run 2": {
+    "outcome": "witness",
+    "stage": null,
+    "secs": [
+     0.353,
+     null
+    ]
+   },
+   "the second agent's run": {
+    "outcome": "witness",
+    "stage": null,
+    "secs": [
+     0.341,
+     null
+    ]
+   }
+  },
+  "at|x010|Gl-X|L0|state": {
+   "run 1": {
+    "outcome": "witness",
+    "stage": null,
+    "secs": [
+     0.379,
+     null
+    ]
+   },
+   "run 2": {
+    "outcome": "witness",
+    "stage": null,
+    "secs": [
+     0.371,
+     null
+    ]
+   },
+   "the second agent's run": {
+    "outcome": "witness",
+    "stage": null,
+    "secs": [
+     0.627,
+     null
+    ]
+   }
+  },
+  "at|x010|Gl-X|L001|state": {
+   "run 1": {
+    "outcome": "witness",
+    "stage": null,
+    "secs": [
+     0.348,
+     null
+    ]
+   },
+   "run 2": {
+    "outcome": "witness",
+    "stage": null,
+    "secs": [
+     0.351,
+     null
+    ]
+   },
+   "the second agent's run": {
+    "outcome": "witness",
+    "stage": null,
+    "secs": [
+     0.366,
+     null
+    ]
+   }
+  },
+  "at|x010|Gl-X|L01|state": {
+   "run 1": {
+    "outcome": "witness",
+    "stage": null,
+    "secs": [
+     0.358,
+     null
+    ]
+   },
+   "run 2": {
+    "outcome": "witness",
+    "stage": null,
+    "secs": [
+     0.363,
+     null
+    ]
+   },
+   "the second agent's run": {
+    "outcome": "witness",
+    "stage": null,
+    "secs": [
+     0.365,
+     null
+    ]
+   }
+  },
+  "at|x010|Gl-X|L05|state": {
+   "run 1": {
+    "outcome": "witness",
+    "stage": null,
+    "secs": [
+     0.339,
+     null
+    ]
+   },
+   "run 2": {
+    "outcome": "witness",
+    "stage": null,
+    "secs": [
+     0.352,
+     null
+    ]
+   },
+   "the second agent's run": {
+    "outcome": "witness",
+    "stage": null,
+    "secs": [
+     0.344,
+     null
+    ]
+   }
+  },
+  "at|x010|Gl-X|N|state": {
+   "run 1": {
+    "outcome": "no_witness",
+    "stage": null,
+    "secs": [
+     0.59,
+     null
+    ]
+   },
+   "run 2": {
+    "outcome": "no_witness",
+    "stage": null,
+    "secs": [
+     0.292,
+     null
+    ]
+   },
+   "the second agent's run": {
+    "outcome": "no_witness",
+    "stage": null,
+    "secs": [
+     0.568,
+     null
+    ]
+   }
+  },
+  "at|x010|Gm4-B|E0|state": {
+   "run 1": {
+    "outcome": "no_witness",
+    "stage": null,
+    "secs": [
+     1.157,
+     null
+    ]
+   },
+   "run 2": {
+    "outcome": "no_witness",
+    "stage": null,
+    "secs": [
+     0.821,
+     null
+    ]
+   },
+   "the second agent's run": {
+    "outcome": "no_witness",
+    "stage": null,
+    "secs": [
+     1.054,
+     null
+    ]
+   }
+  },
+  "at|x010|Gm4-B|H0|state": {
+   "run 1": {
+    "outcome": "no_witness",
+    "stage": null,
+    "secs": [
+     2.063,
+     null
+    ]
+   },
+   "run 2": {
+    "outcome": "no_witness",
+    "stage": null,
+    "secs": [
+     2.208,
+     null
+    ]
+   },
+   "the second agent's run": {
+    "outcome": "no_witness",
+    "stage": null,
+    "secs": [
+     2.076,
+     null
+    ]
+   }
+  },
+  "at|x010|Gm4-B|H001|state": {
+   "run 1": {
+    "outcome": "no_witness",
+    "stage": null,
+    "secs": [
+     2.088,
+     null
+    ]
+   },
+   "run 2": {
+    "outcome": "no_witness",
+    "stage": null,
+    "secs": [
+     2.536,
+     null
+    ]
+   },
+   "the second agent's run": {
+    "outcome": "no_witness",
+    "stage": null,
+    "secs": [
+     2.097,
+     null
+    ]
+   }
+  },
+  "at|x010|Gm4-B|H01|state": {
+   "run 1": {
+    "outcome": "no_witness",
+    "stage": null,
+    "secs": [
+     2.012,
+     null
+    ]
+   },
+   "run 2": {
+    "outcome": "no_witness",
+    "stage": null,
+    "secs": [
+     2.07,
+     null
+    ]
+   },
+   "the second agent's run": {
+    "outcome": "no_witness",
+    "stage": null,
+    "secs": [
+     2.079,
+     null
+    ]
+   }
+  },
+  "at|x010|Gm4-B|H05|state": {
+   "run 1": {
+    "outcome": "no_witness",
+    "stage": null,
+    "secs": [
+     2.288,
+     null
+    ]
+   },
+   "run 2": {
+    "outcome": "no_witness",
+    "stage": null,
+    "secs": [
+     2.135,
+     null
+    ]
+   },
+   "the second agent's run": {
+    "outcome": "no_witness",
+    "stage": null,
+    "secs": [
+     2.438,
+     null
+    ]
+   }
+  },
+  "at|x010|Gm4-B|L0|state": {
+   "run 1": {
+    "outcome": "no_witness",
+    "stage": null,
+    "secs": [
+     0.81,
+     null
+    ]
+   },
+   "run 2": {
+    "outcome": "no_witness",
+    "stage": null,
+    "secs": [
+     0.835,
+     null
+    ]
+   },
+   "the second agent's run": {
+    "outcome": "no_witness",
+    "stage": null,
+    "secs": [
+     0.781,
+     null
+    ]
+   }
+  },
+  "at|x010|Gm4-B|L001|state": {
+   "run 1": {
+    "outcome": "no_witness",
+    "stage": null,
+    "secs": [
+     0.799,
+     null
+    ]
+   },
+   "run 2": {
+    "outcome": "no_witness",
+    "stage": null,
+    "secs": [
+     1.152,
+     null
+    ]
+   },
+   "the second agent's run": {
+    "outcome": "no_witness",
+    "stage": null,
+    "secs": [
+     0.752,
+     null
+    ]
+   }
+  },
+  "at|x010|Gm4-B|L01|state": {
+   "run 1": {
+    "outcome": "no_witness",
+    "stage": null,
+    "secs": [
+     0.786,
+     null
+    ]
+   },
+   "run 2": {
+    "outcome": "no_witness",
+    "stage": null,
+    "secs": [
+     0.758,
+     null
+    ]
+   },
+   "the second agent's run": {
+    "outcome": "no_witness",
+    "stage": null,
+    "secs": [
+     0.822,
+     null
+    ]
+   }
+  },
+  "at|x010|Gm4-B|L05|state": {
+   "run 1": {
+    "outcome": "no_witness",
+    "stage": null,
+    "secs": [
+     1.046,
+     null
+    ]
+   },
+   "run 2": {
+    "outcome": "no_witness",
+    "stage": null,
+    "secs": [
+     0.756,
+     null
+    ]
+   },
+   "the second agent's run": {
+    "outcome": "no_witness",
+    "stage": null,
+    "secs": [
+     1.039,
+     null
+    ]
+   }
+  },
+  "at|x010|Gm4-B|N|state": {
+   "run 1": {
+    "outcome": "no_witness",
+    "stage": null,
+    "secs": [
+     0.774,
+     null
+    ]
+   },
+   "run 2": {
+    "outcome": "no_witness",
+    "stage": null,
+    "secs": [
+     1.093,
+     null
+    ]
+   },
+   "the second agent's run": {
+    "outcome": "no_witness",
+    "stage": null,
+    "secs": [
+     0.721,
+     null
+    ]
+   }
+  },
+  "control|E0|Gm": {
+   "run 1": {
+    "outcome": "NC",
+    "stage": null,
+    "secs": [
+     0.524,
+     null
+    ]
+   },
+   "run 2": {
+    "outcome": "NC",
+    "stage": null,
+    "secs": [
+     0.511,
+     null
+    ]
+   },
+   "the second agent's run": {
+    "outcome": "NC",
+    "stage": null,
+    "secs": [
+     0.535,
+     null
+    ]
+   }
+  },
+  "control|E0|Gl": {
+   "run 1": {
+    "outcome": "F1@id",
+    "stage": null,
+    "secs": [
+     0.198,
+     null
+    ]
+   },
+   "run 2": {
+    "outcome": "F1@id",
+    "stage": null,
+    "secs": [
+     0.246,
+     null
+    ]
+   },
+   "the second agent's run": {
+    "outcome": "F1@id",
+    "stage": null,
+    "secs": [
+     0.2,
+     null
+    ]
+   }
+  },
+  "control|E0|Gh": {
+   "run 1": {
+    "outcome": "F1@id",
+    "stage": null,
+    "secs": [
+     0.836,
+     null
+    ]
+   },
+   "run 2": {
+    "outcome": "F1@id",
+    "stage": null,
+    "secs": [
+     0.867,
+     null
+    ]
+   },
+   "the second agent's run": {
+    "outcome": "F1@id",
+    "stage": null,
+    "secs": [
+     0.818,
+     null
+    ]
+   }
+  },
+  "control|L0|Gm": {
+   "run 1": {
+    "outcome": "NC",
+    "stage": null,
+    "secs": [
+     0.567,
+     null
+    ]
+   },
+   "run 2": {
+    "outcome": "NC",
+    "stage": null,
+    "secs": [
+     0.566,
+     null
+    ]
+   },
+   "the second agent's run": {
+    "outcome": "NC",
+    "stage": null,
+    "secs": [
+     0.553,
+     null
+    ]
+   }
+  },
+  "control|L0|Gl": {
+   "run 1": {
+    "outcome": "F1@id",
+    "stage": null,
+    "secs": [
+     0.25,
+     null
+    ]
+   },
+   "run 2": {
+    "outcome": "F1@id",
+    "stage": null,
+    "secs": [
+     0.224,
+     null
+    ]
+   },
+   "the second agent's run": {
+    "outcome": "F1@id",
+    "stage": null,
+    "secs": [
+     0.218,
+     null
+    ]
+   }
+  },
+  "control|L0|Gh": {
+   "run 1": {
+    "outcome": "F1@id",
+    "stage": null,
+    "secs": [
+     0.838,
+     null
+    ]
+   },
+   "run 2": {
+    "outcome": "F1@id",
+    "stage": null,
+    "secs": [
+     0.698,
+     null
+    ]
+   },
+   "the second agent's run": {
+    "outcome": "F1@id",
+    "stage": null,
+    "secs": [
+     0.706,
+     null
+    ]
+   }
+  },
+  "control|L001|Gm": {
+   "run 1": {
+    "outcome": "NC",
+    "stage": null,
+    "secs": [
+     0.858,
+     null
+    ]
+   },
+   "run 2": {
+    "outcome": "NC",
+    "stage": null,
+    "secs": [
+     0.577,
+     null
+    ]
+   },
+   "the second agent's run": {
+    "outcome": "NC",
+    "stage": null,
+    "secs": [
+     0.5,
+     null
+    ]
+   }
+  },
+  "control|L001|Gl": {
+   "run 1": {
+    "outcome": "F1@id",
+    "stage": null,
+    "secs": [
+     0.23,
+     null
+    ]
+   },
+   "run 2": {
+    "outcome": "F1@id",
+    "stage": null,
+    "secs": [
+     0.234,
+     null
+    ]
+   },
+   "the second agent's run": {
+    "outcome": "F1@id",
+    "stage": null,
+    "secs": [
+     0.224,
+     null
+    ]
+   }
+  },
+  "control|L001|Gh": {
+   "run 1": {
+    "outcome": "F1@id",
+    "stage": null,
+    "secs": [
+     0.52,
+     null
+    ]
+   },
+   "run 2": {
+    "outcome": "F1@id",
+    "stage": null,
+    "secs": [
+     0.528,
+     null
+    ]
+   },
+   "the second agent's run": {
+    "outcome": "F1@id",
+    "stage": null,
+    "secs": [
+     0.516,
+     null
+    ]
+   }
+  },
+  "control|L01|Gm": {
+   "run 1": {
+    "outcome": "NC",
+    "stage": null,
+    "secs": [
+     0.637,
+     null
+    ]
+   },
+   "run 2": {
+    "outcome": "NC",
+    "stage": null,
+    "secs": [
+     0.821,
+     null
+    ]
+   },
+   "the second agent's run": {
+    "outcome": "NC",
+    "stage": null,
+    "secs": [
+     0.856,
+     null
+    ]
+   }
+  },
+  "control|L01|Gl": {
+   "run 1": {
+    "outcome": "F1@id",
+    "stage": null,
+    "secs": [
+     0.25,
+     null
+    ]
+   },
+   "run 2": {
+    "outcome": "F1@id",
+    "stage": null,
+    "secs": [
+     0.219,
+     null
+    ]
+   },
+   "the second agent's run": {
+    "outcome": "F1@id",
+    "stage": null,
+    "secs": [
+     0.223,
+     null
+    ]
+   }
+  },
+  "control|L01|Gh": {
+   "run 1": {
+    "outcome": "F1@id",
+    "stage": null,
+    "secs": [
+     0.521,
+     null
+    ]
+   },
+   "run 2": {
+    "outcome": "F1@id",
+    "stage": null,
+    "secs": [
+     0.52,
+     null
+    ]
+   },
+   "the second agent's run": {
+    "outcome": "F1@id",
+    "stage": null,
+    "secs": [
+     0.617,
+     null
+    ]
+   }
+  },
+  "control|L05|Gm": {
+   "run 1": {
+    "outcome": "NC",
+    "stage": null,
+    "secs": [
+     0.518,
+     null
+    ]
+   },
+   "run 2": {
+    "outcome": "NC",
+    "stage": null,
+    "secs": [
+     0.504,
+     null
+    ]
+   },
+   "the second agent's run": {
+    "outcome": "NC",
+    "stage": null,
+    "secs": [
+     0.523,
+     null
+    ]
+   }
+  },
+  "control|L05|Gl": {
+   "run 1": {
+    "outcome": "F1@id",
+    "stage": null,
+    "secs": [
+     0.541,
+     null
+    ]
+   },
+   "run 2": {
+    "outcome": "F1@id",
+    "stage": null,
+    "secs": [
+     0.566,
+     null
+    ]
+   },
+   "the second agent's run": {
+    "outcome": "F1@id",
+    "stage": null,
+    "secs": [
+     0.551,
+     null
+    ]
+   }
+  },
+  "control|L05|Gh": {
+   "run 1": {
+    "outcome": "F1@id",
+    "stage": null,
+    "secs": [
+     0.49,
+     null
+    ]
+   },
+   "run 2": {
+    "outcome": "F1@id",
+    "stage": null,
+    "secs": [
+     0.539,
+     null
+    ]
+   },
+   "the second agent's run": {
+    "outcome": "F1@id",
+    "stage": null,
+    "secs": [
+     0.516,
+     null
+    ]
+   }
+  },
+  "control|H0|Gm": {
+   "run 1": {
+    "outcome": "certified",
+    "stage": null,
+    "secs": [
+     0.661,
+     null
+    ]
+   },
+   "run 2": {
+    "outcome": "certified",
+    "stage": null,
+    "secs": [
+     0.668,
+     null
+    ]
+   },
+   "the second agent's run": {
+    "outcome": "certified",
+    "stage": null,
+    "secs": [
+     0.823,
+     null
+    ]
+   }
+  },
+  "control|H0|Gl": {
+   "run 1": {
+    "outcome": "F1@id",
+    "stage": null,
+    "secs": [
+     0.395,
+     null
+    ]
+   },
+   "run 2": {
+    "outcome": "F1@id",
+    "stage": null,
+    "secs": [
+     0.449,
+     null
+    ]
+   },
+   "the second agent's run": {
+    "outcome": "F1@id",
+    "stage": null,
+    "secs": [
+     0.393,
+     null
+    ]
+   }
+  },
+  "control|H0|Gh": {
+   "run 1": {
+    "outcome": "F1@id",
+    "stage": null,
+    "secs": [
+     20.967,
+     0.934
+    ]
+   },
+   "run 2": {
+    "outcome": "F1@id",
+    "stage": null,
+    "secs": [
+     6.558,
+     null
+    ]
+   },
+   "the second agent's run": {
+    "outcome": "F1@id",
+    "stage": null,
+    "secs": [
+     7.888,
+     null
+    ]
+   }
+  },
+  "control|H001|Gm": {
+   "run 1": {
+    "outcome": "certified",
+    "stage": null,
+    "secs": [
+     1.339,
+     null
+    ]
+   },
+   "run 2": {
+    "outcome": "certified",
+    "stage": null,
+    "secs": [
+     0.853,
+     null
+    ]
+   },
+   "the second agent's run": {
+    "outcome": "certified",
+    "stage": null,
+    "secs": [
+     0.708,
+     null
+    ]
+   }
+  },
+  "control|H001|Gl": {
+   "run 1": {
+    "outcome": "F1@id",
+    "stage": null,
+    "secs": [
+     0.599,
+     null
+    ]
+   },
+   "run 2": {
+    "outcome": "F1@id",
+    "stage": null,
+    "secs": [
+     0.287,
+     null
+    ]
+   },
+   "the second agent's run": {
+    "outcome": "F1@id",
+    "stage": null,
+    "secs": [
+     0.282,
+     null
+    ]
+   }
+  },
+  "control|H001|Gh": {
+   "run 1": {
+    "outcome": "F1@id",
+    "stage": null,
+    "secs": [
+     1.097,
+     null
+    ]
+   },
+   "run 2": {
+    "outcome": "timeout",
+    "stage": "nc_semantic_recheck",
+    "secs": [
+     20.662,
+     28.024
+    ]
+   },
+   "the second agent's run": {
+    "outcome": "F1@id",
+    "stage": null,
+    "secs": [
+     20.889,
+     5.395
+    ]
+   }
+  },
+  "control|H01|Gm": {
+   "run 1": {
+    "outcome": "certified",
+    "stage": null,
+    "secs": [
+     0.689,
+     null
+    ]
+   },
+   "run 2": {
+    "outcome": "certified",
+    "stage": null,
+    "secs": [
+     0.773,
+     null
+    ]
+   },
+   "the second agent's run": {
+    "outcome": "certified",
+    "stage": null,
+    "secs": [
+     5.39,
+     null
+    ]
+   }
+  },
+  "control|H01|Gl": {
+   "run 1": {
+    "outcome": "F1@id",
+    "stage": null,
+    "secs": [
+     0.471,
+     null
+    ]
+   },
+   "run 2": {
+    "outcome": "F1@id",
+    "stage": null,
+    "secs": [
+     0.321,
+     null
+    ]
+   },
+   "the second agent's run": {
+    "outcome": "F1@id",
+    "stage": null,
+    "secs": [
+     0.451,
+     null
+    ]
+   }
+  },
+  "control|H01|Gh": {
+   "run 1": {
+    "outcome": "timeout",
+    "stage": "nc_semantic_recheck",
+    "secs": [
+     20.623,
+     24.113
+    ]
+   },
+   "run 2": {
+    "outcome": "F1@id",
+    "stage": null,
+    "secs": [
+     1.352,
+     null
+    ]
+   },
+   "the second agent's run": {
+    "outcome": "F1@id",
+    "stage": null,
+    "secs": [
+     12.836,
+     null
+    ]
+   }
+  },
+  "control|H05|Gm": {
+   "run 1": {
+    "outcome": "certified",
+    "stage": null,
+    "secs": [
+     0.854,
+     null
+    ]
+   },
+   "run 2": {
+    "outcome": "certified",
+    "stage": null,
+    "secs": [
+     0.836,
+     null
+    ]
+   },
+   "the second agent's run": {
+    "outcome": "timeout",
+    "stage": "nc_semantic_recheck",
+    "secs": [
+     34.474,
+     20.686
+    ]
+   }
+  },
+  "control|H05|Gl": {
+   "run 1": {
+    "outcome": "F1@id",
+    "stage": null,
+    "secs": [
+     0.442,
+     null
+    ]
+   },
+   "run 2": {
+    "outcome": "F1@id",
+    "stage": null,
+    "secs": [
+     0.339,
+     null
+    ]
+   },
+   "the second agent's run": {
+    "outcome": "F1@id",
+    "stage": null,
+    "secs": [
+     0.296,
+     null
+    ]
+   }
+  },
+  "control|H05|Gh": {
+   "run 1": {
+    "outcome": "F1@id",
+    "stage": null,
+    "secs": [
+     0.85,
+     null
+    ]
+   },
+   "run 2": {
+    "outcome": "timeout",
+    "stage": "nc_semantic_recheck",
+    "secs": [
+     20.995,
+     20.806
+    ]
+   },
+   "the second agent's run": {
+    "outcome": "F1@id",
+    "stage": null,
+    "secs": [
+     1.28,
+     null
+    ]
+   }
+  },
+  "control|N|Gm": {
+   "run 1": {
+    "outcome": "NC",
+    "stage": null,
+    "secs": [
+     0.518,
+     null
+    ]
+   },
+   "run 2": {
+    "outcome": "NC",
+    "stage": null,
+    "secs": [
+     0.513,
+     null
+    ]
+   },
+   "the second agent's run": {
+    "outcome": "NC",
+    "stage": null,
+    "secs": [
+     0.515,
+     null
+    ]
+   }
+  },
+  "control|N|Gl": {
+   "run 1": {
+    "outcome": "F1@id",
+    "stage": null,
+    "secs": [
+     0.201,
+     null
+    ]
+   },
+   "run 2": {
+    "outcome": "F1@id",
+    "stage": null,
+    "secs": [
+     0.18,
+     null
+    ]
+   },
+   "the second agent's run": {
+    "outcome": "F1@id",
+    "stage": null,
+    "secs": [
+     0.209,
+     null
+    ]
+   }
+  },
+  "control|N|Gh": {
+   "run 1": {
+    "outcome": "F1@id",
+    "stage": null,
+    "secs": [
+     0.511,
+     null
+    ]
+   },
+   "run 2": {
+    "outcome": "F1@id",
+    "stage": null,
+    "secs": [
+     0.493,
+     null
+    ]
+   },
+   "the second agent's run": {
+    "outcome": "F1@id",
+    "stage": null,
+    "secs": [
+     0.95,
+     null
+    ]
+   }
+  }
+ }
+}

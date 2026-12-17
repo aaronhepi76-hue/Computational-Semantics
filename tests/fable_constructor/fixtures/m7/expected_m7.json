@@ -1643,16 +1643,16 @@
     30
    ],
    "certified": [
-    0,
-    0
+    4,
+    4
    ],
    "refuted": [
-    20,
-    20
+    26,
+    26
    ],
    "timeout": [
-    10,
-    10
+    0,
+    0
    ],
    "exposure": [
     10,
@@ -1671,8 +1671,8 @@
     0
    ],
    "NC defect (F1 true)": [
-    0,
-    0
+    6,
+    6
    ],
    "pair independent": [
     0,
@@ -1704,7 +1704,7 @@
    ],
    "read through re-run": [
     0,
-    30
+    0
    ],
    "turned on: claim_at_world_state": [
     0,
@@ -1715,16 +1715,16 @@
     10
    ],
    "turned on: contrast_does_not_move_query": [
-    0,
-    0
+    6,
+    6
    ],
    "turned on: exposure": [
     10,
     10
    ],
    "turned on: no_receipt": [
-    0,
-    0
+    4,
+    4
    ],
    "turned on: claim_certified": [
     0,
@@ -1735,8 +1735,8 @@
     0
    ],
    "turned on: timeout": [
-    10,
-    10
+    0,
+    0
    ],
    "settled S0/pA": [
     0,
@@ -1809,27 +1809,27 @@
     30
    ],
    "certified": [
-    0,
-    0
+    4,
+    4
    ],
    "refuted": [
-    16,
-    20
+    26,
+    26
    ],
    "timeout": [
-    10,
-    14
+    0,
+    0
    ],
    "exposure": [
     10,
     10
    ],
    "F1 false": [
-    6,
+    10,
     10
    ],
    "decided at id": [
-    6,
+    10,
     10
    ],
    "decided at e": [
@@ -1837,8 +1837,8 @@
     0
    ],
    "NC defect (F1 true)": [
-    0,
-    0
+    6,
+    6
    ],
    "pair independent": [
     0,
@@ -1865,32 +1865,32 @@
     0
    ],
    "r3 true": [
-    4,
+    7,
     7
    ],
    "read through re-run": [
     0,
-    30
+    0
    ],
    "turned on: claim_at_world_state": [
     0,
     0
    ],
    "turned on: claim_off_world_state": [
-    6,
+    10,
     10
    ],
    "turned on: contrast_does_not_move_query": [
-    0,
-    0
+    6,
+    6
    ],
    "turned on: exposure": [
     10,
     10
    ],
    "turned on: no_receipt": [
-    0,
-    0
+    4,
+    4
    ],
    "turned on: claim_certified": [
     0,
@@ -1901,15 +1901,15 @@
     0
    ],
    "turned on: timeout": [
-    10,
-    14
+    0,
+    0
    ],
    "settled S0/pA": [
     0,
     0
    ],
    "settled S0/grain": [
-    4,
+    7,
     7
    ],
    "settled S1/pA": [
@@ -1949,7 +1949,7 @@
     0
    ],
    "settled S3/grain": [
-    4,
+    7,
     7
    ],
    "settled S1/pA by vacuity only": [
@@ -1975,16 +1975,16 @@
     30
    ],
    "certified": [
-    0,
-    0
+    4,
+    4
    ],
    "refuted": [
-    20,
-    20
+    26,
+    26
    ],
    "timeout": [
-    10,
-    10
+    0,
+    0
    ],
    "exposure": [
     0,
@@ -2003,8 +2003,8 @@
     0
    ],
    "NC defect (F1 true)": [
-    0,
-    0
+    6,
+    6
    ],
    "pair independent": [
     10,
@@ -2036,7 +2036,7 @@
    ],
    "read through re-run": [
     0,
-    30
+    0
    ],
    "turned on: claim_at_world_state": [
     0,
@@ -2047,16 +2047,16 @@
     20
    ],
    "turned on: contrast_does_not_move_query": [
-    0,
-    0
+    6,
+    6
    ],
    "turned on: exposure": [
     0,
     0
    ],
    "turned on: no_receipt": [
-    0,
-    0
+    4,
+    4
    ],
    "turned on: claim_certified": [
     0,
@@ -2067,8 +2067,8 @@
     0
    ],
    "turned on: timeout": [
-    10,
-    10
+    0,
+    0
    ],
    "settled S0/pA": [
     8,
@@ -2141,44 +2141,44 @@
     30
    ],
    "certified": [
-    0,
-    0
+    4,
+    4
    ],
    "refuted": [
-    12,
-    16
+    26,
+    26
    ],
    "timeout": [
-    14,
-    18
+    0,
+    0
    ],
    "exposure": [
     0,
     0
    ],
    "F1 false": [
-    11,
-    15
+    19,
+    19
    ],
    "decided at id": [
-    11,
-    15
+    19,
+    19
    ],
    "decided at e": [
     0,
     0
    ],
    "NC defect (F1 true)": [
-    1,
-    1
+    7,
+    7
    ],
    "pair independent": [
-    5,
-    5
+    9,
+    9
    ],
    "r1 true": [
     0,
-    15
+    19
    ],
    "r1 vacuous": [
     0,
@@ -2186,7 +2186,7 @@
    ],
    "r1' true": [
     0,
-    10
+    14
    ],
    "r1' vacuous": [
     5,
@@ -2197,32 +2197,32 @@
     0
    ],
    "r3 true": [
-    8,
-    11
+    15,
+    15
    ],
    "read through re-run": [
     0,
-    30
+    0
    ],
    "turned on: claim_at_world_state": [
     0,
     0
    ],
    "turned on: claim_off_world_state": [
-    11,
-    15
+    19,
+    19
    ],
    "turned on: contrast_does_not_move_query": [
-    1,
-    1
+    7,
+    7
    ],
    "turned on: exposure": [
     0,
     0
    ],
    "turned on: no_receipt": [
-    0,
-    0
+    4,
+    4
    ],
    "turned on: claim_certified": [
     0,
@@ -2233,32 +2233,32 @@
     0
    ],
    "turned on: timeout": [
-    14,
-    18
-   ],
-   "settled S0/pA": [
-    4,
-    4
-   ],
-   "settled S0/grain": [
-    8,
-    11
-   ],
-   "settled S1/pA": [
-    0,
-    4
-   ],
-   "settled S1/grain": [
-    0,
-    11
-   ],
-   "settled S1'/pA": [
     0,
     0
    ],
+   "settled S0/pA": [
+    8,
+    8
+   ],
+   "settled S0/grain": [
+    15,
+    15
+   ],
+   "settled S1/pA": [
+    0,
+    8
+   ],
+   "settled S1/grain": [
+    0,
+    15
+   ],
+   "settled S1'/pA": [
+    0,
+    4
+   ],
    "settled S1'/grain": [
     0,
-    7
+    11
    ],
    "settled S2/pA": [
     0,
@@ -2277,12 +2277,12 @@
     0
    ],
    "settled S3/pA": [
-    4,
-    4
+    8,
+    8
    ],
    "settled S3/grain": [
-    8,
-    11
+    15,
+    15
    ],
    "settled S1/pA by vacuity only": [
     0,
@@ -2307,16 +2307,16 @@
     30
    ],
    "certified": [
-    0,
-    0
+    4,
+    4
    ],
    "refuted": [
-    20,
-    20
+    26,
+    26
    ],
    "timeout": [
-    10,
-    10
+    0,
+    0
    ],
    "exposure": [
     0,
@@ -2335,8 +2335,8 @@
     0
    ],
    "NC defect (F1 true)": [
-    0,
-    0
+    6,
+    6
    ],
    "pair independent": [
     20,
@@ -2368,7 +2368,7 @@
    ],
    "read through re-run": [
     0,
-    30
+    0
    ],
    "turned on: claim_at_world_state": [
     0,
@@ -2379,16 +2379,16 @@
     20
    ],
    "turned on: contrast_does_not_move_query": [
-    0,
-    0
+    6,
+    6
    ],
    "turned on: exposure": [
     0,
     0
    ],
    "turned on: no_receipt": [
-    0,
-    0
+    4,
+    4
    ],
    "turned on: claim_certified": [
     0,
@@ -2399,8 +2399,8 @@
     0
    ],
    "turned on: timeout": [
-    10,
-    10
+    0,
+    0
    ],
    "settled S0/pA": [
     8,
@@ -2473,44 +2473,44 @@
     30
    ],
    "certified": [
-    0,
-    0
+    4,
+    4
    ],
    "refuted": [
-    12,
-    16
+    26,
+    26
    ],
    "timeout": [
-    14,
-    18
+    0,
+    0
    ],
    "exposure": [
     0,
     0
    ],
    "F1 false": [
-    11,
-    15
+    19,
+    19
    ],
    "decided at id": [
-    11,
-    15
+    19,
+    19
    ],
    "decided at e": [
     0,
     0
    ],
    "NC defect (F1 true)": [
-    1,
-    1
+    7,
+    7
    ],
    "pair independent": [
-    11,
-    15
+    19,
+    19
    ],
    "r1 true": [
     0,
-    15
+    19
    ],
    "r1 vacuous": [
     0,
@@ -2518,7 +2518,7 @@
    ],
    "r1' true": [
     0,
-    10
+    14
    ],
    "r1' vacuous": [
     5,
@@ -2529,32 +2529,32 @@
     0
    ],
    "r3 true": [
-    8,
-    11
+    15,
+    15
    ],
    "read through re-run": [
     0,
-    30
+    0
    ],
    "turned on: claim_at_world_state": [
     0,
     0
    ],
    "turned on: claim_off_world_state": [
-    11,
-    15
+    19,
+    19
    ],
    "turned on: contrast_does_not_move_query": [
-    1,
-    1
+    7,
+    7
    ],
    "turned on: exposure": [
     0,
     0
    ],
    "turned on: no_receipt": [
-    0,
-    0
+    4,
+    4
    ],
    "turned on: claim_certified": [
     0,
@@ -2565,32 +2565,32 @@
     0
    ],
    "turned on: timeout": [
-    14,
-    18
-   ],
-   "settled S0/pA": [
-    4,
-    4
-   ],
-   "settled S0/grain": [
-    8,
-    11
-   ],
-   "settled S1/pA": [
-    0,
-    4
-   ],
-   "settled S1/grain": [
-    0,
-    11
-   ],
-   "settled S1'/pA": [
     0,
     0
    ],
+   "settled S0/pA": [
+    8,
+    8
+   ],
+   "settled S0/grain": [
+    15,
+    15
+   ],
+   "settled S1/pA": [
+    0,
+    8
+   ],
+   "settled S1/grain": [
+    0,
+    15
+   ],
+   "settled S1'/pA": [
+    0,
+    4
+   ],
    "settled S1'/grain": [
     0,
-    7
+    11
    ],
    "settled S2/pA": [
     0,
@@ -2609,12 +2609,12 @@
     0
    ],
    "settled S3/pA": [
-    4,
-    4
+    8,
+    8
    ],
    "settled S3/grain": [
-    8,
-    11
+    15,
+    15
    ],
    "settled S1/pA by vacuity only": [
     0,
@@ -2639,36 +2639,36 @@
     30
    ],
    "certified": [
-    0,
-    0
+    4,
+    4
    ],
    "refuted": [
-    15,
-    20
+    26,
+    26
    ],
    "timeout": [
-    10,
-    15
+    0,
+    0
    ],
    "exposure": [
     10,
     10
    ],
    "F1 false": [
-    5,
+    10,
     10
    ],
    "decided at id": [
-    0,
+    2,
     2
    ],
    "decided at e": [
-    5,
+    8,
     8
    ],
    "NC defect (F1 true)": [
-    0,
-    0
+    6,
+    6
    ],
    "pair independent": [
     0,
@@ -2691,36 +2691,36 @@
     0
    ],
    "r2 true": [
-    4,
+    7,
     7
    ],
    "r3 true": [
-    4,
+    7,
     7
    ],
    "read through re-run": [
     0,
-    30
+    0
    ],
    "turned on: claim_at_world_state": [
-    4,
+    7,
     7
    ],
    "turned on: claim_off_world_state": [
-    1,
+    3,
     3
    ],
    "turned on: contrast_does_not_move_query": [
-    0,
-    0
+    6,
+    6
    ],
    "turned on: exposure": [
     10,
     10
    ],
    "turned on: no_receipt": [
-    0,
-    0
+    4,
+    4
    ],
    "turned on: claim_certified": [
     0,
@@ -2731,15 +2731,15 @@
     0
    ],
    "turned on: timeout": [
-    10,
-    15
+    0,
+    0
    ],
    "settled S0/pA": [
     0,
     0
    ],
    "settled S0/grain": [
-    4,
+    7,
     7
    ],
    "settled S1/pA": [
@@ -2763,7 +2763,7 @@
     0
    ],
    "settled S2/grain": [
-    4,
+    7,
     7
    ],
    "settled S2W/pA": [
@@ -2771,7 +2771,7 @@
     0
    ],
    "settled S2W/grain": [
-    4,
+    7,
     7
    ],
    "settled S3/pA": [
@@ -2779,7 +2779,7 @@
     0
    ],
    "settled S3/grain": [
-    4,
+    7,
     7
    ],
    "settled S1/pA by vacuity only": [
@@ -2805,44 +2805,44 @@
     30
    ],
    "certified": [
-    0,
-    0
+    4,
+    4
    ],
    "refuted": [
-    11,
-    16
+    26,
+    26
    ],
    "timeout": [
-    14,
-    19
+    0,
+    0
    ],
    "exposure": [
     0,
     0
    ],
    "F1 false": [
-    10,
-    15
+    19,
+    19
    ],
    "decided at id": [
-    0,
+    2,
     2
    ],
    "decided at e": [
-    10,
-    13
+    17,
+    17
    ],
    "NC defect (F1 true)": [
-    1,
-    1
+    7,
+    7
    ],
    "pair independent": [
-    5,
-    5
+    9,
+    9
    ],
    "r1 true": [
     0,
-    15
+    19
    ],
    "r1 vacuous": [
     0,
@@ -2850,43 +2850,43 @@
    ],
    "r1' true": [
     0,
-    10
+    14
    ],
    "r1' vacuous": [
     5,
     5
    ],
    "r2 true": [
-    8,
-    11
+    15,
+    15
    ],
    "r3 true": [
-    8,
-    11
+    15,
+    15
    ],
    "read through re-run": [
     0,
-    30
+    0
    ],
    "turned on: claim_at_world_state": [
-    8,
-    11
+    15,
+    15
    ],
    "turned on: claim_off_world_state": [
-    2,
+    4,
     4
    ],
    "turned on: contrast_does_not_move_query": [
-    1,
-    1
+    7,
+    7
    ],
    "turned on: exposure": [
     0,
     0
    ],
    "turned on: no_receipt": [
-    0,
-    0
+    4,
+    4
    ],
    "turned on: claim_certified": [
     0,
@@ -2897,56 +2897,56 @@
     0
    ],
    "turned on: timeout": [
-    14,
-    19
-   ],
-   "settled S0/pA": [
-    4,
-    4
-   ],
-   "settled S0/grain": [
-    8,
-    11
-   ],
-   "settled S1/pA": [
-    0,
-    4
-   ],
-   "settled S1/grain": [
-    0,
-    11
-   ],
-   "settled S1'/pA": [
     0,
     0
    ],
+   "settled S0/pA": [
+    8,
+    8
+   ],
+   "settled S0/grain": [
+    15,
+    15
+   ],
+   "settled S1/pA": [
+    0,
+    8
+   ],
+   "settled S1/grain": [
+    0,
+    15
+   ],
+   "settled S1'/pA": [
+    0,
+    4
+   ],
    "settled S1'/grain": [
     0,
-    7
+    11
    ],
    "settled S2/pA": [
-    4,
-    4
+    8,
+    8
    ],
    "settled S2/grain": [
-    8,
-    11
+    15,
+    15
    ],
    "settled S2W/pA": [
-    4,
-    4
+    8,
+    8
    ],
    "settled S2W/grain": [
-    8,
-    11
+    15,
+    15
    ],
    "settled S3/pA": [
-    4,
-    4
+    8,
+    8
    ],
    "settled S3/grain": [
-    8,
-    11
+    15,
+    15
    ],
    "settled S1/pA by vacuity only": [
     0,
@@ -2971,44 +2971,44 @@
     30
    ],
    "certified": [
-    0,
-    0
+    4,
+    4
    ],
    "refuted": [
-    12,
-    16
+    26,
+    26
    ],
    "timeout": [
-    14,
-    18
+    0,
+    0
    ],
    "exposure": [
     0,
     0
    ],
    "F1 false": [
-    11,
-    15
+    19,
+    19
    ],
    "decided at id": [
     0,
     0
    ],
    "decided at e": [
-    11,
-    15
+    19,
+    19
    ],
    "NC defect (F1 true)": [
-    1,
-    1
+    7,
+    7
    ],
    "pair independent": [
-    11,
-    15
+    19,
+    19
    ],
    "r1 true": [
     0,
-    15
+    19
    ],
    "r1 vacuous": [
     0,
@@ -3016,43 +3016,43 @@
    ],
    "r1' true": [
     0,
-    10
+    14
    ],
    "r1' vacuous": [
     5,
     5
    ],
    "r2 true": [
-    8,
-    11
+    15,
+    15
    ],
    "r3 true": [
-    8,
-    11
+    15,
+    15
    ],
    "read through re-run": [
     0,
-    30
+    0
    ],
    "turned on: claim_at_world_state": [
-    8,
-    11
+    15,
+    15
    ],
    "turned on: claim_off_world_state": [
-    3,
+    4,
     4
    ],
    "turned on: contrast_does_not_move_query": [
-    1,
-    1
+    7,
+    7
    ],
    "turned on: exposure": [
     0,
     0
    ],
    "turned on: no_receipt": [
-    0,
-    0
+    4,
+    4
    ],
    "turned on: claim_certified": [
     0,
@@ -3063,56 +3063,56 @@
     0
    ],
    "turned on: timeout": [
-    14,
-    18
-   ],
-   "settled S0/pA": [
-    4,
-    4
-   ],
-   "settled S0/grain": [
-    8,
-    11
-   ],
-   "settled S1/pA": [
-    0,
-    4
-   ],
-   "settled S1/grain": [
-    0,
-    11
-   ],
-   "settled S1'/pA": [
     0,
     0
    ],
+   "settled S0/pA": [
+    8,
+    8
+   ],
+   "settled S0/grain": [
+    15,
+    15
+   ],
+   "settled S1/pA": [
+    0,
+    8
+   ],
+   "settled S1/grain": [
+    0,
+    15
+   ],
+   "settled S1'/pA": [
+    0,
+    4
+   ],
    "settled S1'/grain": [
     0,
-    7
+    11
    ],
    "settled S2/pA": [
-    4,
-    4
+    8,
+    8
    ],
    "settled S2/grain": [
-    8,
-    11
+    15,
+    15
    ],
    "settled S2W/pA": [
-    4,
-    4
+    8,
+    8
    ],
    "settled S2W/grain": [
-    8,
-    11
+    15,
+    15
    ],
    "settled S3/pA": [
-    4,
-    4
+    8,
+    8
    ],
    "settled S3/grain": [
-    8,
-    11
+    15,
+    15
    ],
    "settled S1/pA by vacuity only": [
     0,
@@ -3141,32 +3141,32 @@
     0
    ],
    "refuted": [
-    9,
-    16
+    24,
+    24
    ],
    "timeout": [
-    8,
-    15
+    0,
+    0
    ],
    "exposure": [
     8,
     8
    ],
    "F1 false": [
-    1,
+    8,
     8
    ],
    "decided at id": [
-    1,
+    2,
     2
    ],
    "decided at e": [
-    0,
+    6,
     6
    ],
    "NC defect (F1 true)": [
-    0,
-    0
+    8,
+    8
    ],
    "pair independent": [
     0,
@@ -3189,19 +3189,19 @@
     0
    ],
    "r2 true": [
-    1,
+    8,
     8
    ],
    "r3 true": [
-    0,
+    6,
     6
    ],
    "read through re-run": [
     0,
-    24
+    0
    ],
    "turned on: claim_at_world_state": [
-    1,
+    8,
     8
    ],
    "turned on: claim_off_world_state": [
@@ -3209,8 +3209,8 @@
     0
    ],
    "turned on: contrast_does_not_move_query": [
-    0,
-    0
+    8,
+    8
    ],
    "turned on: exposure": [
     8,
@@ -3229,15 +3229,15 @@
     0
    ],
    "turned on: timeout": [
-    8,
-    15
+    0,
+    0
    ],
    "settled S0/pA": [
     0,
     0
    ],
    "settled S0/grain": [
-    0,
+    6,
     6
    ],
    "settled S1/pA": [
@@ -3261,7 +3261,7 @@
     0
    ],
    "settled S2/grain": [
-    0,
+    6,
     6
    ],
    "settled S2W/pA": [
@@ -3269,7 +3269,7 @@
     0
    ],
    "settled S2W/grain": [
-    0,
+    6,
     6
    ],
    "settled S3/pA": [
@@ -3277,7 +3277,7 @@
     0
    ],
    "settled S3/grain": [
-    0,
+    6,
     6
    ],
    "settled S1/pA by vacuity only": [
@@ -3307,32 +3307,32 @@
     0
    ],
    "refuted": [
-    9,
-    16
+    24,
+    24
    ],
    "timeout": [
-    8,
-    15
+    0,
+    0
    ],
    "exposure": [
     0,
     0
    ],
    "F1 false": [
-    9,
+    16,
     16
    ],
    "decided at id": [
-    9,
+    10,
     10
    ],
    "decided at e": [
-    0,
+    6,
     6
    ],
    "NC defect (F1 true)": [
-    0,
-    0
+    8,
+    8
    ],
    "pair independent": [
     8,
@@ -3355,19 +3355,19 @@
     8
    ],
    "r2 true": [
-    9,
+    16,
     16
    ],
    "r3 true": [
-    8,
+    14,
     14
    ],
    "read through re-run": [
     0,
-    24
+    0
    ],
    "turned on: claim_at_world_state": [
-    9,
+    16,
     16
    ],
    "turned on: claim_off_world_state": [
@@ -3375,8 +3375,8 @@
     0
    ],
    "turned on: contrast_does_not_move_query": [
-    0,
-    0
+    8,
+    8
    ],
    "turned on: exposure": [
     0,
@@ -3395,15 +3395,15 @@
     0
    ],
    "turned on: timeout": [
-    8,
-    15
+    0,
+    0
    ],
    "settled S0/pA": [
     8,
     8
    ],
    "settled S0/grain": [
-    8,
+    14,
     14
    ],
    "settled S1/pA": [
@@ -3427,7 +3427,7 @@
     8
    ],
    "settled S2/grain": [
-    8,
+    14,
     14
    ],
    "settled S2W/pA": [
@@ -3435,7 +3435,7 @@
     0
    ],
    "settled S2W/grain": [
-    0,
+    6,
     6
    ],
    "settled S3/pA": [
@@ -3443,7 +3443,7 @@
     8
    ],
    "settled S3/grain": [
-    8,
+    14,
     14
    ],
    "settled S1/pA by vacuity only": [
@@ -3473,23 +3473,23 @@
     0
    ],
    "refuted": [
-    12,
-    16
+    24,
+    24
    ],
    "timeout": [
-    8,
-    12
+    0,
+    0
    ],
    "exposure": [
     0,
     0
    ],
    "F1 false": [
-    12,
+    16,
     16
    ],
    "decided at id": [
-    12,
+    16,
     16
    ],
    "decided at e": [
@@ -3497,11 +3497,11 @@
     0
    ],
    "NC defect (F1 true)": [
-    0,
-    0
+    8,
+    8
    ],
    "pair independent": [
-    12,
+    16,
     16
    ],
    "r1 true": [
@@ -3521,28 +3521,28 @@
     8
    ],
    "r2 true": [
-    9,
+    10,
     10
    ],
    "r3 true": [
-    11,
+    14,
     14
    ],
    "read through re-run": [
     0,
-    24
+    0
    ],
    "turned on: claim_at_world_state": [
-    9,
+    10,
     10
    ],
    "turned on: claim_off_world_state": [
-    3,
+    6,
     6
    ],
    "turned on: contrast_does_not_move_query": [
-    0,
-    0
+    8,
+    8
    ],
    "turned on: exposure": [
     0,
@@ -3561,15 +3561,15 @@
     0
    ],
    "turned on: timeout": [
-    8,
-    12
+    0,
+    0
    ],
    "settled S0/pA": [
     8,
     8
    ],
    "settled S0/grain": [
-    11,
+    14,
     14
    ],
    "settled S1/pA": [
@@ -3609,7 +3609,7 @@
     8
    ],
    "settled S3/grain": [
-    11,
+    14,
     14
    ],
    "settled S1/pA by vacuity only": [
@@ -3639,23 +3639,23 @@
     0
    ],
    "refuted": [
-    26,
+    30,
     30
    ],
    "timeout": [
     0,
-    4
+    0
    ],
    "exposure": [
     20,
     20
    ],
    "F1 false": [
-    6,
+    10,
     10
    ],
    "decided at id": [
-    6,
+    10,
     10
    ],
    "decided at e": [
@@ -3691,19 +3691,19 @@
     0
    ],
    "r3 true": [
-    4,
+    7,
     7
    ],
    "read through re-run": [
     0,
-    30
+    0
    ],
    "turned on: claim_at_world_state": [
     0,
     0
    ],
    "turned on: claim_off_world_state": [
-    6,
+    10,
     10
    ],
    "turned on: contrast_does_not_move_query": [
@@ -3728,14 +3728,14 @@
    ],
    "turned on: timeout": [
     0,
-    4
+    0
    ],
    "settled S0/pA": [
     0,
     0
    ],
    "settled S0/grain": [
-    4,
+    7,
     7
    ],
    "settled S1/pA": [
@@ -3775,7 +3775,7 @@
     0
    ],
    "settled S3/grain": [
-    4,
+    7,
     7
    ],
    "settled S1/pA by vacuity only": [
@@ -3805,24 +3805,24 @@
     0
    ],
    "refuted": [
-    22,
-    26
+    30,
+    30
    ],
    "timeout": [
-    4,
-    8
+    0,
+    0
    ],
    "exposure": [
     0,
     0
    ],
    "F1 false": [
-    21,
-    25
+    29,
+    29
    ],
    "decided at id": [
-    21,
-    25
+    29,
+    29
    ],
    "decided at e": [
     0,
@@ -3833,12 +3833,12 @@
     1
    ],
    "pair independent": [
-    15,
-    15
+    19,
+    19
    ],
    "r1 true": [
     0,
-    25
+    29
    ],
    "r1 vacuous": [
     0,
@@ -3846,7 +3846,7 @@
    ],
    "r1' true": [
     0,
-    20
+    24
    ],
    "r1' vacuous": [
     5,
@@ -3857,20 +3857,20 @@
     0
    ],
    "r3 true": [
-    8,
-    11
+    15,
+    15
    ],
    "read through re-run": [
     0,
-    30
+    0
    ],
    "turned on: claim_at_world_state": [
     0,
     0
    ],
    "turned on: claim_off_world_state": [
-    21,
-    25
+    29,
+    29
    ],
    "turned on: contrast_does_not_move_query": [
     1,
@@ -3893,32 +3893,32 @@
     0
    ],
    "turned on: timeout": [
-    4,
-    8
-   ],
-   "settled S0/pA": [
-    4,
-    4
-   ],
-   "settled S0/grain": [
-    8,
-    11
-   ],
-   "settled S1/pA": [
-    0,
-    4
-   ],
-   "settled S1/grain": [
-    0,
-    11
-   ],
-   "settled S1'/pA": [
     0,
     0
    ],
+   "settled S0/pA": [
+    8,
+    8
+   ],
+   "settled S0/grain": [
+    15,
+    15
+   ],
+   "settled S1/pA": [
+    0,
+    8
+   ],
+   "settled S1/grain": [
+    0,
+    15
+   ],
+   "settled S1'/pA": [
+    0,
+    4
+   ],
    "settled S1'/grain": [
     0,
-    7
+    11
    ],
    "settled S2/pA": [
     0,
@@ -3937,12 +3937,178 @@
     0
    ],
    "settled S3/pA": [
+    8,
+    8
+   ],
+   "settled S3/grain": [
+    15,
+    15
+   ],
+   "settled S1/pA by vacuity only": [
+    0,
+    0
+   ],
+   "settled S1/grain by vacuity only": [
+    0,
+    0
+   ],
+   "settled S1'/pA by vacuity only": [
     4,
     4
    ],
-   "settled S3/grain": [
+   "settled S1'/grain by vacuity only": [
+    4,
+    4
+   ]
+  },
+  "A3|rule b|state|without Gm4-B": {
+   "cells": [
+    20,
+    20
+   ],
+   "certified": [
+    0,
+    0
+   ],
+   "refuted": [
+    20,
+    20
+   ],
+   "timeout": [
+    0,
+    0
+   ],
+   "exposure": [
+    0,
+    0
+   ],
+   "F1 false": [
+    19,
+    19
+   ],
+   "decided at id": [
+    19,
+    19
+   ],
+   "decided at e": [
+    0,
+    0
+   ],
+   "NC defect (F1 true)": [
+    1,
+    1
+   ],
+   "pair independent": [
+    9,
+    9
+   ],
+   "r1 true": [
+    0,
+    19
+   ],
+   "r1 vacuous": [
+    0,
+    0
+   ],
+   "r1' true": [
+    0,
+    14
+   ],
+   "r1' vacuous": [
+    5,
+    5
+   ],
+   "r2 true": [
+    0,
+    0
+   ],
+   "r3 true": [
+    15,
+    15
+   ],
+   "read through re-run": [
+    0,
+    0
+   ],
+   "turned on: claim_at_world_state": [
+    0,
+    0
+   ],
+   "turned on: claim_off_world_state": [
+    19,
+    19
+   ],
+   "turned on: contrast_does_not_move_query": [
+    1,
+    1
+   ],
+   "turned on: exposure": [
+    0,
+    0
+   ],
+   "turned on: no_receipt": [
+    0,
+    0
+   ],
+   "turned on: claim_certified": [
+    0,
+    0
+   ],
+   "turned on: other_conjunct": [
+    0,
+    0
+   ],
+   "turned on: timeout": [
+    0,
+    0
+   ],
+   "settled S0/pA": [
     8,
+    8
+   ],
+   "settled S0/grain": [
+    15,
+    15
+   ],
+   "settled S1/pA": [
+    0,
+    8
+   ],
+   "settled S1/grain": [
+    0,
+    15
+   ],
+   "settled S1'/pA": [
+    0,
+    4
+   ],
+   "settled S1'/grain": [
+    0,
     11
+   ],
+   "settled S2/pA": [
+    0,
+    0
+   ],
+   "settled S2/grain": [
+    0,
+    0
+   ],
+   "settled S2W/pA": [
+    0,
+    0
+   ],
+   "settled S2W/grain": [
+    0,
+    0
+   ],
+   "settled S3/pA": [
+    8,
+    8
+   ],
+   "settled S3/grain": [
+    15,
+    15
    ],
    "settled S1/pA by vacuity only": [
     0,
@@ -3971,23 +4137,23 @@
     4
    ],
    "refuted": [
-    22,
+    26,
     26
    ],
    "timeout": [
     0,
-    4
+    0
    ],
    "exposure": [
     0,
     0
    ],
    "F1 false": [
-    16,
+    20,
     20
    ],
    "decided at id": [
-    16,
+    20,
     20
    ],
    "decided at e": [
@@ -3999,7 +4165,7 @@
     6
    ],
    "pair independent": [
-    16,
+    20,
     20
    ],
    "r1 true": [
@@ -4023,19 +4189,19 @@
     0
    ],
    "r3 true": [
-    12,
+    15,
     15
    ],
    "read through re-run": [
     0,
-    30
+    0
    ],
    "turned on: claim_at_world_state": [
     0,
     0
    ],
    "turned on: claim_off_world_state": [
-    16,
+    20,
     20
    ],
    "turned on: contrast_does_not_move_query": [
@@ -4060,14 +4226,14 @@
    ],
    "turned on: timeout": [
     0,
-    4
+    0
    ],
    "settled S0/pA": [
     8,
     8
    ],
    "settled S0/grain": [
-    12,
+    15,
     15
    ],
    "settled S1/pA": [
@@ -4107,7 +4273,7 @@
     8
    ],
    "settled S3/grain": [
-    12,
+    15,
     15
    ],
    "settled S1/pA by vacuity only": [
@@ -4128,7 +4294,7 @@
    ]
   }
  },
- "_counts": "Generated from the per-cell rules above by m7_driver.expected_count_table() before any checker call: per alternative | label | bound, each count's [least, greatest] over every allowed outcome; least == greatest where the expectations fix it. The test asserts the run's count lies in the range. Regenerated after run 1 from the changed rules, with `read through re-run` given the range [0, cells] (which calls settle only on the re-run changes between runs).",
+ "_counts": "Generated from the per-cell rules by m7_driver.expected_count_table() with no cell timed out (fix round 1, ruling 1; regenerated with round 1's code, after its expectations were committed and before its run): per alternative | label | bound, and for A3 | rule b | state also without Gm4-B's cells, each count's [least, greatest] over the cells that settle, each counted with the outcome it must have if it settles and every value its unpredicted readings can take. The test asserts the counts of a run over its settled cells against the same function given that run's timed-out cells; the counts `timeout`, `turned on: timeout` and `read through re-run` are asserted by nothing. The ranges filed first (a3d64b9) and after run 1 (20a2faa) are in the git history; 52 of run 2's counts fell outside the first (section 13.4).",
  "control_step": [
   {
    "account": "Gm",

@@ -2,7 +2,7 @@
 title: "Constructor bridge 07: specification of milestone M4, grain and span lines, two-locus worlds, and the origin of a runner claim"
 created: 2026-12-17
 status: draft
-method: "LLM-assisted. Written by the agent that builds M4, before any M4 code, from M4's text in 02_milestones.md (its rules, its row of the bring-in table, M4 itself), sections 4.1 to 4.6 and 9 of 01_bridge_theory.md, A008 and X009 in the build sessions' workspace (read, not written), the evidence file's entry on X009, the M2 specification (05) and the M3 record as built (06), and the code of M1's and M2's fixtures and of src/fable_constructor/. X009's part A was re-run once from a scratch copy to read its first failures. Revised after a reading by a second agent, before any M4 code ran, under the orchestrating session's rulings for stage 2 (section 10 answers every finding). Nothing here is approved; it changes nothing in the canonical text, the kernel, the harness tests, the files of M1 to M3 or the other files of the proposal."
+method: "LLM-assisted. Written by the agent that builds M4, before any M4 code, from M4's text in 02_milestones.md (its rules, its row of the bring-in table, M4 itself), sections 4.1 to 4.6 and 9 of 01_bridge_theory.md, A008 and X009 in the build sessions' workspace (read, not written), the evidence file's entry on X009, the M2 specification (05) and the M3 record as built (06), and the code of M1's and M2's fixtures and of src/fable_constructor/. X009's part A was re-run once from a scratch copy to read its first failures. Revised after a reading by a second agent, before any M4 code ran, under the orchestrating session's rulings for stage 2 (section 10 answers every finding). Built and recorded in section 11; revised after a re-run and reading of the build by a second agent, under the rulings of fix round 1 (section 12 answers every finding). Nothing here is approved; it changes nothing in the canonical text, the kernel, the harness tests, the files of M1 to M3 or the other files of the proposal."
 sources:
   - semantics/spec/06_constructor_bridge/02_milestones.md
   - semantics/spec/06_constructor_bridge/01_bridge_theory.md
@@ -96,7 +96,9 @@ A **two-locus world** is a world block with two `locus` lines naming two loci. A
 | run | `run <n>` | as L2 |
 
 `pass` lines in a two-locus world are refused (`two_locus_not_run`): the runner segregates each locus fairly, as
-X009's does. A `recombine` line in a world with one locus is refused (`not_a_locus`). Haplotypes are ordered with
+X009's does. A `recombine` line in a world with one locus is refused (`not_a_locus`); a world with one `locus`
+line is a one-locus world, the rest of it read as L2 reads a world, and it gets no refusal that says it lacks a
+two-locus line (section 12, 1.6). Haplotypes are ordered with
 locus 1's alleles outer and locus 2's inner, each in its `locus` line's order (`A-B`, `A-b`, `a-B`, `a-b`: X009's
 `HAP`). Repeated lines are `second_line` as in L2.
 
@@ -206,6 +208,10 @@ locus grain over `locus A` applies to X008's one-locus worlds (their locus is na
 cannot be computed (a division by zero) or is not finite, or the run's own mean survival is 0 so that x_{t+1} cannot
 be computed, the cell's verdict is `unevaluable`: it neither holds nor fails. The cell records the generation, the
 unit and the reason (`unevaluable_at`), and the checks made before it with their failures; no later check is made.
+The generation `t` is that of the check that could not be made, the check from x_t, whatever the span; the unit is
+the grain's unit whose value could not be computed, and `null` where the run itself stops (its mean survival is 0),
+which is no unit's value. With a span above 1 the run may have stopped at any generation from t to t + n − 1; that
+generation is not recorded (section 12, 1.4 and 3.3).
 Every unit of the grain is checked, present or not (2.6 above); a quantity that divides by the share of an absent
 unit is therefore unevaluable in that world, which L2's rule "for every allele present" (M2 decision 4) would have
 skipped.
@@ -462,8 +468,10 @@ quantity equal in value to the step but written otherwise (X009's own `pred_Gm`,
 | Gr (T2) | `run_state` | `run_state`, `transmitted_unit` | `run_state` | `run_state`, `transmitted_unit` | `run_state` | `run_state` |
 
 M4's "Done when" holds under both: Gm's origin includes `run_state` everywhere; Gh's is `transmitted_unit` at r = 0;
-Gl in E0 and N and Gh in E0 carry neither. The cells of Gm, Gl and Gr in L0 and H0 differ between the readings and
-are reported under each, not asserted.
+Gl in E0 and N and Gh in E0 carry neither. The cells of Gm, Gl and Gr in L0 and H0 differ between the readings, and
+so do those of the span accounts Gl5 and Gl20 there (not in the table above): ten cells, reported under each reading
+(section 11.2). Since the review, each reading's value is compared with the value filed for it, a check of the
+rule's code that answers nothing about which reading is meant (section 12, 1.2).
 
 **What it gives the owner's conditions.** M6 decides which verdicts steer; M4 computes no steering mark. On "adds
 detail currently missing": a mark says the claim's quantity is written from the runner's state, or its grain is the
@@ -567,7 +575,8 @@ order; the bit-for-bit state does.
 
 Asserted (same under T1 and T2): every cell of section 4.5's table outside Gm, Gl and Gr in L0 and H0, that is 34 of
 40 cells, including all of M4's "Done when". Reported under each reading, not asserted: Gm, Gl and Gr in L0 and H0 (6
-cells). `no_receipt` (decision 10, asserted): Gm true in all ten; Gh true in L0 and H0, false in the other eight; Gl
+cells; ten with Gl5 and Gl20 in L0 and H0, section 11.2; since the review every cell's value under each reading is
+compared with the value filed for it, the span accounts' included, section 12). `no_receipt` (decision 10, asserted): Gm true in all ten; Gh true in L0 and H0, false in the other eight; Gl
 and Gr false in all ten.
 
 **Gr** (expected, filed): verdict `holds` in E0 (A neutral, no association: A's share does not move); `fails` in the
@@ -578,12 +587,13 @@ other nine, with first failure 0; its failure counts are reported, not asserted 
 For Gl5, Gl20, Gh5, Gh20 in each of the ten worlds of X9 (part B used L, H and N; E0 is added), the predicted share
 of A at t = 0 after n applications (for Gh, the sum of the predicted shares of A-B and A-b) equals `run_b.py`'s
 `iterate_Gl(pA(x0), wA, n)` and `iterate_Gh(x0, wA, wB, n)` within 1e-12; and Gl, Gh at n = 1 likewise. The span
-cells' failure counts are **reported, not asserted**.
+cells' failure counts are **reported, not asserted** (since the review they are filed values the test compares the
+cells with, outside "Done when"; section 12, 1.1).
 
 ### 6.4 Parsing
 
 - Every block of `x009.l3` and `one_locus.l3` parses; every K block is refused with exactly the (line, code) pairs
-  filed; each block goes to the reader section 2's rule gives it (filed per block).
+  filed (and, since the review, a block-level refusal with its reason; section 12, 1.5); each block goes to the reader section 2's rule gives it (filed per block).
 - **L3 reads L2's sources as L2 does:** for every block of `statements.l1`, `statements_b.l1`, `accounts_m2.l2`,
   `ill_formed.l2`, `ill_formed_2.l2` and `m3/w3prime.l2`, `lang_m4` hands it to L2 and gives the same refusals
   (block, line, code) and, for a parsed block, the same content digest as `lang_m2`.
@@ -648,7 +658,8 @@ conjecture. `test_m3.py` passes unchanged (run once, in the full-folder run).
 - **The marks are textual and keyed to two kinds of world.** A quantity equal in value to the runner's step but
   written otherwise gets no `no_receipt` (X009's `pred_Gm` with `count(g,R)/2` would not); a three-locus world, or a
   grain that is a proper part of the state at r = 0, is covered only by T2's guess.
-- **The unit the runner transmits is not decided.** T1 and T2 give different marks to six cells here.
+- **The unit the runner transmits is not decided.** T1 and T2 give different marks to ten cells here (six of section
+  4.5's table, and Gl5 and Gl20 in L0 and H0; section 11.2).
 - **The grain primitives are the answer holder's.** The grain's random union, survival product and unbroken
   transmission (2.4) restate X009's predictors in a language that a session holding the gene-level theory wrote; the
   `run_` primitives are the runner's vocabulary (C018). That Gl and Gh share their quantity's text shows the
@@ -749,7 +760,9 @@ readings are asserted; the six that differ, and Gl5 and Gl20 in L0 and H0, are r
 60 in E0, 24 of 60 in L05, 60 of 60 in the other eight, first failure 0 wherever it fails. The one-locus case: Gc
 and Gcm hold in W0 to W6 with largest error at most 1e-12, origin and `no_receipt` as filed, and do not apply in B1.
 Span: the predicted share of A at t = 0 agrees with `run_b.py`'s iterations within 1e-12 for n = 1, 5 and 20 in all
-ten worlds. Span failure counts (reported; checks 56 at n = 5, 41 at n = 20):
+ten worlds. (As built in stage 2 this was a property of `predicted_at`, a second copy of the iteration, not of the
+cells; since the review the cells and `predicted_at` use one function, `predict`, so what is compared with
+`run_b.py` is the cells' own iteration; section 12, 1.1 and 2.3.) Span failure counts (reported; checks 56 at n = 5, 41 at n = 20):
 
 | World | Gl5 | Gl20 | Gh5 | Gh20 |
 |---|---|---|---|---|
@@ -774,10 +787,53 @@ refusals and content digests).
   world's lines had not already fixed; a later milestone reading the origin for "adds detail currently missing"
   has to compute that itself.
 - **Which reading of "the unit the runner transmits" is meant.** Ten cells are reported under T1 and T2.
-- **`unevaluable` and a span longer than the run on a real cell.** No fixture divides by an absent unit's share or
-  has a run shorter than its span; both paths are code that no test reaches.
+- **`unevaluable` and a span longer than the run on a cell of X009's worlds.** No world of `x009.l3` or
+  `one_locus.l3` reaches either path. Since the review, `paths.l3` reaches both, and a span longer than the run, each
+  with a test against a cell filed first (section 12, 1.4). The reviewer's `drive_paths.py`, run again after the
+  round's code, files these cells in a small record; replay and the driver's comparison give `same` on all six.
+  The tests themselves do not file them in a record. A run that stops after generation 0 is in no fixture.
+- **That `no_receipt` recognises the step in value.** It does not. The 40 asserted values of `no_receipt` on X009's
+  worlds show that the fixtures are spelled as the runner's constants `RUN_STEP` and `GRAIN_STEP`, which the same
+  agent wrote; an account equal in value to the step and spelled otherwise is not marked. `respelled.l3` shows it:
+  Gm with its factors reordered, Gm in X009's own form and Gh with its factors reordered hold or fail as Gm and Gh do
+  and carry `no_receipt` false in every world (section 12, 1.3).
 - **Another author.** Every world and account was written by the answer holder or the M4 build agent (C021, C018).
 - **The rule beyond these worlds.** The reader's runs outside the table (B neutral at r > 0, a monomorphic second
   locus) show identities that carry no mark; no such world is in the fixture.
-- **That replay sees a change.** Replay was run on an unchanged record only; no runner or parser of another version
-  was tried.
+- **That replay sees a change of version.** The tests replay an unchanged record only. The reviewer built a record
+  with the unchanged code and replayed it with a runner whose result lowers Gr's failure count by one and sets the
+  span-5 accounts' `quantity_from` to the step: replay reported 9 runner cells `different` (Gr in the nine worlds
+  where it fails) and the driver's comparison 18 rows `different` (on `runner_part` and `no_receipt`). Not tried: a
+  runner or parser file of another sha256, replay's "other version" path (section 12, 2.1).
+
+## 12. After the review
+
+A second agent, who did not see the build being made, re-ran `test_m4.py` and a scratch copy of X009's `run.py`,
+recomputed the margins and the 40 span counts, and ran mutations of copies of the fixtures and code. All 30 cells of
+part A, the runner's state, the margins and the span counts agreed, and it found nothing that changes a figure of
+M4's "Done when". Its findings and the orchestrating session's rulings on them (fix round 1) are answered here, one
+row per finding under the reviewer's numbers. The expectations added in the round were filed in `35f717f`, before
+the code that meets them (`79bb3dd`). [Marr:I]
+
+| Finding | What was changed, and where (or why not) |
+|---|---|
+| 1.1, the span cells' predictions tested by nothing | `runner_m4.predict` is now the one iteration: `run_cell` and `predicted_at` both call it, so the comparison with `run_b.py` (6.3) is a comparison of the cells' own iteration. The 40 span counts of 11.2 are filed in `expected_m4.json` (`span.failures`), marked as filed after run 2 of stage 2 and as agreeing with the reviewer's recomputation from X009's `pred_Gl` and `step`; `test_span_checks` compares every span cell's failures and verdict with them. They stay outside "Done when". |
+| 1.2, reported origins compared with nothing | `test_origins_by_reading` compares every cell's origin under T1 and under T2 with the value filed for that reading (80 cells of X009's worlds, 160 values); the one-locus cells were already compared under both. This checks the rule's code and asserts nothing about which reading is meant; the report still gives the ten reading-dependent cells under both (`test_report`). `test_run_state_every_cell` asserts `run_state`, filed per account, for all 96 cells under both readings. `origin_asserted` is gone from the expectations. |
+| 1.3, `no_receipt` follows the order of factors | Not changed in the rule: the mark stays textual (4.3), as this specification chose; recognising reordered factors would catch one respelling, still miss X009's own form, and make the mark look like more than it is. Its limit is shown: `respelled.l3` holds Gmo (Gm, factors reordered), Gmx (Gm in X009's form, copies over two) and Gho (Gh, factors reordered), filed first with verdict, failures, origin under each reading and `no_receipt` false in all ten worlds; `test_respelled_accounts_not_marked`. Section 11.3 says it in plain words. |
+| 1.4, `unevaluable_at` never records the unit | `predict` raises with the unit whose value could not be computed and `run_cell` records it; where the run itself stops the unit is `null`, and 2.6 now says so and which generation `t` names. `paths.l3` (the reviewer's cases): Qdiv in Wabs (unit `A`, a division by zero), Qstep and Qspan5 in Wdead (unit `null`, the run's mean survival is 0, t = 0), each filed first; `test_unevaluable_unit`, `test_unevaluable_run_stops`. |
+| 1.5, block-level refusals compared by code alone | The filed block-level refusals carry their reason (which line is missing), and `test_k_blocks_refused_as_filed` compares (None, code, reason) for them, so a block refused for another cause fails. Line refusals are still compared by (line, code). |
+| 1.6, a one-locus world with a `recombine` line | `lang_m4.parse_world3` hands a world with one `locus` line to `parse_one_locus3`: its `recombine` lines get `not_a_locus`, a `survive-across-loci` line `unknown_line`, and the rest is read by L2's world parser. K19 is added to `ill_formed_m4.l3` with its expected refusal (line 259, `not_a_locus`, and nothing else); the record's refusals go from 18 to 19. 2.1 says it. |
+| 1.7, the span accounts' origins and `no_receipt` neither filed nor asserted | Filed for Gl5, Gh5, Gl20 and Gh20 in all ten worlds under each reading, with `no_receipt` (Gh5 and Gh20 true in L0 and H0 only), and asserted by the tests of 1.2 and `test_no_receipt` (80 values). |
+| 1.8, the brought-in files imported in-process | `test_m4.py` loads `run.py`, gives it to `run_b.py`'s own `import run` through `sys.modules`, with bytecode writing off, and restores `sys.path`, `sys.modules` and the flag; `test_brought_in_left_alone` checks that nothing from `brought_in/x009/` is on the path or among the modules and that the folder holds only the two files. The `__pycache__` folder the stage-2 runs had left there (ignored by git) was removed. |
+| 2.1, "That replay sees a change" | 11.3 now says what the reviewer showed (9 runner cells and 18 rows of the driver's comparison flagged `different` under a changed runner) and what was not tried (a runner or parser file of another sha256). |
+| 2.2, `unevaluable` and a span longer than the run "code that no test reaches" | 11.3 now says that `paths.l3` reaches both, and a span longer than the run (Qspan5 in Wshort, `not applicable`, test `test_span_longer_than_run`), and that the unit is now recorded (1.4). |
+| 2.3, the sentence on `run_b.py` | 11.2 names what is compared: since the round, the cells' own iteration (`predict`); before it, `predicted_at`. |
+| 3.1, six cells or ten | 4.5, 6.2 and section 9 now say ten, or point to 11.2. |
+| 3.2, `reads_run` read from the text | `runner_m4.origin_basis` reads it from the parsed expression (`reads_run`: a call of `run_sum` in the tree), as 2.4 and 4.2 say. On every quantity L3 accepts the two agree; the record's cells are unchanged. |
+| 3.3, which generation `unevaluable_at.t` names | 2.6: the check from x_t that could not be made, whatever the span; the generation at which the run stopped is not recorded. |
+
+**Runs in the round** (`FABLE_SLA_SCALE=2.0`). `test_m4.py`, run 1 of the round: 26 passed (10 s), the 20 tests
+of stage 2 and 6 new ones (`test_origins_by_reading` replaces `test_origins_asserted`). No expectation filed in
+`35f717f` was shown wrong.
+The whole folder (`tests/fable_constructor`, M1 to M5 and the manifest), once after the round's code: 159 passed
+(1173 s). `make validate`: 0 errors.

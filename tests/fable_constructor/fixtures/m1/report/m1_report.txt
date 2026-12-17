@@ -1,0 +1,924 @@
+checker: src/fable_harness at bbe94755cc4004906eac6f16e4153897c5a04082 (tree clean: True); versions {'python': '3.12.3', 'z3-solver': '5.5.0.0', 'clingo': '5.8.3', 'pydantic': '2.14.4'}
+seconds: {'a': 2.8, 'b': 122.5, 'total': 125.4}
+
+== (a) X008's compile, one target per world
+  strengthened_v1/G/W1     certified F1=true NV=true NC=true nc=None ce=- r1=- no_receipt=True
+  strengthened_v1/O/W1     certified F1=true NV=true NC=true nc=None ce=- r1=- no_receipt=False
+  strengthened_v1/G/W2     certified F1=true NV=true NC=true nc=None ce=- r1=- no_receipt=True
+  strengthened_v1/O/W2     refuted   F1=false NV=true NC=false nc=NC-2b ce=id forward y={'O_p0': '2/1', 'O_p1': '0/1'} z={'p0': '2/1', 'p1': '0/1', 't': '1/1'} r1=F no_receipt=False
+  strengthened_v1/G/W3     certified F1=true NV=true NC=true nc=None ce=- r1=- no_receipt=True
+  strengthened_v1/O/W3     refuted   F1=false NV=true NC=true nc=None ce=id forward y={'O_p0': '2/1', 'O_p1': '0/1', 'O_sAA': '0/1'} z={'p0': '2/1', 'p1': '0/1', 'sAA': '0/1', 't': '0/1'} r1=F no_receipt=False
+  strengthened_v1/G/W4     certified F1=true NV=true NC=true nc=None ce=- r1=- no_receipt=True
+  strengthened_v1/O/W4     refuted   F1=false NV=true NC=true nc=None ce=id forward y={'O_p0': '2/1', 'O_p1': '0/1', 'O_sAA': '0/1'} z={'p0': '2/1', 'p1': '0/1', 'sAA': '0/1', 't': '0/1'} r1=F no_receipt=False
+  strengthened_v1/G/W5     certified F1=true NV=true NC=true nc=None ce=- r1=- no_receipt=True
+  strengthened_v1/O/W5     certified F1=true NV=true NC=true nc=None ce=- r1=- no_receipt=False
+  strengthened_v2/G/W1     refuted   F1=true NV=true NC=false nc=NC-1 ce=NonCircularityDefect r1=- no_receipt=True
+  strengthened_v2/O/W1     refuted   F1=true NV=true NC=false nc=NC-1 ce=NonCircularityDefect r1=- no_receipt=False
+  strengthened_v2/G/W2     refuted   F1=true NV=true NC=false nc=NC-1 ce=NonCircularityDefect r1=- no_receipt=True
+  strengthened_v2/O/W2     refuted   F1=false NV=true NC=false nc=NC-1 ce=id forward y={'O_p0': '2/1', 'O_p1': '0/1'} z={'p0': '2/1', 'p1': '0/1', 't': '1/1'} r1=F no_receipt=False
+  strengthened_v2/G/W3     refuted   F1=true NV=true NC=false nc=NC-1 ce=NonCircularityDefect r1=- no_receipt=True
+  strengthened_v2/O/W3     refuted   F1=false NV=true NC=false nc=NC-1 ce=id forward y={'O_p0': '2/1', 'O_p1': '0/1', 'O_sAA': '0/1'} z={'p0': '2/1', 'p1': '0/1', 'sAA': '0/1', 't': '0/1'} r1=F no_receipt=False
+  strengthened_v2/G/W4     refuted   F1=true NV=true NC=false nc=NC-1 ce=NonCircularityDefect r1=- no_receipt=True
+  strengthened_v2/O/W4     refuted   F1=false NV=true NC=false nc=NC-1 ce=id forward y={'O_p0': '2/1', 'O_p1': '0/1', 'O_sAA': '0/1'} z={'p0': '2/1', 'p1': '0/1', 'sAA': '0/1', 't': '0/1'} r1=F no_receipt=False
+  strengthened_v2/G/W5     refuted   F1=true NV=true NC=false nc=NC-1 ce=NonCircularityDefect r1=- no_receipt=True
+  strengthened_v2/O/W5     refuted   F1=true NV=true NC=false nc=NC-1 ce=NonCircularityDefect r1=- no_receipt=False
+  not compiled: {'W0': 'world equals the base: no edit to ask about', 'W6': 'compile_down handles only two-allele one-locus copying worlds', 'B1': 'compile_down handles only two-allele one-locus copying worlds'}
+== (a) runner, part A
+  G/follows/W0                       holds           0/80  no_receipt=True
+  G/follows/W1                       holds           0/80  no_receipt=True
+  G/follows/W2                       holds           0/80  no_receipt=True
+  G/follows/W3                       holds           0/80  no_receipt=True
+  G/follows/W4                       holds           0/80  no_receipt=True
+  G/follows/W5                       holds           0/80  no_receipt=True
+  G/follows/W6                       holds           0/120  no_receipt=True
+  G/follows/B1                       not applicable  /  no_receipt=True
+  G/fades-without-copying/W0         not applicable  /  no_receipt=False
+  G/fades-without-copying/W1         not applicable  /  no_receipt=False
+  G/fades-without-copying/W2         not applicable  /  no_receipt=False
+  G/fades-without-copying/W3         not applicable  /  no_receipt=False
+  G/fades-without-copying/W4         not applicable  /  no_receipt=False
+  G/fades-without-copying/W5         not applicable  /  no_receipt=False
+  G/fades-without-copying/W6         not applicable  /  no_receipt=False
+  G/fades-without-copying/B1         holds           /  no_receipt=False
+  G/knowledge-of/W0                  read            /  no_receipt=False
+  G/knowledge-of/W1                  read            /  no_receipt=False
+  G/knowledge-of/W2                  read            /  no_receipt=False
+  G/knowledge-of/W3                  read            /  no_receipt=False
+  G/knowledge-of/W4                  read            /  no_receipt=False
+  G/knowledge-of/W5                  read            /  no_receipt=False
+  G/knowledge-of/W6                  read            /  no_receipt=False
+  G/knowledge-of/B1                  not applicable  /  no_receipt=False
+  O/follows/W0                       holds           0/80  no_receipt=False
+  O/follows/W1                       holds           0/80  no_receipt=False
+  O/follows/W2                       fails           54/80  no_receipt=False
+  O/follows/W3                       fails           80/80  no_receipt=False
+  O/follows/W4                       fails           80/80  no_receipt=False
+  O/follows/W5                       holds           0/80  no_receipt=False
+  O/follows/W6                       fails           20/120  no_receipt=False
+  O/follows/B1                       holds           0/20  no_receipt=False
+  W3 run: {'first_mean_survival': 0.995, 'last_mean_survival': 0.5000000000000202, 'end': {'D': 0.9999999999999919, 'd': 8.082838795422394e-15}}
+== (a) runner, part B
+  Gb/W0      holds           0/80
+  Gb/W1      holds           0/80
+  Gb/W2      holds           0/67
+  Gb/W3      holds           0/80
+  Gb/W4      holds           0/80
+  Gb/W5      holds           0/80
+  Gb/W6      holds           0/120
+  Gb/B1      not applicable  None/None
+  Ob/W0      holds           0/80
+  Ob/W1      holds           0/80
+  Ob/W2      fails           54/67
+  Ob/W3      fails           80/80
+  Ob/W4      fails           80/80
+  Ob/W5      holds           0/80
+  Ob/W6      fails           20/120
+  Ob/B1      not applicable  None/None
+  Cb/W0      holds           0/80
+  Cb/W1      holds           0/80
+  Cb/W2      fails           54/67
+  Cb/W3      fails           80/80
+  Cb/W4      fails           80/80
+  Cb/W5      fails           40/80
+  Cb/W6      fails           21/120
+  Cb/B1      not applicable  None/None
+== (a) refusals
+  T1: [(107, 'not a world line L1 knows. World lines are: heredity copying | heredit'), (108, 'not a world line L1 knows. World lines are: heredity copying | heredit'), (None, 'missing: a `locus` line'), (None, 'missing: a `per organism` line')]
+  W7: [(None, "missing: survive dd (every genotype's survival must be stated)")]
+  M: [(None, 'missing: at least one `claim` line (an account with no claim states no')]
+  Xb: [(33, "quantity not read: unknown name `fitness`; expressions may use ['count"), (34, 'quantity not read: `survive` names a genotype g and may appear only in'), (35, 'quantity `undefinedq` is not defined in this account; define it with `')]
+
+== (b) one target, one question per world; r1 r2 r3: T true, F false, - not asked
+  strengthened_v1             pos   G      W1  certified F1=true NV=true NC=true nc=None r1=- r2=- r3=- ce=-
+  strengthened_v1             pos   G      W2  certified F1=true NV=true NC=true nc=None r1=- r2=- r3=- ce=-
+  strengthened_v1             pos   G      W3  certified F1=true NV=true NC=true nc=None r1=- r2=- r3=- ce=-
+  strengthened_v1             pos   G      W4  certified F1=true NV=true NC=true nc=None r1=- r2=- r3=- ce=-
+  strengthened_v1             pos   G      W5  certified F1=true NV=true NC=true nc=None r1=- r2=- r3=- ce=-
+  strengthened_v1             pos   G      Wc  certified F1=true NV=true NC=true nc=None r1=- r2=- r3=- ce=-
+  strengthened_v1             pos   G      Wt  certified F1=true NV=true NC=true nc=None r1=- r2=- r3=- ce=-
+  strengthened_v1             pos   O_anch W1  certified F1=true NV=true NC=true nc=None r1=- r2=- r3=- ce=-
+  strengthened_v1             pos   O_anch W2  refuted   F1=false NV=false NC=false nc=NC-2b r1=F r2=T r3=T ce=eW2 forward y={'O_p0': '3/4', 'O_p1': '9/10', 'O_sAA': '0/1', 'O_sAa': '1/2', 'O_saa': '0/1'} z={'p0': '3/4', 'p1': '9/10', 'sAA': '0/1', 'sAa': '1/2', 'saa': '0/1', 't': '9/10'}
+  strengthened_v1             pos   O_anch W3  refuted   F1=false NV=true NC=true nc=None r1=F r2=T r3=T ce=eW3 forward y={'O_p0': '3/4', 'O_p1': '9/10', 'O_sAA': '0/1', 'O_sAa': '1/2', 'O_saa': '0/1'} z={'p0': '3/4', 'p1': '9/10', 'sAA': '0/1', 'sAa': '1/2', 'saa': '0/1', 't': '9/10'}
+  strengthened_v1             pos   O_anch W4  refuted   F1=false NV=true NC=true nc=None r1=F r2=T r3=T ce=eW4 forward y={'O_p0': '3/4', 'O_p1': '11/20', 'O_sAA': '0/1', 'O_sAa': '1/2', 'O_saa': '0/1'} z={'p0': '3/4', 'p1': '11/20', 'sAA': '0/1', 'sAa': '1/2', 'saa': '0/1', 't': '11/20'}
+  strengthened_v1             pos   O_anch W5  certified F1=true NV=true NC=true nc=None r1=- r2=- r3=- ce=-
+  strengthened_v1             pos   O_anch Wc  certified F1=true NV=true NC=true nc=None r1=- r2=- r3=- ce=-
+  strengthened_v1             pos   O_anch Wt  refuted   F1=false NV=true NC=true nc=None r1=F r2=T r3=T ce=eWt forward y={'O_p0': '3/4', 'O_p1': '51/100', 'O_sAA': '0/1', 'O_sAa': '1/2', 'O_saa': '0/1'} z={'p0': '3/4', 'p1': '51/100', 'sAA': '0/1', 'sAa': '1/2', 'saa': '0/1', 't': '51/100'}
+  strengthened_v1             pos   S1a    W1  refuted   F1=false NV=true NC=true nc=None r1=F r2=F r3=F ce=id forward y={'O_p0': '3/4', 'O_p1': '0/1', 'O_sAA': '0/1', 'O_sAa': '1/2', 'O_saa': '0/1'} z={'p0': '3/4', 'p1': '0/1', 'sAA': '0/1', 'sAa': '1/2', 'saa': '0/1', 't': '0/1'}
+  strengthened_v1             pos   S1a    W2  refuted   F1=false NV=false NC=false nc=NC-2b r1=F r2=F r3=T ce=id forward y={'O_p0': '3/4', 'O_p1': '0/1', 'O_sAA': '0/1', 'O_sAa': '1/2', 'O_saa': '0/1'} z={'p0': '3/4', 'p1': '0/1', 'sAA': '0/1', 'sAa': '1/2', 'saa': '0/1', 't': '0/1'}
+  strengthened_v1             pos   S1a    W3  refuted   F1=false NV=true NC=true nc=None r1=F r2=F r3=T ce=id forward y={'O_p0': '3/4', 'O_p1': '0/1', 'O_sAA': '0/1', 'O_sAa': '1/2', 'O_saa': '0/1'} z={'p0': '3/4', 'p1': '0/1', 'sAA': '0/1', 'sAa': '1/2', 'saa': '0/1', 't': '0/1'}
+  strengthened_v1             pos   S1a    W4  refuted   F1=false NV=true NC=true nc=None r1=F r2=F r3=T ce=id forward y={'O_p0': '3/4', 'O_p1': '0/1', 'O_sAA': '0/1', 'O_sAa': '1/2', 'O_saa': '0/1'} z={'p0': '3/4', 'p1': '0/1', 'sAA': '0/1', 'sAa': '1/2', 'saa': '0/1', 't': '0/1'}
+  strengthened_v1             pos   S1a    W5  refuted   F1=false NV=true NC=true nc=None r1=F r2=F r3=F ce=id forward y={'O_p0': '3/4', 'O_p1': '0/1', 'O_sAA': '0/1', 'O_sAa': '1/2', 'O_saa': '0/1'} z={'p0': '3/4', 'p1': '0/1', 'sAA': '0/1', 'sAa': '1/2', 'saa': '0/1', 't': '0/1'}
+  strengthened_v1             pos   S1a    Wc  refuted   F1=false NV=true NC=true nc=None r1=F r2=F r3=F ce=id forward y={'O_p0': '3/4', 'O_p1': '0/1', 'O_sAA': '0/1', 'O_sAa': '1/2', 'O_saa': '0/1'} z={'p0': '3/4', 'p1': '0/1', 'sAA': '0/1', 'sAa': '1/2', 'saa': '0/1', 't': '0/1'}
+  strengthened_v1             pos   S1a    Wt  refuted   F1=false NV=true NC=true nc=None r1=F r2=F r3=T ce=id forward y={'O_p0': '3/4', 'O_p1': '0/1', 'O_sAA': '0/1', 'O_sAa': '1/2', 'O_saa': '0/1'} z={'p0': '3/4', 'p1': '0/1', 'sAA': '0/1', 'sAa': '1/2', 'saa': '0/1', 't': '0/1'}
+  strengthened_v1             pos   S1c    W1  refuted   F1=false NV=true NC=true nc=None r1=F r2=F r3=F ce=id forward y={'O_p0': '3/4', 'O_p1': '0/1', 'O_sAA': '0/1', 'O_sAa': '1/2', 'O_saa': '0/1'} z={'p0': '3/4', 'p1': '0/1', 'sAA': '0/1', 'sAa': '1/2', 'saa': '0/1', 't': '0/1'}
+  strengthened_v1             pos   S1c    W2  refuted   F1=false NV=false NC=false nc=NC-2b r1=F r2=F r3=T ce=id forward y={'O_p0': '3/4', 'O_p1': '0/1', 'O_sAA': '0/1', 'O_sAa': '1/2', 'O_saa': '0/1'} z={'p0': '3/4', 'p1': '0/1', 'sAA': '0/1', 'sAa': '1/2', 'saa': '0/1', 't': '0/1'}
+  strengthened_v1             pos   S1c    W3  refuted   F1=false NV=true NC=true nc=None r1=F r2=F r3=T ce=id forward y={'O_p0': '3/4', 'O_p1': '0/1', 'O_sAA': '0/1', 'O_sAa': '1/2', 'O_saa': '0/1'} z={'p0': '3/4', 'p1': '0/1', 'sAA': '0/1', 'sAa': '1/2', 'saa': '0/1', 't': '0/1'}
+  strengthened_v1             pos   S1c    W4  refuted   F1=false NV=true NC=true nc=None r1=F r2=F r3=T ce=id forward y={'O_p0': '3/4', 'O_p1': '0/1', 'O_sAA': '0/1', 'O_sAa': '1/2', 'O_saa': '0/1'} z={'p0': '3/4', 'p1': '0/1', 'sAA': '0/1', 'sAa': '1/2', 'saa': '0/1', 't': '0/1'}
+  strengthened_v1             pos   S1c    W5  refuted   F1=false NV=true NC=true nc=None r1=F r2=F r3=F ce=id forward y={'O_p0': '3/4', 'O_p1': '0/1', 'O_sAA': '0/1', 'O_sAa': '1/2', 'O_saa': '0/1'} z={'p0': '3/4', 'p1': '0/1', 'sAA': '0/1', 'sAa': '1/2', 'saa': '0/1', 't': '0/1'}
+  strengthened_v1             pos   S1c    Wc  refuted   F1=false NV=true NC=true nc=None r1=F r2=F r3=F ce=id forward y={'O_p0': '3/4', 'O_p1': '0/1', 'O_sAA': '0/1', 'O_sAa': '1/2', 'O_saa': '0/1'} z={'p0': '3/4', 'p1': '0/1', 'sAA': '0/1', 'sAa': '1/2', 'saa': '0/1', 't': '0/1'}
+  strengthened_v1             pos   S1c    Wt  refuted   F1=false NV=true NC=true nc=None r1=F r2=F r3=T ce=id forward y={'O_p0': '3/4', 'O_p1': '0/1', 'O_sAA': '0/1', 'O_sAa': '1/2', 'O_saa': '0/1'} z={'p0': '3/4', 'p1': '0/1', 'sAA': '0/1', 'sAa': '1/2', 'saa': '0/1', 't': '0/1'}
+  strengthened_v1             pos   S1d    W1  refuted   F1=false NV=true NC=true nc=None r1=F r2=F r3=F ce=id backward y={'O_p0': '0/1', 'O_p1': '0/1', 'O_sAA': '0/1', 'O_sAa': '0/1', 'O_saa': '1/2'} z={}
+  strengthened_v1             pos   S1d    W2  refuted   F1=false NV=false NC=false nc=NC-2b r1=F r2=F r3=T ce=id backward y={'O_p0': '0/1', 'O_p1': '0/1', 'O_sAA': '0/1', 'O_sAa': '0/1', 'O_saa': '1/2'} z={}
+  strengthened_v1             pos   S1d    W3  refuted   F1=false NV=true NC=true nc=None r1=F r2=F r3=T ce=id backward y={'O_p0': '0/1', 'O_p1': '0/1', 'O_sAA': '0/1', 'O_sAa': '0/1', 'O_saa': '1/2'} z={}
+  strengthened_v1             pos   S1d    W4  refuted   F1=false NV=true NC=true nc=None r1=F r2=F r3=T ce=id backward y={'O_p0': '0/1', 'O_p1': '0/1', 'O_sAA': '0/1', 'O_sAa': '0/1', 'O_saa': '1/2'} z={}
+  strengthened_v1             pos   S1d    W5  refuted   F1=false NV=true NC=true nc=None r1=F r2=F r3=F ce=id backward y={'O_p0': '0/1', 'O_p1': '0/1', 'O_sAA': '0/1', 'O_sAa': '0/1', 'O_saa': '1/2'} z={}
+  strengthened_v1             pos   S1d    Wc  refuted   F1=false NV=true NC=true nc=None r1=F r2=F r3=F ce=id backward y={'O_p0': '0/1', 'O_p1': '0/1', 'O_sAA': '0/1', 'O_sAa': '0/1', 'O_saa': '1/2'} z={}
+  strengthened_v1             pos   S1d    Wt  refuted   F1=false NV=true NC=true nc=None r1=F r2=F r3=T ce=id backward y={'O_p0': '0/1', 'O_p1': '0/1', 'O_sAA': '0/1', 'O_sAa': '0/1', 'O_saa': '1/2'} z={}
+  strengthened_v1             pos   S1e    W1  refuted   F1=false NV=true NC=true nc=None r1=F r2=F r3=F ce=id backward y={'O_p0': '0/1', 'O_p1': '0/1', 'O_sAA': '0/1', 'O_sAa': '0/1', 'O_saa': '1/2'} z={}
+  strengthened_v1             pos   S1e    W2  refuted   F1=false NV=false NC=false nc=NC-2b r1=F r2=F r3=T ce=id backward y={'O_p0': '0/1', 'O_p1': '0/1', 'O_sAA': '0/1', 'O_sAa': '0/1', 'O_saa': '1/2'} z={}
+  strengthened_v1             pos   S1e    W3  refuted   F1=false NV=true NC=true nc=None r1=F r2=F r3=T ce=id backward y={'O_p0': '0/1', 'O_p1': '0/1', 'O_sAA': '0/1', 'O_sAa': '0/1', 'O_saa': '1/2'} z={}
+  strengthened_v1             pos   S1e    W4  refuted   F1=false NV=true NC=true nc=None r1=F r2=F r3=T ce=id backward y={'O_p0': '0/1', 'O_p1': '0/1', 'O_sAA': '0/1', 'O_sAa': '0/1', 'O_saa': '1/2'} z={}
+  strengthened_v1             pos   S1e    W5  refuted   F1=false NV=true NC=true nc=None r1=F r2=F r3=F ce=id backward y={'O_p0': '0/1', 'O_p1': '0/1', 'O_sAA': '0/1', 'O_sAa': '0/1', 'O_saa': '1/2'} z={}
+  strengthened_v1             pos   S1e    Wc  refuted   F1=false NV=true NC=true nc=None r1=F r2=F r3=F ce=id backward y={'O_p0': '0/1', 'O_p1': '0/1', 'O_sAA': '0/1', 'O_sAa': '0/1', 'O_saa': '1/2'} z={}
+  strengthened_v1             pos   S1e    Wt  refuted   F1=false NV=true NC=true nc=None r1=F r2=F r3=T ce=id backward y={'O_p0': '0/1', 'O_p1': '0/1', 'O_sAA': '0/1', 'O_sAa': '0/1', 'O_saa': '1/2'} z={}
+  strengthened_v1             pos   S1f    W1  refuted   F1=false NV=true NC=true nc=None r1=F r2=F r3=F ce=id forward y={'O_p0': '1/10', 'O_p1': '1/8', 'O_sAA': '1/1', 'O_sAa': '1/1', 'O_saa': '1/1'} z={'p0': '1/10', 'p1': '1/8', 'sAA': '1/1', 'sAa': '1/1', 'saa': '1/1', 't': '23/36'}
+  strengthened_v1             pos   S1f    W2  refuted   F1=false NV=false NC=false nc=NC-2b r1=F r2=F r3=T ce=id forward y={'O_p0': '1/10', 'O_p1': '1/8', 'O_sAA': '1/1', 'O_sAa': '1/1', 'O_saa': '1/1'} z={'p0': '1/10', 'p1': '1/8', 'sAA': '1/1', 'sAa': '1/1', 'saa': '1/1', 't': '23/36'}
+  strengthened_v1             pos   S1f    W3  refuted   F1=false NV=true NC=true nc=None r1=F r2=F r3=T ce=id forward y={'O_p0': '1/10', 'O_p1': '1/8', 'O_sAA': '1/1', 'O_sAa': '1/1', 'O_saa': '1/1'} z={'p0': '1/10', 'p1': '1/8', 'sAA': '1/1', 'sAa': '1/1', 'saa': '1/1', 't': '23/36'}
+  strengthened_v1             pos   S1f    W4  refuted   F1=false NV=true NC=true nc=None r1=F r2=F r3=T ce=id forward y={'O_p0': '1/10', 'O_p1': '1/8', 'O_sAA': '1/1', 'O_sAa': '1/1', 'O_saa': '1/1'} z={'p0': '1/10', 'p1': '1/8', 'sAA': '1/1', 'sAa': '1/1', 'saa': '1/1', 't': '23/36'}
+  strengthened_v1             pos   S1f    W5  refuted   F1=false NV=true NC=true nc=None r1=F r2=F r3=F ce=id forward y={'O_p0': '1/10', 'O_p1': '1/8', 'O_sAA': '1/1', 'O_sAa': '1/1', 'O_saa': '1/1'} z={'p0': '1/10', 'p1': '1/8', 'sAA': '1/1', 'sAa': '1/1', 'saa': '1/1', 't': '23/36'}
+  strengthened_v1             pos   S1f    Wc  refuted   F1=false NV=true NC=true nc=None r1=F r2=F r3=F ce=id forward y={'O_p0': '1/10', 'O_p1': '1/8', 'O_sAA': '1/1', 'O_sAa': '1/1', 'O_saa': '1/1'} z={'p0': '1/10', 'p1': '1/8', 'sAA': '1/1', 'sAa': '1/1', 'saa': '1/1', 't': '23/36'}
+  strengthened_v1             pos   S1f    Wt  refuted   F1=false NV=true NC=true nc=None r1=F r2=F r3=T ce=id forward y={'O_p0': '1/10', 'O_p1': '1/8', 'O_sAA': '1/1', 'O_sAa': '1/1', 'O_saa': '1/1'} z={'p0': '1/10', 'p1': '1/8', 'sAA': '1/1', 'sAa': '1/1', 'saa': '1/1', 't': '23/36'}
+  strengthened_v1             pos   far    W1  refuted   F1=false NV=true NC=true nc=None r1=F r2=F r3=F ce=id backward y={'O_p0': '0/1', 'O_p1': '0/1', 'O_sAA': '0/1', 'O_sAa': '0/1', 'O_saa': '1/2'} z={}
+  strengthened_v1             pos   far    W2  refuted   F1=false NV=false NC=false nc=NC-2b r1=F r2=F r3=T ce=id backward y={'O_p0': '0/1', 'O_p1': '0/1', 'O_sAA': '0/1', 'O_sAa': '0/1', 'O_saa': '1/2'} z={}
+  strengthened_v1             pos   far    W3  refuted   F1=false NV=true NC=true nc=None r1=F r2=F r3=T ce=id backward y={'O_p0': '0/1', 'O_p1': '0/1', 'O_sAA': '0/1', 'O_sAa': '0/1', 'O_saa': '1/2'} z={}
+  strengthened_v1             pos   far    W4  refuted   F1=false NV=true NC=true nc=None r1=F r2=F r3=T ce=id backward y={'O_p0': '0/1', 'O_p1': '0/1', 'O_sAA': '0/1', 'O_sAa': '0/1', 'O_saa': '1/2'} z={}
+  strengthened_v1             pos   far    W5  refuted   F1=false NV=true NC=true nc=None r1=F r2=F r3=F ce=id backward y={'O_p0': '0/1', 'O_p1': '0/1', 'O_sAA': '0/1', 'O_sAa': '0/1', 'O_saa': '1/2'} z={}
+  strengthened_v1             pos   far    Wc  refuted   F1=false NV=true NC=true nc=None r1=F r2=F r3=F ce=id backward y={'O_p0': '0/1', 'O_p1': '0/1', 'O_sAA': '0/1', 'O_sAa': '0/1', 'O_saa': '1/2'} z={}
+  strengthened_v1             pos   far    Wt  refuted   F1=false NV=true NC=true nc=None r1=F r2=F r3=T ce=id backward y={'O_p0': '0/1', 'O_p1': '0/1', 'O_sAA': '0/1', 'O_sAa': '0/1', 'O_saa': '1/2'} z={}
+  strengthened_v1             pos   B9     W1  refuted   F1=false NV=true NC=true nc=None r1=F r2=F r3=F ce=id backward y={'O_p0': '0/1', 'O_p1': '0/1', 'O_sAA': '0/1', 'O_sAa': '0/1', 'O_saa': '1/2'} z={}
+  strengthened_v1             pos   B9     W2  refuted   F1=false NV=false NC=false nc=NC-2b r1=F r2=F r3=T ce=id backward y={'O_p0': '0/1', 'O_p1': '0/1', 'O_sAA': '0/1', 'O_sAa': '0/1', 'O_saa': '1/2'} z={}
+  strengthened_v1             pos   B9     W3  refuted   F1=false NV=true NC=true nc=None r1=F r2=F r3=T ce=id backward y={'O_p0': '0/1', 'O_p1': '0/1', 'O_sAA': '0/1', 'O_sAa': '0/1', 'O_saa': '1/2'} z={}
+  strengthened_v1             pos   B9     W4  refuted   F1=false NV=true NC=true nc=None r1=F r2=F r3=T ce=id backward y={'O_p0': '0/1', 'O_p1': '0/1', 'O_sAA': '0/1', 'O_sAa': '0/1', 'O_saa': '1/2'} z={}
+  strengthened_v1             pos   B9     W5  refuted   F1=false NV=true NC=true nc=None r1=F r2=F r3=F ce=id backward y={'O_p0': '0/1', 'O_p1': '0/1', 'O_sAA': '0/1', 'O_sAa': '0/1', 'O_saa': '1/2'} z={}
+  strengthened_v1             pos   B9     Wc  refuted   F1=false NV=true NC=true nc=None r1=F r2=F r3=F ce=id backward y={'O_p0': '0/1', 'O_p1': '0/1', 'O_sAA': '0/1', 'O_sAa': '0/1', 'O_saa': '1/2'} z={}
+  strengthened_v1             pos   B9     Wt  refuted   F1=false NV=true NC=true nc=None r1=F r2=F r3=T ce=id backward y={'O_p0': '0/1', 'O_p1': '0/1', 'O_sAA': '0/1', 'O_sAa': '0/1', 'O_saa': '1/2'} z={}
+  strengthened_v1             nopos G      W1  certified F1=true NV=true NC=true nc=None r1=- r2=- r3=- ce=-
+  strengthened_v1             nopos G      W2  certified F1=true NV=true NC=true nc=None r1=- r2=- r3=- ce=-
+  strengthened_v1             nopos G      W3  certified F1=true NV=true NC=true nc=None r1=- r2=- r3=- ce=-
+  strengthened_v1             nopos G      W4  certified F1=true NV=true NC=true nc=None r1=- r2=- r3=- ce=-
+  strengthened_v1             nopos G      W5  certified F1=true NV=true NC=true nc=None r1=- r2=- r3=- ce=-
+  strengthened_v1             nopos G      Wc  certified F1=true NV=true NC=true nc=None r1=- r2=- r3=- ce=-
+  strengthened_v1             nopos G      Wt  certified F1=true NV=true NC=true nc=None r1=- r2=- r3=- ce=-
+  strengthened_v1             nopos O_anch W1  certified F1=true NV=true NC=true nc=None r1=- r2=- r3=- ce=-
+  strengthened_v1             nopos O_anch W2  refuted   F1=false NV=false NC=false nc=NC-2b r1=F r2=T r3=T ce=eW2 forward y={'O_p0': '3/4', 'O_p1': '9/10', 'O_sAA': '0/1', 'O_sAa': '1/2', 'O_saa': '0/1'} z={'p0': '3/4', 'p1': '9/10', 'sAA': '0/1', 'sAa': '1/2', 'saa': '0/1', 't': '9/10'}
+  strengthened_v1             nopos O_anch W3  refuted   F1=false NV=true NC=true nc=None r1=F r2=T r3=T ce=eW3 forward y={'O_p0': '3/4', 'O_p1': '9/10', 'O_sAA': '0/1', 'O_sAa': '1/2', 'O_saa': '0/1'} z={'p0': '3/4', 'p1': '9/10', 'sAA': '0/1', 'sAa': '1/2', 'saa': '0/1', 't': '9/10'}
+  strengthened_v1             nopos O_anch W4  refuted   F1=false NV=true NC=true nc=None r1=F r2=T r3=T ce=eW4 forward y={'O_p0': '3/4', 'O_p1': '11/20', 'O_sAA': '0/1', 'O_sAa': '1/2', 'O_saa': '0/1'} z={'p0': '3/4', 'p1': '11/20', 'sAA': '0/1', 'sAa': '1/2', 'saa': '0/1', 't': '11/20'}
+  strengthened_v1             nopos O_anch W5  certified F1=true NV=true NC=true nc=None r1=- r2=- r3=- ce=-
+  strengthened_v1             nopos O_anch Wc  certified F1=true NV=true NC=true nc=None r1=- r2=- r3=- ce=-
+  strengthened_v1             nopos O_anch Wt  refuted   F1=false NV=true NC=true nc=None r1=F r2=T r3=T ce=eWt forward y={'O_p0': '3/4', 'O_p1': '51/100', 'O_sAA': '0/1', 'O_sAa': '1/2', 'O_saa': '0/1'} z={'p0': '3/4', 'p1': '51/100', 'sAA': '0/1', 'sAa': '1/2', 'saa': '0/1', 't': '51/100'}
+  strengthened_v1             nopos S1a    W1  refuted   F1=false NV=true NC=true nc=None r1=F r2=F r3=F ce=id forward y={'O_p0': '3/4', 'O_p1': '0/1', 'O_sAA': '0/1', 'O_sAa': '1/2', 'O_saa': '0/1'} z={'p0': '3/4', 'p1': '0/1', 'sAA': '0/1', 'sAa': '1/2', 'saa': '0/1', 't': '0/1'}
+  strengthened_v1             nopos S1a    W2  refuted   F1=false NV=false NC=false nc=NC-2b r1=F r2=F r3=T ce=id forward y={'O_p0': '3/4', 'O_p1': '0/1', 'O_sAA': '0/1', 'O_sAa': '1/2', 'O_saa': '0/1'} z={'p0': '3/4', 'p1': '0/1', 'sAA': '0/1', 'sAa': '1/2', 'saa': '0/1', 't': '0/1'}
+  strengthened_v1             nopos S1a    W3  refuted   F1=false NV=true NC=true nc=None r1=F r2=F r3=T ce=id forward y={'O_p0': '3/4', 'O_p1': '0/1', 'O_sAA': '0/1', 'O_sAa': '1/2', 'O_saa': '0/1'} z={'p0': '3/4', 'p1': '0/1', 'sAA': '0/1', 'sAa': '1/2', 'saa': '0/1', 't': '0/1'}
+  strengthened_v1             nopos S1a    W4  refuted   F1=false NV=true NC=true nc=None r1=F r2=F r3=T ce=id forward y={'O_p0': '3/4', 'O_p1': '0/1', 'O_sAA': '0/1', 'O_sAa': '1/2', 'O_saa': '0/1'} z={'p0': '3/4', 'p1': '0/1', 'sAA': '0/1', 'sAa': '1/2', 'saa': '0/1', 't': '0/1'}
+  strengthened_v1             nopos S1a    W5  refuted   F1=false NV=true NC=true nc=None r1=F r2=F r3=F ce=id forward y={'O_p0': '3/4', 'O_p1': '0/1', 'O_sAA': '0/1', 'O_sAa': '1/2', 'O_saa': '0/1'} z={'p0': '3/4', 'p1': '0/1', 'sAA': '0/1', 'sAa': '1/2', 'saa': '0/1', 't': '0/1'}
+  strengthened_v1             nopos S1a    Wc  refuted   F1=false NV=true NC=true nc=None r1=F r2=F r3=F ce=id forward y={'O_p0': '3/4', 'O_p1': '0/1', 'O_sAA': '0/1', 'O_sAa': '1/2', 'O_saa': '0/1'} z={'p0': '3/4', 'p1': '0/1', 'sAA': '0/1', 'sAa': '1/2', 'saa': '0/1', 't': '0/1'}
+  strengthened_v1             nopos S1a    Wt  refuted   F1=false NV=true NC=true nc=None r1=F r2=F r3=T ce=id forward y={'O_p0': '3/4', 'O_p1': '0/1', 'O_sAA': '0/1', 'O_sAa': '1/2', 'O_saa': '0/1'} z={'p0': '3/4', 'p1': '0/1', 'sAA': '0/1', 'sAa': '1/2', 'saa': '0/1', 't': '0/1'}
+  strengthened_v1             nopos S1c    W1  refuted   F1=false NV=true NC=true nc=None r1=F r2=F r3=F ce=id forward y={'O_p0': '3/4', 'O_p1': '0/1', 'O_sAA': '0/1', 'O_sAa': '1/2', 'O_saa': '0/1'} z={'p0': '3/4', 'p1': '0/1', 'sAA': '0/1', 'sAa': '1/2', 'saa': '0/1', 't': '0/1'}
+  strengthened_v1             nopos S1c    W2  refuted   F1=false NV=false NC=false nc=NC-2b r1=F r2=F r3=T ce=id forward y={'O_p0': '3/4', 'O_p1': '0/1', 'O_sAA': '0/1', 'O_sAa': '1/2', 'O_saa': '0/1'} z={'p0': '3/4', 'p1': '0/1', 'sAA': '0/1', 'sAa': '1/2', 'saa': '0/1', 't': '0/1'}
+  strengthened_v1             nopos S1c    W3  refuted   F1=false NV=true NC=true nc=None r1=F r2=F r3=T ce=id forward y={'O_p0': '3/4', 'O_p1': '0/1', 'O_sAA': '0/1', 'O_sAa': '1/2', 'O_saa': '0/1'} z={'p0': '3/4', 'p1': '0/1', 'sAA': '0/1', 'sAa': '1/2', 'saa': '0/1', 't': '0/1'}
+  strengthened_v1             nopos S1c    W4  refuted   F1=false NV=true NC=true nc=None r1=F r2=F r3=T ce=id forward y={'O_p0': '3/4', 'O_p1': '0/1', 'O_sAA': '0/1', 'O_sAa': '1/2', 'O_saa': '0/1'} z={'p0': '3/4', 'p1': '0/1', 'sAA': '0/1', 'sAa': '1/2', 'saa': '0/1', 't': '0/1'}
+  strengthened_v1             nopos S1c    W5  refuted   F1=false NV=true NC=true nc=None r1=F r2=F r3=F ce=id forward y={'O_p0': '3/4', 'O_p1': '0/1', 'O_sAA': '0/1', 'O_sAa': '1/2', 'O_saa': '0/1'} z={'p0': '3/4', 'p1': '0/1', 'sAA': '0/1', 'sAa': '1/2', 'saa': '0/1', 't': '0/1'}
+  strengthened_v1             nopos S1c    Wc  refuted   F1=false NV=true NC=true nc=None r1=F r2=F r3=F ce=id forward y={'O_p0': '3/4', 'O_p1': '0/1', 'O_sAA': '0/1', 'O_sAa': '1/2', 'O_saa': '0/1'} z={'p0': '3/4', 'p1': '0/1', 'sAA': '0/1', 'sAa': '1/2', 'saa': '0/1', 't': '0/1'}
+  strengthened_v1             nopos S1c    Wt  refuted   F1=false NV=true NC=true nc=None r1=F r2=F r3=T ce=id forward y={'O_p0': '3/4', 'O_p1': '0/1', 'O_sAA': '0/1', 'O_sAa': '1/2', 'O_saa': '0/1'} z={'p0': '3/4', 'p1': '0/1', 'sAA': '0/1', 'sAa': '1/2', 'saa': '0/1', 't': '0/1'}
+  strengthened_v1             nopos S1d    W1  refuted   F1=false NV=true NC=true nc=None r1=F r2=F r3=F ce=id backward y={'O_p0': '0/1', 'O_p1': '0/1', 'O_sAA': '0/1', 'O_sAa': '0/1', 'O_saa': '0/1'} z={}
+  strengthened_v1             nopos S1d    W2  refuted   F1=false NV=false NC=false nc=NC-2b r1=F r2=F r3=T ce=id backward y={'O_p0': '0/1', 'O_p1': '0/1', 'O_sAA': '0/1', 'O_sAa': '0/1', 'O_saa': '0/1'} z={}
+  strengthened_v1             nopos S1d    W3  refuted   F1=false NV=true NC=true nc=None r1=F r2=F r3=T ce=id backward y={'O_p0': '0/1', 'O_p1': '0/1', 'O_sAA': '0/1', 'O_sAa': '0/1', 'O_saa': '0/1'} z={}
+  strengthened_v1             nopos S1d    W4  refuted   F1=false NV=true NC=true nc=None r1=F r2=F r3=T ce=id backward y={'O_p0': '0/1', 'O_p1': '0/1', 'O_sAA': '0/1', 'O_sAa': '0/1', 'O_saa': '0/1'} z={}
+  strengthened_v1             nopos S1d    W5  refuted   F1=false NV=true NC=true nc=None r1=F r2=F r3=F ce=id backward y={'O_p0': '0/1', 'O_p1': '0/1', 'O_sAA': '0/1', 'O_sAa': '0/1', 'O_saa': '0/1'} z={}
+  strengthened_v1             nopos S1d    Wc  refuted   F1=false NV=true NC=true nc=None r1=F r2=F r3=F ce=id backward y={'O_p0': '0/1', 'O_p1': '0/1', 'O_sAA': '0/1', 'O_sAa': '0/1', 'O_saa': '0/1'} z={}
+  strengthened_v1             nopos S1d    Wt  refuted   F1=false NV=true NC=true nc=None r1=F r2=F r3=T ce=id backward y={'O_p0': '0/1', 'O_p1': '0/1', 'O_sAA': '0/1', 'O_sAa': '0/1', 'O_saa': '0/1'} z={}
+  strengthened_v1             nopos S1e    W1  refuted   F1=false NV=true NC=true nc=None r1=F r2=F r3=F ce=id backward y={'O_p0': '0/1', 'O_p1': '0/1', 'O_sAA': '0/1', 'O_sAa': '0/1', 'O_saa': '0/1'} z={}
+  strengthened_v1             nopos S1e    W2  refuted   F1=false NV=false NC=false nc=NC-2b r1=F r2=F r3=T ce=id backward y={'O_p0': '0/1', 'O_p1': '0/1', 'O_sAA': '0/1', 'O_sAa': '0/1', 'O_saa': '0/1'} z={}
+  strengthened_v1             nopos S1e    W3  refuted   F1=false NV=true NC=true nc=None r1=F r2=F r3=T ce=id backward y={'O_p0': '0/1', 'O_p1': '0/1', 'O_sAA': '0/1', 'O_sAa': '0/1', 'O_saa': '0/1'} z={}
+  strengthened_v1             nopos S1e    W4  refuted   F1=false NV=true NC=true nc=None r1=F r2=F r3=T ce=id backward y={'O_p0': '0/1', 'O_p1': '0/1', 'O_sAA': '0/1', 'O_sAa': '0/1', 'O_saa': '0/1'} z={}
+  strengthened_v1             nopos S1e    W5  refuted   F1=false NV=true NC=true nc=None r1=F r2=F r3=F ce=id backward y={'O_p0': '0/1', 'O_p1': '0/1', 'O_sAA': '0/1', 'O_sAa': '0/1', 'O_saa': '0/1'} z={}
+  strengthened_v1             nopos S1e    Wc  refuted   F1=false NV=true NC=true nc=None r1=F r2=F r3=F ce=id backward y={'O_p0': '0/1', 'O_p1': '0/1', 'O_sAA': '0/1', 'O_sAa': '0/1', 'O_saa': '0/1'} z={}
+  strengthened_v1             nopos S1e    Wt  refuted   F1=false NV=true NC=true nc=None r1=F r2=F r3=T ce=id backward y={'O_p0': '0/1', 'O_p1': '0/1', 'O_sAA': '0/1', 'O_sAa': '0/1', 'O_saa': '0/1'} z={}
+  strengthened_v1             nopos S1f    W1  refuted   F1=false NV=true NC=true nc=None r1=F r2=F r3=F ce=id forward y={'O_p0': '1/10', 'O_p1': '1/8', 'O_sAA': '1/1', 'O_sAa': '1/1', 'O_saa': '1/1'} z={'p0': '1/10', 'p1': '1/8', 'sAA': '1/1', 'sAa': '1/1', 'saa': '1/1', 't': '23/36'}
+  strengthened_v1             nopos S1f    W2  refuted   F1=false NV=false NC=false nc=NC-2b r1=F r2=F r3=T ce=id forward y={'O_p0': '1/10', 'O_p1': '1/8', 'O_sAA': '1/1', 'O_sAa': '1/1', 'O_saa': '1/1'} z={'p0': '1/10', 'p1': '1/8', 'sAA': '1/1', 'sAa': '1/1', 'saa': '1/1', 't': '23/36'}
+  strengthened_v1             nopos S1f    W3  refuted   F1=false NV=true NC=true nc=None r1=F r2=F r3=T ce=id forward y={'O_p0': '1/10', 'O_p1': '1/8', 'O_sAA': '1/1', 'O_sAa': '1/1', 'O_saa': '1/1'} z={'p0': '1/10', 'p1': '1/8', 'sAA': '1/1', 'sAa': '1/1', 'saa': '1/1', 't': '23/36'}
+  strengthened_v1             nopos S1f    W4  refuted   F1=false NV=true NC=true nc=None r1=F r2=F r3=T ce=id forward y={'O_p0': '1/10', 'O_p1': '1/8', 'O_sAA': '1/1', 'O_sAa': '1/1', 'O_saa': '1/1'} z={'p0': '1/10', 'p1': '1/8', 'sAA': '1/1', 'sAa': '1/1', 'saa': '1/1', 't': '23/36'}
+  strengthened_v1             nopos S1f    W5  refuted   F1=false NV=true NC=true nc=None r1=F r2=F r3=F ce=id forward y={'O_p0': '1/10', 'O_p1': '1/8', 'O_sAA': '1/1', 'O_sAa': '1/1', 'O_saa': '1/1'} z={'p0': '1/10', 'p1': '1/8', 'sAA': '1/1', 'sAa': '1/1', 'saa': '1/1', 't': '23/36'}
+  strengthened_v1             nopos S1f    Wc  refuted   F1=false NV=true NC=true nc=None r1=F r2=F r3=F ce=id forward y={'O_p0': '1/10', 'O_p1': '1/8', 'O_sAA': '1/1', 'O_sAa': '1/1', 'O_saa': '1/1'} z={'p0': '1/10', 'p1': '1/8', 'sAA': '1/1', 'sAa': '1/1', 'saa': '1/1', 't': '23/36'}
+  strengthened_v1             nopos S1f    Wt  refuted   F1=false NV=true NC=true nc=None r1=F r2=F r3=T ce=id forward y={'O_p0': '1/10', 'O_p1': '1/8', 'O_sAA': '1/1', 'O_sAa': '1/1', 'O_saa': '1/1'} z={'p0': '1/10', 'p1': '1/8', 'sAA': '1/1', 'sAa': '1/1', 'saa': '1/1', 't': '23/36'}
+  strengthened_v1             nopos far    W1  refuted   F1=false NV=true NC=true nc=None r1=F r2=F r3=F ce=id backward y={'O_p0': '0/1', 'O_p1': '0/1', 'O_sAA': '0/1', 'O_sAa': '0/1', 'O_saa': '0/1'} z={}
+  strengthened_v1             nopos far    W2  refuted   F1=false NV=false NC=false nc=NC-2b r1=F r2=F r3=T ce=id backward y={'O_p0': '0/1', 'O_p1': '0/1', 'O_sAA': '0/1', 'O_sAa': '0/1', 'O_saa': '0/1'} z={}
+  strengthened_v1             nopos far    W3  refuted   F1=false NV=true NC=true nc=None r1=F r2=F r3=T ce=id backward y={'O_p0': '0/1', 'O_p1': '0/1', 'O_sAA': '0/1', 'O_sAa': '0/1', 'O_saa': '0/1'} z={}
+  strengthened_v1             nopos far    W4  refuted   F1=false NV=true NC=true nc=None r1=F r2=F r3=T ce=id backward y={'O_p0': '0/1', 'O_p1': '0/1', 'O_sAA': '0/1', 'O_sAa': '0/1', 'O_saa': '0/1'} z={}
+  strengthened_v1             nopos far    W5  refuted   F1=false NV=true NC=true nc=None r1=F r2=F r3=F ce=id backward y={'O_p0': '0/1', 'O_p1': '0/1', 'O_sAA': '0/1', 'O_sAa': '0/1', 'O_saa': '0/1'} z={}
+  strengthened_v1             nopos far    Wc  refuted   F1=false NV=true NC=true nc=None r1=F r2=F r3=F ce=id backward y={'O_p0': '0/1', 'O_p1': '0/1', 'O_sAA': '0/1', 'O_sAa': '0/1', 'O_saa': '0/1'} z={}
+  strengthened_v1             nopos far    Wt  refuted   F1=false NV=true NC=true nc=None r1=F r2=F r3=T ce=id backward y={'O_p0': '0/1', 'O_p1': '0/1', 'O_sAA': '0/1', 'O_sAa': '0/1', 'O_saa': '0/1'} z={}
+  strengthened_v1             nopos B9     W1  refuted   F1=false NV=true NC=true nc=None r1=F r2=F r3=F ce=id backward y={'O_p0': '0/1', 'O_p1': '0/1', 'O_sAA': '0/1', 'O_sAa': '0/1', 'O_saa': '0/1'} z={}
+  strengthened_v1             nopos B9     W2  refuted   F1=false NV=false NC=false nc=NC-2b r1=F r2=F r3=T ce=id backward y={'O_p0': '0/1', 'O_p1': '0/1', 'O_sAA': '0/1', 'O_sAa': '0/1', 'O_saa': '0/1'} z={}
+  strengthened_v1             nopos B9     W3  refuted   F1=false NV=true NC=true nc=None r1=F r2=F r3=T ce=id backward y={'O_p0': '0/1', 'O_p1': '0/1', 'O_sAA': '0/1', 'O_sAa': '0/1', 'O_saa': '0/1'} z={}
+  strengthened_v1             nopos B9     W4  refuted   F1=false NV=true NC=true nc=None r1=F r2=F r3=T ce=id backward y={'O_p0': '0/1', 'O_p1': '0/1', 'O_sAA': '0/1', 'O_sAa': '0/1', 'O_saa': '0/1'} z={}
+  strengthened_v1             nopos B9     W5  refuted   F1=false NV=true NC=true nc=None r1=F r2=F r3=F ce=id backward y={'O_p0': '0/1', 'O_p1': '0/1', 'O_sAA': '0/1', 'O_sAa': '0/1', 'O_saa': '0/1'} z={}
+  strengthened_v1             nopos B9     Wc  refuted   F1=false NV=true NC=true nc=None r1=F r2=F r3=F ce=id backward y={'O_p0': '0/1', 'O_p1': '0/1', 'O_sAA': '0/1', 'O_sAa': '0/1', 'O_saa': '0/1'} z={}
+  strengthened_v1             nopos B9     Wt  refuted   F1=false NV=true NC=true nc=None r1=F r2=F r3=T ce=id backward y={'O_p0': '0/1', 'O_p1': '0/1', 'O_sAA': '0/1', 'O_sAa': '0/1', 'O_saa': '0/1'} z={}
+  strengthened_v2_assigned    pos   G      W1  certified F1=true NV=true NC=true nc=None r1=- r2=- r3=- ce=-
+  strengthened_v2_assigned    pos   G      W2  certified F1=true NV=true NC=true nc=None r1=- r2=- r3=- ce=-
+  strengthened_v2_assigned    pos   G      W3  certified F1=true NV=true NC=true nc=None r1=- r2=- r3=- ce=-
+  strengthened_v2_assigned    pos   G      W4  certified F1=true NV=true NC=true nc=None r1=- r2=- r3=- ce=-
+  strengthened_v2_assigned    pos   G      W5  certified F1=true NV=true NC=true nc=None r1=- r2=- r3=- ce=-
+  strengthened_v2_assigned    pos   G      Wc  certified F1=true NV=true NC=true nc=None r1=- r2=- r3=- ce=-
+  strengthened_v2_assigned    pos   G      Wt  certified F1=true NV=true NC=true nc=None r1=- r2=- r3=- ce=-
+  strengthened_v2_assigned    pos   O_anch W1  certified F1=true NV=true NC=true nc=None r1=- r2=- r3=- ce=-
+  strengthened_v2_assigned    pos   O_anch W2  refuted   F1=false NV=false NC=false nc=NC-3 r1=F r2=T r3=T ce=eW2 forward y={'O_p0': '3/4', 'O_p1': '9/10', 'O_sAA': '0/1', 'O_sAa': '1/2', 'O_saa': '0/1'} z={'p0': '3/4', 'p1': '9/10', 'sAA': '0/1', 'sAa': '1/2', 'saa': '0/1', 't': '9/10'}
+  strengthened_v2_assigned    pos   O_anch W3  refuted   F1=false NV=true NC=true nc=None r1=F r2=T r3=T ce=eW3 forward y={'O_p0': '3/4', 'O_p1': '9/10', 'O_sAA': '0/1', 'O_sAa': '1/2', 'O_saa': '0/1'} z={'p0': '3/4', 'p1': '9/10', 'sAA': '0/1', 'sAa': '1/2', 'saa': '0/1', 't': '9/10'}
+  strengthened_v2_assigned    pos   O_anch W4  refuted   F1=false NV=true NC=true nc=None r1=F r2=T r3=T ce=eW4 forward y={'O_p0': '3/4', 'O_p1': '11/20', 'O_sAA': '0/1', 'O_sAa': '1/2', 'O_saa': '0/1'} z={'p0': '3/4', 'p1': '11/20', 'sAA': '0/1', 'sAa': '1/2', 'saa': '0/1', 't': '11/20'}
+  strengthened_v2_assigned    pos   O_anch W5  certified F1=true NV=true NC=true nc=None r1=- r2=- r3=- ce=-
+  strengthened_v2_assigned    pos   O_anch Wc  certified F1=true NV=true NC=true nc=None r1=- r2=- r3=- ce=-
+  strengthened_v2_assigned    pos   O_anch Wt  refuted   F1=false NV=true NC=true nc=None r1=F r2=T r3=T ce=eWt forward y={'O_p0': '3/4', 'O_p1': '51/100', 'O_sAA': '0/1', 'O_sAa': '1/2', 'O_saa': '0/1'} z={'p0': '3/4', 'p1': '51/100', 'sAA': '0/1', 'sAa': '1/2', 'saa': '0/1', 't': '51/100'}
+  strengthened_v2_assigned    pos   S1a    W1  refuted   F1=false NV=true NC=true nc=None r1=F r2=F r3=F ce=id forward y={'O_p0': '3/4', 'O_p1': '0/1', 'O_sAA': '0/1', 'O_sAa': '1/2', 'O_saa': '0/1'} z={'p0': '3/4', 'p1': '0/1', 'sAA': '0/1', 'sAa': '1/2', 'saa': '0/1', 't': '0/1'}
+  strengthened_v2_assigned    pos   S1a    W2  refuted   F1=false NV=false NC=false nc=NC-3 r1=F r2=F r3=T ce=id forward y={'O_p0': '3/4', 'O_p1': '0/1', 'O_sAA': '0/1', 'O_sAa': '1/2', 'O_saa': '0/1'} z={'p0': '3/4', 'p1': '0/1', 'sAA': '0/1', 'sAa': '1/2', 'saa': '0/1', 't': '0/1'}
+  strengthened_v2_assigned    pos   S1a    W3  refuted   F1=false NV=true NC=true nc=None r1=F r2=F r3=T ce=id forward y={'O_p0': '3/4', 'O_p1': '0/1', 'O_sAA': '0/1', 'O_sAa': '1/2', 'O_saa': '0/1'} z={'p0': '3/4', 'p1': '0/1', 'sAA': '0/1', 'sAa': '1/2', 'saa': '0/1', 't': '0/1'}
+  strengthened_v2_assigned    pos   S1a    W4  refuted   F1=false NV=true NC=true nc=None r1=F r2=F r3=T ce=id forward y={'O_p0': '3/4', 'O_p1': '0/1', 'O_sAA': '0/1', 'O_sAa': '1/2', 'O_saa': '0/1'} z={'p0': '3/4', 'p1': '0/1', 'sAA': '0/1', 'sAa': '1/2', 'saa': '0/1', 't': '0/1'}
+  strengthened_v2_assigned    pos   S1a    W5  refuted   F1=false NV=true NC=true nc=None r1=F r2=F r3=F ce=id forward y={'O_p0': '3/4', 'O_p1': '0/1', 'O_sAA': '0/1', 'O_sAa': '1/2', 'O_saa': '0/1'} z={'p0': '3/4', 'p1': '0/1', 'sAA': '0/1', 'sAa': '1/2', 'saa': '0/1', 't': '0/1'}
+  strengthened_v2_assigned    pos   S1a    Wc  refuted   F1=false NV=true NC=true nc=None r1=F r2=F r3=F ce=id forward y={'O_p0': '3/4', 'O_p1': '0/1', 'O_sAA': '0/1', 'O_sAa': '1/2', 'O_saa': '0/1'} z={'p0': '3/4', 'p1': '0/1', 'sAA': '0/1', 'sAa': '1/2', 'saa': '0/1', 't': '0/1'}
+  strengthened_v2_assigned    pos   S1a    Wt  refuted   F1=false NV=true NC=true nc=None r1=F r2=F r3=T ce=id forward y={'O_p0': '3/4', 'O_p1': '0/1', 'O_sAA': '0/1', 'O_sAa': '1/2', 'O_saa': '0/1'} z={'p0': '3/4', 'p1': '0/1', 'sAA': '0/1', 'sAa': '1/2', 'saa': '0/1', 't': '0/1'}
+  strengthened_v2_assigned    pos   S1c    W1  refuted   F1=false NV=true NC=true nc=None r1=F r2=F r3=F ce=id forward y={'O_p0': '3/4', 'O_p1': '0/1', 'O_sAA': '0/1', 'O_sAa': '1/2', 'O_saa': '0/1'} z={'p0': '3/4', 'p1': '0/1', 'sAA': '0/1', 'sAa': '1/2', 'saa': '0/1', 't': '0/1'}
+  strengthened_v2_assigned    pos   S1c    W2  refuted   F1=false NV=false NC=false nc=NC-3 r1=F r2=F r3=T ce=id forward y={'O_p0': '3/4', 'O_p1': '0/1', 'O_sAA': '0/1', 'O_sAa': '1/2', 'O_saa': '0/1'} z={'p0': '3/4', 'p1': '0/1', 'sAA': '0/1', 'sAa': '1/2', 'saa': '0/1', 't': '0/1'}
+  strengthened_v2_assigned    pos   S1c    W3  refuted   F1=false NV=true NC=true nc=None r1=F r2=F r3=T ce=id forward y={'O_p0': '3/4', 'O_p1': '0/1', 'O_sAA': '0/1', 'O_sAa': '1/2', 'O_saa': '0/1'} z={'p0': '3/4', 'p1': '0/1', 'sAA': '0/1', 'sAa': '1/2', 'saa': '0/1', 't': '0/1'}
+  strengthened_v2_assigned    pos   S1c    W4  refuted   F1=false NV=true NC=true nc=None r1=F r2=F r3=T ce=id forward y={'O_p0': '3/4', 'O_p1': '0/1', 'O_sAA': '0/1', 'O_sAa': '1/2', 'O_saa': '0/1'} z={'p0': '3/4', 'p1': '0/1', 'sAA': '0/1', 'sAa': '1/2', 'saa': '0/1', 't': '0/1'}
+  strengthened_v2_assigned    pos   S1c    W5  refuted   F1=false NV=true NC=true nc=None r1=F r2=F r3=F ce=id forward y={'O_p0': '3/4', 'O_p1': '0/1', 'O_sAA': '0/1', 'O_sAa': '1/2', 'O_saa': '0/1'} z={'p0': '3/4', 'p1': '0/1', 'sAA': '0/1', 'sAa': '1/2', 'saa': '0/1', 't': '0/1'}
+  strengthened_v2_assigned    pos   S1c    Wc  refuted   F1=false NV=true NC=true nc=None r1=F r2=F r3=F ce=id forward y={'O_p0': '3/4', 'O_p1': '0/1', 'O_sAA': '0/1', 'O_sAa': '1/2', 'O_saa': '0/1'} z={'p0': '3/4', 'p1': '0/1', 'sAA': '0/1', 'sAa': '1/2', 'saa': '0/1', 't': '0/1'}
+  strengthened_v2_assigned    pos   S1c    Wt  refuted   F1=false NV=true NC=true nc=None r1=F r2=F r3=T ce=id forward y={'O_p0': '3/4', 'O_p1': '0/1', 'O_sAA': '0/1', 'O_sAa': '1/2', 'O_saa': '0/1'} z={'p0': '3/4', 'p1': '0/1', 'sAA': '0/1', 'sAa': '1/2', 'saa': '0/1', 't': '0/1'}
+  strengthened_v2_assigned    pos   S1d    W1  refuted   F1=false NV=true NC=true nc=None r1=F r2=F r3=F ce=id backward y={'O_p0': '0/1', 'O_p1': '0/1', 'O_sAA': '0/1', 'O_sAa': '0/1', 'O_saa': '1/2'} z={}
+  strengthened_v2_assigned    pos   S1d    W2  refuted   F1=false NV=false NC=false nc=NC-3 r1=F r2=F r3=T ce=id backward y={'O_p0': '0/1', 'O_p1': '0/1', 'O_sAA': '0/1', 'O_sAa': '0/1', 'O_saa': '1/2'} z={}
+  strengthened_v2_assigned    pos   S1d    W3  refuted   F1=false NV=true NC=true nc=None r1=F r2=F r3=T ce=id backward y={'O_p0': '0/1', 'O_p1': '0/1', 'O_sAA': '0/1', 'O_sAa': '0/1', 'O_saa': '1/2'} z={}
+  strengthened_v2_assigned    pos   S1d    W4  refuted   F1=false NV=true NC=true nc=None r1=F r2=F r3=T ce=id backward y={'O_p0': '0/1', 'O_p1': '0/1', 'O_sAA': '0/1', 'O_sAa': '0/1', 'O_saa': '1/2'} z={}
+  strengthened_v2_assigned    pos   S1d    W5  refuted   F1=false NV=true NC=true nc=None r1=F r2=F r3=F ce=id backward y={'O_p0': '0/1', 'O_p1': '0/1', 'O_sAA': '0/1', 'O_sAa': '0/1', 'O_saa': '1/2'} z={}
+  strengthened_v2_assigned    pos   S1d    Wc  refuted   F1=false NV=true NC=true nc=None r1=F r2=F r3=F ce=id backward y={'O_p0': '0/1', 'O_p1': '0/1', 'O_sAA': '0/1', 'O_sAa': '0/1', 'O_saa': '1/2'} z={}
+  strengthened_v2_assigned    pos   S1d    Wt  refuted   F1=false NV=true NC=true nc=None r1=F r2=F r3=T ce=id backward y={'O_p0': '0/1', 'O_p1': '0/1', 'O_sAA': '0/1', 'O_sAa': '0/1', 'O_saa': '1/2'} z={}
+  strengthened_v2_assigned    pos   S1e    W1  refuted   F1=false NV=true NC=true nc=None r1=F r2=F r3=F ce=id backward y={'O_p0': '0/1', 'O_p1': '0/1', 'O_sAA': '0/1', 'O_sAa': '0/1', 'O_saa': '1/2'} z={}
+  strengthened_v2_assigned    pos   S1e    W2  refuted   F1=false NV=false NC=false nc=NC-3 r1=F r2=F r3=T ce=id backward y={'O_p0': '0/1', 'O_p1': '0/1', 'O_sAA': '0/1', 'O_sAa': '0/1', 'O_saa': '1/2'} z={}
+  strengthened_v2_assigned    pos   S1e    W3  refuted   F1=false NV=true NC=true nc=None r1=F r2=F r3=T ce=id backward y={'O_p0': '0/1', 'O_p1': '0/1', 'O_sAA': '0/1', 'O_sAa': '0/1', 'O_saa': '1/2'} z={}
+  strengthened_v2_assigned    pos   S1e    W4  refuted   F1=false NV=true NC=true nc=None r1=F r2=F r3=T ce=id backward y={'O_p0': '0/1', 'O_p1': '0/1', 'O_sAA': '0/1', 'O_sAa': '0/1', 'O_saa': '1/2'} z={}
+  strengthened_v2_assigned    pos   S1e    W5  refuted   F1=false NV=true NC=true nc=None r1=F r2=F r3=F ce=id backward y={'O_p0': '0/1', 'O_p1': '0/1', 'O_sAA': '0/1', 'O_sAa': '0/1', 'O_saa': '1/2'} z={}
+  strengthened_v2_assigned    pos   S1e    Wc  refuted   F1=false NV=true NC=true nc=None r1=F r2=F r3=F ce=id backward y={'O_p0': '0/1', 'O_p1': '0/1', 'O_sAA': '0/1', 'O_sAa': '0/1', 'O_saa': '1/2'} z={}
+  strengthened_v2_assigned    pos   S1e    Wt  refuted   F1=false NV=true NC=true nc=None r1=F r2=F r3=T ce=id backward y={'O_p0': '0/1', 'O_p1': '0/1', 'O_sAA': '0/1', 'O_sAa': '0/1', 'O_saa': '1/2'} z={}
+  strengthened_v2_assigned    pos   S1f    W1  refuted   F1=false NV=true NC=true nc=None r1=F r2=F r3=F ce=id forward y={'O_p0': '1/10', 'O_p1': '1/8', 'O_sAA': '1/1', 'O_sAa': '1/1', 'O_saa': '1/1'} z={'p0': '1/10', 'p1': '1/8', 'sAA': '1/1', 'sAa': '1/1', 'saa': '1/1', 't': '23/36'}
+  strengthened_v2_assigned    pos   S1f    W2  refuted   F1=false NV=false NC=false nc=NC-3 r1=F r2=F r3=T ce=id forward y={'O_p0': '1/10', 'O_p1': '1/8', 'O_sAA': '1/1', 'O_sAa': '1/1', 'O_saa': '1/1'} z={'p0': '1/10', 'p1': '1/8', 'sAA': '1/1', 'sAa': '1/1', 'saa': '1/1', 't': '23/36'}
+  strengthened_v2_assigned    pos   S1f    W3  refuted   F1=false NV=true NC=true nc=None r1=F r2=F r3=T ce=id forward y={'O_p0': '1/10', 'O_p1': '1/8', 'O_sAA': '1/1', 'O_sAa': '1/1', 'O_saa': '1/1'} z={'p0': '1/10', 'p1': '1/8', 'sAA': '1/1', 'sAa': '1/1', 'saa': '1/1', 't': '23/36'}
+  strengthened_v2_assigned    pos   S1f    W4  refuted   F1=false NV=true NC=true nc=None r1=F r2=F r3=T ce=id forward y={'O_p0': '1/10', 'O_p1': '1/8', 'O_sAA': '1/1', 'O_sAa': '1/1', 'O_saa': '1/1'} z={'p0': '1/10', 'p1': '1/8', 'sAA': '1/1', 'sAa': '1/1', 'saa': '1/1', 't': '23/36'}
+  strengthened_v2_assigned    pos   S1f    W5  refuted   F1=false NV=true NC=true nc=None r1=F r2=F r3=F ce=id forward y={'O_p0': '1/10', 'O_p1': '1/8', 'O_sAA': '1/1', 'O_sAa': '1/1', 'O_saa': '1/1'} z={'p0': '1/10', 'p1': '1/8', 'sAA': '1/1', 'sAa': '1/1', 'saa': '1/1', 't': '23/36'}
+  strengthened_v2_assigned    pos   S1f    Wc  refuted   F1=false NV=true NC=true nc=None r1=F r2=F r3=F ce=id forward y={'O_p0': '1/10', 'O_p1': '1/8', 'O_sAA': '1/1', 'O_sAa': '1/1', 'O_saa': '1/1'} z={'p0': '1/10', 'p1': '1/8', 'sAA': '1/1', 'sAa': '1/1', 'saa': '1/1', 't': '23/36'}
+  strengthened_v2_assigned    pos   S1f    Wt  refuted   F1=false NV=true NC=true nc=None r1=F r2=F r3=T ce=id forward y={'O_p0': '1/10', 'O_p1': '1/8', 'O_sAA': '1/1', 'O_sAa': '1/1', 'O_saa': '1/1'} z={'p0': '1/10', 'p1': '1/8', 'sAA': '1/1', 'sAa': '1/1', 'saa': '1/1', 't': '23/36'}
+  strengthened_v2_assigned    pos   far    W1  refuted   F1=false NV=true NC=true nc=None r1=F r2=F r3=F ce=id backward y={'O_p0': '0/1', 'O_p1': '0/1', 'O_sAA': '0/1', 'O_sAa': '0/1', 'O_saa': '1/2'} z={}
+  strengthened_v2_assigned    pos   far    W2  refuted   F1=false NV=false NC=false nc=NC-3 r1=F r2=F r3=T ce=id backward y={'O_p0': '0/1', 'O_p1': '0/1', 'O_sAA': '0/1', 'O_sAa': '0/1', 'O_saa': '1/2'} z={}
+  strengthened_v2_assigned    pos   far    W3  refuted   F1=false NV=true NC=true nc=None r1=F r2=F r3=T ce=id backward y={'O_p0': '0/1', 'O_p1': '0/1', 'O_sAA': '0/1', 'O_sAa': '0/1', 'O_saa': '1/2'} z={}
+  strengthened_v2_assigned    pos   far    W4  refuted   F1=false NV=true NC=true nc=None r1=F r2=F r3=T ce=id backward y={'O_p0': '0/1', 'O_p1': '0/1', 'O_sAA': '0/1', 'O_sAa': '0/1', 'O_saa': '1/2'} z={}
+  strengthened_v2_assigned    pos   far    W5  refuted   F1=false NV=true NC=true nc=None r1=F r2=F r3=F ce=id backward y={'O_p0': '0/1', 'O_p1': '0/1', 'O_sAA': '0/1', 'O_sAa': '0/1', 'O_saa': '1/2'} z={}
+  strengthened_v2_assigned    pos   far    Wc  refuted   F1=false NV=true NC=true nc=None r1=F r2=F r3=F ce=id backward y={'O_p0': '0/1', 'O_p1': '0/1', 'O_sAA': '0/1', 'O_sAa': '0/1', 'O_saa': '1/2'} z={}
+  strengthened_v2_assigned    pos   far    Wt  refuted   F1=false NV=true NC=true nc=None r1=F r2=F r3=T ce=id backward y={'O_p0': '0/1', 'O_p1': '0/1', 'O_sAA': '0/1', 'O_sAa': '0/1', 'O_saa': '1/2'} z={}
+  strengthened_v2_assigned    pos   B9     W1  refuted   F1=false NV=true NC=true nc=None r1=F r2=F r3=F ce=id backward y={'O_p0': '0/1', 'O_p1': '0/1', 'O_sAA': '0/1', 'O_sAa': '0/1', 'O_saa': '1/2'} z={}
+  strengthened_v2_assigned    pos   B9     W2  refuted   F1=false NV=false NC=false nc=NC-3 r1=F r2=F r3=T ce=id backward y={'O_p0': '0/1', 'O_p1': '0/1', 'O_sAA': '0/1', 'O_sAa': '0/1', 'O_saa': '1/2'} z={}
+  strengthened_v2_assigned    pos   B9     W3  refuted   F1=false NV=true NC=true nc=None r1=F r2=F r3=T ce=id backward y={'O_p0': '0/1', 'O_p1': '0/1', 'O_sAA': '0/1', 'O_sAa': '0/1', 'O_saa': '1/2'} z={}
+  strengthened_v2_assigned    pos   B9     W4  refuted   F1=false NV=true NC=true nc=None r1=F r2=F r3=T ce=id backward y={'O_p0': '0/1', 'O_p1': '0/1', 'O_sAA': '0/1', 'O_sAa': '0/1', 'O_saa': '1/2'} z={}
+  strengthened_v2_assigned    pos   B9     W5  refuted   F1=false NV=true NC=true nc=None r1=F r2=F r3=F ce=id backward y={'O_p0': '0/1', 'O_p1': '0/1', 'O_sAA': '0/1', 'O_sAa': '0/1', 'O_saa': '1/2'} z={}
+  strengthened_v2_assigned    pos   B9     Wc  refuted   F1=false NV=true NC=true nc=None r1=F r2=F r3=F ce=id backward y={'O_p0': '0/1', 'O_p1': '0/1', 'O_sAA': '0/1', 'O_sAa': '0/1', 'O_saa': '1/2'} z={}
+  strengthened_v2_assigned    pos   B9     Wt  refuted   F1=false NV=true NC=true nc=None r1=F r2=F r3=T ce=id backward y={'O_p0': '0/1', 'O_p1': '0/1', 'O_sAA': '0/1', 'O_sAa': '0/1', 'O_saa': '1/2'} z={}
+  strengthened_v2_assigned    nopos G      W1  certified F1=true NV=true NC=true nc=None r1=- r2=- r3=- ce=-
+  strengthened_v2_assigned    nopos G      W2  certified F1=true NV=true NC=true nc=None r1=- r2=- r3=- ce=-
+  strengthened_v2_assigned    nopos G      W3  certified F1=true NV=true NC=true nc=None r1=- r2=- r3=- ce=-
+  strengthened_v2_assigned    nopos G      W4  certified F1=true NV=true NC=true nc=None r1=- r2=- r3=- ce=-
+  strengthened_v2_assigned    nopos G      W5  certified F1=true NV=true NC=true nc=None r1=- r2=- r3=- ce=-
+  strengthened_v2_assigned    nopos G      Wc  certified F1=true NV=true NC=true nc=None r1=- r2=- r3=- ce=-
+  strengthened_v2_assigned    nopos G      Wt  certified F1=true NV=true NC=true nc=None r1=- r2=- r3=- ce=-
+  strengthened_v2_assigned    nopos O_anch W1  certified F1=true NV=true NC=true nc=None r1=- r2=- r3=- ce=-
+  strengthened_v2_assigned    nopos O_anch W2  refuted   F1=false NV=false NC=false nc=NC-3 r1=F r2=T r3=T ce=eW2 forward y={'O_p0': '3/4', 'O_p1': '9/10', 'O_sAA': '0/1', 'O_sAa': '1/2', 'O_saa': '0/1'} z={'p0': '3/4', 'p1': '9/10', 'sAA': '0/1', 'sAa': '1/2', 'saa': '0/1', 't': '9/10'}
+  strengthened_v2_assigned    nopos O_anch W3  refuted   F1=false NV=true NC=true nc=None r1=F r2=T r3=T ce=eW3 forward y={'O_p0': '3/4', 'O_p1': '9/10', 'O_sAA': '0/1', 'O_sAa': '1/2', 'O_saa': '0/1'} z={'p0': '3/4', 'p1': '9/10', 'sAA': '0/1', 'sAa': '1/2', 'saa': '0/1', 't': '9/10'}
+  strengthened_v2_assigned    nopos O_anch W4  refuted   F1=false NV=true NC=true nc=None r1=F r2=T r3=T ce=eW4 forward y={'O_p0': '3/4', 'O_p1': '11/20', 'O_sAA': '0/1', 'O_sAa': '1/2', 'O_saa': '0/1'} z={'p0': '3/4', 'p1': '11/20', 'sAA': '0/1', 'sAa': '1/2', 'saa': '0/1', 't': '11/20'}
+  strengthened_v2_assigned    nopos O_anch W5  certified F1=true NV=true NC=true nc=None r1=- r2=- r3=- ce=-
+  strengthened_v2_assigned    nopos O_anch Wc  certified F1=true NV=true NC=true nc=None r1=- r2=- r3=- ce=-
+  strengthened_v2_assigned    nopos O_anch Wt  refuted   F1=false NV=true NC=true nc=None r1=F r2=T r3=T ce=eWt forward y={'O_p0': '3/4', 'O_p1': '51/100', 'O_sAA': '0/1', 'O_sAa': '1/2', 'O_saa': '0/1'} z={'p0': '3/4', 'p1': '51/100', 'sAA': '0/1', 'sAa': '1/2', 'saa': '0/1', 't': '51/100'}
+  strengthened_v2_assigned    nopos S1a    W1  refuted   F1=false NV=true NC=true nc=None r1=F r2=F r3=F ce=id forward y={'O_p0': '3/4', 'O_p1': '0/1', 'O_sAA': '0/1', 'O_sAa': '1/2', 'O_saa': '0/1'} z={'p0': '3/4', 'p1': '0/1', 'sAA': '0/1', 'sAa': '1/2', 'saa': '0/1', 't': '0/1'}
+  strengthened_v2_assigned    nopos S1a    W2  refuted   F1=false NV=false NC=false nc=NC-3 r1=F r2=F r3=T ce=id forward y={'O_p0': '3/4', 'O_p1': '0/1', 'O_sAA': '0/1', 'O_sAa': '1/2', 'O_saa': '0/1'} z={'p0': '3/4', 'p1': '0/1', 'sAA': '0/1', 'sAa': '1/2', 'saa': '0/1', 't': '0/1'}
+  strengthened_v2_assigned    nopos S1a    W3  refuted   F1=false NV=true NC=true nc=None r1=F r2=F r3=T ce=id forward y={'O_p0': '3/4', 'O_p1': '0/1', 'O_sAA': '0/1', 'O_sAa': '1/2', 'O_saa': '0/1'} z={'p0': '3/4', 'p1': '0/1', 'sAA': '0/1', 'sAa': '1/2', 'saa': '0/1', 't': '0/1'}
+  strengthened_v2_assigned    nopos S1a    W4  refuted   F1=false NV=true NC=true nc=None r1=F r2=F r3=T ce=id forward y={'O_p0': '3/4', 'O_p1': '0/1', 'O_sAA': '0/1', 'O_sAa': '1/2', 'O_saa': '0/1'} z={'p0': '3/4', 'p1': '0/1', 'sAA': '0/1', 'sAa': '1/2', 'saa': '0/1', 't': '0/1'}
+  strengthened_v2_assigned    nopos S1a    W5  refuted   F1=false NV=true NC=true nc=None r1=F r2=F r3=F ce=id forward y={'O_p0': '3/4', 'O_p1': '0/1', 'O_sAA': '0/1', 'O_sAa': '1/2', 'O_saa': '0/1'} z={'p0': '3/4', 'p1': '0/1', 'sAA': '0/1', 'sAa': '1/2', 'saa': '0/1', 't': '0/1'}
+  strengthened_v2_assigned    nopos S1a    Wc  refuted   F1=false NV=true NC=true nc=None r1=F r2=F r3=F ce=id forward y={'O_p0': '3/4', 'O_p1': '0/1', 'O_sAA': '0/1', 'O_sAa': '1/2', 'O_saa': '0/1'} z={'p0': '3/4', 'p1': '0/1', 'sAA': '0/1', 'sAa': '1/2', 'saa': '0/1', 't': '0/1'}
+  strengthened_v2_assigned    nopos S1a    Wt  refuted   F1=false NV=true NC=true nc=None r1=F r2=F r3=T ce=id forward y={'O_p0': '3/4', 'O_p1': '0/1', 'O_sAA': '0/1', 'O_sAa': '1/2', 'O_saa': '0/1'} z={'p0': '3/4', 'p1': '0/1', 'sAA': '0/1', 'sAa': '1/2', 'saa': '0/1', 't': '0/1'}
+  strengthened_v2_assigned    nopos S1c    W1  refuted   F1=false NV=true NC=true nc=None r1=F r2=F r3=F ce=id forward y={'O_p0': '3/4', 'O_p1': '0/1', 'O_sAA': '0/1', 'O_sAa': '1/2', 'O_saa': '0/1'} z={'p0': '3/4', 'p1': '0/1', 'sAA': '0/1', 'sAa': '1/2', 'saa': '0/1', 't': '0/1'}
+  strengthened_v2_assigned    nopos S1c    W2  refuted   F1=false NV=false NC=false nc=NC-3 r1=F r2=F r3=T ce=id forward y={'O_p0': '3/4', 'O_p1': '0/1', 'O_sAA': '0/1', 'O_sAa': '1/2', 'O_saa': '0/1'} z={'p0': '3/4', 'p1': '0/1', 'sAA': '0/1', 'sAa': '1/2', 'saa': '0/1', 't': '0/1'}
+  strengthened_v2_assigned    nopos S1c    W3  refuted   F1=false NV=true NC=true nc=None r1=F r2=F r3=T ce=id forward y={'O_p0': '3/4', 'O_p1': '0/1', 'O_sAA': '0/1', 'O_sAa': '1/2', 'O_saa': '0/1'} z={'p0': '3/4', 'p1': '0/1', 'sAA': '0/1', 'sAa': '1/2', 'saa': '0/1', 't': '0/1'}
+  strengthened_v2_assigned    nopos S1c    W4  refuted   F1=false NV=true NC=true nc=None r1=F r2=F r3=T ce=id forward y={'O_p0': '3/4', 'O_p1': '0/1', 'O_sAA': '0/1', 'O_sAa': '1/2', 'O_saa': '0/1'} z={'p0': '3/4', 'p1': '0/1', 'sAA': '0/1', 'sAa': '1/2', 'saa': '0/1', 't': '0/1'}
+  strengthened_v2_assigned    nopos S1c    W5  refuted   F1=false NV=true NC=true nc=None r1=F r2=F r3=F ce=id forward y={'O_p0': '3/4', 'O_p1': '0/1', 'O_sAA': '0/1', 'O_sAa': '1/2', 'O_saa': '0/1'} z={'p0': '3/4', 'p1': '0/1', 'sAA': '0/1', 'sAa': '1/2', 'saa': '0/1', 't': '0/1'}
+  strengthened_v2_assigned    nopos S1c    Wc  refuted   F1=false NV=true NC=true nc=None r1=F r2=F r3=F ce=id forward y={'O_p0': '3/4', 'O_p1': '0/1', 'O_sAA': '0/1', 'O_sAa': '1/2', 'O_saa': '0/1'} z={'p0': '3/4', 'p1': '0/1', 'sAA': '0/1', 'sAa': '1/2', 'saa': '0/1', 't': '0/1'}
+  strengthened_v2_assigned    nopos S1c    Wt  refuted   F1=false NV=true NC=true nc=None r1=F r2=F r3=T ce=id forward y={'O_p0': '3/4', 'O_p1': '0/1', 'O_sAA': '0/1', 'O_sAa': '1/2', 'O_saa': '0/1'} z={'p0': '3/4', 'p1': '0/1', 'sAA': '0/1', 'sAa': '1/2', 'saa': '0/1', 't': '0/1'}
+  strengthened_v2_assigned    nopos S1d    W1  refuted   F1=false NV=true NC=true nc=None r1=F r2=F r3=F ce=id backward y={'O_p0': '0/1', 'O_p1': '0/1', 'O_sAA': '0/1', 'O_sAa': '0/1', 'O_saa': '0/1'} z={}
+  strengthened_v2_assigned    nopos S1d    W2  refuted   F1=false NV=false NC=false nc=NC-3 r1=F r2=F r3=T ce=id backward y={'O_p0': '0/1', 'O_p1': '0/1', 'O_sAA': '0/1', 'O_sAa': '0/1', 'O_saa': '0/1'} z={}
+  strengthened_v2_assigned    nopos S1d    W3  refuted   F1=false NV=true NC=true nc=None r1=F r2=F r3=T ce=id backward y={'O_p0': '0/1', 'O_p1': '0/1', 'O_sAA': '0/1', 'O_sAa': '0/1', 'O_saa': '0/1'} z={}
+  strengthened_v2_assigned    nopos S1d    W4  refuted   F1=false NV=true NC=true nc=None r1=F r2=F r3=T ce=id backward y={'O_p0': '0/1', 'O_p1': '0/1', 'O_sAA': '0/1', 'O_sAa': '0/1', 'O_saa': '0/1'} z={}
+  strengthened_v2_assigned    nopos S1d    W5  refuted   F1=false NV=true NC=true nc=None r1=F r2=F r3=F ce=id backward y={'O_p0': '0/1', 'O_p1': '0/1', 'O_sAA': '0/1', 'O_sAa': '0/1', 'O_saa': '0/1'} z={}
+  strengthened_v2_assigned    nopos S1d    Wc  refuted   F1=false NV=true NC=true nc=None r1=F r2=F r3=F ce=id backward y={'O_p0': '0/1', 'O_p1': '0/1', 'O_sAA': '0/1', 'O_sAa': '0/1', 'O_saa': '0/1'} z={}
+  strengthened_v2_assigned    nopos S1d    Wt  refuted   F1=false NV=true NC=true nc=None r1=F r2=F r3=T ce=id backward y={'O_p0': '0/1', 'O_p1': '0/1', 'O_sAA': '0/1', 'O_sAa': '0/1', 'O_saa': '0/1'} z={}
+  strengthened_v2_assigned    nopos S1e    W1  refuted   F1=false NV=true NC=true nc=None r1=F r2=F r3=F ce=id backward y={'O_p0': '0/1', 'O_p1': '0/1', 'O_sAA': '0/1', 'O_sAa': '0/1', 'O_saa': '0/1'} z={}
+  strengthened_v2_assigned    nopos S1e    W2  refuted   F1=false NV=false NC=false nc=NC-3 r1=F r2=F r3=T ce=id backward y={'O_p0': '0/1', 'O_p1': '0/1', 'O_sAA': '0/1', 'O_sAa': '0/1', 'O_saa': '0/1'} z={}
+  strengthened_v2_assigned    nopos S1e    W3  refuted   F1=false NV=true NC=true nc=None r1=F r2=F r3=T ce=id backward y={'O_p0': '0/1', 'O_p1': '0/1', 'O_sAA': '0/1', 'O_sAa': '0/1', 'O_saa': '0/1'} z={}
+  strengthened_v2_assigned    nopos S1e    W4  refuted   F1=false NV=true NC=true nc=None r1=F r2=F r3=T ce=id backward y={'O_p0': '0/1', 'O_p1': '0/1', 'O_sAA': '0/1', 'O_sAa': '0/1', 'O_saa': '0/1'} z={}
+  strengthened_v2_assigned    nopos S1e    W5  refuted   F1=false NV=true NC=true nc=None r1=F r2=F r3=F ce=id backward y={'O_p0': '0/1', 'O_p1': '0/1', 'O_sAA': '0/1', 'O_sAa': '0/1', 'O_saa': '0/1'} z={}
+  strengthened_v2_assigned    nopos S1e    Wc  refuted   F1=false NV=true NC=true nc=None r1=F r2=F r3=F ce=id backward y={'O_p0': '0/1', 'O_p1': '0/1', 'O_sAA': '0/1', 'O_sAa': '0/1', 'O_saa': '0/1'} z={}
+  strengthened_v2_assigned    nopos S1e    Wt  refuted   F1=false NV=true NC=true nc=None r1=F r2=F r3=T ce=id backward y={'O_p0': '0/1', 'O_p1': '0/1', 'O_sAA': '0/1', 'O_sAa': '0/1', 'O_saa': '0/1'} z={}
+  strengthened_v2_assigned    nopos S1f    W1  refuted   F1=false NV=true NC=true nc=None r1=F r2=F r3=F ce=id forward y={'O_p0': '1/10', 'O_p1': '1/8', 'O_sAA': '1/1', 'O_sAa': '1/1', 'O_saa': '1/1'} z={'p0': '1/10', 'p1': '1/8', 'sAA': '1/1', 'sAa': '1/1', 'saa': '1/1', 't': '23/36'}
+  strengthened_v2_assigned    nopos S1f    W2  refuted   F1=false NV=false NC=false nc=NC-3 r1=F r2=F r3=T ce=id forward y={'O_p0': '1/10', 'O_p1': '1/8', 'O_sAA': '1/1', 'O_sAa': '1/1', 'O_saa': '1/1'} z={'p0': '1/10', 'p1': '1/8', 'sAA': '1/1', 'sAa': '1/1', 'saa': '1/1', 't': '23/36'}
+  strengthened_v2_assigned    nopos S1f    W3  refuted   F1=false NV=true NC=true nc=None r1=F r2=F r3=T ce=id forward y={'O_p0': '1/10', 'O_p1': '1/8', 'O_sAA': '1/1', 'O_sAa': '1/1', 'O_saa': '1/1'} z={'p0': '1/10', 'p1': '1/8', 'sAA': '1/1', 'sAa': '1/1', 'saa': '1/1', 't': '23/36'}
+  strengthened_v2_assigned    nopos S1f    W4  refuted   F1=false NV=true NC=true nc=None r1=F r2=F r3=T ce=id forward y={'O_p0': '1/10', 'O_p1': '1/8', 'O_sAA': '1/1', 'O_sAa': '1/1', 'O_saa': '1/1'} z={'p0': '1/10', 'p1': '1/8', 'sAA': '1/1', 'sAa': '1/1', 'saa': '1/1', 't': '23/36'}
+  strengthened_v2_assigned    nopos S1f    W5  refuted   F1=false NV=true NC=true nc=None r1=F r2=F r3=F ce=id forward y={'O_p0': '1/10', 'O_p1': '1/8', 'O_sAA': '1/1', 'O_sAa': '1/1', 'O_saa': '1/1'} z={'p0': '1/10', 'p1': '1/8', 'sAA': '1/1', 'sAa': '1/1', 'saa': '1/1', 't': '23/36'}
+  strengthened_v2_assigned    nopos S1f    Wc  refuted   F1=false NV=true NC=true nc=None r1=F r2=F r3=F ce=id forward y={'O_p0': '1/10', 'O_p1': '1/8', 'O_sAA': '1/1', 'O_sAa': '1/1', 'O_saa': '1/1'} z={'p0': '1/10', 'p1': '1/8', 'sAA': '1/1', 'sAa': '1/1', 'saa': '1/1', 't': '23/36'}
+  strengthened_v2_assigned    nopos S1f    Wt  refuted   F1=false NV=true NC=true nc=None r1=F r2=F r3=T ce=id forward y={'O_p0': '1/10', 'O_p1': '1/8', 'O_sAA': '1/1', 'O_sAa': '1/1', 'O_saa': '1/1'} z={'p0': '1/10', 'p1': '1/8', 'sAA': '1/1', 'sAa': '1/1', 'saa': '1/1', 't': '23/36'}
+  strengthened_v2_assigned    nopos far    W1  refuted   F1=false NV=true NC=true nc=None r1=F r2=F r3=F ce=id backward y={'O_p0': '0/1', 'O_p1': '0/1', 'O_sAA': '0/1', 'O_sAa': '0/1', 'O_saa': '0/1'} z={}
+  strengthened_v2_assigned    nopos far    W2  refuted   F1=false NV=false NC=false nc=NC-3 r1=F r2=F r3=T ce=id backward y={'O_p0': '0/1', 'O_p1': '0/1', 'O_sAA': '0/1', 'O_sAa': '0/1', 'O_saa': '0/1'} z={}
+  strengthened_v2_assigned    nopos far    W3  refuted   F1=false NV=true NC=true nc=None r1=F r2=F r3=T ce=id backward y={'O_p0': '0/1', 'O_p1': '0/1', 'O_sAA': '0/1', 'O_sAa': '0/1', 'O_saa': '0/1'} z={}
+  strengthened_v2_assigned    nopos far    W4  refuted   F1=false NV=true NC=true nc=None r1=F r2=F r3=T ce=id backward y={'O_p0': '0/1', 'O_p1': '0/1', 'O_sAA': '0/1', 'O_sAa': '0/1', 'O_saa': '0/1'} z={}
+  strengthened_v2_assigned    nopos far    W5  refuted   F1=false NV=true NC=true nc=None r1=F r2=F r3=F ce=id backward y={'O_p0': '0/1', 'O_p1': '0/1', 'O_sAA': '0/1', 'O_sAa': '0/1', 'O_saa': '0/1'} z={}
+  strengthened_v2_assigned    nopos far    Wc  refuted   F1=false NV=true NC=true nc=None r1=F r2=F r3=F ce=id backward y={'O_p0': '0/1', 'O_p1': '0/1', 'O_sAA': '0/1', 'O_sAa': '0/1', 'O_saa': '0/1'} z={}
+  strengthened_v2_assigned    nopos far    Wt  refuted   F1=false NV=true NC=true nc=None r1=F r2=F r3=T ce=id backward y={'O_p0': '0/1', 'O_p1': '0/1', 'O_sAA': '0/1', 'O_sAa': '0/1', 'O_saa': '0/1'} z={}
+  strengthened_v2_assigned    nopos B9     W1  refuted   F1=false NV=true NC=true nc=None r1=F r2=F r3=F ce=id backward y={'O_p0': '0/1', 'O_p1': '0/1', 'O_sAA': '0/1', 'O_sAa': '0/1', 'O_saa': '0/1'} z={}
+  strengthened_v2_assigned    nopos B9     W2  refuted   F1=false NV=false NC=false nc=NC-3 r1=F r2=F r3=T ce=id backward y={'O_p0': '0/1', 'O_p1': '0/1', 'O_sAA': '0/1', 'O_sAa': '0/1', 'O_saa': '0/1'} z={}
+  strengthened_v2_assigned    nopos B9     W3  refuted   F1=false NV=true NC=true nc=None r1=F r2=F r3=T ce=id backward y={'O_p0': '0/1', 'O_p1': '0/1', 'O_sAA': '0/1', 'O_sAa': '0/1', 'O_saa': '0/1'} z={}
+  strengthened_v2_assigned    nopos B9     W4  refuted   F1=false NV=true NC=true nc=None r1=F r2=F r3=T ce=id backward y={'O_p0': '0/1', 'O_p1': '0/1', 'O_sAA': '0/1', 'O_sAa': '0/1', 'O_saa': '0/1'} z={}
+  strengthened_v2_assigned    nopos B9     W5  refuted   F1=false NV=true NC=true nc=None r1=F r2=F r3=F ce=id backward y={'O_p0': '0/1', 'O_p1': '0/1', 'O_sAA': '0/1', 'O_sAa': '0/1', 'O_saa': '0/1'} z={}
+  strengthened_v2_assigned    nopos B9     Wc  refuted   F1=false NV=true NC=true nc=None r1=F r2=F r3=F ce=id backward y={'O_p0': '0/1', 'O_p1': '0/1', 'O_sAA': '0/1', 'O_sAa': '0/1', 'O_saa': '0/1'} z={}
+  strengthened_v2_assigned    nopos B9     Wt  refuted   F1=false NV=true NC=true nc=None r1=F r2=F r3=T ce=id backward y={'O_p0': '0/1', 'O_p1': '0/1', 'O_sAA': '0/1', 'O_sAa': '0/1', 'O_saa': '0/1'} z={}
+  strengthened_v2_unassigned  pos   G      W1  refuted   F1=true NV=true NC=false nc=NC-1 r1=- r2=- r3=- ce=NonCircularityDefect
+  strengthened_v2_unassigned  pos   G      W2  refuted   F1=true NV=true NC=false nc=NC-1 r1=- r2=- r3=- ce=NonCircularityDefect
+  strengthened_v2_unassigned  pos   G      W3  refuted   F1=true NV=true NC=false nc=NC-1 r1=- r2=- r3=- ce=NonCircularityDefect
+  strengthened_v2_unassigned  pos   G      W4  refuted   F1=true NV=true NC=false nc=NC-1 r1=- r2=- r3=- ce=NonCircularityDefect
+  strengthened_v2_unassigned  pos   G      W5  refuted   F1=true NV=true NC=false nc=NC-1 r1=- r2=- r3=- ce=NonCircularityDefect
+  strengthened_v2_unassigned  pos   G      Wc  refuted   F1=true NV=true NC=false nc=NC-1 r1=- r2=- r3=- ce=NonCircularityDefect
+  strengthened_v2_unassigned  pos   G      Wt  refuted   F1=true NV=true NC=false nc=NC-1 r1=- r2=- r3=- ce=NonCircularityDefect
+  strengthened_v2_unassigned  pos   O_anch W1  refuted   F1=true NV=true NC=false nc=NC-1 r1=- r2=- r3=- ce=NonCircularityDefect
+  strengthened_v2_unassigned  pos   O_anch W2  refuted   F1=false NV=false NC=false nc=NC-1 r1=F r2=T r3=T ce=eW2 forward y={'O_p0': '3/4', 'O_p1': '9/10', 'O_sAA': '0/1', 'O_sAa': '1/2', 'O_saa': '0/1'} z={'p0': '3/4', 'p1': '9/10', 'sAA': '0/1', 'sAa': '1/2', 'saa': '0/1', 't': '9/10'}
+  strengthened_v2_unassigned  pos   O_anch W3  refuted   F1=false NV=true NC=false nc=NC-1 r1=F r2=T r3=T ce=eW3 forward y={'O_p0': '3/4', 'O_p1': '9/10', 'O_sAA': '0/1', 'O_sAa': '1/2', 'O_saa': '0/1'} z={'p0': '3/4', 'p1': '9/10', 'sAA': '0/1', 'sAa': '1/2', 'saa': '0/1', 't': '9/10'}
+  strengthened_v2_unassigned  pos   O_anch W4  refuted   F1=false NV=true NC=false nc=NC-1 r1=F r2=T r3=T ce=eW4 forward y={'O_p0': '3/4', 'O_p1': '11/20', 'O_sAA': '0/1', 'O_sAa': '1/2', 'O_saa': '0/1'} z={'p0': '3/4', 'p1': '11/20', 'sAA': '0/1', 'sAa': '1/2', 'saa': '0/1', 't': '11/20'}
+  strengthened_v2_unassigned  pos   O_anch W5  refuted   F1=true NV=true NC=false nc=NC-1 r1=- r2=- r3=- ce=NonCircularityDefect
+  strengthened_v2_unassigned  pos   O_anch Wc  refuted   F1=true NV=true NC=false nc=NC-1 r1=- r2=- r3=- ce=NonCircularityDefect
+  strengthened_v2_unassigned  pos   O_anch Wt  refuted   F1=false NV=true NC=false nc=NC-1 r1=F r2=T r3=T ce=eWt forward y={'O_p0': '3/4', 'O_p1': '51/100', 'O_sAA': '0/1', 'O_sAa': '1/2', 'O_saa': '0/1'} z={'p0': '3/4', 'p1': '51/100', 'sAA': '0/1', 'sAa': '1/2', 'saa': '0/1', 't': '51/100'}
+  strengthened_v2_unassigned  pos   S1a    W1  refuted   F1=false NV=true NC=false nc=NC-1 r1=F r2=F r3=F ce=id forward y={'O_p0': '3/4', 'O_p1': '0/1', 'O_sAA': '0/1', 'O_sAa': '1/2', 'O_saa': '0/1'} z={'p0': '3/4', 'p1': '0/1', 'sAA': '0/1', 'sAa': '1/2', 'saa': '0/1', 't': '0/1'}
+  strengthened_v2_unassigned  pos   S1a    W2  refuted   F1=false NV=false NC=false nc=NC-1 r1=F r2=F r3=T ce=id forward y={'O_p0': '3/4', 'O_p1': '0/1', 'O_sAA': '0/1', 'O_sAa': '1/2', 'O_saa': '0/1'} z={'p0': '3/4', 'p1': '0/1', 'sAA': '0/1', 'sAa': '1/2', 'saa': '0/1', 't': '0/1'}
+  strengthened_v2_unassigned  pos   S1a    W3  refuted   F1=false NV=true NC=false nc=NC-1 r1=F r2=F r3=T ce=id forward y={'O_p0': '3/4', 'O_p1': '0/1', 'O_sAA': '0/1', 'O_sAa': '1/2', 'O_saa': '0/1'} z={'p0': '3/4', 'p1': '0/1', 'sAA': '0/1', 'sAa': '1/2', 'saa': '0/1', 't': '0/1'}
+  strengthened_v2_unassigned  pos   S1a    W4  refuted   F1=false NV=true NC=false nc=NC-1 r1=F r2=F r3=T ce=id forward y={'O_p0': '3/4', 'O_p1': '0/1', 'O_sAA': '0/1', 'O_sAa': '1/2', 'O_saa': '0/1'} z={'p0': '3/4', 'p1': '0/1', 'sAA': '0/1', 'sAa': '1/2', 'saa': '0/1', 't': '0/1'}
+  strengthened_v2_unassigned  pos   S1a    W5  refuted   F1=false NV=true NC=false nc=NC-1 r1=F r2=F r3=F ce=id forward y={'O_p0': '3/4', 'O_p1': '0/1', 'O_sAA': '0/1', 'O_sAa': '1/2', 'O_saa': '0/1'} z={'p0': '3/4', 'p1': '0/1', 'sAA': '0/1', 'sAa': '1/2', 'saa': '0/1', 't': '0/1'}
+  strengthened_v2_unassigned  pos   S1a    Wc  refuted   F1=false NV=true NC=false nc=NC-1 r1=F r2=F r3=F ce=id forward y={'O_p0': '3/4', 'O_p1': '0/1', 'O_sAA': '0/1', 'O_sAa': '1/2', 'O_saa': '0/1'} z={'p0': '3/4', 'p1': '0/1', 'sAA': '0/1', 'sAa': '1/2', 'saa': '0/1', 't': '0/1'}
+  strengthened_v2_unassigned  pos   S1a    Wt  refuted   F1=false NV=true NC=false nc=NC-1 r1=F r2=F r3=T ce=id forward y={'O_p0': '3/4', 'O_p1': '0/1', 'O_sAA': '0/1', 'O_sAa': '1/2', 'O_saa': '0/1'} z={'p0': '3/4', 'p1': '0/1', 'sAA': '0/1', 'sAa': '1/2', 'saa': '0/1', 't': '0/1'}
+  strengthened_v2_unassigned  pos   S1c    W1  refuted   F1=false NV=true NC=false nc=NC-1 r1=F r2=F r3=F ce=id forward y={'O_p0': '3/4', 'O_p1': '0/1', 'O_sAA': '0/1', 'O_sAa': '1/2', 'O_saa': '0/1'} z={'p0': '3/4', 'p1': '0/1', 'sAA': '0/1', 'sAa': '1/2', 'saa': '0/1', 't': '0/1'}
+  strengthened_v2_unassigned  pos   S1c    W2  refuted   F1=false NV=false NC=false nc=NC-1 r1=F r2=F r3=T ce=id forward y={'O_p0': '3/4', 'O_p1': '0/1', 'O_sAA': '0/1', 'O_sAa': '1/2', 'O_saa': '0/1'} z={'p0': '3/4', 'p1': '0/1', 'sAA': '0/1', 'sAa': '1/2', 'saa': '0/1', 't': '0/1'}
+  strengthened_v2_unassigned  pos   S1c    W3  refuted   F1=false NV=true NC=false nc=NC-1 r1=F r2=F r3=T ce=id forward y={'O_p0': '3/4', 'O_p1': '0/1', 'O_sAA': '0/1', 'O_sAa': '1/2', 'O_saa': '0/1'} z={'p0': '3/4', 'p1': '0/1', 'sAA': '0/1', 'sAa': '1/2', 'saa': '0/1', 't': '0/1'}
+  strengthened_v2_unassigned  pos   S1c    W4  refuted   F1=false NV=true NC=false nc=NC-1 r1=F r2=F r3=T ce=id forward y={'O_p0': '3/4', 'O_p1': '0/1', 'O_sAA': '0/1', 'O_sAa': '1/2', 'O_saa': '0/1'} z={'p0': '3/4', 'p1': '0/1', 'sAA': '0/1', 'sAa': '1/2', 'saa': '0/1', 't': '0/1'}
+  strengthened_v2_unassigned  pos   S1c    W5  refuted   F1=false NV=true NC=false nc=NC-1 r1=F r2=F r3=F ce=id forward y={'O_p0': '3/4', 'O_p1': '0/1', 'O_sAA': '0/1', 'O_sAa': '1/2', 'O_saa': '0/1'} z={'p0': '3/4', 'p1': '0/1', 'sAA': '0/1', 'sAa': '1/2', 'saa': '0/1', 't': '0/1'}
+  strengthened_v2_unassigned  pos   S1c    Wc  refuted   F1=false NV=true NC=false nc=NC-1 r1=F r2=F r3=F ce=id forward y={'O_p0': '3/4', 'O_p1': '0/1', 'O_sAA': '0/1', 'O_sAa': '1/2', 'O_saa': '0/1'} z={'p0': '3/4', 'p1': '0/1', 'sAA': '0/1', 'sAa': '1/2', 'saa': '0/1', 't': '0/1'}
+  strengthened_v2_unassigned  pos   S1c    Wt  refuted   F1=false NV=true NC=false nc=NC-1 r1=F r2=F r3=T ce=id forward y={'O_p0': '3/4', 'O_p1': '0/1', 'O_sAA': '0/1', 'O_sAa': '1/2', 'O_saa': '0/1'} z={'p0': '3/4', 'p1': '0/1', 'sAA': '0/1', 'sAa': '1/2', 'saa': '0/1', 't': '0/1'}
+  strengthened_v2_unassigned  pos   S1d    W1  refuted   F1=false NV=true NC=false nc=NC-1 r1=F r2=F r3=F ce=id backward y={'O_p0': '0/1', 'O_p1': '0/1', 'O_sAA': '0/1', 'O_sAa': '0/1', 'O_saa': '1/2'} z={}
+  strengthened_v2_unassigned  pos   S1d    W2  refuted   F1=false NV=false NC=false nc=NC-1 r1=F r2=F r3=T ce=id backward y={'O_p0': '0/1', 'O_p1': '0/1', 'O_sAA': '0/1', 'O_sAa': '0/1', 'O_saa': '1/2'} z={}
+  strengthened_v2_unassigned  pos   S1d    W3  refuted   F1=false NV=true NC=false nc=NC-1 r1=F r2=F r3=T ce=id backward y={'O_p0': '0/1', 'O_p1': '0/1', 'O_sAA': '0/1', 'O_sAa': '0/1', 'O_saa': '1/2'} z={}
+  strengthened_v2_unassigned  pos   S1d    W4  refuted   F1=false NV=true NC=false nc=NC-1 r1=F r2=F r3=T ce=id backward y={'O_p0': '0/1', 'O_p1': '0/1', 'O_sAA': '0/1', 'O_sAa': '0/1', 'O_saa': '1/2'} z={}
+  strengthened_v2_unassigned  pos   S1d    W5  refuted   F1=false NV=true NC=false nc=NC-1 r1=F r2=F r3=F ce=id backward y={'O_p0': '0/1', 'O_p1': '0/1', 'O_sAA': '0/1', 'O_sAa': '0/1', 'O_saa': '1/2'} z={}
+  strengthened_v2_unassigned  pos   S1d    Wc  refuted   F1=false NV=true NC=false nc=NC-1 r1=F r2=F r3=F ce=id backward y={'O_p0': '0/1', 'O_p1': '0/1', 'O_sAA': '0/1', 'O_sAa': '0/1', 'O_saa': '1/2'} z={}
+  strengthened_v2_unassigned  pos   S1d    Wt  refuted   F1=false NV=true NC=false nc=NC-1 r1=F r2=F r3=T ce=id backward y={'O_p0': '0/1', 'O_p1': '0/1', 'O_sAA': '0/1', 'O_sAa': '0/1', 'O_saa': '1/2'} z={}
+  strengthened_v2_unassigned  pos   S1e    W1  refuted   F1=false NV=true NC=false nc=NC-1 r1=F r2=F r3=F ce=id backward y={'O_p0': '0/1', 'O_p1': '0/1', 'O_sAA': '0/1', 'O_sAa': '0/1', 'O_saa': '1/2'} z={}
+  strengthened_v2_unassigned  pos   S1e    W2  refuted   F1=false NV=false NC=false nc=NC-1 r1=F r2=F r3=T ce=id backward y={'O_p0': '0/1', 'O_p1': '0/1', 'O_sAA': '0/1', 'O_sAa': '0/1', 'O_saa': '1/2'} z={}
+  strengthened_v2_unassigned  pos   S1e    W3  refuted   F1=false NV=true NC=false nc=NC-1 r1=F r2=F r3=T ce=id backward y={'O_p0': '0/1', 'O_p1': '0/1', 'O_sAA': '0/1', 'O_sAa': '0/1', 'O_saa': '1/2'} z={}
+  strengthened_v2_unassigned  pos   S1e    W4  refuted   F1=false NV=true NC=false nc=NC-1 r1=F r2=F r3=T ce=id backward y={'O_p0': '0/1', 'O_p1': '0/1', 'O_sAA': '0/1', 'O_sAa': '0/1', 'O_saa': '1/2'} z={}
+  strengthened_v2_unassigned  pos   S1e    W5  refuted   F1=false NV=true NC=false nc=NC-1 r1=F r2=F r3=F ce=id backward y={'O_p0': '0/1', 'O_p1': '0/1', 'O_sAA': '0/1', 'O_sAa': '0/1', 'O_saa': '1/2'} z={}
+  strengthened_v2_unassigned  pos   S1e    Wc  refuted   F1=false NV=true NC=false nc=NC-1 r1=F r2=F r3=F ce=id backward y={'O_p0': '0/1', 'O_p1': '0/1', 'O_sAA': '0/1', 'O_sAa': '0/1', 'O_saa': '1/2'} z={}
+  strengthened_v2_unassigned  pos   S1e    Wt  refuted   F1=false NV=true NC=false nc=NC-1 r1=F r2=F r3=T ce=id backward y={'O_p0': '0/1', 'O_p1': '0/1', 'O_sAA': '0/1', 'O_sAa': '0/1', 'O_saa': '1/2'} z={}
+  strengthened_v2_unassigned  pos   S1f    W1  refuted   F1=false NV=true NC=false nc=NC-1 r1=F r2=F r3=F ce=id forward y={'O_p0': '1/10', 'O_p1': '1/8', 'O_sAA': '1/1', 'O_sAa': '1/1', 'O_saa': '1/1'} z={'p0': '1/10', 'p1': '1/8', 'sAA': '1/1', 'sAa': '1/1', 'saa': '1/1', 't': '23/36'}
+  strengthened_v2_unassigned  pos   S1f    W2  refuted   F1=false NV=false NC=false nc=NC-1 r1=F r2=F r3=T ce=id forward y={'O_p0': '1/10', 'O_p1': '1/8', 'O_sAA': '1/1', 'O_sAa': '1/1', 'O_saa': '1/1'} z={'p0': '1/10', 'p1': '1/8', 'sAA': '1/1', 'sAa': '1/1', 'saa': '1/1', 't': '23/36'}
+  strengthened_v2_unassigned  pos   S1f    W3  refuted   F1=false NV=true NC=false nc=NC-1 r1=F r2=F r3=T ce=id forward y={'O_p0': '1/10', 'O_p1': '1/8', 'O_sAA': '1/1', 'O_sAa': '1/1', 'O_saa': '1/1'} z={'p0': '1/10', 'p1': '1/8', 'sAA': '1/1', 'sAa': '1/1', 'saa': '1/1', 't': '23/36'}
+  strengthened_v2_unassigned  pos   S1f    W4  refuted   F1=false NV=true NC=false nc=NC-1 r1=F r2=F r3=T ce=id forward y={'O_p0': '1/10', 'O_p1': '1/8', 'O_sAA': '1/1', 'O_sAa': '1/1', 'O_saa': '1/1'} z={'p0': '1/10', 'p1': '1/8', 'sAA': '1/1', 'sAa': '1/1', 'saa': '1/1', 't': '23/36'}
+  strengthened_v2_unassigned  pos   S1f    W5  refuted   F1=false NV=true NC=false nc=NC-1 r1=F r2=F r3=F ce=id forward y={'O_p0': '1/10', 'O_p1': '1/8', 'O_sAA': '1/1', 'O_sAa': '1/1', 'O_saa': '1/1'} z={'p0': '1/10', 'p1': '1/8', 'sAA': '1/1', 'sAa': '1/1', 'saa': '1/1', 't': '23/36'}
+  strengthened_v2_unassigned  pos   S1f    Wc  refuted   F1=false NV=true NC=false nc=NC-1 r1=F r2=F r3=F ce=id forward y={'O_p0': '1/10', 'O_p1': '1/8', 'O_sAA': '1/1', 'O_sAa': '1/1', 'O_saa': '1/1'} z={'p0': '1/10', 'p1': '1/8', 'sAA': '1/1', 'sAa': '1/1', 'saa': '1/1', 't': '23/36'}
+  strengthened_v2_unassigned  pos   S1f    Wt  refuted   F1=false NV=true NC=false nc=NC-1 r1=F r2=F r3=T ce=id forward y={'O_p0': '1/10', 'O_p1': '1/8', 'O_sAA': '1/1', 'O_sAa': '1/1', 'O_saa': '1/1'} z={'p0': '1/10', 'p1': '1/8', 'sAA': '1/1', 'sAa': '1/1', 'saa': '1/1', 't': '23/36'}
+  strengthened_v2_unassigned  pos   far    W1  refuted   F1=false NV=true NC=false nc=NC-1 r1=F r2=F r3=F ce=id backward y={'O_p0': '0/1', 'O_p1': '0/1', 'O_sAA': '0/1', 'O_sAa': '0/1', 'O_saa': '1/2'} z={}
+  strengthened_v2_unassigned  pos   far    W2  refuted   F1=false NV=false NC=false nc=NC-1 r1=F r2=F r3=T ce=id backward y={'O_p0': '0/1', 'O_p1': '0/1', 'O_sAA': '0/1', 'O_sAa': '0/1', 'O_saa': '1/2'} z={}
+  strengthened_v2_unassigned  pos   far    W3  refuted   F1=false NV=true NC=false nc=NC-1 r1=F r2=F r3=T ce=id backward y={'O_p0': '0/1', 'O_p1': '0/1', 'O_sAA': '0/1', 'O_sAa': '0/1', 'O_saa': '1/2'} z={}
+  strengthened_v2_unassigned  pos   far    W4  refuted   F1=false NV=true NC=false nc=NC-1 r1=F r2=F r3=T ce=id backward y={'O_p0': '0/1', 'O_p1': '0/1', 'O_sAA': '0/1', 'O_sAa': '0/1', 'O_saa': '1/2'} z={}
+  strengthened_v2_unassigned  pos   far    W5  refuted   F1=false NV=true NC=false nc=NC-1 r1=F r2=F r3=F ce=id backward y={'O_p0': '0/1', 'O_p1': '0/1', 'O_sAA': '0/1', 'O_sAa': '0/1', 'O_saa': '1/2'} z={}
+  strengthened_v2_unassigned  pos   far    Wc  refuted   F1=false NV=true NC=false nc=NC-1 r1=F r2=F r3=F ce=id backward y={'O_p0': '0/1', 'O_p1': '0/1', 'O_sAA': '0/1', 'O_sAa': '0/1', 'O_saa': '1/2'} z={}
+  strengthened_v2_unassigned  pos   far    Wt  refuted   F1=false NV=true NC=false nc=NC-1 r1=F r2=F r3=T ce=id backward y={'O_p0': '0/1', 'O_p1': '0/1', 'O_sAA': '0/1', 'O_sAa': '0/1', 'O_saa': '1/2'} z={}
+  strengthened_v2_unassigned  pos   B9     W1  refuted   F1=false NV=true NC=false nc=NC-1 r1=F r2=F r3=F ce=id backward y={'O_p0': '0/1', 'O_p1': '0/1', 'O_sAA': '0/1', 'O_sAa': '0/1', 'O_saa': '1/2'} z={}
+  strengthened_v2_unassigned  pos   B9     W2  refuted   F1=false NV=false NC=false nc=NC-1 r1=F r2=F r3=T ce=id backward y={'O_p0': '0/1', 'O_p1': '0/1', 'O_sAA': '0/1', 'O_sAa': '0/1', 'O_saa': '1/2'} z={}
+  strengthened_v2_unassigned  pos   B9     W3  refuted   F1=false NV=true NC=false nc=NC-1 r1=F r2=F r3=T ce=id backward y={'O_p0': '0/1', 'O_p1': '0/1', 'O_sAA': '0/1', 'O_sAa': '0/1', 'O_saa': '1/2'} z={}
+  strengthened_v2_unassigned  pos   B9     W4  refuted   F1=false NV=true NC=false nc=NC-1 r1=F r2=F r3=T ce=id backward y={'O_p0': '0/1', 'O_p1': '0/1', 'O_sAA': '0/1', 'O_sAa': '0/1', 'O_saa': '1/2'} z={}
+  strengthened_v2_unassigned  pos   B9     W5  refuted   F1=false NV=true NC=false nc=NC-1 r1=F r2=F r3=F ce=id backward y={'O_p0': '0/1', 'O_p1': '0/1', 'O_sAA': '0/1', 'O_sAa': '0/1', 'O_saa': '1/2'} z={}
+  strengthened_v2_unassigned  pos   B9     Wc  refuted   F1=false NV=true NC=false nc=NC-1 r1=F r2=F r3=F ce=id backward y={'O_p0': '0/1', 'O_p1': '0/1', 'O_sAA': '0/1', 'O_sAa': '0/1', 'O_saa': '1/2'} z={}
+  strengthened_v2_unassigned  pos   B9     Wt  refuted   F1=false NV=true NC=false nc=NC-1 r1=F r2=F r3=T ce=id backward y={'O_p0': '0/1', 'O_p1': '0/1', 'O_sAA': '0/1', 'O_sAa': '0/1', 'O_saa': '1/2'} z={}
+  strengthened_v2_unassigned  nopos G      W1  refuted   F1=true NV=true NC=false nc=NC-1 r1=- r2=- r3=- ce=NonCircularityDefect
+  strengthened_v2_unassigned  nopos G      W2  refuted   F1=true NV=true NC=false nc=NC-1 r1=- r2=- r3=- ce=NonCircularityDefect
+  strengthened_v2_unassigned  nopos G      W3  refuted   F1=true NV=true NC=false nc=NC-1 r1=- r2=- r3=- ce=NonCircularityDefect
+  strengthened_v2_unassigned  nopos G      W4  refuted   F1=true NV=true NC=false nc=NC-1 r1=- r2=- r3=- ce=NonCircularityDefect
+  strengthened_v2_unassigned  nopos G      W5  refuted   F1=true NV=true NC=false nc=NC-1 r1=- r2=- r3=- ce=NonCircularityDefect
+  strengthened_v2_unassigned  nopos G      Wc  refuted   F1=true NV=true NC=false nc=NC-1 r1=- r2=- r3=- ce=NonCircularityDefect
+  strengthened_v2_unassigned  nopos G      Wt  refuted   F1=true NV=true NC=false nc=NC-1 r1=- r2=- r3=- ce=NonCircularityDefect
+  strengthened_v2_unassigned  nopos O_anch W1  refuted   F1=true NV=true NC=false nc=NC-1 r1=- r2=- r3=- ce=NonCircularityDefect
+  strengthened_v2_unassigned  nopos O_anch W2  refuted   F1=false NV=false NC=false nc=NC-1 r1=F r2=T r3=T ce=eW2 forward y={'O_p0': '3/4', 'O_p1': '9/10', 'O_sAA': '0/1', 'O_sAa': '1/2', 'O_saa': '0/1'} z={'p0': '3/4', 'p1': '9/10', 'sAA': '0/1', 'sAa': '1/2', 'saa': '0/1', 't': '9/10'}
+  strengthened_v2_unassigned  nopos O_anch W3  refuted   F1=false NV=true NC=false nc=NC-1 r1=F r2=T r3=T ce=eW3 forward y={'O_p0': '3/4', 'O_p1': '9/10', 'O_sAA': '0/1', 'O_sAa': '1/2', 'O_saa': '0/1'} z={'p0': '3/4', 'p1': '9/10', 'sAA': '0/1', 'sAa': '1/2', 'saa': '0/1', 't': '9/10'}
+  strengthened_v2_unassigned  nopos O_anch W4  refuted   F1=false NV=true NC=false nc=NC-1 r1=F r2=T r3=T ce=eW4 forward y={'O_p0': '3/4', 'O_p1': '11/20', 'O_sAA': '0/1', 'O_sAa': '1/2', 'O_saa': '0/1'} z={'p0': '3/4', 'p1': '11/20', 'sAA': '0/1', 'sAa': '1/2', 'saa': '0/1', 't': '11/20'}
+  strengthened_v2_unassigned  nopos O_anch W5  refuted   F1=true NV=true NC=false nc=NC-1 r1=- r2=- r3=- ce=NonCircularityDefect
+  strengthened_v2_unassigned  nopos O_anch Wc  refuted   F1=true NV=true NC=false nc=NC-1 r1=- r2=- r3=- ce=NonCircularityDefect
+  strengthened_v2_unassigned  nopos O_anch Wt  refuted   F1=false NV=true NC=false nc=NC-1 r1=F r2=T r3=T ce=eWt forward y={'O_p0': '3/4', 'O_p1': '51/100', 'O_sAA': '0/1', 'O_sAa': '1/2', 'O_saa': '0/1'} z={'p0': '3/4', 'p1': '51/100', 'sAA': '0/1', 'sAa': '1/2', 'saa': '0/1', 't': '51/100'}
+  strengthened_v2_unassigned  nopos S1a    W1  refuted   F1=false NV=true NC=false nc=NC-1 r1=F r2=F r3=F ce=id forward y={'O_p0': '3/4', 'O_p1': '0/1', 'O_sAA': '0/1', 'O_sAa': '1/2', 'O_saa': '0/1'} z={'p0': '3/4', 'p1': '0/1', 'sAA': '0/1', 'sAa': '1/2', 'saa': '0/1', 't': '0/1'}
+  strengthened_v2_unassigned  nopos S1a    W2  refuted   F1=false NV=false NC=false nc=NC-1 r1=F r2=F r3=T ce=id forward y={'O_p0': '3/4', 'O_p1': '0/1', 'O_sAA': '0/1', 'O_sAa': '1/2', 'O_saa': '0/1'} z={'p0': '3/4', 'p1': '0/1', 'sAA': '0/1', 'sAa': '1/2', 'saa': '0/1', 't': '0/1'}
+  strengthened_v2_unassigned  nopos S1a    W3  refuted   F1=false NV=true NC=false nc=NC-1 r1=F r2=F r3=T ce=id forward y={'O_p0': '3/4', 'O_p1': '0/1', 'O_sAA': '0/1', 'O_sAa': '1/2', 'O_saa': '0/1'} z={'p0': '3/4', 'p1': '0/1', 'sAA': '0/1', 'sAa': '1/2', 'saa': '0/1', 't': '0/1'}
+  strengthened_v2_unassigned  nopos S1a    W4  refuted   F1=false NV=true NC=false nc=NC-1 r1=F r2=F r3=T ce=id forward y={'O_p0': '3/4', 'O_p1': '0/1', 'O_sAA': '0/1', 'O_sAa': '1/2', 'O_saa': '0/1'} z={'p0': '3/4', 'p1': '0/1', 'sAA': '0/1', 'sAa': '1/2', 'saa': '0/1', 't': '0/1'}
+  strengthened_v2_unassigned  nopos S1a    W5  refuted   F1=false NV=true NC=false nc=NC-1 r1=F r2=F r3=F ce=id forward y={'O_p0': '3/4', 'O_p1': '0/1', 'O_sAA': '0/1', 'O_sAa': '1/2', 'O_saa': '0/1'} z={'p0': '3/4', 'p1': '0/1', 'sAA': '0/1', 'sAa': '1/2', 'saa': '0/1', 't': '0/1'}
+  strengthened_v2_unassigned  nopos S1a    Wc  refuted   F1=false NV=true NC=false nc=NC-1 r1=F r2=F r3=F ce=id forward y={'O_p0': '3/4', 'O_p1': '0/1', 'O_sAA': '0/1', 'O_sAa': '1/2', 'O_saa': '0/1'} z={'p0': '3/4', 'p1': '0/1', 'sAA': '0/1', 'sAa': '1/2', 'saa': '0/1', 't': '0/1'}
+  strengthened_v2_unassigned  nopos S1a    Wt  refuted   F1=false NV=true NC=false nc=NC-1 r1=F r2=F r3=T ce=id forward y={'O_p0': '3/4', 'O_p1': '0/1', 'O_sAA': '0/1', 'O_sAa': '1/2', 'O_saa': '0/1'} z={'p0': '3/4', 'p1': '0/1', 'sAA': '0/1', 'sAa': '1/2', 'saa': '0/1', 't': '0/1'}
+  strengthened_v2_unassigned  nopos S1c    W1  refuted   F1=false NV=true NC=false nc=NC-1 r1=F r2=F r3=F ce=id forward y={'O_p0': '3/4', 'O_p1': '0/1', 'O_sAA': '0/1', 'O_sAa': '1/2', 'O_saa': '0/1'} z={'p0': '3/4', 'p1': '0/1', 'sAA': '0/1', 'sAa': '1/2', 'saa': '0/1', 't': '0/1'}
+  strengthened_v2_unassigned  nopos S1c    W2  refuted   F1=false NV=false NC=false nc=NC-1 r1=F r2=F r3=T ce=id forward y={'O_p0': '3/4', 'O_p1': '0/1', 'O_sAA': '0/1', 'O_sAa': '1/2', 'O_saa': '0/1'} z={'p0': '3/4', 'p1': '0/1', 'sAA': '0/1', 'sAa': '1/2', 'saa': '0/1', 't': '0/1'}
+  strengthened_v2_unassigned  nopos S1c    W3  refuted   F1=false NV=true NC=false nc=NC-1 r1=F r2=F r3=T ce=id forward y={'O_p0': '3/4', 'O_p1': '0/1', 'O_sAA': '0/1', 'O_sAa': '1/2', 'O_saa': '0/1'} z={'p0': '3/4', 'p1': '0/1', 'sAA': '0/1', 'sAa': '1/2', 'saa': '0/1', 't': '0/1'}
+  strengthened_v2_unassigned  nopos S1c    W4  refuted   F1=false NV=true NC=false nc=NC-1 r1=F r2=F r3=T ce=id forward y={'O_p0': '3/4', 'O_p1': '0/1', 'O_sAA': '0/1', 'O_sAa': '1/2', 'O_saa': '0/1'} z={'p0': '3/4', 'p1': '0/1', 'sAA': '0/1', 'sAa': '1/2', 'saa': '0/1', 't': '0/1'}
+  strengthened_v2_unassigned  nopos S1c    W5  refuted   F1=false NV=true NC=false nc=NC-1 r1=F r2=F r3=F ce=id forward y={'O_p0': '3/4', 'O_p1': '0/1', 'O_sAA': '0/1', 'O_sAa': '1/2', 'O_saa': '0/1'} z={'p0': '3/4', 'p1': '0/1', 'sAA': '0/1', 'sAa': '1/2', 'saa': '0/1', 't': '0/1'}
+  strengthened_v2_unassigned  nopos S1c    Wc  refuted   F1=false NV=true NC=false nc=NC-1 r1=F r2=F r3=F ce=id forward y={'O_p0': '3/4', 'O_p1': '0/1', 'O_sAA': '0/1', 'O_sAa': '1/2', 'O_saa': '0/1'} z={'p0': '3/4', 'p1': '0/1', 'sAA': '0/1', 'sAa': '1/2', 'saa': '0/1', 't': '0/1'}
+  strengthened_v2_unassigned  nopos S1c    Wt  refuted   F1=false NV=true NC=false nc=NC-1 r1=F r2=F r3=T ce=id forward y={'O_p0': '3/4', 'O_p1': '0/1', 'O_sAA': '0/1', 'O_sAa': '1/2', 'O_saa': '0/1'} z={'p0': '3/4', 'p1': '0/1', 'sAA': '0/1', 'sAa': '1/2', 'saa': '0/1', 't': '0/1'}
+  strengthened_v2_unassigned  nopos S1d    W1  refuted   F1=false NV=true NC=false nc=NC-1 r1=F r2=F r3=F ce=id backward y={'O_p0': '0/1', 'O_p1': '0/1', 'O_sAA': '0/1', 'O_sAa': '0/1', 'O_saa': '0/1'} z={}
+  strengthened_v2_unassigned  nopos S1d    W2  refuted   F1=false NV=false NC=false nc=NC-1 r1=F r2=F r3=T ce=id backward y={'O_p0': '0/1', 'O_p1': '0/1', 'O_sAA': '0/1', 'O_sAa': '0/1', 'O_saa': '0/1'} z={}
+  strengthened_v2_unassigned  nopos S1d    W3  refuted   F1=false NV=true NC=false nc=NC-1 r1=F r2=F r3=T ce=id backward y={'O_p0': '0/1', 'O_p1': '0/1', 'O_sAA': '0/1', 'O_sAa': '0/1', 'O_saa': '0/1'} z={}
+  strengthened_v2_unassigned  nopos S1d    W4  refuted   F1=false NV=true NC=false nc=NC-1 r1=F r2=F r3=T ce=id backward y={'O_p0': '0/1', 'O_p1': '0/1', 'O_sAA': '0/1', 'O_sAa': '0/1', 'O_saa': '0/1'} z={}
+  strengthened_v2_unassigned  nopos S1d    W5  refuted   F1=false NV=true NC=false nc=NC-1 r1=F r2=F r3=F ce=id backward y={'O_p0': '0/1', 'O_p1': '0/1', 'O_sAA': '0/1', 'O_sAa': '0/1', 'O_saa': '0/1'} z={}
+  strengthened_v2_unassigned  nopos S1d    Wc  refuted   F1=false NV=true NC=false nc=NC-1 r1=F r2=F r3=F ce=id backward y={'O_p0': '0/1', 'O_p1': '0/1', 'O_sAA': '0/1', 'O_sAa': '0/1', 'O_saa': '0/1'} z={}
+  strengthened_v2_unassigned  nopos S1d    Wt  refuted   F1=false NV=true NC=false nc=NC-1 r1=F r2=F r3=T ce=id backward y={'O_p0': '0/1', 'O_p1': '0/1', 'O_sAA': '0/1', 'O_sAa': '0/1', 'O_saa': '0/1'} z={}
+  strengthened_v2_unassigned  nopos S1e    W1  refuted   F1=false NV=true NC=false nc=NC-1 r1=F r2=F r3=F ce=id backward y={'O_p0': '0/1', 'O_p1': '0/1', 'O_sAA': '0/1', 'O_sAa': '0/1', 'O_saa': '0/1'} z={}
+  strengthened_v2_unassigned  nopos S1e    W2  refuted   F1=false NV=false NC=false nc=NC-1 r1=F r2=F r3=T ce=id backward y={'O_p0': '0/1', 'O_p1': '0/1', 'O_sAA': '0/1', 'O_sAa': '0/1', 'O_saa': '0/1'} z={}
+  strengthened_v2_unassigned  nopos S1e    W3  refuted   F1=false NV=true NC=false nc=NC-1 r1=F r2=F r3=T ce=id backward y={'O_p0': '0/1', 'O_p1': '0/1', 'O_sAA': '0/1', 'O_sAa': '0/1', 'O_saa': '0/1'} z={}
+  strengthened_v2_unassigned  nopos S1e    W4  refuted   F1=false NV=true NC=false nc=NC-1 r1=F r2=F r3=T ce=id backward y={'O_p0': '0/1', 'O_p1': '0/1', 'O_sAA': '0/1', 'O_sAa': '0/1', 'O_saa': '0/1'} z={}
+  strengthened_v2_unassigned  nopos S1e    W5  refuted   F1=false NV=true NC=false nc=NC-1 r1=F r2=F r3=F ce=id backward y={'O_p0': '0/1', 'O_p1': '0/1', 'O_sAA': '0/1', 'O_sAa': '0/1', 'O_saa': '0/1'} z={}
+  strengthened_v2_unassigned  nopos S1e    Wc  refuted   F1=false NV=true NC=false nc=NC-1 r1=F r2=F r3=F ce=id backward y={'O_p0': '0/1', 'O_p1': '0/1', 'O_sAA': '0/1', 'O_sAa': '0/1', 'O_saa': '0/1'} z={}
+  strengthened_v2_unassigned  nopos S1e    Wt  refuted   F1=false NV=true NC=false nc=NC-1 r1=F r2=F r3=T ce=id backward y={'O_p0': '0/1', 'O_p1': '0/1', 'O_sAA': '0/1', 'O_sAa': '0/1', 'O_saa': '0/1'} z={}
+  strengthened_v2_unassigned  nopos S1f    W1  refuted   F1=false NV=true NC=false nc=NC-1 r1=F r2=F r3=F ce=id forward y={'O_p0': '1/10', 'O_p1': '1/8', 'O_sAA': '1/1', 'O_sAa': '1/1', 'O_saa': '1/1'} z={'p0': '1/10', 'p1': '1/8', 'sAA': '1/1', 'sAa': '1/1', 'saa': '1/1', 't': '23/36'}
+  strengthened_v2_unassigned  nopos S1f    W2  refuted   F1=false NV=false NC=false nc=NC-1 r1=F r2=F r3=T ce=id forward y={'O_p0': '1/10', 'O_p1': '1/8', 'O_sAA': '1/1', 'O_sAa': '1/1', 'O_saa': '1/1'} z={'p0': '1/10', 'p1': '1/8', 'sAA': '1/1', 'sAa': '1/1', 'saa': '1/1', 't': '23/36'}
+  strengthened_v2_unassigned  nopos S1f    W3  refuted   F1=false NV=true NC=false nc=NC-1 r1=F r2=F r3=T ce=id forward y={'O_p0': '1/10', 'O_p1': '1/8', 'O_sAA': '1/1', 'O_sAa': '1/1', 'O_saa': '1/1'} z={'p0': '1/10', 'p1': '1/8', 'sAA': '1/1', 'sAa': '1/1', 'saa': '1/1', 't': '23/36'}
+  strengthened_v2_unassigned  nopos S1f    W4  refuted   F1=false NV=true NC=false nc=NC-1 r1=F r2=F r3=T ce=id forward y={'O_p0': '1/10', 'O_p1': '1/8', 'O_sAA': '1/1', 'O_sAa': '1/1', 'O_saa': '1/1'} z={'p0': '1/10', 'p1': '1/8', 'sAA': '1/1', 'sAa': '1/1', 'saa': '1/1', 't': '23/36'}
+  strengthened_v2_unassigned  nopos S1f    W5  refuted   F1=false NV=true NC=false nc=NC-1 r1=F r2=F r3=F ce=id forward y={'O_p0': '1/10', 'O_p1': '1/8', 'O_sAA': '1/1', 'O_sAa': '1/1', 'O_saa': '1/1'} z={'p0': '1/10', 'p1': '1/8', 'sAA': '1/1', 'sAa': '1/1', 'saa': '1/1', 't': '23/36'}
+  strengthened_v2_unassigned  nopos S1f    Wc  refuted   F1=false NV=true NC=false nc=NC-1 r1=F r2=F r3=F ce=id forward y={'O_p0': '1/10', 'O_p1': '1/8', 'O_sAA': '1/1', 'O_sAa': '1/1', 'O_saa': '1/1'} z={'p0': '1/10', 'p1': '1/8', 'sAA': '1/1', 'sAa': '1/1', 'saa': '1/1', 't': '23/36'}
+  strengthened_v2_unassigned  nopos S1f    Wt  refuted   F1=false NV=true NC=false nc=NC-1 r1=F r2=F r3=T ce=id forward y={'O_p0': '1/10', 'O_p1': '1/8', 'O_sAA': '1/1', 'O_sAa': '1/1', 'O_saa': '1/1'} z={'p0': '1/10', 'p1': '1/8', 'sAA': '1/1', 'sAa': '1/1', 'saa': '1/1', 't': '23/36'}
+  strengthened_v2_unassigned  nopos far    W1  refuted   F1=false NV=true NC=false nc=NC-1 r1=F r2=F r3=F ce=id backward y={'O_p0': '0/1', 'O_p1': '0/1', 'O_sAA': '0/1', 'O_sAa': '0/1', 'O_saa': '0/1'} z={}
+  strengthened_v2_unassigned  nopos far    W2  refuted   F1=false NV=false NC=false nc=NC-1 r1=F r2=F r3=T ce=id backward y={'O_p0': '0/1', 'O_p1': '0/1', 'O_sAA': '0/1', 'O_sAa': '0/1', 'O_saa': '0/1'} z={}
+  strengthened_v2_unassigned  nopos far    W3  refuted   F1=false NV=true NC=false nc=NC-1 r1=F r2=F r3=T ce=id backward y={'O_p0': '0/1', 'O_p1': '0/1', 'O_sAA': '0/1', 'O_sAa': '0/1', 'O_saa': '0/1'} z={}
+  strengthened_v2_unassigned  nopos far    W4  refuted   F1=false NV=true NC=false nc=NC-1 r1=F r2=F r3=T ce=id backward y={'O_p0': '0/1', 'O_p1': '0/1', 'O_sAA': '0/1', 'O_sAa': '0/1', 'O_saa': '0/1'} z={}
+  strengthened_v2_unassigned  nopos far    W5  refuted   F1=false NV=true NC=false nc=NC-1 r1=F r2=F r3=F ce=id backward y={'O_p0': '0/1', 'O_p1': '0/1', 'O_sAA': '0/1', 'O_sAa': '0/1', 'O_saa': '0/1'} z={}
+  strengthened_v2_unassigned  nopos far    Wc  refuted   F1=false NV=true NC=false nc=NC-1 r1=F r2=F r3=F ce=id backward y={'O_p0': '0/1', 'O_p1': '0/1', 'O_sAA': '0/1', 'O_sAa': '0/1', 'O_saa': '0/1'} z={}
+  strengthened_v2_unassigned  nopos far    Wt  refuted   F1=false NV=true NC=false nc=NC-1 r1=F r2=F r3=T ce=id backward y={'O_p0': '0/1', 'O_p1': '0/1', 'O_sAA': '0/1', 'O_sAa': '0/1', 'O_saa': '0/1'} z={}
+  strengthened_v2_unassigned  nopos B9     W1  refuted   F1=false NV=true NC=false nc=NC-1 r1=F r2=F r3=F ce=id backward y={'O_p0': '0/1', 'O_p1': '0/1', 'O_sAA': '0/1', 'O_sAa': '0/1', 'O_saa': '0/1'} z={}
+  strengthened_v2_unassigned  nopos B9     W2  refuted   F1=false NV=false NC=false nc=NC-1 r1=F r2=F r3=T ce=id backward y={'O_p0': '0/1', 'O_p1': '0/1', 'O_sAA': '0/1', 'O_sAa': '0/1', 'O_saa': '0/1'} z={}
+  strengthened_v2_unassigned  nopos B9     W3  refuted   F1=false NV=true NC=false nc=NC-1 r1=F r2=F r3=T ce=id backward y={'O_p0': '0/1', 'O_p1': '0/1', 'O_sAA': '0/1', 'O_sAa': '0/1', 'O_saa': '0/1'} z={}
+  strengthened_v2_unassigned  nopos B9     W4  refuted   F1=false NV=true NC=false nc=NC-1 r1=F r2=F r3=T ce=id backward y={'O_p0': '0/1', 'O_p1': '0/1', 'O_sAA': '0/1', 'O_sAa': '0/1', 'O_saa': '0/1'} z={}
+  strengthened_v2_unassigned  nopos B9     W5  refuted   F1=false NV=true NC=false nc=NC-1 r1=F r2=F r3=F ce=id backward y={'O_p0': '0/1', 'O_p1': '0/1', 'O_sAA': '0/1', 'O_sAa': '0/1', 'O_saa': '0/1'} z={}
+  strengthened_v2_unassigned  nopos B9     Wc  refuted   F1=false NV=true NC=false nc=NC-1 r1=F r2=F r3=F ce=id backward y={'O_p0': '0/1', 'O_p1': '0/1', 'O_sAA': '0/1', 'O_sAa': '0/1', 'O_saa': '0/1'} z={}
+  strengthened_v2_unassigned  nopos B9     Wt  refuted   F1=false NV=true NC=false nc=NC-1 r1=F r2=F r3=T ce=id backward y={'O_p0': '0/1', 'O_p1': '0/1', 'O_sAA': '0/1', 'O_sAa': '0/1', 'O_saa': '0/1'} z={}
+== (b) at-state calls (rebased form): F1 and witness
+  strengthened_v1             pos   G      W0  refuted   F1=true witness_at_state=False ce=NonCircularityDefect
+  strengthened_v1             pos   G      W1  refuted   F1=true witness_at_state=False ce=NonCircularityDefect
+  strengthened_v1             pos   G      W2  refuted   F1=true witness_at_state=False ce=NonCircularityDefect
+  strengthened_v1             pos   G      W3  refuted   F1=true witness_at_state=False ce=NonCircularityDefect
+  strengthened_v1             pos   G      W4  refuted   F1=true witness_at_state=False ce=NonCircularityDefect
+  strengthened_v1             pos   G      W5  refuted   F1=true witness_at_state=False ce=NonCircularityDefect
+  strengthened_v1             pos   G      Wc  refuted   F1=true witness_at_state=False ce=NonCircularityDefect
+  strengthened_v1             pos   G      Wt  refuted   F1=true witness_at_state=False ce=NonCircularityDefect
+  strengthened_v1             pos   O_anch W0  refuted   F1=true witness_at_state=False ce=NonCircularityDefect
+  strengthened_v1             pos   O_anch W1  refuted   F1=true witness_at_state=False ce=NonCircularityDefect
+  strengthened_v1             pos   O_anch W2  refuted   F1=false witness_at_state=True ce=id forward y={'O_p0': '1/10', 'O_p1': '43/250', 'O_sAA': '1/1', 'O_sAa': '1/1', 'O_saa': '1/1'} z={'p0': '1/10', 'p1': '43/250', 'sAA': '1/1', 'sAa': '1/1', 'saa': '1/1', 't': '9/10'}
+  strengthened_v1             pos   O_anch W3  refuted   F1=false witness_at_state=True ce=id forward y={'O_p0': '1/10', 'O_p1': '167/995', 'O_sAA': '1/2', 'O_sAa': '1/1', 'O_saa': '1/1'} z={'p0': '1/10', 'p1': '167/995', 'sAA': '1/2', 'sAa': '1/1', 'saa': '1/1', 't': '9/10'}
+  strengthened_v1             pos   O_anch W4  refuted   F1=false witness_at_state=True ce=id forward y={'O_p0': '1/20', 'O_p1': '214/3995', 'O_sAA': '1/2', 'O_sAa': '1/1', 'O_saa': '1/1'} z={'p0': '1/20', 'p1': '214/3995', 'sAA': '1/2', 'sAa': '1/1', 'saa': '1/1', 't': '11/20'}
+  strengthened_v1             pos   O_anch W5  refuted   F1=true witness_at_state=False ce=NonCircularityDefect
+  strengthened_v1             pos   O_anch Wc  refuted   F1=true witness_at_state=False ce=NonCircularityDefect
+  strengthened_v1             pos   O_anch Wt  refuted   F1=false witness_at_state=True ce=id forward y={'O_p0': '1/2', 'O_p1': '101/200', 'O_sAA': '1/1', 'O_sAa': '1/1', 'O_saa': '1/1'} z={'p0': '1/2', 'p1': '101/200', 'sAA': '1/1', 'sAa': '1/1', 'saa': '1/1', 't': '51/100'}
+  strengthened_v1             pos   S1a    W0  refuted   F1=true witness_at_state=False ce=NonCircularityDefect
+  strengthened_v1             pos   S1a    W1  refuted   F1=true witness_at_state=False ce=NonCircularityDefect
+  strengthened_v1             pos   S1a    W2  refuted   F1=false witness_at_state=True ce=id forward y={'O_p0': '1/10', 'O_p1': '43/250', 'O_sAA': '1/1', 'O_sAa': '1/1', 'O_saa': '1/1'} z={'p0': '1/10', 'p1': '43/250', 'sAA': '1/1', 'sAa': '1/1', 'saa': '1/1', 't': '9/10'}
+  strengthened_v1             pos   S1a    W3  refuted   F1=false witness_at_state=True ce=id forward y={'O_p0': '1/10', 'O_p1': '167/995', 'O_sAA': '1/2', 'O_sAa': '1/1', 'O_saa': '1/1'} z={'p0': '1/10', 'p1': '167/995', 'sAA': '1/2', 'sAa': '1/1', 'saa': '1/1', 't': '9/10'}
+  strengthened_v1             pos   S1a    W4  refuted   F1=false witness_at_state=True ce=id forward y={'O_p0': '1/20', 'O_p1': '214/3995', 'O_sAA': '1/2', 'O_sAa': '1/1', 'O_saa': '1/1'} z={'p0': '1/20', 'p1': '214/3995', 'sAA': '1/2', 'sAa': '1/1', 'saa': '1/1', 't': '11/20'}
+  strengthened_v1             pos   S1a    W5  refuted   F1=true witness_at_state=False ce=NonCircularityDefect
+  strengthened_v1             pos   S1a    Wc  refuted   F1=true witness_at_state=False ce=NonCircularityDefect
+  strengthened_v1             pos   S1a    Wt  refuted   F1=false witness_at_state=True ce=id forward y={'O_p0': '1/2', 'O_p1': '101/200', 'O_sAA': '1/1', 'O_sAa': '1/1', 'O_saa': '1/1'} z={'p0': '1/2', 'p1': '101/200', 'sAA': '1/1', 'sAa': '1/1', 'saa': '1/1', 't': '51/100'}
+  strengthened_v1             pos   S1c    W0  refuted   F1=true witness_at_state=False ce=NonCircularityDefect
+  strengthened_v1             pos   S1c    W1  refuted   F1=true witness_at_state=False ce=NonCircularityDefect
+  strengthened_v1             pos   S1c    W2  refuted   F1=false witness_at_state=True ce=id forward y={'O_p0': '1/10', 'O_p1': '43/250', 'O_sAA': '1/1', 'O_sAa': '1/1', 'O_saa': '1/1'} z={'p0': '1/10', 'p1': '43/250', 'sAA': '1/1', 'sAa': '1/1', 'saa': '1/1', 't': '9/10'}
+  strengthened_v1             pos   S1c    W3  refuted   F1=false witness_at_state=True ce=id forward y={'O_p0': '1/10', 'O_p1': '167/995', 'O_sAA': '1/2', 'O_sAa': '1/1', 'O_saa': '1/1'} z={'p0': '1/10', 'p1': '167/995', 'sAA': '1/2', 'sAa': '1/1', 'saa': '1/1', 't': '9/10'}
+  strengthened_v1             pos   S1c    W4  refuted   F1=false witness_at_state=True ce=id forward y={'O_p0': '1/20', 'O_p1': '214/3995', 'O_sAA': '1/2', 'O_sAa': '1/1', 'O_saa': '1/1'} z={'p0': '1/20', 'p1': '214/3995', 'sAA': '1/2', 'sAa': '1/1', 'saa': '1/1', 't': '11/20'}
+  strengthened_v1             pos   S1c    W5  refuted   F1=true witness_at_state=False ce=NonCircularityDefect
+  strengthened_v1             pos   S1c    Wc  refuted   F1=true witness_at_state=False ce=NonCircularityDefect
+  strengthened_v1             pos   S1c    Wt  refuted   F1=false witness_at_state=True ce=id forward y={'O_p0': '1/2', 'O_p1': '101/200', 'O_sAA': '1/1', 'O_sAa': '1/1', 'O_saa': '1/1'} z={'p0': '1/2', 'p1': '101/200', 'sAA': '1/1', 'sAa': '1/1', 'saa': '1/1', 't': '51/100'}
+  strengthened_v1             pos   S1d    W0  refuted   F1=true witness_at_state=False ce=NonCircularityDefect
+  strengthened_v1             pos   S1d    W1  refuted   F1=true witness_at_state=False ce=NonCircularityDefect
+  strengthened_v1             pos   S1d    W2  refuted   F1=false witness_at_state=True ce=id forward y={'O_p0': '1/10', 'O_p1': '43/250', 'O_sAA': '1/1', 'O_sAa': '1/1', 'O_saa': '1/1'} z={'p0': '1/10', 'p1': '43/250', 'sAA': '1/1', 'sAa': '1/1', 'saa': '1/1', 't': '9/10'}
+  strengthened_v1             pos   S1d    W3  refuted   F1=false witness_at_state=True ce=id forward y={'O_p0': '1/10', 'O_p1': '167/995', 'O_sAA': '1/2', 'O_sAa': '1/1', 'O_saa': '1/1'} z={'p0': '1/10', 'p1': '167/995', 'sAA': '1/2', 'sAa': '1/1', 'saa': '1/1', 't': '9/10'}
+  strengthened_v1             pos   S1d    W4  refuted   F1=false witness_at_state=True ce=id forward y={'O_p0': '1/20', 'O_p1': '214/3995', 'O_sAA': '1/2', 'O_sAa': '1/1', 'O_saa': '1/1'} z={'p0': '1/20', 'p1': '214/3995', 'sAA': '1/2', 'sAa': '1/1', 'saa': '1/1', 't': '11/20'}
+  strengthened_v1             pos   S1d    W5  refuted   F1=true witness_at_state=False ce=NonCircularityDefect
+  strengthened_v1             pos   S1d    Wc  refuted   F1=true witness_at_state=False ce=NonCircularityDefect
+  strengthened_v1             pos   S1d    Wt  refuted   F1=false witness_at_state=True ce=id forward y={'O_p0': '1/2', 'O_p1': '101/200', 'O_sAA': '1/1', 'O_sAa': '1/1', 'O_saa': '1/1'} z={'p0': '1/2', 'p1': '101/200', 'sAA': '1/1', 'sAa': '1/1', 'saa': '1/1', 't': '51/100'}
+  strengthened_v1             pos   S1e    W0  refuted   F1=true witness_at_state=False ce=NonCircularityDefect
+  strengthened_v1             pos   S1e    W1  refuted   F1=true witness_at_state=False ce=NonCircularityDefect
+  strengthened_v1             pos   S1e    W2  refuted   F1=false witness_at_state=True ce=id forward y={'O_p0': '1/10', 'O_p1': '43/250', 'O_sAA': '1/1', 'O_sAa': '1/1', 'O_saa': '1/1'} z={'p0': '1/10', 'p1': '43/250', 'sAA': '1/1', 'sAa': '1/1', 'saa': '1/1', 't': '9/10'}
+  strengthened_v1             pos   S1e    W3  refuted   F1=false witness_at_state=True ce=id forward y={'O_p0': '1/10', 'O_p1': '167/995', 'O_sAA': '1/2', 'O_sAa': '1/1', 'O_saa': '1/1'} z={'p0': '1/10', 'p1': '167/995', 'sAA': '1/2', 'sAa': '1/1', 'saa': '1/1', 't': '9/10'}
+  strengthened_v1             pos   S1e    W4  refuted   F1=false witness_at_state=True ce=id forward y={'O_p0': '1/20', 'O_p1': '214/3995', 'O_sAA': '1/2', 'O_sAa': '1/1', 'O_saa': '1/1'} z={'p0': '1/20', 'p1': '214/3995', 'sAA': '1/2', 'sAa': '1/1', 'saa': '1/1', 't': '11/20'}
+  strengthened_v1             pos   S1e    W5  refuted   F1=true witness_at_state=False ce=NonCircularityDefect
+  strengthened_v1             pos   S1e    Wc  refuted   F1=true witness_at_state=False ce=NonCircularityDefect
+  strengthened_v1             pos   S1e    Wt  refuted   F1=false witness_at_state=True ce=id forward y={'O_p0': '1/2', 'O_p1': '101/200', 'O_sAA': '1/1', 'O_sAa': '1/1', 'O_saa': '1/1'} z={'p0': '1/2', 'p1': '101/200', 'sAA': '1/1', 'sAa': '1/1', 'saa': '1/1', 't': '51/100'}
+  strengthened_v1             pos   S1f    W0  refuted   F1=true witness_at_state=False ce=NonCircularityDefect
+  strengthened_v1             pos   S1f    W1  refuted   F1=true witness_at_state=False ce=NonCircularityDefect
+  strengthened_v1             pos   S1f    W2  refuted   F1=false witness_at_state=True ce=id forward y={'O_p0': '1/10', 'O_p1': '43/250', 'O_sAA': '1/1', 'O_sAa': '1/1', 'O_saa': '1/1'} z={'p0': '1/10', 'p1': '43/250', 'sAA': '1/1', 'sAa': '1/1', 'saa': '1/1', 't': '9/10'}
+  strengthened_v1             pos   S1f    W3  refuted   F1=false witness_at_state=True ce=id forward y={'O_p0': '1/10', 'O_p1': '167/995', 'O_sAA': '1/2', 'O_sAa': '1/1', 'O_saa': '1/1'} z={'p0': '1/10', 'p1': '167/995', 'sAA': '1/2', 'sAa': '1/1', 'saa': '1/1', 't': '9/10'}
+  strengthened_v1             pos   S1f    W4  refuted   F1=false witness_at_state=True ce=id forward y={'O_p0': '1/20', 'O_p1': '214/3995', 'O_sAA': '1/2', 'O_sAa': '1/1', 'O_saa': '1/1'} z={'p0': '1/20', 'p1': '214/3995', 'sAA': '1/2', 'sAa': '1/1', 'saa': '1/1', 't': '11/20'}
+  strengthened_v1             pos   S1f    W5  refuted   F1=true witness_at_state=False ce=NonCircularityDefect
+  strengthened_v1             pos   S1f    Wc  refuted   F1=true witness_at_state=False ce=NonCircularityDefect
+  strengthened_v1             pos   S1f    Wt  refuted   F1=false witness_at_state=True ce=id forward y={'O_p0': '1/2', 'O_p1': '101/200', 'O_sAA': '1/1', 'O_sAa': '1/1', 'O_saa': '1/1'} z={'p0': '1/2', 'p1': '101/200', 'sAA': '1/1', 'sAa': '1/1', 'saa': '1/1', 't': '51/100'}
+  strengthened_v1             pos   far    W0  refuted   F1=true witness_at_state=False ce=NonCircularityDefect
+  strengthened_v1             pos   far    W1  refuted   F1=true witness_at_state=False ce=NonCircularityDefect
+  strengthened_v1             pos   far    W2  refuted   F1=false witness_at_state=True ce=id forward y={'O_p0': '1/10', 'O_p1': '43/250', 'O_sAA': '1/1', 'O_sAa': '1/1', 'O_saa': '1/1'} z={'p0': '1/10', 'p1': '43/250', 'sAA': '1/1', 'sAa': '1/1', 'saa': '1/1', 't': '9/10'}
+  strengthened_v1             pos   far    W3  refuted   F1=false witness_at_state=True ce=id forward y={'O_p0': '1/10', 'O_p1': '167/995', 'O_sAA': '1/2', 'O_sAa': '1/1', 'O_saa': '1/1'} z={'p0': '1/10', 'p1': '167/995', 'sAA': '1/2', 'sAa': '1/1', 'saa': '1/1', 't': '9/10'}
+  strengthened_v1             pos   far    W4  refuted   F1=false witness_at_state=True ce=id forward y={'O_p0': '1/20', 'O_p1': '214/3995', 'O_sAA': '1/2', 'O_sAa': '1/1', 'O_saa': '1/1'} z={'p0': '1/20', 'p1': '214/3995', 'sAA': '1/2', 'sAa': '1/1', 'saa': '1/1', 't': '11/20'}
+  strengthened_v1             pos   far    W5  refuted   F1=true witness_at_state=False ce=NonCircularityDefect
+  strengthened_v1             pos   far    Wc  refuted   F1=true witness_at_state=False ce=NonCircularityDefect
+  strengthened_v1             pos   far    Wt  refuted   F1=false witness_at_state=True ce=id forward y={'O_p0': '1/2', 'O_p1': '101/200', 'O_sAA': '1/1', 'O_sAa': '1/1', 'O_saa': '1/1'} z={'p0': '1/2', 'p1': '101/200', 'sAA': '1/1', 'sAa': '1/1', 'saa': '1/1', 't': '51/100'}
+  strengthened_v1             pos   B9     W0  refuted   F1=true witness_at_state=False ce=NonCircularityDefect
+  strengthened_v1             pos   B9     W1  refuted   F1=true witness_at_state=False ce=NonCircularityDefect
+  strengthened_v1             pos   B9     W2  refuted   F1=false witness_at_state=True ce=id forward y={'O_p0': '1/10', 'O_p1': '43/250', 'O_sAA': '1/1', 'O_sAa': '1/1', 'O_saa': '1/1'} z={'p0': '1/10', 'p1': '43/250', 'sAA': '1/1', 'sAa': '1/1', 'saa': '1/1', 't': '9/10'}
+  strengthened_v1             pos   B9     W3  refuted   F1=false witness_at_state=True ce=id forward y={'O_p0': '1/10', 'O_p1': '167/995', 'O_sAA': '1/2', 'O_sAa': '1/1', 'O_saa': '1/1'} z={'p0': '1/10', 'p1': '167/995', 'sAA': '1/2', 'sAa': '1/1', 'saa': '1/1', 't': '9/10'}
+  strengthened_v1             pos   B9     W4  refuted   F1=false witness_at_state=True ce=id forward y={'O_p0': '1/20', 'O_p1': '214/3995', 'O_sAA': '1/2', 'O_sAa': '1/1', 'O_saa': '1/1'} z={'p0': '1/20', 'p1': '214/3995', 'sAA': '1/2', 'sAa': '1/1', 'saa': '1/1', 't': '11/20'}
+  strengthened_v1             pos   B9     W5  refuted   F1=true witness_at_state=False ce=NonCircularityDefect
+  strengthened_v1             pos   B9     Wc  refuted   F1=true witness_at_state=False ce=NonCircularityDefect
+  strengthened_v1             pos   B9     Wt  refuted   F1=false witness_at_state=True ce=id forward y={'O_p0': '1/2', 'O_p1': '101/200', 'O_sAA': '1/1', 'O_sAa': '1/1', 'O_saa': '1/1'} z={'p0': '1/2', 'p1': '101/200', 'sAA': '1/1', 'sAa': '1/1', 'saa': '1/1', 't': '51/100'}
+  strengthened_v1             nopos G      W0  refuted   F1=true witness_at_state=False ce=NonCircularityDefect
+  strengthened_v1             nopos G      W1  refuted   F1=true witness_at_state=False ce=NonCircularityDefect
+  strengthened_v1             nopos G      W2  refuted   F1=true witness_at_state=False ce=NonCircularityDefect
+  strengthened_v1             nopos G      W3  refuted   F1=true witness_at_state=False ce=NonCircularityDefect
+  strengthened_v1             nopos G      W4  refuted   F1=true witness_at_state=False ce=NonCircularityDefect
+  strengthened_v1             nopos G      W5  refuted   F1=true witness_at_state=False ce=NonCircularityDefect
+  strengthened_v1             nopos G      Wc  refuted   F1=true witness_at_state=False ce=NonCircularityDefect
+  strengthened_v1             nopos G      Wt  refuted   F1=true witness_at_state=False ce=NonCircularityDefect
+  strengthened_v1             nopos O_anch W0  refuted   F1=true witness_at_state=False ce=NonCircularityDefect
+  strengthened_v1             nopos O_anch W1  refuted   F1=true witness_at_state=False ce=NonCircularityDefect
+  strengthened_v1             nopos O_anch W2  refuted   F1=false witness_at_state=True ce=id forward y={'O_p0': '1/10', 'O_p1': '43/250', 'O_sAA': '1/1', 'O_sAa': '1/1', 'O_saa': '1/1'} z={'p0': '1/10', 'p1': '43/250', 'sAA': '1/1', 'sAa': '1/1', 'saa': '1/1', 't': '9/10'}
+  strengthened_v1             nopos O_anch W3  refuted   F1=false witness_at_state=True ce=id forward y={'O_p0': '1/10', 'O_p1': '167/995', 'O_sAA': '1/2', 'O_sAa': '1/1', 'O_saa': '1/1'} z={'p0': '1/10', 'p1': '167/995', 'sAA': '1/2', 'sAa': '1/1', 'saa': '1/1', 't': '9/10'}
+  strengthened_v1             nopos O_anch W4  refuted   F1=false witness_at_state=True ce=id forward y={'O_p0': '1/20', 'O_p1': '214/3995', 'O_sAA': '1/2', 'O_sAa': '1/1', 'O_saa': '1/1'} z={'p0': '1/20', 'p1': '214/3995', 'sAA': '1/2', 'sAa': '1/1', 'saa': '1/1', 't': '11/20'}
+  strengthened_v1             nopos O_anch W5  refuted   F1=true witness_at_state=False ce=NonCircularityDefect
+  strengthened_v1             nopos O_anch Wc  refuted   F1=true witness_at_state=False ce=NonCircularityDefect
+  strengthened_v1             nopos O_anch Wt  refuted   F1=false witness_at_state=True ce=id forward y={'O_p0': '1/2', 'O_p1': '101/200', 'O_sAA': '1/1', 'O_sAa': '1/1', 'O_saa': '1/1'} z={'p0': '1/2', 'p1': '101/200', 'sAA': '1/1', 'sAa': '1/1', 'saa': '1/1', 't': '51/100'}
+  strengthened_v1             nopos S1a    W0  refuted   F1=true witness_at_state=False ce=NonCircularityDefect
+  strengthened_v1             nopos S1a    W1  refuted   F1=true witness_at_state=False ce=NonCircularityDefect
+  strengthened_v1             nopos S1a    W2  refuted   F1=false witness_at_state=True ce=id forward y={'O_p0': '1/10', 'O_p1': '43/250', 'O_sAA': '1/1', 'O_sAa': '1/1', 'O_saa': '1/1'} z={'p0': '1/10', 'p1': '43/250', 'sAA': '1/1', 'sAa': '1/1', 'saa': '1/1', 't': '9/10'}
+  strengthened_v1             nopos S1a    W3  refuted   F1=false witness_at_state=True ce=id forward y={'O_p0': '1/10', 'O_p1': '167/995', 'O_sAA': '1/2', 'O_sAa': '1/1', 'O_saa': '1/1'} z={'p0': '1/10', 'p1': '167/995', 'sAA': '1/2', 'sAa': '1/1', 'saa': '1/1', 't': '9/10'}
+  strengthened_v1             nopos S1a    W4  refuted   F1=false witness_at_state=True ce=id forward y={'O_p0': '1/20', 'O_p1': '214/3995', 'O_sAA': '1/2', 'O_sAa': '1/1', 'O_saa': '1/1'} z={'p0': '1/20', 'p1': '214/3995', 'sAA': '1/2', 'sAa': '1/1', 'saa': '1/1', 't': '11/20'}
+  strengthened_v1             nopos S1a    W5  refuted   F1=true witness_at_state=False ce=NonCircularityDefect
+  strengthened_v1             nopos S1a    Wc  refuted   F1=true witness_at_state=False ce=NonCircularityDefect
+  strengthened_v1             nopos S1a    Wt  refuted   F1=false witness_at_state=True ce=id forward y={'O_p0': '1/2', 'O_p1': '101/200', 'O_sAA': '1/1', 'O_sAa': '1/1', 'O_saa': '1/1'} z={'p0': '1/2', 'p1': '101/200', 'sAA': '1/1', 'sAa': '1/1', 'saa': '1/1', 't': '51/100'}
+  strengthened_v1             nopos S1c    W0  refuted   F1=true witness_at_state=False ce=NonCircularityDefect
+  strengthened_v1             nopos S1c    W1  refuted   F1=true witness_at_state=False ce=NonCircularityDefect
+  strengthened_v1             nopos S1c    W2  refuted   F1=false witness_at_state=True ce=id forward y={'O_p0': '1/10', 'O_p1': '43/250', 'O_sAA': '1/1', 'O_sAa': '1/1', 'O_saa': '1/1'} z={'p0': '1/10', 'p1': '43/250', 'sAA': '1/1', 'sAa': '1/1', 'saa': '1/1', 't': '9/10'}
+  strengthened_v1             nopos S1c    W3  refuted   F1=false witness_at_state=True ce=id forward y={'O_p0': '1/10', 'O_p1': '167/995', 'O_sAA': '1/2', 'O_sAa': '1/1', 'O_saa': '1/1'} z={'p0': '1/10', 'p1': '167/995', 'sAA': '1/2', 'sAa': '1/1', 'saa': '1/1', 't': '9/10'}
+  strengthened_v1             nopos S1c    W4  refuted   F1=false witness_at_state=True ce=id forward y={'O_p0': '1/20', 'O_p1': '214/3995', 'O_sAA': '1/2', 'O_sAa': '1/1', 'O_saa': '1/1'} z={'p0': '1/20', 'p1': '214/3995', 'sAA': '1/2', 'sAa': '1/1', 'saa': '1/1', 't': '11/20'}
+  strengthened_v1             nopos S1c    W5  refuted   F1=true witness_at_state=False ce=NonCircularityDefect
+  strengthened_v1             nopos S1c    Wc  refuted   F1=true witness_at_state=False ce=NonCircularityDefect
+  strengthened_v1             nopos S1c    Wt  refuted   F1=false witness_at_state=True ce=id forward y={'O_p0': '1/2', 'O_p1': '101/200', 'O_sAA': '1/1', 'O_sAa': '1/1', 'O_saa': '1/1'} z={'p0': '1/2', 'p1': '101/200', 'sAA': '1/1', 'sAa': '1/1', 'saa': '1/1', 't': '51/100'}
+  strengthened_v1             nopos S1d    W0  refuted   F1=true witness_at_state=False ce=NonCircularityDefect
+  strengthened_v1             nopos S1d    W1  refuted   F1=true witness_at_state=False ce=NonCircularityDefect
+  strengthened_v1             nopos S1d    W2  refuted   F1=false witness_at_state=True ce=id forward y={'O_p0': '1/10', 'O_p1': '43/250', 'O_sAA': '1/1', 'O_sAa': '1/1', 'O_saa': '1/1'} z={'p0': '1/10', 'p1': '43/250', 'sAA': '1/1', 'sAa': '1/1', 'saa': '1/1', 't': '9/10'}
+  strengthened_v1             nopos S1d    W3  refuted   F1=false witness_at_state=True ce=id forward y={'O_p0': '1/10', 'O_p1': '167/995', 'O_sAA': '1/2', 'O_sAa': '1/1', 'O_saa': '1/1'} z={'p0': '1/10', 'p1': '167/995', 'sAA': '1/2', 'sAa': '1/1', 'saa': '1/1', 't': '9/10'}
+  strengthened_v1             nopos S1d    W4  refuted   F1=false witness_at_state=True ce=id forward y={'O_p0': '1/20', 'O_p1': '214/3995', 'O_sAA': '1/2', 'O_sAa': '1/1', 'O_saa': '1/1'} z={'p0': '1/20', 'p1': '214/3995', 'sAA': '1/2', 'sAa': '1/1', 'saa': '1/1', 't': '11/20'}
+  strengthened_v1             nopos S1d    W5  refuted   F1=true witness_at_state=False ce=NonCircularityDefect
+  strengthened_v1             nopos S1d    Wc  refuted   F1=true witness_at_state=False ce=NonCircularityDefect
+  strengthened_v1             nopos S1d    Wt  refuted   F1=false witness_at_state=True ce=id forward y={'O_p0': '1/2', 'O_p1': '101/200', 'O_sAA': '1/1', 'O_sAa': '1/1', 'O_saa': '1/1'} z={'p0': '1/2', 'p1': '101/200', 'sAA': '1/1', 'sAa': '1/1', 'saa': '1/1', 't': '51/100'}
+  strengthened_v1             nopos S1e    W0  refuted   F1=true witness_at_state=False ce=NonCircularityDefect
+  strengthened_v1             nopos S1e    W1  refuted   F1=true witness_at_state=False ce=NonCircularityDefect
+  strengthened_v1             nopos S1e    W2  refuted   F1=false witness_at_state=True ce=id forward y={'O_p0': '1/10', 'O_p1': '43/250', 'O_sAA': '1/1', 'O_sAa': '1/1', 'O_saa': '1/1'} z={'p0': '1/10', 'p1': '43/250', 'sAA': '1/1', 'sAa': '1/1', 'saa': '1/1', 't': '9/10'}
+  strengthened_v1             nopos S1e    W3  refuted   F1=false witness_at_state=True ce=id forward y={'O_p0': '1/10', 'O_p1': '167/995', 'O_sAA': '1/2', 'O_sAa': '1/1', 'O_saa': '1/1'} z={'p0': '1/10', 'p1': '167/995', 'sAA': '1/2', 'sAa': '1/1', 'saa': '1/1', 't': '9/10'}
+  strengthened_v1             nopos S1e    W4  refuted   F1=false witness_at_state=True ce=id forward y={'O_p0': '1/20', 'O_p1': '214/3995', 'O_sAA': '1/2', 'O_sAa': '1/1', 'O_saa': '1/1'} z={'p0': '1/20', 'p1': '214/3995', 'sAA': '1/2', 'sAa': '1/1', 'saa': '1/1', 't': '11/20'}
+  strengthened_v1             nopos S1e    W5  refuted   F1=true witness_at_state=False ce=NonCircularityDefect
+  strengthened_v1             nopos S1e    Wc  refuted   F1=true witness_at_state=False ce=NonCircularityDefect
+  strengthened_v1             nopos S1e    Wt  refuted   F1=false witness_at_state=True ce=id forward y={'O_p0': '1/2', 'O_p1': '101/200', 'O_sAA': '1/1', 'O_sAa': '1/1', 'O_saa': '1/1'} z={'p0': '1/2', 'p1': '101/200', 'sAA': '1/1', 'sAa': '1/1', 'saa': '1/1', 't': '51/100'}
+  strengthened_v1             nopos S1f    W0  refuted   F1=true witness_at_state=False ce=NonCircularityDefect
+  strengthened_v1             nopos S1f    W1  refuted   F1=true witness_at_state=False ce=NonCircularityDefect
+  strengthened_v1             nopos S1f    W2  refuted   F1=false witness_at_state=True ce=id forward y={'O_p0': '1/10', 'O_p1': '43/250', 'O_sAA': '1/1', 'O_sAa': '1/1', 'O_saa': '1/1'} z={'p0': '1/10', 'p1': '43/250', 'sAA': '1/1', 'sAa': '1/1', 'saa': '1/1', 't': '9/10'}
+  strengthened_v1             nopos S1f    W3  refuted   F1=false witness_at_state=True ce=id forward y={'O_p0': '1/10', 'O_p1': '167/995', 'O_sAA': '1/2', 'O_sAa': '1/1', 'O_saa': '1/1'} z={'p0': '1/10', 'p1': '167/995', 'sAA': '1/2', 'sAa': '1/1', 'saa': '1/1', 't': '9/10'}
+  strengthened_v1             nopos S1f    W4  refuted   F1=false witness_at_state=True ce=id forward y={'O_p0': '1/20', 'O_p1': '214/3995', 'O_sAA': '1/2', 'O_sAa': '1/1', 'O_saa': '1/1'} z={'p0': '1/20', 'p1': '214/3995', 'sAA': '1/2', 'sAa': '1/1', 'saa': '1/1', 't': '11/20'}
+  strengthened_v1             nopos S1f    W5  refuted   F1=true witness_at_state=False ce=NonCircularityDefect
+  strengthened_v1             nopos S1f    Wc  refuted   F1=true witness_at_state=False ce=NonCircularityDefect
+  strengthened_v1             nopos S1f    Wt  refuted   F1=false witness_at_state=True ce=id forward y={'O_p0': '1/2', 'O_p1': '101/200', 'O_sAA': '1/1', 'O_sAa': '1/1', 'O_saa': '1/1'} z={'p0': '1/2', 'p1': '101/200', 'sAA': '1/1', 'sAa': '1/1', 'saa': '1/1', 't': '51/100'}
+  strengthened_v1             nopos far    W0  refuted   F1=true witness_at_state=False ce=NonCircularityDefect
+  strengthened_v1             nopos far    W1  refuted   F1=true witness_at_state=False ce=NonCircularityDefect
+  strengthened_v1             nopos far    W2  refuted   F1=false witness_at_state=True ce=id forward y={'O_p0': '1/10', 'O_p1': '43/250', 'O_sAA': '1/1', 'O_sAa': '1/1', 'O_saa': '1/1'} z={'p0': '1/10', 'p1': '43/250', 'sAA': '1/1', 'sAa': '1/1', 'saa': '1/1', 't': '9/10'}
+  strengthened_v1             nopos far    W3  refuted   F1=false witness_at_state=True ce=id forward y={'O_p0': '1/10', 'O_p1': '167/995', 'O_sAA': '1/2', 'O_sAa': '1/1', 'O_saa': '1/1'} z={'p0': '1/10', 'p1': '167/995', 'sAA': '1/2', 'sAa': '1/1', 'saa': '1/1', 't': '9/10'}
+  strengthened_v1             nopos far    W4  refuted   F1=false witness_at_state=True ce=id forward y={'O_p0': '1/20', 'O_p1': '214/3995', 'O_sAA': '1/2', 'O_sAa': '1/1', 'O_saa': '1/1'} z={'p0': '1/20', 'p1': '214/3995', 'sAA': '1/2', 'sAa': '1/1', 'saa': '1/1', 't': '11/20'}
+  strengthened_v1             nopos far    W5  refuted   F1=true witness_at_state=False ce=NonCircularityDefect
+  strengthened_v1             nopos far    Wc  refuted   F1=true witness_at_state=False ce=NonCircularityDefect
+  strengthened_v1             nopos far    Wt  refuted   F1=false witness_at_state=True ce=id forward y={'O_p0': '1/2', 'O_p1': '101/200', 'O_sAA': '1/1', 'O_sAa': '1/1', 'O_saa': '1/1'} z={'p0': '1/2', 'p1': '101/200', 'sAA': '1/1', 'sAa': '1/1', 'saa': '1/1', 't': '51/100'}
+  strengthened_v1             nopos B9     W0  refuted   F1=true witness_at_state=False ce=NonCircularityDefect
+  strengthened_v1             nopos B9     W1  refuted   F1=true witness_at_state=False ce=NonCircularityDefect
+  strengthened_v1             nopos B9     W2  refuted   F1=false witness_at_state=True ce=id forward y={'O_p0': '1/10', 'O_p1': '43/250', 'O_sAA': '1/1', 'O_sAa': '1/1', 'O_saa': '1/1'} z={'p0': '1/10', 'p1': '43/250', 'sAA': '1/1', 'sAa': '1/1', 'saa': '1/1', 't': '9/10'}
+  strengthened_v1             nopos B9     W3  refuted   F1=false witness_at_state=True ce=id forward y={'O_p0': '1/10', 'O_p1': '167/995', 'O_sAA': '1/2', 'O_sAa': '1/1', 'O_saa': '1/1'} z={'p0': '1/10', 'p1': '167/995', 'sAA': '1/2', 'sAa': '1/1', 'saa': '1/1', 't': '9/10'}
+  strengthened_v1             nopos B9     W4  refuted   F1=false witness_at_state=True ce=id forward y={'O_p0': '1/20', 'O_p1': '214/3995', 'O_sAA': '1/2', 'O_sAa': '1/1', 'O_saa': '1/1'} z={'p0': '1/20', 'p1': '214/3995', 'sAA': '1/2', 'sAa': '1/1', 'saa': '1/1', 't': '11/20'}
+  strengthened_v1             nopos B9     W5  refuted   F1=true witness_at_state=False ce=NonCircularityDefect
+  strengthened_v1             nopos B9     Wc  refuted   F1=true witness_at_state=False ce=NonCircularityDefect
+  strengthened_v1             nopos B9     Wt  refuted   F1=false witness_at_state=True ce=id forward y={'O_p0': '1/2', 'O_p1': '101/200', 'O_sAA': '1/1', 'O_sAa': '1/1', 'O_saa': '1/1'} z={'p0': '1/2', 'p1': '101/200', 'sAA': '1/1', 'sAa': '1/1', 'saa': '1/1', 't': '51/100'}
+  strengthened_v2_assigned    pos   G      W0  refuted   F1=true witness_at_state=False ce=NonCircularityDefect
+  strengthened_v2_assigned    pos   G      W1  refuted   F1=true witness_at_state=False ce=NonCircularityDefect
+  strengthened_v2_assigned    pos   G      W2  refuted   F1=true witness_at_state=False ce=NonCircularityDefect
+  strengthened_v2_assigned    pos   G      W3  refuted   F1=true witness_at_state=False ce=NonCircularityDefect
+  strengthened_v2_assigned    pos   G      W4  refuted   F1=true witness_at_state=False ce=NonCircularityDefect
+  strengthened_v2_assigned    pos   G      W5  refuted   F1=true witness_at_state=False ce=NonCircularityDefect
+  strengthened_v2_assigned    pos   G      Wc  refuted   F1=true witness_at_state=False ce=NonCircularityDefect
+  strengthened_v2_assigned    pos   G      Wt  refuted   F1=true witness_at_state=False ce=NonCircularityDefect
+  strengthened_v2_assigned    pos   O_anch W0  refuted   F1=true witness_at_state=False ce=NonCircularityDefect
+  strengthened_v2_assigned    pos   O_anch W1  refuted   F1=true witness_at_state=False ce=NonCircularityDefect
+  strengthened_v2_assigned    pos   O_anch W2  refuted   F1=false witness_at_state=True ce=id forward y={'O_p0': '1/10', 'O_p1': '43/250', 'O_sAA': '1/1', 'O_sAa': '1/1', 'O_saa': '1/1'} z={'p0': '1/10', 'p1': '43/250', 'sAA': '1/1', 'sAa': '1/1', 'saa': '1/1', 't': '9/10'}
+  strengthened_v2_assigned    pos   O_anch W3  refuted   F1=false witness_at_state=True ce=id forward y={'O_p0': '1/10', 'O_p1': '167/995', 'O_sAA': '1/2', 'O_sAa': '1/1', 'O_saa': '1/1'} z={'p0': '1/10', 'p1': '167/995', 'sAA': '1/2', 'sAa': '1/1', 'saa': '1/1', 't': '9/10'}
+  strengthened_v2_assigned    pos   O_anch W4  refuted   F1=false witness_at_state=True ce=id forward y={'O_p0': '1/20', 'O_p1': '214/3995', 'O_sAA': '1/2', 'O_sAa': '1/1', 'O_saa': '1/1'} z={'p0': '1/20', 'p1': '214/3995', 'sAA': '1/2', 'sAa': '1/1', 'saa': '1/1', 't': '11/20'}
+  strengthened_v2_assigned    pos   O_anch W5  refuted   F1=true witness_at_state=False ce=NonCircularityDefect
+  strengthened_v2_assigned    pos   O_anch Wc  refuted   F1=true witness_at_state=False ce=NonCircularityDefect
+  strengthened_v2_assigned    pos   O_anch Wt  refuted   F1=false witness_at_state=True ce=id forward y={'O_p0': '1/2', 'O_p1': '101/200', 'O_sAA': '1/1', 'O_sAa': '1/1', 'O_saa': '1/1'} z={'p0': '1/2', 'p1': '101/200', 'sAA': '1/1', 'sAa': '1/1', 'saa': '1/1', 't': '51/100'}
+  strengthened_v2_assigned    pos   S1a    W0  refuted   F1=true witness_at_state=False ce=NonCircularityDefect
+  strengthened_v2_assigned    pos   S1a    W1  refuted   F1=true witness_at_state=False ce=NonCircularityDefect
+  strengthened_v2_assigned    pos   S1a    W2  refuted   F1=false witness_at_state=True ce=id forward y={'O_p0': '1/10', 'O_p1': '43/250', 'O_sAA': '1/1', 'O_sAa': '1/1', 'O_saa': '1/1'} z={'p0': '1/10', 'p1': '43/250', 'sAA': '1/1', 'sAa': '1/1', 'saa': '1/1', 't': '9/10'}
+  strengthened_v2_assigned    pos   S1a    W3  refuted   F1=false witness_at_state=True ce=id forward y={'O_p0': '1/10', 'O_p1': '167/995', 'O_sAA': '1/2', 'O_sAa': '1/1', 'O_saa': '1/1'} z={'p0': '1/10', 'p1': '167/995', 'sAA': '1/2', 'sAa': '1/1', 'saa': '1/1', 't': '9/10'}
+  strengthened_v2_assigned    pos   S1a    W4  refuted   F1=false witness_at_state=True ce=id forward y={'O_p0': '1/20', 'O_p1': '214/3995', 'O_sAA': '1/2', 'O_sAa': '1/1', 'O_saa': '1/1'} z={'p0': '1/20', 'p1': '214/3995', 'sAA': '1/2', 'sAa': '1/1', 'saa': '1/1', 't': '11/20'}
+  strengthened_v2_assigned    pos   S1a    W5  refuted   F1=true witness_at_state=False ce=NonCircularityDefect
+  strengthened_v2_assigned    pos   S1a    Wc  refuted   F1=true witness_at_state=False ce=NonCircularityDefect
+  strengthened_v2_assigned    pos   S1a    Wt  refuted   F1=false witness_at_state=True ce=id forward y={'O_p0': '1/2', 'O_p1': '101/200', 'O_sAA': '1/1', 'O_sAa': '1/1', 'O_saa': '1/1'} z={'p0': '1/2', 'p1': '101/200', 'sAA': '1/1', 'sAa': '1/1', 'saa': '1/1', 't': '51/100'}
+  strengthened_v2_assigned    pos   S1c    W0  refuted   F1=true witness_at_state=False ce=NonCircularityDefect
+  strengthened_v2_assigned    pos   S1c    W1  refuted   F1=true witness_at_state=False ce=NonCircularityDefect
+  strengthened_v2_assigned    pos   S1c    W2  refuted   F1=false witness_at_state=True ce=id forward y={'O_p0': '1/10', 'O_p1': '43/250', 'O_sAA': '1/1', 'O_sAa': '1/1', 'O_saa': '1/1'} z={'p0': '1/10', 'p1': '43/250', 'sAA': '1/1', 'sAa': '1/1', 'saa': '1/1', 't': '9/10'}
+  strengthened_v2_assigned    pos   S1c    W3  refuted   F1=false witness_at_state=True ce=id forward y={'O_p0': '1/10', 'O_p1': '167/995', 'O_sAA': '1/2', 'O_sAa': '1/1', 'O_saa': '1/1'} z={'p0': '1/10', 'p1': '167/995', 'sAA': '1/2', 'sAa': '1/1', 'saa': '1/1', 't': '9/10'}
+  strengthened_v2_assigned    pos   S1c    W4  refuted   F1=false witness_at_state=True ce=id forward y={'O_p0': '1/20', 'O_p1': '214/3995', 'O_sAA': '1/2', 'O_sAa': '1/1', 'O_saa': '1/1'} z={'p0': '1/20', 'p1': '214/3995', 'sAA': '1/2', 'sAa': '1/1', 'saa': '1/1', 't': '11/20'}
+  strengthened_v2_assigned    pos   S1c    W5  refuted   F1=true witness_at_state=False ce=NonCircularityDefect
+  strengthened_v2_assigned    pos   S1c    Wc  refuted   F1=true witness_at_state=False ce=NonCircularityDefect
+  strengthened_v2_assigned    pos   S1c    Wt  refuted   F1=false witness_at_state=True ce=id forward y={'O_p0': '1/2', 'O_p1': '101/200', 'O_sAA': '1/1', 'O_sAa': '1/1', 'O_saa': '1/1'} z={'p0': '1/2', 'p1': '101/200', 'sAA': '1/1', 'sAa': '1/1', 'saa': '1/1', 't': '51/100'}
+  strengthened_v2_assigned    pos   S1d    W0  refuted   F1=true witness_at_state=False ce=NonCircularityDefect
+  strengthened_v2_assigned    pos   S1d    W1  refuted   F1=true witness_at_state=False ce=NonCircularityDefect
+  strengthened_v2_assigned    pos   S1d    W2  refuted   F1=false witness_at_state=True ce=id forward y={'O_p0': '1/10', 'O_p1': '43/250', 'O_sAA': '1/1', 'O_sAa': '1/1', 'O_saa': '1/1'} z={'p0': '1/10', 'p1': '43/250', 'sAA': '1/1', 'sAa': '1/1', 'saa': '1/1', 't': '9/10'}
+  strengthened_v2_assigned    pos   S1d    W3  refuted   F1=false witness_at_state=True ce=id forward y={'O_p0': '1/10', 'O_p1': '167/995', 'O_sAA': '1/2', 'O_sAa': '1/1', 'O_saa': '1/1'} z={'p0': '1/10', 'p1': '167/995', 'sAA': '1/2', 'sAa': '1/1', 'saa': '1/1', 't': '9/10'}
+  strengthened_v2_assigned    pos   S1d    W4  refuted   F1=false witness_at_state=True ce=id forward y={'O_p0': '1/20', 'O_p1': '214/3995', 'O_sAA': '1/2', 'O_sAa': '1/1', 'O_saa': '1/1'} z={'p0': '1/20', 'p1': '214/3995', 'sAA': '1/2', 'sAa': '1/1', 'saa': '1/1', 't': '11/20'}
+  strengthened_v2_assigned    pos   S1d    W5  refuted   F1=true witness_at_state=False ce=NonCircularityDefect
+  strengthened_v2_assigned    pos   S1d    Wc  refuted   F1=true witness_at_state=False ce=NonCircularityDefect
+  strengthened_v2_assigned    pos   S1d    Wt  refuted   F1=false witness_at_state=True ce=id forward y={'O_p0': '1/2', 'O_p1': '101/200', 'O_sAA': '1/1', 'O_sAa': '1/1', 'O_saa': '1/1'} z={'p0': '1/2', 'p1': '101/200', 'sAA': '1/1', 'sAa': '1/1', 'saa': '1/1', 't': '51/100'}
+  strengthened_v2_assigned    pos   S1e    W0  refuted   F1=true witness_at_state=False ce=NonCircularityDefect
+  strengthened_v2_assigned    pos   S1e    W1  refuted   F1=true witness_at_state=False ce=NonCircularityDefect
+  strengthened_v2_assigned    pos   S1e    W2  refuted   F1=false witness_at_state=True ce=id forward y={'O_p0': '1/10', 'O_p1': '43/250', 'O_sAA': '1/1', 'O_sAa': '1/1', 'O_saa': '1/1'} z={'p0': '1/10', 'p1': '43/250', 'sAA': '1/1', 'sAa': '1/1', 'saa': '1/1', 't': '9/10'}
+  strengthened_v2_assigned    pos   S1e    W3  refuted   F1=false witness_at_state=True ce=id forward y={'O_p0': '1/10', 'O_p1': '167/995', 'O_sAA': '1/2', 'O_sAa': '1/1', 'O_saa': '1/1'} z={'p0': '1/10', 'p1': '167/995', 'sAA': '1/2', 'sAa': '1/1', 'saa': '1/1', 't': '9/10'}
+  strengthened_v2_assigned    pos   S1e    W4  refuted   F1=false witness_at_state=True ce=id forward y={'O_p0': '1/20', 'O_p1': '214/3995', 'O_sAA': '1/2', 'O_sAa': '1/1', 'O_saa': '1/1'} z={'p0': '1/20', 'p1': '214/3995', 'sAA': '1/2', 'sAa': '1/1', 'saa': '1/1', 't': '11/20'}
+  strengthened_v2_assigned    pos   S1e    W5  refuted   F1=true witness_at_state=False ce=NonCircularityDefect
+  strengthened_v2_assigned    pos   S1e    Wc  refuted   F1=true witness_at_state=False ce=NonCircularityDefect
+  strengthened_v2_assigned    pos   S1e    Wt  refuted   F1=false witness_at_state=True ce=id forward y={'O_p0': '1/2', 'O_p1': '101/200', 'O_sAA': '1/1', 'O_sAa': '1/1', 'O_saa': '1/1'} z={'p0': '1/2', 'p1': '101/200', 'sAA': '1/1', 'sAa': '1/1', 'saa': '1/1', 't': '51/100'}
+  strengthened_v2_assigned    pos   S1f    W0  refuted   F1=true witness_at_state=False ce=NonCircularityDefect
+  strengthened_v2_assigned    pos   S1f    W1  refuted   F1=true witness_at_state=False ce=NonCircularityDefect
+  strengthened_v2_assigned    pos   S1f    W2  refuted   F1=false witness_at_state=True ce=id forward y={'O_p0': '1/10', 'O_p1': '43/250', 'O_sAA': '1/1', 'O_sAa': '1/1', 'O_saa': '1/1'} z={'p0': '1/10', 'p1': '43/250', 'sAA': '1/1', 'sAa': '1/1', 'saa': '1/1', 't': '9/10'}
+  strengthened_v2_assigned    pos   S1f    W3  refuted   F1=false witness_at_state=True ce=id forward y={'O_p0': '1/10', 'O_p1': '167/995', 'O_sAA': '1/2', 'O_sAa': '1/1', 'O_saa': '1/1'} z={'p0': '1/10', 'p1': '167/995', 'sAA': '1/2', 'sAa': '1/1', 'saa': '1/1', 't': '9/10'}
+  strengthened_v2_assigned    pos   S1f    W4  refuted   F1=false witness_at_state=True ce=id forward y={'O_p0': '1/20', 'O_p1': '214/3995', 'O_sAA': '1/2', 'O_sAa': '1/1', 'O_saa': '1/1'} z={'p0': '1/20', 'p1': '214/3995', 'sAA': '1/2', 'sAa': '1/1', 'saa': '1/1', 't': '11/20'}
+  strengthened_v2_assigned    pos   S1f    W5  refuted   F1=true witness_at_state=False ce=NonCircularityDefect
+  strengthened_v2_assigned    pos   S1f    Wc  refuted   F1=true witness_at_state=False ce=NonCircularityDefect
+  strengthened_v2_assigned    pos   S1f    Wt  refuted   F1=false witness_at_state=True ce=id forward y={'O_p0': '1/2', 'O_p1': '101/200', 'O_sAA': '1/1', 'O_sAa': '1/1', 'O_saa': '1/1'} z={'p0': '1/2', 'p1': '101/200', 'sAA': '1/1', 'sAa': '1/1', 'saa': '1/1', 't': '51/100'}
+  strengthened_v2_assigned    pos   far    W0  refuted   F1=true witness_at_state=False ce=NonCircularityDefect
+  strengthened_v2_assigned    pos   far    W1  refuted   F1=true witness_at_state=False ce=NonCircularityDefect
+  strengthened_v2_assigned    pos   far    W2  refuted   F1=false witness_at_state=True ce=id forward y={'O_p0': '1/10', 'O_p1': '43/250', 'O_sAA': '1/1', 'O_sAa': '1/1', 'O_saa': '1/1'} z={'p0': '1/10', 'p1': '43/250', 'sAA': '1/1', 'sAa': '1/1', 'saa': '1/1', 't': '9/10'}
+  strengthened_v2_assigned    pos   far    W3  refuted   F1=false witness_at_state=True ce=id forward y={'O_p0': '1/10', 'O_p1': '167/995', 'O_sAA': '1/2', 'O_sAa': '1/1', 'O_saa': '1/1'} z={'p0': '1/10', 'p1': '167/995', 'sAA': '1/2', 'sAa': '1/1', 'saa': '1/1', 't': '9/10'}
+  strengthened_v2_assigned    pos   far    W4  refuted   F1=false witness_at_state=True ce=id forward y={'O_p0': '1/20', 'O_p1': '214/3995', 'O_sAA': '1/2', 'O_sAa': '1/1', 'O_saa': '1/1'} z={'p0': '1/20', 'p1': '214/3995', 'sAA': '1/2', 'sAa': '1/1', 'saa': '1/1', 't': '11/20'}
+  strengthened_v2_assigned    pos   far    W5  refuted   F1=true witness_at_state=False ce=NonCircularityDefect
+  strengthened_v2_assigned    pos   far    Wc  refuted   F1=true witness_at_state=False ce=NonCircularityDefect
+  strengthened_v2_assigned    pos   far    Wt  refuted   F1=false witness_at_state=True ce=id forward y={'O_p0': '1/2', 'O_p1': '101/200', 'O_sAA': '1/1', 'O_sAa': '1/1', 'O_saa': '1/1'} z={'p0': '1/2', 'p1': '101/200', 'sAA': '1/1', 'sAa': '1/1', 'saa': '1/1', 't': '51/100'}
+  strengthened_v2_assigned    pos   B9     W0  refuted   F1=true witness_at_state=False ce=NonCircularityDefect
+  strengthened_v2_assigned    pos   B9     W1  refuted   F1=true witness_at_state=False ce=NonCircularityDefect
+  strengthened_v2_assigned    pos   B9     W2  refuted   F1=false witness_at_state=True ce=id forward y={'O_p0': '1/10', 'O_p1': '43/250', 'O_sAA': '1/1', 'O_sAa': '1/1', 'O_saa': '1/1'} z={'p0': '1/10', 'p1': '43/250', 'sAA': '1/1', 'sAa': '1/1', 'saa': '1/1', 't': '9/10'}
+  strengthened_v2_assigned    pos   B9     W3  refuted   F1=false witness_at_state=True ce=id forward y={'O_p0': '1/10', 'O_p1': '167/995', 'O_sAA': '1/2', 'O_sAa': '1/1', 'O_saa': '1/1'} z={'p0': '1/10', 'p1': '167/995', 'sAA': '1/2', 'sAa': '1/1', 'saa': '1/1', 't': '9/10'}
+  strengthened_v2_assigned    pos   B9     W4  refuted   F1=false witness_at_state=True ce=id forward y={'O_p0': '1/20', 'O_p1': '214/3995', 'O_sAA': '1/2', 'O_sAa': '1/1', 'O_saa': '1/1'} z={'p0': '1/20', 'p1': '214/3995', 'sAA': '1/2', 'sAa': '1/1', 'saa': '1/1', 't': '11/20'}
+  strengthened_v2_assigned    pos   B9     W5  refuted   F1=true witness_at_state=False ce=NonCircularityDefect
+  strengthened_v2_assigned    pos   B9     Wc  refuted   F1=true witness_at_state=False ce=NonCircularityDefect
+  strengthened_v2_assigned    pos   B9     Wt  refuted   F1=false witness_at_state=True ce=id forward y={'O_p0': '1/2', 'O_p1': '101/200', 'O_sAA': '1/1', 'O_sAa': '1/1', 'O_saa': '1/1'} z={'p0': '1/2', 'p1': '101/200', 'sAA': '1/1', 'sAa': '1/1', 'saa': '1/1', 't': '51/100'}
+  strengthened_v2_assigned    nopos G      W0  refuted   F1=true witness_at_state=False ce=NonCircularityDefect
+  strengthened_v2_assigned    nopos G      W1  refuted   F1=true witness_at_state=False ce=NonCircularityDefect
+  strengthened_v2_assigned    nopos G      W2  refuted   F1=true witness_at_state=False ce=NonCircularityDefect
+  strengthened_v2_assigned    nopos G      W3  refuted   F1=true witness_at_state=False ce=NonCircularityDefect
+  strengthened_v2_assigned    nopos G      W4  refuted   F1=true witness_at_state=False ce=NonCircularityDefect
+  strengthened_v2_assigned    nopos G      W5  refuted   F1=true witness_at_state=False ce=NonCircularityDefect
+  strengthened_v2_assigned    nopos G      Wc  refuted   F1=true witness_at_state=False ce=NonCircularityDefect
+  strengthened_v2_assigned    nopos G      Wt  refuted   F1=true witness_at_state=False ce=NonCircularityDefect
+  strengthened_v2_assigned    nopos O_anch W0  refuted   F1=true witness_at_state=False ce=NonCircularityDefect
+  strengthened_v2_assigned    nopos O_anch W1  refuted   F1=true witness_at_state=False ce=NonCircularityDefect
+  strengthened_v2_assigned    nopos O_anch W2  refuted   F1=false witness_at_state=True ce=id forward y={'O_p0': '1/10', 'O_p1': '43/250', 'O_sAA': '1/1', 'O_sAa': '1/1', 'O_saa': '1/1'} z={'p0': '1/10', 'p1': '43/250', 'sAA': '1/1', 'sAa': '1/1', 'saa': '1/1', 't': '9/10'}
+  strengthened_v2_assigned    nopos O_anch W3  refuted   F1=false witness_at_state=True ce=id forward y={'O_p0': '1/10', 'O_p1': '167/995', 'O_sAA': '1/2', 'O_sAa': '1/1', 'O_saa': '1/1'} z={'p0': '1/10', 'p1': '167/995', 'sAA': '1/2', 'sAa': '1/1', 'saa': '1/1', 't': '9/10'}
+  strengthened_v2_assigned    nopos O_anch W4  refuted   F1=false witness_at_state=True ce=id forward y={'O_p0': '1/20', 'O_p1': '214/3995', 'O_sAA': '1/2', 'O_sAa': '1/1', 'O_saa': '1/1'} z={'p0': '1/20', 'p1': '214/3995', 'sAA': '1/2', 'sAa': '1/1', 'saa': '1/1', 't': '11/20'}
+  strengthened_v2_assigned    nopos O_anch W5  refuted   F1=true witness_at_state=False ce=NonCircularityDefect
+  strengthened_v2_assigned    nopos O_anch Wc  refuted   F1=true witness_at_state=False ce=NonCircularityDefect
+  strengthened_v2_assigned    nopos O_anch Wt  refuted   F1=false witness_at_state=True ce=id forward y={'O_p0': '1/2', 'O_p1': '101/200', 'O_sAA': '1/1', 'O_sAa': '1/1', 'O_saa': '1/1'} z={'p0': '1/2', 'p1': '101/200', 'sAA': '1/1', 'sAa': '1/1', 'saa': '1/1', 't': '51/100'}
+  strengthened_v2_assigned    nopos S1a    W0  refuted   F1=true witness_at_state=False ce=NonCircularityDefect
+  strengthened_v2_assigned    nopos S1a    W1  refuted   F1=true witness_at_state=False ce=NonCircularityDefect
+  strengthened_v2_assigned    nopos S1a    W2  refuted   F1=false witness_at_state=True ce=id forward y={'O_p0': '1/10', 'O_p1': '43/250', 'O_sAA': '1/1', 'O_sAa': '1/1', 'O_saa': '1/1'} z={'p0': '1/10', 'p1': '43/250', 'sAA': '1/1', 'sAa': '1/1', 'saa': '1/1', 't': '9/10'}
+  strengthened_v2_assigned    nopos S1a    W3  refuted   F1=false witness_at_state=True ce=id forward y={'O_p0': '1/10', 'O_p1': '167/995', 'O_sAA': '1/2', 'O_sAa': '1/1', 'O_saa': '1/1'} z={'p0': '1/10', 'p1': '167/995', 'sAA': '1/2', 'sAa': '1/1', 'saa': '1/1', 't': '9/10'}
+  strengthened_v2_assigned    nopos S1a    W4  refuted   F1=false witness_at_state=True ce=id forward y={'O_p0': '1/20', 'O_p1': '214/3995', 'O_sAA': '1/2', 'O_sAa': '1/1', 'O_saa': '1/1'} z={'p0': '1/20', 'p1': '214/3995', 'sAA': '1/2', 'sAa': '1/1', 'saa': '1/1', 't': '11/20'}
+  strengthened_v2_assigned    nopos S1a    W5  refuted   F1=true witness_at_state=False ce=NonCircularityDefect
+  strengthened_v2_assigned    nopos S1a    Wc  refuted   F1=true witness_at_state=False ce=NonCircularityDefect
+  strengthened_v2_assigned    nopos S1a    Wt  refuted   F1=false witness_at_state=True ce=id forward y={'O_p0': '1/2', 'O_p1': '101/200', 'O_sAA': '1/1', 'O_sAa': '1/1', 'O_saa': '1/1'} z={'p0': '1/2', 'p1': '101/200', 'sAA': '1/1', 'sAa': '1/1', 'saa': '1/1', 't': '51/100'}
+  strengthened_v2_assigned    nopos S1c    W0  refuted   F1=true witness_at_state=False ce=NonCircularityDefect
+  strengthened_v2_assigned    nopos S1c    W1  refuted   F1=true witness_at_state=False ce=NonCircularityDefect
+  strengthened_v2_assigned    nopos S1c    W2  refuted   F1=false witness_at_state=True ce=id forward y={'O_p0': '1/10', 'O_p1': '43/250', 'O_sAA': '1/1', 'O_sAa': '1/1', 'O_saa': '1/1'} z={'p0': '1/10', 'p1': '43/250', 'sAA': '1/1', 'sAa': '1/1', 'saa': '1/1', 't': '9/10'}
+  strengthened_v2_assigned    nopos S1c    W3  refuted   F1=false witness_at_state=True ce=id forward y={'O_p0': '1/10', 'O_p1': '167/995', 'O_sAA': '1/2', 'O_sAa': '1/1', 'O_saa': '1/1'} z={'p0': '1/10', 'p1': '167/995', 'sAA': '1/2', 'sAa': '1/1', 'saa': '1/1', 't': '9/10'}
+  strengthened_v2_assigned    nopos S1c    W4  refuted   F1=false witness_at_state=True ce=id forward y={'O_p0': '1/20', 'O_p1': '214/3995', 'O_sAA': '1/2', 'O_sAa': '1/1', 'O_saa': '1/1'} z={'p0': '1/20', 'p1': '214/3995', 'sAA': '1/2', 'sAa': '1/1', 'saa': '1/1', 't': '11/20'}
+  strengthened_v2_assigned    nopos S1c    W5  refuted   F1=true witness_at_state=False ce=NonCircularityDefect
+  strengthened_v2_assigned    nopos S1c    Wc  refuted   F1=true witness_at_state=False ce=NonCircularityDefect
+  strengthened_v2_assigned    nopos S1c    Wt  refuted   F1=false witness_at_state=True ce=id forward y={'O_p0': '1/2', 'O_p1': '101/200', 'O_sAA': '1/1', 'O_sAa': '1/1', 'O_saa': '1/1'} z={'p0': '1/2', 'p1': '101/200', 'sAA': '1/1', 'sAa': '1/1', 'saa': '1/1', 't': '51/100'}
+  strengthened_v2_assigned    nopos S1d    W0  refuted   F1=true witness_at_state=False ce=NonCircularityDefect
+  strengthened_v2_assigned    nopos S1d    W1  refuted   F1=true witness_at_state=False ce=NonCircularityDefect
+  strengthened_v2_assigned    nopos S1d    W2  refuted   F1=false witness_at_state=True ce=id forward y={'O_p0': '1/10', 'O_p1': '43/250', 'O_sAA': '1/1', 'O_sAa': '1/1', 'O_saa': '1/1'} z={'p0': '1/10', 'p1': '43/250', 'sAA': '1/1', 'sAa': '1/1', 'saa': '1/1', 't': '9/10'}
+  strengthened_v2_assigned    nopos S1d    W3  refuted   F1=false witness_at_state=True ce=id forward y={'O_p0': '1/10', 'O_p1': '167/995', 'O_sAA': '1/2', 'O_sAa': '1/1', 'O_saa': '1/1'} z={'p0': '1/10', 'p1': '167/995', 'sAA': '1/2', 'sAa': '1/1', 'saa': '1/1', 't': '9/10'}
+  strengthened_v2_assigned    nopos S1d    W4  refuted   F1=false witness_at_state=True ce=id forward y={'O_p0': '1/20', 'O_p1': '214/3995', 'O_sAA': '1/2', 'O_sAa': '1/1', 'O_saa': '1/1'} z={'p0': '1/20', 'p1': '214/3995', 'sAA': '1/2', 'sAa': '1/1', 'saa': '1/1', 't': '11/20'}
+  strengthened_v2_assigned    nopos S1d    W5  refuted   F1=true witness_at_state=False ce=NonCircularityDefect
+  strengthened_v2_assigned    nopos S1d    Wc  refuted   F1=true witness_at_state=False ce=NonCircularityDefect
+  strengthened_v2_assigned    nopos S1d    Wt  refuted   F1=false witness_at_state=True ce=id forward y={'O_p0': '1/2', 'O_p1': '101/200', 'O_sAA': '1/1', 'O_sAa': '1/1', 'O_saa': '1/1'} z={'p0': '1/2', 'p1': '101/200', 'sAA': '1/1', 'sAa': '1/1', 'saa': '1/1', 't': '51/100'}
+  strengthened_v2_assigned    nopos S1e    W0  refuted   F1=true witness_at_state=False ce=NonCircularityDefect
+  strengthened_v2_assigned    nopos S1e    W1  refuted   F1=true witness_at_state=False ce=NonCircularityDefect
+  strengthened_v2_assigned    nopos S1e    W2  refuted   F1=false witness_at_state=True ce=id forward y={'O_p0': '1/10', 'O_p1': '43/250', 'O_sAA': '1/1', 'O_sAa': '1/1', 'O_saa': '1/1'} z={'p0': '1/10', 'p1': '43/250', 'sAA': '1/1', 'sAa': '1/1', 'saa': '1/1', 't': '9/10'}
+  strengthened_v2_assigned    nopos S1e    W3  refuted   F1=false witness_at_state=True ce=id forward y={'O_p0': '1/10', 'O_p1': '167/995', 'O_sAA': '1/2', 'O_sAa': '1/1', 'O_saa': '1/1'} z={'p0': '1/10', 'p1': '167/995', 'sAA': '1/2', 'sAa': '1/1', 'saa': '1/1', 't': '9/10'}
+  strengthened_v2_assigned    nopos S1e    W4  refuted   F1=false witness_at_state=True ce=id forward y={'O_p0': '1/20', 'O_p1': '214/3995', 'O_sAA': '1/2', 'O_sAa': '1/1', 'O_saa': '1/1'} z={'p0': '1/20', 'p1': '214/3995', 'sAA': '1/2', 'sAa': '1/1', 'saa': '1/1', 't': '11/20'}
+  strengthened_v2_assigned    nopos S1e    W5  refuted   F1=true witness_at_state=False ce=NonCircularityDefect
+  strengthened_v2_assigned    nopos S1e    Wc  refuted   F1=true witness_at_state=False ce=NonCircularityDefect
+  strengthened_v2_assigned    nopos S1e    Wt  refuted   F1=false witness_at_state=True ce=id forward y={'O_p0': '1/2', 'O_p1': '101/200', 'O_sAA': '1/1', 'O_sAa': '1/1', 'O_saa': '1/1'} z={'p0': '1/2', 'p1': '101/200', 'sAA': '1/1', 'sAa': '1/1', 'saa': '1/1', 't': '51/100'}
+  strengthened_v2_assigned    nopos S1f    W0  refuted   F1=true witness_at_state=False ce=NonCircularityDefect
+  strengthened_v2_assigned    nopos S1f    W1  refuted   F1=true witness_at_state=False ce=NonCircularityDefect
+  strengthened_v2_assigned    nopos S1f    W2  refuted   F1=false witness_at_state=True ce=id forward y={'O_p0': '1/10', 'O_p1': '43/250', 'O_sAA': '1/1', 'O_sAa': '1/1', 'O_saa': '1/1'} z={'p0': '1/10', 'p1': '43/250', 'sAA': '1/1', 'sAa': '1/1', 'saa': '1/1', 't': '9/10'}
+  strengthened_v2_assigned    nopos S1f    W3  refuted   F1=false witness_at_state=True ce=id forward y={'O_p0': '1/10', 'O_p1': '167/995', 'O_sAA': '1/2', 'O_sAa': '1/1', 'O_saa': '1/1'} z={'p0': '1/10', 'p1': '167/995', 'sAA': '1/2', 'sAa': '1/1', 'saa': '1/1', 't': '9/10'}
+  strengthened_v2_assigned    nopos S1f    W4  refuted   F1=false witness_at_state=True ce=id forward y={'O_p0': '1/20', 'O_p1': '214/3995', 'O_sAA': '1/2', 'O_sAa': '1/1', 'O_saa': '1/1'} z={'p0': '1/20', 'p1': '214/3995', 'sAA': '1/2', 'sAa': '1/1', 'saa': '1/1', 't': '11/20'}
+  strengthened_v2_assigned    nopos S1f    W5  refuted   F1=true witness_at_state=False ce=NonCircularityDefect
+  strengthened_v2_assigned    nopos S1f    Wc  refuted   F1=true witness_at_state=False ce=NonCircularityDefect
+  strengthened_v2_assigned    nopos S1f    Wt  refuted   F1=false witness_at_state=True ce=id forward y={'O_p0': '1/2', 'O_p1': '101/200', 'O_sAA': '1/1', 'O_sAa': '1/1', 'O_saa': '1/1'} z={'p0': '1/2', 'p1': '101/200', 'sAA': '1/1', 'sAa': '1/1', 'saa': '1/1', 't': '51/100'}
+  strengthened_v2_assigned    nopos far    W0  refuted   F1=true witness_at_state=False ce=NonCircularityDefect
+  strengthened_v2_assigned    nopos far    W1  refuted   F1=true witness_at_state=False ce=NonCircularityDefect
+  strengthened_v2_assigned    nopos far    W2  refuted   F1=false witness_at_state=True ce=id forward y={'O_p0': '1/10', 'O_p1': '43/250', 'O_sAA': '1/1', 'O_sAa': '1/1', 'O_saa': '1/1'} z={'p0': '1/10', 'p1': '43/250', 'sAA': '1/1', 'sAa': '1/1', 'saa': '1/1', 't': '9/10'}
+  strengthened_v2_assigned    nopos far    W3  refuted   F1=false witness_at_state=True ce=id forward y={'O_p0': '1/10', 'O_p1': '167/995', 'O_sAA': '1/2', 'O_sAa': '1/1', 'O_saa': '1/1'} z={'p0': '1/10', 'p1': '167/995', 'sAA': '1/2', 'sAa': '1/1', 'saa': '1/1', 't': '9/10'}
+  strengthened_v2_assigned    nopos far    W4  refuted   F1=false witness_at_state=True ce=id forward y={'O_p0': '1/20', 'O_p1': '214/3995', 'O_sAA': '1/2', 'O_sAa': '1/1', 'O_saa': '1/1'} z={'p0': '1/20', 'p1': '214/3995', 'sAA': '1/2', 'sAa': '1/1', 'saa': '1/1', 't': '11/20'}
+  strengthened_v2_assigned    nopos far    W5  refuted   F1=true witness_at_state=False ce=NonCircularityDefect
+  strengthened_v2_assigned    nopos far    Wc  refuted   F1=true witness_at_state=False ce=NonCircularityDefect
+  strengthened_v2_assigned    nopos far    Wt  refuted   F1=false witness_at_state=True ce=id forward y={'O_p0': '1/2', 'O_p1': '101/200', 'O_sAA': '1/1', 'O_sAa': '1/1', 'O_saa': '1/1'} z={'p0': '1/2', 'p1': '101/200', 'sAA': '1/1', 'sAa': '1/1', 'saa': '1/1', 't': '51/100'}
+  strengthened_v2_assigned    nopos B9     W0  refuted   F1=true witness_at_state=False ce=NonCircularityDefect
+  strengthened_v2_assigned    nopos B9     W1  refuted   F1=true witness_at_state=False ce=NonCircularityDefect
+  strengthened_v2_assigned    nopos B9     W2  refuted   F1=false witness_at_state=True ce=id forward y={'O_p0': '1/10', 'O_p1': '43/250', 'O_sAA': '1/1', 'O_sAa': '1/1', 'O_saa': '1/1'} z={'p0': '1/10', 'p1': '43/250', 'sAA': '1/1', 'sAa': '1/1', 'saa': '1/1', 't': '9/10'}
+  strengthened_v2_assigned    nopos B9     W3  refuted   F1=false witness_at_state=True ce=id forward y={'O_p0': '1/10', 'O_p1': '167/995', 'O_sAA': '1/2', 'O_sAa': '1/1', 'O_saa': '1/1'} z={'p0': '1/10', 'p1': '167/995', 'sAA': '1/2', 'sAa': '1/1', 'saa': '1/1', 't': '9/10'}
+  strengthened_v2_assigned    nopos B9     W4  refuted   F1=false witness_at_state=True ce=id forward y={'O_p0': '1/20', 'O_p1': '214/3995', 'O_sAA': '1/2', 'O_sAa': '1/1', 'O_saa': '1/1'} z={'p0': '1/20', 'p1': '214/3995', 'sAA': '1/2', 'sAa': '1/1', 'saa': '1/1', 't': '11/20'}
+  strengthened_v2_assigned    nopos B9     W5  refuted   F1=true witness_at_state=False ce=NonCircularityDefect
+  strengthened_v2_assigned    nopos B9     Wc  refuted   F1=true witness_at_state=False ce=NonCircularityDefect
+  strengthened_v2_assigned    nopos B9     Wt  refuted   F1=false witness_at_state=True ce=id forward y={'O_p0': '1/2', 'O_p1': '101/200', 'O_sAA': '1/1', 'O_sAa': '1/1', 'O_saa': '1/1'} z={'p0': '1/2', 'p1': '101/200', 'sAA': '1/1', 'sAa': '1/1', 'saa': '1/1', 't': '51/100'}
+  strengthened_v2_unassigned  pos   G      W0  refuted   F1=true witness_at_state=False ce=NonCircularityDefect
+  strengthened_v2_unassigned  pos   G      W1  refuted   F1=true witness_at_state=False ce=NonCircularityDefect
+  strengthened_v2_unassigned  pos   G      W2  refuted   F1=true witness_at_state=False ce=NonCircularityDefect
+  strengthened_v2_unassigned  pos   G      W3  refuted   F1=true witness_at_state=False ce=NonCircularityDefect
+  strengthened_v2_unassigned  pos   G      W4  refuted   F1=true witness_at_state=False ce=NonCircularityDefect
+  strengthened_v2_unassigned  pos   G      W5  refuted   F1=true witness_at_state=False ce=NonCircularityDefect
+  strengthened_v2_unassigned  pos   G      Wc  refuted   F1=true witness_at_state=False ce=NonCircularityDefect
+  strengthened_v2_unassigned  pos   G      Wt  refuted   F1=true witness_at_state=False ce=NonCircularityDefect
+  strengthened_v2_unassigned  pos   O_anch W0  refuted   F1=true witness_at_state=False ce=NonCircularityDefect
+  strengthened_v2_unassigned  pos   O_anch W1  refuted   F1=true witness_at_state=False ce=NonCircularityDefect
+  strengthened_v2_unassigned  pos   O_anch W2  refuted   F1=false witness_at_state=True ce=id forward y={'O_p0': '1/10', 'O_p1': '43/250', 'O_sAA': '1/1', 'O_sAa': '1/1', 'O_saa': '1/1'} z={'p0': '1/10', 'p1': '43/250', 'sAA': '1/1', 'sAa': '1/1', 'saa': '1/1', 't': '9/10'}
+  strengthened_v2_unassigned  pos   O_anch W3  refuted   F1=false witness_at_state=True ce=id forward y={'O_p0': '1/10', 'O_p1': '167/995', 'O_sAA': '1/2', 'O_sAa': '1/1', 'O_saa': '1/1'} z={'p0': '1/10', 'p1': '167/995', 'sAA': '1/2', 'sAa': '1/1', 'saa': '1/1', 't': '9/10'}
+  strengthened_v2_unassigned  pos   O_anch W4  refuted   F1=false witness_at_state=True ce=id forward y={'O_p0': '1/20', 'O_p1': '214/3995', 'O_sAA': '1/2', 'O_sAa': '1/1', 'O_saa': '1/1'} z={'p0': '1/20', 'p1': '214/3995', 'sAA': '1/2', 'sAa': '1/1', 'saa': '1/1', 't': '11/20'}
+  strengthened_v2_unassigned  pos   O_anch W5  refuted   F1=true witness_at_state=False ce=NonCircularityDefect
+  strengthened_v2_unassigned  pos   O_anch Wc  refuted   F1=true witness_at_state=False ce=NonCircularityDefect
+  strengthened_v2_unassigned  pos   O_anch Wt  refuted   F1=false witness_at_state=True ce=id forward y={'O_p0': '1/2', 'O_p1': '101/200', 'O_sAA': '1/1', 'O_sAa': '1/1', 'O_saa': '1/1'} z={'p0': '1/2', 'p1': '101/200', 'sAA': '1/1', 'sAa': '1/1', 'saa': '1/1', 't': '51/100'}
+  strengthened_v2_unassigned  pos   S1a    W0  refuted   F1=true witness_at_state=False ce=NonCircularityDefect
+  strengthened_v2_unassigned  pos   S1a    W1  refuted   F1=true witness_at_state=False ce=NonCircularityDefect
+  strengthened_v2_unassigned  pos   S1a    W2  refuted   F1=false witness_at_state=True ce=id forward y={'O_p0': '1/10', 'O_p1': '43/250', 'O_sAA': '1/1', 'O_sAa': '1/1', 'O_saa': '1/1'} z={'p0': '1/10', 'p1': '43/250', 'sAA': '1/1', 'sAa': '1/1', 'saa': '1/1', 't': '9/10'}
+  strengthened_v2_unassigned  pos   S1a    W3  refuted   F1=false witness_at_state=True ce=id forward y={'O_p0': '1/10', 'O_p1': '167/995', 'O_sAA': '1/2', 'O_sAa': '1/1', 'O_saa': '1/1'} z={'p0': '1/10', 'p1': '167/995', 'sAA': '1/2', 'sAa': '1/1', 'saa': '1/1', 't': '9/10'}
+  strengthened_v2_unassigned  pos   S1a    W4  refuted   F1=false witness_at_state=True ce=id forward y={'O_p0': '1/20', 'O_p1': '214/3995', 'O_sAA': '1/2', 'O_sAa': '1/1', 'O_saa': '1/1'} z={'p0': '1/20', 'p1': '214/3995', 'sAA': '1/2', 'sAa': '1/1', 'saa': '1/1', 't': '11/20'}
+  strengthened_v2_unassigned  pos   S1a    W5  refuted   F1=true witness_at_state=False ce=NonCircularityDefect
+  strengthened_v2_unassigned  pos   S1a    Wc  refuted   F1=true witness_at_state=False ce=NonCircularityDefect
+  strengthened_v2_unassigned  pos   S1a    Wt  refuted   F1=false witness_at_state=True ce=id forward y={'O_p0': '1/2', 'O_p1': '101/200', 'O_sAA': '1/1', 'O_sAa': '1/1', 'O_saa': '1/1'} z={'p0': '1/2', 'p1': '101/200', 'sAA': '1/1', 'sAa': '1/1', 'saa': '1/1', 't': '51/100'}
+  strengthened_v2_unassigned  pos   S1c    W0  refuted   F1=true witness_at_state=False ce=NonCircularityDefect
+  strengthened_v2_unassigned  pos   S1c    W1  refuted   F1=true witness_at_state=False ce=NonCircularityDefect
+  strengthened_v2_unassigned  pos   S1c    W2  refuted   F1=false witness_at_state=True ce=id forward y={'O_p0': '1/10', 'O_p1': '43/250', 'O_sAA': '1/1', 'O_sAa': '1/1', 'O_saa': '1/1'} z={'p0': '1/10', 'p1': '43/250', 'sAA': '1/1', 'sAa': '1/1', 'saa': '1/1', 't': '9/10'}
+  strengthened_v2_unassigned  pos   S1c    W3  refuted   F1=false witness_at_state=True ce=id forward y={'O_p0': '1/10', 'O_p1': '167/995', 'O_sAA': '1/2', 'O_sAa': '1/1', 'O_saa': '1/1'} z={'p0': '1/10', 'p1': '167/995', 'sAA': '1/2', 'sAa': '1/1', 'saa': '1/1', 't': '9/10'}
+  strengthened_v2_unassigned  pos   S1c    W4  refuted   F1=false witness_at_state=True ce=id forward y={'O_p0': '1/20', 'O_p1': '214/3995', 'O_sAA': '1/2', 'O_sAa': '1/1', 'O_saa': '1/1'} z={'p0': '1/20', 'p1': '214/3995', 'sAA': '1/2', 'sAa': '1/1', 'saa': '1/1', 't': '11/20'}
+  strengthened_v2_unassigned  pos   S1c    W5  refuted   F1=true witness_at_state=False ce=NonCircularityDefect
+  strengthened_v2_unassigned  pos   S1c    Wc  refuted   F1=true witness_at_state=False ce=NonCircularityDefect
+  strengthened_v2_unassigned  pos   S1c    Wt  refuted   F1=false witness_at_state=True ce=id forward y={'O_p0': '1/2', 'O_p1': '101/200', 'O_sAA': '1/1', 'O_sAa': '1/1', 'O_saa': '1/1'} z={'p0': '1/2', 'p1': '101/200', 'sAA': '1/1', 'sAa': '1/1', 'saa': '1/1', 't': '51/100'}
+  strengthened_v2_unassigned  pos   S1d    W0  refuted   F1=true witness_at_state=False ce=NonCircularityDefect
+  strengthened_v2_unassigned  pos   S1d    W1  refuted   F1=true witness_at_state=False ce=NonCircularityDefect
+  strengthened_v2_unassigned  pos   S1d    W2  refuted   F1=false witness_at_state=True ce=id forward y={'O_p0': '1/10', 'O_p1': '43/250', 'O_sAA': '1/1', 'O_sAa': '1/1', 'O_saa': '1/1'} z={'p0': '1/10', 'p1': '43/250', 'sAA': '1/1', 'sAa': '1/1', 'saa': '1/1', 't': '9/10'}
+  strengthened_v2_unassigned  pos   S1d    W3  refuted   F1=false witness_at_state=True ce=id forward y={'O_p0': '1/10', 'O_p1': '167/995', 'O_sAA': '1/2', 'O_sAa': '1/1', 'O_saa': '1/1'} z={'p0': '1/10', 'p1': '167/995', 'sAA': '1/2', 'sAa': '1/1', 'saa': '1/1', 't': '9/10'}
+  strengthened_v2_unassigned  pos   S1d    W4  refuted   F1=false witness_at_state=True ce=id forward y={'O_p0': '1/20', 'O_p1': '214/3995', 'O_sAA': '1/2', 'O_sAa': '1/1', 'O_saa': '1/1'} z={'p0': '1/20', 'p1': '214/3995', 'sAA': '1/2', 'sAa': '1/1', 'saa': '1/1', 't': '11/20'}
+  strengthened_v2_unassigned  pos   S1d    W5  refuted   F1=true witness_at_state=False ce=NonCircularityDefect
+  strengthened_v2_unassigned  pos   S1d    Wc  refuted   F1=true witness_at_state=False ce=NonCircularityDefect
+  strengthened_v2_unassigned  pos   S1d    Wt  refuted   F1=false witness_at_state=True ce=id forward y={'O_p0': '1/2', 'O_p1': '101/200', 'O_sAA': '1/1', 'O_sAa': '1/1', 'O_saa': '1/1'} z={'p0': '1/2', 'p1': '101/200', 'sAA': '1/1', 'sAa': '1/1', 'saa': '1/1', 't': '51/100'}
+  strengthened_v2_unassigned  pos   S1e    W0  refuted   F1=true witness_at_state=False ce=NonCircularityDefect
+  strengthened_v2_unassigned  pos   S1e    W1  refuted   F1=true witness_at_state=False ce=NonCircularityDefect
+  strengthened_v2_unassigned  pos   S1e    W2  refuted   F1=false witness_at_state=True ce=id forward y={'O_p0': '1/10', 'O_p1': '43/250', 'O_sAA': '1/1', 'O_sAa': '1/1', 'O_saa': '1/1'} z={'p0': '1/10', 'p1': '43/250', 'sAA': '1/1', 'sAa': '1/1', 'saa': '1/1', 't': '9/10'}
+  strengthened_v2_unassigned  pos   S1e    W3  refuted   F1=false witness_at_state=True ce=id forward y={'O_p0': '1/10', 'O_p1': '167/995', 'O_sAA': '1/2', 'O_sAa': '1/1', 'O_saa': '1/1'} z={'p0': '1/10', 'p1': '167/995', 'sAA': '1/2', 'sAa': '1/1', 'saa': '1/1', 't': '9/10'}
+  strengthened_v2_unassigned  pos   S1e    W4  refuted   F1=false witness_at_state=True ce=id forward y={'O_p0': '1/20', 'O_p1': '214/3995', 'O_sAA': '1/2', 'O_sAa': '1/1', 'O_saa': '1/1'} z={'p0': '1/20', 'p1': '214/3995', 'sAA': '1/2', 'sAa': '1/1', 'saa': '1/1', 't': '11/20'}
+  strengthened_v2_unassigned  pos   S1e    W5  refuted   F1=true witness_at_state=False ce=NonCircularityDefect
+  strengthened_v2_unassigned  pos   S1e    Wc  refuted   F1=true witness_at_state=False ce=NonCircularityDefect
+  strengthened_v2_unassigned  pos   S1e    Wt  refuted   F1=false witness_at_state=True ce=id forward y={'O_p0': '1/2', 'O_p1': '101/200', 'O_sAA': '1/1', 'O_sAa': '1/1', 'O_saa': '1/1'} z={'p0': '1/2', 'p1': '101/200', 'sAA': '1/1', 'sAa': '1/1', 'saa': '1/1', 't': '51/100'}
+  strengthened_v2_unassigned  pos   S1f    W0  refuted   F1=true witness_at_state=False ce=NonCircularityDefect
+  strengthened_v2_unassigned  pos   S1f    W1  refuted   F1=true witness_at_state=False ce=NonCircularityDefect
+  strengthened_v2_unassigned  pos   S1f    W2  refuted   F1=false witness_at_state=True ce=id forward y={'O_p0': '1/10', 'O_p1': '43/250', 'O_sAA': '1/1', 'O_sAa': '1/1', 'O_saa': '1/1'} z={'p0': '1/10', 'p1': '43/250', 'sAA': '1/1', 'sAa': '1/1', 'saa': '1/1', 't': '9/10'}
+  strengthened_v2_unassigned  pos   S1f    W3  refuted   F1=false witness_at_state=True ce=id forward y={'O_p0': '1/10', 'O_p1': '167/995', 'O_sAA': '1/2', 'O_sAa': '1/1', 'O_saa': '1/1'} z={'p0': '1/10', 'p1': '167/995', 'sAA': '1/2', 'sAa': '1/1', 'saa': '1/1', 't': '9/10'}
+  strengthened_v2_unassigned  pos   S1f    W4  refuted   F1=false witness_at_state=True ce=id forward y={'O_p0': '1/20', 'O_p1': '214/3995', 'O_sAA': '1/2', 'O_sAa': '1/1', 'O_saa': '1/1'} z={'p0': '1/20', 'p1': '214/3995', 'sAA': '1/2', 'sAa': '1/1', 'saa': '1/1', 't': '11/20'}
+  strengthened_v2_unassigned  pos   S1f    W5  refuted   F1=true witness_at_state=False ce=NonCircularityDefect
+  strengthened_v2_unassigned  pos   S1f    Wc  refuted   F1=true witness_at_state=False ce=NonCircularityDefect
+  strengthened_v2_unassigned  pos   S1f    Wt  refuted   F1=false witness_at_state=True ce=id forward y={'O_p0': '1/2', 'O_p1': '101/200', 'O_sAA': '1/1', 'O_sAa': '1/1', 'O_saa': '1/1'} z={'p0': '1/2', 'p1': '101/200', 'sAA': '1/1', 'sAa': '1/1', 'saa': '1/1', 't': '51/100'}
+  strengthened_v2_unassigned  pos   far    W0  refuted   F1=true witness_at_state=False ce=NonCircularityDefect
+  strengthened_v2_unassigned  pos   far    W1  refuted   F1=true witness_at_state=False ce=NonCircularityDefect
+  strengthened_v2_unassigned  pos   far    W2  refuted   F1=false witness_at_state=True ce=id forward y={'O_p0': '1/10', 'O_p1': '43/250', 'O_sAA': '1/1', 'O_sAa': '1/1', 'O_saa': '1/1'} z={'p0': '1/10', 'p1': '43/250', 'sAA': '1/1', 'sAa': '1/1', 'saa': '1/1', 't': '9/10'}
+  strengthened_v2_unassigned  pos   far    W3  refuted   F1=false witness_at_state=True ce=id forward y={'O_p0': '1/10', 'O_p1': '167/995', 'O_sAA': '1/2', 'O_sAa': '1/1', 'O_saa': '1/1'} z={'p0': '1/10', 'p1': '167/995', 'sAA': '1/2', 'sAa': '1/1', 'saa': '1/1', 't': '9/10'}
+  strengthened_v2_unassigned  pos   far    W4  refuted   F1=false witness_at_state=True ce=id forward y={'O_p0': '1/20', 'O_p1': '214/3995', 'O_sAA': '1/2', 'O_sAa': '1/1', 'O_saa': '1/1'} z={'p0': '1/20', 'p1': '214/3995', 'sAA': '1/2', 'sAa': '1/1', 'saa': '1/1', 't': '11/20'}
+  strengthened_v2_unassigned  pos   far    W5  refuted   F1=true witness_at_state=False ce=NonCircularityDefect
+  strengthened_v2_unassigned  pos   far    Wc  refuted   F1=true witness_at_state=False ce=NonCircularityDefect
+  strengthened_v2_unassigned  pos   far    Wt  refuted   F1=false witness_at_state=True ce=id forward y={'O_p0': '1/2', 'O_p1': '101/200', 'O_sAA': '1/1', 'O_sAa': '1/1', 'O_saa': '1/1'} z={'p0': '1/2', 'p1': '101/200', 'sAA': '1/1', 'sAa': '1/1', 'saa': '1/1', 't': '51/100'}
+  strengthened_v2_unassigned  pos   B9     W0  refuted   F1=true witness_at_state=False ce=NonCircularityDefect
+  strengthened_v2_unassigned  pos   B9     W1  refuted   F1=true witness_at_state=False ce=NonCircularityDefect
+  strengthened_v2_unassigned  pos   B9     W2  refuted   F1=false witness_at_state=True ce=id forward y={'O_p0': '1/10', 'O_p1': '43/250', 'O_sAA': '1/1', 'O_sAa': '1/1', 'O_saa': '1/1'} z={'p0': '1/10', 'p1': '43/250', 'sAA': '1/1', 'sAa': '1/1', 'saa': '1/1', 't': '9/10'}
+  strengthened_v2_unassigned  pos   B9     W3  refuted   F1=false witness_at_state=True ce=id forward y={'O_p0': '1/10', 'O_p1': '167/995', 'O_sAA': '1/2', 'O_sAa': '1/1', 'O_saa': '1/1'} z={'p0': '1/10', 'p1': '167/995', 'sAA': '1/2', 'sAa': '1/1', 'saa': '1/1', 't': '9/10'}
+  strengthened_v2_unassigned  pos   B9     W4  refuted   F1=false witness_at_state=True ce=id forward y={'O_p0': '1/20', 'O_p1': '214/3995', 'O_sAA': '1/2', 'O_sAa': '1/1', 'O_saa': '1/1'} z={'p0': '1/20', 'p1': '214/3995', 'sAA': '1/2', 'sAa': '1/1', 'saa': '1/1', 't': '11/20'}
+  strengthened_v2_unassigned  pos   B9     W5  refuted   F1=true witness_at_state=False ce=NonCircularityDefect
+  strengthened_v2_unassigned  pos   B9     Wc  refuted   F1=true witness_at_state=False ce=NonCircularityDefect
+  strengthened_v2_unassigned  pos   B9     Wt  refuted   F1=false witness_at_state=True ce=id forward y={'O_p0': '1/2', 'O_p1': '101/200', 'O_sAA': '1/1', 'O_sAa': '1/1', 'O_saa': '1/1'} z={'p0': '1/2', 'p1': '101/200', 'sAA': '1/1', 'sAa': '1/1', 'saa': '1/1', 't': '51/100'}
+  strengthened_v2_unassigned  nopos G      W0  refuted   F1=true witness_at_state=False ce=NonCircularityDefect
+  strengthened_v2_unassigned  nopos G      W1  refuted   F1=true witness_at_state=False ce=NonCircularityDefect
+  strengthened_v2_unassigned  nopos G      W2  refuted   F1=true witness_at_state=False ce=NonCircularityDefect
+  strengthened_v2_unassigned  nopos G      W3  refuted   F1=true witness_at_state=False ce=NonCircularityDefect
+  strengthened_v2_unassigned  nopos G      W4  refuted   F1=true witness_at_state=False ce=NonCircularityDefect
+  strengthened_v2_unassigned  nopos G      W5  refuted   F1=true witness_at_state=False ce=NonCircularityDefect
+  strengthened_v2_unassigned  nopos G      Wc  refuted   F1=true witness_at_state=False ce=NonCircularityDefect
+  strengthened_v2_unassigned  nopos G      Wt  refuted   F1=true witness_at_state=False ce=NonCircularityDefect
+  strengthened_v2_unassigned  nopos O_anch W0  refuted   F1=true witness_at_state=False ce=NonCircularityDefect
+  strengthened_v2_unassigned  nopos O_anch W1  refuted   F1=true witness_at_state=False ce=NonCircularityDefect
+  strengthened_v2_unassigned  nopos O_anch W2  refuted   F1=false witness_at_state=True ce=id forward y={'O_p0': '1/10', 'O_p1': '43/250', 'O_sAA': '1/1', 'O_sAa': '1/1', 'O_saa': '1/1'} z={'p0': '1/10', 'p1': '43/250', 'sAA': '1/1', 'sAa': '1/1', 'saa': '1/1', 't': '9/10'}
+  strengthened_v2_unassigned  nopos O_anch W3  refuted   F1=false witness_at_state=True ce=id forward y={'O_p0': '1/10', 'O_p1': '167/995', 'O_sAA': '1/2', 'O_sAa': '1/1', 'O_saa': '1/1'} z={'p0': '1/10', 'p1': '167/995', 'sAA': '1/2', 'sAa': '1/1', 'saa': '1/1', 't': '9/10'}
+  strengthened_v2_unassigned  nopos O_anch W4  refuted   F1=false witness_at_state=True ce=id forward y={'O_p0': '1/20', 'O_p1': '214/3995', 'O_sAA': '1/2', 'O_sAa': '1/1', 'O_saa': '1/1'} z={'p0': '1/20', 'p1': '214/3995', 'sAA': '1/2', 'sAa': '1/1', 'saa': '1/1', 't': '11/20'}
+  strengthened_v2_unassigned  nopos O_anch W5  refuted   F1=true witness_at_state=False ce=NonCircularityDefect
+  strengthened_v2_unassigned  nopos O_anch Wc  refuted   F1=true witness_at_state=False ce=NonCircularityDefect
+  strengthened_v2_unassigned  nopos O_anch Wt  refuted   F1=false witness_at_state=True ce=id forward y={'O_p0': '1/2', 'O_p1': '101/200', 'O_sAA': '1/1', 'O_sAa': '1/1', 'O_saa': '1/1'} z={'p0': '1/2', 'p1': '101/200', 'sAA': '1/1', 'sAa': '1/1', 'saa': '1/1', 't': '51/100'}
+  strengthened_v2_unassigned  nopos S1a    W0  refuted   F1=true witness_at_state=False ce=NonCircularityDefect
+  strengthened_v2_unassigned  nopos S1a    W1  refuted   F1=true witness_at_state=False ce=NonCircularityDefect
+  strengthened_v2_unassigned  nopos S1a    W2  refuted   F1=false witness_at_state=True ce=id forward y={'O_p0': '1/10', 'O_p1': '43/250', 'O_sAA': '1/1', 'O_sAa': '1/1', 'O_saa': '1/1'} z={'p0': '1/10', 'p1': '43/250', 'sAA': '1/1', 'sAa': '1/1', 'saa': '1/1', 't': '9/10'}
+  strengthened_v2_unassigned  nopos S1a    W3  refuted   F1=false witness_at_state=True ce=id forward y={'O_p0': '1/10', 'O_p1': '167/995', 'O_sAA': '1/2', 'O_sAa': '1/1', 'O_saa': '1/1'} z={'p0': '1/10', 'p1': '167/995', 'sAA': '1/2', 'sAa': '1/1', 'saa': '1/1', 't': '9/10'}
+  strengthened_v2_unassigned  nopos S1a    W4  refuted   F1=false witness_at_state=True ce=id forward y={'O_p0': '1/20', 'O_p1': '214/3995', 'O_sAA': '1/2', 'O_sAa': '1/1', 'O_saa': '1/1'} z={'p0': '1/20', 'p1': '214/3995', 'sAA': '1/2', 'sAa': '1/1', 'saa': '1/1', 't': '11/20'}
+  strengthened_v2_unassigned  nopos S1a    W5  refuted   F1=true witness_at_state=False ce=NonCircularityDefect
+  strengthened_v2_unassigned  nopos S1a    Wc  refuted   F1=true witness_at_state=False ce=NonCircularityDefect
+  strengthened_v2_unassigned  nopos S1a    Wt  refuted   F1=false witness_at_state=True ce=id forward y={'O_p0': '1/2', 'O_p1': '101/200', 'O_sAA': '1/1', 'O_sAa': '1/1', 'O_saa': '1/1'} z={'p0': '1/2', 'p1': '101/200', 'sAA': '1/1', 'sAa': '1/1', 'saa': '1/1', 't': '51/100'}
+  strengthened_v2_unassigned  nopos S1c    W0  refuted   F1=true witness_at_state=False ce=NonCircularityDefect
+  strengthened_v2_unassigned  nopos S1c    W1  refuted   F1=true witness_at_state=False ce=NonCircularityDefect
+  strengthened_v2_unassigned  nopos S1c    W2  refuted   F1=false witness_at_state=True ce=id forward y={'O_p0': '1/10', 'O_p1': '43/250', 'O_sAA': '1/1', 'O_sAa': '1/1', 'O_saa': '1/1'} z={'p0': '1/10', 'p1': '43/250', 'sAA': '1/1', 'sAa': '1/1', 'saa': '1/1', 't': '9/10'}
+  strengthened_v2_unassigned  nopos S1c    W3  refuted   F1=false witness_at_state=True ce=id forward y={'O_p0': '1/10', 'O_p1': '167/995', 'O_sAA': '1/2', 'O_sAa': '1/1', 'O_saa': '1/1'} z={'p0': '1/10', 'p1': '167/995', 'sAA': '1/2', 'sAa': '1/1', 'saa': '1/1', 't': '9/10'}
+  strengthened_v2_unassigned  nopos S1c    W4  refuted   F1=false witness_at_state=True ce=id forward y={'O_p0': '1/20', 'O_p1': '214/3995', 'O_sAA': '1/2', 'O_sAa': '1/1', 'O_saa': '1/1'} z={'p0': '1/20', 'p1': '214/3995', 'sAA': '1/2', 'sAa': '1/1', 'saa': '1/1', 't': '11/20'}
+  strengthened_v2_unassigned  nopos S1c    W5  refuted   F1=true witness_at_state=False ce=NonCircularityDefect
+  strengthened_v2_unassigned  nopos S1c    Wc  refuted   F1=true witness_at_state=False ce=NonCircularityDefect
+  strengthened_v2_unassigned  nopos S1c    Wt  refuted   F1=false witness_at_state=True ce=id forward y={'O_p0': '1/2', 'O_p1': '101/200', 'O_sAA': '1/1', 'O_sAa': '1/1', 'O_saa': '1/1'} z={'p0': '1/2', 'p1': '101/200', 'sAA': '1/1', 'sAa': '1/1', 'saa': '1/1', 't': '51/100'}
+  strengthened_v2_unassigned  nopos S1d    W0  refuted   F1=true witness_at_state=False ce=NonCircularityDefect
+  strengthened_v2_unassigned  nopos S1d    W1  refuted   F1=true witness_at_state=False ce=NonCircularityDefect
+  strengthened_v2_unassigned  nopos S1d    W2  refuted   F1=false witness_at_state=True ce=id forward y={'O_p0': '1/10', 'O_p1': '43/250', 'O_sAA': '1/1', 'O_sAa': '1/1', 'O_saa': '1/1'} z={'p0': '1/10', 'p1': '43/250', 'sAA': '1/1', 'sAa': '1/1', 'saa': '1/1', 't': '9/10'}
+  strengthened_v2_unassigned  nopos S1d    W3  refuted   F1=false witness_at_state=True ce=id forward y={'O_p0': '1/10', 'O_p1': '167/995', 'O_sAA': '1/2', 'O_sAa': '1/1', 'O_saa': '1/1'} z={'p0': '1/10', 'p1': '167/995', 'sAA': '1/2', 'sAa': '1/1', 'saa': '1/1', 't': '9/10'}
+  strengthened_v2_unassigned  nopos S1d    W4  refuted   F1=false witness_at_state=True ce=id forward y={'O_p0': '1/20', 'O_p1': '214/3995', 'O_sAA': '1/2', 'O_sAa': '1/1', 'O_saa': '1/1'} z={'p0': '1/20', 'p1': '214/3995', 'sAA': '1/2', 'sAa': '1/1', 'saa': '1/1', 't': '11/20'}
+  strengthened_v2_unassigned  nopos S1d    W5  refuted   F1=true witness_at_state=False ce=NonCircularityDefect
+  strengthened_v2_unassigned  nopos S1d    Wc  refuted   F1=true witness_at_state=False ce=NonCircularityDefect
+  strengthened_v2_unassigned  nopos S1d    Wt  refuted   F1=false witness_at_state=True ce=id forward y={'O_p0': '1/2', 'O_p1': '101/200', 'O_sAA': '1/1', 'O_sAa': '1/1', 'O_saa': '1/1'} z={'p0': '1/2', 'p1': '101/200', 'sAA': '1/1', 'sAa': '1/1', 'saa': '1/1', 't': '51/100'}
+  strengthened_v2_unassigned  nopos S1e    W0  refuted   F1=true witness_at_state=False ce=NonCircularityDefect
+  strengthened_v2_unassigned  nopos S1e    W1  refuted   F1=true witness_at_state=False ce=NonCircularityDefect
+  strengthened_v2_unassigned  nopos S1e    W2  refuted   F1=false witness_at_state=True ce=id forward y={'O_p0': '1/10', 'O_p1': '43/250', 'O_sAA': '1/1', 'O_sAa': '1/1', 'O_saa': '1/1'} z={'p0': '1/10', 'p1': '43/250', 'sAA': '1/1', 'sAa': '1/1', 'saa': '1/1', 't': '9/10'}
+  strengthened_v2_unassigned  nopos S1e    W3  refuted   F1=false witness_at_state=True ce=id forward y={'O_p0': '1/10', 'O_p1': '167/995', 'O_sAA': '1/2', 'O_sAa': '1/1', 'O_saa': '1/1'} z={'p0': '1/10', 'p1': '167/995', 'sAA': '1/2', 'sAa': '1/1', 'saa': '1/1', 't': '9/10'}
+  strengthened_v2_unassigned  nopos S1e    W4  refuted   F1=false witness_at_state=True ce=id forward y={'O_p0': '1/20', 'O_p1': '214/3995', 'O_sAA': '1/2', 'O_sAa': '1/1', 'O_saa': '1/1'} z={'p0': '1/20', 'p1': '214/3995', 'sAA': '1/2', 'sAa': '1/1', 'saa': '1/1', 't': '11/20'}
+  strengthened_v2_unassigned  nopos S1e    W5  refuted   F1=true witness_at_state=False ce=NonCircularityDefect
+  strengthened_v2_unassigned  nopos S1e    Wc  refuted   F1=true witness_at_state=False ce=NonCircularityDefect
+  strengthened_v2_unassigned  nopos S1e    Wt  refuted   F1=false witness_at_state=True ce=id forward y={'O_p0': '1/2', 'O_p1': '101/200', 'O_sAA': '1/1', 'O_sAa': '1/1', 'O_saa': '1/1'} z={'p0': '1/2', 'p1': '101/200', 'sAA': '1/1', 'sAa': '1/1', 'saa': '1/1', 't': '51/100'}
+  strengthened_v2_unassigned  nopos S1f    W0  refuted   F1=true witness_at_state=False ce=NonCircularityDefect
+  strengthened_v2_unassigned  nopos S1f    W1  refuted   F1=true witness_at_state=False ce=NonCircularityDefect
+  strengthened_v2_unassigned  nopos S1f    W2  refuted   F1=false witness_at_state=True ce=id forward y={'O_p0': '1/10', 'O_p1': '43/250', 'O_sAA': '1/1', 'O_sAa': '1/1', 'O_saa': '1/1'} z={'p0': '1/10', 'p1': '43/250', 'sAA': '1/1', 'sAa': '1/1', 'saa': '1/1', 't': '9/10'}
+  strengthened_v2_unassigned  nopos S1f    W3  refuted   F1=false witness_at_state=True ce=id forward y={'O_p0': '1/10', 'O_p1': '167/995', 'O_sAA': '1/2', 'O_sAa': '1/1', 'O_saa': '1/1'} z={'p0': '1/10', 'p1': '167/995', 'sAA': '1/2', 'sAa': '1/1', 'saa': '1/1', 't': '9/10'}
+  strengthened_v2_unassigned  nopos S1f    W4  refuted   F1=false witness_at_state=True ce=id forward y={'O_p0': '1/20', 'O_p1': '214/3995', 'O_sAA': '1/2', 'O_sAa': '1/1', 'O_saa': '1/1'} z={'p0': '1/20', 'p1': '214/3995', 'sAA': '1/2', 'sAa': '1/1', 'saa': '1/1', 't': '11/20'}
+  strengthened_v2_unassigned  nopos S1f    W5  refuted   F1=true witness_at_state=False ce=NonCircularityDefect
+  strengthened_v2_unassigned  nopos S1f    Wc  refuted   F1=true witness_at_state=False ce=NonCircularityDefect
+  strengthened_v2_unassigned  nopos S1f    Wt  refuted   F1=false witness_at_state=True ce=id forward y={'O_p0': '1/2', 'O_p1': '101/200', 'O_sAA': '1/1', 'O_sAa': '1/1', 'O_saa': '1/1'} z={'p0': '1/2', 'p1': '101/200', 'sAA': '1/1', 'sAa': '1/1', 'saa': '1/1', 't': '51/100'}
+  strengthened_v2_unassigned  nopos far    W0  refuted   F1=true witness_at_state=False ce=NonCircularityDefect
+  strengthened_v2_unassigned  nopos far    W1  refuted   F1=true witness_at_state=False ce=NonCircularityDefect
+  strengthened_v2_unassigned  nopos far    W2  refuted   F1=false witness_at_state=True ce=id forward y={'O_p0': '1/10', 'O_p1': '43/250', 'O_sAA': '1/1', 'O_sAa': '1/1', 'O_saa': '1/1'} z={'p0': '1/10', 'p1': '43/250', 'sAA': '1/1', 'sAa': '1/1', 'saa': '1/1', 't': '9/10'}
+  strengthened_v2_unassigned  nopos far    W3  refuted   F1=false witness_at_state=True ce=id forward y={'O_p0': '1/10', 'O_p1': '167/995', 'O_sAA': '1/2', 'O_sAa': '1/1', 'O_saa': '1/1'} z={'p0': '1/10', 'p1': '167/995', 'sAA': '1/2', 'sAa': '1/1', 'saa': '1/1', 't': '9/10'}
+  strengthened_v2_unassigned  nopos far    W4  refuted   F1=false witness_at_state=True ce=id forward y={'O_p0': '1/20', 'O_p1': '214/3995', 'O_sAA': '1/2', 'O_sAa': '1/1', 'O_saa': '1/1'} z={'p0': '1/20', 'p1': '214/3995', 'sAA': '1/2', 'sAa': '1/1', 'saa': '1/1', 't': '11/20'}
+  strengthened_v2_unassigned  nopos far    W5  refuted   F1=true witness_at_state=False ce=NonCircularityDefect
+  strengthened_v2_unassigned  nopos far    Wc  refuted   F1=true witness_at_state=False ce=NonCircularityDefect
+  strengthened_v2_unassigned  nopos far    Wt  refuted   F1=false witness_at_state=True ce=id forward y={'O_p0': '1/2', 'O_p1': '101/200', 'O_sAA': '1/1', 'O_sAa': '1/1', 'O_saa': '1/1'} z={'p0': '1/2', 'p1': '101/200', 'sAA': '1/1', 'sAa': '1/1', 'saa': '1/1', 't': '51/100'}
+  strengthened_v2_unassigned  nopos B9     W0  refuted   F1=true witness_at_state=False ce=NonCircularityDefect
+  strengthened_v2_unassigned  nopos B9     W1  refuted   F1=true witness_at_state=False ce=NonCircularityDefect
+  strengthened_v2_unassigned  nopos B9     W2  refuted   F1=false witness_at_state=True ce=id forward y={'O_p0': '1/10', 'O_p1': '43/250', 'O_sAA': '1/1', 'O_sAa': '1/1', 'O_saa': '1/1'} z={'p0': '1/10', 'p1': '43/250', 'sAA': '1/1', 'sAa': '1/1', 'saa': '1/1', 't': '9/10'}
+  strengthened_v2_unassigned  nopos B9     W3  refuted   F1=false witness_at_state=True ce=id forward y={'O_p0': '1/10', 'O_p1': '167/995', 'O_sAA': '1/2', 'O_sAa': '1/1', 'O_saa': '1/1'} z={'p0': '1/10', 'p1': '167/995', 'sAA': '1/2', 'sAa': '1/1', 'saa': '1/1', 't': '9/10'}
+  strengthened_v2_unassigned  nopos B9     W4  refuted   F1=false witness_at_state=True ce=id forward y={'O_p0': '1/20', 'O_p1': '214/3995', 'O_sAA': '1/2', 'O_sAa': '1/1', 'O_saa': '1/1'} z={'p0': '1/20', 'p1': '214/3995', 'sAA': '1/2', 'sAa': '1/1', 'saa': '1/1', 't': '11/20'}
+  strengthened_v2_unassigned  nopos B9     W5  refuted   F1=true witness_at_state=False ce=NonCircularityDefect
+  strengthened_v2_unassigned  nopos B9     Wc  refuted   F1=true witness_at_state=False ce=NonCircularityDefect
+  strengthened_v2_unassigned  nopos B9     Wt  refuted   F1=false witness_at_state=True ce=id forward y={'O_p0': '1/2', 'O_p1': '101/200', 'O_sAA': '1/1', 'O_sAa': '1/1', 'O_saa': '1/1'} z={'p0': '1/2', 'p1': '101/200', 'sAA': '1/1', 'sAa': '1/1', 'saa': '1/1', 't': '51/100'}
+
+== world-state counts beside the evidence file's values (reported, not asserted against the evidence)
+  strengthened_v1/pos: r1 0 (evidence: 0 to 7 cells by which world is compared and whether t is imputed (6c, arithmetic under the round 4 choices))
+                       r2 4 (evidence: O_anch's in W2 to W4 and Wt, none of the seven refuted at the identity pair (6c arithmetic; 6d checker): 4)
+                       r3 32 (evidence: every variant's in W2 to W4 and Wt (6c arithmetic; 6d checker): 32)
+  strengthened_v1/nopos: r1 0 (evidence: 0 to 7 cells by which world is compared and whether t is imputed (6c, arithmetic under the round 4 choices))
+                         r2 4 (evidence: O_anch's in W2 to W4 and Wt, none of the seven refuted at the identity pair (6c arithmetic; 6d checker): 4)
+                         r3 32 (evidence: every variant's in W2 to W4 and Wt (6c arithmetic; 6d checker): 32)
+  strengthened_v2_assigned/pos: r1 0 (evidence: 0 to 7 cells by which world is compared and whether t is imputed (6c, arithmetic under the round 4 choices))
+                                r2 4 (evidence: O_anch's in W2 to W4 and Wt, none of the seven refuted at the identity pair (6c arithmetic; 6d checker): 4)
+                                r3 32 (evidence: every variant's in W2 to W4 and Wt (6c arithmetic; 6d checker): 32)
+  strengthened_v2_assigned/nopos: r1 0 (evidence: 0 to 7 cells by which world is compared and whether t is imputed (6c, arithmetic under the round 4 choices))
+                                  r2 4 (evidence: O_anch's in W2 to W4 and Wt, none of the seven refuted at the identity pair (6c arithmetic; 6d checker): 4)
+                                  r3 32 (evidence: every variant's in W2 to W4 and Wt (6c arithmetic; 6d checker): 32)
+  strengthened_v2_unassigned/pos: r1 0 (evidence: 0 to 7 cells by which world is compared and whether t is imputed (6c, arithmetic under the round 4 choices))
+                                  r2 4 (evidence: O_anch's in W2 to W4 and Wt, none of the seven refuted at the identity pair (6c arithmetic; 6d checker): 4)
+                                  r3 32 (evidence: every variant's in W2 to W4 and Wt (6c arithmetic; 6d checker): 32)
+  strengthened_v2_unassigned/nopos: r1 0 (evidence: 0 to 7 cells by which world is compared and whether t is imputed (6c, arithmetic under the round 4 choices))
+                                    r2 4 (evidence: O_anch's in W2 to W4 and Wt, none of the seven refuted at the identity pair (6c arithmetic; 6d checker): 4)
+                                    r3 32 (evidence: every variant's in W2 to W4 and Wt (6c arithmetic; 6d checker): 32)
+
+== comparison with expected_m1.json: 1392 of 1392 as expected

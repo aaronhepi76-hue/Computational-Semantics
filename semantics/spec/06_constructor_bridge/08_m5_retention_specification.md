@@ -2,7 +2,7 @@
 title: "Constructor bridge 08: specification of milestone M5, retention by the text's Pres and by the runner relation"
 created: 2026-12-17
 status: draft
-method: "LLM-assisted. Written by the agent that builds M5, before any M5 code, from M5's text in 02_milestones.md (its rules, the table of files to bring in, M5 itself), sections 4.4, 4.6 and 9 (items 5, 6 and 11) of 01_bridge_theory.md, sections 2 and 6 to 6d of 03_evidence_from_build_sessions.md, spec 03 section 6.2 item 3, section 7.3 and witness W4-04, spec 02 tool 9 and its schema CheckSupportInput, the canonical text's Part VI (Draft lines 413, 419 to 423 and 437), the M1 specification and M1's filed expectations and run of record, the M2 specification, M3's as-built file and src/fable_constructor/, the M4 specification with its as-built section, and the round 4 trial of M5 as a reference. Revised after a second agent's reading, under the orchestrating session's rulings for stage 2 (section 13 answers every finding), before any M5 code ran. The counts in section 8 were computed by hand and checked with scratch scripts that are not kept. Nothing here is approved; it changes nothing in the canonical text, the kernel, the harness tests or the other files of the proposal."
+method: "LLM-assisted. Written by the agent that builds M5, before any M5 code, from M5's text in 02_milestones.md (its rules, the table of files to bring in, M5 itself), sections 4.4, 4.6 and 9 (items 5, 6 and 11) of 01_bridge_theory.md, sections 2 and 6 to 6d of 03_evidence_from_build_sessions.md, spec 03 section 6.2 item 3, section 7.3 and witness W4-04, spec 02 tool 9 and its schema CheckSupportInput, the canonical text's Part VI (Draft lines 413, 419 to 423 and 437), the M1 specification and M1's filed expectations and run of record, the M2 specification, M3's as-built file and src/fable_constructor/, the M4 specification with its as-built section, and the round 4 trial of M5 as a reference. Revised after a second agent's reading, under the orchestrating session's rulings for stage 2 (section 13 answers every finding), before any M5 code ran. The counts in section 8 were computed by hand and checked with scratch scripts that are not kept. Section 14 (as built) was added after the build's runs. Nothing here is approved; it changes nothing in the canonical text, the kernel, the harness tests or the other files of the proposal."
 sources:
   - semantics/spec/06_constructor_bridge/02_milestones.md
   - semantics/spec/06_constructor_bridge/01_bridge_theory.md
@@ -680,3 +680,69 @@ orchestrating session's for stage 2.
 | W5, family names | Changed: `V9` and `G+O_x` (decisions 4, 21). |
 | W6, H1 holds both an unsettled and a timeout cell | Said in 8.5. |
 | On decisions 8, 13, 16 | Kept as the reading found them sound; decision 13 gains the mapping (C8). |
+
+## 14. As built
+
+Written after the runs, by the agent that built M5 (LLM-assisted). The code is `src/fable_constructor/retention.py`,
+`tests/fable_constructor/fixtures/m5/m5_driver.py` and `tests/fable_constructor/test_m5.py`, committed together
+(00f3087) after the expectations (6c90131) and before the first run of the test.
+
+### 14.1 Choices made while building
+
+- **The driver reads everything from the records.** V9 is the log's first `family` input; the six job sets are
+  `retention.one_target_job_sets`; compile (a)'s checks are those whose job set has the form `compile_down`; parts A
+  and B are the runner cells whose payload `part` is `A` or `B`; the M4 sources are the M4 record's runner cells of
+  their accounts. Nothing is taken from a driver's in-memory context, so a log copied from `M5_M1_RECORD` or
+  `M5_M4_RECORD` is read exactly as a built one.
+- **Admission and conjecture marks** are read once per world (`derive.world_status`) and looked up per row: for
+  the checker from the statements the first job family names (W0 and the jobs), for the runner from the world
+  statement each runner cell reads (one statement per world, asserted).
+- **Stated marks** enter a cell's marks as `stated:<id>` (for a runner cell under both T1 and T2). `O_fair_passing`
+  marks every O variant's cells on W1 and W5, refuted ones included; a mark changes no relation.
+- **The running checker is compared with the cells' checker** only when a log was copied; a log built in the test
+  carries the running checker by construction.
+- **Pair families**: before each restriction the V9 table is checked again (`checker_table`), so a missing V9 cell
+  refuses every family of that job set.
+- **`side_by_side`** is written for every configuration and family (6 × 9 × 31 = 1674 entries), indices only.
+- **The compile (a) refusal** records the number of checks refused (20) beside its code.
+- **`render`** writes, right of the separator, one clause per runner source, reading and order, each naming every
+  account of the source with `kept`, `out` or `nc`.
+- **Test-only checks not in section 8**: `test_records` asserts that M5 files exactly eight events into the M1 log
+  (the pair families) and none into the M4 log; `test_named_log_is_copied_not_written` names the M4 log the test
+  built, files an event into the copy and checks the named log's sha256 is unchanged; a runner table with an
+  unknown verdict is refused (`status`) and one with a missing (account, world) is refused (`missing_cell`).
+
+### 14.2 What the runs showed
+
+- **Before the test was committed**, `retention.py` was imported once on W4-04 and H1 to check that it ran; the
+  printed values agreed with section 8.5. The expectations were already committed (6c90131) and nothing was changed
+  after it.
+- **Run 1** (00f3087; records copied from logs built by M3's and M4's drivers at this commit, with `-x`): stopped at
+  `test_w4_04` on a fault of the test's code, a chained comparison (`a <= b is True`). Fixed in c8831f8; no
+  expectation changed.
+- **Run 2** (c8831f8, the same copied logs): 29 passed in 4.3 s. The copied logs' checker matched the running one.
+- **Run 3** (c8831f8, records built by the test, as the brief runs it): 29 passed in 259 s, almost all of it
+  building M1's record.
+- On the records: M1's log as read ends at seq 1905, after M5's filings at seq 1913; V9 is seq 28, the pair families
+  1906 to 1913, so `fixed_before_checks` is true for V9 and false for the eight. Four target digests over the six
+  job sets. Clingo 5.8.3; the program's sha256 is `bb6406bd...`. Every expectation of section 8 held as filed:
+  8.1 (all six configurations and nine families), 8.2 (both readings and both orders, with the marked counts under
+  T1 and T2), 8.3, 8.4, 8.5 and 8.6. No expectation was changed after a run.
+
+### 14.3 What the tests do not show
+
+- **No Clingo solve timed out**, so the `timeout` row (decision 7) is not exercised.
+- **Undecided cells occur only in H1.** On the records every checker cell is certified or refuted; `out_unsettled`,
+  `out_timeout`, `out_error`, `read_through_rerun` and `boundary_undecided` are empty there.
+- **Refusals not exercised:** `mixed_digests`, `mixed_checkers`, `mixed_labels` and `not_in_table` are coded but no
+  test makes a table that carries them; `no_family` is shown on compile (a), `missing_cell`, `duplicate_cell`,
+  `status` and `mixed_modes` on H1, `status` and `missing_cell` on a runner table.
+- **The record's runner rows are asserted by count**, not row by row; per-row lists (`nc_worlds`, `failed_worlds`)
+  are asserted only on H2.
+- **The marked column equals `pres_F` on the records** because the stated mark was written, after the results
+  were known, to cover O_anch on W1 and W5 (section 12); the column shows which cells a rule or a stated identity
+  covers, not that an unmarked pass adds detail.
+- **`render`'s text** is checked for its structure (31 lines, one separator, names on each side), not against a
+  hand-written line.
+- **The side-by-side pairing compares nothing**; the layout case shows the form only (section 12).
+- **The difference check on the checker** never saw a difference; its failure path is untested.

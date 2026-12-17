@@ -1984,3 +1984,11 @@ audit cycles "until the revisions become pedantic". The proposal is `semantics/s
   owner's, and marks them as its own; and at the end the orchestrating session looks at what is
   missing and puts its questions to the owner before a second pass. Nothing built this way is
   approved by being built.
+- **Milestone M3 built, re-run and reviewed (2026-12-17).** The record, with replay and vary, is
+  the new package `src/fable_constructor/`, with `tests/fable_constructor/test_m3.py` and
+  `semantics/spec/06_constructor_bridge/06_m3_record_as_built.md`. Nothing under
+  `src/fable_harness/` or the checker's tests was changed. A second agent re-ran it with the
+  same result and found eight points where it was weaker than its specification; they are
+  fixed. Two findings against the M2 specification are recorded in the as-built file. The index
+  of the proposal, section 2c, keeps the state of each later milestone; from here the ledger
+  gets one entry when the build is finished, with the questions for the owner.

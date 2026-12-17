@@ -12,8 +12,9 @@ layer: semantics (proposal for a constructor above the checker; see ADR-0005)
 
 Nothing in this folder edits the canonical text, a spec, the kernel or the checker's tests. One milestone, M1,
 has been built at the owner's instruction, as a test fixture under `tests/fable_constructor/` (section 2a),
-and M2, a specification with a parse script for test use, has been written and audited (section 2b); no
-production code has been written. Nothing in it is approved until the owner says so.
+and M2, a specification with a parse script for test use, has been written and audited (section 2b). From
+M3 on the milestones add code outside the tests, in a new package `src/fable_constructor/`; section 2c says
+which of them are built and which have been re-run and reviewed by a second agent. Nothing in it is approved until the owner says so.
 
 ## 1. What this folder is
 
@@ -29,6 +30,9 @@ takes a problem and helps produce and vary candidate accounts, which the checker
 | `03_evidence_from_build_sessions.md` | What the other two files rest on: the sixteen build sessions of 2026-12-16 and the trials run during the audit rounds (its sections 6 to 6d), and a table of which claim rests on what (its section 7). |
 | `04_m1_fixture_specification.md` | The specification M1 was built from: eighteen decisions that M1's text leaves open (the one target, what each cell carries, the readings of a failure at a world's state, timeouts, what fails the test), written by the building agent before any run and revised once after a second agent's review. |
 | `05_m2_language_and_record_specification.md` | M2: the specification of the constructor's statement language and of its record (events, identity by digests, replay and vary), with the decisions M2's text says it must settle and, in its section 9, an answer to each finding of the two audits. The record itself is M3's to build from it. |
+| `06_m3_record_as_built.md` | M3: the choices made in building the record, what the runs showed, what the tests do not show, and where the build goes beyond or against the M2 specification. |
+| `07_m4_grain_span_and_origin_specification.md` | M4's specification (grain and span lines, two-locus worlds, the origin of a runner claim), with the reader's findings answered and an "As built" section once it is built. |
+| `08_m5_retention_specification.md` | M5's specification (the text's `Pres(F)` over checker cells, the runner relation, the report), likewise. |
 
 ## 2. How it was checked
 
@@ -156,6 +160,38 @@ told the answers and the specification says which it followed.
   M1's runs are made again with the record on and that record replayed; M3 cites `ReplayLogEntry` at the wrong
   file; M3's clause (e) covers the witnesses' `check_account` calls only; M2's "lines for G and O" against the
   refusal of their menu forms; the theory's "or an observation on file".
+
+## 2c. Milestones from M3 on (2026-12-17 onward)
+
+The owner said: "That's fine. Keep going. No need to consult me. Finish build first, look at what's missing,
+ask good questions, then start again." So the milestones are built in order without stopping for the owner,
+and each specification states the choices it is written under where a choice is the owner's. Each milestone
+runs the same way: the builder writes its specification and stops; a second agent reads it; the builder
+answers each finding and builds; another agent re-runs the tests and reads the build; the builder fixes. The
+branch is pushed as work lands, so the remote can hold a milestone that is built and not yet reviewed; the
+table says which.
+
+| Milestone | State | Where |
+|---|---|---|
+| M3, the record with replay and vary | built; re-run and reviewed by a second agent; fixes made; tests run by the orchestrating session | `src/fable_constructor/`, `tests/fable_constructor/test_m3.py`, `06_m3_record_as_built.md` |
+| M4 | specification written and read (7 points that change the build); build under way | `07_m4_grain_span_and_origin_specification.md` |
+| M5 | specification written and read (9 points that change the build); build waits for M4 | `08_m5_retention_specification.md` |
+
+**M3.** M1's runs were made again with the record on (about 1,900 events: every source, statement, input,
+compile, check and runner cell, each with its writer), and a replay of that record gave the same result for
+all of them; the tables rebuilt from the record equal M1's run of record in every field compared, except one
+mark on four cells, which is the first of two findings against the M2 specification (its textual rule for a
+cell that is no receipt gives another value than M1 stored for the organism-level account in W1 and W5 of
+compile (a); and its rule on loader defaults fires for all twenty of compile (a)'s specs). Adding a world to
+the target and running *vary* added the new cells and changed no earlier event; an event without a writer is
+refused; an edit to an earlier event is refused; the checker's seven Derivation 10 witness calls replay to
+their verdicts. The second agent's re-run agreed, and it found eight points where the build was weaker than
+the specification says, chiefly that replay read its inputs from disk and compared digests where it should
+have re-checked the stored content, and that a check could be filed by any writer. They are fixed, and its own
+scripts now show each change it had made unnoticed being refused, with one exception that the as-built file
+states: dropping the last events and rewriting the head file is not detected, because no record is committed.
+In a clean checkout the folder gives 73 passed and 21 skipped (the skipped ones compare the copied-in files
+with their sources, which are working material outside the repository); it takes about seventeen minutes.
 
 ## 3. What waits for the owner
 

@@ -2,7 +2,7 @@
 title: "Constructor bridge 08: specification of milestone M5, retention by the text's Pres and by the runner relation"
 created: 2026-12-17
 status: draft
-method: "LLM-assisted. Written by the agent that builds M5, before any M5 code, from M5's text in 02_milestones.md (its rules, the table of files to bring in, M5 itself), sections 4.4 and 9 (items 5, 6 and 11) of 01_bridge_theory.md, sections 2 and 6 to 6d of 03_evidence_from_build_sessions.md, spec 03 section 6.2 item 3, section 7.3 and witness W4-04, spec 02 tool 9 and its schema CheckSupportInput, the canonical text's Part VI (Draft lines 413, 419 to 423 and 437), the M1 specification and M1's filed expectations and run of record, the M2 specification, M3's as-built file and src/fable_constructor/, the M4 specification, and the round 4 trial of M5 (.superpowers/bridge/round_4/build/m5/) as a reference. The counts in section 8 were computed by hand and checked with a scratch script that is not kept. Nothing here is approved; it changes nothing in the canonical text, the kernel, the harness tests or the other files of the proposal."
+method: "LLM-assisted. Written by the agent that builds M5, before any M5 code, from M5's text in 02_milestones.md (its rules, the table of files to bring in, M5 itself), sections 4.4, 4.6 and 9 (items 5, 6 and 11) of 01_bridge_theory.md, sections 2 and 6 to 6d of 03_evidence_from_build_sessions.md, spec 03 section 6.2 item 3, section 7.3 and witness W4-04, spec 02 tool 9 and its schema CheckSupportInput, the canonical text's Part VI (Draft lines 413, 419 to 423 and 437), the M1 specification and M1's filed expectations and run of record, the M2 specification, M3's as-built file and src/fable_constructor/, the M4 specification with its as-built section, and the round 4 trial of M5 as a reference. Revised after a second agent's reading, under the orchestrating session's rulings for stage 2 (section 13 answers every finding), before any M5 code ran. The counts in section 8 were computed by hand and checked with scratch scripts that are not kept. Nothing here is approved; it changes nothing in the canonical text, the kernel, the harness tests or the other files of the proposal."
 sources:
   - semantics/spec/06_constructor_bridge/02_milestones.md
   - semantics/spec/06_constructor_bridge/01_bridge_theory.md
@@ -18,18 +18,20 @@ sources:
   - src/fable_constructor/
   - tests/fable_constructor/fixtures/m1/expected_m1.json
   - tests/fable_constructor/fixtures/m3/m3_driver.py
+  - tests/fable_constructor/fixtures/m4/m4_driver.py
 layer: semantics (specification for a proposal; see ADR-0005)
 ---
 
 # Constructor bridge 08: specification of M5
 
 M5 computes retention in two relations and reports them side by side, never merged: the text's
-\(\operatorname{Pres}(F)\) over checker cells of one target, by spec 03's rule, and the constructor's runner
+\(\operatorname{Pres}(F)\) over checker cells of one job set, by spec 03's rule, and the constructor's runner
 relation over runner cells. "M5" is the milestone's text in `02_milestones.md`; "theory" is `01_bridge_theory.md`;
 "evidence" is `03_evidence_from_build_sessions.md`; "M1 spec", "M2 spec", "M3 as built" and "M4 spec" are files 04 to
 07 of this folder; "spec 03" and "spec 02" are `semantics/spec/03_verification_kernel_and_witness_spec.md` and
-`02_cfs_ir_and_driver_protocol_spec.md`. Where M5's text and a later specification differ, the specification
-governs and this file says why. [Marr:A]
+`02_cfs_ir_and_driver_protocol_spec.md`; "the reading" is the second agent's reading of the first draft, answered in
+section 13. Where M5's text and a later specification differ, the specification governs and this file says why.
+[Marr:A]
 
 Nothing M5 computes is evidence about G, O or any theory of selection. Every target, world and variant it reads was
 written by holders of the gene-level answer (milestones, "The first case"), and every world on file is a conjecture
@@ -47,18 +49,19 @@ choice this specification is written under and is marked **(the specification's 
 
 | File | What |
 |---|---|
-| `src/fable_constructor/retention.py` | the case-free part: \(\operatorname{Pres}\) and \(\operatorname{Boundary}\) from `acc` facts in Clingo (section 3), the checker relation from `check` events (section 3), the runner relation from `runner_cell` events (section 5), the side-by-side pairing and the report (sections 6 and 7) |
-| `tests/fable_constructor/fixtures/m5/m5_driver.py` | the case: obtains the records (decision 2), files the families of section 2.2, names the configurations, the runner sources and the subset lists, and calls `retention.py` |
+| `src/fable_constructor/retention.py` | case-free. Two layers: functions over **plain tables** (a checker cell or a runner cell as a small dict; section 3, 5), which compute \(\operatorname{Pres}\), \(\operatorname{Boundary}\), the runner relation, the side-by-side pairing and the report; and a separate step that **reads tables out of a record** (decision 2a) |
+| `tests/fable_constructor/fixtures/m5/m5_driver.py` | the case: obtains the records (decision 2), files the pair families (decision 4), names the configurations, the runner sources, the subset lists and the correspondence of nothing to nothing (section 6), and calls `retention.py` |
 | `tests/fable_constructor/fixtures/m5/hand_tables.json` | the hand-made tables of section 8.5, filed before any run |
-| `tests/fable_constructor/fixtures/m5/expected_m5.json` | every expectation of section 8, with its source, and the subset lists of section 2.4 not already filed by M1, filed and committed before the first run |
+| `tests/fable_constructor/fixtures/m5/stated_marks.json` | the cells marked by a stated identity (decision 19), each with its writer and its source, filed before any run |
+| `tests/fable_constructor/fixtures/m5/expected_m5.json` | every expectation of section 8, with its source, and the X9 subset list, filed and committed before the first run |
 | `tests/fable_constructor/fixtures/brought_in/round_4_m5/` | the three round 4 files M5's row of the bring-in table names (`retention.py` c742ccef83cbf925, `test_m5.py` 6192ddb6fa6d2318, `expected_m5.md` c1d318d56b5343dd), copied unchanged, their sha256 added to `fixtures/MANIFEST.json`; references only, not imported |
 | `tests/fable_constructor/test_m5.py` | the test |
 
 The other rows of the bring-in table that name M5 (X008's four files and the round 4 M1 references) are already
 under `brought_in/x008/` and `brought_in/round_4_m1/`. `retention.py` imports `clingo` and, from the package,
 `record`, `cells.effective` and `derive`; it imports nothing from `fable_harness` and no fixture code. *Why:* the
-brief's division (constructor code in `src/fable_constructor/`, fixture and driver code under `fixtures/m5/`) and M3
-B1 (the package knows no language and no case).
+brief's division of code, M3 B1 (the package knows no language and no case), and ruling 5: the hand-made tables go
+through the same functions as the recorded cells.
 
 ## 2. What M5 computes over
 
@@ -66,91 +69,113 @@ B1 (the package knows no language and no case).
 
 **Decision 2 (where the cells come from).** The checker cells and the part A and part B runner cells are read from
 the record M3's driver writes when it makes M1's runs once more with the record on
-(`fixtures/m3/m3_driver.build_m1_record`; M3 as built, section 3 (a)): its 378 `one_target` checks of M1 (b), its
-20 `compile_down` checks of M1 (a), and its 56 `runner_cell` events. The M4 runner cells are read from the record
-M4's driver writes (M4 spec, section 5.1). The test builds each record once per session in a temporary directory.
-If the environment variable `M5_M1_RECORD` (or `M5_M4_RECORD`) names an existing log, that log is loaded instead
-with `Record.load` (chain and head checked) and its checker provenance compared with the running checker's; a
-difference fails the test and says which. *Why:* M5 asks for \(\operatorname{Pres}\) "for checker cells"; the M2
-specification makes the record the place cells live, and M3 does not keep a record on disk (M3 as built, B12), so
-M5 makes one by M3's own code rather than reading M1's report, which is not a record. Building the M1 record takes
-several minutes; the variable lets a second agent re-use one.
+(`fixtures/m3/m3_driver.build_m1_record`). The M4 runner cells are read from the record M4's driver writes
+(`fixtures/m4/m4_driver.build_record`). The test builds each record once per session in its own temporary directory.
+If the environment variable `M5_M1_RECORD` (or `M5_M4_RECORD`) names an existing log, that log and its head file
+are **copied** into the test's temporary directory and the copy is loaded with `Record.load` (chain and head
+checked); the named log is never written. The running checker's provenance is compared with the copy's cells'; a
+difference fails the test and says which. The report cites, for each record, the head (`seq`, digest) of the log as
+read, before M5 files anything, and the head after M5's filings. *Why:* M5 asks for \(\operatorname{Pres}\) "for
+checker cells"; the record is where cells live, and M3 keeps no record on disk (M3 as built, B12). Ruling 4: filing
+does not write into a log that was loaded.
+
+**Decision 2a (reading tables out of a record).** `retention.checker_cells_of_job_set(rec, job_set_digest,
+family_digest)` takes the checks of one job set (`derive.checks_of_job_set`) that read the named family, runs
+`derive.relation_cells` on them (refusing `no_family` and `mixed_digests`), and returns a plain table: per check,
+`variant` (`derive.member_name` of `derive.account_of`), `job` (`derive.job_of`), `result`, `rerun`, `mode` (the
+compiled spec's `question.cfs_semantics_mode`), `target` and `transport` (the compile's content digests), `checker`
+(the check's checker record), `no_receipt` (`derive.no_receipt`), and `event` (its digest). The six job sets of M1 (b)
+are found as the `one_target` job sets that read the **first** `job_family` input of the log (M1's; a vary files its
+own job family, so M3 (b)'s eight-world job set is not selected); each job set's configuration is read from its
+checks' labels (`run`, `bound`), and a job set whose checks disagree on them is refused (`mixed_labels`).
+`retention.runner_cells_of(rec, filter)` returns runner cells as a plain table: `account`, `world`, `claim`
+(decision 15), `verdict`, `no_receipt`, `origin` under T1 and T2 (`origin.origin`, `null` for a cell with no
+`origin_basis`), and `event`. Worlds' admission and conjecture marks are read by `derive.world_status` from the world
+statements the cells read. *Why:* ruling 3 (a relation is taken over the cells of one job set) and ruling 5.
 
 **Decision 3 (part A is read from the record).** M5's text has part A's runner relation computed "from M1's copy
-of X008's library, outside the record". Since M3, part A's runner cells are in the record, run by that library
-(`runner_cell` events whose runner is M1's `lang1_m1.py`, M3 as built, choice B13). M5 reads them there. *Why:* the
-runner named is the one M5 names; the text's "outside the record" was written before the record held runner cells,
-and reading part A from the record keeps both relations on one footing (derived from events, with the events
-listed).
+of X008's library, outside the record". Since M3, part A's runner cells are in the record, run by that library. M5
+reads them there. *Why:* the runner named is the one M5 names; the text's "outside the record" was written before
+the record held runner cells.
 
 ### 2.2 Families
 
-**Decision 4 (the families, and the choice on theory 9 item 5).** Nine checker families per configuration:
+**Decision 4 (the families, and the choice on theory 9 item 5).** Nine checker families per configuration, named:
 
-- \(\mathcal V_9\) = {G, O_anch, S1a, S1c, S1d, S1e, S1f, far, B9}: the family M3's record files as the `family`
-  input of M1 (b) (M3 as built, B2), which holds G and every transport variant of O;
-- for each of the eight variants O_x of O, \(\mathcal V_{G,x}\) = {G, O_x}.
+- `V9` = [G, O_anch, S1a, S1c, S1d, S1e, S1f, far, B9]: the `family` input M3's driver files for M1 (b), in its
+  filed order, which every one-target check reads;
+- for each O_x of the eight, `G+O_x` = [G, O_x]: **two members**, filed by the M5 driver as an `input` of role
+  `family` listing G's and O_x's `variant` input events, writer `{name: "the M5 driver (milestones, M5, Families)",
+  as: "script"}`.
 
-The eight pair families are filed by the M5 driver as `input` events of role `family`, each listing the same
-`variant` input events as \(\mathcal V_9\), writer `{name: "M5 specification (milestones, M5, Families)", as:
-"script"}`, before the relation is computed. No check reads them: a pair family's relation is computed from the
-cells of \(\mathcal V_9\), restricted to its two members, and the report names the family input it was computed
-for. *Why:* M5: "\(\operatorname{Pres}\) is computed for the family of G and every transport variant of O, and for
-each family of G and one variant of O, so either answer to theory section 9, item 5 can be read off."
-\(\operatorname{Pres}(F)\) tests each member on its own cells, so a member's place in it does not depend on the other
-members; \(\operatorname{Boundary}\) and the separating jobs do, and are reported per family. Restricting cells of one
-job set is exact because each pair family's members were checked on that job set with their own transports.
-**(The specification's own**, item 5: both families are reported and neither is called \(\mathcal V\).)
+No check reads a pair family. Its table is V9's table of the same job set restricted to its two members, after the
+completeness of V9's table is checked (decision 9). The report lists each family with its input event and whether
+it was **fixed before the checks it is computed over** (its `seq` below the first of them): `V9` yes; every pair
+family no, filed after every verdict it is computed from, with those verdicts known (evidence 6c). *Why:* M5:
+"\(\operatorname{Pres}\) is computed for the family of G and every transport variant of O, and for each family of G
+and one variant of O, so either answer to theory section 9, item 5 can be read off". \(\operatorname{Pres}(F)\) tests
+each member on its own cells, so a member's place in it is the same in either family; \(\operatorname{Boundary}\) and
+the separating jobs depend on the family and are reported per family. No claim is made for a pair family that the
+theory's candidate S-5 (a family fixed before the assessment) would need. **(The specification's own**, item 5:
+both kinds of family are reported and neither is called \(\mathcal V\).)
 
-Runner families, each over its own runner subsets (section 2.4):
+Runner sources, each over its own subset list (section 2.4), accounts in the order of their source:
 
 | Source | Accounts | Worlds | Record |
 |---|---|---|---|
-| part A | G, O (`statements.l1`) | F1 = W0 to W6, B1 | M1 record (M3) |
-| part B | Gb, Ob, Cb (`statements_b.l1`) | F1 | M1 record (M3) |
-| M4, two loci | Gm, Gl, Gh (`x009.l3`) | X9 = E0, L0, L001, L01, L05, H0, H001, H01, H05, N | M4 record |
-| M4, span | Gl5, Gl20, Gh5, Gh20 | X9 | M4 record |
-| M4, one locus | Gc, Gcm (`one_locus.l3`) | F1 | M4 record |
+| `part A` | G, O (`statements.l1`) | F1 = W0 to W6, B1 | M1 record (M3) |
+| `part B` | Gb, Ob, Cb (`statements_b.l1`) | F1 | M1 record (M3) |
+| `M4 two loci` | Gm, Gl, Gh, Gr (`x009.l3`) | X9 = E0, L0, L001, L01, L05, H0, H001, H01, H05, N | M4 record |
+| `M4 span` | Gl5, Gh5, Gl20, Gh20 | X9 | M4 record |
+| `M4 one locus` | Gc, Gcm (`one_locus.l3`) | F1 | M4 record |
 
 ### 2.3 Configurations
 
 **Decision 5.** The checker relation is computed for each of M1 (b)'s six configurations (`strengthened_v1`,
-`strengthened_v2` with declared assignment, `strengthened_v2` with no assignment; each with bound setting `pos` and
-`nopos`; M1 spec, decisions 4 and 5): one `one_target` job set each, so one target digest each. *Why:* M5 asks for
-"the checker relation over all families and both modes"; v2 is run two ways in M1, and the bound settings change the
-target's relations and so its digest, which a relation may not mix (M2 spec, S3).
+`strengthened_v2_assigned`, `strengthened_v2_unassigned`, each with `pos` and `nopos`; M1 spec, decisions 4 and 5),
+named `<run>/<bound>`: one `one_target` job set each. The six job sets have four distinct target digests (v1 and v2
+unassigned share one under each bound setting, the mode being in the question) and one transport digest per
+variant; so what keeps a relation to one configuration is its job set, not the digests. The table function refuses
+two cells for one (variant, job) (`duplicate_cell`), a mix of modes (`mixed_modes`), of targets (`mixed_digests`),
+of transports for one variant (`mixed_digests`) or of checkers (`mixed_checkers`). *Why:* M5 asks for "the checker
+relation over all families and both modes"; ruling 3.
 
-Compile (a)'s checks (ten per-world targets, X008's compile) enter no relation. The test asserts that the package
-refuses them as a set (`derive.relation_cells`, code `no_family`, since they read no family; were a family given,
-`mixed_digests`). *Why:* \(\operatorname{Pres}(F)\) takes one transport per variant across the jobs of one target
-(theory 4.4; S-1).
+Compile (a)'s twenty checks (five targets, one per world W1 to W5 shared by both modes and both accounts; ten job sets)
+enter no relation. The test asserts that the record step refuses them as a set (`no_family`: they read no family).
+*Why:* \(\operatorname{Pres}(F)\) takes one transport per variant across the jobs of one target (theory 4.4; S-1).
 
 ### 2.4 Subsets
 
 **Decision 6.** The checker relation is computed for every \(F\) in M1's checker list (`expected_m1.json`,
-`subset_lists.checker_lists`: the 31 non-empty subsets of {W1, ..., W5}, in that order). The runner relation of
-parts A and B is computed for every subset in M1's runner list (`subset_lists.runner_lists`: the 255 non-empty subsets
-of F1). M4's two-locus and span sources are computed over the 1023 non-empty subsets of X9 and its one-locus source
-over M1's runner list; the X9 list is filed in `expected_m5.json` before the first run, ordered by size and then by
-the order of X9 as written in `x009.l3` (`E0 L0 L001 L01 L05 H0 H001 H01 H05 N`), as `itertools.combinations` gives
-them. A subset not on a filed list is computed only under a new list filed later with its own name, never added to
-a filed one. *Why:* the milestones' rule ("the lists of subsets retention is computed over are filed before the
-first run"); M1 filed the checker and runner lists over F1; X9 is not in them.
+`subset_lists.checker_lists`: the 31 non-empty subsets of {W1, ..., W5}, in that order); its jobs \(J\) are those
+five. Parts A and B, and M4's one-locus source, are computed over M1's runner list (`subset_lists.runner_lists`, 255
+subsets of F1). M4's two-locus and span sources are computed over the 1023 non-empty subsets of X9, filed in
+`expected_m5.json` before the first run, ordered by size and then by X9's order as written in `x009.l3`, as
+`itertools.combinations` gives them. A subset not on a filed list is computed only under a new list filed later
+with its own name. *Why:* the milestones' rule ("the lists of subsets retention is computed over are filed before
+the first run"); X9 is not in M1's lists.
 
-The probe jobs Wc and Wt are in M1 (b)'s job set but in no subset of M1's checker list. Their cells are reported per
-variant beside the relation (section 7) and enter no \(\operatorname{Pres}\) row. They have no runner cells (M5).
+The probe jobs Wc and Wt are in M1 (b)'s job set but in no subset of M1's checker list and not in \(J\). Their cells
+are reported per variant beside the relation (`probe_cells`) and enter no \(\operatorname{Pres}\) row and no
+boundary. They have no runner cells (M5).
+
+**Decision 6a (one order for lists).** Every list of variants or accounts is in its family's or source's filed order
+(V9: G, O_anch, S1a, S1c, S1d, S1e, S1f, far, B9; a pair family: G, O_x; runner sources as in 2.2); every list of
+jobs or worlds in its list's order; an unordered pair is keyed `u|v` with \(u\) before \(v\) in that order. *Why:*
+ruling 1.
 
 ## 3. \(\operatorname{Pres}(F)\) from checker cells
 
 ### 3.1 The rule
 
-**Decision 7 (spec 03's rule, in Clingo).** For a family \(\mathcal V\) and a set of jobs \(J\) of one target,
-`retention.py` grounds, in one `clingo.Control` per table (clingo 5.8.3, the version every cell records):
+**Decision 7 (spec 03's rule, in Clingo).** For a family and the jobs \(J\) (decision 6), `retention.py` grounds, in
+one `clingo.Control` per table (clingo 5.8.3, the version every cell records):
 
 ```
 variant(V).            % for each member of the family, as a quoted string
 job(P).                % for each job of J, as a quoted string
 acc(V,P).              % for each verified cell (decision 8)
+#defined acc/2.
 #external in_f(P) : job(P).
 fail_f(V) :- variant(V), in_f(P), not acc(V,P).
 pres_f(V) :- variant(V), not fail_f(V).
@@ -160,91 +185,90 @@ boundary(U,V,P) :- boundary(V,U,P).
 #show boundary/3.
 ```
 
-and, for each \(F\) of the list, assigns `in_f(P)` true exactly for \(P \in F\) and solves (multi-shot, as spec 03
-§6.2 item 1 toggles externals). The program has one answer set; \(\operatorname{Pres}(F)\) is the set of `pres_f`
-atoms, written as the sorted list of variant names (`pres_F`, the key tool 9's details use). The same values are
-also computed in plain Python (a variant is in \(\operatorname{Pres}(F)\) iff it has an `acc` fact for every job of
-\(F\)); a difference between the two raises an error and is not reported as a result. A solve is given spec 03 §7.3's
-`clingo_solve_timeout_ms`, 5000 ms; a solve that does not finish is recorded as `timeout` for that \(F\), with no
-\(\operatorname{Pres}\) value, never as an empty set. *Why:* M5: "by spec 03's rule"; the rule is stated in Clingo
-(§6.2 item 3) and is closed-world: `not acc(V,P)` makes a variant with no verified verdict on a job fail it. The
-Python twin guards the encoding; the timeout follows §7.3's rule that a timeout "MUST NEVER be coerced". Spec 03's
-`in_fp` is the same external read for a second set \(F'\); since every \(F\) of the list is computed, the pair \((F,
-F')\) is read off two rows (decision 11).
+and, for each \(F\) of the list, assigns `in_f(P)` true exactly for \(P \in F\) and solves. Spec 03 §6.2 item 3
+grounds `in_f(p).` and `in_fp(p).` as facts; the external is this file's encoding of the same set, toggled per \(F\)
+as item 1 toggles `in_w`, so that the 31 sets are solved on one grounding; `in_fp` is not needed, since every \(F\) of
+the list is computed and a pair \((F, F')\) is read off two rows (decision 11). The program has one answer set;
+\(\operatorname{Pres}(F)\) is the set of `pres_f` atoms, written as a list in the family's order (`pres_F`). The same
+values are also computed in plain Python (a variant is in \(\operatorname{Pres}(F)\) iff it has an `acc` fact for
+every job of \(F\)); a difference raises and is not reported as a result. A solve is given spec 03 §7.3's
+`clingo_solve_timeout_ms`, 5000 ms; one that does not finish is recorded as `timeout` for that \(F\), with no value,
+never as an empty set. *Why:* M5: "by spec 03's rule", which is stated in Clingo and is closed-world (`not acc(V,P)`
+makes a variant with no verified verdict on a job fail it). `#defined acc/2.` keeps Clingo from warning when a table
+has no verified cell (every v2-unassigned table).
 
 **Decision 8 (what counts as a verified cell).** A cell's verdict is its *effective* result (M2 spec, S2;
-`cells.effective`): the first result, or the re-run's where the first timed out. `acc(V,P)` is filed iff the
-effective status is `certified`. Every other effective status keeps `acc(V,P)` out and so, by the rule, puts \(V\) out
-of every \(\operatorname{Pres}(F)\) with \(P \in F\): `refuted` (a decided failure); `unsettled` (the checker's
-status for a missing input); `timeout` (the first call and its re-run both timed out); `error` (an exception M3's
-`_timed` recorded). A status outside these five raises. The world's admission does not enter `acc`: every world on
-file is unadmitted (M2 spec, 12), and the report says so for every row (section 7). *Why:* spec 03's `acc` facts are
-"verified" verdicts, and the checker's certification is the only verification M1's cells carry; reading through the
-re-run is M1's and M2's rule (M1 spec, decision 16; M2 spec, S2), and it turns no timeout into a verdict: a cell
-read through its re-run carries the re-run's own verdict. Making admission a condition of `acc` would empty every
-row on file and say nothing the admission column does not.
+`cells.effective`): the first result, or the re-run's where the first timed out and a re-run exists. `acc(V,P)` is
+filed iff the effective status is `certified`. Every other effective status keeps `acc(V,P)` out: `refuted` (a
+decided failure); `unsettled` (the checker's status for a missing input); `timeout` (the first call and its re-run
+both timed out); `error` (an exception M3's `_timed` recorded). Any other status raises, among them
+`conditional_certified`, which `VerdictEnvelope.status` allows and `check_account` does not return (spec 02: only
+(G), (P), (EK) and (R) passes give it); the raise is a stated choice. The world's admission does not enter `acc`:
+every world on file is unadmitted (M2 spec, 12), and the report says so for every row. *Why:* spec 03's `acc` facts
+are "verified" verdicts, and certification is the only verification M1's cells carry; reading through the re-run is
+M1's and M2's rule. Making admission a condition of `acc` would empty every row on file.
 
 ### 3.2 What the rule puts out, reported apart
 
-**Decision 9 (variants put out by an undecided cell).** For each \(F\), beside \(\operatorname{Pres}(F)\), the
-report lists, for each variant not in it:
+**Decision 9 (variants put out by an undecided cell; re-reads; missing cells).** For each \(F\), beside
+\(\operatorname{Pres}(F)\), the row lists, among the variants not in it:
 
 - `out_refuted`: \(V\) has an effective `refuted` cell on some job of \(F\);
-- `out_unsettled`: \(V\) has no `refuted` cell on \(F\) and has an `unsettled` cell on some job of \(F\);
-- `out_timeout`: \(V\) has no `refuted` cell on \(F\) and has a `timeout` cell on some job of \(F\);
-- `out_error`: \(V\) has no `refuted` cell on \(F\) and has an `error` cell on some job of \(F\).
+- `out_unsettled`: \(V\) has no `refuted` cell on \(F\) and an `unsettled` cell on some job of \(F\);
+- `out_timeout`: \(V\) has no `refuted` cell on \(F\) and a `timeout` cell on some job of \(F\);
+- `out_error`: \(V\) has no `refuted` cell on \(F\) and an `error` cell on some job of \(F\).
 
-A variant can be in more than one of the last three (an unsettled and a timed-out cell on two jobs). Beside them:
-`read_through_rerun`, the cells of \(F\) whose effective result is a re-run's, and `missing`, a (variant, job) of
-\(F\) with no cell, which makes the relation refuse the table (`derive.completeness`), since closed-world reading would
-otherwise turn an absent check into a failure. *Why:* M5: "with, beside it, the variants an unsettled cell put out
-and, separately, those a timed-out cell put out". A refuted cell decides the variant's exclusion whatever the
-others are, so only variants with no decided failure on \(F\) are put out by an undecided cell. With these lists a
-reader can recompute \(\operatorname{Pres}\) under either answer to theory 9 item 6: under the joint rule of Draft
-line 413 (a verdict is settled where every way of supplying the missing input gives it), a variant in
-`out_unsettled` alone is neither in nor out but unsettled.
+A variant can be in more than one of the last three. `read_through_rerun` lists, as `variant/job`, the cells of
+\(F\) whose **first call timed out and whose re-run returned something other than a timeout**; a re-run that also
+timed out is not a verdict read through a re-run. A (variant, job) of the family and \(J\) with no cell is not a row
+field: the table is refused (`missing_cell`), since the closed-world rule would otherwise turn an absent check into a
+failure; for a pair family the check is made on V9's table before restricting. What the lists give: which exclusions
+rest on an undecided cell alone. They do not give \(\operatorname{Pres}\) under the joint rule of Draft line 413
+(missing inputs supplied "one way for all the candidates at once"): a variant in `out_unsettled` may be out under
+every way, and two variants' undecided cells may hang on one input. *Why:* M5: "with, beside it, the variants an
+unsettled cell put out and, separately, those a timed-out cell put out"; ruling 2.
 
-**Decision 10 (the choices on theory 9 item 6). (The specification's own.)** (a) Unsettled cells: spec 03's rule
-is kept, and the variants it puts out are listed apart (decision 9). (b) Timed-out cells: kept out of `acc`, as
-spec 03 §6.2's closed-world rule does, listed apart, never written as refuted and never as a verdict on the
-candidate; a cell is never re-run beyond M1's one re-run. (c) Place: \(\operatorname{Pres}\) is built on the
-constructor's side, in `src/fable_constructor/retention.py`; the kernel's pending item (W4-04, "pending Milestone
-M3 clingo_support.py" in the harness's own milestones) is not built and `src/fable_harness/` is not touched. *Why:*
-M5's text follows spec 03 and asks for the lists; the brief keeps `src/fable_harness/` read-only.
+**Decision 10 (the choices on theory 9 item 6). (The specification's own.)** (a) Unsettled cells: spec 03's rule is
+kept, the variants it puts out listed apart (decision 9). (b) Timed-out cells: `pres_F` follows spec 03 and so
+**does** exclude a variant with a timed-out cell; that exclusion is the coercion item 6 (b) names (spec 03 §6.2
+against §7.3's "MUST NEVER be coerced"). The cell itself is never written as refuted, and `out_timeout` keeps the
+exclusion visible as resting on a timeout. No call is re-run beyond M1's one re-run. (c) Place: \(\operatorname{Pres}\)
+is built on the constructor's side, in `src/fable_constructor/retention.py`; the kernel's pending item (W4-04, "pending
+Milestone M3 clingo_support.py" in the harness's coverage manifest) is not built and `src/fable_harness/` is not
+touched. *Why:* M5's text follows spec 03 and asks for the lists; the brief keeps `src/fable_harness/` read-only.
 
 **Decision 11 (inclusion).** For every pair \(F \subsetneq F'\) of the checker list (180 pairs over the 31 subsets
 of five jobs), the report states whether \(\operatorname{Pres}(F') \subseteq \operatorname{Pres}(F)\) and lists any
-pair where it fails. *Why:* spec 03 §6.2 item 3: "Verify monotonic inclusion"; the text (Draft line 437): "More
-reach constrains variation; the containment need not be strict". Under the closed-world rule it cannot fail; the
-check guards the code, not the rule.
+pair where it fails. *Why:* spec 03 §6.2 item 3, "Verify monotonic inclusion"; Draft line 437. Under the
+closed-world rule it cannot fail; the check guards the code.
 
 ### 3.3 The harness's interface
 
 **Decision 12 (tool 9 and `CheckSupportInput` are not used).** M5 neither builds nor calls `check_support`, and
-writes no `CheckSupportInput`. The report's key names follow tool 9's details where they mean the same (`pres_F`,
-`boundary_pairs`), so a later `check_support` can be compared with it. *Why:* `CheckSupportInput` is a schema
-(`ir/mcp_schemas.py`) with no function behind it; it takes one `account_handle` and variants as `cand_sha256`
-handles of the MCP session's registry, which the constructor's record does not use (M2 spec, S1); its other fields
-(receipts, standings, K3 rules) are support and open-world receipts, which M5 leaves out (M5, "Left out"); and
-building tool 9 is the harness's M3, in `src/fable_harness/`.
+writes no `CheckSupportInput`. *Why:* `CheckSupportInput` is a schema (`ir/mcp_schemas.py`) with no function behind
+it; it takes one `account_handle` and variants as `cand_sha256` handles of the MCP session's registry, which the
+constructor's record does not use (M2 spec, S1); its other fields are support and open-world receipts, which M5
+leaves out; and building tool 9 is the harness's M3. **Mapping, for a later comparison:** tool 9's details give one
+`pres_F` and one `pres_F_prime` for one \(F\) and one \(F'\), and one flat `boundary_pairs`. Here `pres_F` is per row;
+tool 9's `pres_F` and `pres_F_prime` are this report's rows for \(F\) and \(F'\). Tool 9's flat `boundary_pairs`, if
+computed by spec 03's job-free rule over the jobs \(J\), is the union over \(P \in J\) of this report's
+`boundary_pairs[P]`, which the report also gives (`boundary_pairs_union`).
 
 ## 4. \(\operatorname{Boundary}\) and the separating jobs
 
-**Decision 13 (\(\operatorname{Boundary}\) is per job).** `boundary_pairs[P]` is the set of ordered pairs \((U,V)\)
-of the family with `boundary(U,V,P)`: exactly one of \(U\), \(V\) has `acc` on \(P\). *Why:* (D) defines
-\(\operatorname{Boundary}_{E,p}\) for one question \(p\). Spec 03's rule as written (`boundary(U, V) :- variant(U),
-variant(V), acc(U, P), not acc(V, P).`) has no job in its head, so over several jobs it collects pairs that differ on
-any job; W4-04's expected "`boundary_p1`: 8 differing pairs" comes out only when the rule is read for \(p_1\) alone
-(over W4-04's facts the literal rule gives 10 ordered pairs, adding \((v_0,v_1)\) and its reverse from `acc(v0,p2)`).
-The job index is that reading made explicit.
+**Decision 13 (\(\operatorname{Boundary}\) is per job).** `boundary_pairs[P]` is the list of ordered pairs \((U,V)\)
+of the family with `boundary(U,V,P)`: exactly one of \(U\), \(V\) has `acc` on \(P\). `boundary_pairs_union` is
+their union over \(J\) (decision 12). *Why:* (D) defines \(\operatorname{Boundary}_{E,p}\) for one question \(p\).
+Spec 03's rule as written (`boundary(U, V) :- variant(U), variant(V), acc(U, P), not acc(V, P).`) has no job in its
+head, so over several jobs it collects pairs that differ on any job; W4-04's expected "`boundary_p1`: 8 differing
+pairs" comes out only when the rule is read for \(p_1\) alone (over W4-04's facts the literal rule gives 10).
 
 **Decision 14 (separating jobs, within the checker relation).** For each unordered pair of a family's members, the
-jobs of the checker list's union (W1 to W5) at which one cell is effectively `certified` and the other `refuted`.
-Pairs in `boundary_pairs[P]` that are not separating at \(P\) (one side undecided) are listed apart as
-`boundary_undecided[P]`. *Why:* M5: "within each relation, the worlds separating each pair of variants"; under the
-closed-world rule a certified and an unsettled cell are in \(\operatorname{Boundary}\) though nothing tells them
-apart, which the owner's condition ("tell two accounts apart") would not count. The probe jobs are reported with the
-probe cells, not here (decision 6).
+jobs of \(J\) at which one cell is effectively `certified` and the other `refuted`. Pairs in `boundary_pairs[P]` that
+are not separating at \(P\) (one side undecided) are listed apart as `boundary_undecided[P]`. A pair where neither
+side has `acc` and one is undecided (H1: d|g at p1) is in neither list; under the joint rule of Draft line 413 it
+could be unsettled in \(\operatorname{Boundary}\), which this report does not compute. *Why:* M5: "within each
+relation, the worlds separating each pair of variants"; a missing verdict tells nothing apart.
 
 ## 5. The runner relation
 
@@ -254,156 +278,171 @@ The theory: "A variant survives a stated set of worlds when its claims hold by t
 constructor's own relation, reported beside \(\operatorname{Pres}\), never merged with it" (theory 4.4). [Marr:A]
 
 **Decision 15 (a runner cell's claim and verdict).** Every `runner_cell` of the account in the source enters
-("Every claim of an account enters", M5). A cell's claim is its payload's `claim` (the claim's line) where present,
-else `claim <args.claim_index>`; its verdict is one of `holds`, `fails`, `not applicable`, `read`; any other value
-raises. A verdict that is neither `holds` nor `fails` is *no verdict*. *Why:* M3's part B cells carry no `claim`
-field (one claim per account); `read` is X008's verdict for `knowledge-of` (`lang1_m1.py`), and M4's cells use the
-same four values (M4 spec, 2.6).
+("Every claim of an account enters", M5). A cell's claim is its payload's `claim` (the line, in M3's part A; the
+parsed claim, in M4's cells, written as canonical JSON) where present, else `claim <args.claim_index>` (M3's part B);
+its verdict is one of `holds`, `fails`, `not applicable`, `read`; any other value raises. A verdict that is neither
+`holds` nor `fails` is *no verdict*.
 
 **Decision 16 (a variant's state in one world, under each reading of theory 9 item 11).**
 
-- **(i)** A world is *not comparable* for a variant if any of its claims there has no verdict; otherwise the
-  variant *holds* there if every claim holds, and *fails* if any fails.
+- **(i)** A world is *not comparable* for a variant if any of its claims there has no verdict, even where another
+  claim fails there; otherwise the variant *holds* there if every claim holds, and *fails* if any fails.
 - **(ii)** The claims with no verdict there drop out. If no claim is left, the world is not comparable for the
   variant; otherwise it holds if every claim left holds, and fails if any fails.
 
 Both are computed and reported for every source, with neither called the relation. **(The specification's own**,
-item 11.) *Why:* M5: "A claim that does not apply, or whose verdict is neither holds nor fails, is handled under each
-reading of theory section 9, item 11, and both are reported." The theory's (i) names only a claim that does not
-apply; this file extends it to a `read` verdict on the reading's own reason (a variant is compared in a world only
-on all its claims). On the records this changes no result: G's `knowledge-of` claim is `read` only in W0 to W6, where
-its `fades-without-copying` claim does not apply (round 4, `g_all_claims_output.txt`; `expected_m1.json`,
-`runner_A`). Under (ii), a world where only no-verdict claims remain is not comparable rather than kept, since
-nothing held there.
+item 11.) The theory's (i) names only a claim that does not apply; this file extends it to `read` on the reading's
+own reason (a variant is compared in a world only on all its claims). On the records this changes no result: G's
+`knowledge-of` claim is `read` only in W0 to W6, where its `fades-without-copying` claim does not apply.
 
-**Decision 17 (a variant on a set of worlds).** For a subset \(S\) of a filed list:
+**Decision 17 (a variant on a set of worlds: two orders, both reported). (The specification's own**, item 11.) For a
+subset \(S\) and a reading, each variant's state in each world of \(S\) is one of holds, fails, not comparable. The
+theory's sentence gives two values (survives, or not: a non-comparable world fails "hold in each" as much as a failing
+world does); which of *out* and *not comparable* a set with both takes is not fixed by the theory, whose item 11
+speaks of a world, not a set. Both orders are computed and reported, each asserted against a table filed first, and
+neither is called the answer:
 
-- **kept** if every world of \(S\) is comparable for the variant and it holds in each;
-- **out** if it fails in some world of \(S\);
-- **not comparable** otherwise (no failure, and some world of \(S\) not comparable).
+- **`failure_first`**: kept if every world of \(S\) holds; out if some world fails; not comparable otherwise;
+- **`nc_first`** (the round 4 trial's order): kept if every world holds; not comparable if some world is not
+  comparable; out otherwise.
 
-Each row also lists, per variant, the worlds of \(S\) that were not comparable (`nc_worlds`). *Why:* the theory's
-definition: a variant survives when its claims hold in each world; a failure in one world makes that false whatever
-the other worlds are, so a failure is decisive, and only where no world fails does a non-comparable world leave the
-question open. The round 4 trial took the other order (any non-comparable world makes the subset not comparable);
-on part B the two differ (for Ob, 120 of the 255 subsets are out under round 4's order and 240 here, since the 120
-subsets holding B1 and a failing world are out here; section 8.2). `nc_worlds` lets the round 4 order be read off
-every row. This file holds that the theory's sentence fixes the order; a second reader should check that it does.
+Every row lists, for every variant (kept, out or not comparable), the worlds of \(S\) that were not comparable
+(`nc_worlds`) and those that failed (`failed_worlds`). A reason for `failure_first`, on file but not deciding: the
+owner's condition that a verdict count only "if it can be used to criticize"; a failure in one world is a criticism
+whatever another world says, and a world with no verdict is none. Within a world, reading (i) puts no-verdict before
+failure (decision 16); `failure_first` puts them the other way across worlds, so it is not reading (i)'s own rule.
+The orders differ on part B: Ob 7/240/8 under `failure_first` and 7/120/128 under `nc_first`; Cb 3/248/4 and
+3/124/128 (kept/out/not comparable); Gb, part A and the M4 sources are the same under both. *Why:* ruling 6; the
+milestones' rule that where a reading the text does not fix changes a result, each is reported and no answer
+asserted.
 
 **Decision 18 (separating worlds, within the runner relation).** For each unordered pair of a source's accounts and
-each reading, the worlds of the source at which both are comparable and one holds while the other fails. *Why:* M5;
-as for the checker (decision 14), a world where one side has no verdict separates nothing.
+each reading, the worlds of the source at which both are comparable and one holds while the other fails. The order
+of decision 17 does not enter.
 
-**Decision 19 (no receipt, beside each relation).** Each \(\operatorname{Pres}\) row lists
-`pres_on_no_receipt_cells_only`: members of \(\operatorname{Pres}(F)\) every cell of which on \(F\) has the derived
-`no_receipt` (`derive.no_receipt`, M2 spec, decision 14). Each runner row lists `kept_on_no_receipt_cells_only`:
-kept variants every cell of which that entered under the reading, in every world of \(S\), has `no_receipt`. Neither
-changes the relation. *Why:* theory 4.6: a cell whose target was written from the candidate's own update, or a runner
-claim read off how the runner computes the world, "is no receipt for that candidate"; the owner's condition that a
-verdict tell accounts apart only "if it adds detail currently missing" (M2 spec, 3.8) is what a reader needs this
-for. M4's `origin` marks are not added: M4 computes them only for its own cells, and M4 spec decision 10 leaves
-their bearing on `no_receipt` open.
+**Decision 19 (marked cells, beside each relation).** A cell is *marked* when the theory's description of a
+no-receipt cell covers it (theory 4.6: a cell "whose target was written from the candidate's own update, or a runner
+claim read off how the runner computes the world"), by any of:
+
+- `no_receipt`: the derived mark (M2 spec, decision 14; M4 spec 4.3), textual;
+- `run_state`, `transmitted_unit`: M4's origin marks (M4 spec 4.1), under each reading T1 and T2 of "the unit the
+  runner transmits", for runner cells that carry an `origin_basis`;
+- `stated`: an identity stated in `stated_marks.json`, with its writer and source, for cells the textual rules miss.
+  It holds two entries, from the reading's list: Gb's cells in W0 to W6 (its quantity `copies(R)` is the copying
+  step written out, X008 result 2), and every O variant's checker cell on jobs W1 and W5 in every configuration (on
+  both pairs of those jobs' contracts the passing share is 1/2, where O's update, without the `t` port, is the
+  target's; evidence 6c).
+
+Each \(\operatorname{Pres}\) row lists `pres_on_marked_cells_only`: members of \(\operatorname{Pres}(F)\) every cell
+of which on \(F\) is marked. Each runner row lists `kept_on_marked_cells_only` under T1 and under T2: kept variants
+every cell of which that entered under the reading, in every world of \(S\), is marked. Each cell in the report
+carries its marks. Neither column changes a relation. The column does not say that an unmarked pass adds detail: M4's
+as-built section shows passes with no mark that the world's lines fix (Gl in E0 and N, Gh in E0; M4 spec 4.1), and
+the stated entries are only those the reading found. *Why:* ruling 7; the owner's condition that a verdict tell
+accounts apart only "if it adds detail currently missing".
 
 ## 6. Which runner subset a checker job is compared with
 
 **Decision 20.** A checker row \(F \subseteq\) {W1, ..., W5} is set beside the runner rows of parts A and B for
-\(F \cup \{\mathrm{W0}\}\), under each reading. *Why:* every checker job is a question with contract {identity, that
-world's edit}; the identity pair reads W0's state (M1 spec, decision 6), so a certificate on job W is a verdict at
-W0's state and at W's (M5: "since every checker job holds the identity pair at W0"). The runner's counterpart is the
-set of worlds whose states the jobs' contracts contrast. \(F\) alone would leave out a world every checker job reads;
-\(F\cup\{\mathrm{W0}\}\) is in M1's runner list for each of the 31. The M4 sources are set beside no checker row
-(M4 compiles nothing to the checker; M4 spec, decision 12).
+\(F \cup \{\mathrm{W0}\}\), under each reading and each order. *Why:* every checker job is a question with contract
+{identity, that world's edit}; the identity pair holds the parameters at W0's values with the frequency free (M1 spec,
+decision 6), and the edit pair at W's. So a checker job reads W0's parameters and W's; the runner's counterpart is the
+set of worlds whose parameters the jobs' contracts read. It is placement only: a verdict at the identity pair is not a
+verdict at W0's state (evidence 6d: at W0's state every variant's `F1` is true, while seven variants are refuted at
+the identity pair with a witness at no world's state), so a checker refutation set beside the runner's W0 is not a
+failure at W0. \(F \cup \{\mathrm{W0}\}\) is in M1's runner list for each of the 31. The M4 sources are set beside no
+checker row (M4 compiles nothing to the checker).
 
 The pairing places rows; it compares no verdicts. A checker variant and a runner account are each shown under their
-own name (G and O_anch on the checker side, G and O on the runner side), and nothing in the report identifies one
-with the other.
+own name on their own side (G, O_anch, ... on the checker side; G, O, Gb, Ob, Cb on the runner side), and nothing in
+the report identifies one with the other, the two G's included.
 
 ## 7. The report
 
-**Decision 21 (form).** `retention.report(...)` returns a JSON object, derived from the records as of their last
-`seq` and filed in neither (a relation is a derived status, M2 spec, 3.5; no event kind holds one):
+**Decision 21 (form).** `retention.report(...)` returns a JSON object, derived from the records and filed in neither:
 
 ```
-{"derived_from": {"m1_record": {"head": ..., "seq": ...}, "m4_record": {...}},
+{"derived_from": {"m1_record": {"as_read": {"seq", "digest"}, "after_m5": {"seq", "digest"}, "copied_from": path|null},
+                  "m4_record": {...}},
  "clingo": {"version": "5.8.3", "program_sha256": ...},
- "checker": {<configuration>: {<family>: {
-     "family_input": <event digest>, "target_content_digest": ..., "checker": {commit, tree_clean, versions},
-     "members": [...], "jobs": ["W1",...,"W5"],
-     "cells": {<variant>: {<job>: {"event", "status", "effective_status", "read_through_rerun", "no_receipt"}}},
-     "rows": [{"F": [...], "pres_F": [...], "out_refuted": [...], "out_unsettled": [...], "out_timeout": [...],
-               "out_error": [...], "read_through_rerun": [...], "pres_on_no_receipt_cells_only": [...],
-               "solve": "ok" | "timeout", "worlds": {"unadmitted": [...], "conjecture": [...]}}],
-     "inclusion": {"pairs": 180, "holds": true, "violations": []},
-     "boundary_pairs": {<job>: [[u, v], ...]}, "boundary_undecided": {<job>: [[u, v], ...]},
-     "separating": {"<u>|<v>": [jobs]},
-     "probe_cells": {<variant>: {"Wc": <effective status>, "Wt": <effective status>}}}}},
+ "families": {<family>: {"input": <event digest>, "seq": n, "members": [...], "fixed_before_checks": bool}},
+ "checker": {<configuration>: {"job_set": <digest>, "target_content_digest": ..., "checker": {...}, "mode": ...,
+     "families": {<family>: {
+       "members": [...], "jobs": ["W1",...,"W5"],
+       "cells": {<variant>: {<job>: {"event", "status", "effective_status", "read_through_rerun", "marks"}}},
+       "rows": [{"F": [...], "pres_F": [...], "out_refuted": [...], "out_unsettled": [...], "out_timeout": [...],
+                 "out_error": [...], "read_through_rerun": [...], "pres_on_marked_cells_only": [...],
+                 "solve": "ok" | "timeout", "worlds": {"unadmitted": [...], "conjecture": [...]}}],
+       "inclusion": {"pairs": 180, "holds": true, "violations": []},
+       "boundary_pairs": {<job>: [[u, v], ...]}, "boundary_pairs_union": [[u, v], ...],
+       "boundary_undecided": {<job>: [[u, v], ...]}, "separating": {"<u>|<v>": [jobs]},
+       "probe_cells": {<variant>: {"Wc": <effective status>, "Wt": <effective status>}}}}}},
  "runner": {<source>: {"accounts": [...], "worlds": [...], "list": <name of the filed list>,
-     "cells": {<account>: {<world>: {<claim>: {"event", "verdict", "no_receipt"}}}},
-     "readings": {"i": {"per_world": {<account>: {<world>: "holds" | "fails" | "not comparable"}},
-                        "rows": [{"S": [...], "kept": [...], "out": [...], "not_comparable": [...],
-                                  "nc_worlds": {<account>: [...]}, "kept_on_no_receipt_cells_only": [...],
-                                  "worlds": {"unadmitted": [...], "conjecture": [...]}}],
-                        "separating": {"<u>|<v>": [worlds]}},
-                  "ii": {...}}}},
+     "cells": {<account>: {<world>: {<claim>: {"event", "verdict", "marks": {"T1": [...], "T2": [...]}}}}},
+     "readings": {"i" | "ii": {"per_world": {<account>: {<world>: "holds" | "fails" | "not comparable"}},
+        "separating": {"<u>|<v>": [worlds]},
+        "orders": {"failure_first" | "nc_first": {"rows": [{"S": [...], "kept": [...], "out": [...],
+            "not_comparable": [...], "nc_worlds": {<account>: [...]}, "failed_worlds": {<account>: [...]},
+            "kept_on_marked_cells_only": {"T1": [...], "T2": [...]},
+            "worlds": {"unadmitted": [...], "conjecture": [...]}}]}}}}}},
  "side_by_side": [{"configuration", "family", "F", "checker_row": <index>,
-                   "runner": {"part A": {"S": F + W0, "i": <index>, "ii": <index>}, "part B": {...}}}],
+                   "runner": {"part A": {"S": [...], "row": <index>}, "part B": {...}}}],
  "refused": [{"what": "compile (a)", "code": "no_family"}]}
 ```
 
-`retention.render(report, configuration, family)` writes one line per \(F\): the checker cell of the row on the left,
-the runner rows of parts A and B under (i) and (ii) on the right, each variant under its own name, a variant with no
-cells on one side shown as "no cells" there. *Why:* M5: "The two relations are reported side by side, never merged,
-each variant under its own name". Rows hold indices into the two relations, so no field is computed from both.
+Family names are `V9` and `G+O_x`; source names as in 2.2; configuration names `<run>/<bound>`.
+`retention.render(report, configuration, family)` writes one line per \(F\) (31 lines): the checker row on the left
+(each checker variant by name, in or out with its list), one separator ` || `, and on the right the runner rows of
+parts A and B at \(F\cup\{\mathrm{W0}\}\) under (i) and (ii) and each order (each runner account by name). *Why:* M5:
+"The two relations are reported side by side, never merged, each variant under its own name". `side_by_side`
+entries hold indices into the two relations and no verdict, so no field is computed from both.
 
-**Decision 22 (what the report refuses).** It refuses (raising `RecordError`) a set of checker cells that mixes
-target or transport digests or has no family (`derive.relation_cells`), a family with a missing (variant, job) cell
-(decision 9), and a set whose cells name more than one checker (commit, tree, versions; code `mixed_checkers`, new in
-`retention.py`). *Why:* M2 spec, S3; the milestones' rule that every checker cell names its checker.
+**Decision 22 (what is refused).** `RecordError` with the code: `no_family`, `mixed_digests` (`derive.relation_cells`,
+in the record step); `mixed_labels` (decision 2a); `duplicate_cell`, `missing_cell`, `mixed_modes`, `mixed_digests`,
+`mixed_checkers`, `status` (an unknown status or verdict), `not_in_table` (a cell whose variant or job is not the
+family's or \(J\)'s; probe jobs are given apart) in the table functions. *Why:* M2 spec, S3; ruling 3; the
+milestones' rule that every checker cell names its checker.
 
 ## 8. Expected results ("Done when")
 
 All go into `expected_m5.json` before the first run, each with its source. "Hand" means computed in this file.
-Lists of variants are sorted by the order of the family as filed; jobs and worlds by their list's order.
+Lists are in the order of decision 6a. Counts are kept/out/not comparable where three are given.
 
 ### 8.1 The checker relation (M5: "over all families and both modes")
 
 Source: `expected_m1.json`, `b.with_assignment_or_v1` (G certified in W1 to W5 and the probes; O_anch certified in
 W1, W5, Wc, refuted at its own edit in W2, W3, W4, Wt; the other seven refuted at the identity pair everywhere) and
-`b.unassigned` (every cell refuted, `NonCircular` false, NC-1); evidence 6c (\(\operatorname{Pres} =
-\{G, O_{\text{anch}}\}\) on the subsets of {W1, W5} and \(\{G\}\) on the 28 others); the rest by hand from these.
+`b.unassigned` (every cell refuted); evidence 6c; the rest by hand.
 
-| Configuration | Family | \(\operatorname{Pres}(F)\), \(F \subseteq\) {W1, W5} (3 rows) | \(\operatorname{Pres}(F)\), the 28 other rows |
+| Configuration | Family | `pres_F`, \(F \subseteq\) {W1, W5} (3 rows) | `pres_F`, the 28 other rows |
 |---|---|---|---|
-| v1 and v2 assigned, pos and nopos | \(\mathcal V_9\) | [G, O_anch] | [G] |
-| same | {G, O_anch} | [G, O_anch] | [G] |
-| same | {G, O_x}, x ≠ anch (7 families) | [G] | [G] |
+| v1 and v2 assigned, pos and nopos | V9 | [G, O_anch] | [G] |
+| same | G+O_anch | [G, O_anch] | [G] |
+| same | G+O_x, x ≠ anch (7 families) | [G] | [G] |
 | v2 unassigned, pos and nopos | every family | [] | [] |
 
-In every row of every configuration and family: `out_unsettled`, `out_timeout`, `out_error`, `read_through_rerun`
-and `missing` empty (no cell of M1's run of record or M3's re-run timed out or was unsettled; a timeout in this run
-whose re-run gives the expected cell does not fail, M1 spec, decision 16); `out_refuted` is the family's other
-members; `pres_on_no_receipt_cells_only` is [G] wherever G is in \(\operatorname{Pres}(F)\) (G's cells have
-`no_receipt` true and every O variant's false, M3 as built, section 3 (a)); every world of \(F\) and W0 is listed
-unadmitted and a conjecture; `solve` is `ok`; inclusion holds on all 180 pairs.
-
-Boundary and separating jobs, by hand from the same cells:
+In every row: `out_refuted` is the family's other members, in order; `out_unsettled`, `out_timeout`, `out_error`
+and `read_through_rerun` empty (no cell of M1's run of record or M3's re-run timed out or was unsettled; a timeout
+here whose re-run gives the expected cell does not fail, M1 spec, decision 16); `pres_on_marked_cells_only` equals
+`pres_F` (G's cells carry `no_receipt`; O_anch is in `pres_F` only on subsets of {W1, W5}, where its cells carry the
+stated mark); every world of \(F\) and W0 unadmitted and a conjecture; `solve` `ok`; inclusion holds on 180 pairs; no
+table is refused.
 
 | Configuration | Family | `boundary_pairs`, ordered pairs per job | Separating jobs |
 |---|---|---|---|
-| v1, v2 assigned | \(\mathcal V_9\) | W1, W5: 28 (2 certified × 7 refuted × 2); W2, W3, W4: 16 (1 × 8 × 2) | G\|O_anch: W2, W3, W4; G\|each other: W1 to W5; O_anch\|each other: W1, W5; between two of the other seven: none |
-| same | {G, O_anch} | W1, W5: 0; W2, W3, W4: 2 | W2, W3, W4 |
-| same | {G, O_x}, x ≠ anch | 2 at every job | W1 to W5 |
-| v2 unassigned | every family | 0 at every job | none |
+| v1, v2 assigned | V9 | W1, W5: 28 (2 certified × 7 refuted × 2); W2, W3, W4: 16 (1 × 8 × 2); union 30 (G with each of 8, O_anch with each of the other 7, both ways) | G\|O_anch: W2, W3, W4; G\|each of the other seven: W1 to W5; O_anch\|each of the other seven: W1, W5; none between two of the other seven |
+| same | G+O_anch | W1, W5: 0; W2, W3, W4: 2; union 2 | W2, W3, W4 |
+| same | G+O_x, x ≠ anch | 2 at every job; union 2 | W1 to W5 |
+| v2 unassigned | every family | 0 at every job; union 0 | none |
 
-`boundary_undecided` is empty everywhere. Probe cells: v1 and v2 assigned, G certified in Wc and Wt, O_anch certified
-in Wc and refuted in Wt, the other seven refuted in both; v2 unassigned, every probe cell refuted.
+`boundary_undecided` empty everywhere. Probe cells: v1 and v2 assigned, G certified in Wc and Wt, O_anch certified
+in Wc and refuted in Wt, the other seven refuted in both; v2 unassigned, every probe cell refuted. Compile (a)'s
+twenty checks are refused (`no_family`). The six job sets have four target digests.
 
-And: the 20 compile (a) checks are refused as a relation (`no_family`).
-
-### 8.2 The runner relation, parts A and B, under both readings
+### 8.2 The runner relation, parts A and B
 
 Per world, source `expected_m1.json` (`a.runner_A`, `a.runner_B`) and evidence 6c's last bullet; the readings by
-hand (decision 16).
+hand.
 
 | Account | (i) | (ii) |
 |---|---|---|
@@ -413,71 +452,60 @@ hand (decision 16).
 | Ob | holds W0, W1, W5; fails W2, W3, W4, W6; not comparable at B1 | the same |
 | Cb | holds W0, W1; fails W2 to W6; not comparable at B1 | the same |
 
-Over the 255 subsets of M1's runner list (by hand, decision 17):
+Over the 255 subsets of M1's runner list:
 
-| Account | Reading | Kept | Out | Not comparable |
-|---|---|---|---|---|
-| G | (i) | 0 | 0 | 255 |
-| G | (ii) | 255 | 0 | 0 |
-| O | both | 15 (the non-empty subsets of {W0, W1, W5, B1}) | 240 | 0 |
-| Gb | both | 127 (the subsets without B1) | 0 | 128 |
-| Ob | both | 7 (the non-empty subsets of {W0, W1, W5}) | 240 | 8 ({B1} with any subset of {W0, W1, W5}) |
-| Cb | both | 3 (the non-empty subsets of {W0, W1}) | 248 | 4 |
+| Account | Reading | `failure_first` | `nc_first` |
+|---|---|---|---|
+| G | (i) | 0/0/255 | 0/0/255 |
+| G | (ii) | 255/0/0 | 255/0/0 |
+| O | both | 15/240/0 | 15/240/0 |
+| Gb | both | 127/0/128 | 127/0/128 |
+| Ob | both | 7/240/8 | 7/120/128 |
+| Cb | both | 3/248/4 | 3/124/128 |
 
 Separating worlds: part A, (i) none, (ii) G|O: W2, W3, W4, W6. Part B, both readings: Gb|Ob: W2, W3, W4, W6;
-Gb|Cb: W2 to W6; Ob|Cb: W5 (evidence 2: Cb fails at W5 where Ob holds). `kept_on_no_receipt_cells_only`: part A,
-(i), none; (ii), G on the 127 subsets without B1 (its `follows` cells have `no_receipt` true; at B1 the cell that enters is
-`fades-without-copying`, whose quantity is read from `run_blending`, false; M3's `runner_part`); O on none; part B,
-none (each cell's quantity is the account's own line, M3's `runner_part`). Every world unadmitted and a conjecture.
+Gb|Cb: W2 to W6; Ob|Cb: W5. `kept_on_marked_cells_only` (T1 and T2 alike, these cells have no origin): part A, (i)
+none, (ii) G on the 127 subsets without B1 (its `follows` cells carry `no_receipt`; at B1 the cell that enters is
+`fades-without-copying`, unmarked); O on none; part B, Gb on its 127 (stated), Ob and Cb on none. Every world
+unadmitted and a conjecture.
 
 ### 8.3 The checker beside the runner (decision 20)
 
-For each \(F\) of the 31, the runner rows at \(F \cup \{\mathrm{W0}\}\), by hand:
-
-| Account | Reading | Kept | Out | Not comparable |
-|---|---|---|---|---|
-| G | (i) | 0 | 0 | 31 |
-| G | (ii) | 31 | 0 | 0 |
-| O | both | 3 (\(F \subseteq\) {W1, W5}) | 28 | 0 |
-| Gb | both | 31 | 0 | 0 |
-| Ob | both | 3 (\(F \subseteq\) {W1, W5}) | 28 | 0 |
-| Cb | both | 1 (\(F\) = {W1}) | 30 | 0 |
-
-These are placed beside 8.1's rows; no count of agreement between the two sides is computed or asserted.
+For each \(F\) of the 31, the runner rows at \(F \cup \{\mathrm{W0}\}\), by hand; the two orders agree (no such set
+holds B1): G (i) 0/0/31, (ii) 31/0/0; O 3/28/0 (kept where \(F \subseteq\) {W1, W5}); Gb 31/0/0; Ob 3/28/0; Cb 1/30/0
+(kept at \(F\) = {W1}). No count of agreement between the two sides is computed or asserted.
 
 ### 8.4 M4's worlds
 
-From the M4 spec, section 6.1 (X009's part A table: failure counts as X009 filed them) and 6.5 (the one-locus
-accounts, M4's filed expectation); the relation by hand. Each account has one claim and every claim applies in X9, so
-(i) and (ii) agree.
+Source: M4 spec 6.1 and M4's run of record (as-built 11.2: Gr 0 of 60 in E0 and failing in the other nine; the span
+table), and 6.5; the relation by hand. Every claim applies in X9, so readings and orders agree.
 
-| Source | Account | Holds in | Kept (of 1023) | Out |
+| Source | Account | Holds in | Kept / out of 1023 | `kept_on_marked_cells_only` (T1 = T2) |
 |---|---|---|---|---|
-| two loci | Gm | all ten | 1023 | 0 |
-| two loci | Gl | E0, N | 3 | 1020 |
-| two loci | Gh | E0, L0, H0 | 7 | 1016 |
+| two loci | Gm | all ten | 1023/0 | 1023 (`no_receipt`, `run_state` everywhere) |
+| two loci | Gl | E0, N | 3/1020 | 0 |
+| two loci | Gh | E0, L0, H0 | 7/1016 | 3 (the subsets of {L0, H0}: `no_receipt` and `transmitted_unit` there) |
+| two loci | Gr | E0 | 1/1022 | 1 (`run_state`) |
+| span | Gl5, Gl20 | E0, N | 3/1020 | 0 |
+| span | Gh5, Gh20 | E0, L0, H0 | 7/1016 | 3 (`transmitted_unit` at L0, H0) |
 
-Separating worlds: Gm|Gl: L0, L001, L01, L05, H0, H001, H01, H05; Gm|Gh: L001, L01, L05, H001, H01, H05, N; Gl|Gh:
-L0, H0, N. `kept_on_no_receipt_cells_only`: Gm on all 1023 (M4 spec 4.3: `no_receipt` true for Gm), Gl and Gh on
-none. One locus, over the 255 subsets of F1: Gc and Gcm hold in W0 to W6 and are not applicable at B1, so each is
-kept on 127 and not comparable on 128 under both readings; they separate in no world; `kept_on_no_receipt_cells_only`
-is Gcm on the 127 (M4 spec 6.5: `no_receipt` Gc false, Gcm true). The span accounts' relation is computed and
-reported, not asserted: no figure on file predicts their failures (M4 spec 6.3).
-
-If M4's run of record differs from M4's filed expectations, M5's expectations for this section follow M4's run of
-record and the change is made in a later commit naming it.
+Separating worlds: Gm|Gl: L0, L001, L01, L05, H0, H001, H01, H05; Gm|Gh: L001, L01, L05, H001, H01, H05, N; Gm|Gr:
+the nine but E0; Gl|Gh: L0, H0, N; Gl|Gr: N; Gh|Gr: L0, H0. Span: Gl5|Gh5 and Gl20|Gh20 as Gl|Gh; Gl5|Gl20 and
+Gh5|Gh20 none; Gl5|Gh20 and Gl20|Gh5 as Gl|Gh. One locus, over the 255 subsets of F1: Gc and Gcm hold in W0 to W6 and
+are not applicable at B1, so each is 127/0/128 under both readings and orders; they separate in no world;
+`kept_on_marked_cells_only` 127 each. Every world unadmitted and a conjecture.
 
 ### 8.5 Hand-made tables
 
-Filed in `hand_tables.json` before any run; the expected results below were computed by hand.
+Filed in `hand_tables.json` before any run; expected results computed by hand. H1 meets M5's "one with an
+`unsettled` and one with a `timeout` cell" in one table.
 
-**W4-04** (spec 03, section 8): \(\mathcal V\) = {v0, v1, v2, v3}, jobs p1, p2, facts `acc(v0,p1)`, `acc(v1,p1)`,
-`acc(v0,p2)`, \(F\) = {p1}, \(F'\) = {p1, p2}, given to the Clingo function as `acc` facts. Expected:
-`pres_F = ['v0','v1']`, `pres_F_prime = ['v0']`, inclusion holds, `boundary_pairs[p1]` the 8 ordered pairs
-\(\{v_0,v_1\}\times\{v_2,v_3\}\) and their reverses; and the literal job-free rule of spec 03, computed beside it once,
-gives 10 (decision 13).
+**W4-04** (spec 03, section 8): members v0, v1, v2, v3; jobs p1, p2; facts `acc(v0,p1)`, `acc(v1,p1)`, `acc(v0,p2)`;
+\(F\) = {p1}, \(F'\) = {p1, p2}; given to the function that takes `acc` facts. Expected: `pres_F = ['v0','v1']`,
+`pres_F_prime = ['v0']`, inclusion holds, `boundary_pairs[p1]` the 8 ordered pairs \(\{v_0,v_1\}\times\{v_2,v_3\}\)
+and their reverses, `boundary_pairs[p2]` 6, `boundary_pairs_union` 10 (the literal job-free rule's count).
 
-**H1** (checker cells with every status), given as cells with first result and re-run, jobs p1, p2, p3:
+**H1** (checker cells), jobs p1, p2, p3, members a to g in that order:
 
 | Variant | p1 | p2 | p3 |
 |---|---|---|---|
@@ -499,12 +527,13 @@ gives 10 (decision 13).
 | {p2, p3} | a, e | — | b, d | c, g | f |
 | {p1, p2, p3} | a, e | d | b, g | c, g | f |
 
-`read_through_rerun` is e/p1 in every row whose \(F\) holds p1. `boundary_pairs`: p1 20 ordered pairs (5 with `acc`
-× 2 without × 2), p2 20 (2 × 5 × 2), p3 0. Separating (decided) jobs: d|a, d|b, d|c, d|e, d|f at p1; no other pair at
-any job. `boundary_undecided`: at p1 the pairs of g with each of a, b, c, e, f; at p2 every boundary pair. Inclusion
-holds on all 12 strict pairs of the seven subsets. A table with a (variant, job) removed is refused (`missing`).
+`read_through_rerun` is [e/p1] in every row whose \(F\) holds p1 and empty otherwise (c/p2 and g/p2 timed out
+again). `boundary_pairs`: p1 20, p2 20, p3 0. Separating jobs: a|d, b|d, c|d, d|e, d|f at p1; none else.
+`boundary_undecided`: p1, the 10 ordered pairs of g with a, b, c, e, f; p2, all 20. Inclusion holds on the 12 strict
+pairs. Refused: H1 with d/p3 removed (`missing_cell`); H1 with a second a/p1 (`duplicate_cell`); H1 with a/p1's
+status `conditional_certified` (`status`); H1 with one cell's mode changed (`mixed_modes`).
 
-**H2** (runner cells with every verdict), worlds w1, w2, w3:
+**H2** (runner cells), worlds w1, w2, w3, accounts x, y, z, u, t in that order:
 
 | Account | Claim | w1 | w2 | w3 |
 |---|---|---|---|---|
@@ -514,101 +543,140 @@ holds on all 12 strict pairs of the seven subsets. A table with a (variant, job)
 | z | c1 | not applicable | not applicable | holds |
 | z | c2 | read | not applicable | fails |
 | u | c1 | holds | fails | not applicable |
+| t | c1 | fails | holds | holds |
+| t | c2 | not applicable | holds | holds |
 
-Per world: (i) x H H F; y NC H NC; z NC NC F; u H F NC. (ii) x H H F; y H H H; z NC NC F; u H F NC.
+Per world (H, F, NC): (i) x H H F; y NC H NC; z NC NC F; u H F NC; t NC H H. (ii) x H H F; y H H H; z NC NC F; u H F
+NC; t F H H. `t` pins reading (i)'s order within a world (a failing claim beside a claim that does not apply).
 
-| Subset | x | y (i) | y (ii) | z | u |
-|---|---|---|---|---|---|
-| {w1} | kept | nc | kept | nc | kept |
-| {w2} | kept | kept | kept | nc | out |
-| {w3} | out | nc | kept | out | nc |
-| {w1, w2} | kept | nc | kept | nc | out |
-| {w1, w3} | out | nc | kept | out | nc |
-| {w2, w3} | out | nc | kept | out | out |
-| {w1, w2, w3} | out | nc | kept | out | out |
+Rows, subsets in the order {w1}, {w2}, {w3}, {w1,w2}, {w1,w3}, {w2,w3}, {w1,w2,w3} (k kept, o out, n not comparable):
 
-(x, z and u are the same under both readings.) Separating worlds: (i) x|u w2, y|u w2, no other pair; (ii) x|y w3,
-x|u w2, y|z w3, y|u w2, no other pair. The row {w2, w3} for u is `out` with `nc_worlds` [w3] (decision 17).
+| Account | (i) `failure_first` | (i) `nc_first` | (ii) `failure_first` | (ii) `nc_first` |
+|---|---|---|---|---|
+| x | k k o k o o o | k k o k o o o | k k o k o o o | k k o k o o o |
+| y | n k n n n n n | n k n n n n n | k k k k k k k | k k k k k k k |
+| z | n n o n o o o | n n o n n n n | n n o n o o o | n n o n n n n |
+| u | k o n o n o o | k o n o n n n | k o n o n o o | k o n o n n n |
+| t | n k k n n k n | n k k n n k n | o k k o o k o | o k k o o k o |
+
+Separating worlds: (i) x|u w2, x|t w3, y|u w2, z|t w3, u|t w2; (ii) x|y w3, x|u w2, x|t w1, w3, y|z w3, y|u w2, y|t w1,
+z|t w3, u|t w1, w2. The row {w2, w3} for u has `failed_worlds` [w2] and `nc_worlds` [w3].
 
 ### 8.6 The layout case
 
-M1 (b)'s `strengthened_v2` unassigned cells (both bound settings, family \(\mathcal V_9\)) beside the runner rows of
-parts A and B. Expected: every checker row has `pres_F` [] and `out_refuted` all nine; beside it, part A (ii) keeps G
-on all 31 and O on 3, part A (i) has G not comparable on 31; part B as 8.3. And on the form, for every configuration:
-the report's `checker` and `runner` objects are separate and every `side_by_side` entry holds only a configuration,
-a family, \(F\) and indices into the two (no verdict field); every checker variant appears under its own name in
-the checker rows and every runner account under its own in the runner rows, with no name shared by a mapping;
-`render` gives one line per \(F\), 31 lines, each with the checker part left of a single separator and the runner part
-right of it, and "no cells" for Gb, Ob, Cb on the checker side and for the nine checker variants on the runner side.
+M1 (b)'s `strengthened_v2_unassigned/pos` and `/nopos` cells, family V9, beside the runner rows of parts A and B.
+Expected: every checker row has `pres_F` [] and `out_refuted` all nine; beside it, part A (ii) keeps G on all 31 and
+O on 3, part A (i) has G not comparable on 31; part B as 8.3. On the form, for every configuration: `checker` and
+`runner` are separate objects; every `side_by_side` entry has exactly the keys `configuration`, `family`, `F`,
+`checker_row`, `runner` (and under `runner` only `S` and `row`); the checker side of every row names exactly the
+nine checker variants and the runner side exactly G, O (part A) and Gb, Ob, Cb (part B), no name mapped to another;
+`render` gives 31 lines, each with one ` || ` separator.
 
 ## 9. Points M5's text leaves open, decided
 
 | # | Point | Decision | Why |
 |---|---|---|---|
-| 1 | Where the cells come from | M3's record, built by M3's driver, or a log named by `M5_M1_RECORD` (decision 2) | M5 computes "for checker cells"; the record is where cells live |
-| 2 | Part A "outside the record" | read from the record's `runner_cell` events (decision 3) | M3 put them there with the runner M5 names |
-| 3 | What a verified cell is | effective status `certified`; admission not read (decision 8) | spec 03's `acc` is the checker's verdict; every world is unadmitted |
-| 4 | Unsettled, timed-out, error cells | out by closed world, listed apart; error is a fourth list (decisions 9, 10) | M5 names two lists; M3's cells can also be `error` |
+| 1 | Where the cells come from | M3's and M4's records, built by their drivers, or copies of logs named by environment variables (decision 2) | M5 computes "for checker cells"; the record is where cells live |
+| 2 | Part A "outside the record" | read from the record (decision 3) | M3 put it there with the runner M5 names |
+| 3 | What a verified cell is | effective `certified`; admission not read (decision 8) | spec 03's `acc` is the checker's verdict |
+| 4 | Unsettled, timed-out, error cells | out by closed world, listed apart (decisions 9, 10) | M5 names two lists; M3's cells can also be `error` |
 | 5 | "Put out by" an undecided cell | only where no refuted cell on \(F\) (decision 9) | a refutation decides exclusion alone |
-| 6 | Boundary over several jobs | per job (decision 13) | (D) is per question; W4-04's 8 needs it |
-| 7 | Separating jobs and worlds | decided on both sides only; undecided boundary pairs apart (decisions 14, 18) | a missing verdict tells nothing apart |
-| 8 | Pair families | filed as `family` inputs, computed from \(\mathcal V_9\)'s cells (decision 4) | \(\operatorname{Pres}\) is per member; the cells are the same |
-| 9 | Modes | six configurations (decision 5) | M1 runs v2 two ways and two bound settings |
-| 10 | `read` under reading (i) | not comparable, like not applicable (decision 16) | (i)'s reason; changes no result on file |
-| 11 | Failure against a non-comparable world | failure decisive (decision 17); `nc_worlds` reported | the theory's "hold in each" |
-| 12 | Runner subsets for M4 | all 1023 of X9, filed in `expected_m5.json`; one-locus over M1's list (decision 6) | X9 is not in M1's lists |
+| 6 | Boundary over several jobs | per job, with the union beside it (decisions 12, 13) | (D) is per question; W4-04's 8 needs it |
+| 7 | Separating jobs and worlds | decided on both sides only (decisions 14, 18) | a missing verdict tells nothing apart |
+| 8 | Pair families | two members, filed after the checks, computed from V9's cells (decision 4) | \(\operatorname{Pres}\) is per member |
+| 9 | Modes | six configurations, one job set each (decisions 2a, 5) | M1 runs v2 two ways and two bound settings |
+| 10 | `read` under reading (i) | not comparable (decision 16) | (i)'s reason; changes no result on file |
+| 11 | Failure against a non-comparable world in a set | both orders (decision 17) | the theory does not fix it |
+| 12 | Runner subsets for M4 | 1023 of X9, filed; one-locus over M1's list (decision 6) | X9 is not in M1's lists |
 | 13 | Probe jobs | reported per variant, in no row (decision 6) | M1's checker list has none |
-| 14 | Which runner subset a checker \(F\) meets | \(F \cup\) {W0} (decision 20) | every job reads W0's state at the identity pair |
-| 15 | Tool 9 | not used (decision 12) | a schema without a function; the constructor has no MCP handles |
-| 16 | A Clingo solve that does not finish | `timeout` for that \(F\), no value (decision 7) | spec 03 §7.3 |
-| 17 | No receipt | beside each relation, not in it (decision 19) | theory 4.6; the owner's condition |
-| 18 | Compile (a) | refused as a relation (decision 5) | ten targets |
+| 14 | Which runner subset a checker \(F\) meets | \(F \cup\) {W0} (decision 20) | every job reads W0's parameters |
+| 15 | Tool 9 | not used; mapping stated (decision 12) | a schema without a function |
+| 16 | A Clingo solve that does not finish | `timeout` for that \(F\) (decision 7) | spec 03 §7.3 |
+| 17 | Marked cells | beside each relation, with M4's origin and stated identities (decision 19) | theory 4.6; ruling 7 |
+| 18 | Compile (a) | refused as a relation (decision 5) | five targets |
+| 19 | One order for lists | the family's filed order (decision 6a) | ruling 1 |
 
 ## 10. Choices that are the owner's
 
 | Theory 9 item | Choice this file is written under | Where |
 |---|---|---|
 | 2: who admits a world | none admitted; admission does not enter `acc`; every row lists its worlds as unadmitted and conjectures | decision 8 |
-| 5: transport-only variants | both: \(\mathcal V_9\) and the eight pair families, neither called \(\mathcal V\) | decision 4 |
-| 6 (a): unsettled cells | spec 03's closed-world rule; the variants put out listed apart, so the joint rule can be read off | decisions 9, 10 |
-| 6 (b): timed-out cells | out by closed world, listed apart, never a verdict | decisions 8 to 10 |
+| 5: transport-only variants | both: V9 and the eight two-member families, neither called \(\mathcal V\); the pair families fixed after the verdicts | decision 4 |
+| 6 (a): unsettled cells | spec 03's closed-world rule; the variants put out listed apart | decisions 9, 10 |
+| 6 (b): timed-out cells | excluded by spec 03's rule (the coercion item 6 (b) names), listed apart, the cell never written as refuted | decisions 8 to 10 |
 | 6 (c): where Pres is built | the constructor's side, `src/fable_constructor/retention.py` | decision 10 |
-| 11: a claim that does not apply | both readings reported; (i) extended to `read` | decision 16 |
+| 11: a claim that does not apply | both readings; (i) extended to `read`; across worlds, both orders (`failure_first`, `nc_first`) | decisions 16, 17 |
 
 ## 11. What M5's text cannot have built as written, and what is done instead
 
 - **"by spec 03's rule" and W4-04's `boundary_p1`.** Spec 03's boundary rule has no job in its head; read literally
-  over W4-04's two jobs it gives 10 ordered pairs, not 8. Done instead: the rule per job (decision 13); both counts
-  are put out for W4-04.
+  over W4-04's two jobs it gives 10 ordered pairs, not 8. Done instead: the rule per job, the union beside it
+  (decisions 12, 13).
 - **"part A ... outside the record".** M3 has since filed part A in the record; it is read from there (decision 3).
-- **"the runner relation for every subset in M1's runner list" for "M4's worlds".** M1's runner list is over F1;
-  X009's worlds are not in it. Done instead: a list of X9's 1023 subsets filed before the run (decision 6).
+- **"the runner relation for every subset in M1's runner list" for "M4's worlds".** M1's runner list is over F1. Done
+  instead: a list of X9's 1023 subsets filed before the run (decision 6).
 - **The family of G and "every transport variant of O" as a family of \(\operatorname{Pres}\).** The text's
-  \(\mathcal V\) is a family of "organization edits" (Draft line 419); whether transport-only variants are members
-  is the owner's (item 5). Done: both families, neither called \(\mathcal V\) (decision 4).
-- **"the variants an unsettled cell put out".** Under spec 03's rule no cell is "unsettled" in the relation; a
-  variant is in or out. Done: the lists of decision 9, which name the variants whose exclusion rests on an undecided
-  cell alone. On the records none is expected (8.1); only H1 exercises them.
-- **"M4's worlds"** depend on M4's build, which is under way. If M4's driver or record is not available when M5 is
-  built, section 8.4 is not run, the test says so, and the "As built" section records it; nothing is filled from M4's
-  expectations instead of its record.
+  \(\mathcal V\) is a family of "organization edits" (Draft line 419); whether transport-only variants are members is
+  the owner's (item 5). Done: both families, neither called \(\mathcal V\) (decision 4).
+- **"the variants an unsettled cell put out".** Under spec 03's rule a variant is in or out. Done: the lists of
+  decision 9, which name the variants whose exclusion rests on an undecided cell alone. On the records none is
+  expected (8.1); only H1 exercises them.
 
 ## 12. What this specification does not settle, and what cuts against it
 
 - **The relations cannot disagree in a way that tests the rule against merging.** On F1's 31 subsets the merged and
-  separate relations never differ (evidence 6a); the layout case shows the form, not that keeping them apart
-  matters. The seven O variants refuted at the identity pair are out of every checker row while the runner's O is
-  kept on three; that difference comes from the anchor maps (evidence 6a, swaps), not from content.
-- **Pairing \(F\) with \(F \cup\) {W0} is this file's.** A reader could set \(F\) beside \(F\) alone; on parts A and
-  B it changes no count in 8.3 (W0 is a world where every account holds), but it would where an account fails at
-  the base.
-- **The failure-decisive order (decision 17)** differs from the round 4 trial's and changes part B's counts; this file
-  holds that the theory's sentence fixes it.
-- **No receipt is textual** (M2 spec, decision 14; M3's finding on compile (a)): `pres_on_no_receipt_cells_only`
-  marks G because its update is the target's text, not because anything was shown equivalent.
+  separate relations never differ (evidence 6a); the layout case shows the form, not that keeping them apart matters.
+  The seven O variants refuted at the identity pair are out of every checker row while the runner's O is kept on
+  three; that comes from the anchor maps (evidence 6a, swaps), not from content.
+- **Pairing \(F\) with \(F \cup\) {W0} invites a misreading.** Set beside the runner's W0, a refutation at the
+  identity pair reads as a failure at W0's state, which it is not (decision 20; evidence 6d). Set beside \(F\) alone,
+  parts A and B give the same counts in 8.3 (G is not comparable everywhere under (i), and every other account holds
+  at W0); they would differ where an account fails at the base.
+- **Both orders of decision 17 are reported;** the owner's condition favours `failure_first` but does not fix it.
+- **The marked-cell column under-marks wherever no rule or stated entry covers a cell.** `no_receipt` is textual (M2
+  spec, decision 14; M3's finding on compile (a)); M4's origin marks are read from a quantity's text and two facts of a
+  world's lines and miss identities the lines fix (Gl in N and E0, Gh in E0; M4 spec 4.1); the stated entries are those
+  the reading listed (Gb; O on W1 and W5), found after the results were known. An unmarked kept row does not show that
+  a pass adds detail.
+- **The pair families are fixed after every verdict they are computed from** (decision 4): `pres_F` does not depend on
+  it, but each pair family's `boundary_pairs` and separating jobs are reported for a family chosen with the results
+  known.
 - **Everything here runs on an answer holder's case.** \(\operatorname{Pres}\) on F1 is \(\{G\}\) or
-  \(\{G, O_{\text{anch}}\}\) because of how the target and the anchor maps were written (evidence 6, 6a); the
-  relation is machinery, tested on known answers, and says nothing about which account is right.
+  \(\{G, O_{\text{anch}}\}\) because of how the target and the anchor maps were written (evidence 6, 6a); the relation
+  is machinery, tested on known answers, and says nothing about which account is right.
 - **Not computed:** supports, critical blocks and the theorem guard (spec 03 §6.1, §6.2 items 1, 2; W4-02, W4-03;
-  M5's "Left out"); the joint rule of Draft line 413 as a computed relation; the world-state readings as a condition
-  on \(\operatorname{Pres}\) (they are M1's and M3's, derived per cell, and are not read here).
+  M5's "Left out"); the joint rule of Draft line 413 as a computed relation; the world-state readings as a condition on
+  \(\operatorname{Pres}\).
+
+## 13. The reading's findings and their answers
+
+The reading recomputed every table of the first draft's section 8 from M1's run of record (clingo and Python) and
+agreed with all but one sentence of H1. Each row is one finding under the reading's own number; rulings are the
+orchestrating session's for stage 2.
+
+| Finding | Answer |
+|---|---|
+| B1, two orders for lists | Changed: one order, the family's or source's filed order, everywhere (decision 6a; ruling 1). |
+| B2, `read_through_rerun` against H1 | Changed: defined as cells whose first call timed out and whose re-run did not; H1's rows unchanged (e/p1 only) (decision 9; ruling 2). |
+| B3, `missing` as refusal, field and assertion | Changed: a refusal only (`missing_cell`), no row field; 8.1 asserts no table refused (decisions 9, 22). |
+| B4, the layout case's "no cells" | Changed: the checker side names the nine checker variants and the runner side G, O, Gb, Ob, Cb, each under its own name; "no cells" dropped (8.6; ruling 9). |
+| B5, one relation per job set | Changed: a relation is taken over the checks of one `one_target` job set, selected as decision 2a says (M1's first job family, so a vary's job set is not taken); two cells for one (variant, job), a mix of modes, targets, transports or checkers refused (decisions 2a, 5, 22; ruling 3). |
+| B6, pair families | Changed: two members each; completeness checked on V9's table before restricting; filed into the test's own record, or into a copy of a loaded log; the report cites the head as read and after M5's filings (decisions 2, 4; ruling 4). |
+| B7, no interface for the hand tables | Changed: table-level functions take plain cells; the record step is separate; the hand tables go through the table-level functions, W4-04 through the one taking `acc` facts (decisions 1, 2a; ruling 5). |
+| B8, M4's origin left out for the wrong reason | Changed: the column takes M4's origin marks under T1 and T2 (decision 19; ruling 7). |
+| B9, H2 does not pin reading (i)'s order within a world | Changed: account `t` added (8.5; ruling 8). |
+| C1, decision 17's warrant | Changed: the theory does not fix the order; both orders computed, reported and asserted, marked the specification's own under item 11, with the owner's condition as a reason on file and Cb's figures beside Ob's (decision 17; section 10; ruling 6). `nc_worlds` and `failed_worlds` are filled for every variant. |
+| C2, decision 20's reason | Changed: the identity pair holds W0's parameters with the frequency free; the misreading is named in section 12 and the "every account holds at W0" slip corrected (ruling 10). |
+| C3, target counts | Changed: four distinct targets for the six configurations; compile (a) five targets, ten job sets (decision 5). |
+| C4, the lists and the joint rule | Changed: decision 9 says what the lists give and that they do not give the joint rule's \(\operatorname{Pres}\); decision 14 names the pair (d\|g at p1) in neither boundary list. |
+| C5, timeouts are coerced by the rule | Changed: decision 10 (b) says `pres_F` excludes, which is the coercion item 6 (b) names, and `out_timeout` keeps it visible. |
+| C6, the column under-marks | Changed: stated marks for Gb and for O on W1 and W5; M4's origin marks; section 12 says what is still unmarked (ruling 7). |
+| C7, pair families fixed after the verdicts | Changed: said in decision 4, section 10, section 12 and the report (`fixed_before_checks`) (ruling 4). |
+| C8, comparison with tool 9 | Changed: the mapping stated, and `boundary_pairs_union` reported (decisions 12, 13; ruling 10). |
+| W1, `in_fp` is not an external | Changed: decision 7 says the external is this file's encoding. |
+| W2, which jobs \(J\) is | Changed: the five jobs W1 to W5 (decisions 6, 7). |
+| W3, Clingo's warning with no `acc` | Changed: `#defined acc/2.` (decision 7). |
+| W4, `conditional_certified` | Changed: named; it raises, a stated choice (decision 8). |
+| W5, family names | Changed: `V9` and `G+O_x` (decisions 4, 21). |
+| W6, H1 holds both an unsettled and a timeout cell | Said in 8.5. |
+| On decisions 8, 13, 16 | Kept as the reading found them sound; decision 13 gains the mapping (C8). |

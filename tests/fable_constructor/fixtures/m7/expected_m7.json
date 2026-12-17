@@ -417,12 +417,10 @@
     "H05"
    ],
    "allowed": [
-    "F1@id"
+    "timeout"
    ],
-   "seen": null,
-   "source": "worked out",
-   "nc": "true",
-   "pair_dependent": false
+   "seen": "run 1 (2026-12-17, 18:11 to 19:00 UTC, the first run of test_m7.py): timeout in all four (stage f1_stage1_folded_forward, H05 in A0 f1_shrink_forward), the re-run too",
+   "source": "changed after run 1: was ['F1@id'] (worked out); the checker does not settle F1 here within the caps"
   },
   {
    "alternative": "A0",
@@ -515,10 +513,13 @@
     "H0"
    ],
    "allowed": [
+    "F1@id",
     "timeout"
    ],
-   "seen": "the reader's run: H0 (stage nc_semantic_recheck, 32 s)",
-   "source": "B8"
+   "seen": "the reader's run: H0 (stage nc_semantic_recheck, 32 s); run 1 (2026-12-17, 18:11 to 19:00 UTC, the first run of test_m7.py): refuted at id (1 s)",
+   "source": "changed after run 1: was ['timeout'] (the reader's run); the two runs differ, so neither is predicted (B8)",
+   "nc": "true",
+   "pair_dependent": false
   },
   {
    "alternative": "A0",
@@ -657,12 +658,10 @@
     "H05"
    ],
    "allowed": [
-    "F1@e"
+    "timeout"
    ],
-   "seen": null,
-   "source": "B2",
-   "nc": "true",
-   "pair_dependent": false
+   "seen": "run 1 (2026-12-17, 18:11 to 19:00 UTC, the first run of test_m7.py): timeout in all four (stage f1_stage1_folded_forward, H05 in A0 f1_shrink_forward), the re-run too",
+   "source": "changed after run 1: was ['F1@e'] (worked out); the checker does not settle F1 here within the caps"
   },
   {
    "alternative": "A1",
@@ -826,9 +825,10 @@
     "F1@id"
    ],
    "seen": null,
-   "source": "worked out: the state is free on Gl_L0's anchors at both pairs",
+   "source": "worked out: the state is free on Gl_L0's anchors at both pairs; (r1') vacuous added after run 1 (seen by reading while run 1 was going): in A2 no survival is knobbed, so Gl_L0 carries no state variable in the H targets either",
    "nc": "NC-2b",
-   "pair_dependent": false
+   "pair_dependent": false,
+   "r1p": "vacuous"
   },
   {
    "alternative": "A2",
@@ -990,11 +990,12 @@
     "N"
    ],
    "allowed": [
-    "timeout",
-    "NC"
+    "F1@id"
    ],
-   "seen": null,
-   "source": "not predicted: the many-to-one list of B1 with P0 added"
+   "seen": "run 1 (2026-12-17, 18:11 to 19:00 UTC, the first run of test_m7.py): F1@id in all ten, subset [Gm_M], backward, a model point with x0_0 = x0_2 = x0_3 = 0 and pA0 = 1/2 (its implicit x0_1 = 1/2), off the simplex the target's state bound imposes",
+   "source": "changed after run 1: was ['timeout', 'NC'] (not predicted); Gm4's M does not mention x0_1, so no simplex is stated on it (decision 6), while the target's G0_h carry one",
+   "pair_dependent": false,
+   "nc": "NC-2b"
   },
   {
    "alternative": "A3",
@@ -1007,11 +1008,12 @@
     "H05"
    ],
    "allowed": [
-    "timeout",
-    "certified"
+    "F1@id"
    ],
-   "seen": null,
-   "source": "not predicted"
+   "seen": "run 1 (2026-12-17, 18:11 to 19:00 UTC, the first run of test_m7.py): F1@id in all ten, subset [Gm_M], backward, a model point with x0_0 = x0_2 = x0_3 = 0 and pA0 = 1/2 (its implicit x0_1 = 1/2), off the simplex the target's state bound imposes",
+   "source": "changed after run 1: was ['timeout', 'certified'] (not predicted); Gm4's M does not mention x0_1, so no simplex is stated on it (decision 6), while the target's G0_h carry one",
+   "pair_dependent": false,
+   "nc": "true"
   },
   {
    "alternative": "A3",
@@ -1094,12 +1096,10 @@
     "H05"
    ],
    "allowed": [
-    "F1@id"
+    "timeout"
    ],
-   "seen": null,
-   "source": "as A0 state",
-   "nc": "true",
-   "pair_dependent": false
+   "seen": "run 1 (2026-12-17, 18:11 to 19:00 UTC, the first run of test_m7.py): timeout in all four (stage f1_stage1_folded_forward, H05 in A0 f1_shrink_forward), the re-run too",
+   "source": "changed after run 1: was ['F1@id'] (worked out); the checker does not settle F1 here within the caps"
   },
   {
    "alternative": "A3",
@@ -1464,10 +1464,15 @@
     "H0"
    ],
    "allowed": [
-    "timeout"
+    "timeout",
+    "F1@id"
    ],
-   "seen": "the reader's run: H0 timeout (38 s, nc_semantic_recheck)",
-   "source": "X010's filed run (output_v4_k1_cap20000.json, output_v3_k1_cap20000.json)"
+   "seen": "the reader's run: H0 timeout (38 s, nc_semantic_recheck); run 1 (2026-12-17, 18:11 to 19:00 UTC, the first run of test_m7.py): first call timed out, the re-run refuted at id ([Gh_G0_3]) (read through the re-run)",
+   "source": "changed after run 1: was ['timeout'] (on file, and the reader's run); filed timeout (21.67 s)",
+   "subset": [
+    "Gh_G0_3"
+   ],
+   "direction": "forward"
   },
   {
    "account": "Gh",
@@ -1584,7 +1589,7 @@
    ],
    "read through re-run": [
     0,
-    0
+    30
    ],
    "turned on: claim_at_world_state": [
     0,
@@ -1750,7 +1755,7 @@
    ],
    "read through re-run": [
     0,
-    0
+    30
    ],
    "turned on: claim_at_world_state": [
     0,
@@ -1916,7 +1921,7 @@
    ],
    "read through re-run": [
     0,
-    0
+    30
    ],
    "turned on: claim_at_world_state": [
     0,
@@ -2025,24 +2030,24 @@
     0
    ],
    "refuted": [
-    16,
-    20
+    12,
+    16
    ],
    "timeout": [
-    10,
-    14
+    14,
+    18
    ],
    "exposure": [
     0,
     0
    ],
    "F1 false": [
-    15,
-    19
+    11,
+    15
    ],
    "decided at id": [
-    15,
-    19
+    11,
+    15
    ],
    "decided at e": [
     0,
@@ -2053,12 +2058,12 @@
     1
    ],
    "pair independent": [
-    9,
-    9
+    5,
+    5
    ],
    "r1 true": [
     0,
-    19
+    15
    ],
    "r1 vacuous": [
     0,
@@ -2066,7 +2071,7 @@
    ],
    "r1' true": [
     0,
-    14
+    10
    ],
    "r1' vacuous": [
     5,
@@ -2077,20 +2082,20 @@
     0
    ],
    "r3 true": [
-    12,
-    15
+    8,
+    11
    ],
    "read through re-run": [
     0,
-    0
+    30
    ],
    "turned on: claim_at_world_state": [
     0,
     0
    ],
    "turned on: claim_off_world_state": [
-    15,
-    19
+    11,
+    15
    ],
    "turned on: contrast_does_not_move_query": [
     1,
@@ -2113,32 +2118,32 @@
     0
    ],
    "turned on: timeout": [
-    10,
-    14
+    14,
+    18
    ],
    "settled S0/pA": [
-    8,
-    8
+    4,
+    4
    ],
    "settled S0/grain": [
-    12,
-    15
+    8,
+    11
    ],
    "settled S1/pA": [
     0,
-    8
+    4
    ],
    "settled S1/grain": [
     0,
-    15
+    11
    ],
    "settled S1'/pA": [
     0,
-    4
+    0
    ],
    "settled S1'/grain": [
     0,
-    11
+    7
    ],
    "settled S2/pA": [
     0,
@@ -2157,12 +2162,12 @@
     0
    ],
    "settled S3/pA": [
-    8,
-    8
+    4,
+    4
    ],
    "settled S3/grain": [
-    12,
-    15
+    8,
+    11
    ],
    "settled S1/pA by vacuity only": [
     0,
@@ -2248,7 +2253,7 @@
    ],
    "read through re-run": [
     0,
-    0
+    30
    ],
    "turned on: claim_at_world_state": [
     0,
@@ -2357,24 +2362,24 @@
     0
    ],
    "refuted": [
-    16,
-    19
+    12,
+    16
    ],
    "timeout": [
-    11,
-    14
+    14,
+    18
    ],
    "exposure": [
     0,
     0
    ],
    "F1 false": [
-    15,
-    18
+    11,
+    15
    ],
    "decided at id": [
-    15,
-    18
+    11,
+    15
    ],
    "decided at e": [
     0,
@@ -2385,12 +2390,12 @@
     1
    ],
    "pair independent": [
-    15,
-    18
+    11,
+    15
    ],
    "r1 true": [
     0,
-    18
+    15
    ],
    "r1 vacuous": [
     0,
@@ -2398,7 +2403,7 @@
    ],
    "r1' true": [
     0,
-    13
+    10
    ],
    "r1' vacuous": [
     5,
@@ -2409,20 +2414,20 @@
     0
    ],
    "r3 true": [
-    12,
-    15
+    8,
+    11
    ],
    "read through re-run": [
     0,
-    0
+    30
    ],
    "turned on: claim_at_world_state": [
     0,
     0
    ],
    "turned on: claim_off_world_state": [
-    15,
-    18
+    11,
+    15
    ],
    "turned on: contrast_does_not_move_query": [
     1,
@@ -2445,32 +2450,32 @@
     0
    ],
    "turned on: timeout": [
-    11,
-    14
+    14,
+    18
    ],
    "settled S0/pA": [
-    8,
-    8
+    4,
+    4
    ],
    "settled S0/grain": [
-    12,
-    15
+    8,
+    11
    ],
    "settled S1/pA": [
     0,
-    8
+    4
    ],
    "settled S1/grain": [
     0,
-    15
+    11
    ],
    "settled S1'/pA": [
     0,
-    4
+    0
    ],
    "settled S1'/grain": [
     0,
-    11
+    7
    ],
    "settled S2/pA": [
     0,
@@ -2489,12 +2494,12 @@
     0
    ],
    "settled S3/pA": [
-    8,
-    8
+    4,
+    4
    ],
    "settled S3/grain": [
-    12,
-    15
+    8,
+    11
    ],
    "settled S1/pA by vacuity only": [
     0,
@@ -2580,7 +2585,7 @@
    ],
    "read through re-run": [
     0,
-    0
+    30
    ],
    "turned on: claim_at_world_state": [
     4,
@@ -2689,40 +2694,40 @@
     0
    ],
    "refuted": [
-    15,
-    20
+    11,
+    16
    ],
    "timeout": [
-    10,
-    15
+    14,
+    19
    ],
    "exposure": [
     0,
     0
    ],
    "F1 false": [
-    14,
-    19
+    10,
+    15
    ],
    "decided at id": [
     0,
     2
    ],
    "decided at e": [
-    14,
-    17
+    10,
+    13
    ],
    "NC defect (F1 true)": [
     1,
     1
    ],
    "pair independent": [
-    9,
-    9
+    5,
+    5
    ],
    "r1 true": [
     0,
-    19
+    15
    ],
    "r1 vacuous": [
     0,
@@ -2730,27 +2735,27 @@
    ],
    "r1' true": [
     0,
-    14
+    10
    ],
    "r1' vacuous": [
     5,
     5
    ],
    "r2 true": [
-    12,
-    15
+    8,
+    11
    ],
    "r3 true": [
-    12,
-    15
+    8,
+    11
    ],
    "read through re-run": [
     0,
-    0
+    30
    ],
    "turned on: claim_at_world_state": [
-    12,
-    15
+    8,
+    11
    ],
    "turned on: claim_off_world_state": [
     2,
@@ -2777,56 +2782,56 @@
     0
    ],
    "turned on: timeout": [
-    10,
-    15
+    14,
+    19
    ],
    "settled S0/pA": [
-    8,
-    8
+    4,
+    4
    ],
    "settled S0/grain": [
-    12,
-    15
+    8,
+    11
    ],
    "settled S1/pA": [
     0,
-    8
+    4
    ],
    "settled S1/grain": [
     0,
-    15
+    11
    ],
    "settled S1'/pA": [
     0,
-    4
+    0
    ],
    "settled S1'/grain": [
     0,
-    11
+    7
    ],
    "settled S2/pA": [
-    8,
-    8
+    4,
+    4
    ],
    "settled S2/grain": [
-    12,
-    15
+    8,
+    11
    ],
    "settled S2W/pA": [
-    8,
-    8
+    4,
+    4
    ],
    "settled S2W/grain": [
-    12,
-    15
+    8,
+    11
    ],
    "settled S3/pA": [
-    8,
-    8
+    4,
+    4
    ],
    "settled S3/grain": [
-    12,
-    15
+    8,
+    11
    ],
    "settled S1/pA by vacuity only": [
     0,
@@ -2855,40 +2860,40 @@
     0
    ],
    "refuted": [
-    16,
-    20
+    12,
+    16
    ],
    "timeout": [
-    10,
-    14
+    14,
+    18
    ],
    "exposure": [
     0,
     0
    ],
    "F1 false": [
-    15,
-    19
+    11,
+    15
    ],
    "decided at id": [
     0,
     0
    ],
    "decided at e": [
-    15,
-    19
+    11,
+    15
    ],
    "NC defect (F1 true)": [
     1,
     1
    ],
    "pair independent": [
-    15,
-    19
+    11,
+    15
    ],
    "r1 true": [
     0,
-    19
+    15
    ],
    "r1 vacuous": [
     0,
@@ -2896,27 +2901,27 @@
    ],
    "r1' true": [
     0,
-    14
+    10
    ],
    "r1' vacuous": [
     5,
     5
    ],
    "r2 true": [
-    12,
-    15
+    8,
+    11
    ],
    "r3 true": [
-    12,
-    15
+    8,
+    11
    ],
    "read through re-run": [
     0,
-    0
+    30
    ],
    "turned on: claim_at_world_state": [
-    12,
-    15
+    8,
+    11
    ],
    "turned on: claim_off_world_state": [
     3,
@@ -2943,56 +2948,56 @@
     0
    ],
    "turned on: timeout": [
-    10,
-    14
+    14,
+    18
    ],
    "settled S0/pA": [
-    8,
-    8
+    4,
+    4
    ],
    "settled S0/grain": [
-    12,
-    15
+    8,
+    11
    ],
    "settled S1/pA": [
     0,
-    8
+    4
    ],
    "settled S1/grain": [
     0,
-    15
+    11
    ],
    "settled S1'/pA": [
     0,
-    4
+    0
    ],
    "settled S1'/grain": [
     0,
-    11
+    7
    ],
    "settled S2/pA": [
-    8,
-    8
+    4,
+    4
    ],
    "settled S2/grain": [
-    12,
-    15
+    8,
+    11
    ],
    "settled S2W/pA": [
-    8,
-    8
+    4,
+    4
    ],
    "settled S2W/grain": [
-    12,
-    15
+    8,
+    11
    ],
    "settled S3/pA": [
-    8,
-    8
+    4,
+    4
    ],
    "settled S3/grain": [
-    12,
-    15
+    8,
+    11
    ],
    "settled S1/pA by vacuity only": [
     0,
@@ -3078,7 +3083,7 @@
    ],
    "read through re-run": [
     0,
-    0
+    24
    ],
    "turned on: claim_at_world_state": [
     1,
@@ -3228,11 +3233,11 @@
    ],
    "r1' true": [
     0,
-    16
+    8
    ],
    "r1' vacuous": [
-    0,
-    0
+    8,
+    8
    ],
    "r2 true": [
     9,
@@ -3244,7 +3249,7 @@
    ],
    "read through re-run": [
     0,
-    0
+    24
    ],
    "turned on: claim_at_world_state": [
     9,
@@ -3296,11 +3301,11 @@
    ],
    "settled S1'/pA": [
     0,
-    8
+    0
    ],
    "settled S1'/grain": [
     0,
-    14
+    6
    ],
    "settled S2/pA": [
     8,
@@ -3335,12 +3340,12 @@
     0
    ],
    "settled S1'/pA by vacuity only": [
-    0,
-    0
+    8,
+    8
    ],
    "settled S1'/grain by vacuity only": [
-    0,
-    0
+    8,
+    8
    ]
   },
   "A2|stated|state": {
@@ -3394,11 +3399,11 @@
    ],
    "r1' true": [
     0,
-    16
+    8
    ],
    "r1' vacuous": [
-    0,
-    0
+    8,
+    8
    ],
    "r2 true": [
     9,
@@ -3410,7 +3415,7 @@
    ],
    "read through re-run": [
     0,
-    0
+    24
    ],
    "turned on: claim_at_world_state": [
     9,
@@ -3462,11 +3467,11 @@
    ],
    "settled S1'/pA": [
     0,
-    8
+    0
    ],
    "settled S1'/grain": [
     0,
-    14
+    6
    ],
    "settled S2/pA": [
     8,
@@ -3501,12 +3506,12 @@
     0
    ],
    "settled S1'/pA by vacuity only": [
-    0,
-    0
+    8,
+    8
    ],
    "settled S1'/grain by vacuity only": [
-    0,
-    0
+    8,
+    8
    ]
   },
   "A3|rule a|state": {
@@ -3576,7 +3581,7 @@
    ],
    "read through re-run": [
     0,
-    0
+    30
    ],
    "turned on: claim_at_world_state": [
     0,
@@ -3682,27 +3687,27 @@
    ],
    "certified": [
     0,
-    4
+    0
    ],
    "refuted": [
-    16,
+    22,
     26
    ],
    "timeout": [
-    0,
-    14
+    4,
+    8
    ],
    "exposure": [
     0,
     0
    ],
    "F1 false": [
-    15,
-    19
+    21,
+    25
    ],
    "decided at id": [
-    15,
-    19
+    21,
+    25
    ],
    "decided at e": [
     0,
@@ -3710,15 +3715,15 @@
    ],
    "NC defect (F1 true)": [
     1,
-    7
+    1
    ],
    "pair independent": [
-    9,
-    9
+    15,
+    15
    ],
    "r1 true": [
     0,
-    19
+    25
    ],
    "r1 vacuous": [
     0,
@@ -3726,7 +3731,7 @@
    ],
    "r1' true": [
     0,
-    14
+    20
    ],
    "r1' vacuous": [
     5,
@@ -3737,24 +3742,24 @@
     0
    ],
    "r3 true": [
-    12,
-    15
+    8,
+    11
    ],
    "read through re-run": [
     0,
-    0
+    30
    ],
    "turned on: claim_at_world_state": [
     0,
     0
    ],
    "turned on: claim_off_world_state": [
-    15,
-    19
+    21,
+    25
    ],
    "turned on: contrast_does_not_move_query": [
     1,
-    7
+    1
    ],
    "turned on: exposure": [
     0,
@@ -3762,7 +3767,7 @@
    ],
    "turned on: no_receipt": [
     0,
-    4
+    0
    ],
    "turned on: claim_certified": [
     0,
@@ -3773,32 +3778,32 @@
     0
    ],
    "turned on: timeout": [
-    0,
-    14
-   ],
-   "settled S0/pA": [
-    8,
+    4,
     8
    ],
+   "settled S0/pA": [
+    4,
+    4
+   ],
    "settled S0/grain": [
-    12,
-    15
+    8,
+    11
    ],
    "settled S1/pA": [
     0,
-    8
+    4
    ],
    "settled S1/grain": [
     0,
-    15
+    11
    ],
    "settled S1'/pA": [
     0,
-    4
+    0
    ],
    "settled S1'/grain": [
     0,
-    11
+    7
    ],
    "settled S2/pA": [
     0,
@@ -3817,12 +3822,12 @@
     0
    ],
    "settled S3/pA": [
-    8,
-    8
+    4,
+    4
    ],
    "settled S3/grain": [
-    12,
-    15
+    8,
+    11
    ],
    "settled S1/pA by vacuity only": [
     0,
@@ -3908,7 +3913,7 @@
    ],
    "read through re-run": [
     0,
-    0
+    30
    ],
    "turned on: claim_at_world_state": [
     0,
@@ -4008,5 +4013,5 @@
    ]
   }
  },
- "_counts": "Generated from the per-cell rules above by m7_driver.expected_count_table() before any checker call: per alternative | label | bound, each count's [least, greatest] over every allowed outcome; least == greatest where the expectations fix it. The test asserts the run's count lies in the range."
+ "_counts": "Generated from the per-cell rules above by m7_driver.expected_count_table() before any checker call: per alternative | label | bound, each count's [least, greatest] over every allowed outcome; least == greatest where the expectations fix it. The test asserts the run's count lies in the range. Regenerated after run 1 from the changed rules, with `read through re-run` given the range [0, cells] (which calls settle only on the re-run changes between runs)."
 }

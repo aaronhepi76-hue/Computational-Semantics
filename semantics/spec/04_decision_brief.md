@@ -1890,3 +1890,15 @@ audit cycles "until the revisions become pedantic". The proposal is `semantics/s
   reads whether two verdicts differ is left open (section 9, item 8); the owner's "background
   knowledge" is taken as the statement language, not the background stated for a target.
   Section 9's items 1 and 3 are marked answered; item 2 is the owner's to confirm.
+- **Clarified by the owner on 2026-12-17 (the second of the two readings).** Asked whether
+  "background" meant the statement language or what is stated about the target, the owner
+  answered: "I meant the background stated for the target. Distinctions are discovered through
+  criticism, and criticism cannot happen without the content to operate on. However, the
+  language also plays a role. If a distinction can't be expressed, then the language is flawed."
+  So a tie has these reasons, kept apart: the search over the stated contents was not
+  exhaustive; the contents are missing (the background stated for the target lacks what the
+  distinction turns on); the language cannot express the distinction, which is a flaw of the
+  language to repair; or the two accounts are one. The proposal's section 4.4a still takes
+  "background" as the language and marks that as its own reading; it is to be corrected in the
+  next revision. The first reading (whether "more distinctive variations" means the test
+  worlds, the accounts, or both) is not yet answered.

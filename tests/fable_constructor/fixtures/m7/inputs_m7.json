@@ -1,0 +1,30 @@
+{
+ "_what": "M7's inputs other than the transports (11_m7_checker_share_specification.md, decisions 5 to 8 and section 3.7). Each top-level key below that has a `role` is filed in the record as an input of that role, with the writer named here, before the first job set.",
+ "_writer": "M7 build agent (LLM-assisted), 2026-12-17, stage 2, before any M7 code ran",
+ "writers": {
+  "x010": {"name": "X010 (build session 8)", "as": "model"},
+  "x009_l3": {"name": "X009 (build session 7), stated in L3 by the M4 build agent", "as": "model"},
+  "m7": {"name": "the M7 specification's writer (an LLM agent, holding the gene-level answer); not a person", "as": "model"},
+  "driver": {"name": "the M7 build agent's driver (m7_driver.py)", "as": "script"},
+  "operator": {"name": "fable_constructor.footprint.footprint_anchors, reading {reading}", "as": "operator"}
+ },
+ "boundary_tag": "inside_beta",
+ "bound_setting": {"role": "bound_setting", "writer": "m7", "value": [
+  {"name": "box", "states": "<= 1 on each share a relation mentions (x0_h, x1_h, pA0, pA1, in that order), <= 1/2 on r, <= 1 on sA1 and sA2; parameter components carry none"},
+  {"name": "state", "states": "box, and x0_0 + x0_1 + x0_2 + x0_3 == 1 in each relation that mentions all four, and the mean survival > 0 in each relation that has one (G0_h, Gh_G0_h, Gm_M, PM, Gl_L0's denominator)"}]},
+ "run": {"role": "run", "writer": "m7", "value": {
+  "mode": "strengthened_v1", "assignment_declared_to_checker": false, "query_port": "pA1",
+  "alternatives": {
+   "A0": {"what": "the main form: one target per world with its start written in, one joint edit, no PM; X010's base; contract [id, e_<tag>]", "form": "spec", "base": "x010", "order": "ie", "bounds": ["box", "state"], "targets": ["E0", "L0", "L001", "L01", "L05", "H0", "H001", "H01", "H05", "N"]},
+   "A1": {"what": "A0 with the contract's order reversed: [e_<tag>, id] (ruling 2)", "form": "spec", "base": "x010", "order": "ei", "bounds": ["state"], "targets": ["E0", "L0", "L001", "L01", "L05", "H0", "H001", "H01", "H05", "N"]},
+   "A2": {"what": "A0 with a base that is a world: the member of the target's family (same start and constants) with r = 0, or for that member the one with r = 1/2; E0 and N have no such world (ruling 3)", "form": "spec", "base": "world", "order": "ie", "bounds": ["state"], "targets": ["L0", "L001", "L01", "L05", "H0", "H001", "H01", "H05"]},
+   "A3": {"what": "X010's form: PM kept in the target and Gm written as run_v4.py writes it (Gm4); X010's base; joint edit, sorts and bounds as A0 (ruling 3)", "form": "x010", "base": "x010", "order": "ie", "bounds": ["state"], "targets": ["E0", "L0", "L001", "L01", "L05", "H0", "H001", "H01", "H05", "N"]}},
+  "cut": "Ruling 3's cut: the alternatives A1 to A3 are run under `state` only (box is run on A0 alone); no two alternatives are combined (no reversed order with a base that is a world, and so on)."}},
+ "resource_caps": {"role": "resource_caps", "writer": "m7", "value": {"main": {"per_call_timeout_ms": 20000, "per_loop_timeout_ms": 40000}, "long_second_cap": {"per_call_timeout_ms": 60000, "per_loop_timeout_ms": 120000, "on": "A0's Gm-A cells, once, no re-run (ruling 4)"}, "source": "X010's filed cap=20000 (run_v4.py sets per_call = cap, per_loop = 2 * cap)"}},
+ "query": {"role": "query", "writer": "x010", "value": {"kind": "production", "target_ports": ["pA1"]}},
+ "contract_provenance": {"role": "contract_provenance", "writer": "m7", "value": {"contract_provenance": "declared", "scope_exclusions": [], "auto_exclude_other_edits": "never set"}},
+ "port_naming": {"role": "port_naming", "writer": "m7", "value": {"model_port": "<Acc>_<port>", "target_port": "<port>", "edit": {"id": "id", "e_<tag>": "<Acc>_e_<tag>"}, "prefix": {"Gm": "Gm_", "Gm4": "Gm_", "Gl": "Gl_", "Gh": "Gh_"}}},
+ "update_components": {"_what": "B11: the component of each account counted as its update component, for no_receipt's textual rule (M2 decision 14, compared with each of its anchors) and named in the report", "Gm": ["Gm_M"], "Gm4": ["Gm_M"], "Gl": ["Gl_L0"], "Gh": ["Gh_G0_0", "Gh_G0_1", "Gh_G0_2", "Gh_G0_3"]},
+ "x009_account_of": {"_what": "decision 14: X010's accounts matched to X009's by name (X010's docstring: 'Candidates: Gm, Gl, Gh', X009's)", "Gm": "Gm", "Gm4": "Gm", "Gl": "Gl", "Gh": "Gh"},
+ "control_accounts": ["Gm", "Gl", "Gh"]
+}

@@ -1,0 +1,18 @@
+{
+ "_what": "M7's stated transports (11_m7_checker_share_specification.md, section 4.1 and decision 9; X010's form, section 3.7). Per form and account, each model component's anchor list, written over `<h>` (haplotype index) and `<n>` (a knobbed parameter: r, sA1, sA2) so that one statement serves every world. The edit map is id -> id, e_<tag> -> <Acc>_e_<tag>; the port map is <Acc>_<port> -> <port>. Committed before any M7 code ran and before any M7 checker call; filed in the record as variant inputs before the first job set.",
+ "_written": "2026-12-17, stage 2 of the M7 build, before any M7 code ran",
+ "spec_form": {
+  "_writer": {"name": "the M7 specification's writer (an LLM agent, holding the gene-level answer, knowing X010's verdicts and the footprint rule); not a person", "as": "model"},
+  "_acceptor": null,
+  "Gm": {"Gm_I_<h>": ["I_<h>"], "Gm_P0": ["P0"], "Gm_M": ["P1", "G0_0", "G0_1"], "KGm_<n>": ["K<n>"]},
+  "Gl": {"Gl_I": ["P0", "I_0", "I_1"], "Gl_L0": ["P1", "G0_0", "G0_1", "P0"], "KGl_<n>": ["K<n>"]},
+  "Gh": {"Gh_I_<h>": ["I_<h>"], "Gh_G0_<h>": ["G0_<h>"], "Gh_P0": ["P0"], "Gh_P1": ["P1"], "KGh_<n>": ["K<n>"]}
+ },
+ "x010_form": {
+  "_writer": {"name": "X010 (build session 8): its one-to-one component glossary of run_v4.py (comp_glossary), written as anchor lists by the M7 build agent without change of pairing; not a person", "as": "model"},
+  "_acceptor": null,
+  "Gm4": {"Gm_I_<h>": ["I_<h>"], "Gm_P0": ["P0"], "Gm_M": ["PM"], "KGm_<n>": ["K<n>"]},
+  "Gl": {"Gl_I": ["P0"], "Gl_L0": ["PM"], "KGl_<n>": ["K<n>"]},
+  "Gh": {"Gh_I_<h>": ["I_<h>"], "Gh_G0_<h>": ["G0_<h>"], "Gh_P0": ["P0"], "Gh_P1": ["P1"], "KGh_<n>": ["K<n>"]}
+ }
+}

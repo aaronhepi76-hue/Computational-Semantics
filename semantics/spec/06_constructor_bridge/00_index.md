@@ -174,8 +174,10 @@ table says which.
 | Milestone | State | Where |
 |---|---|---|
 | M3, the record with replay and vary | built; re-run and reviewed by a second agent; fixes made; tests run by the orchestrating session | `src/fable_constructor/`, `tests/fable_constructor/test_m3.py`, `06_m3_record_as_built.md` |
-| M4 | specification written and read (7 points that change the build); build under way | `07_m4_grain_span_and_origin_specification.md` |
-| M5 | specification written and read (9 points that change the build); build waits for M4 | `08_m5_retention_specification.md` |
+| M4, grain and span lines, two-locus worlds, the origin of a runner claim | built; re-run and reviewed by a second agent; fixes made; its own tests run by the orchestrating session | `07_m4_grain_span_and_origin_specification.md`, `src/fable_constructor/origin.py`, `tests/fable_constructor/fixtures/m4/`, `test_m4.py` |
+| M5, retention | built; re-run and reviewed by a second agent (its sample recomputation agrees with every filed value); fix round under way | `08_m5_retention_specification.md`, `src/fable_constructor/retention.py`, `tests/fable_constructor/fixtures/m5/`, `test_m5.py` |
+| M6, operators | specification written and read (11 points that change the build); not built | `09_m6_operators_specification.md` |
+| M6b, the search for a separating world | specification being written | |
 
 **M3.** M1's runs were made again with the record on (about 1,900 events: every source, statement, input,
 compile, check and runner cell, each with its writer), and a replay of that record gave the same result for
@@ -192,6 +194,18 @@ scripts now show each change it had made unnoticed being refused, with one excep
 states: dropping the last events and rewriting the head file is not detected, because no record is committed.
 In a clean checkout the folder gives 73 passed and 21 skipped (the skipped ones compare the copied-in files
 with their sources, which are working material outside the repository); it takes about seventeen minutes.
+
+**M4.** The statement language gained lines for a second locus, for the stretch an account is about and for
+its span, and a claim that predicts the next state. From statements in that language the two-locus runner
+reproduces the table of the earlier trial it was specified against in all 30 cells (failure counts, first
+failures, and largest errors to three figures), and its populations equal that trial's bit for bit. Each
+runner claim carries marks of where its quantity comes from (the run's own state; the unit the runner passes on
+whole). The second agent's re-run agreed on every figure the milestone asks for and found eight points where
+the tests were weaker than they looked; they are fixed, and the changes it had made unnoticed are now caught.
+Three things stand as written and go to the owner's questions: the mark for a claim that only repeats the
+world's own lines is decided by the claim's text, so the same claim spelled another way is not marked (fixtures
+now show this); an empty set of marks does not show that a pass adds detail; and ten cells take different marks
+under two readings of "the unit the runner transmits", reported under each.
 
 ## 3. What waits for the owner
 

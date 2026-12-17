@@ -1,0 +1,15 @@
+# M3 fixture: the world W3' of milestone M3 (b) (02_milestones.md): W3 of statements.l1 with passing share 6/10
+# for 9/10. Written in L2 by the M3 build agent (a model) from M3's text, filed before any run of the M3 code. The id
+# is written W3p because ids are kept ASCII. A world a model writes is a conjecture (M2 specification, decision 12a).
+
+world W3p              # W3': drive weakened to 6/10, costly DD as in W3
+  heredity copying
+  locus A: D d
+  per-organism 2
+  survive DD 1/2
+  survive Dd 1
+  survive dd 1
+  pass Dd D 6/10
+  start D 1/10
+  run 40
+end

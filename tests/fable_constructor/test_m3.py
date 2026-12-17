@@ -24,7 +24,7 @@ sys.path.insert(0, M3)
 
 import m3_driver as D  # noqa: E402
 
-from fable_constructor import Record, RecordError, canonical, event_digest  # noqa: E402
+from fable_constructor import Record, RecordError, canonical, content_digest, event_digest, input_payload, statement_digest  # noqa: E402
 from fable_constructor import derive as DV  # noqa: E402
 from fable_constructor.cells import checker_provenance, effective, versions_string  # noqa: E402
 from fable_constructor.replay import NotAReplay, replay  # noqa: E402
@@ -145,9 +145,9 @@ def test_a_boundary_tag_through_loader_record(m1rec) -> None:
 
 def test_a_no_receipt(m1rec) -> None:
     rec, ctx, w = m1rec["rec"], m1rec["ctx"], E["a"]["no_receipt"]
-    b = {(c["payload"]["label"]["variant"], DV.no_receipt(rec, c)) for c in ctx["b_checks"]}
+    b = {(D.facts(rec, c)["variant"], DV.no_receipt(rec, c)) for c in ctx["b_checks"]}
     assert {nr for v, nr in b if v == "G"} == {w["G"]} and {nr for v, nr in b if v != "G"} == {w["every_O_variant"]}
-    a = {(c["payload"]["label"]["variant"], c["payload"]["label"]["job"], DV.no_receipt(rec, c)) for c in ctx["a_checks"]}
+    a = {(D.facts(rec, c)["variant"], D.facts(rec, c)["world"], DV.no_receipt(rec, c)) for c in ctx["a_checks"]}
     assert {nr for v, j, nr in a if v == "G"} == {w["a_G"]}
     assert {j: nr for v, j, nr in a if v == "O"} == w["a_O"]
     r = {e["payload"]["key"]: DV.no_receipt(rec, e) for e in ctx["runner"]}
@@ -168,10 +168,12 @@ def test_a_completeness_and_separation(m1rec) -> None:
     c = DV.completeness(rec, ctx["ev"]["family"]["digest"], ctx["b_job_sets"])
     assert (c["cells"], c["complete"]) == (E["a"]["completeness"]["one_target_cells"], E["a"]["completeness"]["complete"])
     pairs = DV.separating_pairs(rec, ctx["b_checks"])
-    by_run = Counter(rec.get(p["cells"][0])["payload"]["label"]["run"] for p in pairs)
+    by_run = Counter(D.facts(rec, rec.get(p["cells"][0]))["run"] for p in pairs)
     log(f"M3 separating pairs by run: {dict(by_run)}")
     assert all(by_run[r] > 0 for r in E["a"]["separation"]["nonempty_in"])
     assert all(by_run[r] == 0 for r in E["a"]["separation"]["empty_in"])
+    want = {k: v for k, v in E["a"]["separation"]["pairs"].items() if not k.startswith("_")}
+    assert {r: by_run[r] for r in want} == want
     assert DV.duplicate_filings(rec) == []
     log(f"M3 narrowing after refutation (derived, reported): {len(DV.narrowing_after_refutation(rec))}")
 
@@ -186,11 +188,31 @@ def test_a_replay_refused_for_another_checker(m1rec, replayed) -> None:
     assert len(rec.events) == n, "a refused replay filed an event"
 
 
+def test_a_labels_agree_with_reads(m1rec) -> None:
+    """Ruling 5: the label the driver writes beside each cell agrees with what the events its compile reads say
+    (variant, run, bound, mode, world); the tables and the vary read the latter."""
+    rec, ctx = m1rec["rec"], m1rec["ctx"]
+    bad = D.labels_against_reads(rec, ctx["b_checks"] + ctx["b_at_state"] + ctx["a_checks"] + ctx["a_at_state"])
+    assert (not bad) is E["a"]["labels_agree_with_reads"]["value"], bad[:5]
+
+
+def test_a_s7_automatic_exclusions(m1rec) -> None:
+    """The review's 1.7: S7's last row fires: the loader record lists automatic exclusions on every compile (a)
+    compile (compile_down sets auto_exclude_other_edits) and on no compile (b) compile."""
+    rec = m1rec["rec"]
+    n = Counter(e["payload"]["compiler"]["name"] for e in rec.of_kind("compile")
+                if "question.scope_exclusions(automatic)" in e["payload"]["loader_record"]["loader_filled"])
+    want = {k: v for k, v in E["a"]["s7_automatic_exclusions"].items() if not k.startswith("_")}
+    assert {k: n[k] for k in want} == want
+
+
 # ------------------------------------------------------------------------------------------------ (b)
 
 def test_b_no_earlier_event_changed(m1rec, varied) -> None:
     rec = m1rec["rec"]
     assert [e["digest"] for e in rec.events[: len(varied["before"])]] == varied["before"]
+    # the digests recomputed from the events as they stand in memory, not only the stored digest fields (review 2.6)
+    assert [event_digest(e) for e in rec.events[: len(varied["before"])]] == varied["before"]
     again = Record.load(m1rec["path"])
     assert [e["digest"] for e in again.events[: len(varied["before"])]] == varied["before"]
 
@@ -219,14 +241,19 @@ def test_b_vary_as_s3(m1rec, varied) -> None:
     other_diff = Counter(f for p in both for f in p["fields"])
     log(f"M3 vary: fields that differ between old and new cells of the same job: {dict(other_diff)}")
     assert (not status_diff) is w["old_jobs_status_and_conjuncts_as_on_the_old_target"], status_diff[:5]
+    assert all(not p["fields"] for p in both) is w["no_field_differs_in_pairs"]["value"], dict(other_diff)
     assert varied["vary"]["payload"]["changed"]["role"] == "job_family"
+    sup = varied["vary"]["payload"]["supporting"]
+    assert (len(sup["at_state_reused"]), len(sup["at_state_new"])) == (w["vary_lists_at_state_cells_read"]["reused"],
+                                                                      w["vary_lists_at_state_cells_read"]["new"])
+    assert set(sup["at_state_reused"] + sup["at_state_new"]) <= set(varied["vary"]["reads"])
 
 
 def _cells_by(rec, checks):
     out = {}
     for c in checks:
-        lab = c["payload"]["label"]
-        out[(lab["run"], lab["bound"], lab["variant"], lab["job"])] = effective(c["payload"]["result"], c["payload"]["rerun"])
+        f = D.facts(rec, c)
+        out[(f["run"], f["bound"], f["variant"], f["world"])] = effective(c["payload"]["result"], c["payload"]["rerun"])
     return out
 
 
@@ -248,8 +275,8 @@ def test_b_w3p_cells(m1rec, varied) -> None:
             want, got = ("refuted", "id"), (e["status"], (e["counterexample"] or {}).get("pair"))
         if got != want:
             bad.append(f"{run}/{bound}/{v}/W3p: {got} != {want}")
-    ats = {(c["payload"]["label"]["run"], c["payload"]["label"]["bound"], c["payload"]["label"]["variant"]):
-           effective(c["payload"]["result"], c["payload"]["rerun"]) for c in varied["new_at"]}
+    ats = {(f["run"], f["bound"], f["variant"]): effective(c["payload"]["result"], c["payload"]["rerun"])
+           for c in varied["new_at"] for f in [D.facts(rec, c)]}
     for (run, bound, v), e in ats.items():
         f1 = (e["conjunct_status"] or {}).get("F1")
         if v == "G":
@@ -287,9 +314,10 @@ def test_b_counts_and_readings(m1rec, varied) -> None:
 
 def test_b_relation_refuses_mixed_digests(m1rec, varied) -> None:
     rec, ctx = m1rec["rec"], m1rec["ctx"]
-    one = [c for c in varied["new_checks"] if c["payload"]["label"]["run"] == "strengthened_v1" and c["payload"]["label"]["bound"] == "pos"]
+    v1pos = lambda c: (D.facts(rec, c)["run"], D.facts(rec, c)["bound"]) == ("strengthened_v1", "pos")  # noqa: E731
+    one = [c for c in varied["new_checks"] if v1pos(c)]
     assert DV.relation_cells(rec, one) == one
-    old = [c for c in ctx["b_checks"] if c["payload"]["label"]["run"] == "strengthened_v1" and c["payload"]["label"]["bound"] == "pos"]
+    old = [c for c in ctx["b_checks"] if v1pos(c)]
     with pytest.raises(RecordError) as e:
         DV.relation_cells(rec, old[:3] + one[:3])
     assert (e.value.code == "mixed_digests") is E["b"]["mixing_refused"]
@@ -306,28 +334,56 @@ def test_b_w3p_unadmitted_conjecture(m1rec, varied) -> None:
 PERSON = {"name": "a person", "as": "person"}
 MODEL = {"name": "a model session", "as": "model"}
 SCRIPT = {"name": "a script", "as": "script"}
+CHECKER = {"name": "a checker", "as": "checker"}
+RUNNER = {"name": "a runner", "as": "runner"}
+WORLD_X = {"survive": {"DD": "1"}}
 
 
 def small_record(tmp_path) -> tuple[Record, dict]:
     rec = Record(str(tmp_path / "small.jsonl"), clock=lambda: "2026-12-17T00:00:00+00:00")
-    w = rec.append("statement", MODEL, {"text": "world X", "language": "L2", "parser": {}, "content": {}, "content_digest": "stmt_sha256:x"},
+    w = rec.append("statement", MODEL, {"text": "world X", "language": "L2", "parser": {}, "block_kind": "world",
+                                        "content": WORLD_X, "content_digest": statement_digest("world", WORLD_X)},
                    boundary="inside_beta")
     return rec, w
 
 
+def _compile_payload(spec: dict) -> dict:
+    return {"spec": spec, "compiler": {}, "loader_record": {}, "spec_content_digest": content_digest("spec", spec),
+            "target_content_digest": content_digest("target", spec.get("target_org"))}
+
+
+def small_cells(rec: Record, w: dict) -> dict:
+    """A job family, two variants, a family of the first, a job set, a compile of the first variant, and a check
+    of it: what the record accepts, as the ground for the refusals after the review."""
+    ev = {"w": w}
+    ev["fam"] = rec.append("input", MODEL, input_payload("job_family", {}), boundary="inside_beta")
+    ev["var"] = rec.append("input", MODEL, input_payload("variant", {"name": "v"}), boundary="inside_beta")
+    ev["var2"] = rec.append("input", MODEL, input_payload("variant", {"name": "v2"}), boundary="inside_beta")
+    ev["family"] = rec.append("input", MODEL, input_payload("family", {"members": [{"name": "v", "event": ev["var"]["digest"]}]}),
+                              reads=[ev["var"]["digest"]], boundary="inside_beta")
+    ev["js"] = rec.append("job_set", SCRIPT, {"form": "one_target", "target_content_digest": "target_sha256:x", "jobs": []},
+                          reads=[ev["fam"]["digest"]])
+    ev["comp"] = rec.append("compile", SCRIPT, _compile_payload({}), reads=[ev["js"]["digest"], ev["var"]["digest"]])
+    ev["check"] = rec.append("check", CHECKER, {"result": {}, "call": {}, "checker": {}},
+                             reads=[ev["comp"]["digest"], ev["family"]["digest"]])
+    return ev
+
+
 def test_c_refused_on_append(tmp_path) -> None:
     rec, w = small_record(tmp_path)
+    q = input_payload("query", 1)
     cases = {
-        "writer missing": dict(kind="input", writer=None, payload={"role": "query", "value": 1}, boundary="inside_beta"),
-        "writer without name": dict(kind="input", writer={"as": "model"}, payload={"role": "query", "value": 1}, boundary="inside_beta"),
-        "writer.as not a kind of writer": dict(kind="input", writer={"name": "x", "as": "oracle"}, payload={"role": "query", "value": 1}, boundary="inside_beta"),
-        "boundary missing for a model": dict(kind="input", writer=MODEL, payload={"role": "query", "value": 1}),
-        "boundary missing for a person": dict(kind="input", writer=PERSON, payload={"role": "query", "value": 1}),
-        "boundary not a tag": dict(kind="input", writer=MODEL, payload={"role": "query", "value": 1}, boundary="inside"),
-        "a machine writer stating outside_beta": dict(kind="input", writer=SCRIPT, payload={"role": "query", "value": 1}, boundary="outside_beta"),
-        "admission by a model": dict(kind="admission", writer=MODEL, payload={"world_content_digest": "stmt_sha256:x"}, reads=[w["digest"]], boundary="inside_beta"),
-        "acceptor not a person": dict(kind="input", writer=MODEL, payload={"role": "query", "value": 1}, boundary="inside_beta", acceptor=MODEL),
-        "reads naming no earlier event": dict(kind="input", writer=MODEL, payload={"role": "query", "value": 1}, boundary="inside_beta", reads=["ev_sha256:nothing"]),
+        "writer missing": dict(kind="input", writer=None, payload=q, boundary="inside_beta"),
+        "writer without name": dict(kind="input", writer={"as": "model"}, payload=q, boundary="inside_beta"),
+        "writer.as not a kind of writer": dict(kind="input", writer={"name": "x", "as": "oracle"}, payload=q, boundary="inside_beta"),
+        "boundary missing for a model": dict(kind="input", writer=MODEL, payload=q),
+        "boundary missing for a person": dict(kind="input", writer=PERSON, payload=q),
+        "boundary not a tag": dict(kind="input", writer=MODEL, payload=q, boundary="inside"),
+        "a machine writer stating outside_beta": dict(kind="input", writer=SCRIPT, payload=q, boundary="outside_beta"),
+        "admission by a model": dict(kind="admission", writer=MODEL, payload={"world_content_digest": w["payload"]["content_digest"]},
+                                     reads=[w["digest"]], boundary="inside_beta"),
+        "acceptor not a person": dict(kind="input", writer=MODEL, payload=q, boundary="inside_beta", acceptor=MODEL),
+        "reads naming no earlier event": dict(kind="input", writer=MODEL, payload=q, boundary="inside_beta", reads=["ev_sha256:nothing"]),
     }
     refused = []
     for name, kw in cases.items():
@@ -338,22 +394,78 @@ def test_c_refused_on_append(tmp_path) -> None:
             refused.append(name)
         assert len(rec.events) == n
     # a check of the one_target form without its family
-    fam = rec.append("input", MODEL, {"role": "job_family", "value": {}}, boundary="inside_beta")
-    var = rec.append("input", MODEL, {"role": "variant", "value": {}}, boundary="inside_beta")
+    fam = rec.append("input", MODEL, input_payload("job_family", {}), boundary="inside_beta")
+    var = rec.append("input", MODEL, input_payload("variant", {"name": "v"}), boundary="inside_beta")
     js = rec.append("job_set", SCRIPT, {"form": "one_target", "target_content_digest": "target_sha256:x", "jobs": []}, reads=[fam["digest"]])
-    comp = rec.append("compile", SCRIPT, {"spec": {}, "compiler": {}, "loader_record": {}, "spec_content_digest": "", "target_content_digest": ""},
-                      reads=[js["digest"], var["digest"]])
+    comp = rec.append("compile", SCRIPT, _compile_payload({}), reads=[js["digest"], var["digest"]])
     try:
-        rec.append("check", {"name": "checker", "as": "checker"}, {"result": {}, "call": {}, "checker": {}}, reads=[comp["digest"]])
+        rec.append("check", CHECKER, {"result": {}, "call": {}, "checker": {}}, reads=[comp["digest"]])
     except RecordError:
         refused.append("a check of the one_target form without its family")
     assert refused == E["c"]["refused_on_append"]
     # and what the record accepts: a person's admission and acceptance; the world stays a conjecture
-    adm = rec.append("admission", PERSON, {"world_content_digest": "stmt_sha256:x", "read": "nothing"}, reads=[w["digest"]], boundary="outside_beta")
+    wd = w["payload"]["content_digest"]
+    adm = rec.append("admission", PERSON, {"world_content_digest": wd, "read": "nothing"}, reads=[w["digest"]], boundary="outside_beta")
     rec.append("acceptance", PERSON, {"event": comp["digest"]}, reads=[comp["digest"]], boundary="outside_beta")
-    st = DV.world_status(rec, "stmt_sha256:x")
+    st = DV.world_status(rec, wd)
     assert st["admitted"] and st["conjecture"] and adm["digest"] in st["from_events"]
     assert DV.acceptance(rec, comp["digest"])["accepted"] and not DV.acceptance(rec, js["digest"])["accepted"]
+    Record.load(rec.path)
+
+
+# the refusal each case after the review is expected to meet (its code), so that a case refused for another
+# reason does not count
+AFTER_REVIEW_CODES = {
+    "a check filed by a model": "writer_of_kind", "a runner cell filed by a script": "writer_of_kind",
+    "a compile filed by a model": "writer_of_kind", "a compile whose only account read is a world statement": "reads",
+    "a check over an empty family": "empty_family", "a check whose variant is not in its family": "not_in_family",
+    "an admission naming another content digest": "admission_digest",
+    "a statement whose content digest is not its content's": "content_digest",
+    "an input whose content digest is not its role's and value's": "content_digest",
+    "a family naming an event it does not read": "payload_ref"}
+
+
+def test_c_refused_on_append_after_review(tmp_path) -> None:
+    """Rulings 1 and 3 (the review's 1.4 and 1.5): who may file what, S5's refusals, and stored digests."""
+    rec, w = small_record(tmp_path)
+    ev = small_cells(rec, w)
+    d = {k: e["digest"] for k, e in ev.items()}
+    empty = rec.append("input", MODEL, input_payload("family", {"members": []}), boundary="inside_beta")
+    other = rec.append("input", MODEL, input_payload("family", {"members": [{"name": "v2", "event": d["var2"]}]}),
+                       reads=[d["var2"]], boundary="inside_beta")
+    chk = {"result": {"status": "certified"}, "call": {}, "checker": {}}
+    rc = {"verdict": "holds", "runner": {}, "runner_part": {}}
+    cases = {
+        "a check filed by a model": dict(kind="check", writer=MODEL, payload=chk, reads=[d["comp"], d["family"]], boundary="inside_beta"),
+        "a runner cell filed by a script": dict(kind="runner_cell", writer=SCRIPT, payload=rc, reads=[d["w"]]),
+        "a compile filed by a model": dict(kind="compile", writer=MODEL, payload=_compile_payload({}), reads=[d["js"], d["var"]],
+                                           boundary="inside_beta"),
+        "a compile whose only account read is a world statement": dict(kind="compile", writer=SCRIPT, payload=_compile_payload({}),
+                                                                       reads=[d["js"], d["w"]]),
+        "a check over an empty family": dict(kind="check", writer=CHECKER, payload=chk, reads=[d["comp"], empty["digest"]]),
+        "a check whose variant is not in its family": dict(kind="check", writer=CHECKER, payload=chk, reads=[d["comp"], other["digest"]]),
+        "an admission naming another content digest": dict(kind="admission", writer=PERSON, payload={"world_content_digest": "stmt_sha256:other"},
+                                                           reads=[d["w"]], boundary="outside_beta"),
+        "a statement whose content digest is not its content's": dict(
+            kind="statement", writer=MODEL, boundary="inside_beta",
+            payload={"text": "world Y", "language": "L2", "parser": {}, "block_kind": "world", "content": {"survive": {"DD": "1/2"}},
+                     "content_digest": statement_digest("world", WORLD_X)}),
+        "an input whose content digest is not its role's and value's": dict(
+            kind="input", writer=MODEL, boundary="inside_beta", payload=dict(input_payload("query", 1), value=2)),
+        "a family naming an event it does not read": dict(
+            kind="input", writer=MODEL, boundary="inside_beta", payload=input_payload("family", {"members": [{"name": "v", "event": d["var"]}]})),
+    }
+    refused, codes = [], {}
+    for name, kw in cases.items():
+        n = len(rec.events)
+        try:
+            rec.append(**kw)
+        except RecordError as e:
+            refused.append(name)
+            codes[name] = e.code
+        assert len(rec.events) == n
+    assert refused == E["c"]["refused_on_append_after_review"]
+    assert codes == {k: AFTER_REVIEW_CODES[k] for k in refused}
     Record.load(rec.path)
 
 
@@ -363,9 +475,34 @@ def _rewrite(path: str, events: list[dict]) -> None:
             f.write(canonical(e).decode("ascii") + "\n")
 
 
+def rechain(events: list[dict], k: int) -> list[dict]:
+    """Every digest and prev from event k on recomputed, and every earlier digest an event names (in its reads
+    and inside its payload) replaced by the new one: an edit that leaves the chain whole."""
+    old_to_new: dict[str, str] = {}
+    for i in range(k, len(events)):
+        events[i]["reads"] = [old_to_new.get(r, r) for r in events[i]["reads"]]
+        if old_to_new:
+            t = json.dumps(events[i]["payload"])
+            for o, n in old_to_new.items():
+                t = t.replace(o, n)
+            events[i]["payload"] = json.loads(t)
+        if i > 0:
+            events[i]["prev"] = events[i - 1]["digest"]
+        new = event_digest(events[i])
+        old_to_new[events[i]["digest"]] = new
+        events[i]["digest"] = new
+    return events
+
+
+def _write_with_head(path: str, events: list[dict]) -> None:
+    _rewrite(path, events)
+    with open(path + ".head", "w") as f:
+        json.dump({"seq": events[-1]["seq"], "digest": events[-1]["digest"]}, f)
+
+
 def test_c_refused_on_load(tmp_path) -> None:
     rec, _ = small_record(tmp_path)
-    rec.append("input", MODEL, {"role": "query", "value": 1}, boundary="inside_beta")
+    rec.append("input", MODEL, input_payload("query", 1), boundary="inside_beta")
     refused = []
     for name, field in (("an event line without writer", "writer"), ("an event line without boundary", "boundary")):
         evs = json.loads(json.dumps(rec.events))
@@ -382,6 +519,35 @@ def test_c_refused_on_load(tmp_path) -> None:
             if e.code == "missing_field" and e.seq == 1:
                 refused.append(name)
     assert refused == E["c"]["refused_on_load"]
+
+
+def test_c_refused_on_load_after_review(tmp_path) -> None:
+    """Ruling 1: a stored object is digested again on load; digests named inside payloads are checked. Each copy
+    has its chain and head rewritten, so only these checks can refuse it."""
+    rec, w = small_record(tmp_path)
+    ev = small_cells(rec, w)
+    seq = {k: e["seq"] for k, e in ev.items()}
+    got = {}
+
+    def edited(name, k, edit):
+        evs = json.loads(json.dumps(rec.events))
+        edit(evs)
+        rechain(evs, k)
+        p = str(tmp_path / f"edit_{len(got)}.jsonl")
+        _write_with_head(p, evs)
+        try:
+            Record.load(p)
+            got[name] = "loads clean"
+        except RecordError as e:
+            got[name] = e.code
+
+    edited("a statement's content edited, digest kept, chain and head rewritten", seq["w"],
+           lambda evs: evs[seq["w"]]["payload"]["content"]["survive"].update(DD="1/7"))
+    edited("a compile's spec edited, digest kept, chain and head rewritten", seq["comp"],
+           lambda evs: evs[seq["comp"]]["payload"]["spec"].update(edited=True))
+    edited("a payload naming an event that is not earlier (chain and head rewritten)", seq["family"],
+           lambda evs: evs[seq["family"]]["payload"]["value"]["members"][0].update(event=evs[seq["comp"]]["digest"]))
+    assert got == E["c"]["refused_on_load_after_review"]
 
 
 # ------------------------------------------------------------------------------------------------ (d)
@@ -407,14 +573,7 @@ def test_d_edit_of_an_earlier_event(m1rec, varied, tmp_path) -> None:
     b = str(tmp_path / "edited_rechained.jsonl")
     e2 = json.loads(json.dumps(evs))
     e2[k]["payload"]["edited"] = True
-    old_to_new = {}
-    for i in range(k, len(e2)):
-        e2[i]["reads"] = [old_to_new.get(r, r) for r in e2[i]["reads"]]
-        if i > 0:
-            e2[i]["prev"] = e2[i - 1]["digest"]
-        new = event_digest(e2[i])
-        old_to_new[e2[i]["digest"]] = new
-        e2[i]["digest"] = new
+    rechain(e2, k)  # reads and the digests named inside payloads remapped (review 2.6)
     _rewrite(b, e2)
     shutil.copy(src + ".head", b + ".head")
     with pytest.raises(RecordError) as y:
@@ -446,6 +605,11 @@ def test_e_derivation10(tmp_path) -> None:
     assert (e.value.code == "no_family") is w["enters_no_relation"]
     assert all(DV.cell_worlds(rec, c) is None for c in cells.values())
     Record.load(rec.path)
+    # B8: the same calls with organizations compiled by validate_static_and_algebra, as test_w1_deriv10.py makes
+    # them, give the recorded status and details_json (ruling 7)
+    same = D.derivation10_compiled_same(cells)
+    log(f"M3 (e) compiled organisations against round-tripped IR (status, details): {same}")
+    assert all(a and b for a, b in same.values()) is w["compiled_orgs_same"]["value"]
 
 
 # ------------------------------------------------------------------------------------------------ S2
@@ -465,3 +629,67 @@ def test_s2_timeout_comparison() -> None:
     }
     got = {k: compare_check(*v)["outcome"] for k, v in cases.items()}
     assert got == {k: v for k, v in E["s2"].items() if not k.startswith("_")}
+
+
+# ------------------------------------------------------------------------------------------------ the M2 run (ruling 4)
+
+@pytest.fixture(scope="module")
+def m2rec(tmp_path_factory):
+    out = os.environ.get("M3_RECORD_DIR") or str(tmp_path_factory.mktemp("m3_m2_record"))
+    path = os.path.join(out, "m2_record.jsonl")
+    for p in (path, path + ".head"):
+        if os.path.exists(p):
+            os.remove(p)
+    built = D.build_m2_record(path, progress=lambda m: log(f"M3 M2 run: {m}"))
+    built["path"] = path
+    return built
+
+
+def test_m2_run_statements_and_family(m2rec) -> None:
+    """Decisions 15 and 16 on the L2 account statements: each a statement with its own identity, the family of
+    variants listing them, completeness by the account each compile reads, and the family report."""
+    rec, ctx, w = m2rec["rec"], m2rec["ctx"], E["m2_run"]
+    accs = [e for e in rec.of_kind("statement") if e["payload"]["block_kind"] == "account"]
+    assert len(accs) == w["account_statements"]
+    assert len({e["payload"]["content_digest"] for e in accs}) == w["distinct_account_identities"]
+    assert len(DV.duplicate_filings(rec)) == w["duplicate_filings"]
+    assert len(ctx["checks"]) == w["checks"]
+    fam = ctx["ev"]["family"]["digest"]
+    c = DV.completeness(rec, fam, [ctx["job_set"]["digest"]])
+    assert (c["complete"], c["cells"]) == (w["complete"], w["checks"]), c["missing"][:5]
+    rep = DV.family_report(rec, fam)
+    log(f"M3 M2 run family report: {rep}")
+    assert rep["members_not_among_any_rivals"] == w["family_report"]["members_not_among_any_rivals"]
+    assert rep["rivals_not_in_family"]["P1t"] == w["family_report"]["P1t_rivals_not_in_family"]
+    assert rep["rivals_not_in_family"]["P1"] == w["family_report"]["P1_rivals_not_in_family"]
+    assert D.labels_against_reads(rec, ctx["checks"]) == []
+
+
+def test_m2_run_cells_are_m1s(m2rec) -> None:
+    """The 63 cells equal M1's (b) cells of strengthened_v1 and pos, field by field (m2_compare_with_m1 names the
+    fields), the candidate's id apart; the boundary tag is the account statement event's."""
+    rec, ctx, w = m2rec["rec"], m2rec["ctx"], E["m2_run"]
+    bad = D.m2_compare_with_m1(rec, ctx["checks"])
+    assert (not bad) is w["every_field_equal"], json.dumps(bad[:5], default=str)[:3000]
+    for c in ctx["checks"]:
+        comp = DV.compile_of(rec, c)
+        acc = rec.get(DV.account_of(rec, c))
+        lr = comp["payload"]["loader_record"]
+        assert "candidate.author_boundary_tag" not in lr["loader_filled"]
+        assert lr["loaded"]["candidate"]["author_boundary_tag"] == acc["boundary"] == w["boundary_tag_from_statement_event"]
+        assert lr["loaded"]["candidate"]["candidate_id"] == "cand_" + acc["payload"]["id"]
+    nr = {(D.facts(rec, c)["variant"], DV.no_receipt(rec, c)) for c in ctx["checks"]}
+    assert {v for a, v in nr if a == "Gu"} == {w["no_receipt"]["Gu"]}
+    assert {v for a, v in nr if a != "Gu"} == {w["no_receipt"]["every_O_variant"]}
+    assert (DV.relation_cells(rec, ctx["checks"]) == ctx["checks"]) is w["relation_accepts_the_63"]
+
+
+def test_m2_run_replay(m2rec) -> None:
+    rec = m2rec["rec"]
+    ev, _ = replay(rec, REPO, parsers=D.parsers(), recompilers=D.recompilers())
+    p = ev["payload"]
+    log(f"M3 M2 run replay summary: {p['summary']}")
+    rows = [r for v in ("statements", "compiles", "checks", "derived") for r in p[v]]
+    assert all(r["outcome"] == "same" for r in rows) is E["m2_run"]["replay_every_row_same"], [r for r in rows if r["outcome"] != "same"][:5]
+    assert len(p["statements"]) == len(rec.of_kind("statement")) and p["is_replay"] is True
+    Record.load(rec.path)

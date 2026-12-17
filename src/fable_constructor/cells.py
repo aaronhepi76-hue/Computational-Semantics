@@ -17,7 +17,7 @@ from typing import Any
 from fable_harness.ir import CandidateAccountIR, OrganizationIR, QuestionIR, load_compact_spec
 from fable_harness.kernel import KernelResourceCaps, check_account
 
-from .record import Record, content_digest
+from .record import Record, RecordError, content_digest
 
 VERSION_KEYS = ("python", "z3-solver", "clingo", "pydantic")
 BUILT_IR_CLASSES = {"OrganizationIR": OrganizationIR, "QuestionIR": QuestionIR, "CandidateAccountIR": CandidateAccountIR}
@@ -106,7 +106,8 @@ def call_record(indices: dict | None, indices_passed: bool, caps: dict | None = 
                      "source": "passed" if caps is not None else "checker_default"},
             "indices_passed": indices_passed, "indices": indices if indices_passed else None,
             "ledger_passed": False, "new_ledger_entry_passed": False,
-            "require_scope_exclusions": True, "relabelling_edits": [], "enforce_respect": False}
+            "require_scope_exclusions": True, "relabelling_edits": [], "enforce_respect": False,
+            "claim_name": "check_account"}
 
 
 # ------------------------------------------------------------------------------------------------ reading a verdict
@@ -159,15 +160,29 @@ def effective(result: dict, rerun: dict | None) -> dict:
 
 # ------------------------------------------------------------------------------------------------ running a check
 
-def _run_spec(spec: dict, call: dict) -> dict:
-    b = load_compact_spec(json.loads(json.dumps(spec)))
-    kw: dict[str, Any] = {}
-    if call["indices_passed"]:
-        kw["indices"] = b.indices
+def _call_kwargs(call: dict) -> dict[str, Any]:
+    """The recorded call, passed as recorded (ruling 1): the keyword arguments beside the four objects."""
+    kw: dict[str, Any] = {"require_scope_exclusions": call["require_scope_exclusions"],
+                          "relabelling_edits": list(call["relabelling_edits"]), "enforce_respect": call["enforce_respect"]}
+    if call.get("claim_name") is not None:
+        kw["claim_name"] = call["claim_name"]
     if call["caps"]["passed"]:
         kw["caps"] = KernelResourceCaps(**call["caps"]["values"])
     if call["mode_argument"] is not None:
         kw["cfs_semantics_mode"] = call["mode_argument"]
+    if call["ledger_passed"] or call["new_ledger_entry_passed"]:
+        raise RecordError("call_not_replayable", "a ledger was passed; the record does not store one")
+    return kw
+
+
+def _run_spec(spec: dict, call: dict) -> dict:
+    b = load_compact_spec(json.loads(json.dumps(spec)))
+    kw = _call_kwargs(call)
+    if call["indices_passed"]:
+        # the indices are the loader's for this spec; they must be the recorded ones
+        if b.indices.model_dump(mode="json") != call["indices"]:
+            raise RecordError("indices_differ", "the loader's indices for the stored spec are not the recorded ones")
+        kw["indices"] = b.indices
     return read_verdict(check_account(b.target_org, b.candidate.model_org, b.question, b.candidate, **kw))
 
 
@@ -178,19 +193,23 @@ def rebuild_built_ir(value: dict) -> dict:
 
 def _run_built_ir(value: dict, call: dict) -> dict:
     o = rebuild_built_ir(value)
-    kw: dict[str, Any] = {}
-    if call["caps"]["passed"]:
-        kw["caps"] = KernelResourceCaps(**call["caps"]["values"])
-    if call["mode_argument"] is not None:
-        kw["cfs_semantics_mode"] = call["mode_argument"]
+    kw = _call_kwargs(call)
+    if call["indices_passed"]:
+        raise RecordError("call_not_replayable", "indices passed with built IR are not stored")
     return read_verdict(check_account(o["target"], o["model"], o["question"], o["candidate"], **kw))
 
 
 def run_recorded(rec: Record, check_payload_call: dict, source: dict) -> tuple[dict, dict | None]:
-    """Run a check from what the record stores: the spec of a compile event, or a built_ir input."""
+    """Run a check from what the record stores: the spec of a compile event, or a built_ir input. The stored
+    object is digested again before it is used and refused if it no longer has its recorded digest (ruling 1)."""
+    p = source["payload"]
     if source["kind"] == "compile":
-        return with_rerun(lambda: _run_spec(source["payload"]["spec"], check_payload_call))
-    return with_rerun(lambda: _run_built_ir(source["payload"]["value"], check_payload_call))
+        if content_digest("spec", p["spec"]) != p["spec_content_digest"]:
+            raise RecordError("content_digest", "the stored spec no longer has its recorded digest", source["seq"])
+        return with_rerun(lambda: _run_spec(p["spec"], check_payload_call))
+    if content_digest("input", {"role": p["role"], "value": p["value"]}) != p.get("content_digest"):
+        raise RecordError("content_digest", "the stored built IR no longer has its recorded digest", source["seq"])
+    return with_rerun(lambda: _run_built_ir(p["value"], check_payload_call))
 
 
 def built_ir_value(objects: dict[str, Any]) -> dict:

@@ -8,6 +8,13 @@
 - `parsers`, `recompilers`, `runners`, `derive_readings`: what replay is handed.
 - `run_vary_w3p`: the vary of M3 (b), S3.
 - `record_derivation10`: decision 17, M3 (e).
+- `build_m2_record`: fix round 1, ruling 4: the L2 account statements of M2's fixture filed, compiled by M2's
+  compile and checked (strengthened_v1, pos: 63 cells).
+
+After the review (fix round 1): what replay recompiles or re-runs is taken from the record (the source texts, the
+statements' content, the job family, the variant and target inputs); the code and data files each compiler or
+runner reads from disk are listed in its ref and checked first. A cell's run, bound, mode, variant and world are
+read from the events its compile reads (`facts`), not from the label the driver writes beside it.
 
 Fixture code for a test. It imports M1's and M2's fixture code read-only.
 """
@@ -15,6 +22,7 @@ from __future__ import annotations
 
 import contextlib
 import copy
+import hashlib
 import json
 import os
 import sys
@@ -41,9 +49,10 @@ import lang_m2 as L2  # noqa: E402
 import m1_common as C  # noqa: E402
 from readings import r1, r1_model_side  # noqa: E402
 
-from fable_constructor.cells import call_record, checker_provenance, file_check, file_compile, built_ir_value  # noqa: E402
-from fable_constructor.derive import no_receipt, reads_of  # noqa: E402
-from fable_constructor.record import Record, content_digest, file_sha256  # noqa: E402
+from fable_constructor.cells import built_ir_value, call_record, checker_provenance, effective, file_check, file_compile  # noqa: E402
+from fable_constructor.derive import account_of, compile_of, job_of, job_set_of, no_receipt, reads_of  # noqa: E402
+from fable_constructor.record import Record, content_digest, file_sha256, input_payload  # noqa: E402
+from fable_constructor.replay import compared  # noqa: E402
 
 TAG = "inside_beta"   # stated by the M3 build agent for every person or model event (choice B4); not a judgment
 INPUTS = C.load_json("inputs.json")
@@ -60,8 +69,14 @@ def rel(path: str) -> str:
     return os.path.relpath(path, REPO)
 
 
-def ref(name: str, path: str, **extra) -> dict:
-    return {"name": name, "file": rel(path), "sha256": file_sha256(path), **extra}
+def ref(name: str, path: str, data: tuple = (), **extra) -> dict:
+    """A compiler, runner or parser: its code file and, under `data_files`, every other file it reads from disk
+    when replay calls it (the modules it imports from the fixtures, the JSON it loads, and this driver, which
+    wraps it), each with its sha256; replay checks them all before calling it (ruling 1)."""
+    out = {"name": name, "file": rel(path), "sha256": file_sha256(path), **extra}
+    if data:
+        out["data_files"] = [{"file": rel(p), "sha256": file_sha256(p)} for p in data]
+    return out
 
 
 def as_of(writer: str) -> str:
@@ -85,12 +100,18 @@ def plain(x):
     return x
 
 
-PARSER = ref("lang_m2", os.path.join(M2, "lang_m2.py"), version=L2.PARSER_VERSION)
-COMPILE_B = ref("compile_b", os.path.join(M1, "compile_b.py"))
-COMPILE_DOWN = ref("compile_down", os.path.join(M1, "lang1_m1.py"))
-AT_STATE_A = ref("at_state_call", os.path.join(M1, "compile_a.py"))
-RUNNER_A = ref("x008_runner", os.path.join(M1, "lang1_m1.py"))
-RUNNER_B = ref("lang1b", os.path.join(X008, "lang1b.py"))
+DRIVER = os.path.abspath(__file__)
+_m1 = lambda n: os.path.join(M1, n)  # noqa: E731
+PARSER = ref("lang_m2", os.path.join(M2, "lang_m2.py"), data=(DRIVER,), version=L2.PARSER_VERSION)
+COMPILE_B = ref("compile_b", _m1("compile_b.py"),
+                data=(_m1("inputs.json"), _m1("m1_common.py"), _m1("lang1_m1.py"), _m1("readings.py"), DRIVER))
+COMPILE_DOWN = ref("compile_down", _m1("lang1_m1.py"), data=(_m1("compile_a.py"), DRIVER))
+AT_STATE_A = ref("at_state_call", _m1("compile_a.py"),
+                 data=(_m1("m1_common.py"), _m1("lang1_m1.py"), os.path.join(X008, "lang1b.py"),
+                       os.path.join(X008, "lang1.py"), _m1("readings.py"), DRIVER))
+RUNNER_A = ref("x008_runner", _m1("lang1_m1.py"), data=(_m1("compile_a.py"), DRIVER))
+RUNNER_B = ref("lang1b", os.path.join(X008, "lang1b.py"), data=(os.path.join(X008, "lang1.py"), DRIVER))
+COMPILE_M2 = ref("compile_m2", os.path.join(M2, "compile_m2.py"), data=(os.path.join(M2, "lang_m2.py"), DRIVER))
 
 
 # ------------------------------------------------------------------------------------------------ capture
@@ -115,18 +136,29 @@ def capturing(module, attr: str = "load_compact_spec"):
         setattr(module, attr, real)
 
 
-def spec_b(args: dict) -> dict:
-    """compile_b's spec for one cell, captured at its loader call."""
+def _spec_b(form: str, run: str, bound: str, variant: str, job: str | None, base: dict, worlds: dict) -> dict:
+    """compile_b's spec for one cell, captured at its loader call. at_state: `base` is the state, pinned."""
     with capturing(compile_b) as got:
         try:
-            if args["form"] == "one_target":
-                compile_b.Build(args["run"], args["bound"], args["base"], args["worlds"]).check(args["variant"], args["job"])
+            if form == "one_target":
+                compile_b.Build(run, bound, base, worlds).check(variant, job)
             else:
-                st = args["state"]
-                compile_b.Build(args["run"], args["bound"], st, {}, pins=st).check(args["variant"], None)
+                compile_b.Build(run, bound, base, {}, pins=base).check(variant, None)
         except _Captured:
             pass
     return got[0]
+
+
+def spec_b(args: dict, rec: Record, ev: dict) -> dict:
+    """The recompile of a compile_b event, from the record: the variant is the variant input the compile reads,
+    the states are read from the statements its job set reads (the job family's, or the one world's)."""
+    variant = rec.get(account_of(rec, ev))["payload"]["value"]["name"]
+    js = reads_of(rec, ev, "job_set")[0]
+    if args["form"] == "one_target":
+        base, worlds = family_states(rec, reads_of(rec, js, "input", "job_family")[0])
+        return _spec_b("one_target", args["run"], args["bound"], variant, args["job"], base, worlds)
+    st = state_of_content(reads_of(rec, js, "statement")[0]["payload"]["content"])
+    return _spec_b("at_state", args["run"], args["bound"], variant, None, st, {})
 
 
 def compile_down_specs(world_id: str, world: dict, base: dict, mode: str) -> tuple[dict, dict]:
@@ -140,28 +172,47 @@ def compile_down_specs(world_id: str, world: dict, base: dict, mode: str) -> tup
     return cd, dict(zip(accs, got))
 
 
-def spec_at_state_a(args: dict) -> dict:
+def _spec_at_state_a(st: dict, account: str, mode: str) -> dict:
     with capturing(compile_a) as got:
         try:
-            compile_a.at_state_call(args["state"], args["account"], args["mode"])
+            compile_a.at_state_call(st, account, mode)
         except _Captured:
             pass
     return got[0]
 
 
-def _l1_worlds() -> dict:
-    blocks = L.parse(open(SRC["statements.l1"]).read())
-    return {b.id: b.parsed for b in blocks if not b.refusals and b.kind == "world"}
+def spec_at_state_a(args: dict, rec: Record, ev: dict) -> dict:
+    """The recompile of an at-state call of compile (a): the state from the statement its job set reads."""
+    js = reads_of(rec, ev, "job_set")[0]
+    st = state_of_content(reads_of(rec, js, "statement")[0]["payload"]["content"])
+    return _spec_at_state_a(st, args["account"], args["mode"])
 
 
-def recompile_down(args: dict) -> dict:
-    ws = _l1_worlds()
-    _, specs = compile_down_specs(args["world"], ws[args["world"]], ws["W0"], args["mode"])
+def source_text(src_ev: dict) -> str:
+    """A source's text as the record holds it; load has checked it against the source's sha256 (ruling 1)."""
+    return src_ev["payload"]["text"]
+
+
+def _l1_worlds(text: str) -> dict:
+    return {b.id: b.parsed for b in L.parse(text) if not b.refusals and b.kind == "world"}
+
+
+def _source_read(rec: Record, ev: dict, language: str) -> dict:
+    return next(e for e in reads_of(rec, ev, "source") if e["payload"]["language"] == language)
+
+
+def recompile_down(args: dict, rec: Record, ev: dict) -> dict:
+    """The recompile of a compile_down event: X008's worlds parsed from the source text the compile reads; the
+    world is the statement its job set reads."""
+    ws = _l1_worlds(source_text(_source_read(rec, ev, "L1")))
+    wid = reads_of(rec, reads_of(rec, ev, "job_set")[0], "statement")[0]["payload"]["id"]
+    _, specs = compile_down_specs(wid, ws[wid], ws["W0"], args["mode"])
     return specs[args["account"]]
 
 
 def recompilers() -> dict:
-    return {"compile_b": spec_b, "compile_down": recompile_down, "at_state_call": spec_at_state_a}
+    return {"compile_b": spec_b, "compile_down": recompile_down, "at_state_call": spec_at_state_a,
+            "compile_m2": recompile_m2}
 
 
 def parsers() -> dict:
@@ -173,11 +224,24 @@ def parsers() -> dict:
 
 # ------------------------------------------------------------------------------------------------ runners
 
-def runner_A(args: dict) -> dict:
-    blocks = {b.id: b for b in L.parse(open(SRC["statements.l1"]).read()) if not b.refusals}
+def _world_read(rec: Record, ev: dict) -> str:
+    """The world of a runner cell or a job set: the id of the one world statement it reads."""
+    ws = [e for e in reads_of(rec, ev, "statement") if e["payload"]["block_kind"] == "world"]
+    assert len(ws) == 1, f"event {ev['seq']} reads {len(ws)} world statements"
+    return ws[0]["payload"]["id"]
+
+
+def runner_A(args: dict, rec: Record, ev: dict) -> dict:
+    """X008's runner on a cell: the account and the world parsed from the source text the cell reads; the world is
+    the world statement it reads."""
+    return _runner_A(source_text(_source_read(rec, ev, "L1")), args["account"], args["claim_index"], _world_read(rec, ev))
+
+
+def _runner_A(text: str, account: str, claim_index: int, world: str) -> dict:
+    blocks = {b.id: b for b in L.parse(text) if not b.refusals}
     worlds = {i: b.parsed for i, b in blocks.items() if b.kind == "world"}
-    c = blocks[args["account"]].parsed["claims"][args["claim_index"]]
-    w = worlds[args["world"]]
+    c = blocks[account].parsed["claims"][claim_index]
+    w = worlds[world]
     r = L.CHECKS[c["kind"]](c, w, L.run_world(w))
     out = {"verdict": r["verdict"], "counts": None, "failures": None, "first_failures": None}
     if c["kind"] == "follows" and r["verdict"] != "not applicable":
@@ -189,12 +253,19 @@ def runner_A(args: dict) -> dict:
     return out
 
 
-def runner_B(args: dict) -> dict:
-    worlds = _l1_worlds()
-    bby = {b.id: b for b in LB.parse(open(SRC["statements_b.l1"]).read()) if not b.refusals}
-    a = bby[args["account"]].parsed
-    c = a["claims"][args["claim_index"]]
-    r = LB.check_follows_defined(c, a, worlds[args["world"]])
+def runner_B(args: dict, rec: Record, ev: dict) -> dict:
+    """lang1b on a cell: the account from the L1b source text, the world from the L1 source text, both as the
+    record holds them; the world is the world statement the cell reads."""
+    return _runner_B(source_text(_source_read(rec, ev, "L1")), source_text(_source_read(rec, ev, "L1b")),
+                     args["account"], args["claim_index"], _world_read(rec, ev))
+
+
+def _runner_B(text1: str, text1b: str, account: str, claim_index: int, world: str) -> dict:
+    worlds = _l1_worlds(text1)
+    bby = {b.id: b for b in LB.parse(text1b) if not b.refusals}
+    a = bby[account].parsed
+    c = a["claims"][claim_index]
+    r = LB.check_follows_defined(c, a, worlds[world])
     return {"verdict": r["verdict"], "counts": {"checks": r.get("checks")}, "failures": r.get("failures"),
             "first_failures": plain(r.get("first_failures"))}
 
@@ -218,18 +289,26 @@ def runner_part(acc: str, claim: dict | None) -> dict:
         q = "run_blending: mean"
     else:
         q = "knowledge_of: re-runs"
-    return {"text": o["runner_part"], "quantity_from": q, "runner_step": "step_copying"}
+    out = {"text": o["runner_part"], "quantity_from": q, "runner_step": "step_copying"}
+    if "why" in o:
+        out["why"] = o["why"]
+    return out
 
 
 # ------------------------------------------------------------------------------------------------ states
 
+def world_of_content(content: dict) -> dict:
+    """A world statement's parsed world, rebuilt from the filed content (whose numbers lang_m2 writes as strings)."""
+    w = dict(content)
+    w["survive"] = {g: Fraction(v) for g, v in content["survive"].items()}
+    w["pass"] = {g: (a, Fraction(s)) for g, (a, s) in content["pass"].items()}
+    w["start"] = {a: Fraction(v) for a, v in content["start"].items()}
+    return w
+
+
 def state_of_content(content: dict) -> dict[str, str]:
     """A world statement's state by the port naming of M2 (section 2.5), read from the filed content."""
-    w = {"heredity": content["heredity"], "alleles": content["alleles"], "genotypes": content["genotypes"],
-         "survive": {g: Fraction(v) for g, v in content["survive"].items()},
-         "pass": {g: (a, Fraction(s)) for g, (a, s) in content["pass"].items()},
-         "start": {a: Fraction(v) for a, v in content["start"].items()}}
-    return CM.state(w)
+    return CM.state(world_of_content(content))
 
 
 def family_states(rec: Record, fam_ev: dict) -> tuple[dict, dict]:
@@ -242,20 +321,24 @@ def family_states(rec: Record, fam_ev: dict) -> tuple[dict, dict]:
 # ------------------------------------------------------------------------------------------------ building the record
 
 def statement(rec: Record, b, writer: str, source_ev: dict) -> dict:
+    """A statement as lang_m2 parses it: its block kind, text, content and content digest (lang_m2.identity, which
+    the record recomputes from the content), naming the source it came from."""
     return rec.append("statement", W(writer), {
-        "text": b.text, "language": "L2", "parser": PARSER, "id": b.id, "name": b.name,
+        "text": b.text, "language": "L2", "parser": PARSER, "id": b.id, "name": b.name, "block_kind": b.kind,
         "content": L2._plain(L2._content(b)), "content_digest": L2.identity(b), "source": source_ev["digest"]},
         reads=[], boundary=TAG)
 
 
 def source(rec: Record, key: str, language: str, writer: str) -> dict:
-    text = open(SRC[key]).read()
-    return rec.append("source", W(writer), {"file": rel(SRC[key]), "text": text, "sha256": file_sha256(SRC[key]),
-                                            "language": language}, boundary=TAG)
+    with open(SRC[key], "rb") as f:
+        raw = f.read()
+    assert hashlib.sha256(raw).hexdigest() == file_sha256(SRC[key])
+    return rec.append("source", W(writer), {"file": rel(SRC[key]), "text": raw.decode("utf-8"),
+                                            "sha256": file_sha256(SRC[key]), "language": language}, boundary=TAG)
 
 
 def inp(rec: Record, role: str, value, writer: str, reads=()) -> dict:
-    return rec.append("input", W(writer), {"role": role, "value": value}, reads=list(reads), boundary=TAG)
+    return rec.append("input", W(writer), input_payload(role, value), reads=list(reads), boundary=TAG)
 
 
 def _judgment(run: str) -> dict | None:
@@ -354,23 +437,21 @@ def build_m1_record(path: str, progress=None) -> dict:
         for bound in compile_b.BOUNDS:
             say(f"(b) {run}/{bound}")
             for X, st in all_states.items():
-                specs = {v: spec_b({"form": "at_state", "run": run, "bound": bound, "variant": v, "state": st})
-                         for v in compile_b.VARIANTS}
+                specs = {v: _spec_b("at_state", run, bound, v, None, st, {}) for v in compile_b.VARIANTS}
                 js = job_set(rec, "at_state", specs["G"]["target_org"], [("at:" + X, specs["G"]["question"])],
                              [S[X]["digest"], *common, *jreads])
                 for v, spec in specs.items():
-                    args = {"form": "at_state", "run": run, "bound": bound, "variant": v, "world": X, "state": st}
+                    args = {"form": "at_state", "run": run, "bound": bound}
                     ctx["b_at_state"].append(file_cell(
                         rec, ctx, spec, COMPILE_B, args, [js["digest"], ev["variant"][v]["digest"], ev["target_b"]["digest"], *jreads],
                         "G_" if v == "G" else "O_", "at_state", {"variant": v, "job": "at:" + X, "world": X, "run": run, "bound": bound},
                         judgment=_judgment(run)))
-            specs = {(v, j): spec_b({"form": "one_target", "run": run, "bound": bound, "variant": v, "job": j,
-                                     "base": base, "worlds": worlds}) for v in compile_b.VARIANTS for j in JOBS}
+            specs = {(v, j): _spec_b("one_target", run, bound, v, j, base, worlds) for v in compile_b.VARIANTS for j in JOBS}
             js = job_set(rec, "one_target", specs[("G", "W1")]["target_org"], [(j, specs[("G", j)]["question"]) for j in JOBS],
                          [ev["job_family"]["digest"], ev["exclusion"]["digest"], *common, *jreads])
             ctx["b_job_sets"].append(js["digest"])
             for (v, j), spec in specs.items():
-                args = {"form": "one_target", "run": run, "bound": bound, "variant": v, "job": j, "base": base, "worlds": worlds}
+                args = {"form": "one_target", "run": run, "bound": bound, "job": j}
                 ctx["b_checks"].append(file_cell(
                     rec, ctx, spec, COMPILE_B, args, [js["digest"], ev["variant"][v]["digest"], ev["target_b"]["digest"], *jreads],
                     "G_" if v == "G" else "O_", "one_target", {"variant": v, "job": j, "run": run, "bound": bound},
@@ -378,16 +459,16 @@ def build_m1_record(path: str, progress=None) -> dict:
 
     # compile (a): X008's compile_down, and the at-state calls in X008's encoding
     say("(a)")
-    l1w = _l1_worlds()
+    l1w = _l1_worlds(source_text(ev["src_l1"]))
     ctx["a_checks"], ctx["a_at_state"], ctx["a_not_compiled"] = [], [], []
     for mode in compile_a.MODES:
         for X, st in all_states.items():
-            specs = {acc: spec_at_state_a({"state": st, "account": acc, "mode": mode}) for acc in compile_a.CLAIM_Q}
+            specs = {acc: _spec_at_state_a(st, acc, mode) for acc in compile_a.CLAIM_Q}
             js = job_set(rec, "at_state", specs["G"]["target_org"], [("at:" + X, specs["G"]["question"])],
                          [S[X]["digest"], ev["src_l1"]["digest"]])
             for acc, spec in specs.items():
                 ctx["a_at_state"].append(file_cell(
-                    rec, ctx, spec, AT_STATE_A, {"state": st, "account": acc, "mode": mode, "world": X},
+                    rec, ctx, spec, AT_STATE_A, {"account": acc, "mode": mode},
                     [js["digest"], ev["src_l1"]["digest"], ev["target_a"]["digest"]], acc + "_", "at_state",
                     {"variant": acc, "job": "at:" + X, "world": X, "mode": mode}))
         for wid in F1:
@@ -400,39 +481,78 @@ def build_m1_record(path: str, progress=None) -> dict:
                 continue
             js = job_set(rec, "compile_down", specs["G"]["target_org"], [(wid, specs["G"]["question"])],
                          [ev["src_l1"]["digest"], S[wid]["digest"], ev["target_a"]["digest"]])
-            meta = {"knobs": cd["knobs"], "constants": cd["constants"]}
             for acc, spec in specs.items():
+                meta = {"knobs": cd["knobs"], "constants": cd["constants"], "claim_quantity": compile_a.CLAIM_Q[acc]}
                 ctx["a_checks"].append(file_cell(
-                    rec, ctx, spec, COMPILE_DOWN, {"mode": mode, "world": wid, "account": acc},
+                    rec, ctx, spec, COMPILE_DOWN, {"mode": mode, "account": acc},
                     [js["digest"], ev["src_l1"]["digest"], ev["target_a"]["digest"]], acc + "_", "compile_down",
                     {"variant": acc, "job": wid, "mode": mode}, meta=meta))
 
     # runner cells
     say("runner")
     ctx["runner"] = []
-    blocks1 = {b.id: b for b in L.parse(open(SRC["statements.l1"]).read()) if not b.refusals}
+    text1, text1b = source_text(ev["src_l1"]), source_text(ev["src_l1b"])
+    blocks1 = {b.id: b for b in L.parse(text1) if not b.refusals}
     for acc in ("G", "O"):
         for i, c in enumerate(blocks1[acc].parsed["claims"]):
             name = c["kind"] if c["kind"] != "fades" else "fades-without-copying"
             for wid in F1:
-                args = {"part": "A", "account": acc, "claim_index": i, "world": wid}
-                r = runner_A(args)
+                args = {"part": "A", "account": acc, "claim_index": i}
+                r = _runner_A(text1, acc, i, wid)
                 ctx["runner"].append(rec.append("runner_cell", {"name": "X008's runner (M1's copy, lang1_m1)", "as": "runner"},
                                                 {"part": "A", "key": f"{acc}/{name}/{wid}", "account": acc, "claim": c["line"],
                                                  "world": wid, **r, "runner": RUNNER_A, "runner_part": runner_part(acc, c), "args": args},
                                                 reads=[ev["src_l1"]["digest"], S[wid]["digest"], ev["runner_a"]["digest"]]))
-    bby = {b.id: b for b in LB.parse(open(SRC["statements_b.l1"]).read()) if not b.refusals}
+    bby = {b.id: b for b in LB.parse(text1b) if not b.refusals}
     for acc in ("Gb", "Ob", "Cb"):
         a = bby[acc].parsed
         for i, c in enumerate(a["claims"]):
             for wid in bby["P2"].parsed["families"][c["family"]]:
-                args = {"part": "B", "account": acc, "claim_index": i, "world": wid}
-                r = runner_B(args)
+                args = {"part": "B", "account": acc, "claim_index": i}
+                r = _runner_B(text1, text1b, acc, i, wid)
                 ctx["runner"].append(rec.append("runner_cell", {"name": "lang1b (X008 part B)", "as": "runner"},
                                                 {"part": "B", "key": f"{acc}/{wid}", "account": acc, "world": wid, **r,
                                                  "runner": RUNNER_B, "runner_part": runner_part(acc, None), "args": args},
                                                 reads=[ev["src_l1b"]["digest"], ev["src_l1"]["digest"], S[wid]["digest"], ev["runner_b"]["digest"]]))
     return {"rec": rec, "ctx": ctx}
+
+
+# ------------------------------------------------------------------------------------------------ facts from reads
+
+def facts(rec: Record, chk: dict) -> dict:
+    """What a checker cell is, read from the events its compile reads (ruling 5), not from its label: the form
+    (the job set's), the compiler, the mode (the compiled question's), run and bound (the compiler's recorded
+    arguments, which replay recompiles from), the variant (the variant input's name or the account statement's id
+    the compile reads; for compile (a), whose account is a block of the source the compile reads, the compiler's
+    `account` argument) and the world (the job the compiled question is, for one_target; else the one world
+    statement the job set reads)."""
+    comp = compile_of(rec, chk)
+    p = comp["payload"]
+    js = job_set_of(rec, chk)
+    acc = rec.get(account_of(rec, comp))
+    if acc["kind"] == "input":
+        variant = acc["payload"]["value"]["name"]
+    elif acc["kind"] == "statement":
+        variant = acc["payload"]["id"]
+    else:
+        variant = p["args"]["account"]
+    world = job_of(rec, chk) if js["payload"]["form"] == "one_target" else _world_read(rec, js)
+    return {"form": js["payload"]["form"], "compiler": p["compiler"]["name"],
+            "mode": p["spec"]["question"]["cfs_semantics_mode"], "run": p["args"].get("run"),
+            "bound": p["args"].get("bound"), "variant": variant, "world": world}
+
+
+def labels_against_reads(rec: Record, checks: list[dict]) -> list[str]:
+    """Every label field the driver wrote beside a cell, against what `facts` reads; the disagreements."""
+    bad = []
+    for c in checks:
+        lab, f = c["payload"]["label"] or {}, facts(rec, c)
+        for k in ("variant", "run", "bound", "mode", "world"):
+            if k in lab and lab[k] != f[k]:
+                bad.append(f"{c['seq']} {k}: label {lab[k]}, reads {f[k]}")
+        if "job" in lab and lab["job"] != (f["world"] if f["form"] != "at_state" else "at:" + f["world"]):
+            bad.append(f"{c['seq']} job: label {lab['job']}, reads {f['world']}")
+    return bad
 
 
 # ------------------------------------------------------------------------------------------------ readings (derived)
@@ -501,55 +621,72 @@ def _eff(rec: Record, chk: dict, eff: dict | None) -> dict:
     return p["rerun"] if (p["result"].get("status") == "timeout" and p["rerun"]) else p["result"]
 
 
+def _loaded(rec: Record, chk: dict) -> dict:
+    """What a cell's compile records the loader built (S7): the boundary tag, the exclusions' edit ids and the
+    contract as the question states it."""
+    comp = compile_of(rec, chk)["payload"]
+    lq = comp["loader_record"]["loaded"]["question"]
+    return {"author_boundary_tag": comp["loader_record"]["loaded"]["candidate"].get("author_boundary_tag"),
+            "scope_exclusions": [x["edit_id"] for x in (lq.get("scope_exclusions") or [])],
+            "contract": [x if isinstance(x, str) else x.get("edit_id") for x in comp["spec"]["question"]["contract_pairs"]]}
+
+
 def tables(rec: Record, b_checks, b_at, a_checks, a_at, all_states, worlds, eff: dict | None = None) -> dict:
-    """M1's tables rebuilt from the log: cells read from the recorded results, or from `eff` (a replay's
-    effective results by check digest), with origin and readings derived."""
+    """M1's tables rebuilt from the log: every field of each cell's result (from the record, or from `eff`, a
+    replay's effective results by check digest), what the compile's loader record holds, and origin and readings
+    derived. Run, bound, mode, variant and world are read from the events each cell's compile reads (`facts`)."""
     ats_b, at_b = {}, {}
     for c in b_at:
-        lab = c["payload"]["label"]
-        e = _eff(rec, c, eff)
+        f, e = facts(rec, c), _eff(rec, c, eff)
         w = compile_b.witness_at_state(e)
-        ats_b[(lab["run"], lab["bound"], lab["variant"], lab["world"])] = w
-        at_b[f"{lab['run']}/{lab['bound']}/{lab['variant']}/{lab['world']}"] = {
-            "status": e.get("status"), "conjunct_status": e.get("conjunct_status"),
-            "counterexample": _ce_view(e.get("counterexample")), "witness_at_state": w}
+        ats_b[(f["run"], f["bound"], f["variant"], f["world"])] = w
+        lo = _loaded(rec, c)
+        at_b[f"{f['run']}/{f['bound']}/{f['variant']}/{f['world']}"] = {
+            **compared(e), "author_boundary_tag": lo["author_boundary_tag"], "scope_exclusions": lo["scope_exclusions"],
+            "run": f["run"], "bound": f["bound"], "variant": f["variant"], "world": f["world"], "witness_at_state": w}
     cells_b = {}
     for c in b_checks:
-        lab = c["payload"]["label"]
-        e = _eff(rec, c, eff)
-        cells_b[f"{lab['run']}/{lab['bound']}/{lab['variant']}/{lab['job']}"] = {
-            "status": e.get("status"), "conjunct_status": e.get("conjunct_status"), "nc_failed_clause": e.get("nc_failed_clause"),
-            "counterexample": _ce_view(e.get("counterexample")), "origin": _origin(rec, c),
-            **readings_b(e, lab["variant"], lab["job"], worlds, all_states, ats_b, lab["run"], lab["bound"])}
+        f, e = facts(rec, c), _eff(rec, c, eff)
+        lo = _loaded(rec, c)
+        cells_b[f"{f['run']}/{f['bound']}/{f['variant']}/{f['world']}"] = {
+            **compared(e), **lo, "compile": "b", "run": f["run"], "mode": f["mode"], "bound": f["bound"],
+            "variant": f["variant"], "world": f["world"], "checker": c["payload"]["checker"],
+            "judgment": c["payload"]["judgment"], "origin": _origin(rec, c),
+            **readings_b(e, f["variant"], f["world"], worlds, all_states, ats_b, f["run"], f["bound"])}
     ats_a, at_a = {}, {}
     for c in a_at:
-        lab = c["payload"]["label"]
-        e = _eff(rec, c, eff)
+        f, e = facts(rec, c), _eff(rec, c, eff)
         w = compile_a.witness_at_state(e)
-        ats_a[(lab["mode"], lab["variant"], lab["world"])] = w
-        at_a[f"{lab['mode']}/{lab['variant']}/{lab['world']}"] = {
-            "status": e.get("status"), "conjunct_status": e.get("conjunct_status"),
-            "counterexample": _ce_view(e.get("counterexample")), "witness_at_state": w}
+        ats_a[(f["mode"], f["variant"], f["world"])] = w
+        at_a[f"{f['mode']}/{f['variant']}/{f['world']}"] = {
+            **compared(e), "mode": f["mode"], "variant": f["variant"], "world": f["world"], "witness_at_state": w}
     cells_a = {}
     for c in a_checks:
-        lab = c["payload"]["label"]
-        e = _eff(rec, c, eff)
-        meta = reads_of(rec, c, "compile")[0]["payload"]["meta"]
-        rd, _ = readings_a(e, lab["variant"], lab["mode"], meta, all_states, ats_a)
-        cells_a[f"{lab['mode']}/{lab['variant']}/{lab['job']}"] = {
-            "status": e.get("status"), "conjunct_status": e.get("conjunct_status"), "nc_failed_clause": e.get("nc_failed_clause"),
-            "counterexample": _ce_view(e.get("counterexample")), "origin": _origin(rec, c), **rd}
+        f, e = facts(rec, c), _eff(rec, c, eff)
+        meta = compile_of(rec, c)["payload"]["meta"]
+        rd, pworld = readings_a(e, f["variant"], f["mode"], meta, all_states, ats_a)
+        cells_a[f"{f['mode']}/{f['variant']}/{f['world']}"] = {
+            **compared(e), "claim_quantity": meta["claim_quantity"], "mode": f["mode"], "compile": "a", "world": f["world"],
+            "variant": f["variant"], "knobs": meta["knobs"], "pair_worlds": pworld, "checker": c["payload"]["checker"],
+            "origin": _origin(rec, c), **rd}
     return {"b": cells_b, "b_at_state": at_b, "a": cells_a, "a_at_state": at_a}
 
 
 def runner_table(rec: Record, runner_events, results: dict | None = None) -> dict:
+    """Runner cells as M1 keeps them: account, claim, world (the world statement the cell reads), the runner's
+    verdict, failures and checks, and the origin (the runner part's text and why, and no_receipt derived)."""
     out = {}
     for c in runner_events:
         p = dict(c["payload"])
         if results is not None and c["digest"] in results:
             p.update(results[c["digest"]])
         o = {"runner_part": p["runner_part"]["text"], "no_receipt": no_receipt(rec, c)}
-        row = {"verdict": p["verdict"], "origin": o}
+        if "why" in p["runner_part"]:
+            o["why"] = p["runner_part"]["why"]
+        world = _world_read(rec, c)
+        row = {"account": p["account"], "world": world, "verdict": p["verdict"], "origin": o}
+        if "claim" in p:
+            row["claim"] = p["claim"]
         if p.get("failures") is not None:
             row["failures"] = p["failures"]
             row["checks"] = (p.get("counts") or {}).get("checks")
@@ -573,9 +710,15 @@ def derive_readings(rec: Record, ctx: dict):
 
 # ------------------------------------------------------------------------------------------------ comparison with M1
 
+# Ruling 2: every field M1 keeps for a cell is compared; these are left out, by name, with the reason.
+M1_LEFT_OUT = {"secs": "wall-clock time of the call; context, not a result"}
+M1_A_COUNTEREXAMPLE_LEFT_OUT = ("raw", "M1's report keeps none for compile (a): compile_a.py pops it")
+
+
 def compare_with_m1(t: dict, runner: dict, rec: Record, ctx: dict) -> list[dict]:
-    """Field by field against M1's run of record (m1_cells.json) and pinned_from_run_2.json; every difference as
-    {name, got, m1}."""
+    """Field by field against M1's run of record (m1_cells.json) and pinned_from_run_2.json; every field M1 keeps
+    for a cell is compared but those in M1_LEFT_OUT (and the raw counterexample of compile (a), which M1 does not
+    keep); every difference as {name, got, m1}."""
     R = json.load(open(os.path.join(M1, "report", "m1_cells.json")))
     P = C.load_json("pinned_from_run_2.json")
     bad: list[dict] = []
@@ -584,41 +727,37 @@ def compare_with_m1(t: dict, runner: dict, rec: Record, ctx: dict) -> list[dict]
         if got != want:
             bad.append({"name": name, "got": got, "m1": want})
 
+    def every_field(name, got: dict, m1c: dict, strip_raw: bool = False):
+        for f, want in m1c.items():
+            if f in M1_LEFT_OUT:
+                continue
+            g = got.get(f, "(absent)")
+            if strip_raw and f == "counterexample" and isinstance(g, dict):
+                g = {k: v for k, v in g.items() if k != M1_A_COUNTEREXAMPLE_LEFT_OUT[0]}
+            eq(f"{name} {f}", g, want)
+
     m1b = {f"{c['run']}/{c['bound']}/{c['variant']}/{c['world']}": c for c in R["b"]["cells"]}
     eq("b cells", sorted(t["b"]), sorted(m1b))
     for k, c in m1b.items():
-        g = t["b"].get(k, {})
-        for f in ("status", "conjunct_status", "nc_failed_clause", "origin", "r1", "r1_model_side", "r2", "r3"):
-            eq(f"b {k} {f}", g.get(f), c.get(f))
-        eq(f"b {k} counterexample", g.get("counterexample"), _ce_view(c.get("counterexample")))
+        every_field(f"b {k}", t["b"].get(k, {}), c)
     m1bat = {f"{c['run']}/{c['bound']}/{c['variant']}/{c['world']}": c for c in R["b"]["at_state"]}
     eq("b at-state cells", sorted(t["b_at_state"]), sorted(m1bat))
     for k, c in m1bat.items():
-        g = t["b_at_state"].get(k, {})
-        for f in ("status", "conjunct_status", "witness_at_state"):
-            eq(f"b at {k} {f}", g.get(f), c.get(f))
-        eq(f"b at {k} counterexample", g.get("counterexample"), _ce_view(c.get("counterexample")))
+        every_field(f"b at {k}", t["b_at_state"].get(k, {}), c)
     eq("a cells", sorted(t["a"]), sorted(R["a"]["compile"]))
     for k, c in R["a"]["compile"].items():
-        g = t["a"].get(k, {})
-        for f in ("status", "conjunct_status", "nc_failed_clause", "origin", "r1", "r1_model_side", "r2", "r3"):
-            eq(f"a {k} {f}", g.get(f), c.get(f))
-        eq(f"a {k} counterexample", g.get("counterexample"), _ce_view(c.get("counterexample")))
+        every_field(f"a {k}", t["a"].get(k, {}), c, strip_raw=True)
     m1aat = {f"{c['mode']}/{c['variant']}/{c['world']}": c for c in R["a"]["at_state"]}
     eq("a at-state cells", sorted(t["a_at_state"]), sorted(m1aat))
     for k, c in m1aat.items():
-        g = t["a_at_state"].get(k, {})
-        for f in ("status", "conjunct_status", "witness_at_state"):
-            eq(f"a at {k} {f}", g.get(f), c.get(f))
-        eq(f"a at {k} counterexample", g.get("counterexample"), _ce_view(c.get("counterexample")))
+        every_field(f"a at {k}", t["a_at_state"].get(k, {}), c)
     # runner
     for part, grp in (("A", "runner_A"), ("B", "runner_B")):
         eq(f"runner {part} cells", sorted(k for p, k in runner if p == part), sorted(R["a"][grp]))
         for k, c in R["a"][grp].items():
             g = runner.get((part, k), {})
-            eq(f"runner {part} {k} verdict", g.get("verdict"), c.get("verdict"))
-            eq(f"runner {part} {k} failures/checks", (g.get("failures"), g.get("checks")), (c.get("failures"), c.get("checks")))
-            eq(f"runner {part} {k} origin", g.get("origin"), {"runner_part": c["origin"]["runner_part"], "no_receipt": c["origin"]["no_receipt"]})
+            every_field(f"runner {part} {k}", g, c)
+            eq(f"runner {part} {k} fields", sorted(g), sorted(c))
     # refusals
     ref_got = {e["payload"]["block"]: [r["line_no"] for r in e["payload"]["refusals"]] for e in ctx["ev"]["refusals"].values()}
     eq("refused blocks", sorted(ref_got), sorted(R["a"]["refused"]))
@@ -626,15 +765,15 @@ def compare_with_m1(t: dict, runner: dict, rec: Record, ctx: dict) -> list[dict]
         eq(f"refusal lines {k}", ref_got.get(k), [r["line_no"] for r in v])
     nc = sorted({e["payload"]["block"] for e in ctx["a_not_compiled"]})
     eq("not compiled", nc, sorted(R["a"]["not_compiled"]))
-    # pinned
+    # pinned: the five fields it keeps, the counterexample as its five-field view
     for grp, got in (("a", t["a"]), ("b", t["b"])):
         eq(f"pinned {grp} cells", sorted(got), sorted(P[grp]))
         for k, w in P[grp].items():
             g = got.get(k, {})
-            for f in ("status", "conjunct_status", "nc_failed_clause", "counterexample", "origin"):
+            for f in ("status", "conjunct_status", "nc_failed_clause", "origin"):
                 eq(f"pinned {grp} {k} {f}", g.get(f), w[f])
+            eq(f"pinned {grp} {k} counterexample", _ce_view(g.get("counterexample")), w["counterexample"])
     return bad
-
 
 # ------------------------------------------------------------------------------------------------ vary with W3' (S3)
 
@@ -657,8 +796,7 @@ def run_vary_w3p(rec: Record, ctx: dict, progress=None) -> dict:
     all9 = {"W0": base, **worlds}
     common = [ev["runs"]["digest"], ev["bounds"]["digest"], ev["query"]["digest"], ev["provenance"]["digest"]]
     new_checks, new_at, job_sets, reused = [], [], [], []
-    old_at = {(c["payload"]["label"]["run"], c["payload"]["label"]["bound"], c["payload"]["label"]["variant"],
-               c["payload"]["label"]["world"]): c for c in ctx["b_at_state"]}
+    old_at = {(f["run"], f["bound"], f["variant"], f["world"]): c for c in ctx["b_at_state"] for f in [facts(rec, c)]}
     for run in compile_b.RUNS:
         assigned = compile_b.RUNS[run][1]
         jreads = [ev["judgment"]["digest"], ev["assignment"]["digest"]] if assigned else []
@@ -668,39 +806,42 @@ def run_vary_w3p(rec: Record, ctx: dict, progress=None) -> dict:
             for X, st in all9.items():
                 if X != "W3p":
                     for v in compile_b.VARIANTS:
-                        spec = spec_b({"form": "at_state", "run": run, "bound": bound, "variant": v, "state": st})
+                        spec = _spec_b("at_state", run, bound, v, None, st, {})
                         old = old_at[(run, bound, v, X)]
                         oc = reads_of(rec, old, "compile")[0]
                         assert content_digest("spec", spec) == oc["payload"]["spec_content_digest"], (run, bound, v, X)
                         reused.append(old)
                     continue
-                specs = {v: spec_b({"form": "at_state", "run": run, "bound": bound, "variant": v, "state": st}) for v in compile_b.VARIANTS}
+                specs = {v: _spec_b("at_state", run, bound, v, None, st, {}) for v in compile_b.VARIANTS}
                 js = job_set(rec, "at_state", specs["G"]["target_org"], [("at:" + X, specs["G"]["question"])], [S[X]["digest"], *common, *jreads])
                 for v, spec in specs.items():
-                    args = {"form": "at_state", "run": run, "bound": bound, "variant": v, "world": X, "state": st}
+                    args = {"form": "at_state", "run": run, "bound": bound}
                     new_at.append(file_cell(rec, ctx, spec, COMPILE_B, args,
                                             [js["digest"], ev["variant"][v]["digest"], ev["target_b"]["digest"], *jreads],
                                             "G_" if v == "G" else "O_", "at_state",
                                             {"variant": v, "job": "at:" + X, "world": X, "run": run, "bound": bound}, judgment=_judgment(run)))
-            specs = {(v, j): spec_b({"form": "one_target", "run": run, "bound": bound, "variant": v, "job": j, "base": base, "worlds": worlds})
-                     for v in compile_b.VARIANTS for j in jobs8}
+            specs = {(v, j): _spec_b("one_target", run, bound, v, j, base, worlds) for v in compile_b.VARIANTS for j in jobs8}
             js = job_set(rec, "one_target", specs[("G", "W1")]["target_org"], [(j, specs[("G", j)]["question"]) for j in jobs8],
                          [fam8["digest"], ev["exclusion"]["digest"], *common, *jreads])
             job_sets.append(js["digest"])
             for (v, j), spec in specs.items():
-                args = {"form": "one_target", "run": run, "bound": bound, "variant": v, "job": j, "base": base, "worlds": worlds}
+                args = {"form": "one_target", "run": run, "bound": bound, "job": j}
                 new_checks.append(file_cell(rec, ctx, spec, COMPILE_B, args,
                                             [js["digest"], ev["variant"][v]["digest"], ev["target_b"]["digest"], *jreads],
                                             "G_" if v == "G" else "O_", "one_target", {"variant": v, "job": j, "run": run, "bound": bound},
                                             family=ev["family"]["digest"], judgment=_judgment(run)))
 
     def key(c):
-        lab = c["payload"]["label"]
-        fam = reads_of(rec, reads_of(rec, reads_of(rec, c, "compile")[0], "job_set")[0], "input", "job_family")[0]
-        stmt = {w["id"]: w["statement"] for w in fam["payload"]["value"]["worlds"]}[lab["job"]]
-        return (lab["variant"], rec.get(stmt)["payload"]["content_digest"], lab["run"], lab["bound"])
+        """S3's key, read from the events (ruling 5): the variant input the compile reads (by event digest), the
+        job's world by the content digest of the statement the job family names for it, and the run and bound
+        the compile was called with."""
+        f = facts(rec, c)
+        fam = reads_of(rec, job_set_of(rec, c), "input", "job_family")[0]
+        stmt = {w["id"]: w["statement"] for w in fam["payload"]["value"]["worlds"]}[f["world"]]
+        return (account_of(rec, c), rec.get(stmt)["payload"]["content_digest"], f["run"], f["bound"])
     from fable_constructor.replay import vary_event
-    vev = vary_event(rec, ev["job_family"], fam8, ctx["b_checks"], new_checks, key)
+    vev = vary_event(rec, ev["job_family"], fam8, ctx["b_checks"], new_checks, key,
+                     supporting={"at_state_reused": reused, "at_state_new": new_at})
     return {"n_before": n_before, "new_checks": new_checks, "new_at": new_at, "reused_at": reused, "job_sets": job_sets,
             "vary": vev, "all_states": all9, "worlds": worlds, "family8": fam8, "w3p": s_w3p}
 
@@ -730,3 +871,160 @@ def record_derivation10(rec: Record, checker: dict) -> dict:
         call = call_record(None, indices_passed=False)
         out[name] = file_check(rec, i, call, checker, form="built_ir", label={"witness": name})
     return out
+
+
+def derivation10_compiled_same(cells: dict) -> dict:
+    """Ruling 7 (B8): each Derivation 10 call made as test_w1_deriv10.py makes it, with organizations compiled by
+    validate_static_and_algebra, against the recorded cell (built IR round-tripped): the status and the sha256 of
+    details_json. {witness: (same status, same details)}."""
+    from fable_harness.kernel import check_account
+    from fable_harness.kernel.algebra_checks import validate_static_and_algebra
+    from fable_constructor.cells import read_verdict
+    out = {}
+    for name, (t, m, q, c) in derivation10_calls().items():
+        r = read_verdict(check_account(validate_static_and_algebra(t), validate_static_and_algebra(m), q, c))
+        got = effective(cells[name]["payload"]["result"], cells[name]["payload"]["rerun"])
+        out[name] = (r["status"] == got["status"], r["details_sha256"] == got["details_sha256"])
+    return out
+
+
+# ------------------------------------------------------------------------------------------------ the M2 run (ruling 4)
+
+M2_TARGET_UPDATE_INPUT = {k: M2_INPUTS["target"][k] for k in ("update", "written_from", "writer")}
+M2_RUN, M2_BOUND = "strengthened_v1", "pos"
+
+
+def _m2_spec_from(args: dict, rec: Record, reads: list[str]) -> tuple[dict, str]:
+    """M2's compile of one cell, from what the compile reads: the account statement (its content, and the
+    boundary tag of the event that filed it, decision 13), the job set's job family (the worlds' statements'
+    content) and scope exclusion, the target input's update line, the prefixes and the run inputs; the bound and
+    the job are the compile's arguments. Returns the spec and the account's prefix."""
+    evs = [rec.get(r) for r in reads]
+    js = next(e for e in evs if e["kind"] == "job_set")
+    return _m2_spec(args, rec, evs, [rec.get(r) for r in js["reads"]])
+
+
+def _m2_spec(args: dict, rec: Record, evs: list[dict], js_evs: list[dict]) -> tuple[dict, str]:
+    acc = next(e for e in evs if e["kind"] == "statement" and e["payload"]["block_kind"] == "account")
+    role = {e["payload"]["role"]: e["payload"]["value"] for e in evs if e["kind"] == "input"}
+    js_role = {e["payload"]["role"]: e["payload"]["value"] for e in js_evs if e["kind"] == "input"}
+    fam = js_role["job_family"]
+    base_world = world_of_content(rec.get(fam["base"])["payload"]["content"])
+    worlds = {w["id"]: world_of_content(rec.get(w["statement"])["payload"]["content"]) for w in fam["worlds"]}
+    CM.same_locus(base_world, worlds)
+    states = {w: CM.state(v) for w, v in worlds.items()}
+    acc_id = acc["payload"]["id"]
+    mode, assigned = role["run"][args["run"]]
+    prefix = role["prefixes"][acc_id]
+    spec = CM.compile_spec(L2.read_update(role["target"]["update"])[0], acc_id, acc["payload"]["content"], prefix, mode,
+                           assigned, None, acc["boundary"], base_world, CM.state(base_world), states, args["bound"],
+                           args["job"], js_role["scope_exclusion"])
+    return spec, prefix
+
+
+def recompile_m2(args: dict, rec: Record, ev: dict) -> dict:
+    return _m2_spec_from(args, rec, ev["reads"])[0]
+
+
+M1_NAME = {"Gu": M2_INPUTS["statements"]["Gu"]["m1_variant"],
+           **{v: v for v in M2_INPUTS["statements"]["O_variants"]["m1_variants"]}}
+
+
+def build_m2_record(path: str, progress=None) -> dict:
+    """Ruling 4: the L2 account statements of M2's fixture filed, with the worlds and problems they name; the
+    family of variants lists the account statements; each account compiled by M2's compile (compile_m2.py) for
+    every job of P1t's family, strengthened_v1 and pos, and checked: 63 cells."""
+    say = progress or (lambda *_: None)
+    rec = Record(path)
+    ctx: dict = {"checker": checker_provenance(REPO), "ev": {}}
+    ev = ctx["ev"]
+    ev["src_l1"] = source(rec, "statements.l1", "L1", "X008 (build session 6)")
+    ev["src_m2"] = source(rec, "accounts_m2.l2", "L2", "the M2 build agent (accounts_m2.l2)")
+    pool = [("statements.l1", L2.parse(source_text(ev["src_l1"]))), ("accounts_m2.l2", L2.parse(source_text(ev["src_m2"])))]
+    L2.resolve(pool)
+    blocks = {k: {b.id: b for b in bs if not b.refusals} for k, bs in pool}
+    S = ev["stmt"] = {}
+    for bid in ("P1", "W0", "W1", "W2", "W3", "W4", "W5"):
+        S[bid] = statement(rec, blocks["statements.l1"][bid], "X008 (build session 6)", ev["src_l1"])
+    st = M2_INPUTS["statements"]
+    S["P1t"] = statement(rec, blocks["accounts_m2.l2"]["P1t"], M2_INPUTS["job_family"]["writer"], ev["src_m2"])
+    for w in ("Wc", "Wt"):
+        S[w] = statement(rec, blocks["accounts_m2.l2"][w], st["worlds_Wc_Wt"]["writer"], ev["src_m2"])
+    accounts = [b.id for b in blocks["accounts_m2.l2"].values() if b.kind == "account"]
+    for a in accounts:
+        S[a] = statement(rec, blocks["accounts_m2.l2"][a], st["Gu"]["writer"] if a == "Gu" else st["O_variants"]["writer"],
+                         ev["src_m2"])
+    p1t = S["P1t"]["payload"]["content"]
+    jobs = p1t["families"][M2_INPUTS["job_family"]["family"]]
+    ev["base"] = inp(rec, "base_world", {"id": "W0", "statement": S["W0"]["digest"]}, M2_INPUTS["base_world"]["writer"],
+                     [S["W0"]["digest"]])
+    ev["job_family"] = inp(rec, "job_family", {"problem": "P1t", "family": M2_INPUTS["job_family"]["family"],
+                                               "base": S["W0"]["digest"],
+                                               "worlds": [{"id": w, "statement": S[w]["digest"]} for w in jobs]},
+                           M2_INPUTS["job_family"]["writer"], [S[w]["digest"] for w in ["P1t", "W0"] + jobs])
+    ev["family"] = inp(rec, "family", {"members": [{"name": a, "event": S[a]["digest"]} for a in accounts]},
+                       "the M3 build agent: the account statements of accounts_m2.l2 (fix round 1, ruling 4)",
+                       [S[a]["digest"] for a in accounts])
+    ev["target"] = inp(rec, "target", M2_TARGET_UPDATE_INPUT, M2_INPUTS["target"]["writer"])
+    ev["prefixes"] = inp(rec, "prefixes", {k: v for k, v in M2_INPUTS["prefixes"].items() if k not in ("writer", "acceptor")},
+                         M2_INPUTS["prefixes"]["writer"])
+    ev["runs"] = inp(rec, "run", M2_INPUTS["runs"]["values"], M2_INPUTS["runs"]["writer"])
+    ev["bounds"] = inp(rec, "bound_setting", {"values": M2_INPUTS["bound_settings"]["values"]}, M2_INPUTS["bound_settings"]["writer"])
+    ev["exclusion"] = inp(rec, "scope_exclusion", INPUTS["scope_exclusions"], INPUTS["scope_exclusions"]["writer"])
+    ev["query"] = inp(rec, "query", CM.QUERY, "the M2 specification, section 2.9 (compile_m2.QUERY)")
+    ev["provenance"] = inp(rec, "contract_provenance", "declared", "the M2 specification, section 2.9 (compile_m2.question)")
+    common = [ev["target"]["digest"], ev["prefixes"]["digest"], ev["runs"]["digest"], ev["bounds"]["digest"]]
+    # the job set: the questions are each job's, read off the first account's compile
+    say("M2 run: job set")
+    js_reads = [ev["job_family"]["digest"], ev["exclusion"]["digest"], ev["query"]["digest"], ev["provenance"]["digest"],
+                ev["bounds"]["digest"], ev["runs"]["digest"]]
+    first = [rec.get(r) for r in [S[accounts[0]]["digest"], *common]]
+    probe = {j: _m2_spec({"run": M2_RUN, "bound": M2_BOUND, "job": j}, rec, first, [rec.get(r) for r in js_reads])[0]
+             for j in jobs}
+    js = job_set(rec, "one_target", probe[jobs[0]]["target_org"], [(j, probe[j]["question"]) for j in jobs], js_reads)
+    ctx["job_set"] = js
+    ctx["checks"] = []
+    for a in accounts:
+        say(f"M2 run: {a}")
+        for j in jobs:
+            args = {"run": M2_RUN, "bound": M2_BOUND, "job": j}
+            reads = [js["digest"], S[a]["digest"], *common]
+            spec, prefix = _m2_spec_from(args, rec, reads)
+            comp = file_compile(rec, spec, COMPILE_M2, args, reads,
+                                update_component={"target": "Gen", "candidate": prefix + "Gen", "prefix": prefix})
+            call = call_record(comp["payload"]["loader_record"]["loaded"]["indices"], indices_passed=True)
+            ctx["checks"].append(file_check(rec, comp, call, ctx["checker"], reads_extra=[ev["family"]["digest"]],
+                                            form="one_target", label={"variant": a, "job": j, "run": M2_RUN, "bound": M2_BOUND}))
+    return {"rec": rec, "ctx": ctx}
+
+
+def m2_compare_with_m1(rec: Record, checks: list[dict]) -> list[dict]:
+    """Ruling 4: the M2 run's cells against M1's (b) cells of strengthened_v1 and pos, the account statement's id
+    read as M1's variant name (compile_inputs.json). Compared: every field of the checker's result (secs left
+    out), the loader's boundary tag, exclusions and contract, mode, run, bound, world, variant, checker, judgment
+    and no_receipt. Not compared: the candidate's id (cand_Gu for cand_G, by construction), the origin's target
+    writer and source (M2's target input names other writers than M1's) and the readings (this run files no
+    at-state cell)."""
+    R = json.load(open(os.path.join(M1, "report", "m1_cells.json")))
+    m1 = {f"{c['variant']}/{c['world']}": c for c in R["b"]["cells"] if (c["run"], c["bound"]) == (M2_RUN, M2_BOUND)}
+    bad = []
+    seen = set()
+    for c in checks:
+        f = facts(rec, c)
+        e = effective(c["payload"]["result"], c["payload"]["rerun"])
+        k = f"{M1_NAME[f['variant']]}/{f['world']}"
+        seen.add(k)
+        got = {**compared(e), **_loaded(rec, c), "mode": f["mode"], "run": f["run"], "bound": f["bound"],
+               "world": f["world"], "variant": M1_NAME[f["variant"]], "checker": c["payload"]["checker"],
+               "judgment": c["payload"]["judgment"], "compile": "b"}
+        want = m1.get(k, {})
+        for fld, w in want.items():
+            if fld in M1_LEFT_OUT or fld in ("origin", "r1", "r1_model_side", "r2", "r3"):
+                continue
+            if got.get(fld, "(absent)") != w:
+                bad.append({"name": f"{k} {fld}", "got": got.get(fld, "(absent)"), "m1": w})
+        if no_receipt(rec, c) != want.get("origin", {}).get("no_receipt"):
+            bad.append({"name": f"{k} no_receipt", "got": no_receipt(rec, c), "m1": want.get("origin", {}).get("no_receipt")})
+    if seen != set(m1):
+        bad.append({"name": "cells", "got": sorted(seen), "m1": sorted(m1)})
+    return bad

@@ -21,6 +21,10 @@ INPUT_ROLES = ("base_world", "job_family", "family", "variant", "target_update",
                "bound_setting", "run", "assignment", "restatement_judgment", "query", "contract_provenance",
                "scope_exclusion", "resource_caps", "runner", "built_ir", "set_searched", "target")
 JOB_SET_FORMS = ("one_target", "at_state", "compile_down")
+# Who may file a kind of event (fix round 1, ruling 3): a cell is filed by what ran it; the record's own steps by a
+# machine. Kinds not listed may be filed by any writer.
+WRITERS_OF_KIND = {"check": ("checker",), "runner_cell": ("runner",), "compile": MACHINE_AS, "job_set": MACHINE_AS,
+                   "replay": MACHINE_AS, "vary": MACHINE_AS}
 
 
 class RecordError(Exception):
@@ -45,6 +49,16 @@ def sha256(obj: Any) -> str:
 def content_digest(what: str, obj: Any) -> str:
     """A content digest (decision 13a): what is filed, named by what it is (spec, target, transport, input...)."""
     return f"{what}_sha256:{sha256(obj)}"
+
+
+def statement_digest(block_kind: str, content: Any) -> str:
+    """A statement's content digest (section 3.6): its kind and parsed content, as the parser's identity()."""
+    return "stmt_sha256:" + sha256({"kind": block_kind, "content": content})
+
+
+def input_payload(role: str, value: Any) -> dict:
+    """An input's payload with its content digest (role and value, section 3.6), which load recomputes."""
+    return {"role": role, "value": value, "content_digest": content_digest("input", {"role": role, "value": value})}
 
 
 def event_digest(event: dict) -> str:
@@ -187,21 +201,81 @@ def _read_kinds(ev: dict, by: dict[str, dict]) -> list[dict]:
     return [by[r] for r in ev["reads"]]
 
 
+def _ref(by: dict[str, dict], d: Any, kinds: tuple, seq: int, what: str) -> dict:
+    _need(isinstance(d, str) and d in by, "payload_ref", f"{what} names {d!r}, which is no earlier event", seq)
+    _need(by[d]["kind"] in kinds, "payload_ref", f"{what} names a {by[d]['kind']} event", seq)
+    return by[d]
+
+
+def is_account(e: dict) -> bool:
+    """What a compile may read as its account (S5): an account statement, a source, or a variant input."""
+    return ((e["kind"] == "statement" and e["payload"].get("block_kind") == "account") or e["kind"] == "source"
+            or (e["kind"] == "input" and e["payload"].get("role") == "variant"))
+
+
+def check_stored_digests(ev: dict, seq: int) -> None:
+    """Ruling 1: a stored object has the digest the event records for it, on append and on load."""
+    k, p = ev["kind"], ev["payload"]
+    if k == "source" and isinstance(p.get("text"), str) and isinstance(p.get("sha256"), str):
+        _need(hashlib.sha256(p["text"].encode("utf-8")).hexdigest() == p["sha256"], "content_digest",
+              "the source's text does not have the sha256 the source names", seq)
+    elif k == "statement":
+        _need(p["content_digest"] == statement_digest(p["block_kind"], p["content"]), "content_digest",
+              "the statement's content digest is not that of its content", seq)
+    elif k == "input":
+        _need(p.get("content_digest") == content_digest("input", {"role": p["role"], "value": p["value"]}),
+              "content_digest", "the input's content digest is not that of its role and value", seq)
+    elif k == "compile":
+        spec = p["spec"]
+        for f, what, obj in (("spec_content_digest", "spec", spec), ("target_content_digest", "target", spec.get("target_org")),
+                             ("question_content_digest", "question", spec.get("question"))):
+            if f in p:
+                _need(p[f] == content_digest(what, obj), "content_digest", f"the compile's {f} is not that of its {what}", seq)
+        if p.get("transport_content_digest") is not None:
+            tr = p["loader_record"]["loaded"]["candidate"]["transport"]
+            _need(p["transport_content_digest"] == content_digest("transport", tr), "content_digest",
+                  "the compile's transport digest is not that of the loaded transport", seq)
+
+
 def _validate_kind(ev: dict, by: dict[str, dict], seq: int) -> None:
     k, p, rs = ev["kind"], ev["payload"], _read_kinds(ev, by)
+    if k in WRITERS_OF_KIND:
+        _need(ev["writer"]["as"] in WRITERS_OF_KIND[k], "writer_of_kind",
+              f"a {k} is filed by a {' or '.join(WRITERS_OF_KIND[k])}, not a {ev['writer']['as']}", seq)
     if k == "admission":
         _need(ev["writer"]["as"] == "person", "admission_writer", "a world is admitted by a person (decision 12)", seq)
         _need(isinstance(p.get("world_content_digest"), str), "payload", "an admission names a world's content digest", seq)
-        _need(any(r["kind"] == "statement" for r in rs), "reads", "an admission reads the world's statement", seq)
+        worlds = [r for r in rs if r["kind"] == "statement"]
+        _need(bool(worlds), "reads", "an admission reads the world's statement", seq)
+        _need(any(r["payload"]["content_digest"] == p["world_content_digest"] for r in worlds), "admission_digest",
+              "an admission names the content digest of the statement it reads", seq)
     elif k == "acceptance":
         _need(p.get("event") in ev["reads"], "reads", "an acceptance reads the event it accepts", seq)
         _need(ev["writer"]["as"] == "person", "acceptance_writer", "an acceptance is a person's", seq)
     elif k == "input":
         _need(p.get("role") in INPUT_ROLES, "input_role", f"{p.get('role')!r} is not an input role", seq)
         _need("value" in p, "payload", "an input has a value", seq)
+        v = p["value"]
+        if p["role"] in ("job_family", "base_world") and isinstance(v, dict):
+            named = ([v["base"]] if "base" in v else []) + [w["statement"] for w in v.get("worlds", [])] + (
+                [v["statement"]] if "statement" in v else [])
+            for d in named:
+                _ref(by, d, ("statement",), seq, f"the {p['role']}")
+                _need(d in ev["reads"], "payload_ref", f"the {p['role']} names {d} and does not read it", seq)
+        if p["role"] == "family" and isinstance(v, dict):
+            for m in v.get("members", []):
+                e = _ref(by, m.get("event"), ("statement", "input"), seq, "the family")
+                _need(is_account(e) and e["kind"] != "source", "payload_ref", "a family's member is an account or a variant", seq)
+                _need(m["event"] in ev["reads"], "payload_ref", f"the family names {m['event']} and does not read it", seq)
+        check_stored_digests(ev, seq)
+    elif k == "source":
+        check_stored_digests(ev, seq)
     elif k == "statement":
-        for f in ("text", "language", "parser", "content", "content_digest"):
+        for f in ("text", "language", "parser", "block_kind", "content", "content_digest"):
             _need(f in p, "payload", f"a statement names its {f}", seq)
+        if p.get("source") is not None:
+            _ref(by, p["source"], ("source",), seq, "the statement's source")
+        check_stored_digests(ev, seq)
     elif k == "job_set":
         _need(p.get("form") in JOB_SET_FORMS, "job_set_form", f"{p.get('form')!r} is not a form of job set", seq)
         _need(isinstance(p.get("target_content_digest"), str), "payload", "a job set names its target", seq)
@@ -214,8 +288,8 @@ def _validate_kind(ev: dict, by: dict[str, dict], seq: int) -> None:
         js = [r for r in rs if r["kind"] == "job_set"]
         _need(len(js) == 1, "reads", "a compile reads one job set", seq)
         if js[0]["payload"]["form"] != "compile_down":
-            _need(any(r["kind"] in ("statement", "source") or (r["kind"] == "input" and r["payload"]["role"] == "variant")
-                      for r in rs), "reads", "a compile reads the account it compiles (S5)", seq)
+            _need(any(is_account(r) for r in rs), "reads", "a compile reads the account it compiles (S5)", seq)
+        check_stored_digests(ev, seq)
     elif k == "check":
         comp = [r for r in rs if r["kind"] == "compile"]
         built = [r for r in rs if r["kind"] == "input" and r["payload"]["role"] == "built_ir"]
@@ -225,8 +299,13 @@ def _validate_kind(ev: dict, by: dict[str, dict], seq: int) -> None:
             _need(len(comp) == 1, "reads", "a check reads its compile (S5)", seq)
             js = [by[r] for r in comp[0]["reads"] if by[r]["kind"] == "job_set"]
             if js and js[0]["payload"]["form"] == "one_target":
-                _need(any(r["kind"] == "input" and r["payload"]["role"] == "family" for r in rs), "reads",
-                      "a check of the one_target form reads its family of variants (S5)", seq)
+                fams = [r for r in rs if r["kind"] == "input" and r["payload"]["role"] == "family"]
+                _need(len(fams) == 1, "reads", "a check of the one_target form reads its family of variants (S5)", seq)
+                members = {m["event"] for m in fams[0]["payload"]["value"].get("members", [])}
+                _need(bool(members), "empty_family", "the family of variants has no member", seq)
+                acc = [r for r in comp[0]["reads"] if is_account(by[r])]
+                _need(any(a in members for a in acc), "not_in_family",
+                      "the account the compile reads is not a member of the family the check reads", seq)
         _need("result" in p and "call" in p and "checker" in p, "payload", "a check names its result, call and checker", seq)
     elif k == "runner_cell":
         for f in ("verdict", "runner", "runner_part"):

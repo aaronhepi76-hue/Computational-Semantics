@@ -672,7 +672,9 @@ def expected_count_table() -> dict:
                             gl, gh = lo.setdefault(key, {k: 0 for k in COUNT_KEYS}), hi.setdefault(key, {k: 0 for k in COUNT_KEYS})
                             for k in COUNT_KEYS:
                                 gl[k] += min(op[k] for op in options)
-                                gh[k] += max(op[k] for op in options)
+                                # which calls time out first and settle on the re-run changes between runs on this
+                                # machine (stage_2.md, from M6b): any cell may be read through a re-run
+                                gh[k] += 1 if k == "read through re-run" else max(op[k] for op in options)
     return {key: {k: [lo[key][k], hi[key][k]] for k in COUNT_KEYS} for key in sorted(lo)}
 
 
@@ -708,6 +710,8 @@ def report(b: dict) -> dict:
         "",
         "Cells read through a re-run (first call timed out, re-run settled): " + (", ".join(
             f"{c['alternative']} {c['world']} {c['bound']} {c['variant']}" for c in cells if c["read_through_rerun"]) or "none"),
+        "Control cells read through a re-run: " + (", ".join(
+            f"{c['world']} {c['account']}" for c in control if c["read_through_rerun"]) or "none"),
         "At-state cells read through a re-run: " + (", ".join(
             f"{k[0]} {k[2]} {k[3]} {k[1]}" for k, c in at.items() if c["read_through_rerun"]) or "none"),
         "",
@@ -747,6 +751,20 @@ def write_report(b: dict, rep: dict, out_dir: str) -> None:
         f.write("\n")
 
 
+def pin_from_report(cells_path: str, out_path: str, run_name: str) -> None:
+    """After the run of record: what the solver chose (subset, pair, readings) per cell, marked as taken from it."""
+    data = json.load(open(cells_path))
+    out = {"_what": "Taken from the run of record (" + run_name + "), not foreseen: per cell the outcome, and the subset, "
+                    "pair and world-state readings the solver's witness gave. test_m7.py compares them where a cell's "
+                    "outcome is the pinned one (11_m7_checker_share_specification.md, 5.3 and 6.4; ruling 6).",
+           "_from": {"run": run_name, "head": data["head"]},
+           "cells": {f"{c['alternative']}|{c['world']}|{c['bound']}|{c['variant']}":
+                     {k: c[k] for k in ("outcome", "subset", "pair", "r1", "r1p", "r2", "r3")} for c in data["cells"]}}
+    with open(out_path, "w") as f:
+        json.dump(out, f, indent=1)
+        f.write("\n")
+
+
 if __name__ == "__main__":
     import tempfile
     what = sys.argv[1] if len(sys.argv) > 1 else "expected-counts"
@@ -759,3 +777,5 @@ if __name__ == "__main__":
         with open(out, "w") as f:
             json.dump(res, f, indent=1, default=str)
             f.write("\n")
+    elif what == "pin":
+        pin_from_report(sys.argv[2], sys.argv[3], sys.argv[4])

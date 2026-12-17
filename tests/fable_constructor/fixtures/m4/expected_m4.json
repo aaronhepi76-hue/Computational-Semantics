@@ -1,0 +1,1116 @@
+{
+ "_what": "Expected results of milestone M4 (07 specification, section 6), filed before any M4 code ran.",
+ "_writer": "M4 build agent (LLM-assisted), 2026-12-17",
+ "_sources": "part_a: X009's README table and its output.json from a scratch re-run of run.py (first failures); the rest from the 07 specification.",
+ "tolerance": "1/1000000000",
+ "dispatch": {
+  "x009.l3": {
+   "PX9": "L2",
+   "E0": "L3",
+   "L0": "L3",
+   "L001": "L3",
+   "L01": "L3",
+   "L05": "L3",
+   "H0": "L3",
+   "H001": "L3",
+   "H01": "L3",
+   "H05": "L3",
+   "N": "L3",
+   "Gm": "L3",
+   "Gl": "L3",
+   "Gh": "L3",
+   "Gr": "L3",
+   "Gl5": "L3",
+   "Gh5": "L3",
+   "Gl20": "L3",
+   "Gh20": "L3"
+  },
+  "one_locus.l3": {
+   "Gc": "L3",
+   "Gcm": "L3"
+  },
+  "ill_formed_m4.l3": {
+   "K1": "L3",
+   "K2": "L3",
+   "K3": "L3",
+   "K4": "L3",
+   "K5": "L3",
+   "K6": "L3",
+   "K7": "L3",
+   "K8": "L3",
+   "K9": "L3",
+   "K10": "L3",
+   "K11": "L3",
+   "K12": "L3",
+   "K13": "L3",
+   "K14": "L3",
+   "K15": "L3",
+   "K16": "L3",
+   "K17": "L3",
+   "K18": "L3"
+  },
+  "m2_and_m3_sources": "every block L2"
+ },
+ "refusals": {
+  "K1": [
+   [
+    null,
+    "missing_line"
+   ]
+  ],
+  "K2": [
+   [
+    38,
+    "value_out_of_range"
+   ],
+   [
+    null,
+    "missing_line"
+   ]
+  ],
+  "K3": [
+   [
+    51,
+    "too_many_loci"
+   ]
+  ],
+  "K4": [
+   [
+    86,
+    "two_locus_not_run"
+   ]
+  ],
+  "K5": [
+   [
+    104,
+    "not_a_haplotype"
+   ]
+  ],
+  "K6": [
+   [
+    null,
+    "missing_line"
+   ]
+  ],
+  "K7": [
+   [
+    150,
+    "not_a_genotype"
+   ]
+  ],
+  "K8": [
+   [
+    167,
+    "not_a_locus"
+   ],
+   [
+    null,
+    "missing_line"
+   ]
+  ],
+  "K9": [
+   [
+    178,
+    "grain_not_stated"
+   ],
+   [
+    null,
+    "missing_line"
+   ]
+  ],
+  "K10": [
+   [
+    183,
+    "replicator_not_read"
+   ],
+   [
+    184,
+    "grain_not_stated"
+   ],
+   [
+    186,
+    "grain_not_stated"
+   ]
+  ],
+  "K11": [
+   [
+    192,
+    "value_out_of_range"
+   ],
+   [
+    null,
+    "missing_line"
+   ]
+  ],
+  "K12": [
+   [
+    201,
+    "second_line"
+   ],
+   [
+    null,
+    "missing_line"
+   ]
+  ],
+  "K13": [
+   [
+    null,
+    "missing_line"
+   ]
+  ],
+  "K14": [
+   [
+    218,
+    "span_not_run"
+   ]
+  ],
+  "K15": [
+   [
+    225,
+    "quantity_not_read"
+   ],
+   [
+    226,
+    "undefined_quantity"
+   ]
+  ],
+  "K16": [
+   [
+    233,
+    "quantity_not_read"
+   ],
+   [
+    234,
+    "undefined_quantity"
+   ]
+  ],
+  "K17": [
+   [
+    239,
+    "grain_not_stated"
+   ],
+   [
+    240,
+    "undefined_quantity"
+   ]
+  ],
+  "K18": [
+   [
+    247,
+    "claim_not_run"
+   ]
+  ]
+ },
+ "part_a": {
+  "E0": {
+   "Gm": {
+    "checks": 60,
+    "failures": 0,
+    "first_failure": null,
+    "verdict": "holds",
+    "max_error_3g": null,
+    "max_error_at_most": 1e-12
+   },
+   "Gl": {
+    "checks": 60,
+    "failures": 0,
+    "first_failure": null,
+    "verdict": "holds",
+    "max_error_3g": null,
+    "max_error_at_most": 1e-12
+   },
+   "Gh": {
+    "checks": 60,
+    "failures": 0,
+    "first_failure": null,
+    "verdict": "holds",
+    "max_error_3g": null,
+    "max_error_at_most": 1e-12
+   }
+  },
+  "L0": {
+   "Gm": {
+    "checks": 60,
+    "failures": 0,
+    "first_failure": null,
+    "verdict": "holds",
+    "max_error_3g": null,
+    "max_error_at_most": 1e-12
+   },
+   "Gl": {
+    "checks": 60,
+    "failures": 60,
+    "first_failure": 0,
+    "verdict": "fails",
+    "max_error_3g": 0.0455,
+    "max_error_at_most": null
+   },
+   "Gh": {
+    "checks": 60,
+    "failures": 0,
+    "first_failure": null,
+    "verdict": "holds",
+    "max_error_3g": null,
+    "max_error_at_most": 1e-12
+   }
+  },
+  "L001": {
+   "Gm": {
+    "checks": 60,
+    "failures": 0,
+    "first_failure": null,
+    "verdict": "holds",
+    "max_error_3g": null,
+    "max_error_at_most": 1e-12
+   },
+   "Gl": {
+    "checks": 60,
+    "failures": 60,
+    "first_failure": 0,
+    "verdict": "fails",
+    "max_error_3g": 0.0407,
+    "max_error_at_most": null
+   },
+   "Gh": {
+    "checks": 60,
+    "failures": 60,
+    "first_failure": 0,
+    "verdict": "fails",
+    "max_error_3g": 0.00224,
+    "max_error_at_most": null
+   }
+  },
+  "L01": {
+   "Gm": {
+    "checks": 60,
+    "failures": 0,
+    "first_failure": null,
+    "verdict": "holds",
+    "max_error_3g": null,
+    "max_error_at_most": 1e-12
+   },
+   "Gl": {
+    "checks": 60,
+    "failures": 60,
+    "first_failure": 0,
+    "verdict": "fails",
+    "max_error_3g": 0.0192,
+    "max_error_at_most": null
+   },
+   "Gh": {
+    "checks": 60,
+    "failures": 60,
+    "first_failure": 0,
+    "verdict": "fails",
+    "max_error_3g": 0.0111,
+    "max_error_at_most": null
+   }
+  },
+  "L05": {
+   "Gm": {
+    "checks": 60,
+    "failures": 0,
+    "first_failure": null,
+    "verdict": "holds",
+    "max_error_3g": null,
+    "max_error_at_most": 1e-12
+   },
+   "Gl": {
+    "checks": 60,
+    "failures": 24,
+    "first_failure": 0,
+    "verdict": "fails",
+    "max_error_3g": 0.0176,
+    "max_error_at_most": null
+   },
+   "Gh": {
+    "checks": 60,
+    "failures": 26,
+    "first_failure": 0,
+    "verdict": "fails",
+    "max_error_3g": 0.0519,
+    "max_error_at_most": null
+   }
+  },
+  "H0": {
+   "Gm": {
+    "checks": 60,
+    "failures": 0,
+    "first_failure": null,
+    "verdict": "holds",
+    "max_error_3g": null,
+    "max_error_at_most": 1e-12
+   },
+   "Gl": {
+    "checks": 60,
+    "failures": 60,
+    "first_failure": 0,
+    "verdict": "fails",
+    "max_error_3g": 0.0455,
+    "max_error_at_most": null
+   },
+   "Gh": {
+    "checks": 60,
+    "failures": 0,
+    "first_failure": null,
+    "verdict": "holds",
+    "max_error_3g": null,
+    "max_error_at_most": 1e-12
+   }
+  },
+  "H001": {
+   "Gm": {
+    "checks": 60,
+    "failures": 0,
+    "first_failure": null,
+    "verdict": "holds",
+    "max_error_3g": null,
+    "max_error_at_most": 1e-12
+   },
+   "Gl": {
+    "checks": 60,
+    "failures": 60,
+    "first_failure": 0,
+    "verdict": "fails",
+    "max_error_3g": 0.0333,
+    "max_error_at_most": null
+   },
+   "Gh": {
+    "checks": 60,
+    "failures": 60,
+    "first_failure": 0,
+    "verdict": "fails",
+    "max_error_3g": 0.00185,
+    "max_error_at_most": null
+   }
+  },
+  "H01": {
+   "Gm": {
+    "checks": 60,
+    "failures": 0,
+    "first_failure": null,
+    "verdict": "holds",
+    "max_error_3g": null,
+    "max_error_at_most": 1e-12
+   },
+   "Gl": {
+    "checks": 60,
+    "failures": 60,
+    "first_failure": 0,
+    "verdict": "fails",
+    "max_error_3g": 0.00925,
+    "max_error_at_most": null
+   },
+   "Gh": {
+    "checks": 60,
+    "failures": 60,
+    "first_failure": 0,
+    "verdict": "fails",
+    "max_error_3g": 0.00546,
+    "max_error_at_most": null
+   }
+  },
+  "H05": {
+   "Gm": {
+    "checks": 60,
+    "failures": 0,
+    "first_failure": null,
+    "verdict": "holds",
+    "max_error_3g": null,
+    "max_error_at_most": 1e-12
+   },
+   "Gl": {
+    "checks": 60,
+    "failures": 24,
+    "first_failure": 0,
+    "verdict": "fails",
+    "max_error_3g": 0.00898,
+    "max_error_at_most": null
+   },
+   "Gh": {
+    "checks": 60,
+    "failures": 25,
+    "first_failure": 0,
+    "verdict": "fails",
+    "max_error_3g": 0.0267,
+    "max_error_at_most": null
+   }
+  },
+  "N": {
+   "Gm": {
+    "checks": 60,
+    "failures": 0,
+    "first_failure": null,
+    "verdict": "holds",
+    "max_error_3g": null,
+    "max_error_at_most": 1e-12
+   },
+   "Gl": {
+    "checks": 60,
+    "failures": 0,
+    "first_failure": null,
+    "verdict": "holds",
+    "max_error_3g": null,
+    "max_error_at_most": 1e-12
+   },
+   "Gh": {
+    "checks": 60,
+    "failures": 60,
+    "first_failure": 0,
+    "verdict": "fails",
+    "max_error_3g": 0.00864,
+    "max_error_at_most": null
+   }
+  }
+ },
+ "part_a_state_bit_for_bit": {
+  "worlds": [
+   "E0",
+   "L0",
+   "L001",
+   "L01",
+   "L05",
+   "H0",
+   "H001",
+   "H01",
+   "H05",
+   "N"
+  ],
+  "generations": 61
+ },
+ "origins": {
+  "Gm": {
+   "E0": {
+    "T1": [
+     "run_state"
+    ],
+    "T2": [
+     "run_state"
+    ]
+   },
+   "L0": {
+    "T1": [
+     "run_state"
+    ],
+    "T2": [
+     "run_state",
+     "transmitted_unit"
+    ]
+   },
+   "L001": {
+    "T1": [
+     "run_state"
+    ],
+    "T2": [
+     "run_state"
+    ]
+   },
+   "L01": {
+    "T1": [
+     "run_state"
+    ],
+    "T2": [
+     "run_state"
+    ]
+   },
+   "L05": {
+    "T1": [
+     "run_state"
+    ],
+    "T2": [
+     "run_state"
+    ]
+   },
+   "H0": {
+    "T1": [
+     "run_state"
+    ],
+    "T2": [
+     "run_state",
+     "transmitted_unit"
+    ]
+   },
+   "H001": {
+    "T1": [
+     "run_state"
+    ],
+    "T2": [
+     "run_state"
+    ]
+   },
+   "H01": {
+    "T1": [
+     "run_state"
+    ],
+    "T2": [
+     "run_state"
+    ]
+   },
+   "H05": {
+    "T1": [
+     "run_state"
+    ],
+    "T2": [
+     "run_state"
+    ]
+   },
+   "N": {
+    "T1": [
+     "run_state"
+    ],
+    "T2": [
+     "run_state"
+    ]
+   }
+  },
+  "Gl": {
+   "E0": {
+    "T1": [],
+    "T2": []
+   },
+   "L0": {
+    "T1": [],
+    "T2": [
+     "transmitted_unit"
+    ]
+   },
+   "L001": {
+    "T1": [],
+    "T2": []
+   },
+   "L01": {
+    "T1": [],
+    "T2": []
+   },
+   "L05": {
+    "T1": [],
+    "T2": []
+   },
+   "H0": {
+    "T1": [],
+    "T2": [
+     "transmitted_unit"
+    ]
+   },
+   "H001": {
+    "T1": [],
+    "T2": []
+   },
+   "H01": {
+    "T1": [],
+    "T2": []
+   },
+   "H05": {
+    "T1": [],
+    "T2": []
+   },
+   "N": {
+    "T1": [],
+    "T2": []
+   }
+  },
+  "Gh": {
+   "E0": {
+    "T1": [],
+    "T2": []
+   },
+   "L0": {
+    "T1": [
+     "transmitted_unit"
+    ],
+    "T2": [
+     "transmitted_unit"
+    ]
+   },
+   "L001": {
+    "T1": [],
+    "T2": []
+   },
+   "L01": {
+    "T1": [],
+    "T2": []
+   },
+   "L05": {
+    "T1": [],
+    "T2": []
+   },
+   "H0": {
+    "T1": [
+     "transmitted_unit"
+    ],
+    "T2": [
+     "transmitted_unit"
+    ]
+   },
+   "H001": {
+    "T1": [],
+    "T2": []
+   },
+   "H01": {
+    "T1": [],
+    "T2": []
+   },
+   "H05": {
+    "T1": [],
+    "T2": []
+   },
+   "N": {
+    "T1": [],
+    "T2": []
+   }
+  },
+  "Gr": {
+   "E0": {
+    "T1": [
+     "run_state"
+    ],
+    "T2": [
+     "run_state"
+    ]
+   },
+   "L0": {
+    "T1": [
+     "run_state"
+    ],
+    "T2": [
+     "run_state",
+     "transmitted_unit"
+    ]
+   },
+   "L001": {
+    "T1": [
+     "run_state"
+    ],
+    "T2": [
+     "run_state"
+    ]
+   },
+   "L01": {
+    "T1": [
+     "run_state"
+    ],
+    "T2": [
+     "run_state"
+    ]
+   },
+   "L05": {
+    "T1": [
+     "run_state"
+    ],
+    "T2": [
+     "run_state"
+    ]
+   },
+   "H0": {
+    "T1": [
+     "run_state"
+    ],
+    "T2": [
+     "run_state",
+     "transmitted_unit"
+    ]
+   },
+   "H001": {
+    "T1": [
+     "run_state"
+    ],
+    "T2": [
+     "run_state"
+    ]
+   },
+   "H01": {
+    "T1": [
+     "run_state"
+    ],
+    "T2": [
+     "run_state"
+    ]
+   },
+   "H05": {
+    "T1": [
+     "run_state"
+    ],
+    "T2": [
+     "run_state"
+    ]
+   },
+   "N": {
+    "T1": [
+     "run_state"
+    ],
+    "T2": [
+     "run_state"
+    ]
+   }
+  }
+ },
+ "origin_asserted": {
+  "Gm": {
+   "E0": true,
+   "L0": false,
+   "L001": true,
+   "L01": true,
+   "L05": true,
+   "H0": false,
+   "H001": true,
+   "H01": true,
+   "H05": true,
+   "N": true
+  },
+  "Gl": {
+   "E0": true,
+   "L0": false,
+   "L001": true,
+   "L01": true,
+   "L05": true,
+   "H0": false,
+   "H001": true,
+   "H01": true,
+   "H05": true,
+   "N": true
+  },
+  "Gh": {
+   "E0": true,
+   "L0": true,
+   "L001": true,
+   "L01": true,
+   "L05": true,
+   "H0": true,
+   "H001": true,
+   "H01": true,
+   "H05": true,
+   "N": true
+  },
+  "Gr": {
+   "E0": true,
+   "L0": false,
+   "L001": true,
+   "L01": true,
+   "L05": true,
+   "H0": false,
+   "H001": true,
+   "H01": true,
+   "H05": true,
+   "N": true
+  }
+ },
+ "origin_reported_not_asserted": [
+  [
+   "Gm",
+   "L0"
+  ],
+  [
+   "Gm",
+   "H0"
+  ],
+  [
+   "Gl",
+   "L0"
+  ],
+  [
+   "Gl",
+   "H0"
+  ],
+  [
+   "Gr",
+   "L0"
+  ],
+  [
+   "Gr",
+   "H0"
+  ]
+ ],
+ "no_receipt": {
+  "Gm": {
+   "E0": true,
+   "L0": true,
+   "L001": true,
+   "L01": true,
+   "L05": true,
+   "H0": true,
+   "H001": true,
+   "H01": true,
+   "H05": true,
+   "N": true
+  },
+  "Gl": {
+   "E0": false,
+   "L0": false,
+   "L001": false,
+   "L01": false,
+   "L05": false,
+   "H0": false,
+   "H001": false,
+   "H01": false,
+   "H05": false,
+   "N": false
+  },
+  "Gh": {
+   "E0": false,
+   "L0": true,
+   "L001": false,
+   "L01": false,
+   "L05": false,
+   "H0": true,
+   "H001": false,
+   "H01": false,
+   "H05": false,
+   "N": false
+  },
+  "Gr": {
+   "E0": false,
+   "L0": false,
+   "L001": false,
+   "L01": false,
+   "L05": false,
+   "H0": false,
+   "H001": false,
+   "H01": false,
+   "H05": false,
+   "N": false
+  }
+ },
+ "Gr": {
+  "verdict": {
+   "E0": "holds",
+   "L0": "fails",
+   "L001": "fails",
+   "L01": "fails",
+   "L05": "fails",
+   "H0": "fails",
+   "H001": "fails",
+   "H01": "fails",
+   "H05": "fails",
+   "N": "fails"
+  },
+  "first_failure": {
+   "E0": null,
+   "L0": 0,
+   "L001": 0,
+   "L01": 0,
+   "L05": 0,
+   "H0": 0,
+   "H001": 0,
+   "H01": 0,
+   "H05": 0,
+   "N": 0
+  },
+  "failures": "reported, not asserted"
+ },
+ "span": {
+  "accounts": {
+   "Gl5": 5,
+   "Gh5": 5,
+   "Gl20": 20,
+   "Gh20": 20,
+   "Gl": 1,
+   "Gh": 1
+  },
+  "worlds": [
+   "E0",
+   "L0",
+   "L001",
+   "L01",
+   "L05",
+   "H0",
+   "H001",
+   "H01",
+   "H05",
+   "N"
+  ],
+  "agree_with_run_b_within": 1e-12,
+  "checks": {
+   "5": 56,
+   "20": 41
+  },
+  "failures": "reported, not asserted"
+ },
+ "one_locus": {
+  "Gc": {
+   "W0": {
+    "verdict": "holds",
+    "failures": 0,
+    "checks_from_run_line": true,
+    "max_error_at_most": 1e-12,
+    "origin": [
+     "transmitted_unit"
+    ],
+    "no_receipt": true
+   },
+   "W1": {
+    "verdict": "holds",
+    "failures": 0,
+    "checks_from_run_line": true,
+    "max_error_at_most": 1e-12,
+    "origin": [
+     "transmitted_unit"
+    ],
+    "no_receipt": true
+   },
+   "W2": {
+    "verdict": "holds",
+    "failures": 0,
+    "checks_from_run_line": true,
+    "max_error_at_most": 1e-12,
+    "origin": [
+     "transmitted_unit"
+    ],
+    "no_receipt": true
+   },
+   "W3": {
+    "verdict": "holds",
+    "failures": 0,
+    "checks_from_run_line": true,
+    "max_error_at_most": 1e-12,
+    "origin": [
+     "transmitted_unit"
+    ],
+    "no_receipt": true
+   },
+   "W4": {
+    "verdict": "holds",
+    "failures": 0,
+    "checks_from_run_line": true,
+    "max_error_at_most": 1e-12,
+    "origin": [
+     "transmitted_unit"
+    ],
+    "no_receipt": true
+   },
+   "W5": {
+    "verdict": "holds",
+    "failures": 0,
+    "checks_from_run_line": true,
+    "max_error_at_most": 1e-12,
+    "origin": [
+     "transmitted_unit"
+    ],
+    "no_receipt": true
+   },
+   "W6": {
+    "verdict": "holds",
+    "failures": 0,
+    "checks_from_run_line": true,
+    "max_error_at_most": 1e-12,
+    "origin": [
+     "transmitted_unit"
+    ],
+    "no_receipt": true
+   },
+   "B1": {
+    "verdict": "not applicable",
+    "reason": "blending",
+    "origin": [],
+    "no_receipt": false
+   }
+  },
+  "Gcm": {
+   "W0": {
+    "verdict": "holds",
+    "failures": 0,
+    "checks_from_run_line": true,
+    "max_error_at_most": 1e-12,
+    "origin": [
+     "run_state",
+     "transmitted_unit"
+    ],
+    "no_receipt": true
+   },
+   "W1": {
+    "verdict": "holds",
+    "failures": 0,
+    "checks_from_run_line": true,
+    "max_error_at_most": 1e-12,
+    "origin": [
+     "run_state",
+     "transmitted_unit"
+    ],
+    "no_receipt": true
+   },
+   "W2": {
+    "verdict": "holds",
+    "failures": 0,
+    "checks_from_run_line": true,
+    "max_error_at_most": 1e-12,
+    "origin": [
+     "run_state",
+     "transmitted_unit"
+    ],
+    "no_receipt": true
+   },
+   "W3": {
+    "verdict": "holds",
+    "failures": 0,
+    "checks_from_run_line": true,
+    "max_error_at_most": 1e-12,
+    "origin": [
+     "run_state",
+     "transmitted_unit"
+    ],
+    "no_receipt": true
+   },
+   "W4": {
+    "verdict": "holds",
+    "failures": 0,
+    "checks_from_run_line": true,
+    "max_error_at_most": 1e-12,
+    "origin": [
+     "run_state",
+     "transmitted_unit"
+    ],
+    "no_receipt": true
+   },
+   "W5": {
+    "verdict": "holds",
+    "failures": 0,
+    "checks_from_run_line": true,
+    "max_error_at_most": 1e-12,
+    "origin": [
+     "run_state",
+     "transmitted_unit"
+    ],
+    "no_receipt": true
+   },
+   "W6": {
+    "verdict": "holds",
+    "failures": 0,
+    "checks_from_run_line": true,
+    "max_error_at_most": 1e-12,
+    "origin": [
+     "run_state",
+     "transmitted_unit"
+    ],
+    "no_receipt": true
+   },
+   "B1": {
+    "verdict": "not applicable",
+    "reason": "blending",
+    "origin": [
+     "run_state"
+    ],
+    "no_receipt": false
+   }
+  }
+ },
+ "record": {
+  "statements": 30,
+  "refusals": 18,
+  "inputs": 2,
+  "runner_cells": 96,
+  "replay": 1,
+  "replay_all_same": true,
+  "driver_compare_all_same": true,
+  "worlds_unadmitted_conjecture": [
+   "E0",
+   "L0",
+   "L001",
+   "L01",
+   "L05",
+   "H0",
+   "H001",
+   "H01",
+   "H05",
+   "N"
+  ]
+ }
+}

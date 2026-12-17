@@ -1,0 +1,248 @@
+# M4 fixture: ill-formed blocks K1 to K18 of the 07 specification, section 2.7, written by the M4 build agent
+# (a model) and filed with their expected refusals before the L3 parser first ran. Their claims are over X9 of
+# x009.l3, which is filed before this source.
+
+# K1: two loci, no recombine line
+world K1
+  heredity copying
+  locus A: A a
+  locus B: B b
+  per-organism 2
+  survive AA 1
+  survive Aa 1
+  survive aa 1
+  survive BB 1
+  survive Bb 1
+  survive bb 1
+  survive-across-loci product
+  start A-B 1/4
+  start A-b 1/4
+  start a-B 1/4
+  start a-b 1/4
+  run 10
+end
+
+# K2: recombination fraction above 1/2
+world K2
+  heredity copying
+  locus A: A a
+  locus B: B b
+  per-organism 2
+  survive AA 1
+  survive Aa 1
+  survive aa 1
+  survive BB 1
+  survive Bb 1
+  survive bb 1
+  survive-across-loci product
+  recombine A B 3/5
+  start A-B 1/4
+  start A-b 1/4
+  start a-B 1/4
+  start a-b 1/4
+  run 10
+end
+
+# K3: three loci
+world K3
+  heredity copying
+  locus A: A a
+  locus B: B b
+  locus C: C c
+  per-organism 2
+  survive AA 1
+  survive Aa 1
+  survive aa 1
+  survive BB 1
+  survive Bb 1
+  survive bb 1
+  survive-across-loci product
+  recombine A B 1/10
+  start A-B 1/4
+  start A-b 1/4
+  start a-B 1/4
+  start a-b 1/4
+  run 10
+end
+
+# K4: a pass line in a two-locus world
+world K4
+  heredity copying
+  locus A: A a
+  locus B: B b
+  per-organism 2
+  survive AA 1
+  survive Aa 1
+  survive aa 1
+  survive BB 1
+  survive Bb 1
+  survive bb 1
+  survive-across-loci product
+  recombine A B 1/10
+  start A-B 1/4
+  start A-b 1/4
+  start a-B 1/4
+  start a-b 1/4
+  pass Aa A 9/10
+  run 10
+end
+
+# K5: a start line naming no haplotype of the world
+world K5
+  heredity copying
+  locus A: A a
+  locus B: B b
+  per-organism 2
+  survive AA 1
+  survive Aa 1
+  survive aa 1
+  survive BB 1
+  survive Bb 1
+  survive bb 1
+  survive-across-loci product
+  recombine A B 1/10
+  start A-C 1/10
+  start A-B 1/4
+  start A-b 1/4
+  start a-B 1/4
+  start a-b 1/4
+  run 10
+end
+
+# K6: no survive-across-loci line
+world K6
+  heredity copying
+  locus A: A a
+  locus B: B b
+  per-organism 2
+  survive AA 1
+  survive Aa 1
+  survive aa 1
+  survive BB 1
+  survive Bb 1
+  survive bb 1
+  recombine A B 1/10
+  start A-B 1/4
+  start A-b 1/4
+  start a-B 1/4
+  start a-b 1/4
+  run 10
+end
+
+# K7: a survival over both loci
+world K7
+  heredity copying
+  locus A: A a
+  locus B: B b
+  per-organism 2
+  survive AA 1
+  survive Aa 1
+  survive aa 1
+  survive BB 1
+  survive Bb 1
+  survive bb 1
+  survive-across-loci product
+  recombine A B 1/10
+  start A-B 1/4
+  start A-b 1/4
+  start a-B 1/4
+  start a-b 1/4
+  survive AABB 1
+  run 10
+end
+
+# K8: recombine names a locus the world does not have
+world K8
+  heredity copying
+  locus A: A a
+  locus B: B b
+  per-organism 2
+  survive AA 1
+  survive Aa 1
+  survive aa 1
+  survive BB 1
+  survive Bb 1
+  survive bb 1
+  survive-across-loci product
+  recombine A C 1/10
+  start A-B 1/4
+  start A-b 1/4
+  start a-B 1/4
+  start a-b 1/4
+  run 10
+end
+
+# K9: a predicts claim with no replicator and no span
+account K9 ill-formed
+  quantity q(R) = sum(freq(g)*survive(g)*share(g,R)) / sum(freq(g)*survive(g))
+  claim predicts next q over X9
+end
+
+# K10: a stretch of one locus written twice
+account K10 ill-formed
+  replicator: stretch A-A
+  span: 1
+  quantity q(R) = sum(freq(g)*survive(g)*share(g,R)) / sum(freq(g)*survive(g))
+  claim predicts next q over X9
+end
+
+# K11: span 0
+account K11 ill-formed
+  replicator: locus A
+  span: 0
+  quantity q(R) = sum(freq(g)*survive(g)*share(g,R)) / sum(freq(g)*survive(g))
+  claim predicts next q over X9
+end
+
+# K12: two span lines
+account K12 ill-formed
+  replicator: locus A
+  span: 1
+  span: 2
+  quantity q(R) = sum(freq(g)*survive(g)*share(g,R)) / sum(freq(g)*survive(g))
+  claim predicts next q over X9
+end
+
+# K13: a predicts claim with a replicator and no span
+account K13 ill-formed
+  replicator: locus A
+  quantity q(R) = sum(freq(g)*survive(g)*share(g,R)) / sum(freq(g)*survive(g))
+  claim predicts next q over X9
+end
+
+# K14: span 5 over a quantity that reads the run
+account K14 ill-formed
+  replicator: locus A
+  span: 5
+  quantity q(R) = run_sum(run_freq(g)*run_survive(g)*run_share(g,R)) / run_sum(run_freq(g)*run_survive(g))
+  claim predicts next q over X9
+end
+
+# K15: run_freq inside sum
+account K15 ill-formed
+  replicator: locus A
+  span: 1
+  quantity q(R) = sum(run_freq(g)*survive(g)*share(g,R)) / sum(freq(g)*survive(g))
+  claim predicts next q over X9
+end
+
+# K16: freq inside run_sum
+account K16 ill-formed
+  replicator: locus A
+  span: 1
+  quantity q(R) = run_sum(freq(g)*run_survive(g)*run_share(g,R)) / run_sum(run_freq(g)*run_survive(g))
+  claim predicts next q over X9
+end
+
+# K17: run_sum in an account with no replicator line, with L2's claim
+account K17 ill-formed
+  quantity q(R) = run_sum(run_freq(g)*run_survive(g)*run_share(g,R)) / run_sum(run_freq(g)*run_survive(g))
+  claim follows change q over X9
+end
+
+# K18: L2's claim in an account with a replicator line
+account K18 ill-formed
+  replicator: locus A
+  quantity q(R) = sum(freq(g)*survive(g)*share(g,R)) / sum(freq(g)*survive(g))
+  claim follows change q over X9
+end

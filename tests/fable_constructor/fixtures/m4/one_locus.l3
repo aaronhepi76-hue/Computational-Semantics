@@ -1,0 +1,17 @@
+# M4 fixture: two accounts over X008's one-locus family F1 (problem P1 of statements.l1), in L3 (07 specification,
+# section 6.5, decision 13). Written by the M4 build agent (a model) before any M4 code ran. Gc's quantity is the
+# one-locus step at the grain; Gcm's is the same step read off the run. Both are the runner's step written again.
+
+account Gc gene-level, locus grain, one locus
+  replicator: locus A
+  span: 1
+  quantity nextc(R) = sum(freq(g)*survive(g)*share(g,R)) / sum(freq(g)*survive(g))
+  claim predicts next nextc over F1
+end
+
+account Gcm gene-level, read off the run, one locus
+  replicator: locus A
+  span: 1
+  quantity nextc(R) = run_sum(run_freq(g)*run_survive(g)*run_share(g,R)) / run_sum(run_freq(g)*run_survive(g))
+  claim predicts next nextc over F1
+end

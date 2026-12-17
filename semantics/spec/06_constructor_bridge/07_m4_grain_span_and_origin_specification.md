@@ -235,25 +235,25 @@ list of (line number, code) pairs in `expected_m4.json` (a block-level refusal h
 | Block | What is wrong | Expected codes |
 |---|---|---|
 | K1 | two loci, no `recombine` line | `missing_line` |
-| K2 | `recombine A B 3/5` | `value_out_of_range` |
+| K2 | `recombine A B 3/5` | `value_out_of_range` (line), `missing_line` (block) |
 | K3 | three `locus` lines | `too_many_loci` |
 | K4 | a `pass` line in a two-locus world | `two_locus_not_run` |
 | K5 | `start A-C 1/10` where locus 2's alleles are B, b | `not_a_haplotype` |
 | K6 | no `survive-across-loci` line | `missing_line` |
-| K7 | `survive AABB 1`, every locus genotype also stated | `not_a_genotype` |
-| K8 | `recombine A C 1/10` | `not_a_locus` |
+| K7 | `survive AABB 1`, every locus genotype also stated | `not_a_genotype` (at the line, where L2 refuses it at block level) |
+| K8 | `recombine A C 1/10` | `not_a_locus` (line), `missing_line` (block) |
 | K9 | a `predicts` claim, no `replicator:` and no `span:` line | `grain_not_stated` (claim line), `missing_line` (block) |
-| K10 | `replicator: stretch A-A` | `replicator_not_read` |
-| K11 | `span: 0` | `value_out_of_range` |
-| K12 | two `span:` lines | `second_line` |
+| K10 | `replicator: stretch A-A` | `replicator_not_read`; `grain_not_stated` on the `span:` line and on the claim line |
+| K11 | `span: 0` | `value_out_of_range` (line), `missing_line` (block) |
+| K12 | two `span:` lines | `second_line` (second line), `missing_line` (block) |
 | K13 | a `predicts` claim, replicator, no `span:` line | `missing_line` |
 | K14 | span 5 over a quantity that reads the run | `span_not_run` |
-| K15 | `run_freq(g)` inside `sum` | `quantity_not_read` |
-| K16 | `freq(g)` inside `run_sum` | `quantity_not_read` |
-| K17 | `run_sum(...)` in an account with no `replicator:` line (and a `follows change` claim) | `grain_not_stated` |
+| K15 | `run_freq(g)` inside `sum` | `quantity_not_read`; `undefined_quantity` on the claim line |
+| K16 | `freq(g)` inside `run_sum` | `quantity_not_read`; `undefined_quantity` on the claim line |
+| K17 | `run_sum(...)` in an account with no `replicator:` line (and a `follows change` claim) | `grain_not_stated` (quantity line); `undefined_quantity` on the claim line |
 | K18 | a `follows change` claim in an account with `replicator: locus A` | `claim_not_run` |
 
-The ill-formed blocks' families resolve (they claim over X9 of `x009.l3`, filed before them), so no
+**Refusals cascade as in L2:** a refused line leaves its slot empty, and every check that needs the slot then fires as if the line were absent (a required line refused for its value is also `missing_line`, as L2's `run 0` is; a quantity refused is undefined for the claim that names it). The ill-formed blocks' families resolve (they claim over X9 of `x009.l3`, filed before them), so no
 `unresolved_reference` is expected.
 
 ## 3. The runner

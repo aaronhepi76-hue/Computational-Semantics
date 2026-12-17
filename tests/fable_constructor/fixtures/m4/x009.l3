@@ -1,0 +1,266 @@
+# M4 fixture: X009's part A (build session 7, run.py) in L3, the language of
+# semantics/spec/06_constructor_bridge/07_m4_grain_span_and_origin_specification.md (sections 2 and 3.3).
+# Written by the M4 build agent (a model) from X009's run.py before any M4 code ran. Every world here is a conjecture,
+# unadmitted (M2 specification, decision 12a). Gr and the span accounts are the M4 build agent's, not X009's.
+
+problem PX9
+  text: does the grain at which the gene-level claim is stated give it content that can fail in a copying world
+  family X9: E0 L0 L001 L01 L05 H0 H001 H01 H05 N
+  rivals: Gm Gl Gh
+end
+
+world E0  # X009 "E0 LE start, A neutral"
+  heredity copying
+  locus A: A a
+  locus B: B b
+  per-organism 2
+  survive AA 1
+  survive Aa 1
+  survive aa 1
+  survive BB 36/25
+  survive Bb 6/5
+  survive bb 1
+  survive-across-loci product
+  recombine A B 1/10
+  start A-B 1/20
+  start A-b 9/20
+  start a-B 1/20
+  start a-b 9/20
+  run 60
+end
+
+world L0  # X009 "L r=0.0 A neutral in coupling"
+  heredity copying
+  locus A: A a
+  locus B: B b
+  per-organism 2
+  survive AA 1
+  survive Aa 1
+  survive aa 1
+  survive BB 36/25
+  survive Bb 6/5
+  survive bb 1
+  survive-across-loci product
+  recombine A B 0
+  start A-B 1/10
+  start A-b 0
+  start a-B 0
+  start a-b 9/10
+  run 60
+end
+
+world L001  # X009 "L r=0.01 A neutral in coupling"
+  heredity copying
+  locus A: A a
+  locus B: B b
+  per-organism 2
+  survive AA 1
+  survive Aa 1
+  survive aa 1
+  survive BB 36/25
+  survive Bb 6/5
+  survive bb 1
+  survive-across-loci product
+  recombine A B 1/100
+  start A-B 1/10
+  start A-b 0
+  start a-B 0
+  start a-b 9/10
+  run 60
+end
+
+world L01  # X009 "L r=0.1 A neutral in coupling"
+  heredity copying
+  locus A: A a
+  locus B: B b
+  per-organism 2
+  survive AA 1
+  survive Aa 1
+  survive aa 1
+  survive BB 36/25
+  survive Bb 6/5
+  survive bb 1
+  survive-across-loci product
+  recombine A B 1/10
+  start A-B 1/10
+  start A-b 0
+  start a-B 0
+  start a-b 9/10
+  run 60
+end
+
+world L05  # X009 "L r=0.5 A neutral in coupling"
+  heredity copying
+  locus A: A a
+  locus B: B b
+  per-organism 2
+  survive AA 1
+  survive Aa 1
+  survive aa 1
+  survive BB 36/25
+  survive Bb 6/5
+  survive bb 1
+  survive-across-loci product
+  recombine A B 1/2
+  start A-B 1/10
+  start A-b 0
+  start a-B 0
+  start a-b 9/10
+  run 60
+end
+
+world H0  # X009 "H r=0.0 A harmful in coupling"
+  heredity copying
+  locus A: A a
+  locus B: B b
+  per-organism 2
+  survive AA 361/400
+  survive Aa 19/20
+  survive aa 1
+  survive BB 36/25
+  survive Bb 6/5
+  survive bb 1
+  survive-across-loci product
+  recombine A B 0
+  start A-B 1/20
+  start A-b 0
+  start a-B 0
+  start a-b 19/20
+  run 60
+end
+
+world H001  # X009 "H r=0.01 A harmful in coupling"
+  heredity copying
+  locus A: A a
+  locus B: B b
+  per-organism 2
+  survive AA 361/400
+  survive Aa 19/20
+  survive aa 1
+  survive BB 36/25
+  survive Bb 6/5
+  survive bb 1
+  survive-across-loci product
+  recombine A B 1/100
+  start A-B 1/20
+  start A-b 0
+  start a-B 0
+  start a-b 19/20
+  run 60
+end
+
+world H01  # X009 "H r=0.1 A harmful in coupling"
+  heredity copying
+  locus A: A a
+  locus B: B b
+  per-organism 2
+  survive AA 361/400
+  survive Aa 19/20
+  survive aa 1
+  survive BB 36/25
+  survive Bb 6/5
+  survive bb 1
+  survive-across-loci product
+  recombine A B 1/10
+  start A-B 1/20
+  start A-b 0
+  start a-B 0
+  start a-b 19/20
+  run 60
+end
+
+world H05  # X009 "H r=0.5 A harmful in coupling"
+  heredity copying
+  locus A: A a
+  locus B: B b
+  per-organism 2
+  survive AA 361/400
+  survive Aa 19/20
+  survive aa 1
+  survive BB 36/25
+  survive Bb 6/5
+  survive bb 1
+  survive-across-loci product
+  recombine A B 1/2
+  start A-B 1/20
+  start A-b 0
+  start a-B 0
+  start a-b 19/20
+  run 60
+end
+
+world N  # X009 "N r=0.1 B neutral, D != 0"
+  heredity copying
+  locus A: A a
+  locus B: B b
+  per-organism 2
+  survive AA 361/400
+  survive Aa 19/20
+  survive aa 1
+  survive BB 1
+  survive Bb 1
+  survive bb 1
+  survive-across-loci product
+  recombine A B 1/10
+  start A-B 1/10
+  start A-b 0
+  start a-B 0
+  start a-b 9/10
+  run 60
+end
+
+account Gm gene-level, read off the run's state
+  replicator: locus A
+  span: 1
+  quantity nextm(R) = run_sum(run_freq(g)*run_survive(g)*run_share(g,R)) / run_sum(run_freq(g)*run_survive(g))
+  claim predicts next nextm over X9
+end
+
+account Gl gene-level, locus grain
+  replicator: locus A
+  span: 1
+  quantity nextg(R) = sum(freq(g)*survive(g)*share(g,R)) / sum(freq(g)*survive(g))
+  claim predicts next nextg over X9
+end
+
+account Gh gene-level, haplotype grain
+  replicator: stretch A-B
+  span: 1
+  quantity nextg(R) = sum(freq(g)*survive(g)*share(g,R)) / sum(freq(g)*survive(g))
+  claim predicts next nextg over X9
+end
+
+account Gr reads the run without survival
+  replicator: locus A
+  span: 1
+  quantity nextr(R) = run_sum(run_freq(g)*count(g,R)) / 2
+  claim predicts next nextr over X9
+end
+
+account Gl5 locus grain, span 5
+  replicator: locus A
+  span: 5
+  quantity nextg(R) = sum(freq(g)*survive(g)*share(g,R)) / sum(freq(g)*survive(g))
+  claim predicts next nextg over X9
+end
+
+account Gh5 haplotype grain, span 5
+  replicator: stretch A-B
+  span: 5
+  quantity nextg(R) = sum(freq(g)*survive(g)*share(g,R)) / sum(freq(g)*survive(g))
+  claim predicts next nextg over X9
+end
+
+account Gl20 locus grain, span 20
+  replicator: locus A
+  span: 20
+  quantity nextg(R) = sum(freq(g)*survive(g)*share(g,R)) / sum(freq(g)*survive(g))
+  claim predicts next nextg over X9
+end
+
+account Gh20 haplotype grain, span 20
+  replicator: stretch A-B
+  span: 20
+  quantity nextg(R) = sum(freq(g)*survive(g)*share(g,R)) / sum(freq(g)*survive(g))
+  claim predicts next nextg over X9
+end

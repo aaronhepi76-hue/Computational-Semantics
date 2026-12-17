@@ -1941,3 +1941,15 @@ audit cycles "until the revisions become pedantic". The proposal is `semantics/s
   variants' witnesses, though no verdict); it is to be corrected in the next revision. No world
   of the fixture is admitted as evidence, so nothing here settles the open question above. The
   index of the proposal, section 2a, gives the detail.
+- **Answered in part by the owner on 2026-12-17 (theory section 9, item 8).** Asked which
+  reading of the condition was meant, the owner answered: "B sounds closer. But what do you
+  mean "by an observation"? What's doing the observing here? A verdict can only tell two
+  accounts apart if it adds detail currently missing. And if it can be used to criticize." So
+  reading (B) is the nearer one, with the owner's two marks of a verdict that tells accounts
+  apart: it adds detail that is missing, and it can be used to criticise. On "an observation
+  on file" (theory sections 4.3 and 9, item 2): nothing in the machine observes; the phrase
+  meant a record of a measurement of the real thing that a person files, which no part of the
+  proposal builds. The owner then said: "If that functionality is missing, don't add it. Just
+  leave as is." So nothing that observes, and no step that admits a world from a filed
+  measurement, is added to the proposal or the milestones. Not yet worked into the proposal's
+  text: section 4.4 still sets out both readings as open.

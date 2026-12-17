@@ -174,10 +174,11 @@ table says which.
 | Milestone | State | Where |
 |---|---|---|
 | M3, the record with replay and vary | built; re-run and reviewed by a second agent; fixes made; tests run by the orchestrating session | `src/fable_constructor/`, `tests/fable_constructor/test_m3.py`, `06_m3_record_as_built.md` |
-| M4, grain and span lines, two-locus worlds, the origin of a runner claim | built; re-run and reviewed by a second agent; fixes made; its own tests run by the orchestrating session | `07_m4_grain_span_and_origin_specification.md`, `src/fable_constructor/origin.py`, `tests/fable_constructor/fixtures/m4/`, `test_m4.py` |
-| M5, retention | built; re-run and reviewed by a second agent (its sample recomputation agrees with every filed value); fix round under way | `08_m5_retention_specification.md`, `src/fable_constructor/retention.py`, `tests/fable_constructor/fixtures/m5/`, `test_m5.py` |
-| M6, operators | specification written and read (11 points that change the build); not built | `09_m6_operators_specification.md` |
-| M6b, the search for a separating world | specification being written | |
+| M4, grain and span lines, two-locus worlds, the origin of a runner claim | built; re-run and reviewed by a second agent; fixes made; tests run by the orchestrating session | `07_m4_grain_span_and_origin_specification.md`, `src/fable_constructor/origin.py`, `tests/fable_constructor/fixtures/m4/`, `test_m4.py` |
+| M5, retention | built; re-run and reviewed by a second agent; fixes made; tests run by the orchestrating session | `08_m5_retention_specification.md`, `src/fable_constructor/retention.py`, `tests/fable_constructor/fixtures/m5/`, `test_m5.py` |
+| M6, operators | specification written and read (11 points that change the build); build under way | `09_m6_operators_specification.md` |
+| M6b, the search for a separating world | specification written and read (11 points that change the build; every expected sweep recomputed in full by the reader); not built | `10_m6b_separating_world_search_specification.md` |
+| M7, how much of a claim the checker can settle | specification being written | |
 
 **M3.** M1's runs were made again with the record on (about 1,900 events: every source, statement, input,
 compile, check and runner cell, each with its writer), and a replay of that record gave the same result for
@@ -206,6 +207,21 @@ Three things stand as written and go to the owner's questions: the mark for a cl
 world's own lines is decided by the claim's text, so the same claim spelled another way is not marked (fixtures
 now show this); an empty set of marks does not show that a pass adds detail; and ten cells take different marks
 under two readings of "the unit the runner transmits", reported under each.
+
+**M5.** Retention is computed two ways and the two are never merged: the text's `Pres(F)`, by the rule of
+spec 03 in Clingo with a twin in plain Python, over the checker's cells for six configurations and nine
+families of variants; and the constructor's runner relation over the runner's cells, under both readings of a
+claim that does not apply and both orders between a failure and a world that cannot be compared (the theory
+fixes neither, so each is computed against a table filed first and none is called the answer). The witness
+W4-04 comes out as spec 03 expects, with eight boundary pairs when they are counted per job and ten under the
+rule read literally. The second agent's own recomputation from the raw record agreed with every filed value it
+sampled; it found one fault (a solve that ran out of time was reported as a failed result; fixed) and seven
+places where tests compared counts and not contents (fixed). What stands and is said in the as-built section:
+the Clingo program and its twin are one reading of the rule written twice, so the twin catches a slip of
+encoding and not a shared misreading; no real run has had an undecided checker cell or a timed-out solve, so
+those rows are exercised only by hand-made tables; the pair families were filed after the verdicts they are
+computed over. In a clean checkout at this point the folder gives 147 passed and 26 skipped (the skipped ones
+compare copied-in files with working material outside the repository) in about twenty-three minutes.
 
 ## 3. What waits for the owner
 

@@ -477,7 +477,8 @@ def _rewrite(path: str, events: list[dict]) -> None:
 
 def rechain(events: list[dict], k: int) -> list[dict]:
     """Every digest and prev from event k on recomputed, and every earlier digest an event names (in its reads
-    and inside its payload) replaced by the new one: an edit that leaves the chain whole."""
+    and inside its payload) replaced by the new one, with the content digest of an input whose value names one
+    recomputed: an edit that leaves the chain whole."""
     old_to_new: dict[str, str] = {}
     for i in range(k, len(events)):
         events[i]["reads"] = [old_to_new.get(r, r) for r in events[i]["reads"]]
@@ -486,6 +487,9 @@ def rechain(events: list[dict], k: int) -> list[dict]:
             for o, n in old_to_new.items():
                 t = t.replace(o, n)
             events[i]["payload"] = json.loads(t)
+            p = events[i]["payload"]
+            if events[i]["kind"] == "input" and "content_digest" in p:
+                p["content_digest"] = input_payload(p["role"], p["value"])["content_digest"]
         if i > 0:
             events[i]["prev"] = events[i - 1]["digest"]
         new = event_digest(events[i])

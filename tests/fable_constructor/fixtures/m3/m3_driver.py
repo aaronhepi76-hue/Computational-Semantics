@@ -687,9 +687,9 @@ def runner_table(rec: Record, runner_events, results: dict | None = None) -> dic
         row = {"account": p["account"], "world": world, "verdict": p["verdict"], "origin": o}
         if "claim" in p:
             row["claim"] = p["claim"]
-        if p.get("failures") is not None:
-            row["failures"] = p["failures"]
-            row["checks"] = (p.get("counts") or {}).get("checks")
+        if p.get("counts") is not None:  # the runner reported counts: its failures and checks, null where it has none
+            row["failures"] = p.get("failures")
+            row["checks"] = p["counts"].get("checks")
         out[(p["part"], p["key"])] = row
     return out
 

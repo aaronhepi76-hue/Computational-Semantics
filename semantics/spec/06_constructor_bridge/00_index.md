@@ -177,11 +177,11 @@ table says which.
 | M4, grain and span lines, two-locus worlds, the origin of a runner claim | built; re-run and reviewed by a second agent; fixes made; tests run by the orchestrating session | `07_m4_grain_span_and_origin_specification.md`, `src/fable_constructor/origin.py`, `tests/fable_constructor/fixtures/m4/`, `test_m4.py` |
 | M5, retention | built; re-run and reviewed by a second agent; fixes made; tests run by the orchestrating session | `08_m5_retention_specification.md`, `src/fable_constructor/retention.py`, `tests/fable_constructor/fixtures/m5/`, `test_m5.py` |
 | M6, operators | built; re-run and reviewed by a second agent; fixes made; test run by the orchestrating session | `09_m6_operators_specification.md`, `src/fable_constructor/variation.py`, `applier.py`, `tests/fable_constructor/fixtures/m6/`, `test_m6.py` |
-| M6b, the search for a separating world | built (tests run by the builder only); not yet re-run by a second agent | `10_m6b_separating_world_search_specification.md`, `src/fable_constructor/search.py`, `separation.py`, `tests/fable_constructor/fixtures/m6b/`, `test_m6b.py` |
-| M7, how much of a claim the checker can settle | specification written and read (11 points that change the build); not built | `11_m7_checker_share_specification.md` |
+| M6b, the search for a separating world | built; re-run and reviewed by a second agent; fixes made; test run by the orchestrating session | `10_m6b_separating_world_search_specification.md`, `src/fable_constructor/search.py`, `separation.py`, `tests/fable_constructor/fixtures/m6b/`, `test_m6b.py` |
+| M7, how much of a claim the checker can settle | specification written and read (11 points that change the build); being built | `11_m7_checker_share_specification.md` |
 | M8, the parser sheet | specification written and read (12 points that change the build); not built | `12_m8_parser_sheet_specification.md` |
 | M9, world lines for the sealed problem | specification written and read (7 points that change the build); not built | `13_m9_world_lines_specification.md` |
-| M10, a measured run on a sealed problem | specification written; being read; not built | `14_m10_measured_run_specification.md` |
+| M10, a measured run on a sealed problem | specification written, read (19 points that change the build or the run) and revised; not built | `14_m10_measured_run_specification.md` |
 
 **M3.** M1's runs were made again with the record on (about 1,900 events: every source, statement, input,
 compile, check and runner cell, each with its writer), and a replay of that record gave the same result for
@@ -241,6 +241,24 @@ written to get round it, so the test shows that the operators as filed cause no 
 the meaning of `share` at a stretch grain in a drive world decides whether one of the contrary worlds is
 contrary at all, and is reported under both meanings; the contrary world L0 was designated after its results
 were known.
+
+**M6b.** A search now runs over a set of worlds filed first and is handed, for each position in the set, only
+whether the two accounts' verdicts differ there; the worlds it finds are filed as conjectures of the search,
+unadmitted. On the first case it finds 89 worlds where the runner separates the gene-level and the
+organism-level account, and 165 where the checker separates their checker forms, in both configurations tried;
+it finds none for the organism-level account and its restatement. Every one of these outcomes was fixed before
+the run, because each tie was made by leaving out worlds the writer knew to separate the pair; only the lists
+of worlds were open. The second agent's own recomputation agreed with the filed figures, and it showed three
+weaknesses: a search of its own that read the caller's frames passed every check; the record's rule for a
+search accepted ten events it should refuse; and the test that the bits come from the cells did not recompute
+them. After the fix round every filed sweep runs in a guarded process that ends at the first event it does not
+allow (the reviewer's search and seven other routes are controls the test expects to be stopped), the record
+refuses the ten events and ten further controls, the bits are recomputed from the cells the record says were
+read, and each world of the set is checked against the set's definition by code that does not share the
+generator. The second agent did not re-run after the fixes; the orchestrating session ran the test (84
+passed). What stands: a guard inside the same Python process is not a boundary; and a checker call's first
+result is not stable between runs on this machine (one cell timed out on its first call in one run and settled
+on the re-run), so cells are read through the re-run and the report lists the cells that were.
 
 ## 3. What waits for the owner
 

@@ -6,47 +6,346 @@
   "parse": {
     "brought_in/x008/statements.l1": {
       "P1": "parsed",
-      "W0": "parsed", "W1": "parsed", "W2": "parsed", "W3": "parsed", "W4": "parsed", "W5": "parsed",
-      "W6": "parsed", "B1": "parsed",
-      "T1": [[107, "unknown_line"], [108, "unknown_line"], [null, "missing_line"], [null, "missing_line"]],
-      "W7": [[null, "missing_line"]],
-      "G": [[127, "menu_form"], [128, "menu_form"], [129, "menu_form"]],
-      "O": [[137, "menu_form"]],
-      "M": [[null, "missing_claim"]]
+      "W0": "parsed",
+      "W1": "parsed",
+      "W2": "parsed",
+      "W3": "parsed",
+      "W4": "parsed",
+      "W5": "parsed",
+      "W6": "parsed",
+      "B1": "parsed",
+      "T1": [
+        [
+          107,
+          "unknown_line"
+        ],
+        [
+          108,
+          "unknown_line"
+        ],
+        [
+          null,
+          "missing_line"
+        ],
+        [
+          null,
+          "missing_line"
+        ]
+      ],
+      "W7": [
+        [
+          null,
+          "missing_line"
+        ]
+      ],
+      "G": [
+        [
+          127,
+          "menu_form"
+        ],
+        [
+          128,
+          "menu_form"
+        ],
+        [
+          129,
+          "menu_form"
+        ]
+      ],
+      "O": [
+        [
+          137,
+          "menu_form"
+        ]
+      ],
+      "M": [
+        [
+          null,
+          "missing_claim"
+        ]
+      ]
     },
     "brought_in/x008/statements_b.l1": {
       "P2": "parsed",
-      "Gb": "parsed", "Ob": "parsed", "Cb": "parsed",
-      "Xb": [[33, "quantity_not_read"], [34, "quantity_not_read"], [35, "undefined_quantity"]]
+      "Gb": "parsed",
+      "Ob": "parsed",
+      "Cb": "parsed",
+      "Xb": [
+        [
+          33,
+          "quantity_not_read"
+        ],
+        [
+          34,
+          "quantity_not_read"
+        ],
+        [
+          35,
+          "undefined_quantity"
+        ]
+      ]
     },
     "m2/accounts_m2.l2": {
-      "P1t": "parsed", "Wc": "parsed", "Wt": "parsed",
-      "Gu": "parsed", "O_anch": "parsed", "S1a": "parsed", "S1c": "parsed", "S1d": "parsed", "S1e": "parsed",
-      "S1f": "parsed", "far": "parsed", "B9": "parsed"
+      "P1t": "parsed",
+      "Wc": "parsed",
+      "Wt": "parsed",
+      "Gu": "parsed",
+      "O_anch": "parsed",
+      "S1a": "parsed",
+      "S1c": "parsed",
+      "S1d": "parsed",
+      "S1e": "parsed",
+      "S1f": "parsed",
+      "far": "parsed",
+      "B9": "parsed"
     },
     "m2/ill_formed.l2": {
-      "I1": [[9, "update_without_transport"]],
-      "I2": [[18, "anchor_term"]],
-      "I3": [[25, "update_not_read"]],
-      "I4": [[34, "anchors_incomplete"]],
-      "I5": [[39, "empty_family"]]
+      "I1": [
+        [
+          9,
+          "update_without_transport"
+        ]
+      ],
+      "I2": [
+        [
+          18,
+          "anchor_term"
+        ]
+      ],
+      "I3": [
+        [
+          25,
+          "update_not_read"
+        ]
+      ],
+      "I4": [
+        [
+          34,
+          "anchors_incomplete"
+        ]
+      ],
+      "I5": [
+        [
+          39,
+          "empty_family"
+        ]
+      ]
+    },
+    "m2/ill_formed_2.l2": {
+      "J1": [
+        [
+          9,
+          "division_by_zero"
+        ]
+      ],
+      "J2": [
+        [
+          17,
+          "number_not_read"
+        ],
+        [
+          null,
+          "missing_line"
+        ]
+      ],
+      "J3": [
+        [
+          25,
+          "number_not_read"
+        ],
+        [
+          26,
+          "number_not_read"
+        ],
+        [
+          27,
+          "undefined_quantity"
+        ]
+      ],
+      "J4": [
+        [
+          35,
+          "second_line"
+        ]
+      ],
+      "J5": [
+        [
+          46,
+          "value_out_of_range"
+        ],
+        [
+          49,
+          "value_out_of_range"
+        ],
+        [
+          null,
+          "missing_line"
+        ]
+      ],
+      "J6": [
+        [
+          null,
+          "value_out_of_range"
+        ]
+      ],
+      "J7": [
+        [
+          null,
+          "no_end"
+        ]
+      ],
+      "J8": "parsed",
+      "J9": [
+        [
+          83,
+          "unresolved_reference"
+        ]
+      ],
+      "J10": [
+        [
+          88,
+          "unresolved_reference"
+        ]
+      ],
+      "J11": [
+        [
+          94,
+          "duplicate_id"
+        ]
+      ],
+      "W0": [
+        [
+          98,
+          "duplicate_id"
+        ]
+      ],
+      "J12": [
+        [
+          111,
+          "second_line"
+        ],
+        [
+          114,
+          "transport_not_read"
+        ]
+      ],
+      "J13": [
+        [
+          120,
+          "menu_form"
+        ]
+      ]
     }
   },
   "as_m1_records": {
     "_note": "T1, W7, M and Xb are refused at the lines, and in the numbers, that M1's expected_m1.json (a.refusals) records; the test reads that file and compares.",
-    "blocks": ["T1", "W7", "M", "Xb"]
+    "blocks": [
+      "T1",
+      "W7",
+      "M",
+      "Xb"
+    ]
   },
   "compile": {
     "_note": "For every account of accounts_m2.l2, every run of M1 (b) and both bound settings, the compiled candidate (model organization, transport, active components, judgment) equals the one M1 (b)'s compile_b.Build builds for the named M1 variant, apart from author_boundary_tag, which the M2 compile states and M1 left to the loader; the compiled target equals M1 (b)'s target in every run and bound setting.",
-    "accounts": {"Gu": "G", "O_anch": "O_anch", "S1a": "S1a", "S1c": "S1c", "S1d": "S1d", "S1e": "S1e", "S1f": "S1f", "far": "far", "B9": "B9"},
+    "accounts": {
+      "Gu": "G",
+      "O_anch": "O_anch",
+      "S1a": "S1a",
+      "S1c": "S1c",
+      "S1d": "S1d",
+      "S1e": "S1e",
+      "S1f": "S1f",
+      "far": "far",
+      "B9": "B9"
+    },
     "candidate_equal_to_m1": 54,
     "target_equal_to_m1": 6,
     "boundary_tag_stated": "inside_beta",
-    "same_update_relation_as_target": {"Gu": true, "O_anch": false, "S1a": false, "S1c": false, "S1d": false, "S1e": false, "S1f": false, "far": false, "B9": false}
+    "same_update_relation_as_target": {
+      "Gu": true,
+      "O_anch": false,
+      "S1a": false,
+      "S1c": false,
+      "S1d": false,
+      "S1e": false,
+      "S1f": false,
+      "far": false,
+      "B9": false
+    }
   },
   "identity": {
     "_note": "Section 3.6: a statement's identity is the digest of its parsed content without its id, name and line numbers. The nine accounts of accounts_m2.l2 have nine identities; the eight O variants differ only in their transport line.",
     "distinct_account_identities": 9,
     "o_variants_differ_only_in_transport": true
+  },
+  "_after_the_audit": {
+    "_filed": "2026-12-17, after the audit and before the changed parse script and compile were run (fix round 1)",
+    "_writer": "the M2 build agent",
+    "pool_order": [
+      "brought_in/x008/statements.l1",
+      "brought_in/x008/statements_b.l1",
+      "m2/accounts_m2.l2",
+      "m2/ill_formed.l2",
+      "m2/ill_formed_2.l2"
+    ],
+    "reasons_list_no_forms": true,
+    "refused_slots_empty": {
+      "I1": "update",
+      "I4": "transport"
+    },
+    "full_spec": {
+      "_note": "Section 2.9: the whole spec passed to the loader (target, question, candidate), compiled from L2 statements, equals the one M1 (b)'s compile_b builds for the same cell, captured at its call of load_compact_spec without calling the checker; the only differences allowed are candidate.candidate_id and candidate.author_boundary_tag.",
+      "one_target_equal_to_m1": 378,
+      "at_state_equal_to_m1": 432
+    },
+    "loader_filled": {
+      "_note": "Section 5, S7: the paths the loader fills for one compiled spec (job W1, strengthened_v1, pos), written into the compile event with the compile as writer.",
+      "Gu": [
+        "candidate.assembly_background",
+        "candidate.boundary_ans_ports_e",
+        "candidate.question_handle",
+        "candidate.restatement_judgment",
+        "candidate.subnetwork_background",
+        "indices",
+        "model_org.boundaries",
+        "model_org.compose_table",
+        "question.baseline_boundary",
+        "question.contract_pairs.boundary",
+        "question.inferred_respect",
+        "question.obligations_O",
+        "question.org_handle",
+        "target_org.boundaries",
+        "target_org.compose_table",
+        "transport.direction",
+        "transport.sigma",
+        "transport.transport_id"
+      ],
+      "O_anch": [
+        "candidate.assembly_background",
+        "candidate.boundary_ans_ports_e",
+        "candidate.question_handle",
+        "candidate.restatement_judgment",
+        "candidate.subnetwork_background",
+        "indices",
+        "model_org.boundaries",
+        "model_org.compose_table",
+        "question.baseline_boundary",
+        "question.contract_pairs.boundary",
+        "question.inferred_respect",
+        "question.obligations_O",
+        "question.org_handle",
+        "target_org.boundaries",
+        "target_org.compose_table",
+        "transport.sigma"
+      ],
+      "m1_G_adds": [
+        "candidate.author_boundary_tag"
+      ]
+    },
+    "compile_refusals": {
+      "_note": "An update whose divisor is zero only at the compile is refused by the compile, not raised.",
+      "update: next(R) = sum(freq(g)*survive(g)*count(g,R)/(1-1)) / sum(freq(g)*survive(g))": "division_by_zero"
+    }
   }
 }

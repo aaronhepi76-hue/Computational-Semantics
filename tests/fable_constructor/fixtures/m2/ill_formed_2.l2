@@ -1,0 +1,121 @@
+# M2 fixture, after the audit: blocks for the places where the audits found the parse script and the grammar apart
+# (fix round 1, ruling 8) and for references between blocks (ruling 5). Written by the M2 build agent before the
+# changed script was run; the expected outcomes are in expected_m2.json. J8 is well formed: it shows that a block
+# with no `end` does not swallow the block after it.
+
+account J1 an update that divides by zero
+  quantity carriers(R) = sum(freq(g)*survive(g)*count(g,R)/2) / (p(R) * sum(freq(g)*survive(g)))
+  claim follows change carriers over F1
+  update: next(R) = sum(freq(g)*survive(g)*count(g,R)/0) / sum(freq(g)*survive(g))
+  transport: glossary
+end
+
+world J2 a decimal number in a world line
+  heredity copying
+  locus A: D d
+  per-organism 2
+  survive DD 0.5
+  survive Dd 1
+  survive dd 1
+  start D 1/10
+  run 40
+end
+
+account J3 a decimal and a hexadecimal number in expressions
+  quantity half(R) = 0.5 * sum(freq(g)*count(g,R)) / p(R)
+  quantity two(R) = 0x2 * sum(freq(g)*count(g,R)) / p(R)
+  claim follows change half over F1
+end
+
+world J4 a survival stated twice
+  heredity copying
+  locus A: D d
+  per-organism 2
+  survive DD 1/2
+  survive DD 1
+  survive Dd 1
+  survive dd 1
+  start D 1/10
+  run 40
+end
+
+world J5 shares outside 0 to 1
+  heredity copying
+  locus A: D d
+  per-organism 2
+  survive DD -1/2
+  survive Dd 1
+  survive dd 1
+  pass Dd D 3/2
+  start D 1/10
+  run 40
+end
+
+world J6 start shares that sum to more than 1
+  heredity copying
+  locus A: D d
+  per-organism 2
+  survive DD 1
+  survive Dd 1
+  survive dd 1
+  start D 7/10
+  start d 1/2
+  run 40
+end
+
+account J7 a block with no end
+  quantity carriers(R) = sum(freq(g)*survive(g)*count(g,R)/2) / (p(R) * sum(freq(g)*survive(g)))
+  claim follows change carriers over F1
+
+world J8 the block after it, well formed
+  heredity copying
+  locus A: D d
+  per-organism 2
+  survive DD 1
+  survive Dd 1
+  survive dd 1
+  start D 1/10
+  run 40
+end
+
+account J9 a claim over a family stated nowhere
+  quantity carriers(R) = sum(freq(g)*survive(g)*count(g,R)/2) / (p(R) * sum(freq(g)*survive(g)))
+  claim follows change carriers over NOSUCH
+end
+
+problem J10
+  text: a family that names a world stated nowhere
+  family F10: W0 NOSUCHWORLD
+  rivals: Gu
+end
+
+problem J11
+  text: a family id already stated, with other worlds
+  family F1: W0 W1
+  rivals: Gu
+end
+
+world W0 a block id already filed, with other content
+  heredity copying
+  locus A: D d
+  per-organism 2
+  survive DD 1/2
+  survive Dd 1
+  survive dd 1
+  start D 1/10
+  run 40
+end
+
+account J12 a quantity defined twice, and a transport that is not read
+  quantity carriers(R) = sum(freq(g)*survive(g)*count(g,R)/2) / (p(R) * sum(freq(g)*survive(g)))
+  quantity carriers(R) = sum(freq(g)*count(g,R)/2) / p(R)
+  claim follows change carriers over F1
+  update: next(R) = sum(freq(g)*survive(g)*count(g,R)/2) / sum(freq(g)*survive(g))
+  transport: anchor update -> update; parameters -> same
+end
+
+account J13 a two-quantity claim over quantities it defines
+  quantity copies(R) = sum(freq(g)*survive(g)*share(g,R)) / (p(R) * sum(freq(g)*survive(g)))
+  quantity carriers(R) = sum(freq(g)*survive(g)*count(g,R)/2) / (p(R) * sum(freq(g)*survive(g)))
+  claim follows copies carriers over F1
+end

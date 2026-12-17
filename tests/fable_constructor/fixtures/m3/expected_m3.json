@@ -88,6 +88,15 @@
   "not_shown": "an edit that also rewrites the head file; caught only against the committed history (decision 13b)"
  },
 
+ "s2": {
+  "_what": "S2's comparison of a timed-out cell, on results written by hand (no checker call timed out in M1's run of record or in these runs). Filed after run 2 and before the test that reads it first ran.",
+  "both decided, same": "same",
+  "recorded timeout, re-run decided, replay decided the same": "same",
+  "recorded timeout with a timed-out re-run, replay decided": "timeout resolved",
+  "recorded decided, replay timed out twice": "timeout on replay",
+  "recorded decided, replay timed out once then decided the same": "same"
+ },
+
  "e": {
   "_source": "tests/fable_harness/test_w1_deriv10.py: the check_account calls of W1-03c, W1-04a, W1-04b, W1-06a to d",
   "calls": {

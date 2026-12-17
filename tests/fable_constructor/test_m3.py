@@ -446,3 +446,22 @@ def test_e_derivation10(tmp_path) -> None:
     assert (e.value.code == "no_family") is w["enters_no_relation"]
     assert all(DV.cell_worlds(rec, c) is None for c in cells.values())
     Record.load(rec.path)
+
+
+# ------------------------------------------------------------------------------------------------ S2
+
+def test_s2_timeout_comparison() -> None:
+    """S2 on hand-written results: compared through the effective result; a timeout is never a verdict."""
+    from fable_constructor.replay import compare_check
+    ok = {"status": "refuted", "conjunct_status": {"F1": "false"}, "nc_failed_clause": None, "counterexample": None,
+          "details_sha256": "x"}
+    to = {"status": "timeout", "conjunct_status": None, "nc_failed_clause": None, "counterexample": None, "details_sha256": "y"}
+    cases = {
+        "both decided, same": (ok, None, ok, None),
+        "recorded timeout, re-run decided, replay decided the same": (to, ok, ok, None),
+        "recorded timeout with a timed-out re-run, replay decided": (to, to, ok, None),
+        "recorded decided, replay timed out twice": (ok, None, to, to),
+        "recorded decided, replay timed out once then decided the same": (ok, None, to, ok),
+    }
+    got = {k: compare_check(*v)["outcome"] for k, v in cases.items()}
+    assert got == {k: v for k, v in E["s2"].items() if not k.startswith("_")}

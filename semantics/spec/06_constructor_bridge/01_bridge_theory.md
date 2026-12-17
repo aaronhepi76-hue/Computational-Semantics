@@ -2,7 +2,7 @@
 title: "Constructor bridge 01: how to get from what the semantics states to a constructor of conjectures that can be built"
 created: 2026-12-16
 status: draft
-method: "LLM-assisted. Written from the canonical text (cited by line, with the words relied on quoted beside each claim and checked with scripts/check_quotations.py), the audit of the construction side (its summary and 02_what_the_code_builds.md), the decisions ledger, specs 02 and 03, the manifest tests/fable_harness/normative_coverage.json, the checker's code, research note 33 and the record of the build sessions of 2026-12-16 (sixteen sessions and two audits, read in their workspace, which git does not track; what this file rests on is set out in 03_evidence_from_build_sessions.md). Revised after six rounds of audits, with trial builds of two milestones in the second and fourth rounds and a re-run of the fourth round's build in the fifth; the sixth revision made corrections only, and the seventh, after a seventh round read the passages the sixth changed, made corrections only; the fifth revision consolidated the file, moving runs, cells and procedures to the evidence file and the milestones. The revision notes are kept with the audits. Nothing here is approved, and the repository owner has not reviewed it."
+method: "LLM-assisted. Written from the canonical text (cited by line, with the words relied on quoted beside each claim and checked with scripts/check_quotations.py), the audit of the construction side (its summary and 02_what_the_code_builds.md), the decisions ledger, specs 02 and 03, the manifest tests/fable_harness/normative_coverage.json, the checker's code, research note 33 and the record of the build sessions of 2026-12-16 (sixteen sessions and two audits, read in their workspace, which git does not track; what this file rests on is set out in 03_evidence_from_build_sessions.md). Revised after six rounds of audits, with trial builds of two milestones in the second and fourth rounds and a re-run of the fourth round's build in the fifth; the sixth revision made corrections only, and the seventh, after a seventh round read the passages the sixth changed, made corrections only; the eighth, after the owner's answers of 2026-12-17, records two answers and works in the two changes the owner asked for; the fifth revision consolidated the file, moving runs, cells and procedures to the evidence file and the milestones. The revision notes are kept with the audits. Nothing here is approved beyond the owner's answers it quotes; the owner answered from a report on the proposal."
 sources:
   - semantics/claude_fable_semantics.md
   - semantics/audit/15_construction_side/00_summary.md
@@ -37,12 +37,13 @@ as stated rather than derived
 
 The bridge proposed here has six parts: (1) a **statement language**, the owner's "symbolic dictionary"; (2) a
 **parser**, the language model's job, which reads words into statements and keeps each reading as a rival; (3) a
-**stated family of operators** that never read how a variant fares; (4) **retention** by two relations kept
-apart: the text's \(\operatorname{Pres}\), which the present checker can compute for worlds that are parameter
-edits of one target, and the constructor's runner relation for claims the checker cannot take; (5) an
-**append-only record** with replay, the owner's "traversal space"; (6) a **person** who states the inputs
-through which, in the build sessions, the answer could enter. Parts (5) and (6) are this proposal's design, not
-consequences of the text. [Marr:C]
+**stated family of operators** that never read how a variant fares, beside a **search** over worlds that does
+(section 4.4a); (4) **retention** by two relations kept apart: the text's \(\operatorname{Pres}\), which the
+present checker can compute for worlds that are parameter edits of one target, and the constructor's runner
+relation for claims the checker cannot take; (5) an **append-only record** with replay, the owner's "traversal
+space"; (6) a **rule on inputs**: anyone may propose one, the record names its writer, it is fixed before the
+run that reads it, and a person or an observation on file admits a world as evidence. Parts (5) and (6) are this
+proposal's design, not consequences of the text. [Marr:C]
 
 ## 2. What the semantics gives a constructor
 
@@ -161,30 +162,34 @@ the answer holder differ.
 
 | Who | Does |
 |---|---|
-| Machine | Runs worlds; checks claims cell by cell; compiles `update:` and `transport:` lines to the checker in a named mode; applies stated operators; computes the two relations of section 4.4; keeps the record; derives statuses from events |
-| Model | Parses words into statements and readings; supplies parts; proposes, as candidates, a world, an operator, a reading, a transport or a grain |
-| Person | States, before the runs that read them: the family of variants; the worlds and each job's scope; the family of operators; background; the base of a clash computation; the tolerance against observed targets (C010); the retention criterion; the boundary and setting; the restatement judgment where the mode needs one; where a world comes from |
+| Machine | Runs worlds; checks claims cell by cell; compiles `update:` and `transport:` lines to the checker in a named mode; applies stated operators; computes the two relations of section 4.4; searches for separating worlds (section 4.4a); keeps the record; derives statuses from events; may propose any input |
+| Model | Writes accounts and readings freely; parses words into statements; supplies parts; may propose any input |
+| Person | Proposes or accepts any input; admits a proposed world as evidence, where no observation on file does |
 
-*Why.* Where the text fixes when an input is stated (section 2), the record shows that it was. Who states it is
-this proposal's rule (S-6), an extension of the text's "specified independently of the candidate" (Draft line
-712, above) from three kinds of input to the constructor's, and a precaution on the second finding of section 3.
-It touches two open questions: whether the restatement judgment must be stated by someone other than the
-claimant (ledger, second wave, decision 3), and the boundary and its default tag (audit 15, question 3).
+Inputs define a test: worlds and scopes; the rivals compared (the family of variants); what counts as passing
+(retention criterion; tolerance on observed targets, C010); what is held fixed (background, boundary and
+setting, a clash computation's base, the family of operators, the restatement judgment). Accounts and readings
+are not inputs; a grain or span an account names (A008) is part of it.
 
-Where a person accepts a model's proposal, the record keeps the model as writer and the acceptance as a separate
-event (Draft lines 209 and 270, by analogy, above). Each event carries a writer and a boundary tag. The tool
-schemas require the tag (`ir/mcp_schemas.py` line 125, `ir/transport.py` line 129); the compact loader defaults
-it to inside (`ir/formula_parser.py` line 2852), a contract's provenance to "declared" (line 2748), and an
-automatic exclusion's rationale to "pre-failure formal scope" (`ir/builders.py` line 1070), and it ignores a
+*Why.* The owner asked what "inputs" covers ("The evidence and test cases? Or something else?") and, offered
+this rule, said "Work those two changes into the proposal now" (2026-12-17). A recorded writer for every input
+extends the text's record of "which contributor supplied which carrier" (Draft line 276, above) to inputs. A
+world is admitted as evidence by a person or by an observation on file, never by the machine; which person, and
+what observation suffices, is open (section 9, item 2).
+
+Where one party accepts another's proposal, the record keeps the proposer as writer and the acceptance as a
+separate event (Draft lines 209 and 270, by analogy, above). Each event carries a writer and a boundary tag. The
+tool schemas require the tag (`ir/mcp_schemas.py` line 125, `ir/transport.py` line 129); the compact loader
+defaults it to inside (`ir/formula_parser.py` line 2852), a contract's provenance to "declared" (line 2748), and
+an automatic exclusion's rationale to "pre-failure formal scope" (`ir/builders.py` line 1070), and it ignores a
 stated automatic rationale (`ir/formula_parser.py` lines 1701, 2735 to 2748). A compile states the first two and
 gives its exclusions explicitly. [Marr:I]
 
-*Against it.* The owner said "much of the creativity has to be left to the machine". Apart from line 712's three
-kinds, the text does not say who states an input; this rule withholds inputs from a machine until a run shows
-that harmless.
+*Against it.* A recorded writer labels an input from the holder of the answer and does not prevent one; every
+input on file was so written (section 3). Admission is one more way a person's knowledge enters.
 
-*What would show it wrong.* A run in which a machine-fixed input gives the same verdicts as a person-stated one,
-on a case where the person does not hold the answer.
+*What would show it wrong.* A verdict whose record, read alone, cannot say which inputs it read, who wrote each,
+when each was fixed, or whether its worlds were admitted.
 
 ### 4.4 Variation and retention
 
@@ -205,9 +210,9 @@ one target. A variant survives a stated set of worlds when its claims hold by th
 constructor's own relation, reported beside \(\operatorname{Pres}\), never merged with it; how a claim that does
 not apply enters is the owner's (section 9, item 11). [Marr:A]
 
-**Variation.** The operators never read a verdict, so variation is blind to how a variant fares; what was tried
-is in the evidence file (X020, X021). Nothing in the harness generates variants of an account; its attack probes
-(W6-AttA to W6-AttE, pending) test the checker.
+**Variation.** The operators never read a verdict, so variation is blind to how a variant fares (the search over
+worlds is under another rule, section 4.4a); what was tried is in the evidence file (X020, X021), and M6 says
+what the harness has.
 
 **How much of hard to vary is mechanical.** Given a fixed family of operators and a fixed set of jobs, three of
 note 33's conditions are computable from the two relations: no idle part (a variant that drops the part survives
@@ -227,14 +232,47 @@ results it sorts (C032). Crossing multiplies programs, and no rule bounds it (A0
 *What would show it wrong.* A target written by someone who does not hold the theory, on which
 \(\operatorname{Pres}\) and a person's judgment of which variants still account for the worlds disagree.
 
+### 4.4a A search for a world that separates two accounts
+
+The owner: "If the bottom half gives the same verdict on both versions of the theory, shouldn't the constructor
+be tasked with searching for more distinctive variations until the bottom half can give a different verdict?"
+Read as asking for variation of accounts aimed at a differing verdict, it is left open (section 9, item 8); the
+proposal builds the reading put to the owner before they said to work the changes in, a search over worlds. The
+bottom half is the checker (the runner is the constructor's, section 4.4): it takes a compiled instance and
+returns a cell (sections 4.1, 4.6). Where two named accounts tie on every stated world, the constructor searches
+the worlds its language states for one that separates them. [Marr:A]
+
+Operators on accounts read no verdict; the search reads, per world, only whether the two verdicts are the same,
+and aims at disagreement, as a crucial experiment is designed. The text forbids choosing a missing input from
+the desired answer (Draft line 219, above); a found world is a new job, chosen without reading which account
+holds (M6b says where that cannot be told apart). It records the search, the two accounts, the set searched and
+its admission. That adding it makes a new claim at a new index is this proposal's rule, by analogy with the
+text's for a scope and a population (Draft lines 213 and 262, above).
+
+A separating world is cheap where accounts differ in content (X001's grid); what matters is admission. A tie is
+reported with the readings, base, transport and background it holds under, as (a) separated by the worlds found
+(not enough evidence), or as none found in the set searched, which shows nothing beyond it. The machinery does
+not tell (b) no world the language states separates them from (c) one account in two wordings; as the text says
+of kinds (Draft line 59: "At a finer level with more admitted changes they may separate."): a richer language
+that separates them shows (b), and nothing finite shows (c). The owner read a tie as "not enough evidence" or
+background that "isn't yet rich enough"; taking that background as the language is this proposal's reading, not
+the background stated for the target (Draft line 127, above).
+
+*Against it.* On the first case the separating parameter, the passing share, is a world line the answer holder
+wrote (C018; C024 point 3).
+
+*What would show it wrong.* An admitted found world on which the two accounts' verdicts differ only through the
+encoding (Draft line 518, above): the search would separate encodings, not accounts.
+
 ### 4.5 The record and the traversal space
 
 The owner asked for "a traversal space" over past problem spaces. The record is an append-only log of events
-(statements with their words, readings, inputs with writer and acceptor, operators, compiled specs, checks with
-checker, version and mode, refusals with what they turned on), from which statuses are derived. Traversal is
-replay: re-run a recorded problem space from its recorded inputs, or with one input changed, and report which
-cells changed. Event identity is a digest over the constructor's own events, not the kernel's handles, which
-changed with the second harness wave without any verdict changing (ledger, second wave, item 6). [Marr:A]
+(statements with their words, readings, inputs with writer and acceptor and, for a world, its admission,
+operators, compiled specs, checks with checker, version and mode, refusals with what they turned on), from which
+statuses are derived. Traversal is replay: re-run a recorded problem space from its recorded inputs, or with one
+input changed, and report which cells changed. Event identity is a digest over the constructor's own events, not
+the kernel's handles, which changed with the second harness wave without any verdict changing (ledger, second
+wave, item 6). [Marr:A]
 
 The harness has pieces: spec 02 §3.2 specifies a handle registry and a replay log and requires replay to be
 "`100%` deterministic"; `compute_ir_handle` and the `ReplayLogEntry` schema (with mode, runtime versions and
@@ -310,7 +348,8 @@ These are candidates for the owner. None edits the text.
   before the assessment, and a variant added after a result a new claim at a new index. It bears on Q002
   (whether rivals may be compared by their changes after refusals; meanwhile the layer shows the history and
   ranks nothing).
-- **S-6. Who states the inputs.** Section 4.3's rule.
+- **S-6. Who writes the inputs, and who admits a world.** Section 4.3's rule, as the owner narrowed it. Beyond
+  Draft line 712's three kinds the text names no writer, and admission as evidence is not its term.
 
 For the checker, not the text: a declared target-side background (a gap against
 Draft line 332: "together with the target's subnetwork background"); upper bounds and conditions over several
@@ -323,29 +362,37 @@ rationale.
 - **Whether the checker's relation says more than the runner's** on any case other than F1's worlds W0 to W5 at
   their own states (section 3).
 - **Whether a reading of a problem's words can be written without the answer** (C023).
+- **What makes a world admissible** on the first case, and whether ties of kinds (b) and (c) can be told apart
+  at a fixed language (section 4.4a).
 - **What a world is where the targets are observed.** From literature nothing can be redrawn (A011, C032), and
   exact fit fails on observed targets without a stated tolerance (C010).
 - **Whether credit as construction is available** to anything this constructor makes. It turns on Draft line
   264's critic and on S-3, and needs the Part X evaluators, which this plan does not build (audit 15, question
-  7).
+  7); the owner has deferred it (section 9, item 1).
 
 A testing rule the owner accepts: evidence that something *produces* conjectures cannot come from a problem
 whose answer the proposing model already holds (brief of the build sessions). The gene-level theory is such a
-problem. [Marr:C]
+problem; on the first case, natural selection (section 9, item 3), the milestones test machinery. [Marr:C]
 
 ## 8. What cuts against this theory as a whole
 
-- Its rule that a person states the inputs was in every session played by the session holding the answer. A rule
-  never kept in practice has not been tested.
+- Every input on file was written by the session holding the answer; the narrowed rule names such writers and
+  does not undo that, and no world has yet been admitted.
 - No source has stated a part outside what it had been shown (section 5), and nothing here remedies that.
 
 ## 9. Decisions that are the owner's
 
-1. **What the constructor is for** (audit 15, question 1). As planned it is a source of candidates; credited
-   construction needs the Part X evaluators first (question 7) and an answer to S-3.
-2. **Who states inputs, and the boundary** (S-6; audit 15, question 3). The sessions worked under the assumption
-   that model-written targets are never read as evidence for a theory (Q001).
-3. **The first case** (`02_milestones.md`). The owner has not chosen one.
+1. **What the constructor is for** (audit 15, question 1). *Answered on 2026-12-17:* "A construction is for
+   candidates. Construction can come later." It is built as a source of candidates; credited construction, which
+   needs the Part X evaluators (question 7) and an answer to S-3, is deferred.
+2. **Who admits a world, and the boundary** (S-6; audit 15, question 3). The narrowed rule (section 4.3) was
+   written in at the owner's instruction of 2026-12-17 ("Work those two changes into the proposal now"); whether
+   it answers this item is the owner's to confirm. Open: who judges admissibility, on what observation; whether
+   Q001's assumption (model-written targets are never evidence for a theory) holds for a world a person admits;
+   the boundary tag's default; whether the restatement judgment needs someone other than the claimant (ledger,
+   second wave, decision 3).
+3. **The first case** (`02_milestones.md`). *Answered on 2026-12-17:* "Natural selection is the first case,
+   although I will add more detail soon." The detail is to come.
 4. **S-1, S-2, S-3, S-5:** amend, keep above the text, or neither; and whether problems are represented (audit
    15, question 5).
 5. **Transport-only variants.** The text's family is of "organization edits" (Draft line 419, above); a
@@ -365,14 +412,17 @@ problem. [Marr:C]
 7. **The checker:** which mode the constructor's checker cells use (second wave, decision 1), and the requests
    at the end of section 6.
 8. **What "blind" means** (audit 15, question 2). This plan reads the owner's "blind just means random
-   variation" as "operators that read no verdict", which is narrower than random.
+   variation" as "operators that read no verdict", which is narrower than random. The owner's question of
+   2026-12-17 (section 4.4a) bears on it; variation of accounts that reads only whether two variants' verdicts
+   differ is open, not built.
 9. **Questions this plan answers by default, for the owner to confirm or overrule:** a small loop on the L1
    language rather than the twelve-tool protocol (audit 15, question 6); the specification before proposer
    experiments (question 9); refusals that say more (question 8), which bears on M2; a proposer shown its
    earlier write-up and the world's answers to records it asked for, once (Q005, in D012's extended form; D005
    is weakened), which bears on M10.
-10. **Q008** (does a join made by the layer count as produced?), **Q003** (may the layer propose a grain?), and
-    whether a machine may add variants by a rule over footprints (the evidence file, section 6a).
+10. **Q008** (does a join made by the layer count as produced?), and two the narrowed rule answers if confirmed
+    (section 4.3): **Q003** (a grain an account names is part of it) and a machine adding variants by a
+    footprint rule (evidence file, section 6a).
 11. **A runner claim that does not apply.** (i) A world where one of a variant's claims does not apply is not
     comparable for that variant; (ii) such a claim, and one whose verdict is neither holds nor fails, drops out
     when another claim applies. On X008's part A, (i) keeps the organism-level account in four worlds and the

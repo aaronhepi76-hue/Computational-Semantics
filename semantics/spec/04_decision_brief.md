@@ -1877,3 +1877,16 @@ audit cycles "until the revisions become pedantic". The proposal is `semantics/s
   creative interface?" The proposal as it stands has no milestone for such a search: its M6
   detects that two accounts come apart on a stated world and reports how many variants tie,
   and its section 4.3 leaves the worlds to a person. Not yet worked into the proposal.
+- **Worked into the proposal on 2026-12-17, at the owner's instruction.** Two changes were put
+  to the owner in reply: a search by the constructor for a world that separates two accounts
+  that tie, and a narrower rule on inputs (the machine or the model may propose any input,
+  worlds included; the record says who wrote each; each is fixed before the run that reads it;
+  only the admission of a world as evidence is kept outside the machine). The owner said: "Work
+  those two changes into the proposal now". They are in the theory's sections 4.3 and 4.4a and
+  in a new milestone, M6b, placed after M6 (the milestones are now eleven). The owner has not
+  reviewed the wording, and M6b has not been built in trial. Two readings in it are the
+  proposal's and not the owner's, and are marked so in the text: the owner's "more distinctive
+  variations" is taken as a search over worlds, and variation of the accounts themselves that
+  reads whether two verdicts differ is left open (section 9, item 8); the owner's "background
+  knowledge" is taken as the statement language, not the background stated for a target.
+  Section 9's items 1 and 3 are marked answered; item 2 is the owner's to confirm.

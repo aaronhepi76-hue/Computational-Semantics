@@ -2,7 +2,7 @@
 title: "Constructor bridge 02: milestones for building the constructor, in order, each with a test"
 created: 2026-12-16
 status: draft
-method: "LLM-assisted. Derived from 01_bridge_theory.md and from what the build sessions of 2026-12-16 built and ran (03_evidence_from_build_sessions.md). Revised after six rounds of audits (the sixth revision made corrections only, and the seventh, after a seventh round read the passages the sixth changed, made corrections only): agents built M1 and M5 in the second and fourth rounds, and a second agent re-ran the fourth round's build in the fifth; readers set the milestones against specs 02 and 03, audit 15, the coverage manifest and the code. The fifth revision moved cell lists and variant lists to the evidence file. Quotations of the canonical text were checked with scripts/check_quotations.py. Nothing here is approved, and the repository owner has not reviewed it."
+method: "LLM-assisted. Derived from 01_bridge_theory.md and from what the build sessions of 2026-12-16 built and ran (03_evidence_from_build_sessions.md). Revised after six rounds of audits (the sixth revision made corrections only, and the seventh, after a seventh round read the passages the sixth changed, made corrections only; the eighth, after the owner's answers of 2026-12-17, works in the owner's choice of first case and the two changes the owner asked for, adding M6b): agents built M1 and M5 in the second and fourth rounds, and a second agent re-ran the fourth round's build in the fifth; readers set the milestones against specs 02 and 03, audit 15, the coverage manifest and the code. The fifth revision moved cell lists and variant lists to the evidence file. Quotations of the canonical text were checked with scripts/check_quotations.py. Nothing here is approved beyond the owner's answers it quotes; the owner answered from a report on the proposal."
 sources:
   - semantics/spec/06_constructor_bridge/01_bridge_theory.md
   - semantics/spec/06_constructor_bridge/03_evidence_from_build_sessions.md
@@ -21,16 +21,19 @@ Each milestone says what the harness has of it (**Exists, extends, new**), what 
 out, and what shows an agent can do it. A step whose method is not known is in theory section 7. Cells, variants
 and counts on file are in the evidence file, cited by section.
 
-M1 to M10 are this file's milestones. The manifest's `milestone` field names the harness's own (for example
-W4-04, "pending Milestone M3 clingo_support.py"); this file writes those as *harness M3*.
+M1 to M10, with M6b, are this file's milestones. The manifest's `milestone` field names the harness's own (for
+example W4-04, "pending Milestone M3 clingo_support.py"); this file writes those as *harness M3*.
 
 Rules for every milestone:
 
 - The expected result, any retention criterion, and the lists of subsets retention is computed over are filed
   before the first run, and a second agent re-runs the test (X011 against X013; C032). An expectation changed
   after a run is recorded as changed, with the run that prompted it.
-- Every input records its writer and, separately, who accepted it, `null` where nobody did (theory, section
-  4.3). An input the text says is fixed before a check (theory, section 2) is recorded before that check.
+- Anyone may propose an input, worlds included (theory, section 4.3). Every input records its writer and,
+  separately, its acceptor (`null` if none), and is fixed by an event before the run that reads it and any check
+  the text says it precedes (theory, section 2). From M3 on, a world records its admission (a person or an
+  observation on file; `null` until then), and verdicts on unadmitted worlds say so; every world on file is
+  unadmitted.
 - Every checker cell names the mode, the commit of the last change to `src/fable_harness` with a clean tree for
   that path, and the solver and runtime versions; a test that finds others fails and says so. A cell that needs
   a restatement judgment records who stated it; a script-stated judgment is marked so.
@@ -51,7 +54,7 @@ revision does not take it. Each file is copied unchanged and its sha256 asserted
 
 | For | From | File: sha256 prefix |
 |---|---|---|
-| M1, M2, M5 | `.superpowers/construction/env/work/experiments/X008_gene_level_in_L1/` | `lang1.py` cde389c2e4dba916; `lang1b.py` 87d14803a66eeb9c; `statements.l1` 5e8237bdb0029d0d; `statements_b.l1` cde952cffcfbe85b |
+| M1, M2, M5, M6b | `.superpowers/construction/env/work/experiments/X008_gene_level_in_L1/` | `lang1.py` cde389c2e4dba916; `lang1b.py` 87d14803a66eeb9c; `statements.l1` 5e8237bdb0029d0d; `statements_b.l1` cde952cffcfbe85b |
 | M1 (b) | `.superpowers/bridge/round_2/try/` | `params.py` 923d5bbe21cbc6f5; `one_target.py` fde9b4b16d3a6e6c; `anchored.py` 0ca3242cbc3d2c7e; `anchored_full.py` 98aca1c6f2b0eea0 |
 | M1 (b), probes | `.superpowers/bridge/round_3/rerun/try/` | `probe_anchored.py` 40b9d7225fa8e23e; `probe_anch_pos.py` e1e70371e3b8f225 |
 | M1 (b), variants | `.superpowers/bridge/round_3/swap/run/` | `swap1.py` 8e599cb77e5cfc13; `swap2.py` eca5ea2744b50687 |
@@ -59,7 +62,7 @@ revision does not take it. Each file is copied unchanged and its sha256 asserted
 | M5, as references | `.superpowers/bridge/round_4/build/m5/` | `retention.py` c742ccef83cbf925; `test_m5.py` 6192ddb6fa6d2318; `expected_m5.md` c1d318d56b5343dd |
 | M1 (b), references for (r2) and (r3) | `.superpowers/bridge/round_6/rerun/m1/` | `m1b_atstate.py` 8e2a52eb3261b385 (the rebased form); `m1b_pinned.py` 31bd88df0b4ad489 (the form that gives false refutations) |
 | M6 | `.superpowers/construction/env/work/experiments/X003_two_interests_kept/` | `run.py` 6d319acf42bd03e7; `run_v2_low_pD.py` 91ddcb7248a37658 |
-| M4 | `.superpowers/construction/env/work/experiments/X009_grain_of_the_claim/` | `run.py` 09b18bc3d9e99912; `run_b.py` 196057dee232b411 |
+| M4, M6b | `.superpowers/construction/env/work/experiments/X009_grain_of_the_claim/` | `run.py` 09b18bc3d9e99912; `run_b.py` 196057dee232b411 |
 | M7 | `.superpowers/construction/env/work/experiments/X010_checker_share/` | `run.py` 7ea74da58bde811a; `run_v4.py` f0d30ab92c935b77 |
 | M9 | `.superpowers/construction/env/work/experiments/X005_blind_proposers/` | `gen.py` 7b67262854b11b39; `mech.py` 923d109495565f51 |
 
@@ -69,24 +72,26 @@ derived from it.
 
 ## The first case
 
-The owner has not chosen a first case. This is the file's proposal.
+The owner: "Natural selection is the first case, although I will add more detail soon." The detail is to come;
+what follows is this file's way into the case, which the detail may change.
 
-**Fixture for M1 to M7: X008's two-allele copying worlds W1 to W5, with base W0**, compiled as one target with
-one question per world; M4 adds X009's two-locus worlds on the runner side.
+**Fixture for M1 to M7 and M6b: X008's two-allele copying worlds W1 to W5, with base W0**, compiled as one
+target with one question per world; M4 adds X009's two-locus worlds on the runner side.
 
 - For it: it is the only case on file in L1 with a family of worlds, two rival accounts and code, and the one
   place where \(\operatorname{Pres}\) has been computed with the present checker. It tests machinery only.
 - Against it: its target, worlds and variants were written by an answer holder (C002, C013; Q001), and one
-  variant was added after the first had shown nothing; no milestone using it tests for content about G or O.
-  Every available reader holds the answer, so it cannot test the parser's independence (M8). The owner, told of
-  it, questioned it.
+  variant was added after the first had shown nothing. G's claim holds in every copying world because that is
+  how such a world is run (X008 result 2; C005). Under the testing rule the owner accepted (theory, section 7),
+  no milestone using it tests for content about G or O. Every available reader holds the answer, so it cannot
+  test the parser's independence (M8).
 
 **Beside it, for M3 only: Derivation 10** (Draft lines 835 to 847). Its target was written by the text; the
 kernel's encoding by agents who knew the verdict. Its witnesses are in `tests/fable_harness/test_w1_deriv10.py`;
 rows W1-05a, W1-05b, W1-07a, W1-07b and W1-08 are pending. It has no worlds and is not in L1, so it serves M3's
 record and replay of kernel checks from its built IR.
 
-**First case for content (M9, M10): a sealed invented problem**, written by a session that then takes no part.
+**The later measurement (M9, M10): a sealed invented problem**, written by a session that then takes no part.
 
 ## M1. The fixture, in two compiles
 
@@ -129,9 +134,10 @@ record and replay of kernel checks from its built IR.
   specified, not built; X008's parser, the L1 grammar in code. New: the constructor's language and record.
 - **Built:** a specification of (a) the language: problem, world and account blocks; quantities defined by
   expression; the `update:` and `transport:` lines; refusals that fill nothing; (b) the record: events with
-  writer, acceptor and boundary tag required; check events with commit, mode, versions and judgment; compiled
-  specs stored as inputs; statuses derived; identity by digests over the constructor's events; (c) replay and
-  vary. Then an audit by two agents working apart.
+  writer, acceptor and boundary tag required, and for a world its admission and, if a search found it, the
+  search, the two accounts it aimed at and the set searched; check events with commit, mode, versions and
+  judgment; compiled specs stored as inputs; statuses derived; identity by digests over the constructor's
+  events; (c) replay and vary. Then an audit by two agents working apart.
 - **The specification must settle:** whether the record extends `ReplayLogEntry` (and inherits spec 02 §3.2's
   determinism, which timed-out cells do not meet), `HistoryRecord`, or neither; what replay compares for a
   timed-out cell; what *vary* does when a world is added to one target (re-run every job on the new target, or
@@ -216,17 +222,52 @@ record and replay of kernel checks from its built IR.
   blocks.
 - **Built:** operators (cross named options, drop a part, mirror a role, change a transport, propose a changed
   stretch or span), applied only to a family stated as an event before any run; a test that the operator module
-  cannot read a verdict. A changed stretch or span is recorded as proposed until stated (Q003's assumption).
+  cannot read a verdict. A changed stretch or span makes another account (theory, section 4.3).
 - **Takes in:** the gene-level account and its rivals as named options (the fifteenth session's move 2); M1(b)'s
   and M4's worlds; one new world with drive and linkage, its coming-apart detected by X003's definition A over a
   stated family of states (C013).
 - **Done when:** every stated variant runs or is refused by name; M5's tables are produced; the report states
   how many variants tie in every world and, for each world filed as contrary, whether any variant within the
   family's stated small edits survives it and the rest (note 33, "Considerations", item 4); the module passes
-  the no-verdict test.
+  the no-verdict test. Ties go to M6b.
 - **Left out:** any operator not stated; any bound on crossing; any new part.
 - **Shown doable by:** running such operators (X020, X021, X009 part B). Not shown: an operator finding a near
   program no source had written.
+
+## M6b. A search for a world that separates two accounts
+
+- **Exists, extends, new.** Exists as plain code: X001's grid (233 of 390 points of opposite sign); X003's
+  definition A, whose family of states decided what was found (C013); X011 and X013's clash cases, which turned
+  on reading and base (C023, C024). New: the search, its record and its report (theory, section 4.4a). Needs
+  M1(b), M4 and M5.
+- **Built:** a search, by the runner and, for edits of M1(b)'s target, by the checker in both modes, over a set
+  filed first: one-locus two-allele copying worlds with `survive` DD, Dd, dd each in {1/2, 7/10, 1}, `pass Dd D`
+  absent or in {11/20, 9/10}, `start D` in {1/20, 1/10, 1/2}; and each tie world changed in one line, which may
+  add a line of an existing kind (`pass Dd D 9/10` to W0). It is given, per world, only whether the two verdicts
+  are the same, and a test checks that it reads nothing else. Found worlds are recorded with the search as
+  writer, the two accounts, the set and admission `null`; each tie is reported with its readings, base,
+  transport and background, as separated by the worlds found or none found in the set.
+- **Takes in:** G and O (M1's copy of X008's library), tied by leaving out the F1 worlds that separate them (W2,
+  W3, W4, W6; on the checker W2 to W4). Runner: with the `follows` claims alone they tie on W0, W1, W5; with
+  every claim, under reading (ii) of theory section 9, item 11, also on B1, whose changes are left out; under
+  (i) there is no tie. Checker: \(O_{\text{anch}}\) ties with G on W1, W5 and Wc; the other seven variants are
+  separated at the identity pair, through the transport (evidence file, section 6b). Controls: for (c), O and Ob
+  on F1's copying worlds; for (b), Gl and Gh (M4's lines), with the language held at one-locus lines, then with
+  two-locus lines.
+- **Done when:** the search has run on the three pairs, each result beside an expectation filed first, either
+  outcome completing it; for O and Ob the report says only that none was found; the reads-nothing-else test
+  passes; a second agent re-runs it.
+- **Left out:** admitting a world; adding a line kind; telling (b) from (c).
+- **What the test does not show.** On the first case it tests search, record and report, not finding the
+  unknown: the tie leaves out separating worlds the expectation's writer can read; the passing share is a line
+  the answer holder wrote (C018; C024 point 3); Wt already separates G and O on the checker. G holds in every
+  copying world by how the world is run (C005), so there reading only "same or different" cannot be told from
+  aiming at O's failure; Gl and Gh, which separate both ways (X009 part A), can. They show a tie broken by
+  adding lines, not the search adding them. Checker cells cover one target's parameter edits only (S-1). "None
+  found" is relative to a set an answer holder writes (C013); each result holds under one reading of item 11 and
+  one transport; no found world is shown admissible.
+- **Shown doable by:** X001, X003 and X011, as plain code; the checker on Wt. Not shown: a search over the
+  language's lines, the reads-nothing-else test.
 
 ## M7. How much of a claim the present checker can settle
 

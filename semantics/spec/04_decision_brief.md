@@ -1926,3 +1926,18 @@ audit cycles "until the revisions become pedantic". The proposal is `semantics/s
   tell rival accounts apart may steer it; and whether the search for worlds, which reads
   verdicts on worlds not yet admitted, falls under the condition. No directed operator is built
   until this is settled.
+- **Milestone M1 built on 2026-12-17, at the owner's instruction.** It is a test fixture under
+  `tests/fable_constructor/`; nothing under `src/` and no test of the checker was changed. The 21
+  files M1's rows list were copied in unchanged, with their hashes asserted by a test. The
+  specification it was built from is `semantics/spec/06_constructor_bridge/04_m1_fixture_specification.md`
+  (eighteen decisions M1's text leaves open, the building agent's, not reviewed by the owner). A
+  second agent re-ran the build with identical cells and reviewed it; its findings were put right
+  and the orchestrating session re-ran the test (51 tests, 3,431 comparisons, 862 calls to the
+  checker, no timeout). The result: the checker as it stands reproduces the first case in both
+  compiles; the gene-level account is certified in every job; the organism-level account fails
+  at a world's own state in the four worlds with unfair passing (W2, W3, W4, Wt) and holds in
+  the four without, in agreement with the runner on the six worlds it also ran. The build found
+  one sentence of the evidence file wrong (section 6b: the positivity bound does change four
+  variants' witnesses, though no verdict); it is to be corrected in the next revision. No world
+  of the fixture is admitted as evidence, so nothing here settles the open question above. The
+  index of the proposal, section 2a, gives the detail.

@@ -2,7 +2,7 @@
 title: "Constructor bridge: index of the proposal"
 created: 2026-12-16
 status: draft
-method: "LLM-assisted. Written by the orchestrating session from the three files of this folder, the reports of the audit rounds and the log of their cost. It records the state of the work. It decides nothing, and the repository owner has not reviewed it."
+method: "LLM-assisted. Written by the orchestrating session from the other files of this folder, the reports of the audit rounds, the report and review of the build of milestone M1, and the log of their cost. It records the state of the work. It decides nothing, and the repository owner has not reviewed it."
 ledger: "semantics/spec/04_decision_brief.md (section 8, last subsection)"
 text: "semantics/claude_fable_semantics.md (not edited)"
 layer: semantics (proposal for a constructor above the checker; see ADR-0005)
@@ -10,8 +10,9 @@ layer: semantics (proposal for a constructor above the checker; see ADR-0005)
 
 # Constructor bridge: index of the proposal
 
-Nothing in this folder edits the canonical text, a spec, the kernel or the tests, and no code has been written
-for it. Nothing in it is approved until the owner says so.
+Nothing in this folder edits the canonical text, a spec, the kernel or the checker's tests. One milestone, M1,
+has been built at the owner's instruction, as a test fixture under `tests/fable_constructor/` (section 2a);
+no production code has been written. Nothing in it is approved until the owner says so.
 
 ## 1. What this folder is
 
@@ -25,6 +26,7 @@ takes a problem and helps produce and vary candidate accounts, which the checker
 | `01_bridge_theory.md` | The theory: what the semantics gives a constructor, the six parts of one, why recombination does not make a part, what the semantics does not state and a constructor needs (candidates S-1, S-2, S-3, S-5, S-6), what is not known, what cuts against the theory, and twelve decisions that are the owner's (its section 9). |
 | `02_milestones.md` | Eleven milestones, M1 to M10 with M6b after M6, each with what the harness already has of it, what is built, a test, what it leaves out, and what shows an agent can do it; the table of files that have to be brought into the repository first; the proposal for a first case. |
 | `03_evidence_from_build_sessions.md` | What the other two files rest on: the sixteen build sessions of 2026-12-16 and the trials run during the audit rounds (its sections 6 to 6d), and a table of which claim rests on what (its section 7). |
+| `04_m1_fixture_specification.md` | The specification M1 was built from: eighteen decisions that M1's text leaves open (the one target, what each cell carries, the readings of a failure at a world's state, timeouts, what fails the test), written by the building agent before any run and revised once after a second agent's review. |
 
 ## 2. How it was checked
 
@@ -76,11 +78,54 @@ and the clauses added since have not been built; each milestone lists them under
 
 The readers' reports, the revision notes and the trial builds are working material kept outside the tracked
 repository. The files a milestone needs from there are listed, with their sha256 prefixes, in the table "What
-has to be brought in first" of `02_milestones.md`; bringing them in is for the owner to approve.
+has to be brought in first" of `02_milestones.md`; bringing them in is for the owner to approve. The files
+M1's rows list were brought in on 2026-12-17 (section 2a); the files listed for other milestones were not.
+
+## 2a. Milestone M1 as built (2026-12-17)
+
+The owner said: "Then finish milestone one." That was read as the owner's word to build M1 and to copy in the
+files its rows list (ledger, same subsection). One agent built it; a second agent, which had not seen the
+build, re-ran it and reviewed it against M1's text; the first agent then made the fixes; the orchestrating
+session ran the test and the check below itself.
+
+- **Where it is.** `tests/fable_constructor/`: 21 files copied in unchanged from the build sessions and the
+  trial rounds, with their full sha256 in `fixtures/MANIFEST.json` and a test that asserts them; the fixture
+  code and inputs under `fixtures/m1/`; the run of record under `fixtures/m1/report/`. It uses the checker as
+  it stands (`src/fable_harness`, whose commit the fixture pins) and changes nothing in it. Run it with
+  `FABLE_SLA_SCALE=2.0 PYTHONPATH=src .venv/bin/python -m pytest tests/fable_constructor -q -p no:cacheprovider`.
+- **What the run of record shows.** 51 tests pass; 3,431 comparisons with the filed expectations, none
+  differing; 862 calls to the checker, no timeout, about 140 seconds. In compile (a), session X008's own
+  compile, the checker's cells are X008's: under `strengthened_v1` the gene-level account is certified in W1
+  to W5 and the organism-level account is certified in W1 and W5 and refuted in W2 to W4; under
+  `strengthened_v2` with no assignment all ten are refuted on `NonCircular`. In compile (b), one target serves
+  eight worlds and nine accounts (the gene-level account and eight variants of the organism-level one): the
+  gene-level account is certified in all seven jobs, the anchored variant is certified in W1, W5 and Wc and refuted in W2, W3, W4 and Wt, and the
+  other seven variants are refuted in all seven jobs at the identity pair. Asked at each world's own state,
+  the gene-level account's `F1` holds in all eight worlds and every organism-level variant's fails in W2, W3,
+  W4 and Wt and holds in W0, W1, W5 and Wc; on W0 to W5 this agrees with the runner's verdicts.
+- **The readings of a failure at a world's state**, over the 53 cells of a mode whose `F1` is false: the
+  reported witness is that world's state in 0 cells reading both sides and in 7 reading the model side only
+  (the evidence file's "0 to 7" is these two readings); the reported pair's own world gives a failure in 4;
+  some pair of the contract that is a world's state gives one in 32.
+- **What the build found wrong in this folder.** `03_evidence_from_build_sessions.md`, section 6b, says the
+  positivity bound changes no verdict or witness. It changes no verdict, and it does change the identity-pair
+  witness of four variants (S1d, S1e, far, B9). The sentence is not yet corrected; it goes into the next
+  revision. The first specification also gave a false reason for leaving two readings out of compile (a);
+  the review found it and the specification now asks them.
+- **How the test was checked.** The second agent's re-run gave the same cells (2,290 records, none differing),
+  and so did the orchestrating session's run after the fixes (every field but the timings). The review found
+  that the first test compared only part of each cell: 5 of 15 single changes to the output went unnoticed.
+  Every field of every checker cell is now compared with values taken from the run of record. Those values
+  are marked as taken after the run, not predicted before it; they guard against change. All 15 changes, and
+  three timeout cases, now behave as they should.
+- **What it does not show.** No world of the fixture is admitted as evidence (every input's acceptor is
+  `null`), so under the first reading of the owner's condition (theory section 4.4) no cell yet counts as
+  evidence. The worlds that separate the two accounts were written by sessions that held the gene-level
+  theory. M1 builds no part of the constructor: it fixes the ground the later milestones are tested on.
 
 ## 3. What waits for the owner
 
-The twelve decisions of `01_bridge_theory.md`, section 9, of which the owner has answered items 1 and 3, and
+The twelve decisions of `01_bridge_theory.md`, section 9, of which the owner has answered items 1 and 3 and item 8 in part, and
 the candidates S-1, S-2, S-3, S-5 and S-6 of its section 6. They are recorded in the ledger, `semantics/spec/04_decision_brief.md`, in the last subsection of
 its section 8. Under the repository's rule that formal specs are audited before production code is written, no
 milestone that adds production code starts before its own specification has been written and audited (M2 is

@@ -121,4 +121,5 @@ questions, conjectures and accounts are produced, as distinct from checked) is
 A proposal for a constructor above the checker (a theory of the bridge from the semantics to a
 constructor of conjectures, and eleven milestones) is `semantics/spec/06_constructor_bridge/` (start
 with its `00_index.md`); its decisions for the owner are in the last subsection of the ledger's
-section 8. It is a draft: nothing in it is approved and no code has been written for it.
+section 8. It is a draft: nothing in it is approved. Its first milestone (M1) is built as a test fixture
+under `tests/fable_constructor/`; no production code has been written for it.

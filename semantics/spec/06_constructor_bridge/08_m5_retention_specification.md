@@ -2,7 +2,7 @@
 title: "Constructor bridge 08: specification of milestone M5, retention by the text's Pres and by the runner relation"
 created: 2026-12-17
 status: draft
-method: "LLM-assisted. Written by the agent that builds M5, before any M5 code, from M5's text in 02_milestones.md (its rules, the table of files to bring in, M5 itself), sections 4.4, 4.6 and 9 (items 5, 6 and 11) of 01_bridge_theory.md, sections 2 and 6 to 6d of 03_evidence_from_build_sessions.md, spec 03 section 6.2 item 3, section 7.3 and witness W4-04, spec 02 tool 9 and its schema CheckSupportInput, the canonical text's Part VI (Draft lines 413, 419 to 423 and 437), the M1 specification and M1's filed expectations and run of record, the M2 specification, M3's as-built file and src/fable_constructor/, the M4 specification with its as-built section, and the round 4 trial of M5 as a reference. Revised after a second agent's reading, under the orchestrating session's rulings for stage 2 (section 13 answers every finding), before any M5 code ran. The counts in section 8 were computed by hand and checked with scratch scripts that are not kept. Section 14 (as built) was added after the build's runs. Nothing here is approved; it changes nothing in the canonical text, the kernel, the harness tests or the other files of the proposal."
+method: "LLM-assisted. Written by the agent that builds M5, before any M5 code, from M5's text in 02_milestones.md (its rules, the table of files to bring in, M5 itself), sections 4.4, 4.6 and 9 (items 5, 6 and 11) of 01_bridge_theory.md, sections 2 and 6 to 6d of 03_evidence_from_build_sessions.md, spec 03 section 6.2 item 3, section 7.3 and witness W4-04, spec 02 tool 9 and its schema CheckSupportInput, the canonical text's Part VI (Draft lines 413, 419 to 423 and 437), the M1 specification and M1's filed expectations and run of record, the M2 specification, M3's as-built file and src/fable_constructor/, the M4 specification with its as-built section, and the round 4 trial of M5 as a reference. Revised after a second agent's reading, under the orchestrating session's rulings for stage 2 (section 13 answers every finding), before any M5 code ran. The counts in section 8 were computed by hand and checked with scratch scripts that are not kept. Section 14 (as built) was added after the build's runs, and corrected with section 15 (after the review) in fix round 1. Nothing here is approved; it changes nothing in the canonical text, the kernel, the harness tests or the other files of the proposal."
 sources:
   - semantics/spec/06_constructor_bridge/02_milestones.md
   - semantics/spec/06_constructor_bridge/01_bridge_theory.md
@@ -80,17 +80,21 @@ checker cells"; the record is where cells live, and M3 keeps no record on disk (
 does not write into a log that was loaded.
 
 **Decision 2a (reading tables out of a record).** `retention.checker_cells_of_job_set(rec, job_set_digest,
-family_digest)` takes the checks of one job set (`derive.checks_of_job_set`) that read the named family, runs
-`derive.relation_cells` on them (refusing `no_family` and `mixed_digests`), and returns a plain table: per check,
+family_digest)` takes the checks of one job set (`derive.checks_of_job_set`) that read the named family and passes
+them to `retention.checker_cells_of_checks(rec, checks, what)`, which refuses an empty selection (`empty_table`),
+runs `derive.relation_cells` on them (refusing `no_family` and `mixed_digests`), and returns a pair `(cells, meta)`:
+`meta` holds the configuration, the job set, the mode, the target digest and the checker; `cells` is a plain table,
+per check,
 `variant` (`derive.member_name` of `derive.account_of`), `job` (`derive.job_of`), `result`, `rerun`, `mode` (the
 compiled spec's `question.cfs_semantics_mode`), `target` and `transport` (the compile's content digests), `checker`
-(the check's checker record), `no_receipt` (`derive.no_receipt`), and `event` (its digest). The six job sets of M1 (b)
+(the check's checker record), `marks` (`["no_receipt"]` where `derive.no_receipt` is true, else empty), and `event`
+(its digest). The six job sets of M1 (b)
 are found as the `one_target` job sets that read the **first** `job_family` input of the log (M1's; a vary files its
 own job family, so M3 (b)'s eight-world job set is not selected); each job set's configuration is read from its
 checks' labels (`run`, `bound`), and a job set whose checks disagree on them is refused (`mixed_labels`).
-`retention.runner_cells_of(rec, filter)` returns runner cells as a plain table: `account`, `world`, `claim`
-(decision 15), `verdict`, `no_receipt`, `origin` under T1 and T2 (`origin.origin`, `null` for a cell with no
-`origin_basis`), and `event`. Worlds' admission and conjecture marks are read by `derive.world_status` from the world
+`retention.runner_cells_of(rec, events)` returns the given runner cells as a plain table: `account`, `world`,
+`claim` (decision 15), `verdict`, `marks` under T1 and under T2 (`no_receipt` where `derive.no_receipt` is true,
+then the marks `origin.origin` gives, none for a cell with no `origin_basis`), and `event`. Worlds' admission and conjecture marks are read by `derive.world_status` from the world
 statements the cells read. *Why:* ruling 3 (a relation is taken over the cells of one job set) and ruling 5.
 
 **Decision 3 (part A is read from the record).** M5's text has part A's runner relation computed "from M1's copy
@@ -109,7 +113,8 @@ the record held runner cells.
   as: "script"}`.
 
 No check reads a pair family. Its table is V9's table of the same job set restricted to its two members, after the
-completeness of V9's table is checked (decision 9). The report lists each family with its input event and whether
+completeness of V9's table is checked (decision 9); the members are read back from the filed event (role `family`),
+not from the driver's own list (fix round 1, ruling 3). The report lists each family with its input event and whether
 it was **fixed before the checks it is computed over** (its `seq` below the first of them): `V9` yes; every pair
 family no, filed after every verdict it is computed from, with those verdicts known (evidence 6c). *Why:* M5:
 "\(\operatorname{Pres}\) is computed for the family of G and every transport variant of O, and for each family of G
@@ -193,7 +198,10 @@ the list is computed and a pair \((F, F')\) is read off two rows (decision 11). 
 values are also computed in plain Python (a variant is in \(\operatorname{Pres}(F)\) iff it has an `acc` fact for
 every job of \(F\)); a difference raises and is not reported as a result. A solve is given spec 03 §7.3's
 `clingo_solve_timeout_ms`, 5000 ms; one that does not finish is recorded as `timeout` for that \(F\), with no value,
-never as an empty set. *Why:* M5: "by spec 03's rule", which is stated in Clingo and is closed-world (`not acc(V,P)`
+never as an empty set: such a row has no out-lists and no marked column, decides no pair of the inclusion check
+(decision 11), and `render` writes it as not decided. The boundary is taken from a solve of its own, made first and
+under the same limit (the boundary does not depend on `in_f`); if that solve does not finish, `boundary_solve` is
+`timeout` and the boundary lists are `null`. *Why:* M5: "by spec 03's rule", which is stated in Clingo and is closed-world (`not acc(V,P)`
 makes a variant with no verified verdict on a job fail it). `#defined acc/2.` keeps Clingo from warning when a table
 has no verified cell (every v2-unassigned table).
 
@@ -239,7 +247,8 @@ touched. *Why:* M5's text follows spec 03 and asks for the lists; the brief keep
 
 **Decision 11 (inclusion).** For every pair \(F \subsetneq F'\) of the checker list (180 pairs over the 31 subsets
 of five jobs), the report states whether \(\operatorname{Pres}(F') \subseteq \operatorname{Pres}(F)\) and lists any
-pair where it fails. *Why:* spec 03 §6.2 item 3, "Verify monotonic inclusion"; Draft line 437. Under the
+pair where it fails; a pair with a row whose solve did not finish is listed apart (`undecided`) and is not a
+failure. *Why:* spec 03 §6.2 item 3, "Verify monotonic inclusion"; Draft line 437. Under the
 closed-world rule it cannot fail; the check guards the code.
 
 ### 3.3 The harness's interface
@@ -373,8 +382,9 @@ the report identifies one with the other, the two G's included.
        "rows": [{"F": [...], "pres_F": [...], "out_refuted": [...], "out_unsettled": [...], "out_timeout": [...],
                  "out_error": [...], "read_through_rerun": [...], "pres_on_marked_cells_only": [...],
                  "solve": "ok" | "timeout", "worlds": {"unadmitted": [...], "conjecture": [...]}}],
-       "inclusion": {"pairs": 180, "holds": true, "violations": []},
-       "boundary_pairs": {<job>: [[u, v], ...]}, "boundary_pairs_union": [[u, v], ...],
+       "inclusion": {"pairs": 180, "holds": true, "violations": [], "undecided": []},
+       "boundary_solve": "ok" | "timeout",
+       "boundary_pairs": {<job>: [[u, v], ...]} | null, "boundary_pairs_union": [[u, v], ...] | null,
        "boundary_undecided": {<job>: [[u, v], ...]}, "separating": {"<u>|<v>": [jobs]},
        "probe_cells": {<variant>: {"Wc": <effective status>, "Wt": <effective status>}}}}}},
  "runner": {<source>: {"accounts": [...], "worlds": [...], "list": <name of the filed list>,
@@ -387,20 +397,29 @@ the report identifies one with the other, the two G's included.
             "worlds": {"unadmitted": [...], "conjecture": [...]}}]}}}}}},
  "side_by_side": [{"configuration", "family", "F", "checker_row": <index>,
                    "runner": {"part A": {"S": [...], "row": <index>}, "part B": {...}}}],
- "refused": [{"what": "compile (a)", "code": "no_family"}]}
+ "refused": [{"what": "compile (a)", "code": "no_family", "checks": 20}]}
 ```
 
 Family names are `V9` and `G+O_x`; source names as in 2.2; configuration names `<run>/<bound>`.
 `retention.render(report, configuration, family)` writes one line per \(F\) (31 lines): the checker row on the left
-(each checker variant by name, in or out with its list), one separator ` || `, and on the right the runner rows of
+(each checker variant by name, `in`, or `out` with the lists it is in, as `d out (refuted)`; a row whose solve did
+not finish as `not decided (solve timeout)`), one separator ` || `, and on the right the runner rows of
 parts A and B at \(F\cup\{\mathrm{W0}\}\) under (i) and (ii) and each order (each runner account by name). *Why:* M5:
 "The two relations are reported side by side, never merged, each variant under its own name". `side_by_side`
 entries hold indices into the two relations and no verdict, so no field is computed from both.
 
-**Decision 22 (what is refused).** `RecordError` with the code: `no_family`, `mixed_digests` (`derive.relation_cells`,
-in the record step); `mixed_labels` (decision 2a); `duplicate_cell`, `missing_cell`, `mixed_modes`, `mixed_digests`,
-`mixed_checkers`, `status` (an unknown status or verdict), `not_in_table` (a cell whose variant or job is not the
-family's or \(J\)'s; probe jobs are given apart) in the table functions. *Why:* M2 spec, S3; ruling 3; the
+**Decision 22 (what is refused).** `RecordError` with the code: `empty_table` (no check selected), `no_family`,
+`mixed_digests` (`derive.relation_cells`, in the record step); `mixed_labels` (decision 2a); `duplicate_cell`,
+`missing_cell`, `no_checker` (a checker cell without a checker), `mixed_modes`, `mixed_digests`, `mixed_checkers`
+(where any cell of a table carries a mode, a target, a transport or a checker, a cell without it counts as a
+second value), `status` (an unknown status or verdict), `missing_claim` (a runner claim with a cell in one world
+of the table and none in another), `not_in_table` (a cell whose variant or job is not the family's or \(J\)'s,
+probe jobs being given apart; a subset naming a job or world not in the table; an `acc` fact naming neither; a
+runner cell's world; in `side_by_side`, a set not on the runner list) in the table functions. When each can fire
+on the records (the reviewer's note): `mixed_digests` in the record step on checks of two configurations with
+different targets; `mixed_labels` only between configurations that share a target (v1 and v2 unassigned under one
+bound setting), since otherwise `mixed_digests` fires first; `mixed_modes` only from a malformed single job set,
+since two job sets of one target give `duplicate_cell` first. *Why:* M2 spec, S3; ruling 3; the
 milestones' rule that every checker cell names its checker.
 
 ## 8. Expected results ("Done when")
@@ -698,7 +717,9 @@ Written after the runs, by the agent that built M5 (LLM-assisted). The code is `
   the checker from the statements the first job family names (W0 and the jobs), for the runner from the world
   statement each runner cell reads (one statement per world, asserted).
 - **Stated marks** enter a cell's marks as `stated:<id>` (for a runner cell under both T1 and T2). `O_fair_passing`
-  marks every O variant's cells on W1 and W5, refuted ones included; a mark changes no relation.
+  marks every O variant's cells on W1 and W5, refuted ones included; a mark changes no relation. Since fix round 1
+  an entry's `configurations` field is read (`"all"`, or a list of configuration names); in stage 2 it was not read
+  and the mark applied in every configuration, which is what `"all"` says.
 - **The running checker is compared with the cells' checker** only when a log was copied; a log built in the test
   carries the running checker by construction.
 - **Pair families**: before each restriction the V9 table is checked again (`checker_table`), so a missing V9 cell
@@ -707,8 +728,9 @@ Written after the runs, by the agent that built M5 (LLM-assisted). The code is `
 - **The compile (a) refusal** records the number of checks refused (20) beside its code.
 - **`render`** writes, right of the separator, one clause per runner source, reading and order, each naming every
   account of the source with `kept`, `out` or `nc`.
-- **Test-only checks not in section 8**: `test_records` asserts that M5 files exactly eight events into the M1 log
-  (the pair families) and none into the M4 log; `test_named_log_is_copied_not_written` names the M4 log the test
+- **Test-only checks not in section 8**: `test_records` asserted in stage 2 that M5 files exactly eight events
+  into the M1 log and none into the M4 log (since fix round 1 it compares the filed events' kind, role, members and
+  reads with the families of section 2.2, ruling 3); `test_named_log_is_copied_not_written` names the M4 log the test
   built, files an event into the copy and checks the named log's sha256 is unchanged; a runner table with an
   unknown verdict is refused (`status`) and one with a missing (account, world) is refused (`missing_cell`).
 
@@ -731,18 +753,66 @@ Written after the runs, by the agent that built M5 (LLM-assisted). The code is `
 
 ### 14.3 What the tests do not show
 
-- **No Clingo solve timed out**, so the `timeout` row (decision 7) is not exercised.
+As corrected in fix round 1 (section 15); the stage 2 list is summarised at the end.
+
+- **The twin is not a second reading.** The Clingo program and the Python twin take the same `acc` set, built once
+  from decision 8's status mapping, and the twin transcribes the same quantifier and the same per-job boundary. It
+  catches a slip in the Clingo encoding; it cannot catch a misreading the two share (which statuses give `acc`, the
+  closed world, per-job against job-free boundary). The out-lists, `read_through_rerun`, the inclusion check,
+  `boundary_undecided`, the separating jobs and the whole runner relation are computed once, with no twin. The
+  reviewer's recomputation, from the raw events and spec 03's literal program, is the only independent reading on
+  file; it agreed on its sample.
+- **A timeout is shown only by forcing it.** No solve has timed out on its own; the tests replace the wait on a
+  solve (`retention._wait`) to report one row's solve, or every solve, as not finished.
 - **Undecided cells occur only in H1.** On the records every checker cell is certified or refuted; `out_unsettled`,
   `out_timeout`, `out_error`, `read_through_rerun` and `boundary_undecided` are empty there.
-- **Refusals not exercised:** `mixed_digests`, `mixed_checkers`, `mixed_labels` and `not_in_table` are coded but no
-  test makes a table that carries them; `no_family` is shown on compile (a), `missing_cell`, `duplicate_cell`,
-  `status` and `mixed_modes` on H1, `status` and `missing_cell` on a runner table.
-- **The record's runner rows are asserted by count**, not row by row; per-row lists (`nc_worlds`, `failed_worlds`)
-  are asserted only on H2.
-- **The marked column equals `pres_F` on the records** because the stated mark was written, after the results
-  were known, to cover O_anch on W1 and W5 (section 12); the column shows which cells a rule or a stated identity
-  covers, not that an unmarked pass adds detail.
-- **`render`'s text** is checked for its structure (31 lines, one separator, names on each side), not against a
-  hand-written line.
+- **`render`** is compared line by line on H1 (left side), on G+O_anch under v1/pos (left side) and for structure on
+  V9 under every configuration; the right side is checked for structure only. The layout test's split of the left
+  side on ", " would break on a variant in two out-lists, which no record row has.
+- **Boundary pairs** are compared as lists for V9 and G+O_anch under v1/pos and v2 unassigned/pos; elsewhere by
+  count.
+- **The marked column equals `pres_F` on the records** because the stated mark was written, after the results were
+  known, to cover O_anch on W1 and W5 (section 12); the column shows which cells a rule or a stated identity covers,
+  not that an unmarked pass adds detail. The M4 cells' marks are compared with a rule over `expected_m4.json`,
+  whose origins under T1 and T2 M4's fix round now asserts for every reading (its `_fix_round_1`).
 - **The side-by-side pairing compares nothing**; the layout case shows the form only (section 12).
 - **The difference check on the checker** never saw a difference; its failure path is untested.
+- **Stage 2's list**, for the record: it named the untested timeout row, the four refusals no test reached, the
+  runner rows asserted by count and `render` checked for structure only; it did not name the boundary asserted by
+  count, the pair families not read back, the per-cell marks checked for type only, the missing-claim hazard, a
+  cell without a checker or mode, or that the twin is one reading written twice (review A2, A3, A4, A5, B2, B3).
+
+### 14.4 Fix round 1's runs
+
+- Expectations filed in 8c6778e, before the round's code; the code in 8b8a2fb.
+- **Run 4** (8b8a2fb before commit, records copied from logs built by M3's driver and by M4's driver after M4's fix
+  round): 43 passed in 6.2 s, at the first run.
+- **Run 5** (8b8a2fb, records built by the test): 43 passed in 244 s.
+- No expectation was changed after a run.
+
+## 15. After the review
+
+A second agent re-ran the build (29 passed) and recomputed a sample of `expected_m5.json` from the raw events with
+no difference; its findings are answered here under its numbers, under the orchestrating session's rulings for
+fix round 1. Expectations added are in `expected_m5.json` (`_fix_round_1` says they are filed after the runs they
+come from).
+
+| Finding | Answer |
+|---|---|
+| A1, a timed-out solve read as a failure | Changed (ruling 1): a timed-out row has no value and no out-lists, decides no inclusion pair (`inclusion.undecided`), and `render` writes it as `not decided (solve timeout)`; every solve, the boundary's included, runs under the limit (the boundary has a solve of its own, made first; the unbounded fallback is gone). `test_h1_timeout` forces H1's {p1, p2} row and `test_h1_all_timeout` every solve, against `h1_timeout` (decisions 7, 11, 21). |
+| A2, boundary by count | Changed (ruling 2): `boundary_pairs_lists` for V9 and G+O_anch under v1/pos and v2 unassigned/pos, compared as lists, per job and union. |
+| A3, pair families not read back | Changed (ruling 3): the driver reads each family's members back from its filed event and computes the restriction from them; `test_records` compares the filed events' kind, role, members and reads with section 2.2's families, and the report's input digests with the filed events (decision 4). |
+| A4, a missing claim | Changed (ruling 4): refused, `missing_claim` (decision 22); tested on H2 with y's c2 dropped at w3. |
+| A5, cells without a checker or mode | Changed (ruling 5): `no_checker`; a missing mode, target, transport or checker counts as a second value where any cell has it. H1 now carries a target, a transport per variant and a checker (`hand_tables.json`), so it reaches the mix checks (decision 22). |
+| A6, `render` without the out-list | Changed (ruling 6): `render_checker_row` writes `out (refuted)`, `out (unsettled, timeout)` and so on; compared on H1 and on G+O_anch (decision 21). |
+| A7, W4-04's inclusion by the test | Changed (ruling 7): W4-04 also goes through `checker_relation` as a certified-or-refuted table and the package's inclusion check is asserted (`w4_04.inclusion_by_code`). |
+| A8, an empty selection | Changed (ruling 8): `empty_table`, in `checker_cells_of_checks`; tested with a pair family no check reads. |
+| B1, refusals no test reached | Changed (ruling 9): tests for `mixed_digests` (two targets, a missing target, two transports; on the record, v1/pos with v1/nopos), `mixed_checkers`, `mixed_labels` (v1/pos with v2 unassigned/pos) and `not_in_table` (a variant, a job, a subset, an `acc` fact, a runner world, `side_by_side`); the reviewer's note on when each fires is in decision 22. |
+| B2, the twin | Said in 14.3 (ruling 10); no second implementation. |
+| B3, per-cell marks by type | Changed (ruling 11): every checker cell's marks (`checker_cell_marks`), parts A and B's runner cells (`runner_cell_marks`) and the M4 cells (`m4_cell_marks_rule`) by value. |
+| B4, `render` on V9 only | Changed (ruling 11): also on G+O_anch under v1/pos; 14.3 says what is still structure only. |
+| 14.3's runner rows by count | Changed (ruling 11): every runner row of every source, reading and order compared by letter (`runner_row_letters`), with `failed_worlds` and `nc_worlds` from the filed per-world states. |
+| C1, decision 2a's signatures | Changed: 2a gives `(cells, meta)`, `runner_cells_of(rec, events)`, `checker_cells_of_checks`, and `no_receipt` and `origin` folded into `marks`. |
+| C2, `#defined acc/2.`'s place | Not changed: the code passes the facts and then the program, which begins with `#defined acc/2.`, the order of decision 7's listing; the place has no effect either way. |
+| C3, `configurations` not read | Changed: `mark_checker` reads it (14.1). |
+| C4, `not_in_table`'s uses | Changed: decision 22 lists them. |

@@ -20,7 +20,8 @@ FIELDS = ("seq", "kind", "writer", "acceptor", "boundary", "reads", "prev", "at"
 INPUT_ROLES = ("base_world", "job_family", "family", "variant", "target_update", "port_naming", "prefixes",
                "bound_setting", "run", "assignment", "restatement_judgment", "query", "contract_provenance",
                "scope_exclusion", "resource_caps", "runner", "built_ir", "set_searched", "target",
-               "tolerance")       # M4 (07 specification, 5.3): what counts as passing a runner check
+               "tolerance",       # M4 (07 specification, 5.3): what counts as passing a runner check
+               "operator_family", "contrary", "state_family", "steering_reading")   # M6 (09 specification, decision 2)
 JOB_SET_FORMS = ("one_target", "at_state", "compile_down")
 # Who may file a kind of event (fix round 1, ruling 3): a cell is filed by what ran it; the record's own steps by a
 # machine. Kinds not listed may be filed by any writer.

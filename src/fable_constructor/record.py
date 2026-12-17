@@ -22,7 +22,8 @@ INPUT_ROLES = ("base_world", "job_family", "family", "variant", "target_update",
                "scope_exclusion", "resource_caps", "runner", "built_ir", "set_searched", "target",
                "tolerance",       # M4 (07 specification, 5.3): what counts as passing a runner check
                "operator_family", "contrary", "state_family", "steering_reading",   # M6 (09 specification, decision 2)
-               "stated_worlds", "separation_bits")   # M6b (10 specification, decision 2)
+               "stated_worlds", "separation_bits",   # M6b (10 specification, decision 2)
+               "account_block")   # M6b fix round 1, ruling 2: one account's block of a source
 JOB_SET_FORMS = ("one_target", "at_state", "compile_down")
 # Who may file a kind of event (fix round 1, ruling 3): a cell is filed by what ran it; the record's own steps by a
 # machine. Kinds not listed may be filed by any writer.
@@ -265,9 +266,12 @@ def _validate_kind(ev: dict, by: dict[str, dict], seq: int) -> None:
             for d in named:
                 _ref(by, d, ("statement",), seq, f"the {p['role']}")
                 _need(d in ev["reads"], "payload_ref", f"the {p['role']} names {d} and does not read it", seq)
+        if p["role"] in ("set_searched", "stated_worlds"):
+            _world_list(ev, by, seq)
         if p["role"] == "separation_bits":
-            sets = [r for r in rs if r["kind"] == "input" and r["payload"]["role"] == "set_searched"]
-            _need(len(sets) == 1, "reads", "a separation_bits input reads exactly one set_searched input (M6b)", seq)
+            _separation_bits(ev, by, seq)
+        if p["role"] == "account_block":
+            _account_block(ev, by, seq)
         if p["role"] == "family" and isinstance(v, dict):
             for m in v.get("members", []):
                 e = _ref(by, m.get("event"), ("statement", "input"), seq, "the family")
@@ -277,17 +281,14 @@ def _validate_kind(ev: dict, by: dict[str, dict], seq: int) -> None:
     elif k == "source":
         check_stored_digests(ev, seq)
     elif k == "search":
-        # M6b (10 specification, decision 2): one set, one input of bits, and otherwise only the two accounts
-        roles = [r["payload"]["role"] for r in rs if r["kind"] == "input"]
-        _need(roles.count("set_searched") == 1, "reads", "a search reads exactly one set_searched input", seq)
-        _need(roles.count("separation_bits") == 1, "reads", "a search reads exactly one separation_bits input", seq)
-        others = [r for r in rs if not (r["kind"] == "input" and r["payload"]["role"] in ("set_searched", "separation_bits"))]
-        _need(all(is_account(r) for r in others), "reads", "a search reads its set, its bits and accounts, nothing else", seq)
+        _search(ev, by, seq)
     elif k == "statement":
         for f in ("text", "language", "parser", "block_kind", "content", "content_digest"):
             _need(f in p, "payload", f"a statement names its {f}", seq)
         if p.get("source") is not None:
             _ref(by, p["source"], ("source",), seq, "the statement's source")
+        if ev["writer"]["as"] == "search":
+            _found_statement(ev, by, seq)
         check_stored_digests(ev, seq)
     elif k == "job_set":
         _need(p.get("form") in JOB_SET_FORMS, "job_set_form", f"{p.get('form')!r} is not a form of job set", seq)
@@ -323,3 +324,136 @@ def _validate_kind(ev: dict, by: dict[str, dict], seq: int) -> None:
     elif k == "runner_cell":
         for f in ("verdict", "runner", "runner_part"):
             _need(f in p, "payload", f"a runner cell names its {f}", seq)
+
+
+# ------------------------------------------------------------------------------------------------ M6b's rules
+# The 10 specification, decision 2, as fix round 1 (ruling 2) made it: the record, not the driver, says what a search
+# was handed, over which set, from which cells, and which two accounts it was about.
+
+def _role(e: dict) -> str | None:
+    return e["payload"].get("role") if e["kind"] == "input" else None
+
+
+def _world_list(ev: dict, by: dict[str, dict], seq: int) -> None:
+    """A set_searched or stated_worlds input names world statements, at least one, and reads every one it names."""
+    p, v = ev["payload"], ev["payload"]["value"]
+    _need(isinstance(v, dict), "payload", f"a {p['role']} input's value is an object naming its worlds", seq)
+    ws = v.get("worlds")
+    _need(isinstance(ws, list) and bool(ws), "payload", f"a {p['role']} input names at least one world", seq)
+    for w in ws + list(v.get("left_out") or []):
+        _need(isinstance(w, dict), "payload", f"a world of a {p['role']} input is an object", seq)
+        e = _ref(by, w.get("statement"), ("statement",), seq, f"the {p['role']}")
+        _need(e["payload"].get("block_kind") == "world", "payload_ref",
+              f"the {p['role']} names a {e['payload'].get('block_kind')} statement as a world", seq)
+        _need(w["statement"] in ev["reads"], "payload_ref", f"the {p['role']} names {w['statement']} and does not read it", seq)
+
+
+def _set_statements(e: dict) -> list[str]:
+    return [w["statement"] for w in e["payload"]["value"]["worlds"]]
+
+
+def _cell_worlds(c: dict, by: dict[str, dict]) -> list[str]:
+    """The world statements a cell was computed on: a runner cell's world statement; a check's job family's worlds."""
+    if c["kind"] == "runner_cell":
+        return [r for r in c["reads"] if by[r]["kind"] == "statement" and by[r]["payload"].get("block_kind") == "world"]
+    comp = [by[r] for r in c["reads"] if by[r]["kind"] == "compile"]
+    js = [by[r] for x in comp for r in x["reads"] if by[r]["kind"] == "job_set"]
+    fam = [by[r] for x in js for r in x["reads"] if _role(by[r]) == "job_family"]
+    return [w["statement"] for f in fam for w in f["payload"]["value"].get("worlds", [])]
+
+
+def _separation_bits(ev: dict, by: dict[str, dict], seq: int) -> None:
+    """Filed by a script; reads exactly one set and, besides it, only cells, each on a world of that set, every world
+    of the set covered; one bool per world of the set."""
+    _need(ev["writer"]["as"] == "script", "writer_of_kind", "a separation_bits input is filed by a script", seq)
+    rs = _read_kinds(ev, by)
+    sets = [r for r in rs if _role(r) == "set_searched"]
+    _need(len(sets) == 1, "reads", "a separation_bits input reads exactly one set_searched input", seq)
+    cells = [r for r in rs if r is not sets[0]]
+    _need(bool(cells), "reads", "a separation_bits input reads the cells its bits are taken from", seq)
+    _need(all(c["kind"] in ("runner_cell", "check") for c in cells), "reads",
+          "a separation_bits input reads its set and cells, nothing else", seq)
+    worlds = _set_statements(sets[0])
+    inside, covered = set(worlds), set()
+    for c in cells:
+        cw = _cell_worlds(c, by)
+        _need(len(cw) == 1 and cw[0] in inside, "reads", f"the cell {c['digest']} is not on one world of the set", seq)
+        covered.add(cw[0])
+    _need(covered == inside, "reads", "a separation_bits input reads a cell on every world of its set", seq)
+    v = ev["payload"]["value"]
+    _need(isinstance(v, dict) and isinstance(v.get("bits"), list), "payload", "a separation_bits input holds its bits", seq)
+    _need(len(v["bits"]) == len(worlds) and all(type(b) is bool for b in v["bits"]), "payload",
+          "a separation_bits input holds one bool per world of its set", seq)
+    if "set" in v:
+        _need(v["set"] == sets[0]["digest"], "payload_ref", "the bits name a set other than the one they read", seq)
+
+
+def _account_block(ev: dict, by: dict[str, dict], seq: int) -> None:
+    """One account's block of a source: reads that source and nothing else; the block's text is in the source's text,
+    is one block (no later line starts at the margin) and opens with `account <id>`."""
+    v = ev["payload"]["value"]
+    _need(isinstance(v, dict) and all(isinstance(v.get(f), str) for f in ("account", "source", "text")), "payload",
+          "an account_block names its account, its source and its text", seq)
+    _need(ev["reads"] == [v["source"]], "reads", "an account_block reads its source and nothing else", seq)
+    src = _ref(by, v["source"], ("source",), seq, "the account_block")
+    lines = v["text"].rstrip("\n").split("\n")
+    _need(lines[0].split("#")[0].split()[:2] == ["account", v["account"]], "payload",
+          f"the account_block's text does not open with `account {v['account']}`", seq)
+    body = lines[1:-1] if lines[-1] == "end" else lines[1:]
+    _need(all(not x or x[0] in " \t#" for x in body), "payload", "the account_block's text is more than one block", seq)
+    _need(v["text"] in src["payload"].get("text", ""), "payload", "the account_block's text is not in its source", seq)
+
+
+def _is_search_account(e: dict) -> bool:
+    return (e["kind"] == "statement" and e["payload"].get("block_kind") == "account") or _role(e) == "account_block"
+
+
+def _search(ev: dict, by: dict[str, dict], seq: int) -> None:
+    """One set, the bits taken over that set, two accounts (account statements or account blocks) and nothing else;
+    the payload names them, says it was handed the bits position by position, and finds only worlds of the set at
+    positions whose bit is True (all of them, when it says it swept), none admitted."""
+    rs, p = _read_kinds(ev, by), ev["payload"]
+    sets = [r for r in rs if _role(r) == "set_searched"]
+    bits = [r for r in rs if _role(r) == "separation_bits"]
+    _need(len(sets) == 1, "reads", "a search reads exactly one set_searched input", seq)
+    _need(len(bits) == 1, "reads", "a search reads exactly one separation_bits input", seq)
+    st, be = sets[0], bits[0]
+    _need(st["digest"] in be["reads"], "reads", "a search reads the set its bits were taken over", seq)
+    accs = [r for r in rs if r is not st and r is not be]
+    _need(len(accs) == 2 and len({a["digest"] for a in accs}) == 2 and all(_is_search_account(a) for a in accs), "reads",
+          "a search reads its set, its bits and two accounts (account statements or account blocks), nothing else", seq)
+    _need(p.get("set") == st["digest"] and p.get("bits") == be["digest"], "payload_ref",
+          "the search names a set or bits other than those it reads", seq)
+    pair = p.get("pair")
+    _need(isinstance(pair, list) and sorted(x.get("event") for x in pair if isinstance(x, dict)) ==
+          sorted(a["digest"] for a in accs), "payload_ref", "the search's pair is not the two accounts it reads", seq)
+    b = be["payload"]["value"]["bits"]
+    _need(p.get("handed") == [[i, x] for i, x in enumerate(b)], "payload",
+          "what the search says it was handed is not its bits, position by position", seq)
+    worlds = _set_statements(st)
+    found = p.get("found")
+    _need(isinstance(found, list), "payload", "a search lists what it found", seq)
+    for f in found:
+        _need(isinstance(f, dict) and type(f.get("position")) is int and 0 <= f["position"] < len(worlds), "payload",
+              "a found entry names a position of the set", seq)
+        _need(b[f["position"]] is True, "payload", f"position {f['position']} is found and its bit is not True", seq)
+        _need(f.get("statement") == worlds[f["position"]], "payload_ref",
+              f"the found entry at position {f['position']} names a statement other than the set's", seq)
+        _need(f.get("admission") is None, "payload", "a search admits nothing (M6b: admission null)", seq)
+    if p.get("swept") is True:
+        _need([f["position"] for f in found] == [i for i, x in enumerate(b) if x], "payload",
+              "a swept search finds every position whose bit is True, in order", seq)
+
+
+def _found_statement(ev: dict, by: dict[str, dict], seq: int) -> None:
+    """A statement written by a search reads that search's event and the set's statement of a world it found."""
+    rs, p = _read_kinds(ev, by), ev["payload"]
+    sev = [r for r in rs if r["kind"] == "search"]
+    _need(len(sev) == 1 and len(rs) == 2, "reads",
+          "a statement written by a search reads its search event and the found world's statement", seq)
+    _need(p.get("found_by") == sev[0]["digest"], "payload_ref", "found_by is not the search event the statement reads", seq)
+    other = next(r for r in rs if r is not sev[0])
+    _need(other["kind"] == "statement" and other["digest"] in [f.get("statement") for f in sev[0]["payload"].get("found", [])],
+          "reads", "the statement a search writes is a world that search found", seq)
+    _need(p.get("content_digest") == other["payload"].get("content_digest"), "content_digest",
+          "a found world's statement has the content digest of the set's statement", seq)

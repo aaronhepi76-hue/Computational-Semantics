@@ -822,6 +822,22 @@
   [
    "Gr",
    "H0"
+  ],
+  [
+   "Gl5",
+   "L0"
+  ],
+  [
+   "Gl5",
+   "H0"
+  ],
+  [
+   "Gl20",
+   "L0"
+  ],
+  [
+   "Gl20",
+   "H0"
   ]
  ],
  "no_receipt": {
@@ -1116,5 +1132,9 @@
    "H05",
    "N"
   ]
+ },
+ "_changed_after_run": {
+  "run": "run 1 of test_m4.py (commit 7002f97)",
+  "what": "origin_reported_not_asserted: added Gl5 and Gl20 in L0 and H0, which the filed list left out; their origin differs between T1 and T2 as Gl's does (locus grain at r = 0)"
  }
 }

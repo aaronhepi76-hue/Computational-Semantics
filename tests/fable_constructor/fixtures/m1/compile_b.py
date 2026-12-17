@@ -10,7 +10,7 @@ import os
 
 import m1_common as C
 import lang1_m1 as L
-from readings import r1
+from readings import r1, r1_model_side
 from fable_harness.ir import load_compact_spec
 from fable_harness.kernel import check_account
 
@@ -141,11 +141,9 @@ class Build:
 
 def witness_at_state(r: dict) -> bool | None:
     """Decision 12: a witness exists at the rebased state iff F1 is false, forward or backward."""
+    r = C.effective(r)
     if r.get("status") in ("timeout", "error"):
-        rr = r.get("rerun") or {}
-        if rr.get("status") in (None, "timeout", "error"):
-            return None
-        r = rr
+        return None
     cs = r.get("conjunct_status") or {}
     ce = r.get("counterexample") or {}
     return cs.get("F1") == "false" and ce.get("kind") == "F1Counterexample" and ce.get("direction") in ("forward", "backward")
@@ -178,16 +176,18 @@ def run(checker: dict) -> dict:
                                  "judgment": ({"judgment": JUDGMENT["judgment"], "stated_by": JUDGMENT["stated_by"],
                                                "script_stated": True} if main.assigned else None),
                                  "origin": dict(TARGET_ORIGIN, no_receipt=(variant == "G"))})
-                    cs = cell.get("conjunct_status") or {}
-                    ce = cell.get("counterexample")
+                    e = C.effective(cell)  # decision 16 after the review: read through a re-run
+                    cs = e.get("conjunct_status") or {}
+                    ce = e.get("counterexample")
                     if cs.get("F1") != "false":
                         why = "not asked: F1 holds" if cs.get("F1") == "true" else f"not asked: F1 is {cs.get('F1')}"
-                        cell["r1"] = cell["r2"] = cell["r3"] = {"value": None, "why": why}
+                        cell["r1"] = cell["r1_model_side"] = cell["r2"] = cell["r3"] = {"value": None, "why": why}
                     elif not ce or ce.get("kind") != "F1Counterexample":
                         why = "not asked: the envelope's counterexample is not F1's"
-                        cell["r1"] = cell["r2"] = cell["r3"] = {"value": None, "why": why}
+                        cell["r1"] = cell["r1_model_side"] = cell["r2"] = cell["r3"] = {"value": None, "why": why}
                     else:
                         cell["r1"] = r1(ce, pm, reads_t, all_states)
+                        cell["r1_model_side"] = r1_model_side(ce, pm, all_states)
                         pair = ce.get("pair")
                         pw = "W0" if pair == "id" else (pair[1:] if pair and pair[1:] in worlds else None)
                         cell["r2"] = {"value": ats.get((variant, pw)) if pw else None, "pair_world": pw}

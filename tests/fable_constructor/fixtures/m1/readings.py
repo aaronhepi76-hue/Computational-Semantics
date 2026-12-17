@@ -65,3 +65,30 @@ def r1(ce: dict | None, port_map: dict[str, str], model_reads_t: bool, worlds: d
     return {"value": bool(matches), "worlds": matches, "holder": holder, "carried": carried,
             "t_needed": None if it is None else str(it), "conflicts": conflicts,
             "why_not": None if matches else misses}
+
+
+def r1_model_side(ce: dict | None, port_map: dict[str, str], worlds: dict[str, dict[str, str]],
+                  constants: dict[str, str] | None = None) -> dict:
+    """Reading (r1'), decision 11 after the review: the point is the model side alone (mapped to target names,
+    with compile (a)'s constants); a state variable it does not carry is free; compared with every world."""
+    if not ce or ce.get("kind") != "F1Counterexample":
+        return {"value": None, "why": "not asked: no F1 witness"}
+    if ce.get("direction") == "empty_anchor":
+        return {"value": False, "why": "no state witness (empty anchor)"}
+    pt = {k: Fraction(v) for k, v in (constants or {}).items()}
+    for k, v in (ce.get("y") or {}).items():
+        pt[port_map.get(k, k)] = Fraction(v)
+    if not pt:
+        return {"value": False, "why": "no state witness (no port values)"}
+    matches, misses = [], {}
+    for w, st in worlds.items():
+        why = [f"{k} = {pt[k]} (world {st[k]})" for k in STATE if k in pt and pt[k] != Fraction(st[k])]
+        p = pt.get("p0")
+        if p is not None and not (0 < p < 1):
+            why.append(f"p0 = {p} not in (0, 1)")
+        if why:
+            misses[w] = why
+        else:
+            matches.append(w)
+    return {"value": bool(matches), "worlds": matches, "carried": [k for k in STATE if k in pt],
+            "why_not": None if matches else misses}

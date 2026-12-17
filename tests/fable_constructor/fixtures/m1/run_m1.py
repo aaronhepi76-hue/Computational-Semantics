@@ -6,6 +6,7 @@ Run from the repository root:
 """
 from __future__ import annotations
 
+import copy
 import itertools
 import json
 import os
@@ -30,7 +31,8 @@ def subset_lists(f1: list[str]) -> dict:
 def run_all() -> dict:
     t0 = time.time()
     checker = C.checker_record()
-    a = compile_a.run(checker)
+    base, worlds = compile_b.states()
+    a = compile_a.run(checker, {"W0": base, **worlds})
     ta = time.time()
     b = compile_b.run(checker)
     tb = time.time()
@@ -49,9 +51,39 @@ def eqf(x, y) -> bool:
         return str(x) == str(y)
 
 
-def compare(R: dict) -> list[dict]:
+PINNED = C.load_json("pinned_from_run_2.json")
+
+
+def effective_view(R: dict) -> dict:
+    """Decision 16 after the review: every cell read through its re-run where it timed out."""
+    V = copy.deepcopy(R)
+    V["a"]["compile"] = {k: C.effective(c) for k, c in V["a"]["compile"].items()}
+    V["a"]["at_state"] = [C.effective(c) for c in V["a"].get("at_state", [])]
+    V["b"]["cells"] = [C.effective(c) for c in V["b"]["cells"]]
+    V["b"]["at_state"] = [C.effective(c) for c in V["b"]["at_state"]]
+    return V
+
+
+def timed_out(R: dict) -> list[tuple]:
+    out = []
+    for k, c in R["a"]["compile"].items():
+        if c.get("status") == "timeout":
+            out.append(("a", k, c))
+    for grp in ("cells", "at_state"):
+        for c in R["b"][grp]:
+            if c.get("status") == "timeout":
+                out.append(("b " + grp, f"{c['run']}/{c['bound']}/{c['variant']}/{c['world']}", c))
+    for c in R["a"].get("at_state", []):
+        if c.get("status") == "timeout":
+            out.append(("a at_state", f"{c['mode']}/{c['variant']}/{c['world']}", c))
+    return out
+
+
+def compare(R0: dict) -> list[dict]:
     E = EXPECTED
     out: list[dict] = []
+    tos = timed_out(R0)
+    R = effective_view(R0)
 
     def chk(clause, name, ok, got=None, want=None):
         out.append({"clause": clause, "name": name, "ok": bool(ok), "got": got, "want": want})
@@ -90,6 +122,29 @@ def compare(R: dict) -> list[dict]:
     for mode in ("strengthened_v1", "strengthened_v2"):
         n = sum(1 for k, c in A["compile"].items() if k.startswith(mode + "/") and (c.get("r1") or {}).get("value") is True)
         chk("a", f"{mode}: r1 count", n == EA["r1_count"][mode], n, EA["r1_count"][mode])
+        n = sum(1 for k, c in A["compile"].items() if k.startswith(mode + "/") and (c.get("r1_model_side") or {}).get("value") is True)
+        chk("a", f"{mode}: r1' (model side) count", n == EA["r1_model_side_count"][mode], n, EA["r1_model_side_count"][mode])
+        # (r2) and (r3) of (a)'s refuted cells (decision 14 after the review)
+        er = EA["readings"]
+        for key in ("O/W2", "O/W3", "O/W4"):
+            c = A["compile"].get(f"{mode}/{key}") or {}
+            got = ((c.get("r2") or {}).get("pair_world"), (c.get("r2") or {}).get("value"),
+                   sorted(set(((c.get("r3") or {}).get("contract_worlds") or {}).keys())), (c.get("r3") or {}).get("value"))
+            want = (er[key]["pair_world"], er[key]["r2"], sorted(er[key]["contract_worlds"]), er[key]["r3"])
+            chk("a", f"{mode}: {key} (r2) and (r3)", got == want, got, want)
+        cnt = {"r2": sum(1 for k, c in A["compile"].items() if k.startswith(mode + "/") and (c.get("r2") or {}).get("value") is True),
+               "r3": sum(1 for k, c in A["compile"].items() if k.startswith(mode + "/") and (c.get("r3") or {}).get("value") is True),
+               "no_world_at_the_pair": sum(1 for k, c in A["compile"].items() if k.startswith(mode + "/")
+                                           and (c.get("r2") or {}).get("why") == "no world at the pair")}
+        chk("a", f"{mode}: (r2), (r3) and no-world counts", cnt == er["counts"], cnt, er["counts"])
+        ea = EA["at_state"]
+        for c in [x for x in A.get("at_state", []) if x["mode"] == mode]:
+            f1 = (c.get("conjunct_status") or {}).get("F1")
+            want = "true" if c["variant"] == "G" or c["world"] in ea["O"]["F1_true_in"] else "false"
+            chk("a", f"{mode}: at-state {c['variant']} {c['world']} status {ea['status']}, F1 {want}",
+                (c.get("status"), f1) == (ea["status"], want), (c.get("status"), f1), (ea["status"], want))
+        n_at = len([x for x in A.get("at_state", []) if x["mode"] == mode])
+        chk("a", f"{mode}: at-state calls", n_at == 16, n_at, 16)
     # runner part A
     RA = A["runner_A"]
     for claim in ("G/follows", "O/follows", "G/fades-without-copying"):
@@ -139,9 +194,6 @@ def compare(R: dict) -> list[dict]:
         run, bound = conf.split("/")
         cs_ = [c for c in cells if c["run"] == run and c["bound"] == bound]
         chk("b", f"{conf}: cells", len(cs_) == EB["cells_per_configuration"], len(cs_), EB["cells_per_configuration"])
-        tos = [c for c in cs_ if c.get("status") == "timeout"]
-        chk("b", f"{conf}: timeouts", len(tos) == EB["timeouts"], len(tos), EB["timeouts"])
-        chk("b", f"{conf}: every timeout re-run once", all("rerun" in c for c in tos), len(tos), "all re-run")
         errs = [(c["variant"], c["world"], c.get("error")) for c in cs_ if c.get("status") == "error"]
         chk("b", f"{conf}: no error", not errs, errs, [])
         g = lambda v, w: idx.get((run, bound, v, w)) or {}  # noqa: E731
@@ -199,6 +251,10 @@ def compare(R: dict) -> list[dict]:
         und = [(c["variant"], c["world"], r) for c in cs_ for r in ("r2", "r3")
                if (c.get("r1") or {}).get("value") is not None and (c.get(r) or {}).get("value") is None]
         chk("b", f"{conf}: no reading undecided", not und, und, [])
+        n = sum(1 for c in cs_ if (c.get("r1_model_side") or {}).get("value") is True)
+        chk("b", f"{conf}: r1' (model side) count", n == er["r1_model_side"], n, er["r1_model_side"])
+        r1m = sorted(f"{c['variant']}/{c['world']}" for c in cs_ if (c.get("r1_model_side") or {}).get("value") is True)
+        chk("b", f"{conf}: r1' (model side) cells", r1m == sorted(er["r1_model_side_cells"]), r1m, er["r1_model_side_cells"])
         r2c = sorted(f"{c['variant']}/{c['world']}" for c in cs_ if (c.get("r2") or {}).get("value") is True)
         chk("b", f"{conf}: r2 cells", r2c == sorted(er["r2_cells"]), r2c, er["r2_cells"])
         r3w = sorted({c["world"] for c in cs_ if (c.get("r3") or {}).get("value") is True})
@@ -244,10 +300,31 @@ def compare(R: dict) -> list[dict]:
         want_w = sorted((v, w) for v in EB["positivity_changes_nothing"]["witnesses_differ_for"] for w in EB["jobs"])
         chk("b", f"{run}: positivity changes the witness of exactly the filed variants, in every job",
             sorted(diff_w) == want_w, sorted(diff_w), want_w)
-    # subset lists
-    sl = R["subset_lists"]
-    chk("lists", "subset lists", (len(sl["checker"]), len(sl["runner"])) == (E["subset_lists"]["checker"], E["subset_lists"]["runner"]),
-        (len(sl["checker"]), len(sl["runner"])), (E["subset_lists"]["checker"], E["subset_lists"]["runner"]))
+    # subset lists, the lists themselves
+    sl, es = R["subset_lists"], E["subset_lists"]
+    chk("lists", "subset list counts", (len(sl["checker"]), len(sl["runner"])) == (es["checker"], es["runner"]),
+        (len(sl["checker"]), len(sl["runner"])), (es["checker"], es["runner"]))
+    chk("lists", "checker subset list as filed", sl["checker"] == es["checker_lists"], len(sl["checker"]), len(es["checker_lists"]))
+    chk("lists", "runner subset list as filed", sl["runner"] == es["runner_lists"], len(sl["runner"]), len(es["runner_lists"]))
+    # timeouts (decision 16 after the review): counted, each re-run once; the re-run must give a verdict
+    bad = [(g, k, (c.get("rerun") or {}).get("status")) for g, k, c in tos
+           if not isinstance(c.get("rerun"), dict) or c["rerun"].get("status") in (None, "timeout", "error")]
+    chk("timeouts", f"every timed-out call ({len(tos)}) re-run once and decided", not bad, bad, [])
+    # values pinned from run 2 (decision 18 after the review)
+    def pin(c):
+        ce = c.get("counterexample")
+        return {"status": c.get("status"), "conjunct_status": c.get("conjunct_status"),
+                "nc_failed_clause": c.get("nc_failed_clause"),
+                "counterexample": None if not ce else {k: ce.get(k) for k in ("kind", "pair", "direction", "y", "z")},
+                "origin": c.get("origin")}
+    got_a = {k: pin(c) for k, c in R["a"]["compile"].items()}
+    got_b = {f"{c['run']}/{c['bound']}/{c['variant']}/{c['world']}": pin(c) for c in R["b"]["cells"]}
+    for grp, got, want in (("a", got_a, PINNED["a"]), ("b", got_b, PINNED["b"])):
+        chk("pinned", f"{grp}: same cells as pinned", sorted(got) == sorted(want), len(got), len(want))
+        for k, w in want.items():
+            g = got.get(k) or {}
+            for field in ("status", "conjunct_status", "nc_failed_clause", "counterexample", "origin"):
+                chk("pinned", f"{grp} {k}: {field}", g.get(field) == w[field], g.get(field), w[field])
     return out
 
 
@@ -279,9 +356,15 @@ def write_report(R: dict, checks: list[dict], outdir: str) -> None:
     for k, c in R["a"]["compile"].items():
         cs = c.get("conjunct_status") or {}
         L.append(f"  {k:24s} {c.get('status'):9s} F1={cs.get('F1')} NV={cs.get('NonVacuous')} NC={cs.get('NonCircular')} "
-                 f"nc={c.get('nc_failed_clause')} ce={short(c.get('counterexample'))} r1={rv(c, 'r1')} "
-                 f"no_receipt={c['origin']['no_receipt']}")
+                 f"nc={c.get('nc_failed_clause')} ce={short(c.get('counterexample'))} r1={rv(c, 'r1')} r1'={rv(c, 'r1_model_side')} "
+                 f"r2={rv(c, 'r2')} r3={rv(c, 'r3')} pair_worlds={c.get('pair_worlds')} "
+                 f"no_receipt={c['origin'].get('no_receipt')}")
     L.append(f"  not compiled: {R['a']['not_compiled']}")
+    L.append("== (a) at-state calls (X008's encoding rebased at each state): F1 and witness")
+    for a in R["a"].get("at_state", []):
+        cs = a.get("conjunct_status") or {}
+        L.append(f"  {a['mode']:16s} {a['variant']:2s} {a['world']:3s} {a.get('status'):9s} F1={cs.get('F1')} "
+                 f"witness_at_state={a['witness_at_state']} ce={short(a.get('counterexample'))}")
     L.append("== (a) runner, part A")
     for k, c in R["a"]["runner_A"].items():
         L.append(f"  {k:34s} {c['verdict']:15s} {c.get('failures', '')}/{c.get('checks', '')}  no_receipt={c['origin']['no_receipt']}")
@@ -299,7 +382,7 @@ def write_report(R: dict, checks: list[dict], outdir: str) -> None:
         rr = f" rerun={c['rerun'].get('status')}" if "rerun" in c else ""
         L.append(f"  {c['run']:27s} {c['bound']:5s} {c['variant']:6s} {c['world']:3s} {c.get('status'):9s}{rr} "
                  f"F1={cs.get('F1')} NV={cs.get('NonVacuous')} NC={cs.get('NonCircular')} nc={c.get('nc_failed_clause')} "
-                 f"r1={rv(c, 'r1')} r2={rv(c, 'r2')} r3={rv(c, 'r3')} ce={short(c.get('counterexample'))}")
+                 f"r1={rv(c, 'r1')} r1'={rv(c, 'r1_model_side')} r2={rv(c, 'r2')} r3={rv(c, 'r3')} ce={short(c.get('counterexample'))}")
     L.append("== (b) at-state calls (rebased form): F1 and witness")
     for a in R["b"]["at_state"]:
         cs = a.get("conjunct_status") or {}
@@ -311,12 +394,19 @@ def write_report(R: dict, checks: list[dict], outdir: str) -> None:
     for conf in EXPECTED["b"]["configurations"]:
         run, bound = conf.split("/")
         cs_ = [c for c in R["b"]["cells"] if c["run"] == run and c["bound"] == bound]
-        counts = {r: sum(1 for c in cs_ if (c.get(r) or {}).get("value") is True) for r in ("r1", "r2", "r3")}
+        counts = {r: sum(1 for c in cs_ if (c.get(r) or {}).get("value") is True) for r in ("r1", "r1_model_side", "r2", "r3")}
         marks = {"r1": "" if counts["r1"] <= 7 else "  DIFFERS", "r2": "" if counts["r2"] == 4 else "  DIFFERS",
                  "r3": "" if counts["r3"] == 32 else "  DIFFERS"}
         L.append(f"  {conf}: r1 {counts['r1']} (evidence: {ev['r1']}){marks['r1']}")
+        L.append(f"  {' ' * len(conf)}  r1' (model side) {counts['r1_model_side']} (evidence: {ev['r1']})"
+                 f"{'' if counts['r1_model_side'] <= 7 else '  DIFFERS'}")
         L.append(f"  {' ' * len(conf)}  r2 {counts['r2']} (evidence: {ev['r2']}){marks['r2']}")
         L.append(f"  {' ' * len(conf)}  r3 {counts['r3']} (evidence: {ev['r3']}){marks['r3']}")
+    L.append("")
+    tos = timed_out(R)
+    L.append(f"== timeouts: {len(tos)} (each re-run once; compared through its re-run)")
+    for g, k, c in tos:
+        L.append(f"  {g} {k}: re-run gave {(c.get('rerun') or {}).get('status')}")
     L.append("")
     fails = [c for c in checks if not c["ok"]]
     L.append(f"== comparison with expected_m1.json: {len(checks) - len(fails)} of {len(checks)} as expected")

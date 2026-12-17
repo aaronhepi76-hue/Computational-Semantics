@@ -82,4 +82,18 @@ def with_rerun(call):
     return r
 
 
-F = Fraction
+
+
+
+def effective(cell: dict) -> dict:
+    """Decision 16 after the review: a timed-out cell is read through its re-run (the cell's record, with the
+    re-run's verdict fields). A cell that did not time out is itself."""
+    if cell.get("status") == "timeout" and isinstance(cell.get("rerun"), dict):
+        rr = cell["rerun"]
+        out = dict(cell)
+        for k in ("status", "conjunct_status", "nc_failed_clause", "nv_defect_kind", "unsettled_reasons",
+                  "counterexample", "error"):
+            if k in rr:
+                out[k] = rr[k]
+        return out
+    return cell

@@ -63,6 +63,16 @@ def test_subset_lists(m1) -> None:
     assert not failures(m1[1], "lists"), failures(m1[1], "lists")
 
 
+def test_timeouts_rerun_once(m1) -> None:
+    """Decision 16: every timed-out call is re-run once; a re-run that gives a verdict is compared, not failed."""
+    assert not failures(m1[1], "timeouts"), failures(m1[1], "timeouts")
+
+
+def test_pinned_from_run_of_record(m1) -> None:
+    """Decision 18 after the review: every field of every checker cell equals the run of record's (run 2)."""
+    assert not failures(m1[1], "pinned"), "\n".join(failures(m1[1], "pinned")[:40])
+
+
 def test_every_cell_carries_what_m1_puts_out(m1) -> None:
     """'Puts out': status, conjunct statuses, pair, witness (both sides for a forward failure), origin, the three
     readings; and per checker cell the mode, commit and versions, and a script-stated judgment marked so."""
@@ -71,7 +81,7 @@ def test_every_cell_carries_what_m1_puts_out(m1) -> None:
     missing = []
     for c in cells:
         name = f"{c.get('compile')} {c.get('run', c.get('mode'))} {c.get('bound', '')} {c['variant']} {c['world']}"
-        for k in ("status", "conjunct_status", "nc_failed_clause", "origin", "r1", "r2", "r3", "checker", "mode"):
+        for k in ("status", "conjunct_status", "nc_failed_clause", "origin", "r1", "r1_model_side", "r2", "r3", "checker", "mode"):
             if k not in c:
                 missing.append(f"{name}: {k}")
         if "no_receipt" not in c.get("origin", {}) or "target_writer" not in c.get("origin", {}):

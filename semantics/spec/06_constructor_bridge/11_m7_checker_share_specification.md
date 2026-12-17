@@ -2,7 +2,7 @@
 title: "Constructor bridge 11: specification of milestone M7, how much of a claim the present checker can settle"
 created: 2026-12-17
 status: draft
-method: "LLM-assisted. Written by the agent that builds M7, before any M7 code and before any checker call of M7, from M7's text in 02_milestones.md (its rules, the table of files to bring in, the first case and M7 itself), the parts of 03_evidence_from_build_sessions.md M7 cites (X010 and what the sessions found with it in section 2; sections 6a and 6b; A009), sections 3, 4.6, 6 and 9 of 01_bridge_theory.md, the third round's swap audit (.superpowers/bridge/round_3/audit_swap.md, finding 2, where the footprint rule is first stated), X010's folder read-only (README, guesses, run.py, run_v2.py to run_v4.py and their outputs), the M1, M2, M4 and M6b specifications, the M3 as-built file, src/fable_constructor/, the M1 fixture code and the kernel's exposure, F1 and non-circularity code in src/fable_harness/ (read-only). Section 0 lists what was seen before the expectations were fixed. Nothing here is approved; it changes nothing in the canonical text, the kernel, the harness tests or the other files of the proposal."
+method: "LLM-assisted. Written by the agent that builds M7, before any M7 code and before any checker call of M7, from M7's text in 02_milestones.md (its rules, the table of files to bring in, the first case and M7 itself), the parts of 03_evidence_from_build_sessions.md M7 cites (X010 and what the sessions found with it in section 2; sections 6a and 6b; A009), sections 3, 4.6, 6 and 9 of 01_bridge_theory.md, the third round's swap audit (.superpowers/bridge/round_3/audit_swap.md, finding 2, where the footprint rule is first stated), X010's folder read-only (README, guesses, run.py, run_v2.py to run_v4.py and their outputs), the M1, M2, M4 and M6b specifications, the M3 as-built file, src/fable_constructor/, the M1 fixture code and the kernel's exposure, F1 and non-circularity code in src/fable_harness/ (read-only). Section 0 lists what was seen before the expectations were fixed. Stage 2 (same day): revised after a second agent's reading (.superpowers/bridge/m7_build/audit.md, with its runs) and the coordinator's rulings (stage_2.md); the reading's findings are answered in section 12 and the build is described in section 13. Nothing here is approved; it changes nothing in the canonical text, the kernel, the harness tests or the other files of the proposal."
 sources:
   - semantics/spec/06_constructor_bridge/02_milestones.md
   - semantics/spec/06_constructor_bridge/01_bridge_theory.md
@@ -27,8 +27,9 @@ one-generation checks of build session 8 (X010: three accounts of X009's two-loc
 worlds), writes each again with what the checker needs stated in each relation (anchor lists, port sorts, bounds),
 states the transports in a file before any run, by this specification's writer and by a rule over footprints that
 reads no verdict, runs every check through the constructor's record, and reports for each its verdict, the pair it
-was decided at, what it turned on and M1's three world-state readings, against counts filed here first. The count
-is then read against A009's query kind for claims (theory, section 6), as M7's last sentence asks. "M7" is the
+was decided at, what it turned on and M1's three world-state readings, against counts filed here first, under the
+alternatives of section 3.7. The counts are set out for the owner's open item on A009's query kind for claims
+(theory, sections 6 and 9; section 6.8); nothing in M7 decides it. "M7" is the
 milestone's text in `02_milestones.md`; "theory" is `01_bridge_theory.md`; "evidence" is
 `03_evidence_from_build_sessions.md`; "M1 spec", "M2 spec" and "M4 spec" are files 04, 05 and 07 of this folder,
 "M3 as built" is file 06; "the swap audit" is `.superpowers/bridge/round_3/audit_swap.md`. [Marr:A]
@@ -67,6 +68,12 @@ asserted. Where M7's text and this specification differ, this specification gove
    non-circularity: `kernel/f2_a_nc_nv.py`, clauses NC-2b and NC-3) and X010's filed figures, and says so. Where
    the hand-working could not decide a value (a witness the solver picks, the F2, A and NonVacuous conjuncts, a
    timeout), section 6 says it is not predicted.
+4. **Seen before the stage 2 expectations were filed:** the second agent's reading (`audit.md`) and its runs of 40
+   cells built as this file wrote them and 6 control cells, through `check_account` at the caps of decision 7
+   (`audit_scratch/`, read-only). The stage 2 compile was checked to build, for every cell the reader ran, relations,
+   edits, anchor lists and questions identical to the reader's builder (no checker call), so those runs are runs of
+   these cells. Every stage 2 expectation about a cell the reader ran is marked in `expected_m7.json` as seen in that
+   run (`seen`). No M7 checker call of this build was made before `expected_m7.json` was committed (a3d64b9).
 
 ## 1. Where things are
 
@@ -82,12 +89,14 @@ asserted. Where M7's text and this specification differ, this specification gove
 | `tests/fable_constructor/fixtures/m7/expected_m7.json` | section 6 as data, committed before the first run that computes any of it |
 | `tests/fable_constructor/fixtures/m7/compile_m7.py` | the compile of section 3: X010's relations written again with components, sorts, bounds and joint edits; the at-state form (section 5.3); the control's specs taken from the brought-in `run_v4.py` (section 5.6) |
 | `tests/fable_constructor/fixtures/m7/m7_driver.py` | files the source, the inputs, the variants (stated and the rule's), the job sets, compiles and checks into a record; derives the readings, the settled marks and the counts; writes the report |
-| `tests/fable_constructor/fixtures/m7/report/` | the run of record: `m7_cells.json`, `m7_report.txt` and the record's head |
+| `tests/fable_constructor/fixtures/m7/report/` | the run of record: `m7_cells.json` (with the record's head), `m7_report.txt`; `m7_longcap.json`, the long second cap (ruling 4) |
+| `tests/fable_constructor/fixtures/m7/pinned_from_run_of_record.json` | what the solver chose in the run of record (subsets, readings), marked so, committed after it |
 | `tests/fable_constructor/test_m7.py` | the test |
 
 The compile, the driver and the case's inputs are fixture code, as M3 B1 keeps the package free of any case; the
 footprint rule is in the package because it is the one new operator M7 names ("New: the footprint rule as an
-operator") and it reads only organizations. No change to an earlier milestone's package code is planned: the
+operator") and it reads only organizations. No change to an earlier milestone's package code was made: the subset
+a refutation was read at is kept in M7's own check event (section 5.1, B6), not by changing `cells.read_verdict`; the
 record already has the input roles M7 files (`variant`, `target`, `assignment`, `port_naming`, `bound_setting`,
 `run`, `resource_caps`, `query`, `contract_provenance`, `base_world`, `job_family`) and the job-set forms it needs
 (`compile_down`, `at_state`). One line of `tests/fable_constructor/test_manifest.py` changes, in its own commit:
@@ -127,7 +136,8 @@ read out as `pA0 = x0_0 + x0_1` (`P0`) and `pA1 = x1_0 + x1_1` (`P1`). Its accou
 (mapped to `PM`, which `run_v3.py` added to the target), in the ten worlds, each with the solver cap 20000 ms that
 X010's filed runs used (`output_v4_k1_cap20000.json` for Gm, `output_v3_k1_cap20000.json` for Gl and Gh). *Why:*
 the README's "of the 30 one-generation grain-claim checks, none was settled for the claim's own reason" rests on
-that table, whose rows name v4 for Gm and v3 for Gl and Gh; `run_v4.py`'s `build_spec` is `run_v3.py`'s for Gl and
+that table, whose rows name v4 for Gm, v3 for Gl and "v2, v3" for Gh (v3 with cap 20000 is this file's choice
+among Gh's two, C8); `run_v4.py`'s `build_spec` is `run_v3.py`'s for Gl and
 Gh (the two files differ only in Gm's `M`, the loop and the output name), so the brought-in `run_v4.py` builds all
 thirty as filed. The filed verdicts:
 
@@ -164,9 +174,12 @@ with anchor lists a coarse part can answer for several (evidence section 2, "Not
 M7 tests, so the target is written without a part at any account's grain. [Marr:A]
 
 The **state** of a pair is its parameter values: at `e_<tag>`, W's state; at `id`, W's start and B survivals with
-the base's r and A survivals. Since no world has r = 1/4, **the identity pair is no world's state in any of the
-ten targets** (worked out from section 2's table; in E0 and N it is W with r = 1/4, in L and H it is W's start
-with r = 1/4 and A neutral).
+the base's r and A survivals. Since none of the ten worlds has r = 1/4, **the identity pair is the state of none of
+the ten worlds in any of the ten targets** (worked out from section 2's table; in N it is W with r = 1/4, in L and H
+it is W's start with r = 1/4 and A neutral). In E0's target it is exactly X010's base, which X010 calls a base
+world but never checks a claim at (C1): M7 reads "a world" as one of the ten of the job family, so (r2) at `id` is
+`null` there with that reason; under M1's convention (asked at the base) it would be false for every account, since
+the base's start has no linkage disequilibrium, and no count moves.
 
 | Tag | Knobs (components, base value → W's value) | Edit |
 |---|---|---|
@@ -209,7 +222,14 @@ component the rewritten target does not have); each account has a port and a kno
 | | `Gh_G0_h` | `Gh_x0_0` to `Gh_x0_3`, `Gh_x1_h`, `Gh_sA1`, `Gh_sA2` where knobbed (no r: written 0) | `Gh_x1_h` |
 | each | `K<Acc>_<n>`, n in K | `<Acc>_<n>` | `<Acc>_<n>` |
 
-*Why:* M7 rewrites "X010's checks", not X010's accounts; v4's form of Gm existed only to match `PM`.
+*Why:* M7 rewrites "X010's checks", not X010's accounts; v4's form of Gm existed only to match `PM`. X010's form,
+with `PM` and v4's Gm, is run beside it as an alternative (section 3.7).
+
+**The update component of each account (B11).** Gm: `Gm_M`; Gl: `Gl_L0`; Gh: `Gh_G0_0` to `Gh_G0_3` (the components
+that write the next state; `inputs_m7.json`, `update_components`). M2 decision 14's textual rule is applied to each
+update component against each of its anchors: `no_receipt` (textual) is true iff one of them is the update
+component's text without the prefix. It is true for v4's Gm against `PM` (variant Gm4-X of section 3.7) and false for
+every other variant here; decision 14's `run_state` mark makes `no_receipt` true for every Gm cell in any case.
 
 ### 3.3 Sorts and bounds
 
@@ -237,8 +257,9 @@ simplex, a condition over four ports that no sort gives (theory, section 6, "upp
 several ports, which sorts do not give"), stated here in the relation, which is where M7 puts bounds. r is bounded
 by 1/2, the range of a recombination fraction in the world lines (M4 spec, section 2.1); survivals by 1 as M1
 bounds them, which every A survival on file meets (B's survivals above 1 are constants, not ports, so no bound
-reaches them). `box` is M1's form carried to two loci; `state` adds what makes a witness a population state. Both
-are run, and a difference between them is reported.
+reaches them). `box` is M1's form carried to two loci, not its effect: under `box` the witnesses are still empty
+populations (`x0_* = 0`), a point no world reaches, as the reader's runs show (B4, C3); only `state` gives
+population states. Both are run on the main form, and a difference between them is reported.
 
 ### 3.4 The question, the mode, the call
 
@@ -263,7 +284,11 @@ recorded call), with M3's re-run of a timed-out call. Order of filing, all befor
 
 1. `source` events: the brought-in `run.py` and `run_v4.py` (writer X010, build session 8, `as: model`).
 2. `input` events: `base_world` and `job_family` (X010's base and ten worlds as values, writer X010; the value
-   names no statement, since X010's worlds are not statements of a language); `bound_setting` (two), `run`
+   names no statement, since X010's worlds are not statements of a language). B10: the record's validator reads
+   a dict value's keys `base`, `worlds[].statement`, `statement` and `left_out` as statement digests, so the values
+   use none of them: `base_world` is `{"x010_base": <world>, "from": "run.py worlds()"}` and `job_family`
+   `{"from": "run.py worlds()", "world_list": [<world>, ...]}`, a world being `{"tag", "x010_id", "start", "wA",
+   "wB", "r"}` with exact fractions as strings; `bound_setting` (two), `run`
    (mode `strengthened_v1`, no assignment declared to the checker), `resource_caps`, `query`, `contract_provenance`,
    `port_naming` (model port `<Acc>_<n>` to target port `<n>`), `assignment` (the writer assignments of sections
    3.1 and 3.2, read by the footprint rule only; never passed to the checker), each with its writer.
@@ -318,6 +343,36 @@ The expected cell is in section 6.1. Route: decision 8; mode `strengthened_v1`; 
 | 29 | N | Gl | F1 at `id` | `e_N` | Gl-B / Gl-A / Gl-B | holds / holds |
 | 30 | N | Gh | F1 at `id` | `e_N` | Gh-N / Gh-R / Gh-R | holds / fails |
 
+### 3.7 The alternatives (rulings 2 and 3)
+
+The milestones' rule for a reading that changes a cell is that the cells are reported under each reading. The
+reading found that three choices of this file carry the count (B2, B3), so the thirty checks are run under each:
+
+| Alternative | Form | Base | Contract | Bounds | Targets |
+|---|---|---|---|---|---|
+| **A0** (the main form) | sections 3.1 to 3.6 | X010's (r = 1/4, A neutral, B favoured) | `[id, e_<tag>]` | `box`, `state` | the ten |
+| **A1** | as A0 | X010's | `[e_<tag>, id]` | `state` | the ten |
+| **A2** | as A0 | a world: the member of the target's family (the worlds with its start and constants: L0 to L05, H0 to H05) with r = 0, or for that member the one with r = 1/2 | `[id, e_<tag>]` | `state` | L0 to L05, H0 to H05 |
+| **A3** | X010's: the target keeps `PM`, Gm is v4's (Gm4: `M` writes `x0_1` as `pA0 − x0_0`, word for word `PM`); joint edit, sorts and bounds as A0 | X010's | `[id, e_<tag>]` | `state` | the ten |
+
+**What was cut (ruling 3):** `box` is run on A0 only; the alternatives are not combined with each other. E0 and N
+have no other world with their start and constants, so A2 has no target for them (reported, not compiled). In A2
+only r differs between a target's base and its world (the H family shares its A survivals), so each target's edit
+is r alone. *Why A2's base:* it is the nearest form to X010's in which `id` is a world's state, so that (r2) can be
+true at `id`; X010's own `base0` option (r = 0 for every target) makes `id` a world only in the L targets. *Why A3:*
+`PM` and v4's Gm are what X010 filed; A3 puts the anchors, sorts and bounds on them.
+
+In A3 the stated maps are **X010's own one-to-one glossary**, written as anchor lists without change of pairing
+(`transports_m7.json`, `x010_form`, writer X010, `as: model`): Gm4 `Gm_M → [PM]`, Gl `Gl_I → [P0]`, `Gl_L0 → [PM]`, Gh
+every component to its namesake. The rule's maps in A3: Gm4 under a `Gm_M → [P1, G0_0, G0_1]` (Gm4-A, refused for
+exposure: `Gm_pA0`'s image is in none of their footprints), under b `[P1, G0_0, G0_1, P0]` (Gm4-B); Gl and Gh as in
+A0 (`PM` writes no port, so the rule never reaches it). Variant names: A0 to A2 use Gm-A, Gl-B, Gl-A, Gh-N, Gh-R
+(section 4.3); A3 uses Gm4-X, Gm4-A, Gm4-B, Gl-X, Gl-A, Gl-B, Gh-N, Gh-R. Labels: in A3, *stated* is (Gm4-X, Gl-X,
+Gh-N), *rule a* (Gm4-A, Gl-A, Gh-R), *rule b* (Gm4-B, Gl-B, Gh-R).
+
+Cells: A0 100, A1 50, A2 40, A3 80; at-state 100 (A0's variants, both bounds), and A3's where its own variants
+need them (section 5.3); control 30; the long second cap 20 (section 7). [Marr:A]
+
 ## 4. The transports
 
 ### 4.1 The file stated before any run
@@ -344,7 +399,9 @@ The stated maps and the reasons the writer gives for them, written before any ch
   `KGh_<n> → [K<n>]`. Gh is the target's form with r written 0; each part has a namesake, as G's in M1.
 
 The writer knew the footprint rule (section 4.2) when stating these, and the stated maps of Gm and Gl are the
-rule's under reading b. That agreement is **not independent** and is reported as such.
+rule's under reading b. That agreement is **not independent** and is reported as such. So "stated" and "by the rule"
+differ only in Gh (Gh-N against Gh-R) in A0 to A2, and the comparison M7 asks for has content there alone (C7); A3's
+stated maps are X010's glossary, written before the rule existed, and differ from the rule's for every account.
 
 ### 4.2 The footprint rule as an operator
 
@@ -373,10 +430,14 @@ model_writes, port_map, reading)`:
   "as": "operator"}` and whose `reads` are the source, the `assignment` and `port_naming` inputs: no `check` or
   `runner_cell` event.
 
-*Why:* M7: "New: the footprint rule as an operator". Reading a is the sentence. The sentence does not say what to
+*Why:* M7: "New: the footprint rule as an operator". Reading a is the sentence, with one reading of its own: a
+component's counterpart is taken to be the holder of the image of a port it writes; in the swap audit's trial on M1
+the counterpart was the namesake, and by name `Gm_M`, `Gl_I` and `Gl_L0` have none (C7). The sentence does not say what to
 do when a model component reads a port that neither its counterpart nor the counterpart's holders expose, which
 the checker refuses ("outside exposed anchor footprint", `algebra_checks.py`; X010 met it); reading b adds the
-holder of that port and nothing more. Neither reading adds holders transitively: a holder of a port the model
+holder of that port and nothing more. Reading b was written knowing the refusal reading a meets: it reads no
+verdict when it runs, but it is fitted to the checker, which bears on the independence section 10 already
+disclaims (C7). Neither reading adds holders transitively: a holder of a port the model
 *has* would pin on the target side a port the model leaves free on that component, which evidence 6a shows refutes
 at the identity pair (the knife edge). Where the two readings give different maps, both are run (milestones'
 rule on readings). **The rule is run as a machine adding variants (theory 9, item 10), (the specification's
@@ -422,10 +483,15 @@ makes another candidate (theory 9, item 5); M7 computes no Pres, so whether thes
 
 **Decision 12.** As M1 and M3 record a checker cell (M1 spec, decisions 3, 8, 16; M2 spec, section 3.3;
 `cells.read_verdict`): the status; the six conjunct statuses and `nc_failed_clause` from the details; the
-envelope's counterexample (its kind; for an `F1Counterexample` its pair `edit_id`, direction, subset `subset_U`, the
-model side and, forward, the target side); the details' sha256; the call with its caps; the checker (commit of the
-last change to `src/fable_harness`, whether that path is clean, the versions); the context; a timed-out call's
-re-run. Beside it the driver derives, never stores in the check event: the variant and its labels, the world, the
+envelope's counterexample (its kind; for an `F1Counterexample` its pair `edit_id`, direction, the model side and,
+forward, the target side; for other kinds the raw counterexample); the details' sha256; the call with its caps; the
+checker (commit of the last change to `src/fable_harness`, whether that path is clean, the versions); the context;
+a timed-out call's re-run. **The subset (B6):** `read_verdict` drops `subset_U`, so M7's own check filer
+(`m7_driver.file_check_m7`) runs the stored spec as `cells._run_spec` does, keeps `read_verdict`'s result unchanged
+(so M3's replay compares it as it compares any check), and files the subset beside it in the check event's payload
+under `m7_subset` (for the first call and the re-run). `cells.py` is not changed. **Re-runs (M6b's convention):** a
+cell is read through its re-run; a cell whose first call timed out and whose re-run settled is listed under
+"read through a re-run" in the report; a cell that times out twice is a timeout. Beside it the driver derives, never stores in the check event: the variant and its labels, the world, the
 bound setting, the readings (5.3), the runner verdicts (5.4), what the cell turned on (5.2), whether it is settled
 under each reading (5.5) and `no_receipt` (5.5). A test run that finds another commit than
 `bbe94755cc4004906eac6f16e4153897c5a04082`, a dirty `src/fable_harness`, or other versions than Python 3.12.3,
@@ -440,7 +506,7 @@ that applies:
 | Label | When |
 |---|---|
 | `timeout`, `error` | the effective result (through the re-run) is a timeout or an error |
-| `exposure` | `ExposureComplete` is false (the counterexample is an `ExposureDefect`) |
+| `exposure` | the counterexample is an `ExposureDefect` (B7, W1: an exposure refusal returns flat details with no `conjunct_status`, so no conjunct is read; the report says Gl-A's other conjuncts are not computed) |
 | `claim_at_world_state` | `F1` is false and (r2) is true: the refutation was decided at a pair that is a world's state and the claim fails there |
 | `claim_off_world_state` | `F1` is false and (r2) is not true: decided at a pair that is no world's state, or where no witness exists at the pair's world |
 | `contrast_does_not_move_query` | `F1` is true and `NonCircular` is false with clause NC-2b or NC-3 |
@@ -449,7 +515,16 @@ that applies:
 | `claim_certified` | certified, with `no_receipt` false |
 
 The report also gives, per cell, every conjunct, so a reader can see what each label hides (for instance a cell
-refuted at `F1` whose `NonCircular` is false too).
+refuted at `F1` whose `NonCircular` is false too). An exposure refusal is reported with both of its fields: the
+`ExposureDefect`'s `target_port` holds the *model* port (`Gl_pA0`) and `offending_source_ports` the target port
+(`pA0`) (W2).
+
+**Whether the pair carries anything (ruling 2).** For each `F1` refutation the cell records `pair_dependent`: whether
+some component of the subset U, or of U's anchors, is replaced by the world's edit (on the model side by τ's edit,
+on the target side by `e_<tag>`). Where it is not, U's two sides are the same at every pair, the refutation would be
+found at whichever pair the portfolio tries first, and the report gives the pair as **an effect of the order**, not
+as where the claim failed. Worked out: Gl-B, Gl-X and Gh-N are pair-independent everywhere; Gh-R is pair-dependent
+(its `Kr`). A1 shows the order's effect on the cells.
 
 ### 5.3 M1's three world-state readings on this fixture
 
@@ -464,19 +539,30 @@ M1 spec decisions 10 to 13 apply, with what changes for two loci:
   both carry a port (a disagreement reported). (r1) is true iff some candidate W′ agrees with the point on every
   state variable the point carries; a state variable it does not carry is free (nothing here is imputed: every state
   variable is an input of the step, not a value the step computes, unlike M1's `t`). **(r1′)** the same with the
-  model side alone (M1 spec, decision 11, after the review).
+  model side alone (M1 spec, decision 11, after the review). **Vacuity (B5, ruling 6):** a point that carries no
+  state variable agrees with every candidate; its reading is reported as `vacuous`, not true, and counted apart. Gl's
+  model side carries only `Gl_pA0`, `Gl_pA1` outside the H worlds, and `pA0` is not a state variable, so (r1′) of
+  every Gl refutation in E0, L0 to L05 and N is vacuous.
 - **The at-state form** (decision 12, rebased): for variant V, world W and bound setting B, W's target with every
   knob component at W's value and no edit but `id`, the model likewise, contract `["id"]`, question `q_at_state`, no
   exclusions; and in every relation of both sides that is not a parameter component, after the bounds, a pin
   `<port> == <W's value>` for each state variable it mentions and for `pA0` where it is read (`Gl_L0`), in the order
   `x0_0` to `x0_3`, `pA0`, `r`, `sA1`, `sA2`. A witness exists at W's state iff that call's `F1` is false with direction
   forward or backward; an exposure or empty-anchor failure there is "no witness: exposure" (decision 13).
-- **(r2)** asks it at the world of the reported pair: `e_<tag>` is W; `id` is no world (3.1), so (r2) is reported
-  `null`, "no world at the pair", and counts as not true.
-- **(r3)** asks it at the worlds of the contract's pairs that are worlds: W alone; true iff a witness exists at W.
+- **(r2)** asks it at the world of the reported pair: `e_<tag>` is W; `id` is, with X010's base (A0, A1, A3), the
+  state of none of the ten worlds (3.1), so (r2) is reported `null`, "X010's base (not one of the ten worlds)", and
+  counts as not true; in A2 `id` is the base world's state, and (r2) is asked there.
+- **(r3)** asks it at the cell's world W: true iff a witness exists at W.
+- **A timeout at a state (B8, ruling 6)** leaves the reading `not decided`: it counts as not true and is listed.
+- **Which at-state cell:** a variant's at-state cell is built with A0's form (100 calls, both bounds, whether or not
+  a main cell needs it); A3's variants that A0 has too (Gl-A, Gl-B, Gh-N, Gh-R) read A0's, since `PM` is in none of
+  their anchor lists and so in neither side of any subset; A3's own (Gl-X, Gm4-*) get an at-state cell of A3's form
+  at each world where one of their cells needs it.
+- **Solver-dependent readings (ruling 6):** (r1) and (r1′), where not vacuous, depend on the witness the solver
+  returns; they are not predicted and are pinned after the run of record (`pinned_from_run_of_record.json`).
 
-The at-state calls are run for all five variants, ten worlds and both bound settings (100 calls), whether or not a
-main cell needs them, so that the readings of every variant can be shown beside each other.
+The at-state calls of A0's form are run for all five variants, ten worlds and both bound settings (100 calls),
+whether or not a main cell needs them, so that the readings of every variant can be shown beside each other.
 
 ### 5.4 The runner's verdicts
 
@@ -519,11 +605,13 @@ runner reading R iff its status agrees with R (certified where R holds, refuted 
 | **S1** | as S0 | `F1` false and (r1) true |
 | **S1′** | as S0 | `F1` false and (r1′) true |
 | **S2** | as S0 | `F1` false and (r2) true |
+| **S2W** | as S0 | `F1` false, (r2) true and the pair's world is W itself (differs from S2 only in A2, where `id` is the base world) |
 | **S3** | as S0 | `F1` false and (r3) true |
 
-A timed-out or erring cell is settled under none. **S2 is the reading the count of section 6.5 is read under**: a
-refutation settles the claim of world W if it was decided at a state W has and a witness exists there; S3 asks only
-that a witness exist at W; S0 asks only that the verdict agree. *Why:* X010's README took "the claim's own reason" to
+A timed-out or erring cell is settled under none. A cell settled under S1 or S1′ only because its reading is
+vacuous is counted apart ("by vacuity only"), not as settled. S2 asks that the refutation was decided at a world's
+state where a witness exists; S2W that this world is W; S3 only that a witness exist at W; S0 only that the verdict
+agree. No reading is privileged: section 6.5 sets out the counts under each (ruling 1). *Why:* X010's README took "the claim's own reason" to
 exclude refutations "by a point it can never reach" and an identity's certificate; M1's readings are the text's
 ways of asking where a refutation lands (theory 4.6), and M7 asks for them.
 
@@ -533,8 +621,9 @@ ways of asking where a refutation lands (theory 4.6), and M7 asks for them.
 account, 1)` from the brought-in `run_v4.py`, unchanged (target with `PM`, glossary transports, real sorts, X010's
 separate knob edits and `auto_exclude_other_edits`), through the record as decision 8 (compiler: the brought-in file;
 job sets of form `compile_down`), with X010's caps. Their verdicts are compared with the figures on file (section 2).
-For the control, S0, S1, S1′ and S2 are computed ((r2) at `id` is "no world at the pair"; at X010's `edit_r` the
-pair is W's state in E0, L0 to L05 and N); (r3) is not asked, since no at-state form of X010's encoding is built.
+As built, the control's cells record status, outcome, clause, pair, direction, subset and witnesses, and the
+runner's verdicts beside them; no world-state reading is computed for them (no at-state form of X010's encoding is
+built, and every refutation on file is at `id`, X010's base), so the settled readings are given for A0 to A3 only.
 *Why:* it shows whether the figure on file reproduces on the present checker (X010 ran on the build sessions' copy
 of the harness), and it puts the rewrite's counts beside the same measure on X010's own encoding.
 
@@ -546,175 +635,198 @@ transports labelled stated were written by an LLM agent holding the gene-level a
 conjecture and unadmitted"; then one line per main cell (label(s), account, world, bound, status, conjuncts,
 `nc_failed_clause`, counterexample kind, pair, subset, witness, turned-on, (r1), (r1′), (r2), (r3), both runner
 verdicts, settled under S0 to S3 for each runner reading); then, per account, the rule's variants beside the stated
-one, world by world; then the counts of section 6.2 beside their expected values, each difference marked; the
-control beside X010's figures; the timeouts; and what section 6.5's rule gives. To a directory given by
+one, world by world (in `m7_cells.json`, `variants`); then the at-state cells, the control, and the counts per
+alternative, label and bound (section 6.7). The report's first lines after the two above give the first result on
+two-locus worlds (ruling 4): Gm-A's cells in A0, the caps tried and the control's Gm beside them; then the cells
+read through a re-run. To a directory given by
 `M7_REPORT_DIR`, else pytest's temporary directory; the run of record is kept in `fixtures/m7/report/` with the
 record's head (seq and digest).
 
-## 6. Expected results ("Done when"), filed before any M7 code runs
+## 6. Expected results ("Done when"), filed before any M7 checker call
 
-Every value is the same under `box` and `state` unless a row says otherwise. "Worked out" means by hand from the
-relations and the kernel's code (section 0, item 3); "runner" means computed with X010's exact runner (item 2);
-"on file" means X010's outputs. A value this file could not work out is marked **not predicted**: it is reported,
-not asserted, and after the run of record it is pinned in `fixtures/m7/pinned_from_run_of_record.json`, marked as
-taken from that run, to guard against change (as M1's `pinned_from_run_2.json`).
+Stage 2 replaces stage 1's section 6, whose Gm values, Gl-B's N under `box`, Gh's timeouts and counts the reader's
+runs showed wrong (B1, B4, B8; section 12). The expectations are data in `fixtures/m7/expected_m7.json`, committed
+(a3d64b9) before the code of stage 2 and before any M7 checker call: per-cell rules (alternative, variant, bound,
+worlds), each with the outcomes allowed, the non-circularity status where predicted, `pair_dependent` where
+predicted, (r1′) where it is vacuous, `seen` (the cells the reader ran, so filed after that run was seen) and its
+source. Outcomes: `F1@id`, `F1@e` (refuted by `F1` at that pair), `NC` (refuted by `NonCircular` with `F1` true),
+`certified`, `exposure`, `timeout` (after one re-run), `other`, `error`. Where this file does not predict between
+outcomes (a timeout, ruling 6), the rule allows several and the report pins what came. "Worked out" means by hand
+from the relations and the kernel's code; "runner" with X010's exact runner; "on file" X010's outputs. An expectation
+a run shows wrong is changed in a later commit whose message names the run.
 
-### 6.1 Per cell
+### 6.1 A0, per cell
 
-| Variant | Worlds | Status | `F1` | `NonCircular` | Counterexample | Pair | Source |
-|---|---|---|---|---|---|---|---|
-| Gm-A | E0, L0 to L05, N | refuted | true | false, NC-2b | `NonCircularityDefect` | none | worked out; X010's v4 on file |
-| Gm-A | H0 to H05 | certified | true | true | none | none | worked out; X010's v4 on file |
-| Gl-B | E0, L0 to L05, H0 to H05 | refuted | false | E0, L: false (NC-2b); H: true | `F1Counterexample` | `id` | worked out |
-| Gl-B | N | refuted | true | false, NC-2b | `NonCircularityDefect` | none | worked out |
-| Gl-A | all ten | refuted | not predicted | not predicted | `ExposureDefect` (`Gl_L0`, port `Gl_pA0`) | none | worked out |
-| Gh-N | all ten | refuted | false | E0, L, N: false (NC-2b); H: true | `F1Counterexample` | `id` | worked out |
-| Gh-R | all ten | refuted | false | as Gh-N | `F1Counterexample` | `id` | worked out |
+| Variant | Bound | Worlds | Expected | `NonCircular` | Seen in the reader's run | Source |
+|---|---|---|---|---|---|---|
+| Gm-A | both | all ten | timeout | (not reported) | E0 both, L0 box, N state, H0 both (first call, 20 s) | B1, filed as timeout (ruling 4) |
+| Gl-B | `box` | all ten | `F1@id` | E0, L, N: NC-2b; H: true | E0, L0, N, H0 | worked out; B4 (N corrected) |
+| Gl-B | `state` | E0, L, H | `F1@id` | E0, L: NC-2b; H: true | E0, L0 | worked out |
+| Gl-B | `state` | N | `NC` | NC-2b | N | worked out |
+| Gl-A | both | all ten | `exposure` (`Gl_L0`, model port `Gl_pA0`, target port `pA0`) | not computed | E0 box | worked out |
+| Gh-N, Gh-R | `box` | all ten | `F1@id` | E0, L, N: NC-2b; H: true | E0, H0 | worked out |
+| Gh-N, Gh-R | `state` | E0, L, N | `F1@id` | NC-2b | L001 | worked out |
+| Gh-N | `state` | H0 | timeout | | H0 (`nc_semantic_recheck`, 32 s) | B8 |
+| Gh-N | `state` | H001, H01, H05 | `F1@id` or timeout | true | | not predicted (B8) |
+| Gh-R | `state` | H0 to H05 | `F1@id` or timeout | true | | not predicted (B8) |
 
-How these were worked out:
+How these were worked out (the stage 1 reasoning, kept where the runs bore it out):
 
-- **`F1` for Gm:** on `Gm_M` alone, the target side is `G0_0`, `G0_1`, `P1` with the state free; the haplotypes
-  carrying A receive, from each pair, `(1 − r)/2` of each parent's haplotype and `r/2` of each recombinant, so their
-  summed share is A's copies over 2 whatever r: the target's `pA1` is `Gm_M`'s, polynomial for polynomial, when the
-  mean survival is not 0, and both sides leave `pA1` free in [0, 1] when it is (bounds of 3.3). Every other
-  component of Gm is its namesake's copy. So `F1` holds at both pairs.
-- **`NonCircular`:** in E0, L0 to L05 and N the edit sets r alone, which no account's next share of A reads in one
-  generation (Gm, Gl read no r; Gh writes it 0): NC-2b ("non-queried ports … remain constant across all contract
-  pairs"), as X010 found for Gm. In H0 to H05 the edit sets the A survivals, which every account reads and which
-  move `pA1`.
-- **`F1` for Gl-B and Gh at `id`:** neither map pins the start on the target side for the update component, so on
-  that component alone the state is free in [0, 1] (`box`) or on the simplex (`state`). At `id` B is favoured and A
-  neutral; a start with linkage disequilibrium makes A's share move with B's, which Gl's update (A neutral: no change)
-  does not give, and which Gh's (r = 0) gives differently from the target's (r = 1/4) on the haplotype shares. So
-  both are refuted at `id`, the first pair, in every world, E0 and N included for Gh, and every world but N for Gl
-  (N's target writes B neutral, so A's marginal update is the one-locus update Gl states, whatever the state).
-- **Gl-A:** `Gl_L0` reads `Gl_pA0`, whose image `pA0` is in the footprint of none of `P1`, `G0_0`, `G0_1`; the exposure
-  check refuses it before `F1` is computed (X010's "outside exposed anchor footprint").
-- **Not predicted:** the subset, the witness values, the `F2`, `A`, `NonVacuous` and `ExposureComplete` conjuncts
-  (beyond: all true where certified; `ExposureComplete` false for Gl-A), and Gl-A's `F1` and `NonCircular`. The
-  certified Gm cells rest on `F2`, `A` and `NonVacuous` being true, which X010's v4 certificates in the same worlds
-  (with a glossary and `PM`) make likely and do not show.
+- **`F1` for Gm-A** holds as an identity by the hand-working of stage 1 (the haplotypes carrying A receive A's
+  copies over 2 whatever r), but the checker does not show it within the caps: every Gm-A cell the reader ran timed
+  out in F1 (stages 1 and 3, subsets `[Gm_M]`, `[Gm_I_h, Gm_M]`), at 20 s, at 150 s and with no bounds, while X010's
+  v4 Gm, word for word `PM`, settles in under a second. That is M7's first result on two-locus worlds (ruling 4) and
+  is reported first (5.7).
+- **`NonCircular`:** where the edit sets r alone (E0, L0 to L05, N) it moves no next share of A in one generation, so a
+  cell whose `F1` holds is refuted by NC-2b; in H0 to H05 the edit sets the A survivals too, which move `pA1`.
+- **`F1` for Gl-B and Gh at `id`:** neither map pins the start on the target side for the update component, so the
+  state is free in [0, 1] (`box`) or on the simplex (`state`); a start with linkage disequilibrium makes A's share
+  move with B's, which Gl's update does not give and Gh's (r = 0) gives differently on the haplotype shares. Under
+  `box` the free state includes the empty population, where the target's `pA1` is free and Gl's is pinned, so Gl-B
+  is refuted in N too (B4); only under `state` does N's neutrality make Gl's update the true marginal.
+- **Gl-A:** `Gl_L0` reads `Gl_pA0`, whose image is in the footprint of none of `P1`, `G0_0`, `G0_1`; the exposure check
+  refuses it before any conjunct is computed (B7).
 
-**At-state witnesses** (section 5.3), runner (section 0, item 2), same for both bound settings:
+### 6.2 A1 to A3, per cell (all under `state`)
+
+| Alternative | Variant | Worlds | Expected | Source |
+|---|---|---|---|---|
+| A1 | Gm-A | all ten | timeout | by extension of B1 (not seen) |
+| A1 | Gl-B | E0, L, H; N | `F1@e` (same subset as A0); `NC` | B2; the reader's L0 (same subset and witness, at `e_L0`) |
+| A1 | Gh-N | E0, L, N; H | `F1@e`; `F1@e` or timeout | B2; the reader's L001 |
+| A1 | Gh-R | E0, L001, L01, L05, N; H001, H01, H05; L0, H0 | `F1@e`; `F1@e` or timeout; `F1@id` or timeout | `Kr` is in the anchors; at `e_L0`, `e_H0` Gh's r = 0 is the world's (the reader's H0 under `box` timed out) |
+| A2 | Gm-A | all eight | timeout | by extension of B1 |
+| A2 | Gl-B | all eight | `F1@id` | the state is free at both pairs |
+| A2 | Gh-N | L; H | `F1@id`; `F1@id` or timeout | `Kr` not anchored: r free on the target side |
+| A2 | Gh-R | L001, L01, L05, H001, H01, H05; L0; H0 | `F1@e` or timeout; `F1@id`; `F1@id` or timeout | at `id` the base's r is 0 (Gh's) except for L0's and H0's bases (r = 1/2) |
+| A3 | Gm4-X | E0, L, N; H | `NC`; certified | X010's v4 on file and the reader's control (another encoding) |
+| A3 | Gm4-A | all ten | `exposure` | reading a leaves `Gm_pA0` unexposed |
+| A3 | Gm4-B | E0, L, N; H | timeout or `NC`; timeout or certified | not predicted |
+| A3 | Gl-X | all ten | `F1@id` | `PM` leaves `x0_0`, `x0_2`, `x0_3` free and has no simplex (in N its `pA1` is `pA0` over their sum) |
+| A3 | Gl-A, Gl-B, Gh-N, Gh-R | as A0 under `state` | as A0 (Gh in H: `F1@id` or timeout) | `PM` is in none of their anchor lists |
+
+Gl-A is `exposure` in every alternative. `NonCircular` is predicted as in A0 (NC-2b wherever the edit is r alone,
+which is every A2 target).
+
+### 6.3 At-state cells (A0's form, both bounds; A3's own variants where needed)
 
 | Variant | A witness at W's state | No witness | Source |
 |---|---|---|---|
-| Gm-A | none | all ten | runner (Gm equals the truth in every world) |
-| Gl-B | L0, L001, L01, L05, H0, H001, H01, H05 | E0, N | runner, (pA) |
-| Gl-A | none: "no witness: exposure" in all ten | | worked out |
-| Gh-N, Gh-R | L001, L01, L05, H001, H01, H05, N | E0, L0, H0 | runner, (grain) |
+| Gm-A | none | all ten | runner (Gm equals the truth in every world); the reader's E0 `box` |
+| Gl-B, Gl-X | L0 to L05, H0 to H05 | E0, N | runner, (pA); the reader's L0 `box` |
+| Gl-A | none: `exposure` in all ten | | worked out; the reader's E0 `box` |
+| Gh-N, Gh-R | L001, L01, L05, H001, H01, H05, N | E0, L0, H0 (or timeout: not decided) | runner, (grain); the reader's N `box` (witness), E0 `box` (none, 16 s of 20), H0 `state` (timeout, Gh-R) |
 
-**Readings of the main cells.** (r2): `null` for every cell whose `F1` is false (all decided at `id`). (r3): the
-at-state value at W. (r1) and (r1′): **false** for every such cell, worked out as follows and filed as expected:
-every refutation is at `id`, whose r is 1/4 on the target side for Gh-R and free for Gl-B and Gh-N; a point matches
-a candidate world only if every start share it carries is that world's, which the solver has no reason to pick. A run
-in which the solver does pick a world's start changes this expectation in a later commit naming the run.
+### 6.4 Readings
 
-### 6.2 Counts
+(r2): `null` for every refutation at `id` in A0, A1 and A3 (X010's base); at `e_<tag>` the at-state value at W (so
+(r2) = (r3) in A1); in A2 at `id` the at-state value at the base world. (r1′): `vacuous` for every Gl refutation in
+E0, L0 to L05 and N (and in A2's H targets, where `Gl_L0` has no survival port). (r1), and (r1′) where not vacuous:
+not predicted, pinned after the run of record. `pair_dependent`: false for Gl-B, Gl-X and Gh-N, true for Gh-R.
+`no_receipt`: textual for Gm4-X only; `run_state` for every Gm and Gm4 cell. Runner: section 5.4.
 
-Per label, per bound setting (both settings expect the same):
+### 6.5 The control
 
-| Count | Stated | Rule a | Rule b | Source |
-|---|---|---|---|---|
-| cells | 30 | 30 | 30 | M7 |
-| certified | 4 | 4 | 4 | 6.1 |
-| refuted | 26 | 26 | 26 | 6.1 |
-| timeout (effective) | 0 | 0 | 0 | worked out (X010's two Gh timeouts were with the glossary; on file) |
-| `F1` false | 19 | 10 | 19 | 6.1 |
-| decided at `id` | 19 | 10 | 19 | 6.1 |
-| decided at `e_<tag>` | 0 | 0 | 0 | 6.1 |
-| counterexample `NonCircularityDefect` | 7 | 6 | 7 | 6.1 |
-| counterexample `ExposureDefect` | 0 | 10 | 0 | 6.1 |
-| (r1) true, (r1′) true | 0, 0 | 0, 0 | 0, 0 | 6.1 |
-| (r2) true | 0 | 0 | 0 | 3.1 (`id` is no world) |
-| (r3) true | 15 | 7 | 15 | at-state table |
-| turned on: `claim_off_world_state` | 19 | 10 | 19 | 5.2 |
-| turned on: `contrast_does_not_move_query` | 7 | 6 | 7 | 5.2 |
-| turned on: `exposure` | 0 | 10 | 0 | 5.2 |
-| turned on: `no_receipt` | 4 | 4 | 4 | decision 14 |
-| turned on: `claim_at_world_state`, `claim_certified`, `other_conjunct` | 0 | 0 | 0 | 5.2 |
-| settled, S0, (pA) / (grain) | 8 / 15 | 0 / 7 | 8 / 15 | 5.4, 5.5 |
-| settled, S1, S1′ | 0 | 0 | 0 | 6.1 |
-| settled, S2 | 0 | 0 | 0 | (r2) |
-| settled, S3, (pA) / (grain) | 8 / 15 | 0 / 7 | 8 / 15 | at-state table |
+| Account | Worlds | Expected | Source |
+|---|---|---|---|
+| Gm (v4) | E0, L, N; H | `NC` (NC-2b); certified | on file; the reader's E0, H0 |
+| Gl (v3) | all ten | `F1@id`, forward, subset `[Gl_L0]` | on file; the reader's E0 |
+| Gh (v3) | E0, L, H001, H05, N | `F1@id`, forward, subset `[Gh_G0_3]` | on file; the reader's E0 |
+| Gh | H0 | timeout | on file; the reader's H0 (38 s) |
+| Gh | H01 | timeout or `F1@id` | on file timeout (20.6 s); the reader's run resolved it (6.3 of stage 1 allowed "timeout resolved") |
 
-The S0 and S3 counts: Gl-B's eight refutations in L0 to L05 and H0 to H05, where Gl fails; under (grain) also
-Gh's seven in L001, L01, L05, H001, H01, H05 and N, where Gh's haplotype claim fails. Gl-B's refutation in E0 and
-Gh's in E0, L0 and H0 disagree with the runner (the claim holds there; the refutation was decided at `id`, at a
-state the world does not have). Gm's six NC-2b refutations and Gl-B's in N disagree with the runner; Gm's four
-certificates are no receipt.
+Witness values are reported, not asserted (X010 ran on another copy of the harness).
 
-### 6.3 The control
+### 6.6 The operator
 
-| Count | Expected | Source |
-|---|---|---|
-| certified | 4 (Gm, H0 to H05) | on file |
-| refuted by NC-2b | 6 (Gm, E0, L0 to L05, N) | on file |
-| refuted by `F1`, forward, at `id` | 18 (Gl, all ten, subset `[Gl_L0]`; Gh, E0, L0 to L05, H001, H05, N, subset `[Gh_G0_3]`) | on file |
-| timeout as filed | 2 (Gh, H0 and H01) | on file |
-| settled, S0, (pA) / (grain) | 8 / 14 | on file and 5.4 (Gl in L and H; under (grain) also Gh in L001, L01, L05, H001, H05, N) |
-| settled, S1, S1′, S2 | 0 | on file (every witness has a negative value; every refutation is at `id`) |
+On M1 (b)'s G and O, both readings give G's namesakes and `O_Gen → [Gen, Kt]` (evidence 6a); on every target of
+every alternative and at every at-state target, the maps of 4.3 and 3.7 under the labels of `expected_m7.json`
+(`labels`); its parameters are the six of decision 10; two calls give equal output; every variant input it files
+reads no `check` or `runner_cell` event and precedes every job set and check.
 
-Statuses, counterexample kinds, pairs, directions and subsets are asserted against the figures on file; the
-witness values are compared and a difference is reported, not asserted, since X010 ran on another copy of the
-harness. A filed timeout that resolves on the re-run or on this machine is reported as "timeout resolved" (M2 spec,
-S2), not as a match and not as a failure.
+### 6.7 Counts, and what fixed them before the run
 
-### 6.4 The operator
+The counts per alternative, label and bound were generated from the per-cell rules of 6.1 to 6.4 by
+`m7_driver.expected_count_table()` before any checker call and filed in `expected_m7.json` (`counts`) as
+[least, greatest]; the test asserts each count of the run lies in its range. A selection (a single number where the
+expectations fix the count):
 
-- On M1 (b)'s G and O, both readings give the maps of section 4.2.
-- On X010's accounts, in every world, the maps of section 4.3 (Gm-A and Gh-R under both readings; Gl-A under a,
-  Gl-B under b).
-- The function's parameters are the six of decision 10; it is deterministic (two calls, equal output); every
-  `variant` input it files reads no `check` or `runner_cell` event and precedes every `check` event in the record.
+| Alternative, label, bound | cells | cert. | timeout | exposure | F1 false | at id | at e | NC | pair indep. | (r1′) vac. | (r2) | (r3) | S0 pA | S0 grain | S2 pA | S2 grain | S2W pA | S2W grain | S3 pA | S3 grain |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| A0, rule a, box | 30 | 0 | 10 | 10 | 10 | 10 | 0 | 0 | 0 | 0 | 0 | 7 | 0 | 7 | 0 | 0 | 0 | 0 | 0 | 7 |
+| A0, rule a, state | 30 | 0 | 10–14 | 10 | 6–10 | 6–10 | 0 | 0 | 0 | 0 | 0 | 4–7 | 0 | 4–7 | 0 | 0 | 0 | 0 | 0 | 4–7 |
+| A0, rule b, box | 30 | 0 | 10 | 0 | 20 | 20 | 0 | 0 | 10 | 6 | 0 | 15 | 8 | 15 | 0 | 0 | 0 | 0 | 8 | 15 |
+| A0, rule b, state | 30 | 0 | 10–14 | 0 | 15–19 | 15–19 | 0 | 1 | 9 | 5 | 0 | 12–15 | 8 | 12–15 | 0 | 0 | 0 | 0 | 8 | 12–15 |
+| A0, stated, box | 30 | 0 | 10 | 0 | 20 | 20 | 0 | 0 | 20 | 6 | 0 | 15 | 8 | 15 | 0 | 0 | 0 | 0 | 8 | 15 |
+| A0, stated, state | 30 | 0 | 11–14 | 0 | 15–18 | 15–18 | 0 | 1 | 15–18 | 5 | 0 | 12–15 | 8 | 12–15 | 0 | 0 | 0 | 0 | 8 | 12–15 |
+| A1, rule a, state | 30 | 0 | 10–15 | 10 | 5–10 | 0–2 | 5–8 | 0 | 0 | 0 | 4–7 | 4–7 | 0 | 4–7 | 0 | 4–7 | 0 | 4–7 | 0 | 4–7 |
+| A1, rule b, state | 30 | 0 | 10–15 | 0 | 14–19 | 0–2 | 14–17 | 1 | 9 | 5 | 12–15 | 12–15 | 8 | 12–15 | 8 | 12–15 | 8 | 12–15 | 8 | 12–15 |
+| A1, stated, state | 30 | 0 | 10–14 | 0 | 15–19 | 0 | 15–19 | 1 | 15–19 | 5 | 12–15 | 12–15 | 8 | 12–15 | 8 | 12–15 | 8 | 12–15 | 8 | 12–15 |
+| A2, rule a, state | 24 | 0 | 8–15 | 8 | 1–8 | 1–2 | 0–6 | 0 | 0 | 0 | 1–8 | 0–6 | 0 | 0–6 | 0 | 0–6 | 0 | 0–6 | 0 | 0–6 |
+| A2, rule b, state | 24 | 0 | 8–15 | 0 | 9–16 | 9–10 | 0–6 | 0 | 8 | 0 | 9–16 | 8–14 | 8 | 8–14 | 8 | 8–14 | 0 | 0–6 | 8 | 8–14 |
+| A2, stated, state | 24 | 0 | 8–12 | 0 | 12–16 | 12–16 | 0 | 0 | 12–16 | 0 | 9–10 | 11–14 | 8 | 11–14 | 8 | 8 | 0 | 0 | 8 | 11–14 |
+| A3, rule a, state | 30 | 0 | 0–4 | 20 | 6–10 | 6–10 | 0 | 0 | 0 | 0 | 0 | 4–7 | 0 | 4–7 | 0 | 0 | 0 | 0 | 0 | 4–7 |
+| A3, rule b, state | 30 | 0–4 | 0–14 | 0 | 15–19 | 15–19 | 0 | 1–7 | 9 | 5 | 0 | 12–15 | 8 | 12–15 | 0 | 0 | 0 | 0 | 8 | 12–15 |
+| A3, stated, state | 30 | 4 | 0–4 | 0 | 16–20 | 16–20 | 0 | 6 | 16–20 | 6 | 0 | 12–15 | 8 | 12–15 | 0 | 0 | 0 | 0 | 8 | 12–15 |
 
-### 6.5 What the count means for A009's query kind
+What fixed a count before any check ran, by how the checks were written (filed in `expected_m7.json`,
+`fixed_before_run`):
 
-A009 asks for "claims, not mechanism parts, as what should go down, needing a part map that lets one coarse part
-answer for several, a domain of states and a bookkeeping flag" (evidence section 2), and theory section 6 lists "a
-query kind for claims (A009)" among requests to the checker. M7 states three of A009's needs in what the present
-checker already takes: the part map as anchor lists, the domain of states as sorts and bounds, the bookkeeping flag
-as `no_receipt`. What it cannot state is a question that asks whether a claim holds at a world's state, rather than a
-contrast of answers across the contract's pairs with each part compared over every value its anchors leave free.
-That is the query kind. [Marr:A]
+- **A0 and A3, every label and bound: (r2) true, S2, S2W and `claim_at_world_state` are 0.** Fixed by the order
+  `[id, e_<tag>]` (the F1 portfolio tries the contract's pairs in the order listed), by X010's base (`id` is the state
+  of none of the ten worlds), and by anchor lists whose subsets do not change between the pairs (Gl-B, Gl-X, Gh-N,
+  Gm-A) or, for Gh-R, whose anchor `Kr` holds the base's r = 1/4 at `id` where Gh has 0 (B2). A1 and A2 are run to
+  show what these counts are when the order or the base is changed.
+- **Every alternative and label: no certified cell is settled.** Fixed by decision 14 (Gm's certificates are no
+  receipt, by the `run_state` mark of X009's Gm) and by Gm being the only account whose cells can be certified (B9).
+- **NC-2b wherever `F1` holds in a target whose edit is r alone** (A0, A1, A3 in E0, L0 to L05 and N; A2 in every
+  target). Fixed by the form: the start is written into the target, so the edit of those targets moves no next share
+  of A in one generation.
+- **`exposure` for Gl-A in every alternative and Gm4-A in A3.** Fixed by reading a of the footprint rule.
+- **(r1′) vacuous for Gl's refutations outside the H worlds.** Fixed by the state variables (B5).
+- **A1: (r2) = (r3).** Fixed by the order: the world at `e_<tag>` is W.
+- **Not fixed by the writing:** S0 and S3 (they rest on the runner and the at-state witnesses), A2's (r2), Gh-R's
+  pair in A1 and A2, every timeout, and (r1), (r1′) where not vacuous.
 
-**Decision 18 (the rule that reads the count).** Let c be the number of cells settled under S2, per label. A009's
-query kind is reported as **going to the owner** iff, for every label, c < 30 and at least one unsettled cell turned
-on `contrast_does_not_move_query` or `claim_off_world_state`. M7 changes no proposal file: the report says what the
-rule gives, and the decision brief or the index takes it up.
+### 6.8 The counts set out for the owner
 
-| c (S2), every label | Meaning |
-|---|---|
-| 30 | Every claim is settled at the world it is about, with the anchors, sorts and bounds stated: the present checker suffices for these claims, and A009's query kind does not go. |
-| 1 to 29 | The checker settles some claims; the rest are listed by what they turned on. It goes, with the unsettled cells whose cause is a contrast or a refutation off the world's state as its evidence. |
-| 0 | None is settled at the world it is about, as X010 found without anchors, sorts and bounds. It goes, unless every cell turned on `exposure`, `timeout` or `error` only: then the encoding, not the query kind, is the cause, and that is what is reported. |
+Stage 1's decision 18 (a rule reading the S2 count as "goes" or "does not go") is withdrawn (ruling 1): as built its
+count was 0 under every label before any check ran, and its other branch could not occur (B2, B9). M7 is a
+measurement, and nothing in it decides. The query kind for claims (A009: "claims, not mechanism parts, as what
+should go down, needing a part map that lets one coarse part answer for several, a domain of states and a
+bookkeeping flag") is already among the owner's open items: theory section 9, item 7, takes up the requests at the
+end of theory section 6, which list "a query kind for claims (A009)". M7 adds evidence to that item and sends
+nothing. [Marr:A]
 
-Beside c, the report gives the S3 count. Where S3 exceeds S2, the difference is refutations that have a witness at
-the world but were decided at a pair that is not its state: that gap is one of reading (theory 4.6; M1), and the
-report says so rather than counting it for or against the query kind. **Expected:** c = 0 under every label, with
-19, 10 and 19 cells off the world's state and 7, 6 and 7 cells on a contrast that does not move the query, so A009's
-query kind goes to the owner. That expectation was worked out, not run.
+What M7 states in what the present checker takes: the part map as anchor lists, and the domain of states as sorts
+and bounds; two of A009's three needs (C5). The bookkeeping flag is not something the checker takes: `no_receipt`
+is derived by the constructor (decision 14). The report ends with the counts under each alternative, label, bound,
+reading of "settled" and runner reading, each marked with what fixed it before the run where something did, and the
+first result on two-locus worlds (6.1, first row), for the owner to read against item 7. Section 13 gives them as
+the run of record returned them.
 
 ## 7. Points M7's text leaves open, decided
 
 | Point | Decision | Reason |
 |---|---|---|
-| Which thirty checks | decision 2: v4's Gm, v3's Gl and Gh, k = 1, the ten worlds | the README's results table |
-| The target's form | decision 3: X010's, a joint edit per world, no `PM` | M7 adds anchors, sorts, bounds only; M1 (b)'s joint edit; `PM` was a glossary workaround |
-| Which Gm | decision 4: `run.py`'s | v4's form exists only to match `PM` |
-| Sorts and bounds | decisions 5, 6: `nonneg_real`; `box` and `state` | M1's form carried to two loci; the simplex is a several-port condition; both run |
-| Mode, caps | decision 7: `strengthened_v1`, 20000 / 40000 ms | X010's; the mode is the owner's (section 8) |
+| Which thirty checks | decision 2: v4's Gm, v3's Gl and Gh, k = 1, the ten worlds | the README's results table (C8: its Gh rows name v2 and v3) |
+| The target's form | decision 3 (A0), and X010's form as A3 | ruling 3 |
+| Which Gm | decision 4 (A0); v4's in A3 | ruling 3 |
+| Sorts and bounds | decisions 5, 6: `nonneg_real`; `box` and `state` on A0, `state` on A1 to A3 | ruling 3's cut |
+| The base and the contract's order | A0, with A1 (order reversed) and A2 (a base that is a world) | rulings 2, 3 |
+| Mode, caps | decision 7: `strengthened_v1`, 20000 / 40000 ms; a longer second cap, 60000 / 120000 ms, once, on A0's Gm-A cells | X010's; ruling 4 |
 | Route | decision 8: the record, `compile_down` and `at_state` job sets | the constructor's route; filing order checkable |
-| "by a person" | decision 9: the writer, `as: model`, reported as not a person's | no person takes part |
+| "by a person" | decision 9: the writer, `as: model`, reported as not a person's; in A3 X010's glossary | no person takes part |
 | The footprint rule | decision 10: an operator, readings a and b | the sentence leaves exposure open; both run |
 | Equal maps | decision 11: one variant, several labels | identity by content |
-| What a cell turned on | section 5.2 | M7 names it and does not define it |
-| The world-state readings for two loci | section 5.3 | M1's decisions carried over; `id` is no world here |
+| The subset | kept in M7's own check event (`m7_subset`) | B6, ruling 7; `cells.py` unchanged |
+| What a cell turned on | section 5.2; `exposure` read from the counterexample's kind | B7 |
+| Whether the pair carries anything | `pair_dependent`, structural (5.2) | ruling 2 |
+| The world-state readings for two loci | section 5.3, with vacuity, at-state timeouts not decided, solver-dependent readings pinned | ruling 6 |
 | Which claim the runner checks | decision 13: (pA) and (grain), both | they differ for Gh in seven worlds |
-| "Settled for the claim's own reason" | decisions 14, 15: S0 to S3, S2 the one the count is read under | X010's measure, made a rule |
-| Timeouts | a timeout is a result, counted apart and settled under no reading; a cell expected certified or refuted that times out on the re-run fails the test (the expectation is shown wrong and is changed in a later commit naming the run); a cell expected `timeout` (the control's two) that resolves is reported, not failed | M7 is a measurement; theory 4.6 keeps timeouts as returned |
+| "Settled for the claim's own reason" | decisions 14, 15: S0, S1, S1′, S2, S2W, S3; none privileged | ruling 1 |
+| Timeouts | a timeout is a result, recorded through the caps passed to the call; a timed-out call is re-run once and the cell read through the re-run (M6b's convention); a cell that times out twice is a timeout, counted apart and settled under no reading; where the expectations do not predict between a timeout and a verdict, both are allowed and the run pins which came | rulings 4, 6; theory 4.6 |
 | The control | decision 16 | whether the figure on file reproduces |
-| How the count decides | decision 18 | M7's last sentence, made a rule |
 
 ## 8. Choices that are the owner's (theory section 9)
 
@@ -724,51 +836,105 @@ query kind goes to the owner. That expectation was worked out, not run.
 | 5: transport-only variants | separate variants, reported under labels; no family, no Pres | 4.4 |
 | 6 (b): timed-out cells | re-run once, kept, counted apart, never a verdict | 7 |
 | 7: the checker's mode | `strengthened_v1` only | 3.4 |
+| 7: the requests of theory section 6, among them a query kind for claims (A009) | not decided here; M7's counts are set out for it (6.8) | 6.8 |
 | 10: a machine adding variants by a footprint rule | run, its variants filed by the operator and reported beside the stated ones, not merged | 4.2 |
 
-Each is **(the specification's own)**.
+Each choice made here is **(the specification's own)**.
 
 ## 9. What M7's text cannot have built as written, and what is done instead
 
-- **"by a person":** no person takes part; the writer states the maps and the report says so (4.1).
+- **"by a person":** no person takes part; the writer states the maps and the report says so (4.1); A3 uses X010's
+  own glossary, also a model's.
 - **"the pair it was decided at"** for a cell refuted by `NonCircular` or exposure: there is none (5.2; M1 spec,
-  section 8).
+  section 8). For an `F1` refutation whose subset does not depend on the pair (every Gl-B, Gl-X and Gh-N
+  refutation), the pair carries no information about where the claim failed: it is the first pair the portfolio
+  tries, an effect of the order, and the report says so (5.2, A1; C6 (c)).
 - **"M1's three world-state readings"** were defined on M1's one-locus target; here they are carried to two loci
-  (5.3), and since X010's base has r = 1/4, which no world has, (r2) can be true only of a refutation decided at
-  `e_<tag>`.
+  (5.3), with vacuity counted apart; with X010's base (r = 1/4, the state of none of the ten worlds) (r2) can be
+  true only of a refutation decided at `e_<tag>`, which A1 and A2 are run to reach.
 - **"the footprint rule"** is one sentence, tried on two variants (evidence 6a); as written (reading a) it leaves a
-  coarse part's read port unexposed, which the checker refuses; reading b is added and both are run (4.2).
-- **"the count decides whether A009's query kind goes to the owner":** a count needs a reading of "settled" and a
-  rule; decisions 15 and 18 give them. M7 sends nothing: it reports what the rule gives.
-- **"X010's 30 checks written again"** keeps X010's form but for one joint edit per world in H0 to H05 (decision 3);
-  the control runs them as filed.
+  coarse part's read port unexposed, which the checker refuses; reading b is added, knowing that refusal, and both
+  are run (4.2).
+- **"the count decides whether A009's query kind goes to the owner":** the query kind is already among the owner's
+  open items (theory 9, item 7), so no count of M7 can send it; M7 sets out its counts for that item (6.8; C6 (b)).
+- **"X010's 30 checks written again"** departs from X010 in three ways, not one (C6 (a)): one joint edit per world
+  (decision 3), the removal of `PM` (decision 3) and `run.py`'s Gm in place of v4's (decision 4). A3 restores the
+  second and third; the control runs X010's encoding as filed.
+- **"Not shown: two-locus worlds"** (M7's "Shown doable by"): there is now a first result there (C6 (d)), against:
+  the many-to-one anchor list of Gm does not settle within the caps tried (6.1; 13).
 
 ## 10. What this specification does not settle, and what cuts against it
 
-- **Who wrote it.** The target, worlds and accounts are X010's; the bounds, the stated maps, the readings and every
-  expectation are this writer's, who holds the gene-level answer and knew X010's verdicts and the footprint rule
-  before stating the maps. The stated maps equal the rule's for Gm and Gl; the agreement is not evidence that the
-  rule matches a person's judgment (the swap audit's test, "a machine-fixed input gives the same verdicts as a
-  person-stated one, on a case where the person does not hold the answer", is not met).
-- **The base decides much.** Every refutation expected is decided at `id`, X010's base, which is no world's state.
-  A base that is a world would change (r2) for every cell. M7 keeps X010's base because the thirty checks are X010's;
-  that one choice could carry the count.
-- **The form decides NC.** With the start written into the target, the edit of six worlds is r alone, which moves
-  no next share of A in one generation; NC-2b then refutes every account there whatever its claim. A one-target form
-  with the starts as edited components (M1 (b)'s form) would give those worlds a contrast that moves `pA1`. It is not
-  run; the report names the six worlds' cells as turning on the contrast, so a reader can see the form's share.
+- **Who wrote it.** The target, worlds and accounts are X010's; the bounds, the stated maps of A0 to A2, the
+  readings, the alternatives' choices and every expectation are this writer's, who holds the gene-level answer and
+  knew X010's verdicts, the footprint rule and, in stage 2, the reader's runs before filing. The stated maps equal
+  the rule's for Gm and Gl; the agreement is not evidence that the rule matches a person's judgment (the swap
+  audit's test, "a machine-fixed input gives the same verdicts as a person-stated one, on a case where the person
+  does not hold the answer", is not met).
+- **The base and the order decide much.** With X010's base and the order `[id, e_<tag>]`, S2 is 0 before any check
+  (6.7). A1 and A2 show the counts under another order and another base; they are two readings among many, and
+  A2's base is this writer's choice of a world.
+- **The form decides NC.** With the start written into the target, the edit of six worlds (all eight in A2) is r
+  alone, which moves no next share of A in one generation; NC-2b then refutes every account there whatever its claim.
+  M1 (b)'s one-target form with the starts as edited components is not run (ruling 3 named the form with `PM` and
+  v4's Gm instead).
+- **Timeouts are the machine's as much as the checker's.** Which calls time out changes between runs on this machine
+  (stage_2.md, from M6b); the report lists the cells read through a re-run so that a count that moves between runs
+  shows which cells moved.
 - **One mode.** `strengthened_v2` is not run; X010 ran none, and with no assigner it refutes every cell at NC-1
   (evidence section 2 for X008).
-- **Not predicted:** witnesses, subsets, `F2`, `A`, `NonVacuous`; they are pinned after the run, not foreseen.
 - **Two loci, one generation, ten worlds, one case.** k > 1 (X010's v2 ran k = 3) and other cases are not run.
-- **No replay.** The record is written so that M3's replay could re-run it; M7's test does not replay it.
+- **No replay.** The record is written so that M3's replay could re-run it (the result of each check is
+  `read_verdict`'s; the subset is beside it); M7's test does not replay it.
 - **Equivalence of relations is textual** (M2 spec, section 8): two maps equal as sets but listed in another order
   would be two variants; the stated maps are listed in the rule's order so that this does not arise.
 
-## 11. Stage 2
+## 11. Stage 2: the plan as run
 
-The reader's findings will be answered in a section here, one row a finding, before the build; then the files of
-section 1 are written, the expectations committed before the first run that computes them, and an "As built"
-section added. The test (`FABLE_SLA_SCALE=2.0 PYTHONPATH=src .venv/bin/python -m pytest tests/fable_constructor/test_m7.py
--q -p no:cacheprovider`) makes about 100 main, 100 at-state and 30 control checker calls, with caps of 20 s a call;
-how long it takes is reported, not foreseen.
+The reader's findings are answered in section 12. Then: X010's two files brought in (4d6c3ca) and the one-line
+change to `test_manifest.py` (6dd7b67); the expectations, the stated transports and the inputs committed (a3d64b9)
+before the code (a20d48d) and before any M7 checker call; the test run once as the run of record
+(`FABLE_SLA_SCALE=2.0 M7_REPORT_DIR=tests/fable_constructor/fixtures/m7/report PYTHONPATH=src .venv/bin/python -m pytest
+tests/fable_constructor/test_m7.py -q -p no:cacheprovider`); the long second cap run once
+(`PYTHONPATH=src .venv/bin/python tests/fable_constructor/fixtures/m7/m7_driver.py longcap
+tests/fable_constructor/fixtures/m7/report/m7_longcap.json`), stored, and read by the test; what the solver chose
+pinned after the run of record. The test makes about 450 checker calls (A0 100, A1 50, A2 40, A3 80, at-state about
+110, control 30) with caps of 20 s a call and one re-run of a timed-out call; its run time is in section 13. **A
+second agent re-runs the tests after the build** (milestones, "Rules for every milestone", first bullet; C9);
+because which calls time out changes between runs, the re-run is read through the allowed outcomes and the list of
+cells read through a re-run.
+
+## 12. The reader's findings, answered
+
+The reading is `.superpowers/bridge/m7_build/audit.md`; its numbers are kept. "Done" names where the answer is.
+
+| # | Finding | Answer |
+|---|---|---|
+| B1 | Gm-A times out in F1 (20 s, 150 s, no bounds); X010's Gm settles in under 1 s | Accepted. Filed as timeout in every Gm-A cell, marked as seen in the reader's run; reported as M7's first result on two-locus worlds in the report's first lines, with the caps tried and the control beside it (5.7, 6.1); a longer second cap (60 s / 120 s) run once on A0's Gm-A cells (11, 13). |
+| B2 | The pair is fixed by the contract's order, so (r2), S2 and c are 0 by construction | Accepted. Both orders are run (A0, A1); each refutation records whether its subset depends on the pair (`pair_dependent`, 5.2), and where it does not the pair is reported as an effect of the order; what fixed each count is stated (6.7). |
+| B3 | The base and the form are run under one reading only | Accepted. A2 (a base that is a world) and A3 (X010's form: `PM`, v4's Gm) are run (3.7); `box` only on A0 (ruling 3's cut, stated). M1 (b)'s one-target form is not run (10). |
+| B4 | Gl-B in N under `box` is refuted at F1 (empty population) | Accepted. Expectation corrected (6.1); 3.3 says `box` still gives empty-population witnesses and only `state` gives population states. |
+| B5 | (r1′) is vacuously true for Gl | Accepted. A reading true only because the point carries no state variable is `vacuous`, reported and counted apart, and never settles (5.3, 5.5). `pA0` is not made a state variable. |
+| B6 | `read_verdict` drops the subset | M7's own cell keeps it (`m7_subset` in the check event; 5.1); `cells.py` is not changed, so the result stays replay's. |
+| B7 | An exposure refusal has no conjunct statuses | Accepted. `exposure` is read from the counterexample's kind; the report says Gl-A's (and Gm4-A's) other conjuncts are not computed (5.2). |
+| B8 | Timeouts outside Gm, and none provided for at-state calls | Accepted. Gh-N H0 `state` filed as timeout (seen); Gh's other H cells under `state` allow `F1@id` or timeout; an at-state timeout leaves its reading not decided (5.3); the count table carries ranges (6.7). |
+| B9 | Decision 18's "does not go" is unreachable | Accepted. Decision 18 is withdrawn (ruling 1); 6.8 sets the counts out with no rule. |
+| B10 | The input value shapes fail the validator | Accepted. The shapes are given (3.5, item 2) and the test files them into a record (`test_inputs_are_accepted_by_the_record`). |
+| B11 | Which component is the update component | Named for each account (3.2): `Gm_M`, `Gl_L0`, `Gh_G0_0` to `Gh_G0_3`; the textual rule is applied against each anchor, which gives v4's Gm `no_receipt` against `PM` (A3). |
+| C1 | `id` in E0 is X010's base | Accepted (3.1). (r2) at `id` stays `null` with the reason "X010's base (not one of the ten worlds)"; under M1's convention it would be false and no count moves. |
+| C2 | (r1) cannot be both "not predicted" and "expected false" | Accepted. (r1) and (r1′) are not predicted where not vacuous and are pinned after the run of record (5.3, 6.4). |
+| C3 | `box` does not keep witnesses to population states | Accepted (3.3). |
+| C4 | "NC fails every account where only r is edited" holds only where returned | Accepted. The claim is limited to what the checker returns: Gm-A's main cells time out before NC is reported, Gl-A's conjuncts are not computed (6.1, 6.7). |
+| C5 | Two of A009's three needs, not three | Accepted (6.8): `no_receipt` is the constructor's, not the checker's. |
+| C6 | Section 9 is incomplete | Accepted. Section 9 now names the three departures, the query kind already open, the pair that carries nothing, and the first two-locus result. |
+| C7 | The footprint rule's readings and the stated maps | Accepted. 4.2 says the counterpart's definition is itself a reading and that reading b was written knowing reading a's refusal; 4.1 says stated and rule differ only in Gh in A0 to A2, and that the stated maps were written knowing the rule; A3's stated maps are X010's glossary, written before the rule. |
+| C8 | X010's README names v2, v3 for Gh | Accepted (decision 2): v3 is this file's choice. |
+| C9 | The second agent's re-run is not in the plan | Accepted (11). |
+| W1 | 5.2's `exposure` row gives two tests | Kept the second: the counterexample's kind (5.2). |
+| W2 | `ExposureDefect`'s fields | The report names both: `target_port` (the model port) and `offending_source_ports` (the target port) (5.2). |
+| W3 | Section 2 lists survivals aa, Aa, AA and BB last; M4 lists AA, Aa, aa first | Both are right; section 2 follows X010's `wA[c]`, c the number of A copies (0, 1, 2), so `[1, 19/20, 361/400]` is aa, Aa, AA. |
+| W4 | 6.2's "turned on: `no_receipt` 4" and "certified 4" read as results | Withdrawn with stage 1's section 6; the new counts are ranges generated from the per-cell rules, each rule naming its source and whether it was seen (6, 6.7). |
+
+## 13. As built
+
+Written after the run of record (stage 2, in a later commit).

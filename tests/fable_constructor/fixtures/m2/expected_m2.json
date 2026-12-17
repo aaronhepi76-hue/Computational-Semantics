@@ -1,0 +1,52 @@
+{
+  "_what": "Expected outcome of the M2 parse script for every block it reads, and of the compile of `update:` and `transport:` lines (05_m2_language_and_record_specification.md, section 6). A refusal is [line number or null, code]; codes are those of section 2.7. Filed and committed before the script was first run.",
+  "_filed": "2026-12-17, before any run of the M2 parse script",
+  "_writer": "the M2 build agent",
+  "_acceptor": null,
+  "parse": {
+    "brought_in/x008/statements.l1": {
+      "P1": "parsed",
+      "W0": "parsed", "W1": "parsed", "W2": "parsed", "W3": "parsed", "W4": "parsed", "W5": "parsed",
+      "W6": "parsed", "B1": "parsed",
+      "T1": [[107, "unknown_line"], [108, "unknown_line"], [null, "missing_line"], [null, "missing_line"]],
+      "W7": [[null, "missing_line"]],
+      "G": [[127, "menu_form"], [128, "menu_form"], [129, "menu_form"]],
+      "O": [[137, "menu_form"]],
+      "M": [[null, "missing_claim"]]
+    },
+    "brought_in/x008/statements_b.l1": {
+      "P2": "parsed",
+      "Gb": "parsed", "Ob": "parsed", "Cb": "parsed",
+      "Xb": [[33, "quantity_not_read"], [34, "quantity_not_read"], [35, "undefined_quantity"]]
+    },
+    "m2/accounts_m2.l2": {
+      "P1t": "parsed", "Wc": "parsed", "Wt": "parsed",
+      "Gu": "parsed", "O_anch": "parsed", "S1a": "parsed", "S1c": "parsed", "S1d": "parsed", "S1e": "parsed",
+      "S1f": "parsed", "far": "parsed", "B9": "parsed"
+    },
+    "m2/ill_formed.l2": {
+      "I1": [[9, "update_without_transport"]],
+      "I2": [[18, "anchor_term"]],
+      "I3": [[25, "update_not_read"]],
+      "I4": [[34, "anchors_incomplete"]],
+      "I5": [[39, "empty_family"]]
+    }
+  },
+  "as_m1_records": {
+    "_note": "T1, W7, M and Xb are refused at the lines, and in the numbers, that M1's expected_m1.json (a.refusals) records; the test reads that file and compares.",
+    "blocks": ["T1", "W7", "M", "Xb"]
+  },
+  "compile": {
+    "_note": "For every account of accounts_m2.l2, every run of M1 (b) and both bound settings, the compiled candidate (model organization, transport, active components, judgment) equals the one M1 (b)'s compile_b.Build builds for the named M1 variant, apart from author_boundary_tag, which the M2 compile states and M1 left to the loader; the compiled target equals M1 (b)'s target in every run and bound setting.",
+    "accounts": {"Gu": "G", "O_anch": "O_anch", "S1a": "S1a", "S1c": "S1c", "S1d": "S1d", "S1e": "S1e", "S1f": "S1f", "far": "far", "B9": "B9"},
+    "candidate_equal_to_m1": 54,
+    "target_equal_to_m1": 6,
+    "boundary_tag_stated": "inside_beta",
+    "same_update_relation_as_target": {"Gu": true, "O_anch": false, "S1a": false, "S1c": false, "S1d": false, "S1e": false, "S1f": false, "far": false, "B9": false}
+  },
+  "identity": {
+    "_note": "Section 3.6: a statement's identity is the digest of its parsed content without its id, name and line numbers. The nine accounts of accounts_m2.l2 have nine identities; the eight O variants differ only in their transport line.",
+    "distinct_account_identities": 9,
+    "o_variants_differ_only_in_transport": true
+  }
+}

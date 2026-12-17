@@ -1,0 +1,41 @@
+# M2 fixture: five ill-formed blocks, written by the M2 build agent before the parse script was first run.
+# Each is refused by a rule of the specification (05_m2_language_and_record_specification.md, section 2.7);
+# the expected refusals are in expected_m2.json.
+
+account I1 an update with no transport
+  kind organism: something that lives or dies and leaves young that resemble it
+  quantity carriers(R) = sum(freq(g)*survive(g)*count(g,R)/2) / (p(R) * sum(freq(g)*survive(g)))
+  claim follows change carriers over F1
+  update: next(R) = sum(freq(g)*survive(g)*count(g,R)/2) / sum(freq(g)*survive(g))
+  words: a compile would have to supply the transport, and the language refuses to fill it
+end
+
+account I2 anchors that name the checker's components, not the world's parameters
+  kind organism: something that lives or dies and leaves young that resemble it
+  quantity carriers(R) = sum(freq(g)*survive(g)*count(g,R)/2) / (p(R) * sum(freq(g)*survive(g)))
+  claim follows change carriers over F1
+  update: next(R) = sum(freq(g)*survive(g)*count(g,R)/2) / sum(freq(g)*survive(g))
+  transport: anchors update -> Gen Kt; parameters -> same
+end
+
+account I3 an update that reads a name the language does not define
+  kind replicator: something of which copies are made
+  quantity copies(R) = sum(freq(g)*survive(g)*share(g,R)) / (p(R) * sum(freq(g)*survive(g)))
+  claim follows change copies over F1
+  update: next(R) = sum(freq(g)*fitness(g)*share(g,R)) / sum(freq(g)*survive(g))
+  transport: glossary
+end
+
+account I4 anchors that say nothing of the parameters the update reads
+  kind organism: something that lives or dies and leaves young that resemble it
+  quantity carriers(R) = sum(freq(g)*survive(g)*count(g,R)/2) / (p(R) * sum(freq(g)*survive(g)))
+  claim follows change carriers over F1
+  update: next(R) = sum(freq(g)*survive(g)*count(g,R)/2) / sum(freq(g)*survive(g))
+  transport: anchors update -> update pass(Dd,D)
+end
+
+problem I5
+  text: a problem whose family names no world
+  family F9:
+  rivals: Gu
+end

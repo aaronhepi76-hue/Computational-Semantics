@@ -1,0 +1,115 @@
+# M2 fixture: G and the eight variants of O of M1 (b), written in the constructor's statement language with
+# `update:` and `transport:` lines, and the probe worlds Wc and Wt of M1 (b) written as world blocks.
+# Transcribed by the M2 build agent, who holds the gene-level answer, from what M1 (b) compiles
+# (tests/fable_constructor/fixtures/m1/compile_b.py and inputs.json); the writers of what is transcribed are
+# named in compile_inputs.json. Filed before the parse script was first run.
+
+problem P1t
+  text: the one target of M1 (b): X008's two-allele copying worlds and two probe worlds, as edits of W0
+  family F1t: W1 W2 W3 W4 W5 Wc Wt
+  rivals: Gu O_anch S1a S1c S1d S1e S1f far B9
+end
+
+world Wc               # W0 with costly DD at 1/100 (probe world of M1 (b))
+  heredity copying
+  locus A: D d
+  per-organism 2
+  survive DD 1/100
+  survive Dd 1
+  survive dd 1
+  start D 1/10
+  run 40
+end
+
+world Wt               # W0 started at 1/2 with passing share 51/100 (probe world of M1 (b))
+  heredity copying
+  locus A: D d
+  per-organism 2
+  survive DD 1
+  survive Dd 1
+  survive dd 1
+  pass Dd D 51/100
+  start D 1/2
+  run 40
+end
+
+account Gu gene-level, with its update
+  kind replicator: something of which copies are made, each copy made from an earlier copy
+  quantity copies(R) = sum(freq(g)*survive(g)*share(g,R)) / (p(R) * sum(freq(g)*survive(g)))
+  claim follows change copies over F1
+  update: next(R) = sum(freq(g)*survive(g)*share(g,R)) / sum(freq(g)*survive(g))
+  transport: glossary
+  words: what spreads is what gets copied more
+end
+
+account O_anch organism-level, update anchored to the target's update and passing share
+  kind organism: something that lives or dies and leaves young that resemble it
+  quantity carriers(R) = sum(freq(g)*survive(g)*count(g,R)/2) / (p(R) * sum(freq(g)*survive(g)))
+  claim follows change carriers over F1
+  update: next(R) = sum(freq(g)*survive(g)*count(g,R)/2) / sum(freq(g)*survive(g))
+  transport: anchors update -> update pass(Dd,D); parameters -> same
+  words: what spreads is what helps the organisms that carry it to survive
+end
+
+account S1a organism-level, update anchored to the target's update alone
+  kind organism: something that lives or dies and leaves young that resemble it
+  quantity carriers(R) = sum(freq(g)*survive(g)*count(g,R)/2) / (p(R) * sum(freq(g)*survive(g)))
+  claim follows change carriers over F1
+  update: next(R) = sum(freq(g)*survive(g)*count(g,R)/2) / sum(freq(g)*survive(g))
+  transport: anchors update -> update; parameters -> same
+  words: what spreads is what helps the organisms that carry it to survive
+end
+
+account S1c organism-level, under the glossary
+  kind organism: something that lives or dies and leaves young that resemble it
+  quantity carriers(R) = sum(freq(g)*survive(g)*count(g,R)/2) / (p(R) * sum(freq(g)*survive(g)))
+  claim follows change carriers over F1
+  update: next(R) = sum(freq(g)*survive(g)*count(g,R)/2) / sum(freq(g)*survive(g))
+  transport: glossary
+  words: what spreads is what helps the organisms that carry it to survive
+end
+
+account S1d organism-level, update anchored to the target's update, passing share and start
+  kind organism: something that lives or dies and leaves young that resemble it
+  quantity carriers(R) = sum(freq(g)*survive(g)*count(g,R)/2) / (p(R) * sum(freq(g)*survive(g)))
+  claim follows change carriers over F1
+  update: next(R) = sum(freq(g)*survive(g)*count(g,R)/2) / sum(freq(g)*survive(g))
+  transport: anchors update -> update pass(Dd,D) start(D); parameters -> same
+  words: what spreads is what helps the organisms that carry it to survive
+end
+
+account S1e organism-level, update anchored to the target's update, passing share and DD's survival
+  kind organism: something that lives or dies and leaves young that resemble it
+  quantity carriers(R) = sum(freq(g)*survive(g)*count(g,R)/2) / (p(R) * sum(freq(g)*survive(g)))
+  claim follows change carriers over F1
+  update: next(R) = sum(freq(g)*survive(g)*count(g,R)/2) / sum(freq(g)*survive(g))
+  transport: anchors update -> update pass(Dd,D) survive(DD); parameters -> same
+  words: what spreads is what helps the organisms that carry it to survive
+end
+
+account S1f organism-level, update anchored to the target's update, start and every survival
+  kind organism: something that lives or dies and leaves young that resemble it
+  quantity carriers(R) = sum(freq(g)*survive(g)*count(g,R)/2) / (p(R) * sum(freq(g)*survive(g)))
+  claim follows change carriers over F1
+  update: next(R) = sum(freq(g)*survive(g)*count(g,R)/2) / sum(freq(g)*survive(g))
+  transport: anchors update -> update start(D) survive(DD) survive(Dd) survive(dd); parameters -> same
+  words: what spreads is what helps the organisms that carry it to survive
+end
+
+account far organism-level, update anchored to the target's update, passing share and every survival
+  kind organism: something that lives or dies and leaves young that resemble it
+  quantity carriers(R) = sum(freq(g)*survive(g)*count(g,R)/2) / (p(R) * sum(freq(g)*survive(g)))
+  claim follows change carriers over F1
+  update: next(R) = sum(freq(g)*survive(g)*count(g,R)/2) / sum(freq(g)*survive(g))
+  transport: anchors update -> update pass(Dd,D) survive(DD) survive(Dd) survive(dd); parameters -> same
+  words: what spreads is what helps the organisms that carry it to survive
+end
+
+account B9 organism-level, update anchored to the target's update, passing share and Dd's survival
+  kind organism: something that lives or dies and leaves young that resemble it
+  quantity carriers(R) = sum(freq(g)*survive(g)*count(g,R)/2) / (p(R) * sum(freq(g)*survive(g)))
+  claim follows change carriers over F1
+  update: next(R) = sum(freq(g)*survive(g)*count(g,R)/2) / sum(freq(g)*survive(g))
+  transport: anchors update -> update pass(Dd,D) survive(Dd); parameters -> same
+  words: what spreads is what helps the organisms that carry it to survive
+end

@@ -1,0 +1,36 @@
+{
+  "_what": "The inputs of the M2 compile of `update:` and `transport:` lines to M1 (b)'s target, relations and transports (05_m2_language_and_record_specification.md, section 2.5 and 2.6). Each input names its writer and, separately, its acceptor (null: no person has accepted any). Filed and committed before the parse script was first run.",
+  "_filed": "2026-12-17, before any run of the M2 parse script",
+  "statements": {
+    "worlds_W0_to_W5": {"from": "tests/fable_constructor/fixtures/brought_in/x008/statements.l1", "writer": "X008 (build session 6)", "acceptor": null, "admission": null},
+    "worlds_Wc_Wt": {"from": "accounts_m2.l2", "writer": "the third round's evidence reader (probe_anchored.py), values as filed in evidence section 6b; written as world blocks by the M2 build agent", "acceptor": null, "admission": null},
+    "Gu": {"from": "accounts_m2.l2", "m1_variant": "G", "writer": "X008 (build session 6) account G and Gb's quantity; update and transport lines written by the M2 build agent from M1 (b)'s compile", "acceptor": null},
+    "O_variants": {"from": "accounts_m2.l2", "m1_variants": ["O_anch", "S1a", "S1c", "S1d", "S1e", "S1f", "far", "B9"], "writer": "the writers inputs.json of M1 names for each variant; update lines written by the M2 build agent from X008's O (passing 1/2) and Ob's quantity; transport lines transcribed from M1's inputs.json", "acceptor": null}
+  },
+  "base_world": {"id": "W0", "writer": "X008 (build session 6), as M1's inputs.json", "acceptor": null},
+  "job_family": {"problem": "P1t", "family": "F1t", "writer": "M1 (b) (inputs.json), transcribed by the M2 build agent", "acceptor": null},
+  "target": {
+    "update": "next(R) = sum(freq(g)*survive(g)*share(g,R)) / sum(freq(g)*survive(g))",
+    "written_from": "the runner's step for copying heredity (X008 lang1.py, step_copying), written in the language's expression form",
+    "writer": "the M2 build agent, who holds the gene-level answer; M1's target was written by the round 2 try from G's update",
+    "acceptor": null
+  },
+  "port_naming": {
+    "rule": "two-allele one-locus copying worlds, alleles (A1, A2) in the locus line's order: p0 the share of A1 now, p1 next; s<G> the survival of genotype G with A1 written A and A2 written a; t the share of A1 among the heterozygote's gametes; components Init (p0), KsAA, KsAa, Ksaa, Kt, and Gen (the update)",
+    "writer": "the M2 specification, following M1 (b)",
+    "acceptor": null
+  },
+  "prefixes": {"Gu": "G_", "O_anch": "O_", "S1a": "O_", "S1c": "O_", "S1d": "O_", "S1e": "O_", "S1f": "O_", "far": "O_", "B9": "O_", "writer": "the M2 build agent, to match M1 (b)'s names", "acceptor": null},
+  "bound_settings": {"values": ["pos", "nopos"], "writer": "M1 specification, decision 4", "acceptor": null},
+  "runs": {
+    "values": {"strengthened_v1": ["strengthened_v1", false], "strengthened_v2_assigned": ["strengthened_v2", true], "strengthened_v2_unassigned": ["strengthened_v2", false]},
+    "judgment_and_assignment": "as M1's inputs.json (restatement_judgment, assignment), each stated by the M1 fixture script, not a person",
+    "writer": "M1 specification, decision 5",
+    "acceptor": null
+  },
+  "boundary_tag": {
+    "value": "inside_beta",
+    "writer": "the M2 build agent, to match the value M1's cells record as the loader's default; not a person's judgment of where any writer stands",
+    "acceptor": null
+  }
+}

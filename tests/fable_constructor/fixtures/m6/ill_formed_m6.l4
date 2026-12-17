@@ -1,0 +1,99 @@
+# M6 fixture: blocks L4 refuses, each by the code named in its comment (09 specification, section 2.3).
+# Written by the M6 build agent (a model, LLM-assisted) before the parser first ran.
+
+world Q1  # two_locus_not_run: a passing share at the second locus
+  heredity copying
+  locus A: D d
+  locus B: B b
+  per-organism 2
+  survive DD 1
+  survive Dd 1
+  survive dd 1
+  survive BB 1
+  survive Bb 1
+  survive bb 1
+  survive-across-loci product
+  recombine A B 1/10
+  pass Bb B 3/5
+  start D-B 1/4
+  start D-b 1/4
+  start d-B 1/4
+  start d-b 1/4
+  run 10
+end
+
+world Q2  # not_a_heterozygote: a passing share for a homozygote
+  heredity copying
+  locus A: D d
+  locus B: B b
+  per-organism 2
+  survive DD 1
+  survive Dd 1
+  survive dd 1
+  survive BB 1
+  survive Bb 1
+  survive bb 1
+  survive-across-loci product
+  recombine A B 1/10
+  pass DD D 3/5
+  start D-B 1/4
+  start D-b 1/4
+  start d-B 1/4
+  start d-b 1/4
+  run 10
+end
+
+world Q3  # second_line: two passing shares for one genotype
+  heredity copying
+  locus A: D d
+  locus B: B b
+  per-organism 2
+  survive DD 1
+  survive Dd 1
+  survive dd 1
+  survive BB 1
+  survive Bb 1
+  survive bb 1
+  survive-across-loci product
+  recombine A B 1/10
+  pass Dd D 3/5
+  pass Dd D 7/10
+  start D-B 1/4
+  start D-b 1/4
+  start d-B 1/4
+  start d-b 1/4
+  run 10
+end
+
+options Q4 single_option: a slot with one option
+  option grain locus: replicator: locus A
+  option grain stretch: replicator: stretch A-B
+  option span one: span: 1
+  fixed: claim predicts next next over M6W
+end
+
+options Q5 option_not_read: an option line with no name
+  option grain locus: replicator: locus A
+  option grain: replicator: stretch A-B
+  option span one: span: 1
+  option span five: span: 5
+end
+
+options Q6 second_line: an option stated twice
+  option grain locus: replicator: locus A
+  option grain stretch: replicator: stretch A-B
+  option span one: span: 1
+  option span one: span: 1
+  option span five: span: 5
+end
+
+options Q7 missing_line: no option line
+  fixed: span: 1
+  fixed: claim predicts next next over M6W
+end
+
+options Q8 unknown_line: a line options do not read
+  option grain locus: replicator: locus A
+  option grain stretch: replicator: stretch A-B
+  text: x
+end

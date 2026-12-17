@@ -1,0 +1,107 @@
+# M6 controls for definition A (09 specification, decision 6 and section 5.4): X003's designed worlds 1, 2, 3, 3b
+# and 4 (run.py, `designed` and `overdominant`) at r = 1/2, X003's second locus S/s written B/b. Written by the M6
+# build agent (a model, LLM-assisted) before any M6 code ran. Read by the test only; not filed in M6's record. The
+# start lines are not read by definition A, which runs over the filed families of states.
+
+world X1  # X003 world 1: drive t=9/10, DD 1/2
+  heredity copying
+  locus A: D d
+  locus B: B b
+  per-organism 2
+  survive DD 1/2
+  survive Dd 1
+  survive dd 1
+  survive BB 1
+  survive Bb 1
+  survive bb 1
+  survive-across-loci product
+  recombine A B 1/2
+  pass Dd D 9/10
+  start D-B 1/4
+  start D-b 1/4
+  start d-B 1/4
+  start d-b 1/4
+  run 10
+end
+
+world X2  # X003 world 2: drive t=9/10, no cost
+  heredity copying
+  locus A: D d
+  locus B: B b
+  per-organism 2
+  survive DD 1
+  survive Dd 1
+  survive dd 1
+  survive BB 1
+  survive Bb 1
+  survive bb 1
+  survive-across-loci product
+  recombine A B 1/2
+  pass Dd D 9/10
+  start D-B 1/4
+  start D-b 1/4
+  start d-B 1/4
+  start d-b 1/4
+  run 10
+end
+
+world X3  # X003 world 3: no drive, DD 1/2
+  heredity copying
+  locus A: D d
+  locus B: B b
+  per-organism 2
+  survive DD 1/2
+  survive Dd 1
+  survive dd 1
+  survive BB 1
+  survive Bb 1
+  survive bb 1
+  survive-across-loci product
+  recombine A B 1/2
+  start D-B 1/4
+  start D-b 1/4
+  start d-B 1/4
+  start d-b 1/4
+  run 10
+end
+
+world X3b  # X003 world 3b: no drive, overdominance at A
+  heredity copying
+  locus A: D d
+  locus B: B b
+  per-organism 2
+  survive DD 1/2
+  survive Dd 1
+  survive dd 7/10
+  survive BB 1
+  survive Bb 1
+  survive bb 1
+  survive-across-loci product
+  recombine A B 1/2
+  start D-B 1/4
+  start D-b 1/4
+  start d-B 1/4
+  start d-b 1/4
+  run 10
+end
+
+world X4  # X003 world 4: weak drive t=11/20, DD 1/2
+  heredity copying
+  locus A: D d
+  locus B: B b
+  per-organism 2
+  survive DD 1/2
+  survive Dd 1
+  survive dd 1
+  survive BB 1
+  survive Bb 1
+  survive bb 1
+  survive-across-loci product
+  recombine A B 1/2
+  pass Dd D 11/20
+  start D-B 1/4
+  start D-b 1/4
+  start d-B 1/4
+  start d-b 1/4
+  run 10
+end

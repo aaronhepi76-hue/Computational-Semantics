@@ -1,0 +1,42 @@
+# M6 fixture: the problem P6, the new world XD and the named options NS, in L4
+# (semantics/spec/06_constructor_bridge/09_m6_operators_specification.md, sections 2, 4 and 6).
+# Written by the M6 build agent (a model, LLM-assisted), who holds the gene-level answer, before any M6 code ran.
+# NS is the fifteenth session's move 2 (S15) written as options in L4 by the M6 build agent. Every world here is a
+# conjecture, unadmitted (M2 specification, decision 12a).
+
+problem P6
+  text: does the gene-level account keep its verdicts across its own small edits, and does any small edit let it or its rival fit a contrary world
+  family M6W: W0 W1 W2 W3 W4 W5 W6 B1 Wc Wt E0 L0 L001 L01 L05 H0 H001 H01 H05 N XD
+  rivals: NS.locus.transmission.one NS.locus.carriers.one
+end
+
+world XD  # X003 world 1 with a neutral second locus linked at r = 1/10, D started on B
+  heredity copying
+  locus A: D d
+  locus B: B b
+  per-organism 2
+  survive DD 1/2
+  survive Dd 1
+  survive dd 1
+  survive BB 1
+  survive Bb 1
+  survive bb 1
+  survive-across-loci product
+  recombine A B 1/10
+  pass Dd D 9/10
+  start D-B 1/10
+  start D-b 0
+  start d-B 0
+  start d-b 9/10
+  run 60
+end
+
+options NS the gene-level account and its organism-level rival as named options (the fifteenth session's move 2)
+  option grain locus: replicator: locus A
+  option grain stretch: replicator: stretch A-B
+  option level transmission: quantity next(R) = sum(freq(g)*survive(g)*share(g,R)) / sum(freq(g)*survive(g))
+  option level carriers: quantity next(R) = sum(freq(g)*survive(g)*count(g,R)/2) / sum(freq(g)*survive(g))
+  option span one: span: 1
+  option span five: span: 5
+  fixed: claim predicts next next over M6W
+end

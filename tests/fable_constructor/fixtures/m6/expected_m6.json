@@ -1,0 +1,3506 @@
+{
+ "_what": "Expected results of M6 (09_m6_operators_specification.md, section 13 as revised in stage 2), filed and committed before any M6 code runs. Written by a script of the M6 build agent from the hand rules of the specification and scratch computations (not kept) that import no M6 code; the stage 2 reader's scratch reproduced the verdict tables independently.",
+ "_writer": "the M6 build agent (LLM-assisted), 2026-12-17",
+ "_acceptor": null,
+ "_sources": {
+  "verdicts, groups, counts, no_receipt, marks": "[scratch]: a drive-aware copy of runner_m4 written apart from the build, over the 40 members, and fable_constructor.retention.runner_relation (M5's) over those cells; the groups' parts on file are named in section 13.2",
+  "checker": "[on file] expected_m1.json for Gu (as G), O_anch and S1a, S1c, S1d, S1e, B9 (by digest); add_survive_dd run by the stage 2 reader through compile_m2 in both configurations (audit, A3, B3); Pres, boundary and pair families by M5's rule, by hand",
+  "accommodation": "[scratch] from the vectors and the neighbourhoods (section 8.3)",
+  "definition A": "[on file] X003's output_run.json and output_run_v2_low_pD.json (sha256 below) for the controls; [scratch] at XD, reproduced by the reader",
+  "reported": "values the specification reports and does not assert"
+ },
+ "tolerance": "1/1000000000",
+ "worlds": {
+  "M6W": [
+   "W0",
+   "W1",
+   "W2",
+   "W3",
+   "W4",
+   "W5",
+   "W6",
+   "B1",
+   "Wc",
+   "Wt",
+   "E0",
+   "L0",
+   "L001",
+   "L01",
+   "L05",
+   "H0",
+   "H001",
+   "H01",
+   "H05",
+   "N",
+   "XD"
+  ],
+  "M6_one": [
+   "W0",
+   "W1",
+   "W2",
+   "W3",
+   "W4",
+   "W5",
+   "W6",
+   "B1",
+   "Wc",
+   "Wt"
+  ],
+  "M6_two": [
+   "E0",
+   "L0",
+   "L001",
+   "L01",
+   "L05",
+   "H0",
+   "H001",
+   "H01",
+   "H05",
+   "N",
+   "XD"
+  ]
+ },
+ "subset_lists": {
+  "rule": "every non-empty subset of the source's worlds, by size and then in the source's order (itertools.combinations over sizes 1 to n)",
+  "M6_one": 1023,
+  "M6_two": 2047
+ },
+ "ill_formed": {
+  "Q1": "two_locus_not_run",
+  "Q2": "not_a_heterozygote",
+  "Q3": "second_line",
+  "Q4": "single_option",
+  "Q5": "option_not_read",
+  "Q6": "second_line",
+  "Q7": "missing_line",
+  "Q8": "unknown_line"
+ },
+ "outputs": {
+  "total": 110,
+  "by_step": {
+   "cross": 8,
+   "transport": 6,
+   "drop": 56,
+   "mirror": 8,
+   "stretch": 16,
+   "span": 16
+  },
+  "members": 46,
+  "duplicates": 32,
+  "refusals": 32
+ },
+ "line_drop_codes": {
+  "replicator": [
+   "grain_not_stated",
+   "grain_not_stated",
+   "missing_line"
+  ],
+  "quantity": [
+   "undefined_quantity"
+  ],
+  "span": [
+   "missing_line"
+  ],
+  "claim": [
+   "missing_claim"
+  ]
+ },
+ "V_rn": [
+  "NS.locus.transmission.one",
+  "NS.locus.transmission.five",
+  "NS.locus.carriers.one",
+  "NS.locus.carriers.five",
+  "NS.stretch.transmission.one",
+  "NS.stretch.transmission.five",
+  "NS.stretch.carriers.one",
+  "NS.stretch.carriers.five",
+  "NS.locus.transmission.one.drop_freq",
+  "NS.locus.transmission.one.drop_survive",
+  "NS.locus.transmission.one.drop_share",
+  "NS.locus.transmission.five.drop_freq",
+  "NS.locus.transmission.five.drop_survive",
+  "NS.locus.transmission.five.drop_share",
+  "NS.locus.carriers.one.drop_freq",
+  "NS.locus.carriers.one.drop_survive",
+  "NS.locus.carriers.one.drop_count",
+  "NS.locus.carriers.five.drop_freq",
+  "NS.locus.carriers.five.drop_survive",
+  "NS.locus.carriers.five.drop_count",
+  "NS.stretch.transmission.one.drop_freq",
+  "NS.stretch.transmission.one.drop_survive",
+  "NS.stretch.transmission.one.drop_share",
+  "NS.stretch.transmission.five.drop_freq",
+  "NS.stretch.transmission.five.drop_survive",
+  "NS.stretch.transmission.five.drop_share",
+  "NS.stretch.carriers.one.drop_freq",
+  "NS.stretch.carriers.one.drop_survive",
+  "NS.stretch.carriers.one.drop_count",
+  "NS.stretch.carriers.five.drop_freq",
+  "NS.stretch.carriers.five.drop_survive",
+  "NS.stretch.carriers.five.drop_count",
+  "NS.locus.transmission.one.mirror",
+  "NS.locus.transmission.five.mirror",
+  "NS.locus.carriers.one.mirror",
+  "NS.locus.carriers.five.mirror",
+  "NS.locus.transmission.one.span_20",
+  "NS.locus.carriers.one.span_20",
+  "NS.stretch.transmission.one.span_20",
+  "NS.stretch.carriers.one.span_20"
+ ],
+ "V_ck": [
+  "Gu",
+  "O_anch",
+  "O_anch.transport_add_start_D",
+  "O_anch.transport_add_survive_DD",
+  "O_anch.transport_add_survive_Dd",
+  "O_anch.transport_add_survive_dd",
+  "O_anch.transport_drop_pass_Dd_D",
+  "O_anch.transport_glossary"
+ ],
+ "transport_same_as": {
+  "O_anch.transport_add_start_D": "S1d",
+  "O_anch.transport_add_survive_DD": "S1e",
+  "O_anch.transport_add_survive_Dd": "B9",
+  "O_anch.transport_drop_pass_Dd_D": "S1a",
+  "O_anch.transport_glossary": "S1c",
+  "O_anch.transport_add_survive_dd": null
+ },
+ "duplicates": {
+  "NS.stretch.transmission.one.mirror": "NS.stretch.transmission.one",
+  "NS.stretch.transmission.five.mirror": "NS.stretch.transmission.five",
+  "NS.stretch.carriers.one.mirror": "NS.stretch.carriers.one",
+  "NS.stretch.carriers.five.mirror": "NS.stretch.carriers.five",
+  "NS.locus.transmission.one.stretch_locus_B": "NS.locus.transmission.one.mirror",
+  "NS.locus.transmission.one.stretch_stretch_A_B": "NS.stretch.transmission.one",
+  "NS.locus.transmission.five.stretch_locus_B": "NS.locus.transmission.five.mirror",
+  "NS.locus.transmission.five.stretch_stretch_A_B": "NS.stretch.transmission.five",
+  "NS.locus.carriers.one.stretch_locus_B": "NS.locus.carriers.one.mirror",
+  "NS.locus.carriers.one.stretch_stretch_A_B": "NS.stretch.carriers.one",
+  "NS.locus.carriers.five.stretch_locus_B": "NS.locus.carriers.five.mirror",
+  "NS.locus.carriers.five.stretch_stretch_A_B": "NS.stretch.carriers.five",
+  "NS.stretch.transmission.one.stretch_locus_A": "NS.locus.transmission.one",
+  "NS.stretch.transmission.one.stretch_locus_B": "NS.locus.transmission.one.mirror",
+  "NS.stretch.transmission.five.stretch_locus_A": "NS.locus.transmission.five",
+  "NS.stretch.transmission.five.stretch_locus_B": "NS.locus.transmission.five.mirror",
+  "NS.stretch.carriers.one.stretch_locus_A": "NS.locus.carriers.one",
+  "NS.stretch.carriers.one.stretch_locus_B": "NS.locus.carriers.one.mirror",
+  "NS.stretch.carriers.five.stretch_locus_A": "NS.locus.carriers.five",
+  "NS.stretch.carriers.five.stretch_locus_B": "NS.locus.carriers.five.mirror",
+  "NS.locus.transmission.one.span_5": "NS.locus.transmission.five",
+  "NS.locus.transmission.five.span_1": "NS.locus.transmission.one",
+  "NS.locus.transmission.five.span_20": "NS.locus.transmission.one.span_20",
+  "NS.locus.carriers.one.span_5": "NS.locus.carriers.five",
+  "NS.locus.carriers.five.span_1": "NS.locus.carriers.one",
+  "NS.locus.carriers.five.span_20": "NS.locus.carriers.one.span_20",
+  "NS.stretch.transmission.one.span_5": "NS.stretch.transmission.five",
+  "NS.stretch.transmission.five.span_1": "NS.stretch.transmission.one",
+  "NS.stretch.transmission.five.span_20": "NS.stretch.transmission.one.span_20",
+  "NS.stretch.carriers.one.span_5": "NS.stretch.carriers.five",
+  "NS.stretch.carriers.five.span_1": "NS.stretch.carriers.one",
+  "NS.stretch.carriers.five.span_20": "NS.stretch.carriers.one.span_20"
+ },
+ "neighbourhoods": {
+  "NS.locus.transmission.one": [
+   "NS.locus.transmission.five",
+   "NS.stretch.transmission.one",
+   "NS.locus.transmission.one.drop_freq",
+   "NS.locus.transmission.one.drop_survive",
+   "NS.locus.transmission.one.drop_share",
+   "NS.locus.transmission.one.mirror",
+   "NS.locus.transmission.one.span_20"
+  ],
+  "NS.locus.transmission.five": [
+   "NS.locus.transmission.one",
+   "NS.stretch.transmission.five",
+   "NS.locus.transmission.five.drop_freq",
+   "NS.locus.transmission.five.drop_survive",
+   "NS.locus.transmission.five.drop_share",
+   "NS.locus.transmission.five.mirror",
+   "NS.locus.transmission.one.span_20"
+  ],
+  "NS.locus.carriers.one": [
+   "NS.locus.carriers.five",
+   "NS.stretch.carriers.one",
+   "NS.locus.carriers.one.drop_freq",
+   "NS.locus.carriers.one.drop_survive",
+   "NS.locus.carriers.one.drop_count",
+   "NS.locus.carriers.one.mirror",
+   "NS.locus.carriers.one.span_20"
+  ],
+  "NS.locus.carriers.five": [
+   "NS.locus.carriers.one",
+   "NS.stretch.carriers.five",
+   "NS.locus.carriers.five.drop_freq",
+   "NS.locus.carriers.five.drop_survive",
+   "NS.locus.carriers.five.drop_count",
+   "NS.locus.carriers.five.mirror",
+   "NS.locus.carriers.one.span_20"
+  ],
+  "NS.stretch.transmission.one": [
+   "NS.locus.transmission.one",
+   "NS.stretch.transmission.five",
+   "NS.stretch.transmission.one.drop_freq",
+   "NS.stretch.transmission.one.drop_survive",
+   "NS.stretch.transmission.one.drop_share",
+   "NS.locus.transmission.one.mirror",
+   "NS.stretch.transmission.one.span_20"
+  ],
+  "NS.stretch.transmission.five": [
+   "NS.locus.transmission.five",
+   "NS.stretch.transmission.one",
+   "NS.stretch.transmission.five.drop_freq",
+   "NS.stretch.transmission.five.drop_survive",
+   "NS.stretch.transmission.five.drop_share",
+   "NS.locus.transmission.five.mirror",
+   "NS.stretch.transmission.one.span_20"
+  ],
+  "NS.stretch.carriers.one": [
+   "NS.locus.carriers.one",
+   "NS.stretch.carriers.five",
+   "NS.stretch.carriers.one.drop_freq",
+   "NS.stretch.carriers.one.drop_survive",
+   "NS.stretch.carriers.one.drop_count",
+   "NS.locus.carriers.one.mirror",
+   "NS.stretch.carriers.one.span_20"
+  ],
+  "NS.stretch.carriers.five": [
+   "NS.locus.carriers.five",
+   "NS.stretch.carriers.one",
+   "NS.stretch.carriers.five.drop_freq",
+   "NS.stretch.carriers.five.drop_survive",
+   "NS.stretch.carriers.five.drop_count",
+   "NS.locus.carriers.five.mirror",
+   "NS.stretch.carriers.one.span_20"
+  ],
+  "O_anch": [
+   "O_anch.transport_add_start_D",
+   "O_anch.transport_add_survive_DD",
+   "O_anch.transport_add_survive_Dd",
+   "O_anch.transport_add_survive_dd",
+   "O_anch.transport_drop_pass_Dd_D",
+   "O_anch.transport_glossary"
+  ]
+ },
+ "groups": [
+  {
+   "vector": "HHHHHHHNHHHFFFFFFFFHH",
+   "members": [
+    "NS.locus.transmission.one",
+    "NS.locus.transmission.five",
+    "NS.locus.transmission.one.span_20"
+   ],
+   "name": "g1"
+  },
+  {
+   "vector": "HHFFFHFNHFHFFFFFFFFHF",
+   "members": [
+    "NS.locus.carriers.one",
+    "NS.locus.carriers.five",
+    "NS.locus.carriers.one.span_20"
+   ],
+   "name": "g2"
+  },
+  {
+   "vector": "NNNNNNNNNNHHFFFHFFFFF",
+   "members": [
+    "NS.stretch.transmission.one",
+    "NS.stretch.transmission.five",
+    "NS.stretch.carriers.one",
+    "NS.stretch.carriers.five",
+    "NS.stretch.transmission.one.span_20",
+    "NS.stretch.carriers.one.span_20"
+   ],
+   "name": "g3"
+  },
+  {
+   "vector": "FFFFFFFNFFHFFFFFFFFFF",
+   "members": [
+    "NS.locus.transmission.one.drop_freq",
+    "NS.locus.transmission.five.drop_freq",
+    "NS.locus.carriers.one.drop_freq",
+    "NS.locus.carriers.one.drop_count",
+    "NS.locus.carriers.five.drop_freq",
+    "NS.locus.carriers.five.drop_count"
+   ],
+   "name": "g4"
+  },
+  {
+   "vector": "HFHFFFFNFHHFFFFFFFFFF",
+   "members": [
+    "NS.locus.transmission.one.drop_survive",
+    "NS.locus.transmission.five.drop_survive"
+   ],
+   "name": "g5"
+  },
+  {
+   "vector": "FFFFFFFNFFFFFFFFFFFFF",
+   "members": [
+    "NS.locus.transmission.one.drop_share",
+    "NS.locus.transmission.five.drop_share"
+   ],
+   "name": "g6"
+  },
+  {
+   "vector": "HFFFFFFNFFHFFFFFFFFFF",
+   "members": [
+    "NS.locus.carriers.one.drop_survive",
+    "NS.locus.carriers.five.drop_survive"
+   ],
+   "name": "g7"
+  },
+  {
+   "vector": "NNNNNNNNNNFFFFFFFFFFF",
+   "members": [
+    "NS.stretch.transmission.one.drop_freq",
+    "NS.stretch.transmission.one.drop_survive",
+    "NS.stretch.transmission.one.drop_share",
+    "NS.stretch.transmission.five.drop_freq",
+    "NS.stretch.transmission.five.drop_survive",
+    "NS.stretch.transmission.five.drop_share",
+    "NS.stretch.carriers.one.drop_freq",
+    "NS.stretch.carriers.one.drop_survive",
+    "NS.stretch.carriers.one.drop_count",
+    "NS.stretch.carriers.five.drop_freq",
+    "NS.stretch.carriers.five.drop_survive",
+    "NS.stretch.carriers.five.drop_count"
+   ],
+   "name": "g8"
+  },
+  {
+   "vector": "NNNNNNNNNNHHHHHFFFFFF",
+   "members": [
+    "NS.locus.transmission.one.mirror",
+    "NS.locus.transmission.five.mirror",
+    "NS.locus.carriers.one.mirror",
+    "NS.locus.carriers.five.mirror"
+   ],
+   "name": "g9"
+  }
+ ],
+ "runner_counts": {
+  "_form": "per member, per source, per reading/order: [kept, out, not_comparable, kept_on_marked T1, kept_on_marked T2]; the M6_two marked column of the four locus-B mirrors is reported, not asserted",
+  "rows": {
+   "M6_one": {
+    "NS.locus.transmission.one": {
+     "i/failure_first": [
+      511,
+      0,
+      512,
+      511,
+      511
+     ],
+     "i/nc_first": [
+      511,
+      0,
+      512,
+      511,
+      511
+     ],
+     "ii/failure_first": [
+      511,
+      0,
+      512,
+      511,
+      511
+     ],
+     "ii/nc_first": [
+      511,
+      0,
+      512,
+      511,
+      511
+     ]
+    },
+    "NS.locus.transmission.five": {
+     "i/failure_first": [
+      511,
+      0,
+      512,
+      511,
+      511
+     ],
+     "i/nc_first": [
+      511,
+      0,
+      512,
+      511,
+      511
+     ],
+     "ii/failure_first": [
+      511,
+      0,
+      512,
+      511,
+      511
+     ],
+     "ii/nc_first": [
+      511,
+      0,
+      512,
+      511,
+      511
+     ]
+    },
+    "NS.locus.carriers.one": {
+     "i/failure_first": [
+      15,
+      992,
+      16,
+      15,
+      15
+     ],
+     "i/nc_first": [
+      15,
+      496,
+      512,
+      15,
+      15
+     ],
+     "ii/failure_first": [
+      15,
+      992,
+      16,
+      15,
+      15
+     ],
+     "ii/nc_first": [
+      15,
+      496,
+      512,
+      15,
+      15
+     ]
+    },
+    "NS.locus.carriers.five": {
+     "i/failure_first": [
+      15,
+      992,
+      16,
+      15,
+      15
+     ],
+     "i/nc_first": [
+      15,
+      496,
+      512,
+      15,
+      15
+     ],
+     "ii/failure_first": [
+      15,
+      992,
+      16,
+      15,
+      15
+     ],
+     "ii/nc_first": [
+      15,
+      496,
+      512,
+      15,
+      15
+     ]
+    },
+    "NS.stretch.transmission.one": {
+     "i/failure_first": [
+      0,
+      0,
+      1023,
+      0,
+      0
+     ],
+     "i/nc_first": [
+      0,
+      0,
+      1023,
+      0,
+      0
+     ],
+     "ii/failure_first": [
+      0,
+      0,
+      1023,
+      0,
+      0
+     ],
+     "ii/nc_first": [
+      0,
+      0,
+      1023,
+      0,
+      0
+     ]
+    },
+    "NS.stretch.transmission.five": {
+     "i/failure_first": [
+      0,
+      0,
+      1023,
+      0,
+      0
+     ],
+     "i/nc_first": [
+      0,
+      0,
+      1023,
+      0,
+      0
+     ],
+     "ii/failure_first": [
+      0,
+      0,
+      1023,
+      0,
+      0
+     ],
+     "ii/nc_first": [
+      0,
+      0,
+      1023,
+      0,
+      0
+     ]
+    },
+    "NS.stretch.carriers.one": {
+     "i/failure_first": [
+      0,
+      0,
+      1023,
+      0,
+      0
+     ],
+     "i/nc_first": [
+      0,
+      0,
+      1023,
+      0,
+      0
+     ],
+     "ii/failure_first": [
+      0,
+      0,
+      1023,
+      0,
+      0
+     ],
+     "ii/nc_first": [
+      0,
+      0,
+      1023,
+      0,
+      0
+     ]
+    },
+    "NS.stretch.carriers.five": {
+     "i/failure_first": [
+      0,
+      0,
+      1023,
+      0,
+      0
+     ],
+     "i/nc_first": [
+      0,
+      0,
+      1023,
+      0,
+      0
+     ],
+     "ii/failure_first": [
+      0,
+      0,
+      1023,
+      0,
+      0
+     ],
+     "ii/nc_first": [
+      0,
+      0,
+      1023,
+      0,
+      0
+     ]
+    },
+    "NS.locus.transmission.one.drop_freq": {
+     "i/failure_first": [
+      0,
+      1022,
+      1,
+      0,
+      0
+     ],
+     "i/nc_first": [
+      0,
+      511,
+      512,
+      0,
+      0
+     ],
+     "ii/failure_first": [
+      0,
+      1022,
+      1,
+      0,
+      0
+     ],
+     "ii/nc_first": [
+      0,
+      511,
+      512,
+      0,
+      0
+     ]
+    },
+    "NS.locus.transmission.one.drop_survive": {
+     "i/failure_first": [
+      7,
+      1008,
+      8,
+      7,
+      7
+     ],
+     "i/nc_first": [
+      7,
+      504,
+      512,
+      7,
+      7
+     ],
+     "ii/failure_first": [
+      7,
+      1008,
+      8,
+      7,
+      7
+     ],
+     "ii/nc_first": [
+      7,
+      504,
+      512,
+      7,
+      7
+     ]
+    },
+    "NS.locus.transmission.one.drop_share": {
+     "i/failure_first": [
+      0,
+      1022,
+      1,
+      0,
+      0
+     ],
+     "i/nc_first": [
+      0,
+      511,
+      512,
+      0,
+      0
+     ],
+     "ii/failure_first": [
+      0,
+      1022,
+      1,
+      0,
+      0
+     ],
+     "ii/nc_first": [
+      0,
+      511,
+      512,
+      0,
+      0
+     ]
+    },
+    "NS.locus.transmission.five.drop_freq": {
+     "i/failure_first": [
+      0,
+      1022,
+      1,
+      0,
+      0
+     ],
+     "i/nc_first": [
+      0,
+      511,
+      512,
+      0,
+      0
+     ],
+     "ii/failure_first": [
+      0,
+      1022,
+      1,
+      0,
+      0
+     ],
+     "ii/nc_first": [
+      0,
+      511,
+      512,
+      0,
+      0
+     ]
+    },
+    "NS.locus.transmission.five.drop_survive": {
+     "i/failure_first": [
+      7,
+      1008,
+      8,
+      7,
+      7
+     ],
+     "i/nc_first": [
+      7,
+      504,
+      512,
+      7,
+      7
+     ],
+     "ii/failure_first": [
+      7,
+      1008,
+      8,
+      7,
+      7
+     ],
+     "ii/nc_first": [
+      7,
+      504,
+      512,
+      7,
+      7
+     ]
+    },
+    "NS.locus.transmission.five.drop_share": {
+     "i/failure_first": [
+      0,
+      1022,
+      1,
+      0,
+      0
+     ],
+     "i/nc_first": [
+      0,
+      511,
+      512,
+      0,
+      0
+     ],
+     "ii/failure_first": [
+      0,
+      1022,
+      1,
+      0,
+      0
+     ],
+     "ii/nc_first": [
+      0,
+      511,
+      512,
+      0,
+      0
+     ]
+    },
+    "NS.locus.carriers.one.drop_freq": {
+     "i/failure_first": [
+      0,
+      1022,
+      1,
+      0,
+      0
+     ],
+     "i/nc_first": [
+      0,
+      511,
+      512,
+      0,
+      0
+     ],
+     "ii/failure_first": [
+      0,
+      1022,
+      1,
+      0,
+      0
+     ],
+     "ii/nc_first": [
+      0,
+      511,
+      512,
+      0,
+      0
+     ]
+    },
+    "NS.locus.carriers.one.drop_survive": {
+     "i/failure_first": [
+      1,
+      1020,
+      2,
+      1,
+      1
+     ],
+     "i/nc_first": [
+      1,
+      510,
+      512,
+      1,
+      1
+     ],
+     "ii/failure_first": [
+      1,
+      1020,
+      2,
+      1,
+      1
+     ],
+     "ii/nc_first": [
+      1,
+      510,
+      512,
+      1,
+      1
+     ]
+    },
+    "NS.locus.carriers.one.drop_count": {
+     "i/failure_first": [
+      0,
+      1022,
+      1,
+      0,
+      0
+     ],
+     "i/nc_first": [
+      0,
+      511,
+      512,
+      0,
+      0
+     ],
+     "ii/failure_first": [
+      0,
+      1022,
+      1,
+      0,
+      0
+     ],
+     "ii/nc_first": [
+      0,
+      511,
+      512,
+      0,
+      0
+     ]
+    },
+    "NS.locus.carriers.five.drop_freq": {
+     "i/failure_first": [
+      0,
+      1022,
+      1,
+      0,
+      0
+     ],
+     "i/nc_first": [
+      0,
+      511,
+      512,
+      0,
+      0
+     ],
+     "ii/failure_first": [
+      0,
+      1022,
+      1,
+      0,
+      0
+     ],
+     "ii/nc_first": [
+      0,
+      511,
+      512,
+      0,
+      0
+     ]
+    },
+    "NS.locus.carriers.five.drop_survive": {
+     "i/failure_first": [
+      1,
+      1020,
+      2,
+      1,
+      1
+     ],
+     "i/nc_first": [
+      1,
+      510,
+      512,
+      1,
+      1
+     ],
+     "ii/failure_first": [
+      1,
+      1020,
+      2,
+      1,
+      1
+     ],
+     "ii/nc_first": [
+      1,
+      510,
+      512,
+      1,
+      1
+     ]
+    },
+    "NS.locus.carriers.five.drop_count": {
+     "i/failure_first": [
+      0,
+      1022,
+      1,
+      0,
+      0
+     ],
+     "i/nc_first": [
+      0,
+      511,
+      512,
+      0,
+      0
+     ],
+     "ii/failure_first": [
+      0,
+      1022,
+      1,
+      0,
+      0
+     ],
+     "ii/nc_first": [
+      0,
+      511,
+      512,
+      0,
+      0
+     ]
+    },
+    "NS.stretch.transmission.one.drop_freq": {
+     "i/failure_first": [
+      0,
+      0,
+      1023,
+      0,
+      0
+     ],
+     "i/nc_first": [
+      0,
+      0,
+      1023,
+      0,
+      0
+     ],
+     "ii/failure_first": [
+      0,
+      0,
+      1023,
+      0,
+      0
+     ],
+     "ii/nc_first": [
+      0,
+      0,
+      1023,
+      0,
+      0
+     ]
+    },
+    "NS.stretch.transmission.one.drop_survive": {
+     "i/failure_first": [
+      0,
+      0,
+      1023,
+      0,
+      0
+     ],
+     "i/nc_first": [
+      0,
+      0,
+      1023,
+      0,
+      0
+     ],
+     "ii/failure_first": [
+      0,
+      0,
+      1023,
+      0,
+      0
+     ],
+     "ii/nc_first": [
+      0,
+      0,
+      1023,
+      0,
+      0
+     ]
+    },
+    "NS.stretch.transmission.one.drop_share": {
+     "i/failure_first": [
+      0,
+      0,
+      1023,
+      0,
+      0
+     ],
+     "i/nc_first": [
+      0,
+      0,
+      1023,
+      0,
+      0
+     ],
+     "ii/failure_first": [
+      0,
+      0,
+      1023,
+      0,
+      0
+     ],
+     "ii/nc_first": [
+      0,
+      0,
+      1023,
+      0,
+      0
+     ]
+    },
+    "NS.stretch.transmission.five.drop_freq": {
+     "i/failure_first": [
+      0,
+      0,
+      1023,
+      0,
+      0
+     ],
+     "i/nc_first": [
+      0,
+      0,
+      1023,
+      0,
+      0
+     ],
+     "ii/failure_first": [
+      0,
+      0,
+      1023,
+      0,
+      0
+     ],
+     "ii/nc_first": [
+      0,
+      0,
+      1023,
+      0,
+      0
+     ]
+    },
+    "NS.stretch.transmission.five.drop_survive": {
+     "i/failure_first": [
+      0,
+      0,
+      1023,
+      0,
+      0
+     ],
+     "i/nc_first": [
+      0,
+      0,
+      1023,
+      0,
+      0
+     ],
+     "ii/failure_first": [
+      0,
+      0,
+      1023,
+      0,
+      0
+     ],
+     "ii/nc_first": [
+      0,
+      0,
+      1023,
+      0,
+      0
+     ]
+    },
+    "NS.stretch.transmission.five.drop_share": {
+     "i/failure_first": [
+      0,
+      0,
+      1023,
+      0,
+      0
+     ],
+     "i/nc_first": [
+      0,
+      0,
+      1023,
+      0,
+      0
+     ],
+     "ii/failure_first": [
+      0,
+      0,
+      1023,
+      0,
+      0
+     ],
+     "ii/nc_first": [
+      0,
+      0,
+      1023,
+      0,
+      0
+     ]
+    },
+    "NS.stretch.carriers.one.drop_freq": {
+     "i/failure_first": [
+      0,
+      0,
+      1023,
+      0,
+      0
+     ],
+     "i/nc_first": [
+      0,
+      0,
+      1023,
+      0,
+      0
+     ],
+     "ii/failure_first": [
+      0,
+      0,
+      1023,
+      0,
+      0
+     ],
+     "ii/nc_first": [
+      0,
+      0,
+      1023,
+      0,
+      0
+     ]
+    },
+    "NS.stretch.carriers.one.drop_survive": {
+     "i/failure_first": [
+      0,
+      0,
+      1023,
+      0,
+      0
+     ],
+     "i/nc_first": [
+      0,
+      0,
+      1023,
+      0,
+      0
+     ],
+     "ii/failure_first": [
+      0,
+      0,
+      1023,
+      0,
+      0
+     ],
+     "ii/nc_first": [
+      0,
+      0,
+      1023,
+      0,
+      0
+     ]
+    },
+    "NS.stretch.carriers.one.drop_count": {
+     "i/failure_first": [
+      0,
+      0,
+      1023,
+      0,
+      0
+     ],
+     "i/nc_first": [
+      0,
+      0,
+      1023,
+      0,
+      0
+     ],
+     "ii/failure_first": [
+      0,
+      0,
+      1023,
+      0,
+      0
+     ],
+     "ii/nc_first": [
+      0,
+      0,
+      1023,
+      0,
+      0
+     ]
+    },
+    "NS.stretch.carriers.five.drop_freq": {
+     "i/failure_first": [
+      0,
+      0,
+      1023,
+      0,
+      0
+     ],
+     "i/nc_first": [
+      0,
+      0,
+      1023,
+      0,
+      0
+     ],
+     "ii/failure_first": [
+      0,
+      0,
+      1023,
+      0,
+      0
+     ],
+     "ii/nc_first": [
+      0,
+      0,
+      1023,
+      0,
+      0
+     ]
+    },
+    "NS.stretch.carriers.five.drop_survive": {
+     "i/failure_first": [
+      0,
+      0,
+      1023,
+      0,
+      0
+     ],
+     "i/nc_first": [
+      0,
+      0,
+      1023,
+      0,
+      0
+     ],
+     "ii/failure_first": [
+      0,
+      0,
+      1023,
+      0,
+      0
+     ],
+     "ii/nc_first": [
+      0,
+      0,
+      1023,
+      0,
+      0
+     ]
+    },
+    "NS.stretch.carriers.five.drop_count": {
+     "i/failure_first": [
+      0,
+      0,
+      1023,
+      0,
+      0
+     ],
+     "i/nc_first": [
+      0,
+      0,
+      1023,
+      0,
+      0
+     ],
+     "ii/failure_first": [
+      0,
+      0,
+      1023,
+      0,
+      0
+     ],
+     "ii/nc_first": [
+      0,
+      0,
+      1023,
+      0,
+      0
+     ]
+    },
+    "NS.locus.transmission.one.mirror": {
+     "i/failure_first": [
+      0,
+      0,
+      1023,
+      0,
+      0
+     ],
+     "i/nc_first": [
+      0,
+      0,
+      1023,
+      0,
+      0
+     ],
+     "ii/failure_first": [
+      0,
+      0,
+      1023,
+      0,
+      0
+     ],
+     "ii/nc_first": [
+      0,
+      0,
+      1023,
+      0,
+      0
+     ]
+    },
+    "NS.locus.transmission.five.mirror": {
+     "i/failure_first": [
+      0,
+      0,
+      1023,
+      0,
+      0
+     ],
+     "i/nc_first": [
+      0,
+      0,
+      1023,
+      0,
+      0
+     ],
+     "ii/failure_first": [
+      0,
+      0,
+      1023,
+      0,
+      0
+     ],
+     "ii/nc_first": [
+      0,
+      0,
+      1023,
+      0,
+      0
+     ]
+    },
+    "NS.locus.carriers.one.mirror": {
+     "i/failure_first": [
+      0,
+      0,
+      1023,
+      0,
+      0
+     ],
+     "i/nc_first": [
+      0,
+      0,
+      1023,
+      0,
+      0
+     ],
+     "ii/failure_first": [
+      0,
+      0,
+      1023,
+      0,
+      0
+     ],
+     "ii/nc_first": [
+      0,
+      0,
+      1023,
+      0,
+      0
+     ]
+    },
+    "NS.locus.carriers.five.mirror": {
+     "i/failure_first": [
+      0,
+      0,
+      1023,
+      0,
+      0
+     ],
+     "i/nc_first": [
+      0,
+      0,
+      1023,
+      0,
+      0
+     ],
+     "ii/failure_first": [
+      0,
+      0,
+      1023,
+      0,
+      0
+     ],
+     "ii/nc_first": [
+      0,
+      0,
+      1023,
+      0,
+      0
+     ]
+    },
+    "NS.locus.transmission.one.span_20": {
+     "i/failure_first": [
+      511,
+      0,
+      512,
+      511,
+      511
+     ],
+     "i/nc_first": [
+      511,
+      0,
+      512,
+      511,
+      511
+     ],
+     "ii/failure_first": [
+      511,
+      0,
+      512,
+      511,
+      511
+     ],
+     "ii/nc_first": [
+      511,
+      0,
+      512,
+      511,
+      511
+     ]
+    },
+    "NS.locus.carriers.one.span_20": {
+     "i/failure_first": [
+      15,
+      992,
+      16,
+      15,
+      15
+     ],
+     "i/nc_first": [
+      15,
+      496,
+      512,
+      15,
+      15
+     ],
+     "ii/failure_first": [
+      15,
+      992,
+      16,
+      15,
+      15
+     ],
+     "ii/nc_first": [
+      15,
+      496,
+      512,
+      15,
+      15
+     ]
+    },
+    "NS.stretch.transmission.one.span_20": {
+     "i/failure_first": [
+      0,
+      0,
+      1023,
+      0,
+      0
+     ],
+     "i/nc_first": [
+      0,
+      0,
+      1023,
+      0,
+      0
+     ],
+     "ii/failure_first": [
+      0,
+      0,
+      1023,
+      0,
+      0
+     ],
+     "ii/nc_first": [
+      0,
+      0,
+      1023,
+      0,
+      0
+     ]
+    },
+    "NS.stretch.carriers.one.span_20": {
+     "i/failure_first": [
+      0,
+      0,
+      1023,
+      0,
+      0
+     ],
+     "i/nc_first": [
+      0,
+      0,
+      1023,
+      0,
+      0
+     ],
+     "ii/failure_first": [
+      0,
+      0,
+      1023,
+      0,
+      0
+     ],
+     "ii/nc_first": [
+      0,
+      0,
+      1023,
+      0,
+      0
+     ]
+    }
+   },
+   "M6_two": {
+    "NS.locus.transmission.one": {
+     "i/failure_first": [
+      7,
+      2040,
+      0,
+      0,
+      0
+     ],
+     "i/nc_first": [
+      7,
+      2040,
+      0,
+      0,
+      0
+     ],
+     "ii/failure_first": [
+      7,
+      2040,
+      0,
+      0,
+      0
+     ],
+     "ii/nc_first": [
+      7,
+      2040,
+      0,
+      0,
+      0
+     ]
+    },
+    "NS.locus.transmission.five": {
+     "i/failure_first": [
+      7,
+      2040,
+      0,
+      0,
+      0
+     ],
+     "i/nc_first": [
+      7,
+      2040,
+      0,
+      0,
+      0
+     ],
+     "ii/failure_first": [
+      7,
+      2040,
+      0,
+      0,
+      0
+     ],
+     "ii/nc_first": [
+      7,
+      2040,
+      0,
+      0,
+      0
+     ]
+    },
+    "NS.locus.carriers.one": {
+     "i/failure_first": [
+      3,
+      2044,
+      0,
+      0,
+      0
+     ],
+     "i/nc_first": [
+      3,
+      2044,
+      0,
+      0,
+      0
+     ],
+     "ii/failure_first": [
+      3,
+      2044,
+      0,
+      0,
+      0
+     ],
+     "ii/nc_first": [
+      3,
+      2044,
+      0,
+      0,
+      0
+     ]
+    },
+    "NS.locus.carriers.five": {
+     "i/failure_first": [
+      3,
+      2044,
+      0,
+      0,
+      0
+     ],
+     "i/nc_first": [
+      3,
+      2044,
+      0,
+      0,
+      0
+     ],
+     "ii/failure_first": [
+      3,
+      2044,
+      0,
+      0,
+      0
+     ],
+     "ii/nc_first": [
+      3,
+      2044,
+      0,
+      0,
+      0
+     ]
+    },
+    "NS.stretch.transmission.one": {
+     "i/failure_first": [
+      7,
+      2040,
+      0,
+      3,
+      3
+     ],
+     "i/nc_first": [
+      7,
+      2040,
+      0,
+      3,
+      3
+     ],
+     "ii/failure_first": [
+      7,
+      2040,
+      0,
+      3,
+      3
+     ],
+     "ii/nc_first": [
+      7,
+      2040,
+      0,
+      3,
+      3
+     ]
+    },
+    "NS.stretch.transmission.five": {
+     "i/failure_first": [
+      7,
+      2040,
+      0,
+      3,
+      3
+     ],
+     "i/nc_first": [
+      7,
+      2040,
+      0,
+      3,
+      3
+     ],
+     "ii/failure_first": [
+      7,
+      2040,
+      0,
+      3,
+      3
+     ],
+     "ii/nc_first": [
+      7,
+      2040,
+      0,
+      3,
+      3
+     ]
+    },
+    "NS.stretch.carriers.one": {
+     "i/failure_first": [
+      7,
+      2040,
+      0,
+      3,
+      3
+     ],
+     "i/nc_first": [
+      7,
+      2040,
+      0,
+      3,
+      3
+     ],
+     "ii/failure_first": [
+      7,
+      2040,
+      0,
+      3,
+      3
+     ],
+     "ii/nc_first": [
+      7,
+      2040,
+      0,
+      3,
+      3
+     ]
+    },
+    "NS.stretch.carriers.five": {
+     "i/failure_first": [
+      7,
+      2040,
+      0,
+      3,
+      3
+     ],
+     "i/nc_first": [
+      7,
+      2040,
+      0,
+      3,
+      3
+     ],
+     "ii/failure_first": [
+      7,
+      2040,
+      0,
+      3,
+      3
+     ],
+     "ii/nc_first": [
+      7,
+      2040,
+      0,
+      3,
+      3
+     ]
+    },
+    "NS.locus.transmission.one.drop_freq": {
+     "i/failure_first": [
+      1,
+      2046,
+      0,
+      0,
+      0
+     ],
+     "i/nc_first": [
+      1,
+      2046,
+      0,
+      0,
+      0
+     ],
+     "ii/failure_first": [
+      1,
+      2046,
+      0,
+      0,
+      0
+     ],
+     "ii/nc_first": [
+      1,
+      2046,
+      0,
+      0,
+      0
+     ]
+    },
+    "NS.locus.transmission.one.drop_survive": {
+     "i/failure_first": [
+      1,
+      2046,
+      0,
+      0,
+      0
+     ],
+     "i/nc_first": [
+      1,
+      2046,
+      0,
+      0,
+      0
+     ],
+     "ii/failure_first": [
+      1,
+      2046,
+      0,
+      0,
+      0
+     ],
+     "ii/nc_first": [
+      1,
+      2046,
+      0,
+      0,
+      0
+     ]
+    },
+    "NS.locus.transmission.one.drop_share": {
+     "i/failure_first": [
+      0,
+      2047,
+      0,
+      0,
+      0
+     ],
+     "i/nc_first": [
+      0,
+      2047,
+      0,
+      0,
+      0
+     ],
+     "ii/failure_first": [
+      0,
+      2047,
+      0,
+      0,
+      0
+     ],
+     "ii/nc_first": [
+      0,
+      2047,
+      0,
+      0,
+      0
+     ]
+    },
+    "NS.locus.transmission.five.drop_freq": {
+     "i/failure_first": [
+      1,
+      2046,
+      0,
+      0,
+      0
+     ],
+     "i/nc_first": [
+      1,
+      2046,
+      0,
+      0,
+      0
+     ],
+     "ii/failure_first": [
+      1,
+      2046,
+      0,
+      0,
+      0
+     ],
+     "ii/nc_first": [
+      1,
+      2046,
+      0,
+      0,
+      0
+     ]
+    },
+    "NS.locus.transmission.five.drop_survive": {
+     "i/failure_first": [
+      1,
+      2046,
+      0,
+      0,
+      0
+     ],
+     "i/nc_first": [
+      1,
+      2046,
+      0,
+      0,
+      0
+     ],
+     "ii/failure_first": [
+      1,
+      2046,
+      0,
+      0,
+      0
+     ],
+     "ii/nc_first": [
+      1,
+      2046,
+      0,
+      0,
+      0
+     ]
+    },
+    "NS.locus.transmission.five.drop_share": {
+     "i/failure_first": [
+      0,
+      2047,
+      0,
+      0,
+      0
+     ],
+     "i/nc_first": [
+      0,
+      2047,
+      0,
+      0,
+      0
+     ],
+     "ii/failure_first": [
+      0,
+      2047,
+      0,
+      0,
+      0
+     ],
+     "ii/nc_first": [
+      0,
+      2047,
+      0,
+      0,
+      0
+     ]
+    },
+    "NS.locus.carriers.one.drop_freq": {
+     "i/failure_first": [
+      1,
+      2046,
+      0,
+      0,
+      0
+     ],
+     "i/nc_first": [
+      1,
+      2046,
+      0,
+      0,
+      0
+     ],
+     "ii/failure_first": [
+      1,
+      2046,
+      0,
+      0,
+      0
+     ],
+     "ii/nc_first": [
+      1,
+      2046,
+      0,
+      0,
+      0
+     ]
+    },
+    "NS.locus.carriers.one.drop_survive": {
+     "i/failure_first": [
+      1,
+      2046,
+      0,
+      0,
+      0
+     ],
+     "i/nc_first": [
+      1,
+      2046,
+      0,
+      0,
+      0
+     ],
+     "ii/failure_first": [
+      1,
+      2046,
+      0,
+      0,
+      0
+     ],
+     "ii/nc_first": [
+      1,
+      2046,
+      0,
+      0,
+      0
+     ]
+    },
+    "NS.locus.carriers.one.drop_count": {
+     "i/failure_first": [
+      1,
+      2046,
+      0,
+      0,
+      0
+     ],
+     "i/nc_first": [
+      1,
+      2046,
+      0,
+      0,
+      0
+     ],
+     "ii/failure_first": [
+      1,
+      2046,
+      0,
+      0,
+      0
+     ],
+     "ii/nc_first": [
+      1,
+      2046,
+      0,
+      0,
+      0
+     ]
+    },
+    "NS.locus.carriers.five.drop_freq": {
+     "i/failure_first": [
+      1,
+      2046,
+      0,
+      0,
+      0
+     ],
+     "i/nc_first": [
+      1,
+      2046,
+      0,
+      0,
+      0
+     ],
+     "ii/failure_first": [
+      1,
+      2046,
+      0,
+      0,
+      0
+     ],
+     "ii/nc_first": [
+      1,
+      2046,
+      0,
+      0,
+      0
+     ]
+    },
+    "NS.locus.carriers.five.drop_survive": {
+     "i/failure_first": [
+      1,
+      2046,
+      0,
+      0,
+      0
+     ],
+     "i/nc_first": [
+      1,
+      2046,
+      0,
+      0,
+      0
+     ],
+     "ii/failure_first": [
+      1,
+      2046,
+      0,
+      0,
+      0
+     ],
+     "ii/nc_first": [
+      1,
+      2046,
+      0,
+      0,
+      0
+     ]
+    },
+    "NS.locus.carriers.five.drop_count": {
+     "i/failure_first": [
+      1,
+      2046,
+      0,
+      0,
+      0
+     ],
+     "i/nc_first": [
+      1,
+      2046,
+      0,
+      0,
+      0
+     ],
+     "ii/failure_first": [
+      1,
+      2046,
+      0,
+      0,
+      0
+     ],
+     "ii/nc_first": [
+      1,
+      2046,
+      0,
+      0,
+      0
+     ]
+    },
+    "NS.stretch.transmission.one.drop_freq": {
+     "i/failure_first": [
+      0,
+      2047,
+      0,
+      0,
+      0
+     ],
+     "i/nc_first": [
+      0,
+      2047,
+      0,
+      0,
+      0
+     ],
+     "ii/failure_first": [
+      0,
+      2047,
+      0,
+      0,
+      0
+     ],
+     "ii/nc_first": [
+      0,
+      2047,
+      0,
+      0,
+      0
+     ]
+    },
+    "NS.stretch.transmission.one.drop_survive": {
+     "i/failure_first": [
+      0,
+      2047,
+      0,
+      0,
+      0
+     ],
+     "i/nc_first": [
+      0,
+      2047,
+      0,
+      0,
+      0
+     ],
+     "ii/failure_first": [
+      0,
+      2047,
+      0,
+      0,
+      0
+     ],
+     "ii/nc_first": [
+      0,
+      2047,
+      0,
+      0,
+      0
+     ]
+    },
+    "NS.stretch.transmission.one.drop_share": {
+     "i/failure_first": [
+      0,
+      2047,
+      0,
+      0,
+      0
+     ],
+     "i/nc_first": [
+      0,
+      2047,
+      0,
+      0,
+      0
+     ],
+     "ii/failure_first": [
+      0,
+      2047,
+      0,
+      0,
+      0
+     ],
+     "ii/nc_first": [
+      0,
+      2047,
+      0,
+      0,
+      0
+     ]
+    },
+    "NS.stretch.transmission.five.drop_freq": {
+     "i/failure_first": [
+      0,
+      2047,
+      0,
+      0,
+      0
+     ],
+     "i/nc_first": [
+      0,
+      2047,
+      0,
+      0,
+      0
+     ],
+     "ii/failure_first": [
+      0,
+      2047,
+      0,
+      0,
+      0
+     ],
+     "ii/nc_first": [
+      0,
+      2047,
+      0,
+      0,
+      0
+     ]
+    },
+    "NS.stretch.transmission.five.drop_survive": {
+     "i/failure_first": [
+      0,
+      2047,
+      0,
+      0,
+      0
+     ],
+     "i/nc_first": [
+      0,
+      2047,
+      0,
+      0,
+      0
+     ],
+     "ii/failure_first": [
+      0,
+      2047,
+      0,
+      0,
+      0
+     ],
+     "ii/nc_first": [
+      0,
+      2047,
+      0,
+      0,
+      0
+     ]
+    },
+    "NS.stretch.transmission.five.drop_share": {
+     "i/failure_first": [
+      0,
+      2047,
+      0,
+      0,
+      0
+     ],
+     "i/nc_first": [
+      0,
+      2047,
+      0,
+      0,
+      0
+     ],
+     "ii/failure_first": [
+      0,
+      2047,
+      0,
+      0,
+      0
+     ],
+     "ii/nc_first": [
+      0,
+      2047,
+      0,
+      0,
+      0
+     ]
+    },
+    "NS.stretch.carriers.one.drop_freq": {
+     "i/failure_first": [
+      0,
+      2047,
+      0,
+      0,
+      0
+     ],
+     "i/nc_first": [
+      0,
+      2047,
+      0,
+      0,
+      0
+     ],
+     "ii/failure_first": [
+      0,
+      2047,
+      0,
+      0,
+      0
+     ],
+     "ii/nc_first": [
+      0,
+      2047,
+      0,
+      0,
+      0
+     ]
+    },
+    "NS.stretch.carriers.one.drop_survive": {
+     "i/failure_first": [
+      0,
+      2047,
+      0,
+      0,
+      0
+     ],
+     "i/nc_first": [
+      0,
+      2047,
+      0,
+      0,
+      0
+     ],
+     "ii/failure_first": [
+      0,
+      2047,
+      0,
+      0,
+      0
+     ],
+     "ii/nc_first": [
+      0,
+      2047,
+      0,
+      0,
+      0
+     ]
+    },
+    "NS.stretch.carriers.one.drop_count": {
+     "i/failure_first": [
+      0,
+      2047,
+      0,
+      0,
+      0
+     ],
+     "i/nc_first": [
+      0,
+      2047,
+      0,
+      0,
+      0
+     ],
+     "ii/failure_first": [
+      0,
+      2047,
+      0,
+      0,
+      0
+     ],
+     "ii/nc_first": [
+      0,
+      2047,
+      0,
+      0,
+      0
+     ]
+    },
+    "NS.stretch.carriers.five.drop_freq": {
+     "i/failure_first": [
+      0,
+      2047,
+      0,
+      0,
+      0
+     ],
+     "i/nc_first": [
+      0,
+      2047,
+      0,
+      0,
+      0
+     ],
+     "ii/failure_first": [
+      0,
+      2047,
+      0,
+      0,
+      0
+     ],
+     "ii/nc_first": [
+      0,
+      2047,
+      0,
+      0,
+      0
+     ]
+    },
+    "NS.stretch.carriers.five.drop_survive": {
+     "i/failure_first": [
+      0,
+      2047,
+      0,
+      0,
+      0
+     ],
+     "i/nc_first": [
+      0,
+      2047,
+      0,
+      0,
+      0
+     ],
+     "ii/failure_first": [
+      0,
+      2047,
+      0,
+      0,
+      0
+     ],
+     "ii/nc_first": [
+      0,
+      2047,
+      0,
+      0,
+      0
+     ]
+    },
+    "NS.stretch.carriers.five.drop_count": {
+     "i/failure_first": [
+      0,
+      2047,
+      0,
+      0,
+      0
+     ],
+     "i/nc_first": [
+      0,
+      2047,
+      0,
+      0,
+      0
+     ],
+     "ii/failure_first": [
+      0,
+      2047,
+      0,
+      0,
+      0
+     ],
+     "ii/nc_first": [
+      0,
+      2047,
+      0,
+      0,
+      0
+     ]
+    },
+    "NS.locus.transmission.one.mirror": {
+     "i/failure_first": [
+      31,
+      2016,
+      0,
+      0,
+      1
+     ],
+     "i/nc_first": [
+      31,
+      2016,
+      0,
+      0,
+      1
+     ],
+     "ii/failure_first": [
+      31,
+      2016,
+      0,
+      0,
+      1
+     ],
+     "ii/nc_first": [
+      31,
+      2016,
+      0,
+      0,
+      1
+     ]
+    },
+    "NS.locus.transmission.five.mirror": {
+     "i/failure_first": [
+      31,
+      2016,
+      0,
+      0,
+      1
+     ],
+     "i/nc_first": [
+      31,
+      2016,
+      0,
+      0,
+      1
+     ],
+     "ii/failure_first": [
+      31,
+      2016,
+      0,
+      0,
+      1
+     ],
+     "ii/nc_first": [
+      31,
+      2016,
+      0,
+      0,
+      1
+     ]
+    },
+    "NS.locus.carriers.one.mirror": {
+     "i/failure_first": [
+      31,
+      2016,
+      0,
+      0,
+      1
+     ],
+     "i/nc_first": [
+      31,
+      2016,
+      0,
+      0,
+      1
+     ],
+     "ii/failure_first": [
+      31,
+      2016,
+      0,
+      0,
+      1
+     ],
+     "ii/nc_first": [
+      31,
+      2016,
+      0,
+      0,
+      1
+     ]
+    },
+    "NS.locus.carriers.five.mirror": {
+     "i/failure_first": [
+      31,
+      2016,
+      0,
+      0,
+      1
+     ],
+     "i/nc_first": [
+      31,
+      2016,
+      0,
+      0,
+      1
+     ],
+     "ii/failure_first": [
+      31,
+      2016,
+      0,
+      0,
+      1
+     ],
+     "ii/nc_first": [
+      31,
+      2016,
+      0,
+      0,
+      1
+     ]
+    },
+    "NS.locus.transmission.one.span_20": {
+     "i/failure_first": [
+      7,
+      2040,
+      0,
+      0,
+      0
+     ],
+     "i/nc_first": [
+      7,
+      2040,
+      0,
+      0,
+      0
+     ],
+     "ii/failure_first": [
+      7,
+      2040,
+      0,
+      0,
+      0
+     ],
+     "ii/nc_first": [
+      7,
+      2040,
+      0,
+      0,
+      0
+     ]
+    },
+    "NS.locus.carriers.one.span_20": {
+     "i/failure_first": [
+      3,
+      2044,
+      0,
+      0,
+      0
+     ],
+     "i/nc_first": [
+      3,
+      2044,
+      0,
+      0,
+      0
+     ],
+     "ii/failure_first": [
+      3,
+      2044,
+      0,
+      0,
+      0
+     ],
+     "ii/nc_first": [
+      3,
+      2044,
+      0,
+      0,
+      0
+     ]
+    },
+    "NS.stretch.transmission.one.span_20": {
+     "i/failure_first": [
+      7,
+      2040,
+      0,
+      3,
+      3
+     ],
+     "i/nc_first": [
+      7,
+      2040,
+      0,
+      3,
+      3
+     ],
+     "ii/failure_first": [
+      7,
+      2040,
+      0,
+      3,
+      3
+     ],
+     "ii/nc_first": [
+      7,
+      2040,
+      0,
+      3,
+      3
+     ]
+    },
+    "NS.stretch.carriers.one.span_20": {
+     "i/failure_first": [
+      7,
+      2040,
+      0,
+      3,
+      3
+     ],
+     "i/nc_first": [
+      7,
+      2040,
+      0,
+      3,
+      3
+     ],
+     "ii/failure_first": [
+      7,
+      2040,
+      0,
+      3,
+      3
+     ],
+     "ii/nc_first": [
+      7,
+      2040,
+      0,
+      3,
+      3
+     ]
+    }
+   }
+  }
+ },
+ "marked_reported_not_asserted": {
+  "M6_two": [
+   "NS.locus.transmission.one.mirror",
+   "NS.locus.transmission.five.mirror",
+   "NS.locus.carriers.one.mirror",
+   "NS.locus.carriers.five.mirror"
+  ]
+ },
+ "no_receipt_cells": [
+  "NS.locus.transmission.five|W0",
+  "NS.locus.transmission.five|W1",
+  "NS.locus.transmission.five|W2",
+  "NS.locus.transmission.five|W3",
+  "NS.locus.transmission.five|W4",
+  "NS.locus.transmission.five|W5",
+  "NS.locus.transmission.five|W6",
+  "NS.locus.transmission.five|Wc",
+  "NS.locus.transmission.five|Wt",
+  "NS.locus.transmission.one.span_20|W0",
+  "NS.locus.transmission.one.span_20|W1",
+  "NS.locus.transmission.one.span_20|W2",
+  "NS.locus.transmission.one.span_20|W3",
+  "NS.locus.transmission.one.span_20|W4",
+  "NS.locus.transmission.one.span_20|W5",
+  "NS.locus.transmission.one.span_20|W6",
+  "NS.locus.transmission.one.span_20|Wc",
+  "NS.locus.transmission.one.span_20|Wt",
+  "NS.locus.transmission.one|W0",
+  "NS.locus.transmission.one|W1",
+  "NS.locus.transmission.one|W2",
+  "NS.locus.transmission.one|W3",
+  "NS.locus.transmission.one|W4",
+  "NS.locus.transmission.one|W5",
+  "NS.locus.transmission.one|W6",
+  "NS.locus.transmission.one|Wc",
+  "NS.locus.transmission.one|Wt",
+  "NS.stretch.transmission.five|H0",
+  "NS.stretch.transmission.five|L0",
+  "NS.stretch.transmission.one.span_20|H0",
+  "NS.stretch.transmission.one.span_20|L0",
+  "NS.stretch.transmission.one|H0",
+  "NS.stretch.transmission.one|L0"
+ ],
+ "failures_on_file": {
+  "_from": "expected_m4.json (read by the test): lt1 = Gl, lt5 = Gl5, lt1.span_20 = Gl20, st1 = Gh, st5 = Gh5, st1.span_20 = Gh20 in X9; lt1 = Gc in W0 to W6",
+  "map": {
+   "NS.locus.transmission.one": "Gl",
+   "NS.locus.transmission.five": "Gl5",
+   "NS.locus.transmission.one.span_20": "Gl20",
+   "NS.stretch.transmission.one": "Gh",
+   "NS.stretch.transmission.five": "Gh5",
+   "NS.stretch.transmission.one.span_20": "Gh20"
+  }
+ },
+ "error_bounds": {
+  "holds_max_error_at_most": 1e-12,
+  "fails_failures_at_least": 18,
+  "fails_max_error_at_least": 0.001
+ },
+ "checker": {
+  "configurations": [
+   "strengthened_v1/pos",
+   "strengthened_v2_assigned/pos"
+  ],
+  "jobs": [
+   "W1",
+   "W2",
+   "W3",
+   "W4",
+   "W5"
+  ],
+  "probes": [
+   "Wc",
+   "Wt"
+  ],
+  "statuses": {
+   "Gu": {
+    "W1": "certified",
+    "W2": "certified",
+    "W3": "certified",
+    "W4": "certified",
+    "W5": "certified",
+    "Wc": "certified",
+    "Wt": "certified"
+   },
+   "O_anch": {
+    "W1": "certified",
+    "W2": "refuted",
+    "W3": "refuted",
+    "W4": "refuted",
+    "W5": "certified",
+    "Wc": "certified",
+    "Wt": "refuted"
+   },
+   "_the_six": {
+    "W1": "refuted",
+    "W2": "refuted",
+    "W3": "refuted",
+    "W4": "refuted",
+    "W5": "refuted",
+    "Wc": "refuted",
+    "Wt": "refuted"
+   }
+  },
+  "refuted_at": {
+   "_the_six": "the identity pair",
+   "O_anch": {
+    "W2": "its own edit",
+    "W3": "its own edit",
+    "W4": "its own edit"
+   }
+  },
+  "pres_rule": "pres_F = [Gu, O_anch] on the subsets of {W1, W5}; [Gu] on the other 28",
+  "boundary_pairs_counts": {
+   "W1": 24,
+   "W2": 14,
+   "W3": 14,
+   "W4": 14,
+   "W5": 24
+  },
+  "boundary_pairs_union": 26,
+  "inclusion_pairs": 180,
+  "pres_on_marked_cells_only": "[Gu] in every row (Gu's cells carry no_receipt; no stated marks are filed)",
+  "pair_families": {
+   "Gu+O_anch": [
+    "Gu",
+    "O_anch"
+   ],
+   "Gu+O_anch.transport_add_start_D": [
+    "Gu",
+    "O_anch.transport_add_start_D"
+   ],
+   "Gu+O_anch.transport_add_survive_DD": [
+    "Gu",
+    "O_anch.transport_add_survive_DD"
+   ],
+   "Gu+O_anch.transport_add_survive_Dd": [
+    "Gu",
+    "O_anch.transport_add_survive_Dd"
+   ],
+   "Gu+O_anch.transport_add_survive_dd": [
+    "Gu",
+    "O_anch.transport_add_survive_dd"
+   ],
+   "Gu+O_anch.transport_drop_pass_Dd_D": [
+    "Gu",
+    "O_anch.transport_drop_pass_Dd_D"
+   ],
+   "Gu+O_anch.transport_glossary": [
+    "Gu",
+    "O_anch.transport_glossary"
+   ]
+  },
+  "pair_pres_rule": "Gu+O_anch: as V_ck's rule; every other pair: [Gu] in all 31 rows",
+  "ties": [
+   [
+    "O_anch.transport_add_start_D",
+    "O_anch.transport_add_survive_DD",
+    "O_anch.transport_add_survive_Dd",
+    "O_anch.transport_add_survive_dd",
+    "O_anch.transport_drop_pass_Dd_D",
+    "O_anch.transport_glossary"
+   ]
+  ]
+ },
+ "side_by_side": {
+  "rows": 496,
+  "runner_source": "M6_one",
+  "base": "W0",
+  "counts_per_group_over_the_31_rows": {
+   "g1": [
+    31,
+    0,
+    0
+   ],
+   "g2": [
+    3,
+    28,
+    0
+   ],
+   "g3": [
+    0,
+    0,
+    31
+   ],
+   "g4": [
+    0,
+    31,
+    0
+   ],
+   "g5": [
+    1,
+    30,
+    0
+   ],
+   "g6": [
+    0,
+    31,
+    0
+   ],
+   "g7": [
+    0,
+    31,
+    0
+   ],
+   "g8": [
+    0,
+    0,
+    31
+   ],
+   "g9": [
+    0,
+    0,
+    31
+   ]
+  }
+ },
+ "accommodation": {
+  "runner": {
+   "W3": [
+    {
+     "world": "W3",
+     "start": "NS.locus.transmission.one",
+     "state": "holds",
+     "contrary": false
+    },
+    {
+     "world": "W3",
+     "start": "NS.locus.transmission.five",
+     "state": "holds",
+     "contrary": false
+    },
+    {
+     "world": "W3",
+     "start": "NS.locus.carriers.one",
+     "state": "fails",
+     "contrary": true,
+     "hold_at_world": [],
+     "rest_R1": [
+      "W0",
+      "W1",
+      "W5",
+      "Wc",
+      "E0",
+      "N"
+     ],
+     "fits_R1_i": [],
+     "fits_R1_ii": [],
+     "fits_R2_i": [],
+     "fits_R2_ii": [],
+     "accommodated": false
+    },
+    {
+     "world": "W3",
+     "start": "NS.locus.carriers.five",
+     "state": "fails",
+     "contrary": true,
+     "hold_at_world": [],
+     "rest_R1": [
+      "W0",
+      "W1",
+      "W5",
+      "Wc",
+      "E0",
+      "N"
+     ],
+     "fits_R1_i": [],
+     "fits_R1_ii": [],
+     "fits_R2_i": [],
+     "fits_R2_ii": [],
+     "accommodated": false
+    },
+    {
+     "world": "W3",
+     "start": "NS.stretch.transmission.one",
+     "state": "not comparable",
+     "contrary": false
+    },
+    {
+     "world": "W3",
+     "start": "NS.stretch.transmission.five",
+     "state": "not comparable",
+     "contrary": false
+    },
+    {
+     "world": "W3",
+     "start": "NS.stretch.carriers.one",
+     "state": "not comparable",
+     "contrary": false
+    },
+    {
+     "world": "W3",
+     "start": "NS.stretch.carriers.five",
+     "state": "not comparable",
+     "contrary": false
+    }
+   ],
+   "XD": [
+    {
+     "world": "XD",
+     "start": "NS.locus.transmission.one",
+     "state": "holds",
+     "contrary": false
+    },
+    {
+     "world": "XD",
+     "start": "NS.locus.transmission.five",
+     "state": "holds",
+     "contrary": false
+    },
+    {
+     "world": "XD",
+     "start": "NS.locus.carriers.one",
+     "state": "fails",
+     "contrary": true,
+     "hold_at_world": [],
+     "rest_R1": [
+      "W0",
+      "W1",
+      "W5",
+      "Wc",
+      "E0",
+      "N"
+     ],
+     "fits_R1_i": [],
+     "fits_R1_ii": [],
+     "fits_R2_i": [],
+     "fits_R2_ii": [],
+     "accommodated": false
+    },
+    {
+     "world": "XD",
+     "start": "NS.locus.carriers.five",
+     "state": "fails",
+     "contrary": true,
+     "hold_at_world": [],
+     "rest_R1": [
+      "W0",
+      "W1",
+      "W5",
+      "Wc",
+      "E0",
+      "N"
+     ],
+     "fits_R1_i": [],
+     "fits_R1_ii": [],
+     "fits_R2_i": [],
+     "fits_R2_ii": [],
+     "accommodated": false
+    },
+    {
+     "world": "XD",
+     "start": "NS.stretch.transmission.one",
+     "state": "fails",
+     "contrary": true,
+     "hold_at_world": [
+      "NS.locus.transmission.one"
+     ],
+     "rest_R1": [
+      "E0",
+      "L0",
+      "H0"
+     ],
+     "fits_R1_i": [],
+     "fits_R1_ii": [],
+     "fits_R2_i": [],
+     "fits_R2_ii": [],
+     "accommodated": false
+    },
+    {
+     "world": "XD",
+     "start": "NS.stretch.transmission.five",
+     "state": "fails",
+     "contrary": true,
+     "hold_at_world": [
+      "NS.locus.transmission.five"
+     ],
+     "rest_R1": [
+      "E0",
+      "L0",
+      "H0"
+     ],
+     "fits_R1_i": [],
+     "fits_R1_ii": [],
+     "fits_R2_i": [],
+     "fits_R2_ii": [],
+     "accommodated": false
+    },
+    {
+     "world": "XD",
+     "start": "NS.stretch.carriers.one",
+     "state": "fails",
+     "contrary": true,
+     "hold_at_world": [],
+     "rest_R1": [
+      "E0",
+      "L0",
+      "H0"
+     ],
+     "fits_R1_i": [],
+     "fits_R1_ii": [],
+     "fits_R2_i": [],
+     "fits_R2_ii": [],
+     "accommodated": false
+    },
+    {
+     "world": "XD",
+     "start": "NS.stretch.carriers.five",
+     "state": "fails",
+     "contrary": true,
+     "hold_at_world": [],
+     "rest_R1": [
+      "E0",
+      "L0",
+      "H0"
+     ],
+     "fits_R1_i": [],
+     "fits_R1_ii": [],
+     "fits_R2_i": [],
+     "fits_R2_ii": [],
+     "accommodated": false
+    }
+   ],
+   "L0": [
+    {
+     "world": "L0",
+     "start": "NS.locus.transmission.one",
+     "state": "fails",
+     "contrary": true,
+     "hold_at_world": [
+      "NS.stretch.transmission.one",
+      "NS.locus.transmission.one.mirror"
+     ],
+     "rest_R1": [
+      "W0",
+      "W1",
+      "W2",
+      "W3",
+      "W4",
+      "W5",
+      "W6",
+      "Wc",
+      "Wt",
+      "E0",
+      "N",
+      "XD"
+     ],
+     "fits_R1_i": [],
+     "fits_R1_ii": [],
+     "fits_R2_i": [],
+     "fits_R2_ii": [],
+     "accommodated": false
+    },
+    {
+     "world": "L0",
+     "start": "NS.locus.transmission.five",
+     "state": "fails",
+     "contrary": true,
+     "hold_at_world": [
+      "NS.stretch.transmission.five",
+      "NS.locus.transmission.five.mirror"
+     ],
+     "rest_R1": [
+      "W0",
+      "W1",
+      "W2",
+      "W3",
+      "W4",
+      "W5",
+      "W6",
+      "Wc",
+      "Wt",
+      "E0",
+      "N",
+      "XD"
+     ],
+     "fits_R1_i": [],
+     "fits_R1_ii": [],
+     "fits_R2_i": [],
+     "fits_R2_ii": [],
+     "accommodated": false
+    },
+    {
+     "world": "L0",
+     "start": "NS.locus.carriers.one",
+     "state": "fails",
+     "contrary": true,
+     "hold_at_world": [
+      "NS.stretch.carriers.one",
+      "NS.locus.carriers.one.mirror"
+     ],
+     "rest_R1": [
+      "W0",
+      "W1",
+      "W5",
+      "Wc",
+      "E0",
+      "N"
+     ],
+     "fits_R1_i": [],
+     "fits_R1_ii": [],
+     "fits_R2_i": [],
+     "fits_R2_ii": [],
+     "accommodated": false
+    },
+    {
+     "world": "L0",
+     "start": "NS.locus.carriers.five",
+     "state": "fails",
+     "contrary": true,
+     "hold_at_world": [
+      "NS.stretch.carriers.five",
+      "NS.locus.carriers.five.mirror"
+     ],
+     "rest_R1": [
+      "W0",
+      "W1",
+      "W5",
+      "Wc",
+      "E0",
+      "N"
+     ],
+     "fits_R1_i": [],
+     "fits_R1_ii": [],
+     "fits_R2_i": [],
+     "fits_R2_ii": [],
+     "accommodated": false
+    },
+    {
+     "world": "L0",
+     "start": "NS.stretch.transmission.one",
+     "state": "holds",
+     "contrary": false
+    },
+    {
+     "world": "L0",
+     "start": "NS.stretch.transmission.five",
+     "state": "holds",
+     "contrary": false
+    },
+    {
+     "world": "L0",
+     "start": "NS.stretch.carriers.one",
+     "state": "holds",
+     "contrary": false
+    },
+    {
+     "world": "L0",
+     "start": "NS.stretch.carriers.five",
+     "state": "holds",
+     "contrary": false
+    }
+   ]
+  },
+  "checker": {
+   "W3": [
+    {
+     "start": "Gu",
+     "state": "certified",
+     "contrary": false
+    },
+    {
+     "start": "O_anch",
+     "state": "refuted",
+     "contrary": true,
+     "hold_at_world": [],
+     "rest": [
+      "W1",
+      "W2",
+      "W4",
+      "W5",
+      "Wc",
+      "Wt"
+     ],
+     "configurations": "both",
+     "accommodated": false
+    }
+   ]
+  },
+  "L0_designated_after_results": true
+ },
+ "ties": {
+  "members_in_a_group": 40,
+  "groups": 9
+ },
+ "idle": {
+  "drops_tie_with_start": false,
+  "span_and_sibling_ties": "every span_20 and every span sibling ties with its start"
+ },
+ "definition_a": {
+  "XD": {
+   "S16": {
+    "D": 16,
+    "B": 14,
+    "D_neutral": 0,
+    "B_neutral": 0
+   },
+   "S24": {
+    "D": 24,
+    "B": 18,
+    "D_neutral": 0,
+    "B_neutral": 0
+   },
+   "B_not_flagged_states": [
+    7,
+    13,
+    17,
+    18,
+    20,
+    22
+   ]
+  },
+  "controls": {
+   "_files": {
+    "output_run.json": {
+     "path": ".superpowers/construction/env/work/experiments/X003_two_interests_kept/output_run.json",
+     "sha256": "1611549f79c5cd810fd6075e82b22448a59e6713545c38c9d0489365dbb4c651",
+     "states": "S16"
+    },
+    "output_run_v2_low_pD.json": {
+     "path": ".superpowers/construction/env/work/experiments/X003_two_interests_kept/output_run_v2_low_pD.json",
+     "sha256": "cba194741f538ca39456f3c5310883cab2bad83a1896c1d3d988b69e66e70ad7",
+     "states": "S24"
+    }
+   },
+   "X1": {
+    "S16": {
+     "D": 16,
+     "S": 0,
+     "D_neutral": 0,
+     "S_neutral": 0
+    },
+    "S24": {
+     "D": 24,
+     "S": 0,
+     "D_neutral": 0,
+     "S_neutral": 0
+    }
+   },
+   "X2": {
+    "S16": {
+     "D": 0,
+     "S": 0,
+     "D_neutral": 16,
+     "S_neutral": 0
+    },
+    "S24": {
+     "D": 0,
+     "S": 0,
+     "D_neutral": 24,
+     "S_neutral": 0
+    }
+   },
+   "X3": {
+    "S16": {
+     "D": 0,
+     "S": 0,
+     "D_neutral": 0,
+     "S_neutral": 0
+    },
+    "S24": {
+     "D": 0,
+     "S": 0,
+     "D_neutral": 0,
+     "S_neutral": 0
+    }
+   },
+   "X3b": {
+    "S16": {
+     "D": 0,
+     "S": 0,
+     "D_neutral": 0,
+     "S_neutral": 0
+    }
+   },
+   "X4": {
+    "S16": {
+     "D": 0,
+     "S": 0,
+     "D_neutral": 0,
+     "S_neutral": 0
+    },
+    "S24": {
+     "D": 8,
+     "S": 0,
+     "D_neutral": 0,
+     "S_neutral": 0
+    }
+   }
+  }
+ },
+ "directed": {
+  "D1": "no_reading_fixed",
+  "D2": "no_reading_fixed",
+  "D3": "directed_not_built",
+  "D4": "directed_not_built"
+ },
+ "blind": {
+  "B1": "pass",
+  "B2": "pass",
+  "B3": "pass",
+  "B4": "pass",
+  "B5": "pass",
+  "B6": "both detectors flag the negative controls"
+ },
+ "reported": {
+  "XD_failures": {
+   "NS.locus.transmission.one": 0,
+   "NS.locus.carriers.one": 28,
+   "NS.locus.carriers.five": 31,
+   "NS.stretch.transmission.one": 28,
+   "NS.stretch.transmission.five": 31,
+   "NS.stretch.transmission.one.span_20": 41
+  },
+  "stretch_at_XD_under_drive_weights": "the reader found 0 failures for the transmission stretch members (st1, st5, st1.span_20)",
+  "trajectory_family_flags_at_D": "the reader found 61 of 61 (binary64 states taken exactly), 35 of 35 (rounded to 12 digits), 20 of 20 (rounded to 6 digits)"
+ }
+}

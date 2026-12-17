@@ -2,7 +2,7 @@
 title: "Constructor bridge 09: specification of milestone M6, operators that vary accounts, blind and directed"
 created: 2026-12-17
 status: draft
-method: "LLM-assisted. Written by the agent that builds M6, before any M6 code, from M6's text in 02_milestones.md (its rules, the table of files to bring in, the first case, M6 itself), sections 4.3, 4.4, 4.4a, 7 and 9 of 01_bridge_theory.md, the parts of 03_evidence_from_build_sessions.md M6 cites (X003, X009 part B, X020, X021, C008, C013, sections 6 to 6d), note 33's 'Considerations for a mechanical procedure' (item 4, with items 1 and 3), spec 03 section 8.6.2 (the attack probes) and the harness's evaluate_provenance, the M2 specification (its opening sections, decisions 5 to 7 and 12 to 16, sections 3.1, 3.2 and 3.8), the M3 as-built file, the M4 and M5 specifications with their as-built sections, src/fable_constructor/ and the fixtures m1 to m5. The fifteenth session's move 2 was read in .superpowers/construction/env/work/sessions/S15/valley.md and X003's two scripts and their outputs in .superpowers/construction/env/work/experiments/X003_two_interests_kept/. Every expected value in section 13 was computed by hand and checked with scratch scripts by the same agent before this file was written; the scripts are not kept (section 17 says what that costs). Nothing here is approved; it changes nothing in the canonical text, the kernel, the harness tests or the other files of the proposal."
+method: "LLM-assisted. Written by the agent that builds M6, before any M6 code, from M6's text in 02_milestones.md (its rules, the table of files to bring in, the first case, M6 itself), sections 4.3, 4.4, 4.4a, 7 and 9 of 01_bridge_theory.md, the parts of 03_evidence_from_build_sessions.md M6 cites (X003, X009 part B, X020, X021, C008, C013, sections 6 to 6d), note 33's 'Considerations for a mechanical procedure' (item 4, with items 1 and 3), spec 03 section 8.6.2 (the attack probes) and the harness's evaluate_provenance, the M2 specification (its opening sections, decisions 5 to 7 and 12 to 16, sections 3.1, 3.2 and 3.8), the M3 as-built file, the M4 and M5 specifications with their as-built sections, src/fable_constructor/ and the fixtures m1 to m5. The fifteenth session's move 2 was read in .superpowers/construction/env/work/sessions/S15/valley.md and X003's two scripts and their outputs in .superpowers/construction/env/work/experiments/X003_two_interests_kept/. Every expected value in section 13 was computed by hand and checked with scratch scripts by the same agent before this file was written; the scripts are not kept (section 17 says what that costs). Revised in stage 2 after a second agent's reading (section 18 answers every finding, under the orchestrating session's rulings), before any M6 code ran; the revised expectations were filed in tests/fable_constructor/fixtures/m6/expected_m6.json in the same commit. Section 19 (as built) was added after the build's runs. Nothing here is approved; it changes nothing in the canonical text, the kernel, the harness tests or the other files of the proposal."
 sources:
   - semantics/spec/06_constructor_bridge/02_milestones.md
   - semantics/spec/06_constructor_bridge/01_bridge_theory.md
@@ -27,13 +27,22 @@ layer: semantics (specification for a proposal; see ADR-0005)
 
 M6 builds operators that vary accounts, applies them to a family of operators stated as an event before any run,
 records each output as blind, runs every output or files its refusal, produces M5's tables over the outputs,
-reports ties and resistance to accommodation, tests that a blind operator cannot read a verdict, and refuses a
-directed operator while no reading of the owner's condition is fixed by an event. "M6" is the milestone's text in
-`02_milestones.md`; "theory" is `01_bridge_theory.md`; "evidence" is `03_evidence_from_build_sessions.md`; "M1
-spec" to "M5 spec" are files 04, 05, 07 and 08 of this folder and "M3 as built" is file 06; "note 33" is
+reports ties and resistance to accommodation, tests that the operator functions have no channel to a verdict, and
+refuses a directed operator while no reading of the owner's condition is fixed by an event. "M6" is the
+milestone's text in `02_milestones.md`; "theory" is `01_bridge_theory.md`; "evidence" is
+`03_evidence_from_build_sessions.md`; "M1 spec" to "M5 spec" are files 04, 05, 07 and 08 of this folder and "M3 as
+built" is file 06; "note 33" is
 `research_notes/Symbolic cognition across minds and machines/33_hard_to_vary_explanation_criteria.md`; "spec 03"
-is `semantics/spec/03_verification_kernel_and_witness_spec.md`. Where M6's text and this specification differ,
-the specification governs and says why. [Marr:A]
+is `semantics/spec/03_verification_kernel_and_witness_spec.md`; "the reading" is the second agent's reading of
+the first draft (its findings are numbered A1 to A11, B1 to B8 and C1 to C7, and answered in section 18); "ruling
+n" is the orchestrating session's ruling n on them. Where M6's text and this specification differ, the
+specification governs and says why. [Marr:A]
+
+**What M6 does not show, first.** The family of operators, its arguments, the named options, the worlds and the
+contrary worlds were chosen by an agent that had computed every verdict before stating them. The blind-operator
+test shows that the operator functions have no channel to the record or the cells and that their outputs do not
+vary with them; it does not show that the family is blind (ruling 7; section 9). The report the build produces
+says this in its first lines.
 
 Nothing M6 computes is evidence about the gene-level account, the organism-level account or any theory of
 selection. The family of operators, the named options, every world and every expectation below were written by
@@ -55,51 +64,71 @@ does not fix changes a result, the results are given under each reading and no a
 
 | File | What |
 |---|---|
-| `src/fable_constructor/variation.py` | case-free and language-free: the applier (section 7.8), the record check that an operator was blind (section 9.2, B4), the refusal of a directed operator (section 9.3), and over plain tables the ties, the idle-part rows and the accommodation rows (section 12) |
-| `tests/fable_constructor/fixtures/m6/lang_m6.py` | L4: L3 plus `pass` lines in two-locus worlds and the `options` block (section 2); every other block is handed to `lang_m4` unchanged |
+| `src/fable_constructor/variation.py` | case-free and language-free: the applier (section 7.8), the static check of an operators' module and the record check that operator outputs were filed blind (section 9.2), the refusal of a directed operator (section 9.3), and over plain tables the tie groups, the idle-part rows, the neighbourhoods and the accommodation rows (section 12) |
+| `tests/fable_constructor/fixtures/m6/lang_m6.py` | L4: its own block splitter, `pass` lines in two-locus worlds, the `options` block, and stretches in one order; every other block is parsed by `lang_m4`'s per-block functions unchanged (section 2) |
 | `tests/fable_constructor/fixtures/m6/runner_m6.py` | the two-locus step with drive (section 3); delegates to `runner_m4.run_cell` for every world without a two-locus `pass` line |
 | `tests/fable_constructor/fixtures/m6/operators_m6.py` | the six blind operators and the declared, bodiless directed one (section 7); pure functions from text and stated arguments to texts |
+| `tests/fable_constructor/fixtures/m6/guarded_apply.py` | the process the filed outputs are made in: it installs an audit hook, then imports `operators_m6`, then applies the family (section 9.2, B2) |
 | `tests/fable_constructor/fixtures/m6/definition_a.py` | X003's definition A in exact fractions (section 5) |
-| `tests/fable_constructor/fixtures/m6/m6_driver.py` | files the sources, statements, inputs, operator outputs, families and cells into a record, replays it and calls `retention.py` and `variation.py`; imports M3's and M4's driver helpers read-only |
+| `tests/fable_constructor/fixtures/m6/m6_driver.py` | files the sources, statements, inputs, operator outputs, families and cells into a record, replays its statements and runner cells, and calls `retention.py` and `variation.py`; imports M3's and M4's fixture helpers read-only |
 | `tests/fable_constructor/fixtures/m6/m6.l4` | the problem P6, the world XD and the options block NS (section 6) |
-| `tests/fable_constructor/fixtures/m6/ill_formed_m6.l4` | blocks Q1 to Q8, each refused by name (section 2.3), filed before the parser first runs |
+| `tests/fable_constructor/fixtures/m6/ill_formed_m6.l4` | blocks Q1 to Q8, each refused by name (section 2.4), filed before the parser first runs |
 | `tests/fable_constructor/fixtures/m6/x003_controls.l4` | X003's worlds 1, 2, 3, 3b and 4 at r = 1/2, as controls for definition A; read by the test, not filed in M6's record |
-| `tests/fable_constructor/fixtures/m6/expected_m6.json` | every expectation of section 13 with its source, and the two runner subset lists, filed and committed before the first run |
-| `tests/fable_constructor/fixtures/brought_in/x003/` | X003's `run.py` (6d319acf42bd03e7) and `run_v2_low_pD.py` (91ddcb7248a37658), copied unchanged, their sha256 added to `fixtures/MANIFEST.json`; references only (decision 26) |
+| `tests/fable_constructor/fixtures/m6/expected_m6.json` | every expectation of section 13 with its source, X003's control figures with the files they were read from and their sha256, filed and committed before the first run |
+| `tests/fable_constructor/fixtures/brought_in/x003/` | X003's `run.py` (6d319acf42bd03e7) and `run_v2_low_pD.py` (91ddcb7248a37658), copied unchanged, their sha256 in `fixtures/MANIFEST.json`; references only, not run (decision 26) |
 | `tests/fable_constructor/test_m6.py` | the test |
 
-`variation.py` imports from the package only `record` (and, for the tables, nothing else); it imports nothing from
-`fable_harness` and no fixture code. *Why:* M3 B1 (the package knows no language and no case) and the brief's
-division of code. The operators are fixture code because they read L3 and L4 texts; what makes them blind is
-checked about that module (section 9).
+`variation.py` imports from the package only `record` and `derive`; it imports nothing from `fable_harness` and no
+fixture code. *Why:* M3 B1 (the package knows no language and no case) and the brief's division of code. The
+operators are fixture code because they read L3 and L4 texts; what is checked about them is checked about that
+module and the process it runs in (section 9).
 
 **Decision 2: a change to M3's record.** M6 needs four input roles `record.py` does not have: `operator_family`
 (section 8.1), `contrary` (section 12.3), `state_family` (section 5.3) and `steering_reading` (section 9.3). They
 are added to `INPUT_ROLES` and nothing else in `record.py` changes. This is a change to an earlier milestone's
-code; it is made in its own commit, before M6's code, and the M3, M4 and M5 tests are run after it. *Why:* the
-record refuses an unknown role (M2 spec, section 3.2), and a family of operators, a contrary world, a family of
-states and a fixed reading are inputs, not statements in any language.
+code, made in its own commit before M6's code, with the M2 to M5 tests run after it. *Why:* the record refuses an
+unknown role (M2 spec, section 3.2), and a family of operators, a contrary world, a family of states and a fixed
+reading are inputs, not statements in any language.
 
 ## 2. The language L4
 
-### 2.1 What L4 adds to L3
+### 2.1 The reader
 
-L4 is L3 (M4 spec, sections 2 and 3) with two additions, read by `lang_m6.py` (`PARSER_VERSION = "lang_m6 1"`,
-reader label `L4`). A block is routed to L4 when its header is `options`, or when it is a `world` block with two
-`locus` lines and at least one `pass` line; every other block goes to `lang_m4` unchanged and keeps its reader
-label (`L2` or `L3`). A statement read by L4 records `language: L4` and `parser: lang_m6 1`.
+`lang_m6.py` (`PARSER_VERSION = "lang_m6 1"`, reader label `L4`) reads a whole source, as `lang_m4.parse` does,
+and is what M6 files every statement with (ruling 10):
 
-**(a) `pass` lines in a two-locus world.** `pass <genotype> <allele> <share>`, as in a one-locus world (M2 spec),
-but in a two-locus world only for a heterozygote at the first locus named. The world's content gains
-`pass: {genotype: [allele, share]}` beside M4's two-locus keys (`loci`, `survive`, `start`, `recombine`,
-`haplotypes`, `run`, `across`). Refusals: a `pass` line on a genotype of the second locus, `two_locus_not_run`
-(L3's code, kept: drive at the second locus is not run); on a homozygote, `not_a_heterozygote`; a second line for
-the same genotype, `second_line`; an allele not of the genotype, `not_an_allele`; a share outside [0, 1],
-`not_a_share`. *Why:* M6's text asks for "one new world with drive and linkage"; L3 refuses `pass` in a two-locus
-world (`two_locus_not_run`), so a language change is needed, and the smallest is to lift the refusal at the first
+1. **Its own block splitter.** L2's `split_blocks` knows the headers `world`, `account` and `problem` only, and
+   would refuse the lines of an `options` block as `outside_block`. L4's splitter is L2's with `options` added to
+   the headers; it is otherwise the same (a header inside an open block closes it as `no_end`; comments are cut
+   at `#`).
+2. **Routing, block by block.** An `options` block goes to L4's options reader (2.3). A `world` block with two
+   `locus` lines and at least one `pass` line goes to L4's world reader (2.2). Every other block is handed to
+   `lang_m4` unchanged: its reader is `lang_m4.reader_of(b)`, and it is parsed by `lang_m4.parse_world3` or
+   `parse_account3` (reader L3) or by `lang_m2.parse_world`, `parse_account` or `parse_problem` (reader L2),
+   exactly the functions `lang_m4.parse` calls. The block keeps that reader label.
+3. **One order for a stretch** (ruling 9). After an account is parsed by any reader, a `stretch` grain's loci are
+   put in sorted order in its content, so `stretch B-A` and `stretch A-B` have one content and one digest. No
+   account M4 filed changes (each writes `stretch A-B`).
+4. **References.** Sources are resolved by `lang_m2.resolve` over every source parsed in filing order, so a
+   reference resolves against its own and earlier sources. XD, read by L4, is among the blocks resolved, so P6's
+   family resolves it. An `options` block is filed under its id and refers to nothing.
+
+A statement read by L4's reader records `language` as its block's reader label (`L2`, `L3` or `L4`) and `parser`
+as the `lang_m6` ref (file, sha256, version, data files: `lang_m4.py`, `lang_m2.py`, the driver).
+
+### 2.2 `pass` lines in a two-locus world
+
+`pass <genotype> <allele> <share>`, as in a one-locus world (M2 spec), but in a two-locus world only for a
+heterozygote at the first locus named. The world is read by `lang_m4.parse_world3` with its `pass` lines held
+apart, then the `pass` lines are read: the content gains `pass: {genotype: [allele, share]}` beside M4's two-locus
+keys. Refusals: a `pass` line on a genotype of the second locus, `two_locus_not_run` (L3's code, kept: drive at the
+second locus is not run); on a homozygote, `not_a_heterozygote`; a second line for the same genotype,
+`second_line`; an allele not of the genotype, `not_an_allele`; a share outside [0, 1], `not_a_share`; a genotype of
+neither locus, `not_a_genotype`. *Why:* M6's text asks for "one new world with drive and linkage"; L3 refuses
+`pass` in a two-locus world, so a language change is needed, and the smallest is to lift the refusal at the first
 locus only.
 
-**(b) The `options` block.** The named options of the fifteenth session's move 2 are written as one block:
+### 2.3 The `options` block
 
 ```
 options <id> <name words>
@@ -114,18 +143,15 @@ Slots are ordered by first appearance; options within a slot by the order writte
 `{slots: [[slot, [[name, line], ...]], ...], fixed: [line, ...]}`. Refusals: a slot with one option,
 `single_option`; an `option` line that is not `option <slot> <name>: <line>`, `option_not_read`; a repeated
 (slot, name), `second_line`; no `option` line, `missing_line`; any other line, `unknown_line`. The account lines
-inside are not parsed by L4; each crossed output is parsed whole by `lang_m4` when it is filed (section 7.1), so a
-bad option line is refused where it is used, by L3's own codes. *Why:* L3's headers are `problem`, `world` and
-`account` only, and move 2 asks for "one program whose options are" the stretch, the span and the level; a block
-that names options without being an account keeps every crossed account a plain L3 account.
+inside are not parsed by L4; each crossed output is parsed whole when it is filed (section 7.9), so a bad option
+line is refused where it is used, by L3's own codes. *Why:* L3's headers are `problem`, `world` and `account` only,
+and move 2 asks for "one program whose options are" the stretch, the span and the level; a block that names options
+without being an account keeps every crossed account a plain L3 account.
 
-### 2.2 Identity
+The content digest of every statement is the M2 rule (`stmt_sha256:` over `{kind, content}`; id, name words, line
+numbers and comments excluded), over the content of 2.1, item 3.
 
-The content digest of an L4 statement is the M2 rule (`stmt_sha256:` over `{kind, content}`; id, name words, line
-numbers and comments excluded). *Why:* one identity rule across the languages lets the record find that two
-operator outputs are the same statement (section 7.9).
-
-### 2.3 Ill-formed blocks
+### 2.4 Ill-formed blocks
 
 `ill_formed_m6.l4` holds eight blocks, each refused by the named code and filed before the parser first runs:
 
@@ -135,34 +161,42 @@ operator outputs are the same statement (section 7.9).
 | Q2 | a two-locus world with `pass DD D 3/5` | `not_a_heterozygote` |
 | Q3 | a two-locus world with two `pass Dd ...` lines | `second_line` |
 | Q4 | options with slot `span` holding one option | `single_option` |
-| Q5 | options with the line `option grain: replicator: locus A` | `option_not_read` |
+| Q5 | options with the line `option grain: replicator: stretch A-B` | `option_not_read` |
 | Q6 | options with `option span one` written twice | `second_line` |
 | Q7 | options with only `fixed:` lines | `missing_line` |
 | Q8 | options with a line `text: x` | `unknown_line` |
 
 ## 3. The runner
 
-**Decision 3.** `runner_m6.py` extends M4's runner (`runner_m4.World`, `Grain`, `run_cell`) for a two-locus
-world with a `pass` line, in binary64, and changes nothing else.
+**Decision 3.** `runner_m6.py` extends M4's runner for a two-locus world with a `pass` line, in binary64, and
+changes nothing else.
 
 - **The step with drive.** For an ordered pair of parental haplotypes (i, j), M4's weights to i, j, (i₁, j₂) and
   (j₁, i₂) are (1−r)/2, (1−r)/2, r/2, r/2. When i and j differ at the first locus and their genotype there has a
   `pass` line with allele a and share s, let s' = s if i's first-locus allele is a, else 1−s; the weights are
-  s'(1−r), (1−s')(1−r), s'r, (1−s')r. Otherwise M4's weights apply. Survival is M4's (`survive-across-loci
-  product`).
-- **`share(g, R)` at a first-locus grain** reads the `pass` line (as M4's one-locus `Grain.share` does); at a
-  stretch grain, the share of haplotype R among the gametes of the pair under the weights above.
-- **`run_share`** (what a quantity read off the run uses) includes drive and recombination by the same weights.
+  s'(1−r), (1−s')(1−r), s'r, (1−s')r (X003's `meiosis`, the reading checked). Otherwise M4's weights apply.
+  Survival is M4's (`survive-across-loci product`).
+- **Primitives keep M4's meaning** (ruling 1). L4 gives no existing primitive a new meaning. `share(g, R)` is
+  M4's: at a locus grain, the world's `pass` line for g if the world has one (M4's text, "the world's pass line
+  for g if it has one", wrote "one-locus worlds only" because only they had pass lines), else copies of R in g
+  over 2; at a stretch grain, copies of haplotype R in g over 2, "the stretch passed unbroken", with no drive and
+  no r. `run_share` is M4's: R's share among the gametes the runner makes from the pair, which in a world with
+  drive includes the drive (it is the runner's own transmission). No NS member uses a `run_` primitive.
+- **The other reading, reported.** Which of the two is "the stretch account" in a world with drive decides whether
+  XD is contrary to it, so the report also gives the stretch members' figures at XD with `share` at a stretch
+  grain read under the drive and recombination weights above (the reader found 0 failures for the transmission
+  stretch members); these are reported, not asserted, and enter no table.
 - **Delegation.** In a world without a two-locus `pass` line, `runner_m6.run_cell` returns
-  `runner_m4.run_cell(...)` unchanged. The test asserts equality, field for field, on every such cell
-  (section 13.4).
-- **Exactness check.** On XD the binary64 trajectory agrees with the exact-fraction step of `definition_a.py`
-  (section 5) within 1e-12 at every generation of the run.
+  `runner_m4.run_cell(...)` unchanged. The test asserts equality, field for field, on every such cell.
+- **Exactness check** (ruling 4). For each state of XD's binary64 trajectory, the state is converted exactly to
+  fractions, the exact step of `definition_a.py` is applied to it, and the result is compared with the binary64
+  next state: the largest difference over the run is at most 1e-12. (Iterating in exact fractions is out of reach:
+  the denominators' digits roughly double each generation.)
 
 The runner input and the tolerance are filed as in M4 (M4 spec, section 5.1): a `runner` input naming
-`runner_m6 1 (runner_m4 for worlds without a two-locus pass line)`, and a `tolerance` input of 1e-9 (X009's,
-theory 9 item 12). *Why:* M4's runner is the one M5 reads; extending it at one point keeps every M4 cell the same
-and gives the new world exactly the drive X003's world 1 has.
+`runner_m6` (file, sha256; data files `runner_m4.py` and the driver; binary64), and a `tolerance` input of 1e-9
+(X009's, theory 9 item 12). *Why:* M4's runner is the one M5 reads; extending it at one point keeps every M4 cell
+the same and gives the new world exactly the drive X003's world 1 has.
 
 ## 4. The worlds
 
@@ -173,13 +207,12 @@ H001, H01, H05, N), from `x009.l3`; and the new world XD. In this order:
 
 `M6W: W0 W1 W2 W3 W4 W5 W6 B1 Wc Wt E0 L0 L001 L01 L05 H0 H001 H01 H05 N XD` (21 worlds)
 
-The runner reads them as M4 does (one-locus worlds as L2/L1 blocks read by `lang_m4`; X9 as L3). On the checker,
-"M1(b)'s worlds" are M1(b)'s jobs: F1t with base W0, through M3's L2 route (section 11.1). *Why:* M6's text names
-the two sets; M4 ran W6 and B1 (M4 spec, section 6.5), so leaving them out would leave out M4's only one-locus
-world with drive and its only world where no account applies.
+On the checker, "M1(b)'s worlds" are M1(b)'s jobs: F1t with base W0, through M3's L2 route (section 11.1). *Why:*
+M6's text names the two sets; M4 ran W6 and B1 (M4 spec, section 6.5), so leaving them out would leave out M4's
+only one-locus world with drive and its only world where no account applies.
 
 **Decision 5. XD, the new world with drive and linkage.** X003's world 1 (drive with share 9/10 at D, DD survives
-at 1/2) with a second, neutral locus linked at r = 1/10, started in coupling:
+at 1/2) with a second, neutral locus linked at r = 1/10, started in coupling; written in `m6.l4`:
 
 ```
 world XD  # X003 world 1 with a neutral second locus linked at r = 1/10, D started on B
@@ -204,14 +237,16 @@ world XD  # X003 world 1 with a neutral second locus linked at r = 1/10, D start
 end
 ```
 
-Writer: the M6 build agent, as model; it is a conjecture, unadmitted. *Why r = 1/10 and the coupling start:* at
-r = 1/2 (X003's own world 1) definition A flags no change at the neutral locus over either family of states
-(section 5.4); linkage is what makes the neutral locus's change come apart from the organism's prediction, which
-is the coming-apart M6's text names (C013). The value 1/10 is X009's middle recombination rate.
+Writer: the M6 build agent, as model; it is a conjecture, unadmitted. *Why linkage:* at r = 1/2 (X003's own world
+1) definition A flags no change at the neutral locus (section 5.4); linkage is what makes the neutral locus's change
+come apart from the organism's prediction, which is the coming-apart M6's text names (C013). *Why 1/10:* it is
+X009's rate in L01, H01, E0 and N. It is not critical: over S24, B is flagged in 18 states for every r ≤ 1/5, then
+16 at 3/10, 6 at 2/5, 4 at 9/20 and 0 at 1/2 (the reader's scan). D fixes early in XD (p_D is about 0.993 at
+generation 10 and 1.0 by about 20), so most of the run's 60 checks are made at fixation.
 
 **Decision 6. Worlds used only as controls.** `x003_controls.l4` writes X003's worlds 1, 2, 3, 3b and 4 at
-r = 1/2 with the same second locus. They are read by the test to reproduce X003's figures on file with
-`definition_a.py`; they are not filed in M6's record and no account is run in them.
+r = 1/2 with the same second locus (X003's S/s, written B/b). They are read by the test to reproduce X003's figures
+on file with `definition_a.py`; they are not filed in M6's record and no account is run in them.
 
 ## 5. X003's definition A
 
@@ -234,12 +269,12 @@ transcription's one change of form, and the controls (section 5.4) check it. [Ma
 ### 5.2 Where it is computed
 
 `definition_a.py` computes it in exact fractions over a family of states filed as an input (5.3), for XD and for
-the controls. Its counts are part of M6's report (section 12); they are derived, not filed as events. *Why:* the
-count is a computation over filed inputs, as M5's relations are (M5 spec, decision 2).
+the controls. Its counts are part of M6's report (section 12); they are derived, not filed as events.
 
 ### 5.3 The families of states
 
-Two inputs of role `state_family`, each listing exact fractions in the order D-B, D-b, d-B, d-b.
+Two inputs of role `state_family`, each listing exact fractions in the order D-B, D-b, d-B, d-b, reading the
+source events of X003's two scripts.
 
 **S16**, writer "X002 (build session 2), reused by X003", transcribed by the M6 build agent from X003's `run.py`
 (which takes it from X002's `run.py`):
@@ -278,25 +313,33 @@ Two inputs of role `state_family`, each listing exact fractions in the order D-B
 | 24 | 33/400 | 17/400 | 167/400 | 183/400 |
 
 *Why these families:* they are the ones X003's figures on file were computed over, so the transcription can be
-checked against those figures. A family of states along XD's own trajectory was computed in scratch and dropped
-because near fixation the signs depend on how the exact fractions are rounded; that choice was made after seeing
-the result, and section 17 says so.
+checked against those figures.
+
+**The family along XD's trajectory, reported with its rounding** (ruling 13). A third family, XD's own 61 states
+(x₀ to x₆₀), was computed in scratch and not filed, because near fixation the sign of a change depends on how a
+binary64 state is turned into a fraction. The report gives its flags at D under three roundings, not asserted:
+the binary64 states taken exactly, rounded to 12 digits, and rounded to 6 digits (the reader found 61 of 61, 35 of
+35 and 20 of 20). The choice not to file it was made after its result was seen.
 
 ### 5.4 The controls against X003's figures on file
 
-At r = 1/2 the second locus is free and definition A gives at D the counts X003 filed (`output_run.json` over
-S16; `output_run_v2_low_pD.json` over S24):
+At r = 1/2 the second locus is free. `expected_m6.json` holds, for each control world, the figures of X003's
+`output_run.json` (over S16) and `output_run_v2_low_pD.json` (over S24), with those files' paths and sha256
+(ruling 11; the files are not brought in):
 
-| X003 world | S16, D flagged | S24, D flagged | S24, D copy-favoured organism-neutral | B flagged |
+| X003 world | S16, D flagged | S24, D flagged | D copy-favoured organism-neutral (S16; S24) | B flagged (S16; S24) |
 |---|---|---|---|---|
-| 1 (drive 9/10, DD 1/2) | 16 | 24 | 0 | 0 |
-| 2 (drive 9/10, DD 1) | 0 | 0 | 24 | 0 |
-| 3 (fair, DD 1/2) | 0 | 0 | 0 | 0 |
-| 4 (drive 11/20, DD 1/2) | 0 | 8 | 0 | 0 |
+| 1 (drive 9/10, DD 1/2) | 16 | 24 | 0; 0 | 0; 0 |
+| 2 (drive 9/10, DD 1) | 0 | 0 | 16; 24 | 0; 0 |
+| 3 (fair, DD 1/2) | 0 | 0 | 0; 0 | 0; 0 |
+| 3b (fair, DD 1/2, Dd 1, dd 7/10) | 0 | not on file | 0; not on file | 0; not on file |
+| 4 (drive 11/20, DD 1/2) | 0 | 8 | 0; 0 | 0; 0 |
 
-World 3b's figure on file (0) is reproduced likewise. Source of the D columns: X003's outputs on file; of the B
-column: computed by hand (the second locus is neutral and unlinked, so the actual and predicted changes at B are
-both those of linkage disequilibrium decaying at rate 1/2, of one sign) and checked in scratch.
+World 3b is on file over S16 only (`run_v2_low_pD.py` omits it); its S24 figures are reported. Every figure in the
+table is on file (X003's `A_flags` and `A_copy_favoured_organism_neutral`, its second locus named S). *Why B is
+never flagged at r = 1/2:* with free recombination the second-locus allele of a gamete is independent of which
+first-locus allele is transmitted, so drive does not move B; the actual and predicted changes at B are equal, and
+Δ·Δ₀ = Δ² ≥ 0 (the reader's argument; recombination itself changes no allele frequency).
 
 ## 6. The starting accounts and the named options
 
@@ -329,25 +372,28 @@ values of span are M4's 1 and 5 (its Gl5 and Gh5).
 
 ### 6.2 The checker's starts
 
-From `accounts_m2.l2` the driver files P1t, Wc, Wt, Gu and O_anch, as M3 files them, and nothing else of that
-file. *Why:* the transport operator (section 7.6) is to make S1a, S1c, S1d, S1e and B9 from O_anch; filing them
-too would make its outputs duplicates of filed statements and hide whether the operator made them. The test
-checks the outputs' digests against those blocks parsed apart (section 13.3).
+From `accounts_m2.l2` the driver files P1t, Wc, Wt, Gu and O_anch, and nothing else of that file. *Why:* the
+transport operator (section 7.6) makes S1a, S1c, S1d, S1e and B9 from O_anch; filing them too would make its
+outputs duplicates of filed statements and hide whether the operator made them. The test checks the outputs'
+digests against those blocks parsed apart (section 13.3).
 
 ## 7. The operators
 
-Each operator is a pure function `op(text, args) -> list of (tag, text)` or a refusal `(code, reason)`. It is
-handed one filed statement's text and the arguments the family states, and nothing else (section 9). Output ids
-are the source's id with a tag appended; the output's name words are `<operator> of <source id>[ <arg>]` and
-are excluded from its digest.
+Each operator is a pure function `op(source_id, text, args)` returning a list of `(tag, text)` outputs or of
+refusals `{tag, code, reason}`. It is handed one filed statement's id and text and the arguments the family
+states, and nothing else (section 9). Output ids are the source's id with a tag appended; an output's header is
+`account <source id><tag> <operator> of <source id>` for every operator (cross included: `account
+NS.locus.transmission.one cross of NS`, whose tag is `.locus.transmission.one`); the name words are excluded from
+the digest. Tags are built by one rule: a term's parentheses and comma are written as underscores and a closing
+parenthesis is dropped (`start(D)` → `start_D`, `pass(Dd,D)` → `pass_Dd_D`), a grain's space and hyphen as
+underscores (`locus A` → `locus_A`, `stretch A-B` → `stretch_A_B`), and a line's first word without its colon.
 
 ### 7.1 `cross` (cross named options)
 
-- **Takes:** an `options` block's text. **Writes:** one account per element of the product of its slots, slots
-  in order and options in the order written; lines are the chosen options in slot order, then the `fixed` lines,
-  under the header `account NS.<grain>.<level>.<span> crossed from NS`.
-- **Refused:** `no_options` if the text is not an options block. An output that `lang_m4` refuses is filed as a
-  refusal with L3's codes (none is expected).
+- **Takes:** an `options` block's text. **Writes:** one account per element of the product of its slots, slots in
+  order and options in the order written; lines are the chosen options in slot order, then the `fixed` lines; the
+  id is `NS.<grain>.<level>.<span>` by the options' names.
+- **Refused:** `no_options` if the text is not an options block.
 - **On NS:** 8 outputs, in order `NS.locus.transmission.one`, `.locus.transmission.five`, `.locus.carriers.one`,
   `.locus.carriers.five`, `.stretch.transmission.one`, `.stretch.transmission.five`, `.stretch.carriers.one`,
   `.stretch.carriers.five`. Below they are called C, and abbreviated lt1, lt5, lc1, lc5, st1, st5, sc1, sc5
@@ -356,25 +402,22 @@ are excluded from its digest.
 ### 7.2 `drop` (drop a part)
 
 - **Takes:** an account's text. **Writes:** (a) for each line other than the header and `end`, the account
-  without that line, tag `.drop_<replicator|quantity|span|claim|...>` by the line's first word; (b) for each
-  genotype primitive in the quantity lines (`freq`, `survive`, `share`, `count`; not `sum`, `p` or `run_*`), in
-  order of first appearance, the account with every call of that primitive removed, tag `.drop_<primitive>`.
+  without that line, tag `.drop_<the line's first word without its colon>` (`.drop_replicator`,
+  `.drop_quantity`, `.drop_span`, `.drop_claim`); (b) for each genotype primitive in the quantity lines (`freq`,
+  `survive`, `share`, `count`; not `sum`, `p` or `run_*`), in order of first appearance, the account with every
+  call of that primitive removed, tag `.drop_<primitive>`.
 - **The removal rule** (on the expression's syntax tree): a call that is an operand of `*` is removed and the
   other operand stands; a call that is the left operand of `/` becomes `1`; a call that is the whole argument of
   `sum` becomes `1`; any other place refuses the output as `drop_not_factor`.
-- **Refused:** an output (a) or (b) that `lang_m4` refuses is filed as a refusal carrying every code the parser
-  gives. For a C account the four line drops are refused:
+- **Refused:** an output that the parser refuses is filed as a refusal carrying every code the parser gives. For a
+  C account the four line drops are refused:
 
-| Line dropped | Codes `lang_m4` gives |
+| Line dropped | Codes, in the parser's order |
 |---|---|
 | `replicator:` | `grain_not_stated` (at `span:`), `grain_not_stated` (at the claim), `missing_line` |
 | `quantity` | `undefined_quantity` (at the claim) |
 | `span:` | `missing_line` |
 | `claim` | `missing_claim` |
-
-- *Why line and primitive drops:* note 33's first condition ("no idle part") asks what happens when a part goes;
-  a line is a part of the text, and a primitive is a part of the quantity. Lines that L3 needs cannot be dropped
-  and say so by name, which is M6's "refused by name".
 
 ### 7.3 `mirror` (mirror a role)
 
@@ -383,8 +426,11 @@ are excluded from its digest.
   `locus B`; `stretch A-B` becomes `stretch B-A`), tag `.mirror`.
 - **Refused:** `no_role_to_mirror` if the account names neither name of a pair.
 - *Why this reading* **(the specification's own):** X021's mirror swapped two roles a program names; an L3
-  account names no roles but names loci, and the two loci of a two-locus world are the only pair it can swap.
-  `stretch B-A` is a respelling of `stretch A-B` that the identity rule does not catch (section 17).
+  account names no roles but names loci, and the two loci are the only pair it can swap. With stretches in one
+  order (2.1, item 3; ruling 9), the mirror of a stretch account is that account (a duplicate of its source), and
+  the mirror of a locus account is what `stretch_locus_B` makes. Read as a swap of loci, mirror reaches no account
+  the stretch operator does not (section 16). It is still applied and recorded: every stated variant runs or is
+  refused by name.
 
 ### 7.4 `stretch` (propose a changed stretch)
 
@@ -412,154 +458,191 @@ A changed stretch or span makes another account (theory, section 4.3): every out
   `.transport_glossary`). The `update` term and the `parameters -> same` clause are kept.
 - **Refused:** `no_anchor_list` if the account has no `transport: anchors` line. Gu (`transport: glossary`) is not
   given to it (section 8.1).
-- **On O_anch** (anchors `update pass(Dd,D)`): 6 outputs, `add_start_D`, `add_survive_DD`, `add_survive_Dd`,
-  `add_survive_dd`, `drop_pass_Dd_D`, `glossary`. By content digest the first three and the last two are the
-  filed rivals S1d, S1e, B9, S1a and S1c of `accounts_m2.l2`; `add_survive_dd` is new.
-- *Why:* theory 9 item 10 (a machine adding variants by a footprint rule, evidence section 6a) is the one way
-  M1(b)'s variants were made that an operator can repeat; the pool is the terms M1(b)'s variants anchor.
+- **On O_anch** (anchors `update pass(Dd,D)`): 6 outputs, `O_anch.transport_add_start_D`, `_add_survive_DD`,
+  `_add_survive_Dd`, `_add_survive_dd`, `_drop_pass_Dd_D`, `_glossary`. By content digest the first three and the
+  last two are the rivals S1d, S1e, B9, S1a and S1c of `accounts_m2.l2`; `add_survive_dd` is new.
+- *What it is* (the reading, B1): a rule of one-term edits over a stated pool, **(the specification's own)**. It
+  is not evidence section 6a's footprint rule, which derives one anchor map from an update's footprint and was
+  tried on O and G only; M1(b)'s variants were written by hand (evidence 6b), and two of them (S1f and far) are
+  not one-term edits of O_anch, so the operator does not repeat how M1(b)'s variants were made. It reaches five of
+  them.
 
 ### 7.7 `transport_towards` (directed; declared, not built)
 
 A directed operator is declared with a name and kind `directed` and no body. A request to apply it is refused
 (section 9.3). *Why:* M6's "Left out" excludes any directed operator; the refusal is what is built.
 
-### 7.8 The applier
+### 7.8 The applier, and where it runs
 
-The applier (in `variation.py`) takes the operator family (8.1), the filed statements, and the operator
-functions, and applies the steps in order; within a step, for each operator, each source in order, each
-argument in order. It files each output (7.9) as it is made. It reads nothing from the record but the source
-statements and the family input it is handed.
+The applier (`variation.apply_family`) takes the steps of the operator family (8.1), the source texts by id, and
+the operator functions, and applies the steps in order; within a step, for each operator, each source in order,
+each argument in order; an output of an earlier step is a source of a later one only through the family's naming
+of it (step 3 onward name the outputs of step 1). It returns the outputs in that order. It runs in the guarded
+process (`guarded_apply.py`, section 9.2, B2), started by the driver with the family and the source texts on its
+standard input; the driver files what the process returns (7.9). The process holds no record, no cell and no
+verdict.
 
 ### 7.9 How an output is filed
 
+Each output text is parsed by `lang_m6` as one more source, resolved after every source filed so far.
+
 - **A parsed output** is a `statement` event: writer `{as: operator, name: <operator name>}`, boundary
-  `inside_beta`, payload as an M4 statement (text, language, parser, id, name, block_kind, content,
-  content_digest) plus `operator: {name, kind: "blind", sources: [digests], args: [...]}`; reads exactly the
+  `inside_beta`, payload as every M6 statement (text, language, parser, id, name, block_kind, content,
+  content_digest) plus `operator: {name, kind: "blind", sources: [digests], args, tag, step}`; reads exactly the
   source statements and the `operator_family` input.
 - **A duplicate** (an output whose content digest equals a statement filed earlier in M6's record) is filed the
   same way, with `same_content_as: <digest of the earlier statement>`. It is not a member of a family: its
-  verdicts are the earlier statement's. *Why filed at all:* every stated application leaves an event, so the
-  record shows what the operator made, including that it made nothing new.
+  verdicts are the earlier statement's.
 - **A refused output** is a `refusal` event: writer `{as: operator, name}`, payload `{operator, kind: "blind",
-  source, args, tag, text, parser, refusals: [{block, line_no, line, code, reason}]}`, reads as above.
+  source, args, tag, step, text, parser, refusals: [{block, line_no, line, code, reason}]}`, reads as above. An
+  operator's own refusal (`no_options`, `no_grain`, ...) is filed the same way with `text: null`.
 
 ## 8. The family
 
 ### 8.1 The family of operators, as an event
 
-Before any compile, job set, check or runner cell, the driver files one input of role `operator_family`,
-writer the M6 build agent (as model), reading the statements NS, O_anch and Gu:
+Before any compile, job set, check or runner cell, the driver files one input of role `operator_family`, writer
+the M6 build agent (as model), reading the statements NS, O_anch and Gu:
 
 ```
 {name: "M6-ops",
- starts: {options: [NS], accounts_l3: "the outputs of step 1", accounts_l2: [O_anch, Gu]},
  steps: [
-   [cross NS],
-   [transport O_anch],
-   [drop C], [mirror C, roles [["A","B"]]], [stretch C, grains [locus A, locus B, stretch A-B]],
-   [span C, spans [1, 5, 20]],
-   [transport_towards O_anch (directed)]],
- transport_pool: [start(D), survive(DD), survive(Dd), survive(dd), pass(Dd,D)],
+   1: [cross NS],
+   2: [transport O_anch, pool [start(D), survive(DD), survive(Dd), survive(dd), pass(Dd,D)]],
+   3: [drop, the outputs of step 1],
+   4: [mirror, the outputs of step 1, roles [["A","B"]]],
+   5: [stretch, the outputs of step 1, grains [locus A, locus B, stretch A-B]],
+   6: [span, the outputs of step 1, spans [1, 5, 20]],
+   7: [transport_towards O_anch (directed)]],
  small_edits: [drop, mirror, stretch, span, transport],
+ starts: {runner: "the outputs of step 1", checker: [Gu, O_anch]},
  not_applied: {transport: [Gu]}}
 ```
 
 Cross is not a small edit: it makes the starting accounts. Gu is a start on the checker only, as itself; it is
-given to no operator (its transport is `glossary`, which the transport operator refuses).
+given to no operator. Only the order of steps 4 and 5 matters to a result (it decides which of two outputs with one
+content is filed first, and so which is the duplicate).
 
 ### 8.2 The two families of variants
 
 After every output is filed and before any run, the variation script files two `family` inputs (M2 spec, decision
 16), each member naming its statement event:
 
-- **V_rn**, for the runner: the 44 parsed, non-duplicate outputs of steps 1 and 3, in filing order: C (8); the
-  primitive drops of each C account (24); the mirrors (8); the span_20 outputs of the four one-span accounts (4).
-- **V_ck**, for the checker: Gu, O_anch and the six transport outputs (8).
+- **V_rn**, for the runner: the 40 parsed, non-duplicate outputs of steps 1, 3, 4 and 6, in filing order: C (8);
+  the primitive drops of each C account (24); the mirrors of the four locus accounts (4); the `span_20` outputs of
+  the four one-span accounts (4).
+- **V_ck**, for the checker: Gu, O_anch and the six outputs of step 2 (8).
 
-Totals of the applications: 110 outputs (cross 8; step 3 96: drop 56, mirror 8, stretch 16, span 16; transport
-6) = 50 parsed members (44 in V_rn, 6 in V_ck) + 28 duplicates + 32 refusals. The 28 duplicates: all 16 stretch
-outputs (`stretch_stretch_A_B` of a locus account is the stretch account of the same level and span;
-`stretch_locus_A` of a stretch account is the locus account; `stretch_locus_B` of either is the locus account's
-mirror), and 12 span outputs (`span_5` of a one-span account and `span_1` of a five-span account are the C
-siblings; `span_20` of a five-span account is the one-span account's `span_20`). The 32 refusals are the four
-line drops of each C account.
+Totals: 110 outputs (step 1: 8; step 2: 6; step 3: 56; step 4: 8; step 5: 16; step 6: 16) = 46 parsed members (40
+in V_rn, 6 in V_ck) + 32 duplicates + 32 refusals. The 32 duplicates: the four stretch accounts' mirrors (each its
+own source); all 16 stretch outputs (`stretch_stretch_A_B` of a locus account is the stretch account of the same
+level and span; `stretch_locus_A` of a stretch account is the locus account; `stretch_locus_B` of either is the
+locus account's mirror); and 12 span outputs (`span_5` of a one-span account and `span_1` of a five-span account
+are the C siblings; `span_20` of a five-span account is the one-span account's `span_20`). The 32 refusals are the
+four line drops of each C account.
 
 ### 8.3 "Within the family's stated small edits"
 
-**Decision 7** **(the specification's own).** For a start A (a C account or O_anch), its **neighbourhood** N(A)
-is the set of members of V_rn or V_ck that an application of a small-edit operator to A output, or whose
-statement such an output duplicates. One application only; neither the closure nor crossing is counted. A test
-applies the rule by reading the record: the statement events whose `operator.sources` is [A] and whose
-`operator.name` is in `small_edits`, mapped through `same_content_as`. In full:
+**Decision 7** **(the specification's own).** For a start A (a C account or O_anch), its **neighbourhood** N(A) is
+the set of members of V_rn or V_ck, other than A, that an application of a small-edit operator to A output, or
+whose statement such an output duplicates. One application only; neither the closure nor crossing is counted. A
+test applies the rule by reading the record: the statement events whose `operator.sources` is [A] and whose
+`operator.name` is in `small_edits`, mapped through `same_content_as`, A removed. In full (ruling C2):
 
 | Start | N(start) |
 |---|---|
-| lt1 | lt1.drop_freq, lt1.drop_survive, lt1.drop_share, lt1.mirror, st1, lt5, lt1.span_20 |
-| lc1 | lc1.drop_freq, lc1.drop_survive, lc1.drop_count, lc1.mirror, sc1, lc5, lc1.span_20 |
-| st1 | st1.drop_freq, st1.drop_survive, st1.drop_share, st1.mirror, lt1, lt1.mirror, st5, st1.span_20 |
-| sc1 | sc1.drop_freq, sc1.drop_survive, sc1.drop_count, sc1.mirror, lc1, lc1.mirror, sc5, sc1.span_20 |
-| five-span accounts | as their one-span siblings, with the sibling in place of the five-span account and the sibling's `span_20` |
-| O_anch | the six transport outputs |
+| lt1 | lt1.drop_freq, lt1.drop_survive, lt1.drop_share, lt1.mirror, lt1.span_20, st1, lt5 |
+| lt5 | lt5.drop_freq, lt5.drop_survive, lt5.drop_share, lt5.mirror, st5, lt1, lt1.span_20 |
+| lc1 | lc1.drop_freq, lc1.drop_survive, lc1.drop_count, lc1.mirror, lc1.span_20, sc1, lc5 |
+| lc5 | lc5.drop_freq, lc5.drop_survive, lc5.drop_count, lc5.mirror, sc5, lc1, lc1.span_20 |
+| st1 | st1.drop_freq, st1.drop_survive, st1.drop_share, st1.span_20, lt1, lt1.mirror, st5 |
+| st5 | st5.drop_freq, st5.drop_survive, st5.drop_share, lt5, lt5.mirror, st1, st1.span_20 |
+| sc1 | sc1.drop_freq, sc1.drop_survive, sc1.drop_count, sc1.span_20, lc1, lc1.mirror, sc5 |
+| sc5 | sc5.drop_freq, sc5.drop_survive, sc5.drop_count, lc5, lc5.mirror, sc1, sc1.span_20 |
+| O_anch | the six outputs of step 2 |
 
-(So |N| is 7 for a locus account and 8 for a stretch account: a locus account's `stretch_locus_B` output is its
-own mirror, counted once.) *Why one step:* note 33 item 4 speaks of "a small
-permitted edit", one edit; the closure under drop alone would reach accounts with no primitive left.
+Each has 7 members. *Why one step:* note 33 item 4 speaks of "a small permitted edit", one edit; the closure under
+drop alone would reach accounts with no primitive left.
 
 ## 9. Blind and directed
 
-### 9.1 What blind means
+### 9.1 What blind means, and what the test shows
 
-**Decision 8** **(the specification's own; theory 9 item 8).** An operator is blind when (i) it is handed only
-filed statement texts and the family's stated arguments, (ii) its code can reach no verdict, cell, file, record,
-network or other process, (iii) it is applied to every source and argument the family names, in the stated order,
-with no random draw and no choice among outputs, and (iv) its outputs are filed before the first run. "Blind just
-means random variation" is read as (iii) without the random draw: exhaustive application in a stated order reads
-no verdict either, and is reproducible.
+**Decision 8** **(the specification's own; theory 9 item 8).** An operator is recorded as blind when (i) it is
+handed only filed statement texts and the family's stated arguments, (ii) its code has no channel to a verdict,
+cell, file, record, network or other process, (iii) it is applied to every source and argument the family names,
+in the stated order, with no random draw and no choice among outputs, and (iv) its outputs are filed before the
+first run.
 
-### 9.2 The blind-operator test
+**What this does not cover** (B8, ruling 7). The owner's "blind just means random variation" guards against the
+chooser. Here the operators, their arguments, the pool, the spans, the grains and the contrary worlds were chosen
+by a writer who had computed the verdicts (section 17). The six checks below show that the operator functions
+have no channel to the record or the cells and that their outputs do not vary with them; they do not show that the
+family is blind. The test is named for what it shows (`test_operators_have_no_channel_to_verdicts`), and the
+report says so in its first lines.
+
+### 9.2 The six checks
 
 | Check | What it checks |
 |---|---|
-| B1 (static) | `operators_m6.py`'s syntax tree imports only from {`__future__`, `ast`, `itertools`, `re`, `typing`, `dataclasses`} and names none of `open`, `eval`, `exec`, `compile`, `__import__`, `globals`, `locals`, `vars`, `getattr`, `setattr`, `input`, `breakpoint`, `importlib`, `sys`, `os`, `builtins`, `subprocess`, `socket`, `pathlib`, `io` |
-| B2 (at run time) | in a subprocess started with `-I`, with an audit hook installed after the module is imported, applying every operator of the family raises no `open`, `import`, `os.*`, `subprocess.*`, `socket.*`, `urllib.*`, `ctypes.*` or `sqlite3.*` event (`compile` is allowed: `ast.parse` raises it) |
-| B3 (what it is handed) | the applier, instrumented, hands each operator call only strings that are a filed statement's `text` or values of the family input's args |
-| B4 (the record) | every operator output event (statement or refusal with writer `operator`) has `operator.kind == "blind"`, reads only its sources and the `operator_family` input, and has a seq below the first compile, job set, check and runner cell; the closure of its reads holds no check, runner cell, replay, vary or search event |
-| B5 (invariance) | applying the family again after every cell is filed, dry, gives the same output texts and digests in the same order |
-| B6 (negative control) | B1's checker flags a code string that imports `json` and calls `open`, and B2's hook flags a function that opens a file |
+| B1 (static) | `variation.static_check` over `operators_m6.py`'s syntax tree: imports only from {`__future__`, `ast`, `itertools`, `re`, `typing`, `dataclasses`}; no `Name` and no `Attribute` whose name is one of `open`, `eval`, `exec`, `compile`, `__import__`, `globals`, `locals`, `vars`, `getattr`, `setattr`, `delattr`, `input`, `breakpoint`, `importlib`, `sys`, `os`, `builtins`, `subprocess`, `socket`, `pathlib`, `io`, `modules`; no attribute whose name begins and ends with two underscores (which closes `ast.sys.modules`, `typing.sys`, `__subclasses__`, `__globals__`, `__builtins__` and the like, A7) |
+| B2 (the guarded process) | the filed outputs are made in `guarded_apply.py`, run as `python -I -B`: it reads its input, imports `variation` and the allowed standard modules, installs an audit hook, and only then imports `operators_m6` and applies the family. While `operators_m6` is imported, the only events allowed are its own import, the opening of its own source file and the listing of its folder; while the family is applied, no `open`, `import`, `exec`, `os.*`, `subprocess.*`, `socket.*`, `urllib.*`, `ctypes.*`, `sqlite3.*`, `sys._getframe` or `object.__getattr__`-style event (`object.__getattr__`, `object.__setattr__`, `object.__delattr__`) is raised (`compile` is allowed: `ast.parse` raises it). The process returns the events it saw, and the driver files nothing if any is outside these |
+| B3 (what it is handed) | in the guarded process every operator function is wrapped; each call's arguments are returned, and the driver checks that each text is a filed statement's `text`, each id that statement's id, and each other argument a value of the family input |
+| B4 (the record) | `variation.record_check`: every operator output event (statement or refusal with writer `operator`) has `operator.kind == "blind"`, reads only its sources and the `operator_family` input, and has a seq below the first compile, job set, check and runner cell; the closure of its reads holds no check, runner cell, replay, vary or search event |
+| B5 (invariance) | after every cell is filed, the guarded process is run again on the same input: the same output texts, tags and refusals in the same order |
+| B6 (negative controls) | the static check flags a code string that imports `json`, one that calls `open`, and one that reaches `ast.sys.modules`; the guarded process, given a stand-in operators module that opens a file, reports the event |
 
-*Why B6 and not the attack probes:* see decision 21.
+*Why the guarded process:* in the driver's process the record and, later, the cells are in memory, and a module
+there could reach them through any loaded module; the filed outputs are made where there is nothing to reach.
+*Why not the attack probes:* see decision 21.
 
 ### 9.3 The refusal of a directed operator
 
-**Decision 9.** A request to apply a directed operator is answered by `variation.refuse_directed(record, request)`,
-which looks in the record for an input of role `steering_reading` written by a person (`writer.as == "person"`)
-whose value names reading `A` or `B` (theory, section 4.4).
+**Decision 9** (ruling 6). A reading of the owner's condition (theory, section 4.4) is **fixed by an event** when
+the record holds an input of role `steering_reading` whose value names reading `A` or `B` and that a person wrote
+(`writer.as == "person"`) or a person accepted (its `acceptor` field, or a later `acceptance` event naming it, as
+`derive.acceptance` reads them). A model-written reading nobody accepted is not fixed. "A person", not "the owner":
+who may fix a reading is theory 9 item 2's open question, which this rule leaves open.
 
-- None found: a `refusal` event with code `no_reading_fixed`, writer `{as: script, name: "m6 variation"}`,
-  payload `{operator, kind: "directed", code, looked_for: "an input of role steering_reading written by a person",
-  found: [the seqs and writers of any steering_reading inputs]}`, reading the operator family input.
-- One found: code `directed_not_built` (M6 builds no directed operator), filed the same way.
+`variation.refuse_directed(record, operator_name)` looks for such an input and answers:
 
-Tests: **D1**, in M6's record (which holds no `steering_reading` input), the request is refused with
-`no_reading_fixed`; **D2**, in a temporary record holding a `steering_reading` written by a model, still
-`no_reading_fixed`; **D3**, in a temporary record holding one written by a person, `directed_not_built`. M6's
-record never holds a person's `steering_reading`. *Why:* the owner's "(B) sounds closer" is recorded in the M2
-specification's prose, not as an event; nothing in the record fixes a reading, and a model cannot fix it.
+- none: code `no_reading_fixed`;
+- one: code `directed_not_built` (M6 builds no directed operator; with a reading fixed, a request is still
+  refused, under this other name).
+
+The driver files the answer as a `refusal` event, writer `{as: script, name: "m6 variation"}`, payload `{operator,
+kind: "directed", code, looked_for: "an input of role steering_reading written or accepted by a person", found:
+[{seq, writer, acceptance}] for every steering_reading input}`, reading the operator family input.
+
+Tests: **D1**, in M6's record (which holds no `steering_reading` input), `no_reading_fixed`; **D2**, in a temporary
+record holding a `steering_reading` written by a model and accepted by nobody, `no_reading_fixed`; **D3**, in a
+temporary record holding one written by a person, `directed_not_built`; **D4**, in a temporary record holding one
+written by a model and accepted by a person in a later `acceptance` event, `directed_not_built`. M6's record never
+holds a person's `steering_reading`. *Why:* the owner's "(B) sounds closer" is recorded in the M2 specification's
+prose, not as an event.
 
 ## 10. The record
 
-Order of events (as M4's driver, M4 spec section 5.1, extended):
+Order of events (ruling 2: every reference resolves against an earlier source):
 
-1. sources: `m6.l4`, `ill_formed_m6.l4`, X008's `statements.l1`, `accounts_m2.l2`, `x009.l3`, and the two X003
-   files under `brought_in/x003/`;
-2. refusals of Q1 to Q8; statements P1t, W0 to W6, B1, Wc, Wt, Gu, O_anch, the X9 worlds, P6, XD, NS;
-3. inputs: `operator_family`; `state_family` S16 and S24 (reading the X003 sources); `contrary` (section 12.3);
-   `runner`; `tolerance`;
+1. sources: X008's `statements.l1`, `accounts_m2.l2`, `x009.l3`, `m6.l4`, `ill_formed_m6.l4`, and the two X003
+   files under `brought_in/x003/` (as sources of language `python`, read by no parser);
+2. statements, as `lang_m6` reads the first five sources resolved in that order: P1, W0 to W6, B1 (from
+   `statements.l1`; P1 because Gu's and O_anch's claims are `over F1`, as M3's M2 run files it); P1t, Wc, Wt, Gu,
+   O_anch (from `accounts_m2.l2`); PX9 and the X9 worlds (from `x009.l3`); P6, XD, NS (from `m6.l4`); refusals of
+   Q1 to Q8;
+3. inputs: `operator_family`; `state_family` S16 and S24 (each reading the X003 source events); `contrary`
+   (section 12.3), twice (the second marked as designated after the results were known); `runner`; `tolerance`;
 4. operator outputs (statements, duplicates, refusals), in the applier's order;
 5. the directed request's refusal (D1);
-6. the families V_rn and V_ck; the checker's job family, base world, prefixes and the rest of M3's L2 route;
-7. checker cells; runner cells;
-8. replay of the record (M3), with the runner cells recomputed and compared field for field.
+6. the families V_rn and V_ck; the checker's base world, job family, target, prefixes, runs, bounds, scope
+   exclusion, query, contract provenance and restatement judgment (section 11.1);
+7. the job set, compiles and checks; the runner cells;
+8. the seven pair families of the checker (section 11.3), filed by the M6 driver after the checks, as M5 files its
+   pair families;
+9. a replay of the record's statements and runner cells (M3's `replay`, with `only` selecting them), with the
+   runner cells recomputed and compared field for field. The checks are not re-run in the replay (they take most
+   of the run's time, and M3 and M5 replay the same route).
 
 Retention, ties and accommodation are derived from the record and are not events (decision 20).
 
@@ -567,56 +650,82 @@ Retention, ties and accommodation are derived from the record and are not events
 
 ### 11.1 The checker side
 
-**Decision 10.** V_ck is checked as M1(b)'s variants are, through M3's L2 route (`compile_m2.compile_spec` as
-`m3_driver._m2_spec` calls it): target update F1t, base W0, jobs W1 to W5, Wc, Wt; two configurations,
-`strengthened_v1/pos` and `strengthened_v2_assigned/pos`, with M1's judgment and assignment; each transport output
-inherits its source's prefix (`O_`); Gu has `G_`. That is 2 × 8 × 7 = 112 checker cells. M5's
-`checker_relation` gives `Pres` over V_ck on the jobs W1 to W5 and their 31 subsets, with Wc and Wt as probes,
-as M5 does for M1's family.
+**Decision 10** (ruling 3). V_ck is checked through M3's L2 route: `compile_m2.compile_spec` called as
+`m3_driver._m2_spec` calls it, from the record's events, except that the restatement judgment is passed (M1's
+`restatement_judgment`, filed as an input of that role, as `test_m2._m2_spec` passes it): target update F1t, base
+W0, jobs W1 to W5, Wc, Wt; two configurations, `strengthened_v1/pos` and `strengthened_v2_assigned/pos`; each
+transport output inherits its source's prefix (`O_`); Gu has `G_`. Each check records its judgment as M1 does:
+`{judgment, stated_by, script_stated: true}` where the run is assigned, else none, so a cell shows that the
+judgment was stated by a script and not judged by anyone. That is 2 × 8 × 7 = 112 checker cells, in one job set
+per configuration. M5's `checker_cells_of_checks` reads each configuration's checks as a plain table, and
+`checker_relation` gives `Pres` over V_ck on the jobs W1 to W5 and their 31 subsets, with Wc and Wt as probes.
 
 ### 11.2 The runner side
 
-**Decision 11.** Every member of V_rn is run in every world of M6W by `runner_m6` (44 × 21 = 924 cells), each a
+**Decision 11.** Every member of V_rn is run in every world of M6W by `runner_m6` (40 × 21 = 840 cells), each a
 `runner_cell` event as in M4, with origin under T1 and T2 and `no_receipt`. The transport outputs get no runner
 cells: their `follows change` claims are not run by M4's runner, and a transport changes no runner verdict. M5's
-`runner_relation` is called on two sources:
+`runner_cells_of` reads them and `runner_relation` is called on two sources:
 
 - **M6_one**: `[W0, W1, W2, W3, W4, W5, W6, B1, Wc, Wt]`, all 1023 non-empty subsets;
 - **M6_two**: `[E0, L0, L001, L01, L05, H0, H001, H01, H05, N, XD]`, all 2047 non-empty subsets;
 
-both lists filed in `expected_m6.json`, under readings (i) and (ii) and orders `failure_first` and `nc_first`.
-*Why two sources:* M5 splits sources by kind of world (M5 spec, section 6); a subset mixing one-locus and
-two-locus worlds would make every stretch account not comparable on it.
+each list every subset by size and then in the source's order, under readings (i) and (ii) and orders
+`failure_first` and `nc_first`. *Why two sources:* M5 splits sources by kind of world (M5 spec, section 6); a
+subset mixing one-locus and two-locus worlds would make every stretch account not comparable on it.
 
-### 11.3 What is not produced
+### 11.3 Pair families and the side by side
 
-No side-by-side rows and no pair families (M5 spec, decision 20): V_ck and V_rn share no member, so no account
-has both a checker row and a runner row.
+**Decision 11a** (ruling 5). M6's text asks for M5's tables, and they can be built. The checker side has seven
+pair families, Gu with each other member of V_ck, filed by the driver after the checks and computed with
+`retention.restrict`, as M5's are. The side by side places each checker row F (for V_ck and for each pair family,
+in each configuration) beside M6_one's row for F ∪ {W0}, by M5's `side_by_side`; every such set is on M6_one's
+list. As M5's decision 20 says, the pairing is of indices: it places two rows by their worlds and identifies
+nothing in one with anything in the other. Here the checker's members (L2 accounts with `follows change` claims)
+and the runner's (crossed accounts with `predicts next` claims) are different accounts, so the pairing says only
+which runner row was computed on the same worlds plus the base.
 
 ## 12. The report
+
+The report is a derived object (filed nowhere) whose first entry is the paragraph "What M6 does not show, first"
+of this file's opening, followed by:
 
 ### 12.1 Ties
 
 Two members **tie in every world** when their per-world states (holds, fails, not comparable) are equal in every
 world of M6W. The report gives the tie groups, each with its members and its state vector, and the number of
-members in a group of two or more. On the checker side, two members of V_ck tie when their verdicts are equal on
+members in a group of two or more. On the checker side, two members of V_ck tie when their statuses are equal on
 all seven jobs in both configurations. Ties go to M6b as this list; M6 does nothing with them.
 
-### 12.2 Idle parts and prediction-preserving variants
+### 12.2 Idle parts and verdict-preserving variants
 
-For each start and each member of its neighbourhood, whether the member ties with the start (note 33 items 1 and
-3, as theory 4.4 computes them). A refused line drop has no row: whether that line is idle cannot be assessed.
+For each start and each member of its neighbourhood, whether the member ties with the start (note 33 items 1 and 3,
+as theory 4.4 computes them). A tie here preserves verdicts, not predictions (C7): lc1 and lc5 tie with 28 and 31
+failed checks at XD. A refused line drop has no row: whether that line is idle cannot be assessed.
 
 ### 12.3 Contrary worlds and resistance to accommodation
 
 **Decision 12** **(the specification's own).** Before any run, the M6 build agent (as model) files a `contrary`
 input: runner `{W3, XD}`; checker `{W3}`. *Why these:* W3 is the one-locus world where M1 found the organism-level
-account refuted at its own edit and the gene-level account kept; XD is the new world. For each contrary world W and
-each start A whose state at W is `fails` (runner) or refuted (checker), the report says whether some member of
-N(A) holds at W and fits "the rest", under two readings of "the rest" (note 33, "Considerations", item 4):
+account refuted at its own edit and the gene-level account kept; XD is the new world.
 
-- **R1**: every world of M6W other than W where A holds (the fit A has to keep);
-- **R2**: every world of M6W other than W.
+**The gene-level side** (B4, ruling 12). W3 and XD are worlds where every gene-level start holds, so with them
+alone the half of P6's question that asks whether a small edit lets the gene-level account fit a contrary world is
+never asked; the report says so. L0 is then designated as a contrary world for the locus-grain starts, in a second
+`contrary` input marked `designated_after_results_known: true`, filed before any run of the build with its expected
+rows filed first (13.5).
+
+For each contrary world W and each start A whose state at W is `fails` (runner) or `refuted` (checker), the report
+says whether some member of N(A) holds (or is certified) at W and fits "the rest" (note 33, "Considerations",
+item 4), under two readings of the rest and two readings of a world where the neighbour is not comparable:
+
+- **R1**: every world other than W where A holds (or is certified): the fit A has to keep;
+- **R2**: every world other than W;
+- the domain (ruling 8): for a runner contrary, the worlds of M6W; for a checker contrary, the checker's jobs (W1
+  to W5, Wc, Wt), in both configurations, a neighbour fitting only if it fits in each;
+- **reading (i)** of theory 9 item 11: a world of the rest where the neighbour is not comparable counts as not
+  fitting; **reading (ii)**: it drops out, and the neighbour fits when it holds in every comparable world of the
+  rest (vacuously if there is none).
 
 A start that holds at W, or is not comparable there, is reported as not contrary at W. Non-start members are not
 asked: no operator was applied to them.
@@ -624,78 +733,91 @@ asked: no operator was applied to them.
 ## 13. Expected results ("Done when")
 
 Sources: **[on file]** a figure in a file named; **[hand]** computed by hand in this specification and checked in
-scratch; **[scratch]** computed in scratch only and asserted; **[reported]** computed by the build and reported,
-not asserted.
+scratch; **[scratch]** computed in scratch only and asserted; **[reader]** computed by the stage 2 reader's own
+scratch and asserted; **[reported]** computed by the build and reported, not asserted. Every asserted value is in
+`expected_m6.json`.
 
-### 13.1 Every stated variant runs or is refused by name
+### 13.1 Every stated variant runs or is refused by name; the operators have no channel to verdicts
 
 | What | Expected | Source |
 |---|---|---|
-| outputs | 110: 50 members, 28 duplicates (8.2's list), 32 refusals | [hand] |
-| refusal codes per C account | as the table of 7.2 | [scratch] (lang_m4's codes) |
-| Q1 to Q8 | as the table of 2.3 | [hand] |
-| members run | 44 × 21 runner cells; 8 × 7 × 2 checker cells | [hand] |
-| directed request | refused, `no_reading_fixed` (D1); D2 `no_reading_fixed`; D3 `directed_not_built` | [hand] |
-| blind test | B1 to B6 pass | [hand] |
+| outputs | 110: 46 members, 32 duplicates (8.2's list), 32 refusals | [hand; reader] |
+| refusal codes per C account | as the table of 7.2 | [scratch; reader] |
+| Q1 to Q8 | as the table of 2.4 | [hand] |
+| members run | 40 × 21 runner cells; 8 × 7 × 2 checker cells | [hand] |
+| directed request | D1 `no_reading_fixed`; D2 `no_reading_fixed`; D3 `directed_not_built`; D4 `directed_not_built` | [hand] |
+| the operator functions have no channel to the record or the cells, and their outputs do not vary with them | B1 to B6 pass | [hand] |
 
 ### 13.2 Runner verdicts: the nine tie groups
 
-Per-world states (H holds, F fails, N not comparable) in M6W's order, split as
-`W0 W1 W2 W3 W4 W5 W6 B1 Wc Wt | E0 L0 L001 L01 L05 H0 H001 H01 H05 N XD`:
+Per-world states (H holds, F fails, N not comparable) in M6W's order, written as
+`W0 W1 W2 W3 W4 W5 W6 B1 Wc Wt | E0 L0 L001 L01 L05 H0 H001 H01 H05 N XD` with the two-locus part grouped
+`E0 | L0 L001 L01 L05 | H0 H001 H01 H05 | N | XD`:
 
 | Group | One-locus | Two-locus | Members |
 |---|---|---|---|
-| g1 | HHHHHH H N HH | H FFFF FFFF H H | lt1, lt5, lt1.span_20 |
-| g2 | HHFFFH F N HF | H FFFF FFFF H F | lc1, lc5, lc1.span_20 |
-| g3 | NNNNNN N N NN | H H FFF H FFF F F | st1, st5, sc1, sc5, st1.mirror, st5.mirror, sc1.mirror, sc5.mirror, st1.span_20, sc1.span_20 |
-| g4 | FFFFFF F N FF | H FFFF FFFF F F | lt1.drop_freq, lt5.drop_freq, lc1.drop_freq, lc5.drop_freq, lc1.drop_count, lc5.drop_count |
-| g5 | HFHFFF F N FH | H FFFF FFFF F F | lt1.drop_survive, lt5.drop_survive |
-| g6 | FFFFFF F N FF | F FFFF FFFF F F | lt1.drop_share, lt5.drop_share |
-| g7 | HFFFFF F N FF | H FFFF FFFF F F | lc1.drop_survive, lc5.drop_survive |
-| g8 | NNNNNN N N NN | F FFFF FFFF F F | the twelve primitive drops of st1, st5, sc1, sc5 |
-| g9 | NNNNNN N N NN | H HHHH FFFF F F | lt1.mirror, lt5.mirror, lc1.mirror, lc5.mirror |
+| g1 | HHHHHHHNHH | H FFFF FFFF H H | lt1, lt5, lt1.span_20 |
+| g2 | HHFFFHFNHF | H FFFF FFFF H F | lc1, lc5, lc1.span_20 |
+| g3 | NNNNNNNNNN | H HFFF HFFF F F | st1, st5, sc1, sc5, st1.span_20, sc1.span_20 |
+| g4 | FFFFFFFNFF | H FFFF FFFF F F | lt1.drop_freq, lt5.drop_freq, lc1.drop_freq, lc1.drop_count, lc5.drop_freq, lc5.drop_count |
+| g5 | HFHFFFFNFH | H FFFF FFFF F F | lt1.drop_survive, lt5.drop_survive |
+| g6 | FFFFFFFNFF | F FFFF FFFF F F | lt1.drop_share, lt5.drop_share |
+| g7 | HFFFFFFNFF | H FFFF FFFF F F | lc1.drop_survive, lc5.drop_survive |
+| g8 | NNNNNNNNNN | F FFFF FFFF F F | the twelve primitive drops of st1, st5, sc1, sc5 |
+| g9 | NNNNNNNNNN | H HHHH FFFF F F | lt1.mirror, lt5.mirror, lc1.mirror, lc5.mirror |
 
-All 44 members are in a tie group (9 groups; sizes 3, 3, 10, 6, 2, 2, 2, 12, 4). Source: [scratch], with these
-parts [on file]: g1 at X9 is M4's Gl, Gl5 and Gl20; g3's st1, st5 and st1.span_20 at X9 are M4's Gh, Gh5 and Gh20;
+All 40 members are in a tie group (9 groups; sizes 3, 3, 6, 6, 2, 2, 2, 12, 4). Source: [scratch; reader], with
+these parts [on file]: g1 at X9 is M4's Gl, Gl5 and Gl20; st1, st5 and st1.span_20 at X9 are M4's Gh, Gh5 and Gh20;
 g1 at W0 to W6 and B1 is M4's Gc (`expected_m4.json`). Every holding cell has largest error at most 8.9e-16 and
-every failing cell at least 18 failed checks and largest error at least 1.8e-3 [scratch; at W6, at least 21
-failed checks and largest error at least 0.094], so the verdicts do not depend on the tolerance between 1e-12 and
-1e-4. Why g4 holds at E0: E0 starts with p_A = 1/2, and a quantity
-reduced to a constant 1/2 is right there [hand]. Why g3 is N in one-locus worlds and g9 is N there: a stretch or a
-second locus is not in the world (M4's `applies`).
+every failing cell at least 18 failed checks and largest error at least 1.8e-3 (at W6, at least 21 and 0.094)
+[scratch; reader], so the verdicts do not depend on the tolerance between 1e-12 and 1e-4; the test asserts 1e-12,
+18 and 1e-3. Why g4 holds at E0 (B7): `lc.drop_count` reduces to the constant 1/2, which is right at E0's start
+p_A = 1/2; the `drop_freq` quantities are right there because A's survivals are equal in E0, so the quantity is
+(1 + 1/2 + 0)/3 for A = 1/2 [hand]. Why g3, g8 and g9 are N in one-locus worlds: a stretch or a second locus is not
+in the world (M4's `applies`).
 
-Failure counts asserted where on file: the M4 accounts' counts in X9 (`expected_m4.json`) for lt1, lt5, lt1.span_20,
-st1, st5, st1.span_20, and 0 for lt1 in W0 to W6. Others reported, among them at XD: lt 0; lc1 28; lc5 31; st1,
-sc1 28; st5, sc5 31; st1.span_20, sc1.span_20, lc1.span_20 41; the locus mirrors 24 [reported].
+Failure counts asserted where on file: lt1, lt5, lt1.span_20, st1, st5 and st1.span_20 in X9 against M4's Gl, Gl5,
+Gl20, Gh, Gh5 and Gh20 (`expected_m4.json`, read by the test), and 0 for lt1 in W0 to W6. Others are reported,
+among them at XD: lt 0; lc1 28; lc5 31; st1 28; st5 31; st1.span_20 41 [scratch, reported]. The stretch members' figures at XD under the drive reading of `share` (section 3) are
+reported (the reader found 0 failures for st1, st5 and st1.span_20).
 
-`no_receipt` (M4's rule): true on 37 cells: lt1, lt5 and lt1.span_20 in the nine applicable one-locus worlds
-(27), and st1, st5, st1.span_20, st1.mirror, st5.mirror at L0 and H0 (10); false elsewhere [scratch for every
-world but W6; at W6 by M4's Gc on file, whose quantity is lt's; M4's Gh on file for L0 and H0]. Origin of lt cells at XD: empty under T1 and T2 [scratch].
+`no_receipt` (M4's rule): true on 33 cells: lt1, lt5 and lt1.span_20 in the nine applicable one-locus worlds (27),
+and st1, st5 and st1.span_20 at L0 and H0 (6); false elsewhere [scratch; at W6 by M4's Gc on file]. Origin of every
+XD cell: no `transmitted_unit` (r ≠ 0) [hand].
 
-### 13.3 Checker verdicts and `Pres` over V_ck
+### 13.3 Checker statuses and `Pres` over V_ck
 
 | Member | W1 to W5 | Wc | Wt | Source |
 |---|---|---|---|---|
-| Gu | certified in all | certified | certified | [on file] M1's G |
-| O_anch | certified W1, W5; refuted W2, W3, W4 at its own edit | certified | refuted | [on file] M1's O_anch |
-| S1d, S1e, B9, S1a, S1c (by digest) | refuted at the identity pair in all | refuted | refuted | [on file] M1's other seven |
-| add_survive_dd | refuted at the identity pair in all | refuted | refuted | **inferred** from the pattern of evidence 6a and 6b; asserted, and if a run shows it wrong the expectation is changed in a commit naming the run |
+| Gu | certified in all | certified | certified | strengthened_v1/pos: [on file] M3's M2 run (`expected_m3.json`); strengthened_v2_assigned/pos: [on file] M1's G over compile (b), equal to the L2 route by `test_m2`'s spec equality |
+| O_anch | certified W1, W5; refuted W2, W3, W4 | certified | refuted | as Gu's row, for M1's O_anch |
+| S1d, S1e, B9, S1a, S1c (by digest) | refuted in all | refuted | refuted | as Gu's row, for M1's variants |
+| add_survive_dd | refuted in all | refuted | refuted | [reader]: run through `compile_m2` in both configurations (A3, B3) |
 
-The same in both configurations. Then, by M5's functions [hand]:
+The strengthened_v2_assigned column over the L2 route is not itself on file (B3): it rests on `test_m2`'s equality
+of the compiled specs with M1's and on the reader's run of four members. The statuses are asserted; where in a job a
+refutation falls (M1's "at the identity pair" and "at its own edit") is reported, not asserted. Then, by M5's
+functions [hand]:
 
 - `pres_F` = [Gu, O_anch] on the three non-empty subsets of {W1, W5}; [Gu] on the other 28;
-- boundary pairs: 24 at W1 and at W5, 14 at each of W2, W3, W4; their union 26;
+- boundary pairs: 24 at W1 and at W5, 14 at each of W2, W3, W4; their union 26 [reader];
 - separating jobs: Gu and O_anch at W2, W3, W4; Gu and each of the six at W1 to W5; O_anch and each of the six at
   W1 and W5; none among the six;
 - the inclusion check (M5's W4-04) holds on all 180 pairs of subsets;
-- `pres_on_marked_cells_only` = [Gu] in every row (no stated marks are filed in M6).
+- `pres_on_marked_cells_only` = [Gu] in every row. The cause (B6): Gu's cells carry `no_receipt` (its update is
+  the target's), and no stated marks are filed in M6, so O_anch's cells carry none;
+- pair families: Gu+O_anch as V_ck's rule; each other pair [Gu] in all 31 rows;
+- side by side: 2 configurations × 8 families × 31 rows = 496 entries; over the 31 runner rows paired with them
+  (F ∪ {W0}), a member of g1 is kept in 31; g2 kept 3, out 28; g4, g6 and g7 out 31; g5 kept 1, out 30; g3, g8 and
+  g9 not comparable in 31; the same under both readings and both orders [hand].
 
 ### 13.4 Runner relation, counts per member
 
-Readings (i) and (ii) give the same states (every member makes one claim). For each group, the number of subsets
-in which a member is kept / out / not comparable [hand, from the vectors: with H, F, N the numbers of worlds of a
-source in each state and n = H + F + N, `failure_first` gives 2^H − 1, 2^n − 2^(H+N), 2^(H+N) − 2^H and
-`nc_first` gives 2^H − 1, 2^(H+F) − 2^H, 2^n − 2^(H+F)]:
+Readings (i) and (ii) give the same states (every member makes one claim). For each group, the number of subsets in
+which a member is kept / out / not comparable [hand, from the vectors: with H, F, N the numbers of worlds of a
+source in each state and n = H + F + N, `failure_first` gives 2^H − 1, 2^n − 2^(H+N), 2^(H+N) − 2^H and `nc_first`
+gives 2^H − 1, 2^(H+F) − 2^H, 2^n − 2^(H+F); checked through `retention.runner_relation` in scratch and by the
+reader]:
 
 | Group | M6_one, failure_first | M6_one, nc_first | M6_two (both orders) |
 |---|---|---|---|
@@ -709,20 +831,18 @@ source in each state and n = H + F + N, `failure_first` gives 2^H − 1, 2^n −
 | g8 | 0 / 0 / 1023 | 0 / 0 / 1023 | 0 / 2047 / 0 |
 | g9 | 0 / 0 / 1023 | 0 / 0 / 1023 | 31 / 2016 / 0 |
 
-The orders differ on M6_one only through B1, where no member applies. `kept_on_marked_cells_only`: on M6_one,
-equal to `kept` for every locus-A member (every applicable one-locus cell of a locus-A account is marked
-`transmitted_unit` under T1 and T2, as M4's Gc) [scratch; M4's Gc on file]; on M6_two, g3 is kept on marked cells
-only in the 3 subsets of {L0, H0} under T1 and T2 [scratch; M4's Gh on file], g9 in 0 under T1 and 1 under T2
-[reported], and the other groups in 0 [scratch].
+The orders differ on M6_one only through B1, where no member applies. `kept_on_marked_cells_only`: on M6_one, equal
+to `kept` for every member (every applicable one-locus cell of a locus-A account is marked `transmitted_unit` under
+T1 and T2, as M4's Gc); on M6_two, g3 in the 3 subsets of {L0, H0} under T1 and T2 [scratch; M4's Gh on file], g9
+in 0 under T1 and 1 under T2 [reported], the other groups in 0 [scratch].
 
 ### 13.5 Ties, idle parts and accommodation
 
-- **Ties (runner):** 44 of 44 members tie in every world with another; 9 groups (13.2). **Ties (checker):** the six
+- **Ties (runner):** 40 of 40 members tie in every world with another; 9 groups (13.2). **Ties (checker):** the six
   transport outputs tie with each other; Gu and O_anch tie with none.
-- **Idle parts:** no parsed drop ties with its start; every `span_20`, every span sibling (lt1 with lt5, and so
-  on) and every stretch-account mirror ties with its start. So in M6W the span line and the order of a stretch's
-  loci change no verdict (they change failure counts).
-- **Accommodation** (both R1 and R2 give the same answers):
+- **Idle parts:** no parsed drop ties with its start; every `span_20`, every span sibling (lt1 with lt5, and so on)
+  ties with its start. So in M6W the span line changes no verdict (it changes failure counts).
+- **Accommodation:** every answer is the same under R1 and R2 and under readings (i) and (ii):
 
 | Contrary world | Start | State | Members of N(start) that hold at W | Fits the rest? | Accommodated? |
 |---|---|---|---|---|---|
@@ -733,14 +853,19 @@ only in the 3 subsets of {L0, H0} under T1 and T2 [scratch; M4's Gh on file], g9
 | XD | lc1, lc5 | fails | none | — | no |
 | XD | st1 (st5) | fails | lt1 (lt5) | no: fails at L0 and H0 (R1's rest is E0, L0, H0) | no |
 | XD | sc1, sc5 | fails | none | — | no |
+| L0 (designated after the results) | lt1 (lt5) | fails | st1, lt1.mirror (st5, lt5.mirror) | no: st1 and lt1.mirror fail at N (and are not comparable in the one-locus worlds) | no |
+| L0 | lc1 (lc5) | fails | sc1, lc1.mirror (sc5, lc5.mirror) | no: both fail at N | no |
+| L0 | st1, st5, sc1, sc5 | holds | — | — | not contrary |
 | W3 (checker) | Gu | certified | — | — | not contrary |
 | W3 (checker) | O_anch | refuted | none of the six | — | no |
 
-Source: [scratch] from the vectors of 13.2 and the neighbourhoods of 8.3.
+Source: [scratch; reader for W3, XD and L0's lt1 row] from the vectors of 13.2 and the neighbourhoods of 8.3. The
+gene-level starts are contrary at no world first designated (W3, XD); at L0, designated after the results were
+known, no small edit accommodates them.
 
 - **Definition A at XD** (over S16 and S24): D flagged in 16 of 16 and 24 of 24; B flagged in 14 of 16 and 18 of
   24; none copy-favoured organism-neutral. B is not flagged at states 7, 13, 17, 18, 20 and 22, exactly the states
-  with zero linkage disequilibrium [scratch; checked by hand that those six have D-B·d-b = D-b·d-B].
+  with zero linkage disequilibrium [scratch; reader; checked by hand that those six have D-B·d-b = D-b·d-B].
 
 ## 14. Points M6's text leaves open, decided
 
@@ -750,27 +875,29 @@ Source: [scratch] from the vectors of 13.2 and the neighbourhoods of 8.3.
 | 14 | Which operators | The five M6 names plus cross; mirror read as swapping loci (7.3) | M6's list; X021's role swap has no L3 counterpart but the loci |
 | 15 | What the family starts from | NS (crossed), O_anch, Gu (8.1) | move 2 for the runner; M1(b)'s anchored variant for the checker, where the transport operator has an anchor list to change |
 | 16 | The level option | transmission (`share`) against carriers (`count/2`) (6.1) | move 2's "the level the retention function reads", as the two quantities M4 and M2 already write |
-| 17 | The neighbourhood | one application of a small-edit operator (8.3) | note 33 item 4 |
-| 18 | "The rest" | reported under R1 and R2 (12.3) | the note does not fix it; here they agree |
-| 19 | Duplicates | filed, not members (7.9) | a member twice would count a tie with itself |
+| 17 | The neighbourhood | one application of a small-edit operator, the start removed (8.3) | note 33 item 4 |
+| 18 | "The rest" | reported under R1 and R2, over the checker's jobs for a checker contrary, with a not-comparable world under both readings of theory 9 item 11 (12.3) | the note does not fix it; here every reading agrees |
+| 19 | Duplicates | filed, not members (7.9); stretches in one order (2.1) | a member twice would count a tie with itself; ruling 9 |
 | 20 | Whether retention or accommodation is filed | derived, not filed | M5 spec, decision 2 |
 | 21 | The attack probes | not used; B6 is the negative control | W6-AttC and W6-AttD are pending in `normative_coverage.json` (milestone M5) and not built; M6's text says they "could serve ... once built" |
 | 22 | Line drops that L3 refuses | filed as refusals; no idle-part row | "refused by name" |
 | 23 | Whether XD is admitted | no; a conjecture like every world | M2 spec decision 12a; the owner's "If so, that's fine" |
-| 24 | Which states definition A runs over | X003's S16 and S24, filed as inputs | the figures on file are over them; the trajectory family was dropped (5.3) |
+| 24 | Which states definition A runs over | X003's S16 and S24, filed as inputs; the trajectory family reported with its rounding (5.3) | the figures on file are over them |
 | 25 | Ties | reported for M6b, nothing done | M6: "Ties go to M6b" |
-| 26 | X003's scripts | brought in unchanged as references, not run | X003's `run.py` imports X002's `run.py` and `run_v2.py` by path, and X002 is not in the bring-in table; definition A is transcribed and checked against X003's outputs on file (5.4) |
+| 26 | X003's scripts | brought in unchanged as references, not run; their output figures written into `expected_m6.json` with path and sha256 | X003's `run.py` imports X002's `run.py` and `run_v2.py` by path, X002 is not in the bring-in table, and nothing outside the table is brought in (ruling 11) |
+| 27 | When a reading is fixed | written or accepted by a person (9.3) | ruling 6; the record's own rule for acceptance |
+| 28 | M5's pair families and side by side | produced (11.3) | ruling 5 |
 
 ## 15. Choices that are the owner's (theory section 9)
 
 | Item | The choice this specification is written under |
 |---|---|
-| 2 (admission) | nothing is admitted; every world is a conjecture **(the specification's own)** |
+| 2 (admission; who may fix a reading) | nothing is admitted; every world is a conjecture; any person's writing or acceptance fixes a reading (9.3) **(the specification's own)** |
 | 5 (transport-only variants) | V_ck holds transport-only variants as members of a family of variants; it is not called 𝒱 **(the specification's own)** |
 | 6 (Pres's rule) | M5's rule, unchanged |
-| 8 (blind) | decision 8 **(the specification's own)** |
-| 10 (a footprint rule) | the transport operator adds variants by the footprint rule **(the specification's own)** |
-| 11 (a claim that does not apply) | both readings reported; here they agree |
+| 8 (blind) | decision 8 **(the specification's own)**, with what it does not cover said in 9.1 |
+| 10 (a footprint rule) | not answered: the transport operator is a rule of one-term edits over a stated pool, not evidence 6a's footprint rule (7.6) |
+| 11 (a claim that does not apply) | both readings reported, in the runner relation and in "the rest"; here they agree |
 | 12 (tolerance) | X009's 1e-9; no verdict changes between 1e-12 and 1e-4 |
 | S-5 (a family fixed before runs) | the family is filed before any run, but its writer computed the results in scratch first (section 17) |
 
@@ -779,39 +906,72 @@ Source: [scratch] from the vectors of 13.2 and the neighbourhoods of 8.3.
 1. **The probes as fixtures** for the blind-operator test: not built (decision 21); B6 stands in.
 2. **"M1(b)'s worlds" on the runner** are run by M4's binary64 runner, not X008's; on the checker, by M3's L2 route.
 3. **Move 2's "cross the options over L1 worlds"**: over M6W, read through L2, L3 and L4.
-4. **"Mirror a role"**: no account names roles in X021's sense; the loci are swapped (7.3).
-5. **M5's side by side and pair families**: not produced (11.3).
-6. **Transport on the runner**: transport outputs get no runner cells; the L2 accounts' `follows change` claims are
+4. **"Mirror a role"**: no account names roles in X021's sense; the loci are swapped (7.3). Read so, mirror reaches
+   no account the stretch operator does not: its four outputs on stretch accounts are their own sources, and its
+   four on locus accounts are what `stretch_locus_B` makes.
+5. **Transport on the runner**: transport outputs get no runner cells; the L2 accounts' `follows change` claims are
    not run by M4's runner (decision 11).
-7. **"Ties go to M6b"**: a report only (decision 25).
-8. **An undecidable runner cell**: M5's `runner_relation` raises on `unevaluable`; none is expected, and one would
+6. **"Ties go to M6b"**: a report only (decision 25).
+7. **An undecidable runner cell**: M5's `runner_relation` raises on `unevaluable`; none is expected, and one would
    stop the run rather than be read.
+
+(The first draft listed M5's side by side and pair families here; they are produced, 11.3.)
 
 ## 17. What this specification does not settle, and what cuts against it
 
 - Everything was written by an answer holder: NS's options, XD, the family of operators, the contrary worlds and
   every expectation. The family was designed and its results computed in scratch by the same agent before it was
-  stated; that it is filed before any run in the record does not make it blind to the writer (S-5).
-- The family of states along XD's trajectory was dropped after its result was seen (5.3).
-- W6 and B1 were added to M6W while this file was written, after the tables over the other nineteen worlds had
-  been computed; adding them changed no tie group and no accommodation answer, and made the two orders differ on
+  stated; that it is filed before any run in the record does not make it blind to the writer (S-5; 9.1).
+- L0 was designated as a contrary world after the results were known (12.3).
+- The family of states along XD's trajectory was not filed after its result was seen; its flags are reported
+  under three roundings (5.3).
+- W6 and B1 were added to M6W while the first draft was written, after the tables over the other nineteen worlds
+  had been computed; adding them changed no tie group and no accommodation answer, and made the two orders differ on
   M6_one (through B1).
-- XD's lt verdict is fixed by the world's own lines (the second locus is neutral), yet its cells carry an empty
-  origin and no `no_receipt`: M4's marks do not see it.
-- g4's hold at E0 comes from E0's start at p_A = 1/2, not from anything the dropped account says.
-- At the stretch grain, transmission and carriers give the same values; the level slot changes nothing there.
-- The mirror of a stretch account is a respelling the identity rule does not catch; it counts as a member and
-  enlarges g3.
-- That the span line is idle at the verdict level in M6W is a fact about these worlds (every failing account
-  fails by far more than the tolerance at span 1), not about the account.
-- The inferred checker expectation for `add_survive_dd` is asserted on a pattern, not on a figure.
+- XD's lt verdict is fixed by the world's own lines (the second locus is neutral), yet its cells carry no
+  `transmitted_unit` and no `no_receipt`: M4's marks do not see it.
+- g4's hold at E0 comes from E0's start and equal survivals at A, not from anything the dropped account says.
+- At the stretch grain, transmission and carriers give the same values in every world but XD, where M4's `share`
+  (copies over two) makes them the same there too; under the drive reading of `share` they come apart at XD
+  (section 3; the first draft's sentence that the level slot "changes nothing there" held only under M4's reading).
+- That the span line is idle at the verdict level in M6W is a fact about these worlds (every failing account fails
+  by far more than the tolerance at span 1), not about the account.
+- The checker's strengthened_v2_assigned column over the L2 route rests on a spec equality and on the reader's run
+  of four members (13.3).
 - What the test does not show (M6): directed variation, which reading of the condition holds, or a guard against
   fitting (C008); an operator finding a near program no source had written.
 
 ## 18. The reading's findings and their answers
 
-*(Stage 2.)*
+| Finding | Ruling | Answer |
+|---|---|---|
+| A1 the share at a stretch grain | 1 | Section 3 rewritten: every primitive keeps M4's meaning, so `share` at a stretch grain is copies over two (no drive, no r), and the tables stand as first computed; the drive reading of the stretch members at XD is reported (13.2); section 17's sentence corrected |
+| A2 order of the sources; P1 | 2 | Section 10: sources filed so every reference resolves against an earlier one (`m6.l4` after the three it names); P1 filed |
+| A3 the checker route cannot run the second configuration | 3 | Section 11.1: the route passes M1's restatement judgment, filed as an input; each assigned cell records `{judgment, stated_by, script_stated: true}` |
+| A4 the exactness check | 4 | Section 3: the exact step is applied to each binary64 state, converted exactly, and compared one step ahead |
+| A5 the side by side and pair families can be built | 5 | Section 11.3: produced, with what the pairing identifies said as M5's decision 20 says it; removed from section 16 |
+| A6 acceptance | 6 | Section 9.3: a reading is fixed when written or accepted by a person; D4 added; "a person" leaves theory 9 item 2 open |
+| A7 routes around B1 and B2 | 7 | Section 9.2: B1 checks attribute names and every dunder attribute; the filed outputs are made in the guarded process, its hook installed before `operators_m6` is imported; B6 adds an `ast.sys.modules` control |
+| A8 the domain of "the rest"; not comparable | 8 | Section 12.3: the checker's jobs in both configurations; a not-comparable world counted under both readings of theory 9 item 11, both reported |
+| A9 mirror adds no account | 9 | Stretches in one order (2.1, item 3): `stretch B-A` is a duplicate; V_rn 40, g3 6; mirror still applied and recorded; section 16 says it reaches nothing the stretch operator does not; tables recomputed and filed before the code |
+| A10 the L4 reader | 10 | Section 2.1: its own splitter, parsing at source level through `lang_m4`'s per-block functions, XD among the blocks resolved |
+| A11 X003's outputs | 11 | Section 5.4 and decision 26: the figures are written into `expected_m6.json` with each file's path and sha256; nothing outside the bring-in table is brought in |
+| B1 the transport operator is not 6a's footprint rule | 14 | Section 7.6 and 15 item 10 corrected: a rule of one-term edits over a stated pool, reaching five of M1(b)'s variants |
+| B2 the B column at r = 1/2; its reason; r not critical | 14 | Section 5.4: the column is on file; the reason is that drive does not move B under free recombination; decision 5 gives the reader's scan over r |
+| B3 add_survive_dd run; the v2 column not on file | 14 | Section 13.3: add_survive_dd asserted from the reader's run; the v2 column's sources stated; where a refutation falls is reported, not asserted |
+| B4 the gene-level side never asked | 12 | Section 12.3 and 13.5: the report says the gene-level starts were contrary at no world first designated; L0 designated after the results, marked so, its rows filed first |
+| B5 XD's trajectory; the dropped family | 13 | Decision 5 says D fixes early; section 5.3 reports the trajectory family's flags under three roundings |
+| B6 the cause of pres_on_marked = [Gu] | 14 | Section 13.3: Gu's `no_receipt` marks; no stated marks for O_anch |
+| B7 only one g4 member is a constant | 14 | Section 13.2: `lc.drop_count` is the constant; the `drop_freq` quantities are right at E0 through equal survivals at A |
+| B8 the six checks show something narrower than blindness | 7 | Section 9.1 and the opening: what they show is said, the test named for it, and the report says it first |
+| C1 step numbering | 14 | Section 8.1 numbers seven steps; 8.2 uses them |
+| C2 the five-span rows | 14 | Section 8.3 lists every row |
+| C3 tags and headers | 14 | Section 7's opening: one rule for tags and one header form for every operator |
+| C4 g3's grouping | 14 | Section 13.2 groups every two-locus vector alike |
+| C5 1/10 is not only X009's middle rate | 14 | Decision 5 corrected |
+| C6 3b over S16 only | 14 | Section 5.4 says so |
+| C7 verdict-preserving | 14 | Section 12.2 says verdict, with the lc example |
 
 ## 19. As built
 
-*(Stage 2.)*
+*(Added after the build's runs.)*

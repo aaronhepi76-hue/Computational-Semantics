@@ -22,7 +22,7 @@ def sha(p: str) -> str:
 
 def test_manifest_lists_the_m1_rows() -> None:
     # M4 added X009's rows (for "M4, M6b") and M5 the round 4 M5 references; this test counts the rows M1 brought in
-    m1 = [e for e in MANIFEST["files"] if not e["path"].startswith(("brought_in/x009/", "brought_in/round_4_m5/"))]
+    m1 = [e for e in MANIFEST["files"] if not e["path"].startswith(("brought_in/x009/", "brought_in/round_4_m5/", "brought_in/x003/"))]
     assert len(m1) == 21
     assert {e["for"] for e in m1} == {
         "M1, M2, M5, M6b", "M1 (b)", "M1 (b), probes", "M1 (b), variants", "M1, M5, as references",

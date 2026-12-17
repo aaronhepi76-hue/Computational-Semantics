@@ -187,6 +187,20 @@
    "for": "M5, as references",
    "sha256": "c1d318d56b5343ddf30f823575c3035e1be7f36899934fbf249ad30a1ea8ad97",
    "table_prefix": "c1d318d56b5343dd"
+  },
+  {
+   "path": "brought_in/x003/run.py",
+   "source": ".superpowers/construction/env/work/experiments/X003_two_interests_kept/run.py",
+   "for": "M6",
+   "sha256": "6d319acf42bd03e71c11361a6fefcca1579f15e73d32758787eea53caa3dbe09",
+   "table_prefix": "6d319acf42bd03e7"
+  },
+  {
+   "path": "brought_in/x003/run_v2_low_pD.py",
+   "source": ".superpowers/construction/env/work/experiments/X003_two_interests_kept/run_v2_low_pD.py",
+   "for": "M6",
+   "sha256": "91ddcb7248a376586aabacd871df0dad25efa25142e68747095c09ead9635547",
+   "table_prefix": "91ddcb7248a37658"
   }
  ]
 }

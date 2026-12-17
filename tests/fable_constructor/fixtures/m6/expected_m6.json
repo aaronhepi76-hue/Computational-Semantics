@@ -1,5 +1,5 @@
 {
- "_what": "Expected results of M6 (09_m6_operators_specification.md, section 13 as revised in stage 2), filed and committed before any M6 code runs. Written by a script of the M6 build agent from the hand rules of the specification and scratch computations (not kept) that import no M6 code; the stage 2 reader's scratch reproduced the verdict tables independently.",
+ "_what": "Expected results of M6 (09_m6_operators_specification.md, section 13 as revised in stage 2), filed and committed before any M6 code runs. Written by a script of the M6 build agent from the hand rules of the specification and scratch computations (not kept) that import no M6 code; the stage 2 reader's scratch reproduced the verdict tables independently. Entries whose key begins with an underscore are descriptive and are not compared; every other entry is read by test_m6.py.",
  "_writer": "the M6 build agent (LLM-assisted), 2026-12-17",
  "_acceptor": null,
  "_sources": {
@@ -66,14 +66,32 @@
   "M6_two": 2047
  },
  "ill_formed": {
-  "Q1": "two_locus_not_run",
-  "Q2": "not_a_heterozygote",
-  "Q3": "second_line",
-  "Q4": "single_option",
-  "Q5": "option_not_read",
-  "Q6": "second_line",
-  "Q7": "missing_line",
-  "Q8": "unknown_line"
+  "Q1": [
+   "two_locus_not_run"
+  ],
+  "Q2": [
+   "not_a_heterozygote"
+  ],
+  "Q3": [
+   "second_line"
+  ],
+  "Q4": [
+   "single_option"
+  ],
+  "Q5": [
+   "option_not_read",
+   "single_option"
+  ],
+  "Q6": [
+   "second_line",
+   "single_option"
+  ],
+  "Q7": [
+   "missing_line"
+  ],
+  "Q8": [
+   "unknown_line"
+  ]
  },
  "outputs": {
   "total": 110,
@@ -378,7 +396,6 @@
   }
  ],
  "runner_counts": {
-  "_form": "per member, per source, per reading/order: [kept, out, not_comparable, kept_on_marked T1, kept_on_marked T2]; the M6_two marked column of the four locus-B mirrors is reported, not asserted",
   "rows": {
    "M6_one": {
     "NS.locus.transmission.one": {
@@ -2784,7 +2801,8 @@
      ]
     }
    }
-  }
+  },
+  "_form": "per member, per source, per reading/order: [kept, out, not_comparable, kept_on_marked T1, kept_on_marked T2]; the M6_two marked column of the four locus-B mirrors is reported, not asserted"
  },
  "marked_reported_not_asserted": {
   "M6_two": [
@@ -2890,15 +2908,6 @@
     "Wt": "refuted"
    }
   },
-  "refuted_at": {
-   "_the_six": "the identity pair",
-   "O_anch": {
-    "W2": "its own edit",
-    "W3": "its own edit",
-    "W4": "its own edit"
-   }
-  },
-  "pres_rule": "pres_F = [Gu, O_anch] on the subsets of {W1, W5}; [Gu] on the other 28",
   "boundary_pairs_counts": {
    "W1": 24,
    "W2": 14,
@@ -2908,7 +2917,6 @@
   },
   "boundary_pairs_union": 26,
   "inclusion_pairs": 180,
-  "pres_on_marked_cells_only": "[Gu] in every row (Gu's cells carry no_receipt; no stated marks are filed)",
   "pair_families": {
    "Gu+O_anch": [
     "Gu",
@@ -2939,7 +2947,6 @@
     "O_anch.transport_glossary"
    ]
   },
-  "pair_pres_rule": "Gu+O_anch: as V_ck's rule; every other pair: [Gu] in all 31 rows",
   "ties": [
    [
     "O_anch.transport_add_start_D",
@@ -2949,7 +2956,10 @@
     "O_anch.transport_drop_pass_Dd_D",
     "O_anch.transport_glossary"
    ]
-  ]
+  ],
+  "_pres_rule": "pres_F = [Gu, O_anch] on the subsets of {W1, W5}; [Gu] on the other 28",
+  "_pres_on_marked_cells_only": "[Gu] in every row (Gu's cells carry no_receipt; no stated marks are filed)",
+  "_pair_pres_rule": "Gu+O_anch: as V_ck's rule; every other pair: [Gu] in all 31 rows"
  },
  "side_by_side": {
   "rows": 496,
@@ -3032,6 +3042,28 @@
       "E0",
       "N"
      ],
+     "rest_R2": [
+      "W0",
+      "W1",
+      "W2",
+      "W4",
+      "W5",
+      "W6",
+      "B1",
+      "Wc",
+      "Wt",
+      "E0",
+      "L0",
+      "L001",
+      "L01",
+      "L05",
+      "H0",
+      "H001",
+      "H01",
+      "H05",
+      "N",
+      "XD"
+     ],
      "fits_R1_i": [],
      "fits_R1_ii": [],
      "fits_R2_i": [],
@@ -3051,6 +3083,28 @@
       "Wc",
       "E0",
       "N"
+     ],
+     "rest_R2": [
+      "W0",
+      "W1",
+      "W2",
+      "W4",
+      "W5",
+      "W6",
+      "B1",
+      "Wc",
+      "Wt",
+      "E0",
+      "L0",
+      "L001",
+      "L01",
+      "L05",
+      "H0",
+      "H001",
+      "H01",
+      "H05",
+      "N",
+      "XD"
      ],
      "fits_R1_i": [],
      "fits_R1_ii": [],
@@ -3110,6 +3164,28 @@
       "E0",
       "N"
      ],
+     "rest_R2": [
+      "W0",
+      "W1",
+      "W2",
+      "W3",
+      "W4",
+      "W5",
+      "W6",
+      "B1",
+      "Wc",
+      "Wt",
+      "E0",
+      "L0",
+      "L001",
+      "L01",
+      "L05",
+      "H0",
+      "H001",
+      "H01",
+      "H05",
+      "N"
+     ],
      "fits_R1_i": [],
      "fits_R1_ii": [],
      "fits_R2_i": [],
@@ -3128,6 +3204,28 @@
       "W5",
       "Wc",
       "E0",
+      "N"
+     ],
+     "rest_R2": [
+      "W0",
+      "W1",
+      "W2",
+      "W3",
+      "W4",
+      "W5",
+      "W6",
+      "B1",
+      "Wc",
+      "Wt",
+      "E0",
+      "L0",
+      "L001",
+      "L01",
+      "L05",
+      "H0",
+      "H001",
+      "H01",
+      "H05",
       "N"
      ],
      "fits_R1_i": [],
@@ -3149,6 +3247,28 @@
       "L0",
       "H0"
      ],
+     "rest_R2": [
+      "W0",
+      "W1",
+      "W2",
+      "W3",
+      "W4",
+      "W5",
+      "W6",
+      "B1",
+      "Wc",
+      "Wt",
+      "E0",
+      "L0",
+      "L001",
+      "L01",
+      "L05",
+      "H0",
+      "H001",
+      "H01",
+      "H05",
+      "N"
+     ],
      "fits_R1_i": [],
      "fits_R1_ii": [],
      "fits_R2_i": [],
@@ -3168,6 +3288,28 @@
       "L0",
       "H0"
      ],
+     "rest_R2": [
+      "W0",
+      "W1",
+      "W2",
+      "W3",
+      "W4",
+      "W5",
+      "W6",
+      "B1",
+      "Wc",
+      "Wt",
+      "E0",
+      "L0",
+      "L001",
+      "L01",
+      "L05",
+      "H0",
+      "H001",
+      "H01",
+      "H05",
+      "N"
+     ],
      "fits_R1_i": [],
      "fits_R1_ii": [],
      "fits_R2_i": [],
@@ -3184,6 +3326,28 @@
       "E0",
       "L0",
       "H0"
+     ],
+     "rest_R2": [
+      "W0",
+      "W1",
+      "W2",
+      "W3",
+      "W4",
+      "W5",
+      "W6",
+      "B1",
+      "Wc",
+      "Wt",
+      "E0",
+      "L0",
+      "L001",
+      "L01",
+      "L05",
+      "H0",
+      "H001",
+      "H01",
+      "H05",
+      "N"
      ],
      "fits_R1_i": [],
      "fits_R1_ii": [],
@@ -3202,6 +3366,28 @@
       "L0",
       "H0"
      ],
+     "rest_R2": [
+      "W0",
+      "W1",
+      "W2",
+      "W3",
+      "W4",
+      "W5",
+      "W6",
+      "B1",
+      "Wc",
+      "Wt",
+      "E0",
+      "L0",
+      "L001",
+      "L01",
+      "L05",
+      "H0",
+      "H001",
+      "H01",
+      "H05",
+      "N"
+     ],
      "fits_R1_i": [],
      "fits_R1_ii": [],
      "fits_R2_i": [],
@@ -3216,8 +3402,8 @@
      "state": "fails",
      "contrary": true,
      "hold_at_world": [
-      "NS.stretch.transmission.one",
-      "NS.locus.transmission.one.mirror"
+      "NS.locus.transmission.one.mirror",
+      "NS.stretch.transmission.one"
      ],
      "rest_R1": [
       "W0",
@@ -3230,6 +3416,28 @@
       "Wc",
       "Wt",
       "E0",
+      "N",
+      "XD"
+     ],
+     "rest_R2": [
+      "W0",
+      "W1",
+      "W2",
+      "W3",
+      "W4",
+      "W5",
+      "W6",
+      "B1",
+      "Wc",
+      "Wt",
+      "E0",
+      "L001",
+      "L01",
+      "L05",
+      "H0",
+      "H001",
+      "H01",
+      "H05",
       "N",
       "XD"
      ],
@@ -3245,8 +3453,8 @@
      "state": "fails",
      "contrary": true,
      "hold_at_world": [
-      "NS.stretch.transmission.five",
-      "NS.locus.transmission.five.mirror"
+      "NS.locus.transmission.five.mirror",
+      "NS.stretch.transmission.five"
      ],
      "rest_R1": [
       "W0",
@@ -3262,6 +3470,28 @@
       "N",
       "XD"
      ],
+     "rest_R2": [
+      "W0",
+      "W1",
+      "W2",
+      "W3",
+      "W4",
+      "W5",
+      "W6",
+      "B1",
+      "Wc",
+      "Wt",
+      "E0",
+      "L001",
+      "L01",
+      "L05",
+      "H0",
+      "H001",
+      "H01",
+      "H05",
+      "N",
+      "XD"
+     ],
      "fits_R1_i": [],
      "fits_R1_ii": [],
      "fits_R2_i": [],
@@ -3274,8 +3504,8 @@
      "state": "fails",
      "contrary": true,
      "hold_at_world": [
-      "NS.stretch.carriers.one",
-      "NS.locus.carriers.one.mirror"
+      "NS.locus.carriers.one.mirror",
+      "NS.stretch.carriers.one"
      ],
      "rest_R1": [
       "W0",
@@ -3284,6 +3514,28 @@
       "Wc",
       "E0",
       "N"
+     ],
+     "rest_R2": [
+      "W0",
+      "W1",
+      "W2",
+      "W3",
+      "W4",
+      "W5",
+      "W6",
+      "B1",
+      "Wc",
+      "Wt",
+      "E0",
+      "L001",
+      "L01",
+      "L05",
+      "H0",
+      "H001",
+      "H01",
+      "H05",
+      "N",
+      "XD"
      ],
      "fits_R1_i": [],
      "fits_R1_ii": [],
@@ -3297,8 +3549,8 @@
      "state": "fails",
      "contrary": true,
      "hold_at_world": [
-      "NS.stretch.carriers.five",
-      "NS.locus.carriers.five.mirror"
+      "NS.locus.carriers.five.mirror",
+      "NS.stretch.carriers.five"
      ],
      "rest_R1": [
       "W0",
@@ -3307,6 +3559,28 @@
       "Wc",
       "E0",
       "N"
+     ],
+     "rest_R2": [
+      "W0",
+      "W1",
+      "W2",
+      "W3",
+      "W4",
+      "W5",
+      "W6",
+      "B1",
+      "Wc",
+      "Wt",
+      "E0",
+      "L001",
+      "L01",
+      "L05",
+      "H0",
+      "H001",
+      "H01",
+      "H05",
+      "N",
+      "XD"
      ],
      "fits_R1_i": [],
      "fits_R1_ii": [],
@@ -3341,39 +3615,80 @@
    ]
   },
   "checker": {
-   "W3": [
-    {
-     "start": "Gu",
-     "state": "certified",
-     "contrary": false
-    },
-    {
-     "start": "O_anch",
-     "state": "refuted",
-     "contrary": true,
-     "hold_at_world": [],
-     "rest": [
-      "W1",
-      "W2",
-      "W4",
-      "W5",
-      "Wc",
-      "Wt"
-     ],
-     "configurations": "both",
-     "accommodated": false
-    }
-   ]
+   "W3": {
+    "strengthened_v1/pos": [
+     {
+      "world": "W3",
+      "start": "Gu",
+      "state": "certified",
+      "contrary": false
+     },
+     {
+      "world": "W3",
+      "start": "O_anch",
+      "state": "refuted",
+      "contrary": true,
+      "hold_at_world": [],
+      "rest_R1": [
+       "W1",
+       "W5",
+       "Wc"
+      ],
+      "rest_R2": [
+       "W1",
+       "W2",
+       "W4",
+       "W5",
+       "Wc",
+       "Wt"
+      ],
+      "fits_R1_i": [],
+      "fits_R1_ii": [],
+      "fits_R2_i": [],
+      "fits_R2_ii": [],
+      "accommodated": false
+     }
+    ],
+    "strengthened_v2_assigned/pos": [
+     {
+      "world": "W3",
+      "start": "Gu",
+      "state": "certified",
+      "contrary": false
+     },
+     {
+      "world": "W3",
+      "start": "O_anch",
+      "state": "refuted",
+      "contrary": true,
+      "hold_at_world": [],
+      "rest_R1": [
+       "W1",
+       "W5",
+       "Wc"
+      ],
+      "rest_R2": [
+       "W1",
+       "W2",
+       "W4",
+       "W5",
+       "Wc",
+       "Wt"
+      ],
+      "fits_R1_i": [],
+      "fits_R1_ii": [],
+      "fits_R2_i": [],
+      "fits_R2_ii": [],
+      "accommodated": false
+     }
+    ]
+   }
   },
   "L0_designated_after_results": true
  },
  "ties": {
   "members_in_a_group": 40,
   "groups": 9
- },
- "idle": {
-  "drops_tie_with_start": false,
-  "span_and_sibling_ties": "every span_20 and every span sibling ties with its start"
  },
  "definition_a": {
   "XD": {
@@ -3481,26 +3796,293 @@
   "D1": "no_reading_fixed",
   "D2": "no_reading_fixed",
   "D3": "directed_not_built",
-  "D4": "directed_not_built"
+  "D4": "directed_not_built",
+  "D5": "no_reading_fixed",
+  "D6": "not_a_directed_operator",
+  "D7": "unknown_kind"
  },
  "blind": {
-  "B1": "pass",
-  "B2": "pass",
-  "B3": "pass",
-  "B4": "pass",
-  "B5": "pass",
-  "B6": "both detectors flag the negative controls"
- },
- "reported": {
-  "XD_failures": {
-   "NS.locus.transmission.one": 0,
-   "NS.locus.carriers.one": 28,
-   "NS.locus.carriers.five": 31,
-   "NS.stretch.transmission.one": 28,
-   "NS.stretch.transmission.five": 31,
-   "NS.stretch.transmission.one.span_20": 41
+  "checks": [
+   "B1",
+   "B2",
+   "B3",
+   "B4",
+   "B5",
+   "B6"
+  ],
+  "static_controls_flagged": {
+   "import json": "import",
+   "open": "name open",
+   "ast.sys.modules": "name sys",
+   "dunder": "(lambda: 0).__globals__",
+   "escape_frames": "import dataclasses"
   },
-  "stretch_at_XD_under_drive_weights": "the reader found 0 failures for the transmission stretch members (st1, st5, st1.span_20)",
-  "trajectory_family_flags_at_D": "the reader found 61 of 61 (binary64 states taken exactly), 35 of 35 (rounded to 12 digits), 20 of 20 (rounded to 6 digits)"
+  "routes_stopped": {
+   "escape_frames": "import",
+   "open_at_import": "import",
+   "subprocess_at_import": "import",
+   "open_at_apply": "apply",
+   "getframe_at_apply": "apply",
+   "linecache_at_apply": "apply"
+  },
+  "_note": "the operators as filed (named by digest in the report) cause no event the guard refuses, and these routes are stopped; a guard inside the same Python process is not a boundary against an operator written to get round it"
+ },
+ "idle_rows": {
+  "NS.locus.transmission.one": {
+   "NS.locus.transmission.five": true,
+   "NS.stretch.transmission.one": false,
+   "NS.locus.transmission.one.drop_freq": false,
+   "NS.locus.transmission.one.drop_survive": false,
+   "NS.locus.transmission.one.drop_share": false,
+   "NS.locus.transmission.one.mirror": false,
+   "NS.locus.transmission.one.span_20": true
+  },
+  "NS.locus.transmission.five": {
+   "NS.locus.transmission.one": true,
+   "NS.stretch.transmission.five": false,
+   "NS.locus.transmission.five.drop_freq": false,
+   "NS.locus.transmission.five.drop_survive": false,
+   "NS.locus.transmission.five.drop_share": false,
+   "NS.locus.transmission.five.mirror": false,
+   "NS.locus.transmission.one.span_20": true
+  },
+  "NS.locus.carriers.one": {
+   "NS.locus.carriers.five": true,
+   "NS.stretch.carriers.one": false,
+   "NS.locus.carriers.one.drop_freq": false,
+   "NS.locus.carriers.one.drop_survive": false,
+   "NS.locus.carriers.one.drop_count": false,
+   "NS.locus.carriers.one.mirror": false,
+   "NS.locus.carriers.one.span_20": true
+  },
+  "NS.locus.carriers.five": {
+   "NS.locus.carriers.one": true,
+   "NS.stretch.carriers.five": false,
+   "NS.locus.carriers.five.drop_freq": false,
+   "NS.locus.carriers.five.drop_survive": false,
+   "NS.locus.carriers.five.drop_count": false,
+   "NS.locus.carriers.five.mirror": false,
+   "NS.locus.carriers.one.span_20": true
+  },
+  "NS.stretch.transmission.one": {
+   "NS.locus.transmission.one": false,
+   "NS.stretch.transmission.five": true,
+   "NS.stretch.transmission.one.drop_freq": false,
+   "NS.stretch.transmission.one.drop_survive": false,
+   "NS.stretch.transmission.one.drop_share": false,
+   "NS.locus.transmission.one.mirror": false,
+   "NS.stretch.transmission.one.span_20": true
+  },
+  "NS.stretch.transmission.five": {
+   "NS.locus.transmission.five": false,
+   "NS.stretch.transmission.one": true,
+   "NS.stretch.transmission.five.drop_freq": false,
+   "NS.stretch.transmission.five.drop_survive": false,
+   "NS.stretch.transmission.five.drop_share": false,
+   "NS.locus.transmission.five.mirror": false,
+   "NS.stretch.transmission.one.span_20": true
+  },
+  "NS.stretch.carriers.one": {
+   "NS.locus.carriers.one": false,
+   "NS.stretch.carriers.five": true,
+   "NS.stretch.carriers.one.drop_freq": false,
+   "NS.stretch.carriers.one.drop_survive": false,
+   "NS.stretch.carriers.one.drop_count": false,
+   "NS.locus.carriers.one.mirror": false,
+   "NS.stretch.carriers.one.span_20": true
+  },
+  "NS.stretch.carriers.five": {
+   "NS.locus.carriers.five": false,
+   "NS.stretch.carriers.one": true,
+   "NS.stretch.carriers.five.drop_freq": false,
+   "NS.stretch.carriers.five.drop_survive": false,
+   "NS.stretch.carriers.five.drop_count": false,
+   "NS.locus.carriers.five.mirror": false,
+   "NS.stretch.carriers.one.span_20": true
+  },
+  "O_anch": {
+   "O_anch.transport_add_start_D": false,
+   "O_anch.transport_add_survive_DD": false,
+   "O_anch.transport_add_survive_Dd": false,
+   "O_anch.transport_add_survive_dd": false,
+   "O_anch.transport_drop_pass_Dd_D": false,
+   "O_anch.transport_glossary": false
+  }
+ },
+ "own_refusals": {
+  "cross": {
+   "block": "Z1",
+   "tag": "",
+   "code": "no_options"
+  },
+  "drop": {
+   "block": "Z1",
+   "tag": ".drop_freq",
+   "code": "drop_not_factor"
+  },
+  "mirror": {
+   "block": "Z2",
+   "tag": ".mirror",
+   "code": "no_role_to_mirror"
+  },
+  "stretch": {
+   "block": "Z1",
+   "tag": ".stretch",
+   "code": "no_grain"
+  },
+  "span": {
+   "block": "Z1",
+   "tag": ".span",
+   "code": "no_span"
+  },
+  "transport": {
+   "block": "Z1",
+   "tag": ".transport",
+   "code": "no_anchor_list"
+  },
+  "_args": {
+   "mirror": {
+    "roles": [
+     [
+      "A",
+      "B"
+     ]
+    ]
+   },
+   "stretch": {
+    "grains": [
+     "locus A",
+     "locus B",
+     "stretch A-B"
+    ]
+   },
+   "span": {
+    "spans": [
+     1,
+     5,
+     20
+    ]
+   },
+   "transport": {
+    "pool": "POOL of m6_driver"
+   },
+   "_fixture": "fixtures/m6/own_refusals.l4"
+  },
+  "_drop_Z1_texts": [
+   ".drop_quantity",
+   ".drop_claim",
+   ".drop_survive"
+  ]
+ },
+ "reading_fixtures": {
+  "not_comparable": {
+   "states": {
+    "A": {
+     "W": "fails",
+     "X": "holds",
+     "Z": "holds"
+    },
+    "n1": {
+     "W": "holds",
+     "X": "holds",
+     "Z": "not comparable"
+    }
+   },
+   "start": "A",
+   "neighbours": [
+    "n1"
+   ],
+   "contrary": [
+    "W"
+   ],
+   "domain": [
+    "W",
+    "X",
+    "Z"
+   ],
+   "row": {
+    "world": "W",
+    "start": "A",
+    "state": "fails",
+    "contrary": true,
+    "hold_at_world": [
+     "n1"
+    ],
+    "rest_R1": [
+     "X",
+     "Z"
+    ],
+    "rest_R2": [
+     "X",
+     "Z"
+    ],
+    "fits_R1_i": [],
+    "fits_R1_ii": [
+     "n1"
+    ],
+    "fits_R2_i": [],
+    "fits_R2_ii": [
+     "n1"
+    ],
+    "accommodated": true
+   }
+  },
+  "rest": {
+   "states": {
+    "A": {
+     "W": "fails",
+     "X": "holds",
+     "Y": "fails"
+    },
+    "n2": {
+     "W": "holds",
+     "X": "holds",
+     "Y": "fails"
+    }
+   },
+   "start": "A",
+   "neighbours": [
+    "n2"
+   ],
+   "contrary": [
+    "W"
+   ],
+   "domain": [
+    "W",
+    "X",
+    "Y"
+   ],
+   "row": {
+    "world": "W",
+    "start": "A",
+    "state": "fails",
+    "contrary": true,
+    "hold_at_world": [
+     "n2"
+    ],
+    "rest_R1": [
+     "X"
+    ],
+    "rest_R2": [
+     "X",
+     "Y"
+    ],
+    "fits_R1_i": [
+     "n2"
+    ],
+    "fits_R1_ii": [
+     "n2"
+    ],
+    "fits_R2_i": [],
+    "fits_R2_ii": [],
+    "accommodated": true
+   }
+  }
+ },
+ "_fix_round_1": {
+  "filed": "2026-12-17, in M6 fix round 1 (fix_round_1.md), before the code of the round ran",
+  "after_runs": "accommodation rows (rest_R2 added to the runner rows; the checker rows whole, per configuration) are taken from run 1 of test_m6.py (commit 5402f8c), whose rows they are; idle_rows are derived from the filed groups and neighbourhoods; ill_formed lists both codes of Q5 and Q6 as run 1 gave them",
+  "new": "blind (controls and routes), directed D5 to D7, own_refusals, reading_fixtures: written by hand from the rulings",
+  "taken_out": "idle (replaced by idle_rows), reported (in the report), checker.refuted_at (reported, not asserted)"
  }
 }

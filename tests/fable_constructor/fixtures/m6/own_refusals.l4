@@ -1,0 +1,15 @@
+# M6 fix round 1 fixture (ruling 7): texts on which each operator's own refusal is made. Each block (from `account` to `end`) is handed to the
+# operator functions directly by test_m6 (not filed in M6's record). Written by the M6 build agent (LLM-assisted) before the
+# code of the round ran; the expected codes are in expected_m6.json, own_refusals.
+
+account Z1 an account with no grain, no span, no anchors, a call of freq inside another call (a nested primitive call, ruling 6)
+  quantity next(R) = sum(log(freq(g))*survive(g)) / sum(freq(g)*survive(g))
+  claim follows change next over F1
+end
+
+account Z2 an account whose grain names neither name of the stated pair
+  replicator: locus C
+  quantity next(R) = sum(freq(g)*survive(g)*share(g,R)) / sum(freq(g)*survive(g))
+  span: 1
+  claim predicts next next over M6W
+end

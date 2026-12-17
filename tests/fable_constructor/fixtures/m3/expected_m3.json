@@ -4,19 +4,24 @@
  "_writer": "the M3 build agent (LLM-assisted)",
  "_acceptor": null,
  "_changed": [
-  {"what": "a.no_receipt.a_O, a.compare_with_m1_cells (every_field_equal, differences, difference_values) and a.compare_with_pinned.differences",
+  {
+   "what": "a.no_receipt.a_O, a.compare_with_m1_cells (every_field_equal, differences, difference_values) and a.compare_with_pinned.differences",
    "was": "a_O false; every field equal with M1's run of record and with the pinned values",
    "run": "run 2 (2026-12-17, the first run of the whole of test_m3.py, at commit f92df32)",
-   "why": "Decision 14's rule (the candidate's update relation, its prefix removed, is the same text as the target's) gives no_receipt true for O in compile (a)'s W1 and W5, in both modes. In those worlds the passing share is not a knob (W1 and W5 change survivals only), so compile_down writes it into both relations as the constant (1/2), and O's relation is the target's text. M1 stores false for O everywhere, from its own rule (the target is written from G's update). The M2 specification's sentence that the two rules give the same values on M1's cells holds for compile (b) and not for these four cells of compile (a). Reported, not fixed; the specification is not revised here."}
+   "why": "Decision 14's rule (the candidate's update relation, its prefix removed, is the same text as the target's) gives no_receipt true for O in compile (a)'s W1 and W5, in both modes. In those worlds the passing share is not a knob (W1 and W5 change survivals only), so compile_down writes it into both relations as the constant (1/2), and O's relation is the target's text. M1 stores false for O everywhere, from its own rule (the target is written from G's update). The M2 specification's sentence that the two rules give the same values on M1's cells holds for compile (b) and not for these four cells of compile (a). Reported, not fixed; the specification is not revised here."
+  }
  ],
-
  "checker": {
   "_source": "M1's run of record (fixtures/m1/report/m1_cells.json); M3 (a): 'at the same commit and versions'",
   "commit": "bbe94755cc4004906eac6f16e4153897c5a04082",
   "tree_clean": true,
-  "versions": {"python": "3.12.3", "z3-solver": "5.5.0.0", "clingo": "5.8.3", "pydantic": "2.14.4"}
+  "versions": {
+   "python": "3.12.3",
+   "z3-solver": "5.5.0.0",
+   "clingo": "5.8.3",
+   "pydantic": "2.14.4"
+  }
  },
-
  "a": {
   "_reading": "M2 specification, section 4.1: M1's runs made once more with the record on, then that record replayed and compared with M1's run of record and with pinned_from_run_2.json.",
   "record": {
@@ -26,8 +31,17 @@
    "a_at_state_checks": 32,
    "runner_cells_part_A": 32,
    "runner_cells_part_B": 24,
-   "refused_blocks": ["M", "T1", "W7", "Xb"],
-   "job_set_forms": ["at_state", "compile_down", "one_target"],
+   "refused_blocks": [
+    "M",
+    "T1",
+    "W7",
+    "Xb"
+   ],
+   "job_set_forms": [
+    "at_state",
+    "compile_down",
+    "one_target"
+   ],
    "loads_clean": true,
    "every_reads_earlier": true
   },
@@ -39,20 +53,99 @@
    "timeouts": "none expected (M1's run of record had none); a timed-out cell is compared through its re-run (S2)"
   },
   "compare_with_m1_cells": {
-   "differences": ["a strengthened_v1/O/W1 origin", "a strengthened_v1/O/W5 origin", "a strengthened_v2/O/W1 origin", "a strengthened_v2/O/W5 origin",
-                   "pinned a strengthened_v1/O/W1 origin", "pinned a strengthened_v1/O/W5 origin", "pinned a strengthened_v2/O/W1 origin", "pinned a strengthened_v2/O/W5 origin"],
-   "difference_values": {"derived_vs_m1": [true, false]},
+   "differences": [
+    "a strengthened_v1/O/W1 origin",
+    "a strengthened_v1/O/W5 origin",
+    "a strengthened_v2/O/W1 origin",
+    "a strengthened_v2/O/W5 origin",
+    "pinned a strengthened_v1/O/W1 origin",
+    "pinned a strengthened_v1/O/W5 origin",
+    "pinned a strengthened_v2/O/W1 origin",
+    "pinned a strengthened_v2/O/W5 origin"
+   ],
+   "difference_values": {
+    "derived_vs_m1": [
+     true,
+     false
+    ]
+   },
    "_fields": "checker cells: status, conjunct_status, nc_failed_clause, counterexample kind, pair, direction, y and z; origin (no_receipt derived by decision 14, target writer and written_from from the target input); readings r1, r1', r2, r3 whole. At-state cells: status, conjunct_status, counterexample and witness_at_state. Runner cells: verdict, failures, checks and origin. Refusals: blocks and line numbers.",
-   "every_field_equal": false
+   "every_field_equal": false,
+   "_fields_after_review": {
+    "_filed_after_review": true,
+    "b one-target cells": "every field of M1's cell: status, conjunct_status, nc_failed_clause, nv_defect_kind, unsettled_reasons, counterexample whole (kind, pair, direction, y, z, and raw where M1 keeps it), author_boundary_tag, scope_exclusions (ids), contract, compile, run, mode, bound, variant, world, checker, judgment, origin, r1, r1', r2, r3",
+    "b at-state cells": "status, conjunct_status, nc_failed_clause, nv_defect_kind, unsettled_reasons, counterexample whole, author_boundary_tag, scope_exclusions, run, bound, variant, world, witness_at_state",
+    "a compile cells": "status, claim_quantity, mode, conjunct_status, nc_failed_clause, counterexample (kind, pair, direction, y, z), compile, world, variant, knobs, pair_worlds, checker, origin, r1, r1', r2, r3",
+    "a at-state cells": "status, conjunct_status, nc_failed_clause, nv_defect_kind, unsettled_reasons, counterexample whole, mode, variant, world, witness_at_state",
+    "runner cells": "every field of M1's cell: account, claim, world, verdict, failures, checks, origin whole",
+    "left_out": {
+     "secs": "wall-clock time of the call; context, not a result",
+     "compile (a) counterexample raw": "M1's report keeps none for compile (a) (compile_a.py pops it)",
+     "subset_lists": "lists computed from the job and world ids, not cells",
+     "W3_run": "a run summary, not a cell (choice B5)",
+     "first_failures": "M1's cells do not keep it (the record does, and replay compares it)"
+    }
+   }
   },
-  "compare_with_pinned": {"every_field_equal": false, "_differences": "the four origin cells named under compare_with_m1_cells", "a_cells": 20, "b_cells": 378},
-  "boundary_tag": {"_note": "M1's compilers state no boundary tag; the loader record shows the loader's value as filled", "candidate.author_boundary_tag": "inside_beta"},
-  "no_receipt": {"G": true, "every_O_variant": false, "a_G": true, "a_O": {"W1": true, "W2": false, "W3": false, "W4": false, "W5": true}, "runner_G_follows": true, "every_other_runner_cell": false},
-  "worlds": {"_note": "every world on file is a conjecture and unadmitted (M2 specification, decision 12a)", "every_contract_world_unadmitted": true, "every_contract_world_conjecture": true},
-  "completeness": {"one_target_cells": 378, "complete": true},
-  "separation": {"_note": "pairs of cells of the same job set, job and mode whose effective statuses differ; derived, not asserted beyond being non-empty in the runs with assignment or v1 and empty in the unassigned run", "nonempty_in": ["strengthened_v1", "strengthened_v2_assigned"], "empty_in": ["strengthened_v2_unassigned"]}
+  "compare_with_pinned": {
+   "every_field_equal": false,
+   "_differences": "the four origin cells named under compare_with_m1_cells",
+   "a_cells": 20,
+   "b_cells": 378
+  },
+  "boundary_tag": {
+   "_note": "M1's compilers state no boundary tag; the loader record shows the loader's value as filled",
+   "candidate.author_boundary_tag": "inside_beta"
+  },
+  "no_receipt": {
+   "G": true,
+   "every_O_variant": false,
+   "a_G": true,
+   "a_O": {
+    "W1": true,
+    "W2": false,
+    "W3": false,
+    "W4": false,
+    "W5": true
+   },
+   "runner_G_follows": true,
+   "every_other_runner_cell": false
+  },
+  "worlds": {
+   "_note": "every world on file is a conjecture and unadmitted (M2 specification, decision 12a)",
+   "every_contract_world_unadmitted": true,
+   "every_contract_world_conjecture": true
+  },
+  "completeness": {
+   "one_target_cells": 378,
+   "complete": true
+  },
+  "separation": {
+   "_note": "pairs of cells of the same job set, job and mode whose effective statuses differ; derived, not asserted beyond being non-empty in the runs with assignment or v1 and empty in the unassigned run",
+   "nonempty_in": [
+    "strengthened_v1",
+    "strengthened_v2_assigned"
+   ],
+   "empty_in": [
+    "strengthened_v2_unassigned"
+   ],
+   "pairs": {
+    "_filed_after_review": "observed in run 3 and confirmed by the second agent; now asserted",
+    "strengthened_v1": 148,
+    "strengthened_v2_assigned": 148,
+    "strengthened_v2_unassigned": 0
+   }
+  },
+  "labels_agree_with_reads": {
+   "_filed_after_review": true,
+   "value": true
+  },
+  "s7_automatic_exclusions": {
+   "_filed_after_review": "the review's 1.7: S7's last row fires on compile (a)",
+   "compile_down": 20,
+   "compile_b": 0
+  }
  },
-
  "b": {
   "_reading": "M2 specification, S3: a new job-family input with W3' added; every (variant, job) re-run on the new target; old cells kept; jobs paired by world content digest; a relation refuses cells that mix target digests.",
   "world": "W3p",
@@ -63,31 +156,104 @@
   "target_digest_changed": true,
   "every_question_digest_changed": true,
   "every_transport_digest_changed": true,
-  "pairs": {"paired_old_and_new": 378, "new_only": 54, "label": "different targets"},
+  "pairs": {
+   "paired_old_and_new": 378,
+   "new_only": 54,
+   "label": "different targets"
+  },
   "old_jobs_status_and_conjuncts_as_on_the_old_target": true,
   "W3p": {
    "_why": "this build's own prediction: W3' changes the same two parameters as W3 (DD's survival and the passing share), so its cells are expected to follow W3's",
-   "with_assignment_or_v1": {"G": "certified", "O_anch": "refuted at its own edit eW3p", "other_seven": "refuted at the identity pair"},
-   "unassigned": {"status": "refuted", "NonCircular": "false", "nc_failed_clause": "NC-1"},
-   "at_state": {"G_F1": "true", "every_O_variant_F1": "false", "direction": "forward", "target_side_p1": "113/995"}
+   "with_assignment_or_v1": {
+    "G": "certified",
+    "O_anch": "refuted at its own edit eW3p",
+    "other_seven": "refuted at the identity pair"
+   },
+   "unassigned": {
+    "status": "refuted",
+    "NonCircular": "false",
+    "nc_failed_clause": "NC-1"
+   },
+   "at_state": {
+    "G_F1": "true",
+    "every_O_variant_F1": "false",
+    "direction": "forward",
+    "target_side_p1": "113/995"
+   }
   },
-  "counts_per_configuration_with_assignment_or_v1": {"cells": 72, "certified": 11, "refuted": 61},
-  "readings_per_configuration": {"asked_with_assignment_or_v1": 61, "r1": 0, "r1_model_side": 8, "r2": 5, "r3": 40},
+  "counts_per_configuration_with_assignment_or_v1": {
+   "cells": 72,
+   "certified": 11,
+   "refuted": 61
+  },
+  "readings_per_configuration": {
+   "asked_with_assignment_or_v1": 61,
+   "r1": 0,
+   "r1_model_side": 8,
+   "r2": 5,
+   "r3": 40
+  },
   "mixing_refused": true,
-  "W3p_unadmitted_conjecture": true
+  "W3p_unadmitted_conjecture": true,
+  "no_field_differs_in_pairs": {
+   "_filed_after_review": "observed in run 3 and confirmed by the second agent; now asserted",
+   "value": true
+  },
+  "vary_lists_at_state_cells_read": {
+   "_filed_after_review": true,
+   "reused": 432,
+   "new": 54
+  }
  },
-
  "c": {
-  "refused_on_append": ["writer missing", "writer without name", "writer.as not a kind of writer", "boundary missing for a model", "boundary missing for a person", "boundary not a tag", "a machine writer stating outside_beta", "admission by a model", "acceptor not a person", "reads naming no earlier event", "a check of the one_target form without its family"],
-  "refused_on_load": ["an event line without writer", "an event line without boundary"]
+  "refused_on_append": [
+   "writer missing",
+   "writer without name",
+   "writer.as not a kind of writer",
+   "boundary missing for a model",
+   "boundary missing for a person",
+   "boundary not a tag",
+   "a machine writer stating outside_beta",
+   "admission by a model",
+   "acceptor not a person",
+   "reads naming no earlier event",
+   "a check of the one_target form without its family"
+  ],
+  "refused_on_load": [
+   "an event line without writer",
+   "an event line without boundary"
+  ],
+  "refused_on_append_after_review": [
+   "a check filed by a model",
+   "a runner cell filed by a script",
+   "a compile filed by a model",
+   "a compile whose only account read is a world statement",
+   "a check over an empty family",
+   "a check whose variant is not in its family",
+   "an admission naming another content digest",
+   "a statement whose content digest is not its content's",
+   "an input whose content digest is not its role's and value's",
+   "a family naming an event it does not read"
+  ],
+  "refused_on_load_after_review": {
+   "a statement's content edited, digest kept, chain and head rewritten": "content_digest",
+   "a compile's spec edited, digest kept, chain and head rewritten": "content_digest",
+   "a payload naming an event that is not earlier (chain and head rewritten)": "payload_ref"
+  }
  },
-
  "d": {
-  "edit_chain_left_broken": {"refused": true, "at": "the edited event", "code": "digest_mismatch"},
-  "edit_chain_recomputed": {"refused": true, "at": "the head", "code": "head_mismatch"},
+  "edit_chain_left_broken": {
+   "refused": true,
+   "at": "the edited event",
+   "code": "digest_mismatch"
+  },
+  "edit_chain_recomputed": {
+   "refused": true,
+   "at": "the head",
+   "code": "head_mismatch"
+  },
   "not_shown": "an edit that also rewrites the head file; caught only against the committed history (decision 13b)"
  },
-
  "s2": {
   "_what": "S2's comparison of a timed-out cell, on results written by hand (no checker call timed out in M1's run of record or in these runs). Filed after run 2 and before the test that reads it first ran.",
   "both decided, same": "same",
@@ -96,21 +262,111 @@
   "recorded decided, replay timed out twice": "timeout on replay",
   "recorded decided, replay timed out once then decided the same": "same"
  },
-
  "e": {
   "_source": "tests/fable_harness/test_w1_deriv10.py: the check_account calls of W1-03c, W1-04a, W1-04b, W1-06a to d",
   "calls": {
-   "W1-03c":  {"status": "certified", "F1": "true", "F2": "true", "A": "true", "NonCircular": "true", "NonVacuous": "true", "Account": "true"},
-   "W1-04a":  {"status": "certified", "ExposureComplete": "true", "F1": "true", "F2": "true", "A": "true", "NonCircular": "true", "NonVacuous": "true", "Account": "true"},
-   "W1-04b":  {"status": "certified", "ExposureComplete": "true", "F1": "true", "F2": "true", "A": "true", "NonCircular": "true", "NonVacuous": "true", "Account": "true"},
-   "W1-06a":  {"status": "refuted", "F1": "true", "F2": "true", "A": "true", "NonCircular": "false", "NonVacuous": "false", "Account": "false"},
-   "W1-06b":  {"status": "refuted", "F1": "true", "F2": "true", "A": "true", "NonCircular": "false", "NonVacuous": "false", "Account": "false"},
-   "W1-06c":  {"status": "refuted", "F1": "false", "F2": "false", "A": "false", "NonCircular": "true", "NonVacuous": "true", "Account": "false"},
-   "W1-06d":  {"status": "certified", "F1": "true", "F2": "true", "A": "true", "NonCircular": "true", "NonVacuous": "true", "Account": "true"}
+   "W1-03c": {
+    "status": "certified",
+    "F1": "true",
+    "F2": "true",
+    "A": "true",
+    "NonCircular": "true",
+    "NonVacuous": "true",
+    "Account": "true"
+   },
+   "W1-04a": {
+    "status": "certified",
+    "ExposureComplete": "true",
+    "F1": "true",
+    "F2": "true",
+    "A": "true",
+    "NonCircular": "true",
+    "NonVacuous": "true",
+    "Account": "true"
+   },
+   "W1-04b": {
+    "status": "certified",
+    "ExposureComplete": "true",
+    "F1": "true",
+    "F2": "true",
+    "A": "true",
+    "NonCircular": "true",
+    "NonVacuous": "true",
+    "Account": "true"
+   },
+   "W1-06a": {
+    "status": "refuted",
+    "F1": "true",
+    "F2": "true",
+    "A": "true",
+    "NonCircular": "false",
+    "NonVacuous": "false",
+    "Account": "false"
+   },
+   "W1-06b": {
+    "status": "refuted",
+    "F1": "true",
+    "F2": "true",
+    "A": "true",
+    "NonCircular": "false",
+    "NonVacuous": "false",
+    "Account": "false"
+   },
+   "W1-06c": {
+    "status": "refuted",
+    "F1": "false",
+    "F2": "false",
+    "A": "false",
+    "NonCircular": "true",
+    "NonVacuous": "true",
+    "Account": "false"
+   },
+   "W1-06d": {
+    "status": "certified",
+    "F1": "true",
+    "F2": "true",
+    "A": "true",
+    "NonCircular": "true",
+    "NonVacuous": "true",
+    "Account": "true"
+   }
   },
   "replay_every_cell_same": true,
   "no_receipt": null,
   "enters_no_relation": true,
-  "not_recorded": ["W1-03c's population query (a z3 solve on E_kappa)", "W1-04a's verify_f1_portfolio call on C_sens"]
+  "not_recorded": [
+   "W1-03c's population query (a z3 solve on E_kappa)",
+   "W1-04a's verify_f1_portfolio call on C_sens"
+  ],
+  "compiled_orgs_same": {
+   "_filed_after_review": "confirmed by the second agent (rerun/b8_compiled_vs_ir.py); now asserted: status and details_json digest of each call with organizations compiled by validate_static_and_algebra equal the recorded cell's",
+   "value": true
+  }
+ },
+ "_after_the_review": "Entries marked '_filed_after_review' were added in fix round 1 (fix_round_1.md), before the run that first computes them. Values observed in run 3 and confirmed by the second agent are marked so.",
+ "m2_run": {
+  "_filed_after_review": "ruling 4: a second, smaller recorded run in which the L2 account statements of M2's fixture are filed, compiled by M2's compile and checked; strengthened_v1 and pos only",
+  "account_statements": 9,
+  "distinct_account_identities": 9,
+  "duplicate_filings": 0,
+  "checks": 63,
+  "complete": true,
+  "compare_with_m1": "every field compared for the b one-target cells of strengthened_v1/pos in M1's run of record, except: the candidate's id (cand_Gu for cand_G, cand_<O variant> unchanged) and the boundary tag, which M2's compile states from the account statement's event (inside_beta) and M1 left to the loader (inside_beta); expected equal",
+  "every_field_equal": true,
+  "boundary_tag_from_statement_event": "inside_beta",
+  "no_receipt": {
+   "Gu": true,
+   "every_O_variant": false
+  },
+  "family_report": {
+   "members_not_among_any_rivals": [],
+   "P1t_rivals_not_in_family": [],
+   "P1_rivals_not_in_family": [
+    "G",
+    "O"
+   ]
+  },
+  "relation_accepts_the_63": true,
+  "replay_every_row_same": true
  }
 }

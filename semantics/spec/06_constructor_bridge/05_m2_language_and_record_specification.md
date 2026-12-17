@@ -369,7 +369,9 @@ hide timeouts. `HistoryRecord` is a Θ input: the kernel reads it as a fact abou
 provenance), with events as bare strings; making the constructor's log a `HistoryRecord` would make the
 constructor's own bookkeeping a primitive the checker takes as given. If Part IV's provenance of what the
 constructor makes is ever asked (theory S-3), a `HistoryRecord` can be written *from* the record, as a stated
-input with a writer. [Marr:A]
+input with a writer. The same holds for `SelectionThetaRecord`, which M2 lists among the pieces that exist: a
+search's or an operator's episode could be written from the record as one for `evaluate_provenance`; whether M6
+does so is M6's to say (milestones, M6), and M2 writes none. [Marr:A]
 
 **S2. What replay compares for a timed-out cell.** The recorded cell stays `timeout`. Replay runs it once under
 the recorded timeout scale and reports one of: *timeout again* (matches); *settled on replay* with the status

@@ -56,7 +56,8 @@ the family of variants list account statements. M1 (b)'s compiler, `compile_b.py
 `inputs.json`, not from any statement; the L2 accounts of `accounts_m2.l2` compile to the same candidates (M2's
 test) but are not what M1's run read. Each variant is filed as an `input` of role `variant` (a role the
 specification's list does not have) with its writer from `inputs.json`, and the family of variants lists those
-inputs. The compile of a cell reads its variant's input.
+inputs. The compile of a cell reads its variant's input. The target's writer and `written_from`, which decision 14 compares with
+M1's origin, are an input of role `target`, also not in the list.
 
 **B3. World statements.** W0 to W6 and B1 of `statements.l1` and Wc and Wt of `accounts_m2.l2` are filed as L2
 statement events, parsed by `lang_m2`; the job family lists W1 to W5, Wc and Wt by event digest and the base world
@@ -82,7 +83,9 @@ inputs and the derived readings) and compared with `m1_cells.json` and `pinned_f
 
 **B6. Job sets.** One `one_target` job set per run and bound setting (seven jobs each); one `at_state` job set per
 run, bound setting and world for M1 (b), and per mode and world for compile (a); one `compile_down` job set per mode
-and world. The content digest of a job set covers its target digest, form and questions.
+and world. A job set of the `one_target` form reads its job family (section 3.2); the
+at-state and compile-down job sets have no job family and read the world's statement (and, for compile (a), the
+source) instead.
 
 **B7. What a compile event names.** Its compiler (name, file, sha256), the arguments the compiler was called with
 (JSON), the spec, the loader record, the content digests of spec, target and transport, and the **update
@@ -129,8 +132,78 @@ that input alone.
 
 ## 3. What the runs showed
 
-(Added after the runs.)
+Runs in order (all on `src/fable_harness` at `bbe94755`, clean, python 3.12.3, z3-solver 5.5.0.0, clingo 5.8.3,
+pydantic 2.14.4, M1's run of record's checker; `FABLE_SLA_SCALE=2.0`):
+
+1. `-k "test_c or test_e"`: the (c) and (e) tests passed; the selection also took `test_checker_as_m1`, which
+   failed on a fault in the test (it compared the expectation's `_source` key). Fixed before commit `f92df32`.
+2. The whole of `test_m3.py`: 17 passed, 2 failed, both on one finding (below). The expectation was changed in
+   commit `def0e4c`, which names the run.
+3. The whole of `test_m3.py`: 19 passed (651 s).
+4. `test_s2_timeout_comparison`, filed after run 2 (expectations in `b410f0b`), first run: passed.
+
+**(a)** The re-run filed 1906 events (22 MB): 3 sources, 10 world statements, 10 refusals (T1, W7, M, Xb, and
+compile (a)'s six "not compiled", W0, W6 and B1 in each mode), 23 inputs, 80 job sets, 862 compiles and 862 checks
+(378 one-target and 432 at-state of M1 (b); 20 compile-down and 32 at-state of compile (a)), and 56 runner cells.
+Replay re-parsed every statement, recompiled every spec (spec and loader record), re-ran every check and runner
+cell and recomputed `no_receipt` and the readings: all 3514 rows `same`, no timeout recorded or on replay. M1's
+tables rebuilt from the replayed cells, and from the record as filed, equal M1's run of record and the pinned
+values in every field, with one exception, a finding:
+
+**Finding: decision 14's sentence about M1's cells is not true of compile (a).** The specification says that on
+M1's cells the derived rule and M1's give the same `no_receipt` (G true, every O variant false). On compile (b) they
+do. On compile (a) the rule gives **true for O in W1 and W5**, in both modes (four cells), where M1 stores false. In
+W1 and W5 the passing share is not a knob (they change survivals only), so `compile_down` writes it into both
+relations as the constant `(1/2)`, and O's update relation with its prefix removed is the target's text. Read by the
+rule's own reason (the candidate's verdict is fixed by how the target was written), these cells have no receipt: in
+those worlds the target written from G's update is O's update. M1's stored value comes from M1's rule (the target is
+written from G's update), which does not look at O's relation. The expectation was changed after run 2 to name these
+four cells and their pinned twins as the only differences, each in `no_receipt` alone; the specification is not
+revised here.
+
+Also derived on the record: the boundary tag of every compile is the loader's `inside_beta`, shown as filled in the
+loader record; every contract world of every one-target cell is unadmitted and a conjecture; the one-target job sets
+are complete (378); 148 separating pairs in each of the v1 and assigned runs and none in the unassigned run; no
+duplicate filing; no narrowing after a refutation. Replay refuses, and files nothing, when the checker's versions
+differ from the record's.
+
+**(b)** Vary with W3′ appended 486 checks (432 one-target on the eight-world target, 54 at-state for W3′) and reused
+432 recorded at-state cells after checking their specs' digests; no earlier event's digest changed, and the log
+loads clean. Target, every question and every transport have new content digests. The `vary` event pairs 378 old
+cells with new ones by world content digest (all labelled "different targets") and lists 54 new only. **No field of
+any paired cell differs**: status, conjuncts, `nc_failed_clause`, counterexample with both witness sides and the
+details digest are the same on the eight-world target as on M1's seven-world one, although each question's
+exclusions differ. W3′'s cells follow W3's as filed (G certified, O_anch refuted at its own edit, the other seven at
+the identity pair, all NC-1 refuted in the unassigned run; at-state F1 false for every O variant, forward, target
+side p1 113/995), and the counts and readings per configuration are as filed (72 cells, 11 certified, 61 refuted;
+r1 0, r1′ 8, r2 5, r3 40). A relation over old and new cells is refused (`mixed_digests`).
+
+**(c)** Each of the eleven faults filed is refused on append, and an event line without writer or boundary is
+refused on load. A person's admission and acceptance are accepted, and an admitted world stays a conjecture.
+
+**(d)** On a copy of the M1 record, an edit to event 40 is refused at event 40 (`digest_mismatch`) when the chain
+is left broken, and at the head (`head_mismatch`) when every later digest, `prev` and `reads` is recomputed.
+
+**(e)** The seven `check_account` calls of W1-03c, W1-04a/b and W1-06a to d, recorded as built IR and run from it,
+give the verdicts and conjunct values of `test_w1_deriv10.py`; replay gives the same; their `no_receipt` is `null`
+and a relation over them is refused (`no_family`).
 
 ## 4. What the tests do not show
 
-(Added after the runs.)
+- **Timeouts in a real run.** No call timed out in recording or replay; S2's comparison is shown only on results
+  written by hand (`test_s2_timeout_comparison`).
+- **Another version.** No statement, compile or runner cell met a parser, compiler or runner with another sha256,
+  and no vary was made with such a version as the changed input; the `other version` path is not exercised.
+- **Vary of other inputs.** Only the vary of M3 (b) (a world added) is built and run. A vary of an anchor list, a
+  bound setting or the checker's commit has no driver; `vary_event` is general, the recompiles are the case's.
+- **An edit that also rewrites the head** (decision 13b): caught only against the committed history; no record is
+  committed by this build (choice B12).
+- **Who a writer is.** The record checks the `as` a filer states; it cannot establish that a person wrote an
+  admission (decision 12). Every boundary tag of a model event is the M3 build agent's statement (choice B4).
+- **The readings are the case's code.** (r1) to (r3) are derived by fixture code from the log; the package does not
+  derive them, and nothing shows that another case's readings could be derived the same way.
+- **Equivalence.** `no_receipt` and the content digests are textual (specification, section 8); the finding of
+  section 3 is a consequence of that.
+- **Search, operators and steering.** No `search` event is filed and no verdict steers anything (M6's).
+- **The other kernel calls of Derivation 10** (W1-03c's population query, W1-04a's `verify_f1_portfolio`) are not
+  recorded (decision 17).

@@ -1,0 +1,25 @@
+{
+ "_what": "Cells marked by a stated identity (08_m5_retention_specification.md, decision 19): cells the textual no_receipt rule and M4's origin marks miss, from the reading's list (audit C6). A mark is reported beside a relation and changes neither. Filed before any M5 code runs.",
+ "_writer": "the M5 build agent (LLM-assisted), 2026-12-17, as model",
+ "_acceptor": null,
+ "marks": [
+  {
+   "id": "Gb_copying_step",
+   "side": "runner",
+   "source": "part B",
+   "account": "Gb",
+   "worlds": ["W0", "W1", "W2", "W3", "W4", "W5", "W6"],
+   "reason": "Gb's quantity copies(R) = sum(freq(g)*survive(g)*share(g,R)) / (p(R) * sum(freq(g)*survive(g))) is the copying step's ratio of next share to share written out; its claim 'follows change copies' is read off how the runner computes a copying world (X008 result 2; C005)",
+   "found_by": "the reading of the M5 specification (audit C6), after the results were known"
+  },
+  {
+   "id": "O_fair_passing",
+   "side": "checker",
+   "variants": ["O_anch", "S1a", "S1c", "S1d", "S1e", "S1f", "far", "B9"],
+   "jobs": ["W1", "W5"],
+   "configurations": "all",
+   "reason": "on both pairs of the contracts of jobs W1 and W5 the passing share is 1/2, where O's update (X008's O without the t port, passing 1/2) is the target's update read at that share (evidence 6c: equal in W0, W1, W5)",
+   "found_by": "the reading of the M5 specification (audit C6), after the results were known"
+  }
+ ]
+}

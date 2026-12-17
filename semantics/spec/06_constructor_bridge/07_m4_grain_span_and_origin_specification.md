@@ -690,3 +690,94 @@ numbers), with the ruling of stage 2 where one applies.
 | W8 | Changed: 5.1 files P1 and F1's worlds and says T1, W7, G, O and M are not filed. |
 | W9 | Changed: `p(R)` may appear inside `run_sum` and reads the grain's share now (2.4). |
 | W10 | Changed: the state is asserted bit for bit against X009's `step` (3.2, 6.1). |
+
+## 11. As built
+
+Built after section 10, in this order of commits: the X009 files brought in (`64b82d2`, with the one change to an
+earlier test, below); fixtures and expectations (`a8e9120`, K10's corrected before any run in `f3a73dd`); the role
+`tolerance` (`123d765`); the code (`7002f97`); one expectation changed after run 1 (below). [Marr:I]
+
+### 11.1 Choices made while building
+
+- **`test_manifest.py`.** Its first test asserted that the manifest has exactly 21 rows. Adding X009's two rows, as
+  the brief asks, broke that count; the test now counts the rows outside `brought_in/x009/`. One line, in the commit
+  that brings the files in. The parametrized digest tests check X009's two copies like the others.
+- **Refusal cascades** (2.7). A refused line leaves its slot empty and the checks that need it fire as if it were
+  absent, as L2 does; K10's filed expectation left out the `missing_line` this gives (no span read) and was
+  corrected before the parser first ran.
+- **Two-locus world content.** A two-locus world's parsed content holds `loci` (name and alleles), `survive` per
+  locus, `across`, `recombine` (loci and r), `haplotypes`, `start` and `run`; `not_a_genotype` is refused at the
+  line (L2 refuses it at block level, 2.7).
+- **The record of M4** files sources for its four files, and statements of P1, W0 to W6 and B1 (writer X008's
+  session), of every parsed block of `x009.l3` and `one_locus.l3`, and the K blocks as `refusal` events with the
+  reader each went to. 30 statements, 18 refusals, 2 inputs, 96 runner cells, 1 replay.
+- **Reported values** are written by `test_report` to `m4_report.json` beside the record (in the test's temporary
+  directory) and printed; the test asserts only which cells differ between the readings.
+
+### 11.2 What the runs showed
+
+Runs of `test_m4.py` (`FABLE_SLA_SCALE=2.0`):
+
+1. 19 passed, 1 failed: `test_report`. The filed list of cells whose origin differs between T1 and T2 named Gm, Gl
+   and Gr in L0 and H0 and left out the span accounts Gl5 and Gl20 in L0 and H0, which differ for the same reason
+   (a locus grain at r = 0). The expectation was changed after this run, in the commit that names it; no code was
+   changed.
+2. 20 passed (10 s).
+
+The whole folder (`tests/fable_constructor`, M1 to M4 and the manifest) was then run once: 118 passed (1113 s);
+`test_m3.py` passes with the role `tolerance` added.
+
+Every figure of 6.1 is reproduced: the failure counts and first failures of all 30 cells equal X009's table and
+its live `run_world`; the failing cells' largest errors equal X009's to three figures; Gm's largest error is at most
+6.7e-16 (0 of 600 failed); the runner's state equals X009's `step` bit for bit for t = 0 to 60 in all ten worlds.
+The margins at the tolerance in this implementation: L05 Gh at t = 25, 1.00696e-9 (fails, 0.7% above); L05 Gl at
+t = 24, 9.23e-10 (holds); H05 Gl at t = 23, 1.33e-9, and at t = 24, 5.72e-10; H05 Gh at t = 24, 1.48e-9, and at
+t = 25, 6.24e-10.
+
+All of M4's "Done when" is shown: X009's part A table from the language (Gm 0 of 600; L001 Gl and Gh 60 of 60; L05
+Gl 24 and Gh 26); Gm's origin includes `run_state` in every world under both readings; Gh's is `transmitted_unit`
+in L0 and H0; Gl in E0 and N and Gh in E0 carry neither. The 34 cells of section 4.5 that are the same under both
+readings are asserted; the six that differ, and Gl5 and Gl20 in L0 and H0, are reported:
+
+| Cell | T1 | T2 |
+|---|---|---|
+| Gm in L0, H0 | `run_state` | `run_state`, `transmitted_unit` |
+| Gl, Gl5, Gl20 in L0, H0 | `[]` | `transmitted_unit` |
+| Gr in L0, H0 | `run_state` | `run_state`, `transmitted_unit` |
+
+`no_receipt` as filed: Gm true in all ten; Gh true in L0 and H0 only; Gl and Gr false. Gr (reported counts): 0 of
+60 in E0, 24 of 60 in L05, 60 of 60 in the other eight, first failure 0 wherever it fails. The one-locus case: Gc
+and Gcm hold in W0 to W6 with largest error at most 1e-12, origin and `no_receipt` as filed, and do not apply in B1.
+Span: the predicted share of A at t = 0 agrees with `run_b.py`'s iterations within 1e-12 for n = 1, 5 and 20 in all
+ten worlds. Span failure counts (reported; checks 56 at n = 5, 41 at n = 20):
+
+| World | Gl5 | Gl20 | Gh5 | Gh20 |
+|---|---|---|---|---|
+| E0 | 0 | 0 | 0 | 0 |
+| L0 | 56 | 41 | 0 | 0 |
+| L001, L01 | 56 | 41 | 56 | 41 |
+| L05 | 25 | 25 | 26 | 26 |
+| H0 | 56 | 41 | 0 | 0 |
+| H001, H01 | 56 | 41 | 56 | 41 |
+| H05 | 24 | 23 | 26 | 25 |
+| N | 0 | 0 | 56 | 41 |
+
+The record loads clean; replay re-parsed all 30 statements and re-ran all 96 runner cells with outcome `same`; the
+driver's comparison of the runner part, the origin under T1 and T2 and `no_receipt` found no difference; every world
+of `x009.l3` is unadmitted and a conjecture. L3 reads every block of the M2 and M3 sources as L2 does (same reader,
+refusals and content digests).
+
+### 11.3 What the tests do not show
+
+- **That a pass with an empty origin adds detail.** Gl in N and E0 and Gh in E0 pass with neither mark, and their
+  passes are fixed by the worlds' lines (section 4.1). Nothing here computes whether a pass adds anything the
+  world's lines had not already fixed; a later milestone reading the origin for "adds detail currently missing"
+  has to compute that itself.
+- **Which reading of "the unit the runner transmits" is meant.** Ten cells are reported under T1 and T2.
+- **`unevaluable` and a span longer than the run on a real cell.** No fixture divides by an absent unit's share or
+  has a run shorter than its span; both paths are code that no test reaches.
+- **Another author.** Every world and account was written by the answer holder or the M4 build agent (C021, C018).
+- **The rule beyond these worlds.** The reader's runs outside the table (B neutral at r > 0, a monomorphic second
+  locus) show identities that carry no mark; no such world is in the fixture.
+- **That replay sees a change.** Replay was run on an unchanged record only; no runner or parser of another version
+  was tried.

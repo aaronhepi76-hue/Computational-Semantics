@@ -1964,3 +1964,14 @@ audit cycles "until the revisions become pedantic". The proposal is `semantics/s
   milestone's text and the owner's answers above differ (reading (B); nothing that observes),
   the builder is told the answers and the milestone's own specification records which it
   followed.
+- **Milestone M2 written and audited on 2026-12-17.** The specification of the constructor's
+  statement language and of its record is
+  `semantics/spec/06_constructor_bridge/05_m2_language_and_record_specification.md`, with a parse
+  script and test under `tests/fable_constructor/` (16 tests; no change under `src/` or to the
+  checker's tests). Two agents audited it working apart and reported 35 points that change what
+  gets built; each has a recorded answer in its section 9. Where a point is the owner's by the
+  theory's section 9 the specification states the choice it is written under and marks it as its
+  own: no default boundary tag; a family of variants fixed before any check that reads it;
+  refusals with a reason and no repair hint; admission of a world written only by a person;
+  worlds written by a search or a model marked as conjectures. None of these is approved. The
+  index of the proposal, section 2b, gives the detail.

@@ -11,8 +11,9 @@ layer: semantics (proposal for a constructor above the checker; see ADR-0005)
 # Constructor bridge: index of the proposal
 
 Nothing in this folder edits the canonical text, a spec, the kernel or the checker's tests. One milestone, M1,
-has been built at the owner's instruction, as a test fixture under `tests/fable_constructor/` (section 2a);
-no production code has been written. Nothing in it is approved until the owner says so.
+has been built at the owner's instruction, as a test fixture under `tests/fable_constructor/` (section 2a),
+and M2, a specification with a parse script for test use, has been written and audited (section 2b); no
+production code has been written. Nothing in it is approved until the owner says so.
 
 ## 1. What this folder is
 
@@ -27,6 +28,7 @@ takes a problem and helps produce and vary candidate accounts, which the checker
 | `02_milestones.md` | Eleven milestones, M1 to M10 with M6b after M6, each with what the harness already has of it, what is built, a test, what it leaves out, and what shows an agent can do it; the table of files that have to be brought into the repository first; the proposal for a first case. |
 | `03_evidence_from_build_sessions.md` | What the other two files rest on: the sixteen build sessions of 2026-12-16 and the trials run during the audit rounds (its sections 6 to 6d), and a table of which claim rests on what (its section 7). |
 | `04_m1_fixture_specification.md` | The specification M1 was built from: eighteen decisions that M1's text leaves open (the one target, what each cell carries, the readings of a failure at a world's state, timeouts, what fails the test), written by the building agent before any run and revised once after a second agent's review. |
+| `05_m2_language_and_record_specification.md` | M2: the specification of the constructor's statement language and of its record (events, identity by digests, replay and vary), with the decisions M2's text says it must settle and, in its section 9, an answer to each finding of the two audits. The record itself is M3's to build from it. |
 
 ## 2. How it was checked
 
@@ -122,6 +124,38 @@ session ran the test and the check below itself.
   `null`), so under the first reading of the owner's condition (theory section 4.4) no cell yet counts as
   evidence. The worlds that separate the two accounts were written by sessions that held the gene-level
   theory. M1 builds no part of the constructor: it fixes the ground the later milestones are tested on.
+
+## 2b. Milestone M2 as written and audited (2026-12-17)
+
+The owner said: "Continue without revising. See what happens". That was read as going on with the milestones
+in order, with the three files of the proposal left as they stand; where the owner's later answers differ from
+their text (the second reading of which verdicts may steer variation; nothing that observes), the builder was
+told the answers and the specification says which it followed.
+
+- **What it is.** `05_m2_language_and_record_specification.md`, and under `tests/fable_constructor/` a parse
+  script, a compile of `update:` and `transport:` lines, fixtures and a test (`fixtures/m2/`, `test_m2.py`).
+  The script parses the problems, worlds and accounts M2 lists, refuses the ones M2 says to refuse and
+  eighteen ill-formed blocks filed beforehand, and compiles the gene-level account and the eight variants of
+  the organism-level account to the specs M1's compile (b) builds: all 378 one-target specs and all 432
+  at-state specs match whole, apart from the candidate's id and the boundary tag, which M2's compile states and
+  M1 left to the loader. 16 tests; the folder's 67 pass.
+- **The audit.** Two agents read the first specification working apart, one against the proposal, the specs
+  and the code, the other as the agent who would build M3 from it. They reported 35 points that change what
+  gets built (some found by both), 20 that change a claim and 11 of wording. The weightiest: two of M3's five
+  clauses could not be built from it (M1 kept no log to replay, and the record had no place for the runner's
+  cells, the calls at a world's state, or built IR); the variable it recorded for timeouts decides none (the
+  resource caps passed to the checker do); its rule on loader defaults refused its own compile; and the parse
+  script accepted blocks the grammar refuses. The builder answered every finding; section 9 of the
+  specification has a row for each. The answers were checked by the orchestrating session for completeness
+  and by re-running the tests, and were not read by a further agent; M3's builder is the next reader.
+- **What it settles that the proposal left open, as the specification's own choice** where the choice is the
+  owner's by theory section 9: no default boundary tag; a family of variants is fixed before any check that
+  reads it; refusals give a reason and no repair hint; a world's admission is a field only a person writes;
+  every world a search or a model writes is marked a conjecture, and the mark stays after admission.
+- **For the next revision of the proposal** (not made, by the owner's instruction): M3's clause (a) should say
+  M1's runs are made again with the record on and that record replayed; M3 cites `ReplayLogEntry` at the wrong
+  file; M3's clause (e) covers the witnesses' `check_account` calls only; M2's "lines for G and O" against the
+  refusal of their menu forms; the theory's "or an observation on file".
 
 ## 3. What waits for the owner
 

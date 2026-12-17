@@ -122,4 +122,4 @@ A proposal for a constructor above the checker (a theory of the bridge from the 
 constructor of conjectures, and eleven milestones) is `semantics/spec/06_constructor_bridge/` (start
 with its `00_index.md`); its decisions for the owner are in the last subsection of the ledger's
 section 8. It is a draft: nothing in it is approved. Its first milestone (M1) is built as a test fixture
-under `tests/fable_constructor/`; no production code has been written for it.
+under `tests/fable_constructor/`, and its second (M2) is a specification with a parse script for test use.

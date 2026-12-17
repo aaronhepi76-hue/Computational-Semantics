@@ -1902,3 +1902,14 @@ audit cycles "until the revisions become pedantic". The proposal is `semantics/s
   "background" as the language and marks that as its own reading; it is to be corrected in the
   next revision. The first reading (whether "more distinctive variations" means the test
   worlds, the accounts, or both) is not yet answered.
+- **Answered by the owner on 2026-12-17 (the first of the two readings), with an instruction.**
+  Asked whether "more distinctive variations" meant varying the test worlds, the accounts
+  themselves, or both, the owner answered: "Both. But only if the verifiers output can be used
+  as evidence or refuting competing explanations. Anyway, if this requires revision, do it.
+  Then finish milestone one. Then report back". So variation of accounts with the verdicts in
+  view is wanted as well as the search over worlds, on the condition the owner states. The
+  proposal is revised for this and for the clarification above. "Finish milestone one" is read
+  as the owner's word to build M1 of `02_milestones.md` as fixture code under
+  `tests/fable_constructor/`, and so to copy in, unchanged and with their hashes asserted, the
+  files that milestone's rows of the table "What has to be brought in first" list; the files
+  listed for other milestones are not brought in.

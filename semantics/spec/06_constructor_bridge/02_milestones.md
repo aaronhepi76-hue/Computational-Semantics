@@ -2,7 +2,7 @@
 title: "Constructor bridge 02: milestones for building the constructor, in order, each with a test"
 created: 2026-12-16
 status: draft
-method: "LLM-assisted. Derived from 01_bridge_theory.md and from what the build sessions of 2026-12-16 built and ran (03_evidence_from_build_sessions.md). Revised after six rounds of audits (the sixth revision made corrections only, and the seventh, after a seventh round read the passages the sixth changed, made corrections only; the eighth, after the owner's answers of 2026-12-17, works in the owner's choice of first case and the two changes the owner asked for, adding M6b): agents built M1 and M5 in the second and fourth rounds, and a second agent re-ran the fourth round's build in the fifth; readers set the milestones against specs 02 and 03, audit 15, the coverage manifest and the code. The fifth revision moved cell lists and variant lists to the evidence file. Quotations of the canonical text were checked with scripts/check_quotations.py. Nothing here is approved beyond the owner's answers it quotes; the owner answered from a report on the proposal."
+method: "LLM-assisted. Derived from 01_bridge_theory.md and from what the build sessions of 2026-12-16 built and ran (03_evidence_from_build_sessions.md). Revised after six rounds of audits (the sixth revision made corrections only, and the seventh, after a seventh round read the passages the sixth changed, made corrections only; the eighth, after the owner's answers of 2026-12-17, works in the owner's choice of first case and the two changes the owner asked for, adding M6b; the ninth made corrections after a reading of the eighth; the tenth works in the owner's answers on ties and on variation of accounts, in M6 and M6b, and leaves M1's text unchanged; the eleventh made corrections after a reading of the tenth, M1's text again unchanged): agents built M1 and M5 in the second and fourth rounds, and a second agent re-ran the fourth round's build in the fifth; readers set the milestones against specs 02 and 03, audit 15, the coverage manifest and the code. The fifth revision moved cell lists and variant lists to the evidence file. Quotations of the canonical text were checked with scripts/check_quotations.py. Nothing here is approved beyond the owner's answers it quotes; the owner answered from a report on the proposal."
 sources:
   - semantics/spec/06_constructor_bridge/01_bridge_theory.md
   - semantics/spec/06_constructor_bridge/03_evidence_from_build_sessions.md
@@ -213,26 +213,30 @@ record and replay of kernel checks from its built IR.
   variant, and the fifth round's re-run gave identical output and extended it to all nine variants (evidence
   file, section 6c). Not run by anyone: spec 03's rule, the unsettled table, the layout case, W4-04.
 
-## M6. Operators that vary without reading how a variant fares
+## M6. Operators that vary accounts, blind and directed
 
 - **Exists, extends, new.** Nothing in the harness generates variants of an account. Its attack probes (W6-AttA
   to W6-AttE, spec 03 §8.6.2, pending) test the checker; W6-AttD and W6-AttC could serve as fixtures for the
-  no-verdict test once built. `evaluate_provenance` classifies a selection record (theory, S-3); the
+  blind-operator test once built. `evaluate_provenance` classifies a selection record (theory, S-3); the
   specification says whether M6 calls it or records retention as an evaluation. New: operators on account
-  blocks.
+  blocks, blind and directed.
 - **Built:** operators (cross named options, drop a part, mirror a role, change a transport, propose a changed
-  stretch or span), applied only to a family stated as an event before any run; a test that the operator module
-  cannot read a verdict. A changed stretch or span makes another account (theory, section 4.3).
+  stretch or span), applied only to a family stated as an event before any run, each recorded as blind or
+  directed (theory, section 4.4); a test that a blind operator cannot read a verdict; a refusal to run a
+  directed operator while no reading of the owner's condition is fixed by an event. A changed stretch or span
+  makes another account (theory, section 4.3).
 - **Takes in:** the gene-level account and its rivals as named options (the fifteenth session's move 2); M1(b)'s
   and M4's worlds; one new world with drive and linkage, its coming-apart detected by X003's definition A over a
   stated family of states (C013).
 - **Done when:** every stated variant runs or is refused by name; M5's tables are produced; the report states
   how many variants tie in every world and, for each world filed as contrary, whether any variant within the
   family's stated small edits survives it and the rest (note 33, "Considerations", item 4); the module passes
-  the no-verdict test. Ties go to M6b.
-- **Left out:** any operator not stated; any bound on crossing; any new part.
+  the blind-operator test and refuses a directed operator. Ties go to M6b.
+- **Left out:** any operator not stated; any bound on crossing; any new part; any directed operator.
+- **What the test does not show.** Directed variation, which reading of the condition holds, or a guard against
+  fitting (C008).
 - **Shown doable by:** running such operators (X020, X021, X009 part B). Not shown: an operator finding a near
-  program no source had written.
+  program no source had written; any directed operator.
 
 ## M6b. A search for a world that separates two accounts
 
@@ -246,18 +250,21 @@ record and replay of kernel checks from its built IR.
   add a line of an existing kind (`pass Dd D 9/10` to W0). It is given, per world, only whether the two verdicts
   are the same, and a test checks that it reads nothing else. Found worlds are recorded with the search as
   writer, the two accounts, the set and admission `null`; each tie is reported with its readings, base,
-  transport and background, as separated by the worlds found or none found in the set.
+  transport and background, its set as swept or sampled, and as (1) separated within the tie worlds' lines, so
+  the tie set missed a world; (2) separated only by adding a line of a kind they lack; or none found in the set,
+  leaving (1) beyond it, (3) and (4) open.
 - **Takes in:** G and O (M1's copy of X008's library), tied by leaving out the F1 worlds that separate them (W2,
   W3, W4, W6; on the checker W2 to W4). Runner: with the `follows` claims alone they tie on W0, W1, W5; with
   every claim, under reading (ii) of theory section 9, item 11, also on B1, whose changes are left out; under
   (i) there is no tie. Checker: \(O_{\text{anch}}\) ties with G on W1, W5 and Wc; the other seven variants are
-  separated at the identity pair, through the transport (evidence file, section 6b). Controls: for (c), O and Ob
-  on F1's copying worlds; for (b), Gl and Gh (M4's lines), with the language held at one-locus lines, then with
-  two-locus lines.
+  separated at the identity pair, through the transport (evidence file, section 6b). On the runner G and O are
+  expected to be (2) (W0, W1 and W5 lack `pass`); on the checker, whose target holds the passing share, (1).
+  Controls: O and Ob, expected none found, which cannot show (4); Gl and Gh, expected none found at one-locus
+  lines, then separated by two-locus lines (M4), the pair the theory reads as (3).
 - **Done when:** the search has run on the three pairs, each result beside an expectation filed first, either
   outcome completing it; for O and Ob the report says only that none was found; the reads-nothing-else test
   passes; a second agent re-runs it.
-- **Left out:** admitting a world; adding a line kind; telling (b) from (c).
+- **Left out:** admitting a world; adding a line kind; telling (3) from (4).
 - **What the test does not show.** On the first case it tests search, record and report, not finding the
   unknown: the tie leaves out separating worlds the expectation's writer can read; the passing share is a line
   the answer holder wrote (C018; C024 point 3); Wt already separates G and O on the checker. G holds in every

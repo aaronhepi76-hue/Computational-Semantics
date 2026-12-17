@@ -2,7 +2,7 @@
 title: "Constructor bridge 01: how to get from what the semantics states to a constructor of conjectures that can be built"
 created: 2026-12-16
 status: draft
-method: "LLM-assisted. Written from the canonical text (cited by line, with the words relied on quoted beside each claim and checked with scripts/check_quotations.py), the audit of the construction side (its summary and 02_what_the_code_builds.md), the decisions ledger, specs 02 and 03, the manifest tests/fable_harness/normative_coverage.json, the checker's code, research note 33 and the record of the build sessions of 2026-12-16 (sixteen sessions and two audits, read in their workspace, which git does not track; what this file rests on is set out in 03_evidence_from_build_sessions.md). Revised after six rounds of audits, with trial builds of two milestones in the second and fourth rounds and a re-run of the fourth round's build in the fifth; the sixth revision made corrections only, and the seventh, after a seventh round read the passages the sixth changed, made corrections only; the eighth, after the owner's answers of 2026-12-17, records two answers and works in the two changes the owner asked for; the fifth revision consolidated the file, moving runs, cells and procedures to the evidence file and the milestones. The revision notes are kept with the audits. Nothing here is approved beyond the owner's answers it quotes; the owner answered from a report on the proposal."
+method: "LLM-assisted. Written from the canonical text (cited by line, with the words relied on quoted beside each claim and checked with scripts/check_quotations.py), the audit of the construction side (its summary and 02_what_the_code_builds.md), the decisions ledger, specs 02 and 03, the manifest tests/fable_harness/normative_coverage.json, the checker's code, research note 33 and the record of the build sessions of 2026-12-16 (sixteen sessions and two audits, read in their workspace, which git does not track; what this file rests on is set out in 03_evidence_from_build_sessions.md). Revised after six rounds of audits, with trial builds of two milestones in the second and fourth rounds and a re-run of the fourth round's build in the fifth; the sixth revision made corrections only, and the seventh, after a seventh round read the passages the sixth changed, made corrections only; the eighth, after the owner's answers of 2026-12-17, records two answers and works in the two changes the owner asked for; the ninth made corrections after a reading of the eighth; the tenth works in the owner's answers on what background means in a tie and on variation of accounts; the eleventh made corrections after a reading of the tenth; the fifth revision consolidated the file, moving runs, cells and procedures to the evidence file and the milestones. The revision notes are kept with the audits. Nothing here is approved beyond the owner's answers it quotes; the owner answered from a report on the proposal."
 sources:
   - semantics/claude_fable_semantics.md
   - semantics/audit/15_construction_side/00_summary.md
@@ -37,13 +37,13 @@ as stated rather than derived
 
 The bridge proposed here has six parts: (1) a **statement language**, the owner's "symbolic dictionary"; (2) a
 **parser**, the language model's job, which reads words into statements and keeps each reading as a rival; (3) a
-**stated family of operators** that never read how a variant fares, beside a **search** over worlds that does
-(section 4.4a); (4) **retention** by two relations kept apart: the text's \(\operatorname{Pres}\), which the
-present checker can compute for worlds that are parameter edits of one target, and the constructor's runner
-relation for claims the checker cannot take; (5) an **append-only record** with replay, the owner's "traversal
-space"; (6) a **rule on inputs**: anyone may propose one, the record names its writer, it is fixed before the
-run that reads it, and a person or an observation on file admits a world as evidence. Parts (5) and (6) are this
-proposal's design, not consequences of the text. [Marr:C]
+**stated family of operators** of two recorded kinds, blind and directed, the second not built (section 4.4),
+beside a **search** over worlds (section 4.4a); (4) **retention** by two relations kept apart: the text's
+\(\operatorname{Pres}\), which the present checker can compute for worlds that are parameter edits of one
+target, and the constructor's runner relation for claims the checker cannot take; (5) an **append-only record**
+with replay, the owner's "traversal space"; (6) a **rule on inputs**: anyone may propose one, the record names
+its writer, it is fixed before the run that reads it, and a person or an observation on file admits a world as
+evidence. Parts (5) and (6) are this proposal's design, not consequences of the text. [Marr:C]
 
 ## 2. What the semantics gives a constructor
 
@@ -210,9 +210,16 @@ one target. A variant survives a stated set of worlds when its claims hold by th
 constructor's own relation, reported beside \(\operatorname{Pres}\), never merged with it; how a claim that does
 not apply enters is the owner's (section 9, item 11). [Marr:A]
 
-**Variation.** The operators never read a verdict, so variation is blind to how a variant fares (the search over
-worlds is under another rule, section 4.4a); what was tried is in the evidence file (X020, X021), and M6 says
-what the harness has.
+**Variation.** Asked whether varying meant worlds, accounts or both, the owner said: "Both. But only if the
+verifiers output can be used as evidence or refuting competing explanations." The condition stands over both;
+which of two things it asks the proposal does not know, and both readings are its own. (A) A verdict may steer
+variation only where it can stand as evidence: world admitted, origin neither the candidate's own update nor a
+runner read-off (section 4.6; Draft line 540, above), a refutation at a world's state and not through the
+encoding (Draft line 518, above), only for the pairs tested (Draft line 542, above). (B) Only verdicts that tell
+rivals apart, and so could refute one, may steer it. The search of section 4.4a reads only whether two rivals'
+verdicts differ, on unadmitted worlds, and returns worlds proposed for admission: it fits (B), and under (A)
+reads nothing that is evidence yet. Operators on accounts are recorded as *blind* (reading no verdict) or
+*directed*, and none directed is built until a reading is fixed.
 
 **How much of hard to vary is mechanical.** Given a fixed family of operators and a fixed set of jobs, three of
 note 33's conditions are computable from the two relations: no idle part (a variant that drops the part survives
@@ -236,27 +243,37 @@ results it sorts (C032). Crossing multiplies programs, and no rule bounds it (A0
 
 The owner: "If the bottom half gives the same verdict on both versions of the theory, shouldn't the constructor
 be tasked with searching for more distinctive variations until the bottom half can give a different verdict?"
-Read as asking for variation of accounts aimed at a differing verdict, it is left open (section 9, item 8); the
-proposal builds the reading put to the owner before they said to work the changes in, a search over worlds. The
-bottom half is the checker (the runner is the constructor's, section 4.4): it takes a compiled instance and
-returns a cell (sections 4.1, 4.6). Where two named accounts tie on every stated world, the constructor searches
-the worlds its language states for one that separates them. [Marr:A]
+The owner later said both, under a condition (section 4.4); this section is the search over worlds. The bottom
+half is the checker (the runner is the constructor's, section 4.4): it takes a compiled instance and returns a
+cell (sections 4.1, 4.6). Where two named accounts tie on every stated world, the constructor searches the
+worlds its language states for one that separates them. [Marr:A]
 
-Operators on accounts read no verdict; the search reads, per world, only whether the two verdicts are the same,
-and aims at disagreement, as a crucial experiment is designed. The text forbids choosing a missing input from
-the desired answer (Draft line 219, above); a found world is a new job, chosen without reading which account
-holds (M6b says where that cannot be told apart). It records the search, the two accounts, the set searched and
-its admission. That adding it makes a new claim at a new index is this proposal's rule, by analogy with the
-text's for a scope and a population (Draft lines 213 and 262, above).
+The search reads, per world, only whether the two verdicts are the same, and aims at disagreement, as a crucial
+experiment is designed. The text forbids choosing a missing input from the desired answer (Draft line 219,
+above); a found world is a new job, chosen without reading which account holds (M6b says where that cannot be
+told apart). It records the search, the two accounts, the set searched and its admission. That adding it makes a
+new claim at a new index is this proposal's rule, by analogy with the text's for a scope and a population (Draft
+lines 213 and 262, above).
 
-A separating world is cheap where accounts differ in content (X001's grid); what matters is admission. A tie is
-reported with the readings, base, transport and background it holds under, as (a) separated by the worlds found
-(not enough evidence), or as none found in the set searched, which shows nothing beyond it. The machinery does
-not tell (b) no world the language states separates them from (c) one account in two wordings; as the text says
-of kinds (Draft line 59: "At a finer level with more admitted changes they may separate."): a richer language
-that separates them shows (b), and nothing finite shows (c). The owner read a tie as "not enough evidence" or
-background that "isn't yet rich enough"; taking that background as the language is this proposal's reading, not
-the background stated for the target (Draft line 127, above).
+A separating world is cheap where accounts differ in content (X001's grid); what matters is admission. The owner
+meant "the background stated for the target", granted "You've already stated the language can distinguish", and
+asked which a tie is: "either the contents that are missing, or the search that wasn't exhaustive enough"; an
+inexpressible distinction makes the language "flawed". This proposal keeps the owner's three reasons and one of
+its own apart: (1) the search was not exhaustive; (2) contents are missing: separating needs a line of a kind
+the language has that the background stated for the target lacks (Draft line 127, above), for a runner world its
+lines, for a checker target its declared components; (3) the language cannot express the distinction; (4), the
+proposal's, they are one account. A tie is reported with the readings, base, transport and background it holds
+under. A swept finite set settles (1) for that set, and a separating world that adds such a line shows (2); none
+found shows nothing beyond the set, and (3) and (4) look alike even over all the language states; as the text
+says of kinds (Draft line 59: "At a finer level with more admitted changes they may separate."): a richer
+language that separates them shows (3), and nothing finite shows (4).
+
+On the first case the record shows (2) on the runner and no more. Of X011's 285 worlds Ob fails in 130, "none
+with fair passing, every failure resting on `pass`", and Gb in none; in 14 they disagree where the problem's
+words find no clash (miss 1). The line kind (X001's `t`, L1's `pass`) was written each time by a session holding
+the gene-level theory (C002; X011: "the world language has `pass` because I wrote it"); the constructor produces
+no such kind, and the search only sets values of kinds the language has. On the checker the target already holds
+the passing share as a component (evidence file, section 6b), so a tie there is (1), not (2).
 
 *Against it.* On the first case the separating parameter, the passing share, is a world line the answer holder
 wrote (C018; C024 point 3).
@@ -362,8 +379,9 @@ rationale.
 - **Whether the checker's relation says more than the runner's** on any case other than F1's worlds W0 to W5 at
   their own states (section 3).
 - **Whether a reading of a problem's words can be written without the answer** (C023).
-- **What makes a world admissible** on the first case, and whether ties of kinds (b) and (c) can be told apart
-  at a fixed language (section 4.4a).
+- **What makes a world admissible** on the first case, and whether a tie of kind (3) can be told from kind (4)
+  (section 4.4a).
+- **What guards a directed variant fitted to the worlds it was varied on** (section 4.4).
 - **What a world is where the targets are observed.** From literature nothing can be redrawn (A011, C032), and
   exact fit fails on observed targets without a stated tolerance (C010).
 - **Whether credit as construction is available** to anything this constructor makes. It turns on Draft line
@@ -411,10 +429,11 @@ problem; on the first case, natural selection (section 9, item 3), the milestone
    the kernel's pending item (W4-04) or on the constructor's side.
 7. **The checker:** which mode the constructor's checker cells use (second wave, decision 1), and the requests
    at the end of section 6.
-8. **What "blind" means** (audit 15, question 2). This plan reads the owner's "blind just means random
-   variation" as "operators that read no verdict", which is narrower than random. The owner's question of
-   2026-12-17 (section 4.4a) bears on it; variation of accounts that reads only whether two variants' verdicts
-   differ is open, not built.
+8. **What "blind" means** (audit 15, question 2). *Answered in part:* asked a different question that bears on
+   it, whether variation meant worlds, accounts or both, the owner said on 2026-12-17: "Both. But only if the
+   verifiers output can be used as evidence or refuting competing explanations." Open: reading (A) or (B)
+   (section 4.4); whether the search's reading of cells on unadmitted worlds falls under the condition; and
+   "blind just means random variation" read as "operators that read no verdict", now one kind of two.
 9. **Questions this plan answers by default, for the owner to confirm or overrule:** a small loop on the L1
    language rather than the twelve-tool protocol (audit 15, question 6); the specification before proposer
    experiments (question 9); refusals that say more (question 8), which bears on M2; a proposer shown its

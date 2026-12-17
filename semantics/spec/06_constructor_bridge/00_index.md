@@ -44,6 +44,7 @@ document alone (rounds 2 and 4); and a reading of two versions of a passage by r
 | 6 | text and code; evidence | 15 |
 | 7 | the passages changed in revision 6 only | 5 |
 | 8 | the passages changed in revision 8 only (the owner's answers and two changes) | 18 |
+| 9 | the passages changed in revision 10 only (two further answers from the owner) | 8 |
 
 The fifth revision was a consolidation: statements that had been rewritten in most rounds left the theory, runs
 and counts moved to the evidence file, and the milestones were set to measure and report under stated readings
@@ -59,6 +60,15 @@ and only the admission of a world as evidence is kept outside the machine). A re
 found 18 points, most of them that M6b could not be built as written; the ninth revision corrected them and was
 checked against its diff by the orchestrating session, not by a further agent. M6b has not been built in
 trial, and the owner has not reviewed the wording of either change.
+
+The owner then answered the two readings that revision had marked as the proposal's own: "background" in a tie
+means the background stated for the target, and "more distinctive variations" means both the worlds and the
+accounts, "But only if the verifiers output can be used as evidence or refuting competing explanations". The
+tenth revision wrote these in (four reasons for a tie in theory section 4.4a and M6b; operators recorded as
+blind or directed in section 4.4 and M6). A reader found 8 points, and the eleventh revision corrected them and
+was checked against its diff by the orchestrating session. The owner's condition can be read two ways, both set
+out in section 4.4 and put to the owner in section 9, item 8; no directed operator is built until that is
+settled.
 
 The trial build of round 4 passed the tests the proposal then stated for M1 (98 assertions) and M5 (35
 assertions), and a second agent re-ran it with identical cells. The text of M1 and M5 has been revised since,

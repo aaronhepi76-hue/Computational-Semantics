@@ -1913,3 +1913,16 @@ audit cycles "until the revisions become pedantic". The proposal is `semantics/s
   `tests/fable_constructor/`, and so to copy in, unchanged and with their hashes asserted, the
   files that milestone's rows of the table "What has to be brought in first" list; the files
   listed for other milestones are not brought in.
+- **Worked into the proposal on 2026-12-17 (tenth and eleventh revisions).** A tie now has four
+  reasons, kept apart: the search was not exhaustive; contents are missing from the background
+  stated for the target; the language cannot express the distinction; the two accounts are one.
+  The first three are the owner's and the fourth is the proposal's. On the first case the
+  record points to missing contents: in the sweep of 285 one-locus worlds the organism-level
+  account fails in 130, none of them with fair passing and every failure resting on the line
+  that lets a variant be passed on unfairly, and that kind of line was written by a session
+  holding the gene-level theory. Operators on accounts are recorded as blind or directed.
+  **Open, for the owner (theory section 9, item 8):** the condition can be read as (A) a
+  verdict may steer variation only where it can stand as evidence, or (B) only verdicts that
+  tell rival accounts apart may steer it; and whether the search for worlds, which reads
+  verdicts on worlds not yet admitted, falls under the condition. No directed operator is built
+  until this is settled.

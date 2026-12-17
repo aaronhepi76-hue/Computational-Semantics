@@ -1,0 +1,3186 @@
+# M6b: the worlds searched (10_m6b_separating_world_search_specification.md, section 2), written out by
+# make_set.py. Written by the M6b build agent (a model) from M6b's text before any M6b code ran. Every
+# world here is a conjecture, unadmitted (M2 specification, decision 12a).
+
+world g001  # grid: DD 1/2, Dd 1/2, dd 1/2, pass absent, start 1/20
+  heredity copying
+  locus A: D d
+  per-organism 2
+  survive DD 1/2
+  survive Dd 1/2
+  survive dd 1/2
+  start D 1/20
+  run 40
+end
+
+world g002  # grid: DD 1/2, Dd 1/2, dd 1/2, pass absent, start 1/10
+  heredity copying
+  locus A: D d
+  per-organism 2
+  survive DD 1/2
+  survive Dd 1/2
+  survive dd 1/2
+  start D 1/10
+  run 40
+end
+
+world g003  # grid: DD 1/2, Dd 1/2, dd 1/2, pass absent, start 1/2
+  heredity copying
+  locus A: D d
+  per-organism 2
+  survive DD 1/2
+  survive Dd 1/2
+  survive dd 1/2
+  start D 1/2
+  run 40
+end
+
+world g004  # grid: DD 1/2, Dd 1/2, dd 1/2, pass 11/20, start 1/20
+  heredity copying
+  locus A: D d
+  per-organism 2
+  survive DD 1/2
+  survive Dd 1/2
+  survive dd 1/2
+  pass Dd D 11/20
+  start D 1/20
+  run 40
+end
+
+world g005  # grid: DD 1/2, Dd 1/2, dd 1/2, pass 11/20, start 1/10
+  heredity copying
+  locus A: D d
+  per-organism 2
+  survive DD 1/2
+  survive Dd 1/2
+  survive dd 1/2
+  pass Dd D 11/20
+  start D 1/10
+  run 40
+end
+
+world g006  # grid: DD 1/2, Dd 1/2, dd 1/2, pass 11/20, start 1/2
+  heredity copying
+  locus A: D d
+  per-organism 2
+  survive DD 1/2
+  survive Dd 1/2
+  survive dd 1/2
+  pass Dd D 11/20
+  start D 1/2
+  run 40
+end
+
+world g007  # grid: DD 1/2, Dd 1/2, dd 1/2, pass 9/10, start 1/20
+  heredity copying
+  locus A: D d
+  per-organism 2
+  survive DD 1/2
+  survive Dd 1/2
+  survive dd 1/2
+  pass Dd D 9/10
+  start D 1/20
+  run 40
+end
+
+world g008  # grid: DD 1/2, Dd 1/2, dd 1/2, pass 9/10, start 1/10
+  heredity copying
+  locus A: D d
+  per-organism 2
+  survive DD 1/2
+  survive Dd 1/2
+  survive dd 1/2
+  pass Dd D 9/10
+  start D 1/10
+  run 40
+end
+
+world g009  # grid: DD 1/2, Dd 1/2, dd 1/2, pass 9/10, start 1/2
+  heredity copying
+  locus A: D d
+  per-organism 2
+  survive DD 1/2
+  survive Dd 1/2
+  survive dd 1/2
+  pass Dd D 9/10
+  start D 1/2
+  run 40
+end
+
+world g010  # grid: DD 1/2, Dd 1/2, dd 7/10, pass absent, start 1/20
+  heredity copying
+  locus A: D d
+  per-organism 2
+  survive DD 1/2
+  survive Dd 1/2
+  survive dd 7/10
+  start D 1/20
+  run 40
+end
+
+world g011  # grid: DD 1/2, Dd 1/2, dd 7/10, pass absent, start 1/10
+  heredity copying
+  locus A: D d
+  per-organism 2
+  survive DD 1/2
+  survive Dd 1/2
+  survive dd 7/10
+  start D 1/10
+  run 40
+end
+
+world g012  # grid: DD 1/2, Dd 1/2, dd 7/10, pass absent, start 1/2
+  heredity copying
+  locus A: D d
+  per-organism 2
+  survive DD 1/2
+  survive Dd 1/2
+  survive dd 7/10
+  start D 1/2
+  run 40
+end
+
+world g013  # grid: DD 1/2, Dd 1/2, dd 7/10, pass 11/20, start 1/20
+  heredity copying
+  locus A: D d
+  per-organism 2
+  survive DD 1/2
+  survive Dd 1/2
+  survive dd 7/10
+  pass Dd D 11/20
+  start D 1/20
+  run 40
+end
+
+world g014  # grid: DD 1/2, Dd 1/2, dd 7/10, pass 11/20, start 1/10
+  heredity copying
+  locus A: D d
+  per-organism 2
+  survive DD 1/2
+  survive Dd 1/2
+  survive dd 7/10
+  pass Dd D 11/20
+  start D 1/10
+  run 40
+end
+
+world g015  # grid: DD 1/2, Dd 1/2, dd 7/10, pass 11/20, start 1/2
+  heredity copying
+  locus A: D d
+  per-organism 2
+  survive DD 1/2
+  survive Dd 1/2
+  survive dd 7/10
+  pass Dd D 11/20
+  start D 1/2
+  run 40
+end
+
+world g016  # grid: DD 1/2, Dd 1/2, dd 7/10, pass 9/10, start 1/20
+  heredity copying
+  locus A: D d
+  per-organism 2
+  survive DD 1/2
+  survive Dd 1/2
+  survive dd 7/10
+  pass Dd D 9/10
+  start D 1/20
+  run 40
+end
+
+world g017  # grid: DD 1/2, Dd 1/2, dd 7/10, pass 9/10, start 1/10
+  heredity copying
+  locus A: D d
+  per-organism 2
+  survive DD 1/2
+  survive Dd 1/2
+  survive dd 7/10
+  pass Dd D 9/10
+  start D 1/10
+  run 40
+end
+
+world g018  # grid: DD 1/2, Dd 1/2, dd 7/10, pass 9/10, start 1/2
+  heredity copying
+  locus A: D d
+  per-organism 2
+  survive DD 1/2
+  survive Dd 1/2
+  survive dd 7/10
+  pass Dd D 9/10
+  start D 1/2
+  run 40
+end
+
+world g019  # grid: DD 1/2, Dd 1/2, dd 1, pass absent, start 1/20
+  heredity copying
+  locus A: D d
+  per-organism 2
+  survive DD 1/2
+  survive Dd 1/2
+  survive dd 1
+  start D 1/20
+  run 40
+end
+
+world g020  # grid: DD 1/2, Dd 1/2, dd 1, pass absent, start 1/10
+  heredity copying
+  locus A: D d
+  per-organism 2
+  survive DD 1/2
+  survive Dd 1/2
+  survive dd 1
+  start D 1/10
+  run 40
+end
+
+world g021  # grid: DD 1/2, Dd 1/2, dd 1, pass absent, start 1/2
+  heredity copying
+  locus A: D d
+  per-organism 2
+  survive DD 1/2
+  survive Dd 1/2
+  survive dd 1
+  start D 1/2
+  run 40
+end
+
+world g022  # grid: DD 1/2, Dd 1/2, dd 1, pass 11/20, start 1/20
+  heredity copying
+  locus A: D d
+  per-organism 2
+  survive DD 1/2
+  survive Dd 1/2
+  survive dd 1
+  pass Dd D 11/20
+  start D 1/20
+  run 40
+end
+
+world g023  # grid: DD 1/2, Dd 1/2, dd 1, pass 11/20, start 1/10
+  heredity copying
+  locus A: D d
+  per-organism 2
+  survive DD 1/2
+  survive Dd 1/2
+  survive dd 1
+  pass Dd D 11/20
+  start D 1/10
+  run 40
+end
+
+world g024  # grid: DD 1/2, Dd 1/2, dd 1, pass 11/20, start 1/2
+  heredity copying
+  locus A: D d
+  per-organism 2
+  survive DD 1/2
+  survive Dd 1/2
+  survive dd 1
+  pass Dd D 11/20
+  start D 1/2
+  run 40
+end
+
+world g025  # grid: DD 1/2, Dd 1/2, dd 1, pass 9/10, start 1/20
+  heredity copying
+  locus A: D d
+  per-organism 2
+  survive DD 1/2
+  survive Dd 1/2
+  survive dd 1
+  pass Dd D 9/10
+  start D 1/20
+  run 40
+end
+
+world g026  # grid: DD 1/2, Dd 1/2, dd 1, pass 9/10, start 1/10
+  heredity copying
+  locus A: D d
+  per-organism 2
+  survive DD 1/2
+  survive Dd 1/2
+  survive dd 1
+  pass Dd D 9/10
+  start D 1/10
+  run 40
+end
+
+world g027  # grid: DD 1/2, Dd 1/2, dd 1, pass 9/10, start 1/2
+  heredity copying
+  locus A: D d
+  per-organism 2
+  survive DD 1/2
+  survive Dd 1/2
+  survive dd 1
+  pass Dd D 9/10
+  start D 1/2
+  run 40
+end
+
+world g028  # grid: DD 1/2, Dd 7/10, dd 1/2, pass absent, start 1/20
+  heredity copying
+  locus A: D d
+  per-organism 2
+  survive DD 1/2
+  survive Dd 7/10
+  survive dd 1/2
+  start D 1/20
+  run 40
+end
+
+world g029  # grid: DD 1/2, Dd 7/10, dd 1/2, pass absent, start 1/10
+  heredity copying
+  locus A: D d
+  per-organism 2
+  survive DD 1/2
+  survive Dd 7/10
+  survive dd 1/2
+  start D 1/10
+  run 40
+end
+
+world g030  # grid: DD 1/2, Dd 7/10, dd 1/2, pass absent, start 1/2
+  heredity copying
+  locus A: D d
+  per-organism 2
+  survive DD 1/2
+  survive Dd 7/10
+  survive dd 1/2
+  start D 1/2
+  run 40
+end
+
+world g031  # grid: DD 1/2, Dd 7/10, dd 1/2, pass 11/20, start 1/20
+  heredity copying
+  locus A: D d
+  per-organism 2
+  survive DD 1/2
+  survive Dd 7/10
+  survive dd 1/2
+  pass Dd D 11/20
+  start D 1/20
+  run 40
+end
+
+world g032  # grid: DD 1/2, Dd 7/10, dd 1/2, pass 11/20, start 1/10
+  heredity copying
+  locus A: D d
+  per-organism 2
+  survive DD 1/2
+  survive Dd 7/10
+  survive dd 1/2
+  pass Dd D 11/20
+  start D 1/10
+  run 40
+end
+
+world g033  # grid: DD 1/2, Dd 7/10, dd 1/2, pass 11/20, start 1/2
+  heredity copying
+  locus A: D d
+  per-organism 2
+  survive DD 1/2
+  survive Dd 7/10
+  survive dd 1/2
+  pass Dd D 11/20
+  start D 1/2
+  run 40
+end
+
+world g034  # grid: DD 1/2, Dd 7/10, dd 1/2, pass 9/10, start 1/20
+  heredity copying
+  locus A: D d
+  per-organism 2
+  survive DD 1/2
+  survive Dd 7/10
+  survive dd 1/2
+  pass Dd D 9/10
+  start D 1/20
+  run 40
+end
+
+world g035  # grid: DD 1/2, Dd 7/10, dd 1/2, pass 9/10, start 1/10
+  heredity copying
+  locus A: D d
+  per-organism 2
+  survive DD 1/2
+  survive Dd 7/10
+  survive dd 1/2
+  pass Dd D 9/10
+  start D 1/10
+  run 40
+end
+
+world g036  # grid: DD 1/2, Dd 7/10, dd 1/2, pass 9/10, start 1/2
+  heredity copying
+  locus A: D d
+  per-organism 2
+  survive DD 1/2
+  survive Dd 7/10
+  survive dd 1/2
+  pass Dd D 9/10
+  start D 1/2
+  run 40
+end
+
+world g037  # grid: DD 1/2, Dd 7/10, dd 7/10, pass absent, start 1/20
+  heredity copying
+  locus A: D d
+  per-organism 2
+  survive DD 1/2
+  survive Dd 7/10
+  survive dd 7/10
+  start D 1/20
+  run 40
+end
+
+world g038  # grid: DD 1/2, Dd 7/10, dd 7/10, pass absent, start 1/10
+  heredity copying
+  locus A: D d
+  per-organism 2
+  survive DD 1/2
+  survive Dd 7/10
+  survive dd 7/10
+  start D 1/10
+  run 40
+end
+
+world g039  # grid: DD 1/2, Dd 7/10, dd 7/10, pass absent, start 1/2
+  heredity copying
+  locus A: D d
+  per-organism 2
+  survive DD 1/2
+  survive Dd 7/10
+  survive dd 7/10
+  start D 1/2
+  run 40
+end
+
+world g040  # grid: DD 1/2, Dd 7/10, dd 7/10, pass 11/20, start 1/20
+  heredity copying
+  locus A: D d
+  per-organism 2
+  survive DD 1/2
+  survive Dd 7/10
+  survive dd 7/10
+  pass Dd D 11/20
+  start D 1/20
+  run 40
+end
+
+world g041  # grid: DD 1/2, Dd 7/10, dd 7/10, pass 11/20, start 1/10
+  heredity copying
+  locus A: D d
+  per-organism 2
+  survive DD 1/2
+  survive Dd 7/10
+  survive dd 7/10
+  pass Dd D 11/20
+  start D 1/10
+  run 40
+end
+
+world g042  # grid: DD 1/2, Dd 7/10, dd 7/10, pass 11/20, start 1/2
+  heredity copying
+  locus A: D d
+  per-organism 2
+  survive DD 1/2
+  survive Dd 7/10
+  survive dd 7/10
+  pass Dd D 11/20
+  start D 1/2
+  run 40
+end
+
+world g043  # grid: DD 1/2, Dd 7/10, dd 7/10, pass 9/10, start 1/20
+  heredity copying
+  locus A: D d
+  per-organism 2
+  survive DD 1/2
+  survive Dd 7/10
+  survive dd 7/10
+  pass Dd D 9/10
+  start D 1/20
+  run 40
+end
+
+world g044  # grid: DD 1/2, Dd 7/10, dd 7/10, pass 9/10, start 1/10
+  heredity copying
+  locus A: D d
+  per-organism 2
+  survive DD 1/2
+  survive Dd 7/10
+  survive dd 7/10
+  pass Dd D 9/10
+  start D 1/10
+  run 40
+end
+
+world g045  # grid: DD 1/2, Dd 7/10, dd 7/10, pass 9/10, start 1/2
+  heredity copying
+  locus A: D d
+  per-organism 2
+  survive DD 1/2
+  survive Dd 7/10
+  survive dd 7/10
+  pass Dd D 9/10
+  start D 1/2
+  run 40
+end
+
+world g046  # grid: DD 1/2, Dd 7/10, dd 1, pass absent, start 1/20
+  heredity copying
+  locus A: D d
+  per-organism 2
+  survive DD 1/2
+  survive Dd 7/10
+  survive dd 1
+  start D 1/20
+  run 40
+end
+
+world g047  # grid: DD 1/2, Dd 7/10, dd 1, pass absent, start 1/10
+  heredity copying
+  locus A: D d
+  per-organism 2
+  survive DD 1/2
+  survive Dd 7/10
+  survive dd 1
+  start D 1/10
+  run 40
+end
+
+world g048  # grid: DD 1/2, Dd 7/10, dd 1, pass absent, start 1/2
+  heredity copying
+  locus A: D d
+  per-organism 2
+  survive DD 1/2
+  survive Dd 7/10
+  survive dd 1
+  start D 1/2
+  run 40
+end
+
+world g049  # grid: DD 1/2, Dd 7/10, dd 1, pass 11/20, start 1/20
+  heredity copying
+  locus A: D d
+  per-organism 2
+  survive DD 1/2
+  survive Dd 7/10
+  survive dd 1
+  pass Dd D 11/20
+  start D 1/20
+  run 40
+end
+
+world g050  # grid: DD 1/2, Dd 7/10, dd 1, pass 11/20, start 1/10
+  heredity copying
+  locus A: D d
+  per-organism 2
+  survive DD 1/2
+  survive Dd 7/10
+  survive dd 1
+  pass Dd D 11/20
+  start D 1/10
+  run 40
+end
+
+world g051  # grid: DD 1/2, Dd 7/10, dd 1, pass 11/20, start 1/2
+  heredity copying
+  locus A: D d
+  per-organism 2
+  survive DD 1/2
+  survive Dd 7/10
+  survive dd 1
+  pass Dd D 11/20
+  start D 1/2
+  run 40
+end
+
+world g052  # grid: DD 1/2, Dd 7/10, dd 1, pass 9/10, start 1/20
+  heredity copying
+  locus A: D d
+  per-organism 2
+  survive DD 1/2
+  survive Dd 7/10
+  survive dd 1
+  pass Dd D 9/10
+  start D 1/20
+  run 40
+end
+
+world g053  # grid: DD 1/2, Dd 7/10, dd 1, pass 9/10, start 1/10
+  heredity copying
+  locus A: D d
+  per-organism 2
+  survive DD 1/2
+  survive Dd 7/10
+  survive dd 1
+  pass Dd D 9/10
+  start D 1/10
+  run 40
+end
+
+world g054  # grid: DD 1/2, Dd 7/10, dd 1, pass 9/10, start 1/2
+  heredity copying
+  locus A: D d
+  per-organism 2
+  survive DD 1/2
+  survive Dd 7/10
+  survive dd 1
+  pass Dd D 9/10
+  start D 1/2
+  run 40
+end
+
+world g055  # grid: DD 1/2, Dd 1, dd 1/2, pass absent, start 1/20
+  heredity copying
+  locus A: D d
+  per-organism 2
+  survive DD 1/2
+  survive Dd 1
+  survive dd 1/2
+  start D 1/20
+  run 40
+end
+
+world g056  # grid: DD 1/2, Dd 1, dd 1/2, pass absent, start 1/10
+  heredity copying
+  locus A: D d
+  per-organism 2
+  survive DD 1/2
+  survive Dd 1
+  survive dd 1/2
+  start D 1/10
+  run 40
+end
+
+world g057  # grid: DD 1/2, Dd 1, dd 1/2, pass absent, start 1/2
+  heredity copying
+  locus A: D d
+  per-organism 2
+  survive DD 1/2
+  survive Dd 1
+  survive dd 1/2
+  start D 1/2
+  run 40
+end
+
+world g058  # grid: DD 1/2, Dd 1, dd 1/2, pass 11/20, start 1/20
+  heredity copying
+  locus A: D d
+  per-organism 2
+  survive DD 1/2
+  survive Dd 1
+  survive dd 1/2
+  pass Dd D 11/20
+  start D 1/20
+  run 40
+end
+
+world g059  # grid: DD 1/2, Dd 1, dd 1/2, pass 11/20, start 1/10
+  heredity copying
+  locus A: D d
+  per-organism 2
+  survive DD 1/2
+  survive Dd 1
+  survive dd 1/2
+  pass Dd D 11/20
+  start D 1/10
+  run 40
+end
+
+world g060  # grid: DD 1/2, Dd 1, dd 1/2, pass 11/20, start 1/2
+  heredity copying
+  locus A: D d
+  per-organism 2
+  survive DD 1/2
+  survive Dd 1
+  survive dd 1/2
+  pass Dd D 11/20
+  start D 1/2
+  run 40
+end
+
+world g061  # grid: DD 1/2, Dd 1, dd 1/2, pass 9/10, start 1/20
+  heredity copying
+  locus A: D d
+  per-organism 2
+  survive DD 1/2
+  survive Dd 1
+  survive dd 1/2
+  pass Dd D 9/10
+  start D 1/20
+  run 40
+end
+
+world g062  # grid: DD 1/2, Dd 1, dd 1/2, pass 9/10, start 1/10
+  heredity copying
+  locus A: D d
+  per-organism 2
+  survive DD 1/2
+  survive Dd 1
+  survive dd 1/2
+  pass Dd D 9/10
+  start D 1/10
+  run 40
+end
+
+world g063  # grid: DD 1/2, Dd 1, dd 1/2, pass 9/10, start 1/2
+  heredity copying
+  locus A: D d
+  per-organism 2
+  survive DD 1/2
+  survive Dd 1
+  survive dd 1/2
+  pass Dd D 9/10
+  start D 1/2
+  run 40
+end
+
+world g064  # grid: DD 1/2, Dd 1, dd 7/10, pass absent, start 1/20
+  heredity copying
+  locus A: D d
+  per-organism 2
+  survive DD 1/2
+  survive Dd 1
+  survive dd 7/10
+  start D 1/20
+  run 40
+end
+
+world g065  # grid: DD 1/2, Dd 1, dd 7/10, pass absent, start 1/10
+  heredity copying
+  locus A: D d
+  per-organism 2
+  survive DD 1/2
+  survive Dd 1
+  survive dd 7/10
+  start D 1/10
+  run 40
+end
+
+world g066  # grid: DD 1/2, Dd 1, dd 7/10, pass absent, start 1/2
+  heredity copying
+  locus A: D d
+  per-organism 2
+  survive DD 1/2
+  survive Dd 1
+  survive dd 7/10
+  start D 1/2
+  run 40
+end
+
+world g067  # grid: DD 1/2, Dd 1, dd 7/10, pass 11/20, start 1/20
+  heredity copying
+  locus A: D d
+  per-organism 2
+  survive DD 1/2
+  survive Dd 1
+  survive dd 7/10
+  pass Dd D 11/20
+  start D 1/20
+  run 40
+end
+
+world g068  # grid: DD 1/2, Dd 1, dd 7/10, pass 11/20, start 1/10
+  heredity copying
+  locus A: D d
+  per-organism 2
+  survive DD 1/2
+  survive Dd 1
+  survive dd 7/10
+  pass Dd D 11/20
+  start D 1/10
+  run 40
+end
+
+world g069  # grid: DD 1/2, Dd 1, dd 7/10, pass 11/20, start 1/2
+  heredity copying
+  locus A: D d
+  per-organism 2
+  survive DD 1/2
+  survive Dd 1
+  survive dd 7/10
+  pass Dd D 11/20
+  start D 1/2
+  run 40
+end
+
+world g070  # grid: DD 1/2, Dd 1, dd 7/10, pass 9/10, start 1/20
+  heredity copying
+  locus A: D d
+  per-organism 2
+  survive DD 1/2
+  survive Dd 1
+  survive dd 7/10
+  pass Dd D 9/10
+  start D 1/20
+  run 40
+end
+
+world g071  # grid: DD 1/2, Dd 1, dd 7/10, pass 9/10, start 1/10
+  heredity copying
+  locus A: D d
+  per-organism 2
+  survive DD 1/2
+  survive Dd 1
+  survive dd 7/10
+  pass Dd D 9/10
+  start D 1/10
+  run 40
+end
+
+world g072  # grid: DD 1/2, Dd 1, dd 7/10, pass 9/10, start 1/2
+  heredity copying
+  locus A: D d
+  per-organism 2
+  survive DD 1/2
+  survive Dd 1
+  survive dd 7/10
+  pass Dd D 9/10
+  start D 1/2
+  run 40
+end
+
+world g073  # grid: DD 1/2, Dd 1, dd 1, pass absent, start 1/20
+  heredity copying
+  locus A: D d
+  per-organism 2
+  survive DD 1/2
+  survive Dd 1
+  survive dd 1
+  start D 1/20
+  run 40
+end
+
+world g074  # grid: DD 1/2, Dd 1, dd 1, pass absent, start 1/10
+  heredity copying
+  locus A: D d
+  per-organism 2
+  survive DD 1/2
+  survive Dd 1
+  survive dd 1
+  start D 1/10
+  run 40
+end
+
+world g075  # grid: DD 1/2, Dd 1, dd 1, pass absent, start 1/2
+  heredity copying
+  locus A: D d
+  per-organism 2
+  survive DD 1/2
+  survive Dd 1
+  survive dd 1
+  start D 1/2
+  run 40
+end
+
+world g076  # grid: DD 1/2, Dd 1, dd 1, pass 11/20, start 1/20
+  heredity copying
+  locus A: D d
+  per-organism 2
+  survive DD 1/2
+  survive Dd 1
+  survive dd 1
+  pass Dd D 11/20
+  start D 1/20
+  run 40
+end
+
+world g077  # grid: DD 1/2, Dd 1, dd 1, pass 11/20, start 1/10
+  heredity copying
+  locus A: D d
+  per-organism 2
+  survive DD 1/2
+  survive Dd 1
+  survive dd 1
+  pass Dd D 11/20
+  start D 1/10
+  run 40
+end
+
+world g078  # grid: DD 1/2, Dd 1, dd 1, pass 11/20, start 1/2
+  heredity copying
+  locus A: D d
+  per-organism 2
+  survive DD 1/2
+  survive Dd 1
+  survive dd 1
+  pass Dd D 11/20
+  start D 1/2
+  run 40
+end
+
+world g079  # grid: DD 1/2, Dd 1, dd 1, pass 9/10, start 1/20
+  heredity copying
+  locus A: D d
+  per-organism 2
+  survive DD 1/2
+  survive Dd 1
+  survive dd 1
+  pass Dd D 9/10
+  start D 1/20
+  run 40
+end
+
+world g080  # grid: DD 1/2, Dd 1, dd 1, pass 9/10, start 1/10
+  heredity copying
+  locus A: D d
+  per-organism 2
+  survive DD 1/2
+  survive Dd 1
+  survive dd 1
+  pass Dd D 9/10
+  start D 1/10
+  run 40
+end
+
+world g081  # grid: DD 1/2, Dd 1, dd 1, pass 9/10, start 1/2
+  heredity copying
+  locus A: D d
+  per-organism 2
+  survive DD 1/2
+  survive Dd 1
+  survive dd 1
+  pass Dd D 9/10
+  start D 1/2
+  run 40
+end
+
+world g082  # grid: DD 7/10, Dd 1/2, dd 1/2, pass absent, start 1/20
+  heredity copying
+  locus A: D d
+  per-organism 2
+  survive DD 7/10
+  survive Dd 1/2
+  survive dd 1/2
+  start D 1/20
+  run 40
+end
+
+world g083  # grid: DD 7/10, Dd 1/2, dd 1/2, pass absent, start 1/10
+  heredity copying
+  locus A: D d
+  per-organism 2
+  survive DD 7/10
+  survive Dd 1/2
+  survive dd 1/2
+  start D 1/10
+  run 40
+end
+
+world g084  # grid: DD 7/10, Dd 1/2, dd 1/2, pass absent, start 1/2
+  heredity copying
+  locus A: D d
+  per-organism 2
+  survive DD 7/10
+  survive Dd 1/2
+  survive dd 1/2
+  start D 1/2
+  run 40
+end
+
+world g085  # grid: DD 7/10, Dd 1/2, dd 1/2, pass 11/20, start 1/20
+  heredity copying
+  locus A: D d
+  per-organism 2
+  survive DD 7/10
+  survive Dd 1/2
+  survive dd 1/2
+  pass Dd D 11/20
+  start D 1/20
+  run 40
+end
+
+world g086  # grid: DD 7/10, Dd 1/2, dd 1/2, pass 11/20, start 1/10
+  heredity copying
+  locus A: D d
+  per-organism 2
+  survive DD 7/10
+  survive Dd 1/2
+  survive dd 1/2
+  pass Dd D 11/20
+  start D 1/10
+  run 40
+end
+
+world g087  # grid: DD 7/10, Dd 1/2, dd 1/2, pass 11/20, start 1/2
+  heredity copying
+  locus A: D d
+  per-organism 2
+  survive DD 7/10
+  survive Dd 1/2
+  survive dd 1/2
+  pass Dd D 11/20
+  start D 1/2
+  run 40
+end
+
+world g088  # grid: DD 7/10, Dd 1/2, dd 1/2, pass 9/10, start 1/20
+  heredity copying
+  locus A: D d
+  per-organism 2
+  survive DD 7/10
+  survive Dd 1/2
+  survive dd 1/2
+  pass Dd D 9/10
+  start D 1/20
+  run 40
+end
+
+world g089  # grid: DD 7/10, Dd 1/2, dd 1/2, pass 9/10, start 1/10
+  heredity copying
+  locus A: D d
+  per-organism 2
+  survive DD 7/10
+  survive Dd 1/2
+  survive dd 1/2
+  pass Dd D 9/10
+  start D 1/10
+  run 40
+end
+
+world g090  # grid: DD 7/10, Dd 1/2, dd 1/2, pass 9/10, start 1/2
+  heredity copying
+  locus A: D d
+  per-organism 2
+  survive DD 7/10
+  survive Dd 1/2
+  survive dd 1/2
+  pass Dd D 9/10
+  start D 1/2
+  run 40
+end
+
+world g091  # grid: DD 7/10, Dd 1/2, dd 7/10, pass absent, start 1/20
+  heredity copying
+  locus A: D d
+  per-organism 2
+  survive DD 7/10
+  survive Dd 1/2
+  survive dd 7/10
+  start D 1/20
+  run 40
+end
+
+world g092  # grid: DD 7/10, Dd 1/2, dd 7/10, pass absent, start 1/10
+  heredity copying
+  locus A: D d
+  per-organism 2
+  survive DD 7/10
+  survive Dd 1/2
+  survive dd 7/10
+  start D 1/10
+  run 40
+end
+
+world g093  # grid: DD 7/10, Dd 1/2, dd 7/10, pass absent, start 1/2
+  heredity copying
+  locus A: D d
+  per-organism 2
+  survive DD 7/10
+  survive Dd 1/2
+  survive dd 7/10
+  start D 1/2
+  run 40
+end
+
+world g094  # grid: DD 7/10, Dd 1/2, dd 7/10, pass 11/20, start 1/20
+  heredity copying
+  locus A: D d
+  per-organism 2
+  survive DD 7/10
+  survive Dd 1/2
+  survive dd 7/10
+  pass Dd D 11/20
+  start D 1/20
+  run 40
+end
+
+world g095  # grid: DD 7/10, Dd 1/2, dd 7/10, pass 11/20, start 1/10
+  heredity copying
+  locus A: D d
+  per-organism 2
+  survive DD 7/10
+  survive Dd 1/2
+  survive dd 7/10
+  pass Dd D 11/20
+  start D 1/10
+  run 40
+end
+
+world g096  # grid: DD 7/10, Dd 1/2, dd 7/10, pass 11/20, start 1/2
+  heredity copying
+  locus A: D d
+  per-organism 2
+  survive DD 7/10
+  survive Dd 1/2
+  survive dd 7/10
+  pass Dd D 11/20
+  start D 1/2
+  run 40
+end
+
+world g097  # grid: DD 7/10, Dd 1/2, dd 7/10, pass 9/10, start 1/20
+  heredity copying
+  locus A: D d
+  per-organism 2
+  survive DD 7/10
+  survive Dd 1/2
+  survive dd 7/10
+  pass Dd D 9/10
+  start D 1/20
+  run 40
+end
+
+world g098  # grid: DD 7/10, Dd 1/2, dd 7/10, pass 9/10, start 1/10
+  heredity copying
+  locus A: D d
+  per-organism 2
+  survive DD 7/10
+  survive Dd 1/2
+  survive dd 7/10
+  pass Dd D 9/10
+  start D 1/10
+  run 40
+end
+
+world g099  # grid: DD 7/10, Dd 1/2, dd 7/10, pass 9/10, start 1/2
+  heredity copying
+  locus A: D d
+  per-organism 2
+  survive DD 7/10
+  survive Dd 1/2
+  survive dd 7/10
+  pass Dd D 9/10
+  start D 1/2
+  run 40
+end
+
+world g100  # grid: DD 7/10, Dd 1/2, dd 1, pass absent, start 1/20
+  heredity copying
+  locus A: D d
+  per-organism 2
+  survive DD 7/10
+  survive Dd 1/2
+  survive dd 1
+  start D 1/20
+  run 40
+end
+
+world g101  # grid: DD 7/10, Dd 1/2, dd 1, pass absent, start 1/10
+  heredity copying
+  locus A: D d
+  per-organism 2
+  survive DD 7/10
+  survive Dd 1/2
+  survive dd 1
+  start D 1/10
+  run 40
+end
+
+world g102  # grid: DD 7/10, Dd 1/2, dd 1, pass absent, start 1/2
+  heredity copying
+  locus A: D d
+  per-organism 2
+  survive DD 7/10
+  survive Dd 1/2
+  survive dd 1
+  start D 1/2
+  run 40
+end
+
+world g103  # grid: DD 7/10, Dd 1/2, dd 1, pass 11/20, start 1/20
+  heredity copying
+  locus A: D d
+  per-organism 2
+  survive DD 7/10
+  survive Dd 1/2
+  survive dd 1
+  pass Dd D 11/20
+  start D 1/20
+  run 40
+end
+
+world g104  # grid: DD 7/10, Dd 1/2, dd 1, pass 11/20, start 1/10
+  heredity copying
+  locus A: D d
+  per-organism 2
+  survive DD 7/10
+  survive Dd 1/2
+  survive dd 1
+  pass Dd D 11/20
+  start D 1/10
+  run 40
+end
+
+world g105  # grid: DD 7/10, Dd 1/2, dd 1, pass 11/20, start 1/2
+  heredity copying
+  locus A: D d
+  per-organism 2
+  survive DD 7/10
+  survive Dd 1/2
+  survive dd 1
+  pass Dd D 11/20
+  start D 1/2
+  run 40
+end
+
+world g106  # grid: DD 7/10, Dd 1/2, dd 1, pass 9/10, start 1/20
+  heredity copying
+  locus A: D d
+  per-organism 2
+  survive DD 7/10
+  survive Dd 1/2
+  survive dd 1
+  pass Dd D 9/10
+  start D 1/20
+  run 40
+end
+
+world g107  # grid: DD 7/10, Dd 1/2, dd 1, pass 9/10, start 1/10
+  heredity copying
+  locus A: D d
+  per-organism 2
+  survive DD 7/10
+  survive Dd 1/2
+  survive dd 1
+  pass Dd D 9/10
+  start D 1/10
+  run 40
+end
+
+world g108  # grid: DD 7/10, Dd 1/2, dd 1, pass 9/10, start 1/2
+  heredity copying
+  locus A: D d
+  per-organism 2
+  survive DD 7/10
+  survive Dd 1/2
+  survive dd 1
+  pass Dd D 9/10
+  start D 1/2
+  run 40
+end
+
+world g109  # grid: DD 7/10, Dd 7/10, dd 1/2, pass absent, start 1/20
+  heredity copying
+  locus A: D d
+  per-organism 2
+  survive DD 7/10
+  survive Dd 7/10
+  survive dd 1/2
+  start D 1/20
+  run 40
+end
+
+world g110  # grid: DD 7/10, Dd 7/10, dd 1/2, pass absent, start 1/10
+  heredity copying
+  locus A: D d
+  per-organism 2
+  survive DD 7/10
+  survive Dd 7/10
+  survive dd 1/2
+  start D 1/10
+  run 40
+end
+
+world g111  # grid: DD 7/10, Dd 7/10, dd 1/2, pass absent, start 1/2
+  heredity copying
+  locus A: D d
+  per-organism 2
+  survive DD 7/10
+  survive Dd 7/10
+  survive dd 1/2
+  start D 1/2
+  run 40
+end
+
+world g112  # grid: DD 7/10, Dd 7/10, dd 1/2, pass 11/20, start 1/20
+  heredity copying
+  locus A: D d
+  per-organism 2
+  survive DD 7/10
+  survive Dd 7/10
+  survive dd 1/2
+  pass Dd D 11/20
+  start D 1/20
+  run 40
+end
+
+world g113  # grid: DD 7/10, Dd 7/10, dd 1/2, pass 11/20, start 1/10
+  heredity copying
+  locus A: D d
+  per-organism 2
+  survive DD 7/10
+  survive Dd 7/10
+  survive dd 1/2
+  pass Dd D 11/20
+  start D 1/10
+  run 40
+end
+
+world g114  # grid: DD 7/10, Dd 7/10, dd 1/2, pass 11/20, start 1/2
+  heredity copying
+  locus A: D d
+  per-organism 2
+  survive DD 7/10
+  survive Dd 7/10
+  survive dd 1/2
+  pass Dd D 11/20
+  start D 1/2
+  run 40
+end
+
+world g115  # grid: DD 7/10, Dd 7/10, dd 1/2, pass 9/10, start 1/20
+  heredity copying
+  locus A: D d
+  per-organism 2
+  survive DD 7/10
+  survive Dd 7/10
+  survive dd 1/2
+  pass Dd D 9/10
+  start D 1/20
+  run 40
+end
+
+world g116  # grid: DD 7/10, Dd 7/10, dd 1/2, pass 9/10, start 1/10
+  heredity copying
+  locus A: D d
+  per-organism 2
+  survive DD 7/10
+  survive Dd 7/10
+  survive dd 1/2
+  pass Dd D 9/10
+  start D 1/10
+  run 40
+end
+
+world g117  # grid: DD 7/10, Dd 7/10, dd 1/2, pass 9/10, start 1/2
+  heredity copying
+  locus A: D d
+  per-organism 2
+  survive DD 7/10
+  survive Dd 7/10
+  survive dd 1/2
+  pass Dd D 9/10
+  start D 1/2
+  run 40
+end
+
+world g118  # grid: DD 7/10, Dd 7/10, dd 7/10, pass absent, start 1/20
+  heredity copying
+  locus A: D d
+  per-organism 2
+  survive DD 7/10
+  survive Dd 7/10
+  survive dd 7/10
+  start D 1/20
+  run 40
+end
+
+world g119  # grid: DD 7/10, Dd 7/10, dd 7/10, pass absent, start 1/10
+  heredity copying
+  locus A: D d
+  per-organism 2
+  survive DD 7/10
+  survive Dd 7/10
+  survive dd 7/10
+  start D 1/10
+  run 40
+end
+
+world g120  # grid: DD 7/10, Dd 7/10, dd 7/10, pass absent, start 1/2
+  heredity copying
+  locus A: D d
+  per-organism 2
+  survive DD 7/10
+  survive Dd 7/10
+  survive dd 7/10
+  start D 1/2
+  run 40
+end
+
+world g121  # grid: DD 7/10, Dd 7/10, dd 7/10, pass 11/20, start 1/20
+  heredity copying
+  locus A: D d
+  per-organism 2
+  survive DD 7/10
+  survive Dd 7/10
+  survive dd 7/10
+  pass Dd D 11/20
+  start D 1/20
+  run 40
+end
+
+world g122  # grid: DD 7/10, Dd 7/10, dd 7/10, pass 11/20, start 1/10
+  heredity copying
+  locus A: D d
+  per-organism 2
+  survive DD 7/10
+  survive Dd 7/10
+  survive dd 7/10
+  pass Dd D 11/20
+  start D 1/10
+  run 40
+end
+
+world g123  # grid: DD 7/10, Dd 7/10, dd 7/10, pass 11/20, start 1/2
+  heredity copying
+  locus A: D d
+  per-organism 2
+  survive DD 7/10
+  survive Dd 7/10
+  survive dd 7/10
+  pass Dd D 11/20
+  start D 1/2
+  run 40
+end
+
+world g124  # grid: DD 7/10, Dd 7/10, dd 7/10, pass 9/10, start 1/20
+  heredity copying
+  locus A: D d
+  per-organism 2
+  survive DD 7/10
+  survive Dd 7/10
+  survive dd 7/10
+  pass Dd D 9/10
+  start D 1/20
+  run 40
+end
+
+world g125  # grid: DD 7/10, Dd 7/10, dd 7/10, pass 9/10, start 1/10
+  heredity copying
+  locus A: D d
+  per-organism 2
+  survive DD 7/10
+  survive Dd 7/10
+  survive dd 7/10
+  pass Dd D 9/10
+  start D 1/10
+  run 40
+end
+
+world g126  # grid: DD 7/10, Dd 7/10, dd 7/10, pass 9/10, start 1/2
+  heredity copying
+  locus A: D d
+  per-organism 2
+  survive DD 7/10
+  survive Dd 7/10
+  survive dd 7/10
+  pass Dd D 9/10
+  start D 1/2
+  run 40
+end
+
+world g127  # grid: DD 7/10, Dd 7/10, dd 1, pass absent, start 1/20
+  heredity copying
+  locus A: D d
+  per-organism 2
+  survive DD 7/10
+  survive Dd 7/10
+  survive dd 1
+  start D 1/20
+  run 40
+end
+
+world g128  # grid: DD 7/10, Dd 7/10, dd 1, pass absent, start 1/10
+  heredity copying
+  locus A: D d
+  per-organism 2
+  survive DD 7/10
+  survive Dd 7/10
+  survive dd 1
+  start D 1/10
+  run 40
+end
+
+world g129  # grid: DD 7/10, Dd 7/10, dd 1, pass absent, start 1/2
+  heredity copying
+  locus A: D d
+  per-organism 2
+  survive DD 7/10
+  survive Dd 7/10
+  survive dd 1
+  start D 1/2
+  run 40
+end
+
+world g130  # grid: DD 7/10, Dd 7/10, dd 1, pass 11/20, start 1/20
+  heredity copying
+  locus A: D d
+  per-organism 2
+  survive DD 7/10
+  survive Dd 7/10
+  survive dd 1
+  pass Dd D 11/20
+  start D 1/20
+  run 40
+end
+
+world g131  # grid: DD 7/10, Dd 7/10, dd 1, pass 11/20, start 1/10
+  heredity copying
+  locus A: D d
+  per-organism 2
+  survive DD 7/10
+  survive Dd 7/10
+  survive dd 1
+  pass Dd D 11/20
+  start D 1/10
+  run 40
+end
+
+world g132  # grid: DD 7/10, Dd 7/10, dd 1, pass 11/20, start 1/2
+  heredity copying
+  locus A: D d
+  per-organism 2
+  survive DD 7/10
+  survive Dd 7/10
+  survive dd 1
+  pass Dd D 11/20
+  start D 1/2
+  run 40
+end
+
+world g133  # grid: DD 7/10, Dd 7/10, dd 1, pass 9/10, start 1/20
+  heredity copying
+  locus A: D d
+  per-organism 2
+  survive DD 7/10
+  survive Dd 7/10
+  survive dd 1
+  pass Dd D 9/10
+  start D 1/20
+  run 40
+end
+
+world g134  # grid: DD 7/10, Dd 7/10, dd 1, pass 9/10, start 1/10
+  heredity copying
+  locus A: D d
+  per-organism 2
+  survive DD 7/10
+  survive Dd 7/10
+  survive dd 1
+  pass Dd D 9/10
+  start D 1/10
+  run 40
+end
+
+world g135  # grid: DD 7/10, Dd 7/10, dd 1, pass 9/10, start 1/2
+  heredity copying
+  locus A: D d
+  per-organism 2
+  survive DD 7/10
+  survive Dd 7/10
+  survive dd 1
+  pass Dd D 9/10
+  start D 1/2
+  run 40
+end
+
+world g136  # grid: DD 7/10, Dd 1, dd 1/2, pass absent, start 1/20
+  heredity copying
+  locus A: D d
+  per-organism 2
+  survive DD 7/10
+  survive Dd 1
+  survive dd 1/2
+  start D 1/20
+  run 40
+end
+
+world g137  # grid: DD 7/10, Dd 1, dd 1/2, pass absent, start 1/10
+  heredity copying
+  locus A: D d
+  per-organism 2
+  survive DD 7/10
+  survive Dd 1
+  survive dd 1/2
+  start D 1/10
+  run 40
+end
+
+world g138  # grid: DD 7/10, Dd 1, dd 1/2, pass absent, start 1/2
+  heredity copying
+  locus A: D d
+  per-organism 2
+  survive DD 7/10
+  survive Dd 1
+  survive dd 1/2
+  start D 1/2
+  run 40
+end
+
+world g139  # grid: DD 7/10, Dd 1, dd 1/2, pass 11/20, start 1/20
+  heredity copying
+  locus A: D d
+  per-organism 2
+  survive DD 7/10
+  survive Dd 1
+  survive dd 1/2
+  pass Dd D 11/20
+  start D 1/20
+  run 40
+end
+
+world g140  # grid: DD 7/10, Dd 1, dd 1/2, pass 11/20, start 1/10
+  heredity copying
+  locus A: D d
+  per-organism 2
+  survive DD 7/10
+  survive Dd 1
+  survive dd 1/2
+  pass Dd D 11/20
+  start D 1/10
+  run 40
+end
+
+world g141  # grid: DD 7/10, Dd 1, dd 1/2, pass 11/20, start 1/2
+  heredity copying
+  locus A: D d
+  per-organism 2
+  survive DD 7/10
+  survive Dd 1
+  survive dd 1/2
+  pass Dd D 11/20
+  start D 1/2
+  run 40
+end
+
+world g142  # grid: DD 7/10, Dd 1, dd 1/2, pass 9/10, start 1/20
+  heredity copying
+  locus A: D d
+  per-organism 2
+  survive DD 7/10
+  survive Dd 1
+  survive dd 1/2
+  pass Dd D 9/10
+  start D 1/20
+  run 40
+end
+
+world g143  # grid: DD 7/10, Dd 1, dd 1/2, pass 9/10, start 1/10
+  heredity copying
+  locus A: D d
+  per-organism 2
+  survive DD 7/10
+  survive Dd 1
+  survive dd 1/2
+  pass Dd D 9/10
+  start D 1/10
+  run 40
+end
+
+world g144  # grid: DD 7/10, Dd 1, dd 1/2, pass 9/10, start 1/2
+  heredity copying
+  locus A: D d
+  per-organism 2
+  survive DD 7/10
+  survive Dd 1
+  survive dd 1/2
+  pass Dd D 9/10
+  start D 1/2
+  run 40
+end
+
+world g145  # grid: DD 7/10, Dd 1, dd 7/10, pass absent, start 1/20
+  heredity copying
+  locus A: D d
+  per-organism 2
+  survive DD 7/10
+  survive Dd 1
+  survive dd 7/10
+  start D 1/20
+  run 40
+end
+
+world g146  # grid: DD 7/10, Dd 1, dd 7/10, pass absent, start 1/10
+  heredity copying
+  locus A: D d
+  per-organism 2
+  survive DD 7/10
+  survive Dd 1
+  survive dd 7/10
+  start D 1/10
+  run 40
+end
+
+world g147  # grid: DD 7/10, Dd 1, dd 7/10, pass absent, start 1/2
+  heredity copying
+  locus A: D d
+  per-organism 2
+  survive DD 7/10
+  survive Dd 1
+  survive dd 7/10
+  start D 1/2
+  run 40
+end
+
+world g148  # grid: DD 7/10, Dd 1, dd 7/10, pass 11/20, start 1/20
+  heredity copying
+  locus A: D d
+  per-organism 2
+  survive DD 7/10
+  survive Dd 1
+  survive dd 7/10
+  pass Dd D 11/20
+  start D 1/20
+  run 40
+end
+
+world g149  # grid: DD 7/10, Dd 1, dd 7/10, pass 11/20, start 1/10
+  heredity copying
+  locus A: D d
+  per-organism 2
+  survive DD 7/10
+  survive Dd 1
+  survive dd 7/10
+  pass Dd D 11/20
+  start D 1/10
+  run 40
+end
+
+world g150  # grid: DD 7/10, Dd 1, dd 7/10, pass 11/20, start 1/2
+  heredity copying
+  locus A: D d
+  per-organism 2
+  survive DD 7/10
+  survive Dd 1
+  survive dd 7/10
+  pass Dd D 11/20
+  start D 1/2
+  run 40
+end
+
+world g151  # grid: DD 7/10, Dd 1, dd 7/10, pass 9/10, start 1/20
+  heredity copying
+  locus A: D d
+  per-organism 2
+  survive DD 7/10
+  survive Dd 1
+  survive dd 7/10
+  pass Dd D 9/10
+  start D 1/20
+  run 40
+end
+
+world g152  # grid: DD 7/10, Dd 1, dd 7/10, pass 9/10, start 1/10
+  heredity copying
+  locus A: D d
+  per-organism 2
+  survive DD 7/10
+  survive Dd 1
+  survive dd 7/10
+  pass Dd D 9/10
+  start D 1/10
+  run 40
+end
+
+world g153  # grid: DD 7/10, Dd 1, dd 7/10, pass 9/10, start 1/2
+  heredity copying
+  locus A: D d
+  per-organism 2
+  survive DD 7/10
+  survive Dd 1
+  survive dd 7/10
+  pass Dd D 9/10
+  start D 1/2
+  run 40
+end
+
+world g154  # grid: DD 7/10, Dd 1, dd 1, pass absent, start 1/20
+  heredity copying
+  locus A: D d
+  per-organism 2
+  survive DD 7/10
+  survive Dd 1
+  survive dd 1
+  start D 1/20
+  run 40
+end
+
+world g155  # grid: DD 7/10, Dd 1, dd 1, pass absent, start 1/10
+  heredity copying
+  locus A: D d
+  per-organism 2
+  survive DD 7/10
+  survive Dd 1
+  survive dd 1
+  start D 1/10
+  run 40
+end
+
+world g156  # grid: DD 7/10, Dd 1, dd 1, pass absent, start 1/2
+  heredity copying
+  locus A: D d
+  per-organism 2
+  survive DD 7/10
+  survive Dd 1
+  survive dd 1
+  start D 1/2
+  run 40
+end
+
+world g157  # grid: DD 7/10, Dd 1, dd 1, pass 11/20, start 1/20
+  heredity copying
+  locus A: D d
+  per-organism 2
+  survive DD 7/10
+  survive Dd 1
+  survive dd 1
+  pass Dd D 11/20
+  start D 1/20
+  run 40
+end
+
+world g158  # grid: DD 7/10, Dd 1, dd 1, pass 11/20, start 1/10
+  heredity copying
+  locus A: D d
+  per-organism 2
+  survive DD 7/10
+  survive Dd 1
+  survive dd 1
+  pass Dd D 11/20
+  start D 1/10
+  run 40
+end
+
+world g159  # grid: DD 7/10, Dd 1, dd 1, pass 11/20, start 1/2
+  heredity copying
+  locus A: D d
+  per-organism 2
+  survive DD 7/10
+  survive Dd 1
+  survive dd 1
+  pass Dd D 11/20
+  start D 1/2
+  run 40
+end
+
+world g160  # grid: DD 7/10, Dd 1, dd 1, pass 9/10, start 1/20
+  heredity copying
+  locus A: D d
+  per-organism 2
+  survive DD 7/10
+  survive Dd 1
+  survive dd 1
+  pass Dd D 9/10
+  start D 1/20
+  run 40
+end
+
+world g161  # grid: DD 7/10, Dd 1, dd 1, pass 9/10, start 1/10
+  heredity copying
+  locus A: D d
+  per-organism 2
+  survive DD 7/10
+  survive Dd 1
+  survive dd 1
+  pass Dd D 9/10
+  start D 1/10
+  run 40
+end
+
+world g162  # grid: DD 7/10, Dd 1, dd 1, pass 9/10, start 1/2
+  heredity copying
+  locus A: D d
+  per-organism 2
+  survive DD 7/10
+  survive Dd 1
+  survive dd 1
+  pass Dd D 9/10
+  start D 1/2
+  run 40
+end
+
+world g163  # grid: DD 1, Dd 1/2, dd 1/2, pass absent, start 1/20
+  heredity copying
+  locus A: D d
+  per-organism 2
+  survive DD 1
+  survive Dd 1/2
+  survive dd 1/2
+  start D 1/20
+  run 40
+end
+
+world g164  # grid: DD 1, Dd 1/2, dd 1/2, pass absent, start 1/10
+  heredity copying
+  locus A: D d
+  per-organism 2
+  survive DD 1
+  survive Dd 1/2
+  survive dd 1/2
+  start D 1/10
+  run 40
+end
+
+world g165  # grid: DD 1, Dd 1/2, dd 1/2, pass absent, start 1/2
+  heredity copying
+  locus A: D d
+  per-organism 2
+  survive DD 1
+  survive Dd 1/2
+  survive dd 1/2
+  start D 1/2
+  run 40
+end
+
+world g166  # grid: DD 1, Dd 1/2, dd 1/2, pass 11/20, start 1/20
+  heredity copying
+  locus A: D d
+  per-organism 2
+  survive DD 1
+  survive Dd 1/2
+  survive dd 1/2
+  pass Dd D 11/20
+  start D 1/20
+  run 40
+end
+
+world g167  # grid: DD 1, Dd 1/2, dd 1/2, pass 11/20, start 1/10
+  heredity copying
+  locus A: D d
+  per-organism 2
+  survive DD 1
+  survive Dd 1/2
+  survive dd 1/2
+  pass Dd D 11/20
+  start D 1/10
+  run 40
+end
+
+world g168  # grid: DD 1, Dd 1/2, dd 1/2, pass 11/20, start 1/2
+  heredity copying
+  locus A: D d
+  per-organism 2
+  survive DD 1
+  survive Dd 1/2
+  survive dd 1/2
+  pass Dd D 11/20
+  start D 1/2
+  run 40
+end
+
+world g169  # grid: DD 1, Dd 1/2, dd 1/2, pass 9/10, start 1/20
+  heredity copying
+  locus A: D d
+  per-organism 2
+  survive DD 1
+  survive Dd 1/2
+  survive dd 1/2
+  pass Dd D 9/10
+  start D 1/20
+  run 40
+end
+
+world g170  # grid: DD 1, Dd 1/2, dd 1/2, pass 9/10, start 1/10
+  heredity copying
+  locus A: D d
+  per-organism 2
+  survive DD 1
+  survive Dd 1/2
+  survive dd 1/2
+  pass Dd D 9/10
+  start D 1/10
+  run 40
+end
+
+world g171  # grid: DD 1, Dd 1/2, dd 1/2, pass 9/10, start 1/2
+  heredity copying
+  locus A: D d
+  per-organism 2
+  survive DD 1
+  survive Dd 1/2
+  survive dd 1/2
+  pass Dd D 9/10
+  start D 1/2
+  run 40
+end
+
+world g172  # grid: DD 1, Dd 1/2, dd 7/10, pass absent, start 1/20
+  heredity copying
+  locus A: D d
+  per-organism 2
+  survive DD 1
+  survive Dd 1/2
+  survive dd 7/10
+  start D 1/20
+  run 40
+end
+
+world g173  # grid: DD 1, Dd 1/2, dd 7/10, pass absent, start 1/10
+  heredity copying
+  locus A: D d
+  per-organism 2
+  survive DD 1
+  survive Dd 1/2
+  survive dd 7/10
+  start D 1/10
+  run 40
+end
+
+world g174  # grid: DD 1, Dd 1/2, dd 7/10, pass absent, start 1/2
+  heredity copying
+  locus A: D d
+  per-organism 2
+  survive DD 1
+  survive Dd 1/2
+  survive dd 7/10
+  start D 1/2
+  run 40
+end
+
+world g175  # grid: DD 1, Dd 1/2, dd 7/10, pass 11/20, start 1/20
+  heredity copying
+  locus A: D d
+  per-organism 2
+  survive DD 1
+  survive Dd 1/2
+  survive dd 7/10
+  pass Dd D 11/20
+  start D 1/20
+  run 40
+end
+
+world g176  # grid: DD 1, Dd 1/2, dd 7/10, pass 11/20, start 1/10
+  heredity copying
+  locus A: D d
+  per-organism 2
+  survive DD 1
+  survive Dd 1/2
+  survive dd 7/10
+  pass Dd D 11/20
+  start D 1/10
+  run 40
+end
+
+world g177  # grid: DD 1, Dd 1/2, dd 7/10, pass 11/20, start 1/2
+  heredity copying
+  locus A: D d
+  per-organism 2
+  survive DD 1
+  survive Dd 1/2
+  survive dd 7/10
+  pass Dd D 11/20
+  start D 1/2
+  run 40
+end
+
+world g178  # grid: DD 1, Dd 1/2, dd 7/10, pass 9/10, start 1/20
+  heredity copying
+  locus A: D d
+  per-organism 2
+  survive DD 1
+  survive Dd 1/2
+  survive dd 7/10
+  pass Dd D 9/10
+  start D 1/20
+  run 40
+end
+
+world g179  # grid: DD 1, Dd 1/2, dd 7/10, pass 9/10, start 1/10
+  heredity copying
+  locus A: D d
+  per-organism 2
+  survive DD 1
+  survive Dd 1/2
+  survive dd 7/10
+  pass Dd D 9/10
+  start D 1/10
+  run 40
+end
+
+world g180  # grid: DD 1, Dd 1/2, dd 7/10, pass 9/10, start 1/2
+  heredity copying
+  locus A: D d
+  per-organism 2
+  survive DD 1
+  survive Dd 1/2
+  survive dd 7/10
+  pass Dd D 9/10
+  start D 1/2
+  run 40
+end
+
+world g181  # grid: DD 1, Dd 1/2, dd 1, pass absent, start 1/20
+  heredity copying
+  locus A: D d
+  per-organism 2
+  survive DD 1
+  survive Dd 1/2
+  survive dd 1
+  start D 1/20
+  run 40
+end
+
+world g182  # grid: DD 1, Dd 1/2, dd 1, pass absent, start 1/10
+  heredity copying
+  locus A: D d
+  per-organism 2
+  survive DD 1
+  survive Dd 1/2
+  survive dd 1
+  start D 1/10
+  run 40
+end
+
+world g183  # grid: DD 1, Dd 1/2, dd 1, pass absent, start 1/2
+  heredity copying
+  locus A: D d
+  per-organism 2
+  survive DD 1
+  survive Dd 1/2
+  survive dd 1
+  start D 1/2
+  run 40
+end
+
+world g184  # grid: DD 1, Dd 1/2, dd 1, pass 11/20, start 1/20
+  heredity copying
+  locus A: D d
+  per-organism 2
+  survive DD 1
+  survive Dd 1/2
+  survive dd 1
+  pass Dd D 11/20
+  start D 1/20
+  run 40
+end
+
+world g185  # grid: DD 1, Dd 1/2, dd 1, pass 11/20, start 1/10
+  heredity copying
+  locus A: D d
+  per-organism 2
+  survive DD 1
+  survive Dd 1/2
+  survive dd 1
+  pass Dd D 11/20
+  start D 1/10
+  run 40
+end
+
+world g186  # grid: DD 1, Dd 1/2, dd 1, pass 11/20, start 1/2
+  heredity copying
+  locus A: D d
+  per-organism 2
+  survive DD 1
+  survive Dd 1/2
+  survive dd 1
+  pass Dd D 11/20
+  start D 1/2
+  run 40
+end
+
+world g187  # grid: DD 1, Dd 1/2, dd 1, pass 9/10, start 1/20
+  heredity copying
+  locus A: D d
+  per-organism 2
+  survive DD 1
+  survive Dd 1/2
+  survive dd 1
+  pass Dd D 9/10
+  start D 1/20
+  run 40
+end
+
+world g188  # grid: DD 1, Dd 1/2, dd 1, pass 9/10, start 1/10
+  heredity copying
+  locus A: D d
+  per-organism 2
+  survive DD 1
+  survive Dd 1/2
+  survive dd 1
+  pass Dd D 9/10
+  start D 1/10
+  run 40
+end
+
+world g189  # grid: DD 1, Dd 1/2, dd 1, pass 9/10, start 1/2
+  heredity copying
+  locus A: D d
+  per-organism 2
+  survive DD 1
+  survive Dd 1/2
+  survive dd 1
+  pass Dd D 9/10
+  start D 1/2
+  run 40
+end
+
+world g190  # grid: DD 1, Dd 7/10, dd 1/2, pass absent, start 1/20
+  heredity copying
+  locus A: D d
+  per-organism 2
+  survive DD 1
+  survive Dd 7/10
+  survive dd 1/2
+  start D 1/20
+  run 40
+end
+
+world g191  # grid: DD 1, Dd 7/10, dd 1/2, pass absent, start 1/10
+  heredity copying
+  locus A: D d
+  per-organism 2
+  survive DD 1
+  survive Dd 7/10
+  survive dd 1/2
+  start D 1/10
+  run 40
+end
+
+world g192  # grid: DD 1, Dd 7/10, dd 1/2, pass absent, start 1/2
+  heredity copying
+  locus A: D d
+  per-organism 2
+  survive DD 1
+  survive Dd 7/10
+  survive dd 1/2
+  start D 1/2
+  run 40
+end
+
+world g193  # grid: DD 1, Dd 7/10, dd 1/2, pass 11/20, start 1/20
+  heredity copying
+  locus A: D d
+  per-organism 2
+  survive DD 1
+  survive Dd 7/10
+  survive dd 1/2
+  pass Dd D 11/20
+  start D 1/20
+  run 40
+end
+
+world g194  # grid: DD 1, Dd 7/10, dd 1/2, pass 11/20, start 1/10
+  heredity copying
+  locus A: D d
+  per-organism 2
+  survive DD 1
+  survive Dd 7/10
+  survive dd 1/2
+  pass Dd D 11/20
+  start D 1/10
+  run 40
+end
+
+world g195  # grid: DD 1, Dd 7/10, dd 1/2, pass 11/20, start 1/2
+  heredity copying
+  locus A: D d
+  per-organism 2
+  survive DD 1
+  survive Dd 7/10
+  survive dd 1/2
+  pass Dd D 11/20
+  start D 1/2
+  run 40
+end
+
+world g196  # grid: DD 1, Dd 7/10, dd 1/2, pass 9/10, start 1/20
+  heredity copying
+  locus A: D d
+  per-organism 2
+  survive DD 1
+  survive Dd 7/10
+  survive dd 1/2
+  pass Dd D 9/10
+  start D 1/20
+  run 40
+end
+
+world g197  # grid: DD 1, Dd 7/10, dd 1/2, pass 9/10, start 1/10
+  heredity copying
+  locus A: D d
+  per-organism 2
+  survive DD 1
+  survive Dd 7/10
+  survive dd 1/2
+  pass Dd D 9/10
+  start D 1/10
+  run 40
+end
+
+world g198  # grid: DD 1, Dd 7/10, dd 1/2, pass 9/10, start 1/2
+  heredity copying
+  locus A: D d
+  per-organism 2
+  survive DD 1
+  survive Dd 7/10
+  survive dd 1/2
+  pass Dd D 9/10
+  start D 1/2
+  run 40
+end
+
+world g199  # grid: DD 1, Dd 7/10, dd 7/10, pass absent, start 1/20
+  heredity copying
+  locus A: D d
+  per-organism 2
+  survive DD 1
+  survive Dd 7/10
+  survive dd 7/10
+  start D 1/20
+  run 40
+end
+
+world g200  # grid: DD 1, Dd 7/10, dd 7/10, pass absent, start 1/10
+  heredity copying
+  locus A: D d
+  per-organism 2
+  survive DD 1
+  survive Dd 7/10
+  survive dd 7/10
+  start D 1/10
+  run 40
+end
+
+world g201  # grid: DD 1, Dd 7/10, dd 7/10, pass absent, start 1/2
+  heredity copying
+  locus A: D d
+  per-organism 2
+  survive DD 1
+  survive Dd 7/10
+  survive dd 7/10
+  start D 1/2
+  run 40
+end
+
+world g202  # grid: DD 1, Dd 7/10, dd 7/10, pass 11/20, start 1/20
+  heredity copying
+  locus A: D d
+  per-organism 2
+  survive DD 1
+  survive Dd 7/10
+  survive dd 7/10
+  pass Dd D 11/20
+  start D 1/20
+  run 40
+end
+
+world g203  # grid: DD 1, Dd 7/10, dd 7/10, pass 11/20, start 1/10
+  heredity copying
+  locus A: D d
+  per-organism 2
+  survive DD 1
+  survive Dd 7/10
+  survive dd 7/10
+  pass Dd D 11/20
+  start D 1/10
+  run 40
+end
+
+world g204  # grid: DD 1, Dd 7/10, dd 7/10, pass 11/20, start 1/2
+  heredity copying
+  locus A: D d
+  per-organism 2
+  survive DD 1
+  survive Dd 7/10
+  survive dd 7/10
+  pass Dd D 11/20
+  start D 1/2
+  run 40
+end
+
+world g205  # grid: DD 1, Dd 7/10, dd 7/10, pass 9/10, start 1/20
+  heredity copying
+  locus A: D d
+  per-organism 2
+  survive DD 1
+  survive Dd 7/10
+  survive dd 7/10
+  pass Dd D 9/10
+  start D 1/20
+  run 40
+end
+
+world g206  # grid: DD 1, Dd 7/10, dd 7/10, pass 9/10, start 1/10
+  heredity copying
+  locus A: D d
+  per-organism 2
+  survive DD 1
+  survive Dd 7/10
+  survive dd 7/10
+  pass Dd D 9/10
+  start D 1/10
+  run 40
+end
+
+world g207  # grid: DD 1, Dd 7/10, dd 7/10, pass 9/10, start 1/2
+  heredity copying
+  locus A: D d
+  per-organism 2
+  survive DD 1
+  survive Dd 7/10
+  survive dd 7/10
+  pass Dd D 9/10
+  start D 1/2
+  run 40
+end
+
+world g208  # grid: DD 1, Dd 7/10, dd 1, pass absent, start 1/20
+  heredity copying
+  locus A: D d
+  per-organism 2
+  survive DD 1
+  survive Dd 7/10
+  survive dd 1
+  start D 1/20
+  run 40
+end
+
+world g209  # grid: DD 1, Dd 7/10, dd 1, pass absent, start 1/10
+  heredity copying
+  locus A: D d
+  per-organism 2
+  survive DD 1
+  survive Dd 7/10
+  survive dd 1
+  start D 1/10
+  run 40
+end
+
+world g210  # grid: DD 1, Dd 7/10, dd 1, pass absent, start 1/2
+  heredity copying
+  locus A: D d
+  per-organism 2
+  survive DD 1
+  survive Dd 7/10
+  survive dd 1
+  start D 1/2
+  run 40
+end
+
+world g211  # grid: DD 1, Dd 7/10, dd 1, pass 11/20, start 1/20
+  heredity copying
+  locus A: D d
+  per-organism 2
+  survive DD 1
+  survive Dd 7/10
+  survive dd 1
+  pass Dd D 11/20
+  start D 1/20
+  run 40
+end
+
+world g212  # grid: DD 1, Dd 7/10, dd 1, pass 11/20, start 1/10
+  heredity copying
+  locus A: D d
+  per-organism 2
+  survive DD 1
+  survive Dd 7/10
+  survive dd 1
+  pass Dd D 11/20
+  start D 1/10
+  run 40
+end
+
+world g213  # grid: DD 1, Dd 7/10, dd 1, pass 11/20, start 1/2
+  heredity copying
+  locus A: D d
+  per-organism 2
+  survive DD 1
+  survive Dd 7/10
+  survive dd 1
+  pass Dd D 11/20
+  start D 1/2
+  run 40
+end
+
+world g214  # grid: DD 1, Dd 7/10, dd 1, pass 9/10, start 1/20
+  heredity copying
+  locus A: D d
+  per-organism 2
+  survive DD 1
+  survive Dd 7/10
+  survive dd 1
+  pass Dd D 9/10
+  start D 1/20
+  run 40
+end
+
+world g215  # grid: DD 1, Dd 7/10, dd 1, pass 9/10, start 1/10
+  heredity copying
+  locus A: D d
+  per-organism 2
+  survive DD 1
+  survive Dd 7/10
+  survive dd 1
+  pass Dd D 9/10
+  start D 1/10
+  run 40
+end
+
+world g216  # grid: DD 1, Dd 7/10, dd 1, pass 9/10, start 1/2
+  heredity copying
+  locus A: D d
+  per-organism 2
+  survive DD 1
+  survive Dd 7/10
+  survive dd 1
+  pass Dd D 9/10
+  start D 1/2
+  run 40
+end
+
+world g217  # grid: DD 1, Dd 1, dd 1/2, pass absent, start 1/20
+  heredity copying
+  locus A: D d
+  per-organism 2
+  survive DD 1
+  survive Dd 1
+  survive dd 1/2
+  start D 1/20
+  run 40
+end
+
+world g218  # grid: DD 1, Dd 1, dd 1/2, pass absent, start 1/10
+  heredity copying
+  locus A: D d
+  per-organism 2
+  survive DD 1
+  survive Dd 1
+  survive dd 1/2
+  start D 1/10
+  run 40
+end
+
+world g219  # grid: DD 1, Dd 1, dd 1/2, pass absent, start 1/2
+  heredity copying
+  locus A: D d
+  per-organism 2
+  survive DD 1
+  survive Dd 1
+  survive dd 1/2
+  start D 1/2
+  run 40
+end
+
+world g220  # grid: DD 1, Dd 1, dd 1/2, pass 11/20, start 1/20
+  heredity copying
+  locus A: D d
+  per-organism 2
+  survive DD 1
+  survive Dd 1
+  survive dd 1/2
+  pass Dd D 11/20
+  start D 1/20
+  run 40
+end
+
+world g221  # grid: DD 1, Dd 1, dd 1/2, pass 11/20, start 1/10
+  heredity copying
+  locus A: D d
+  per-organism 2
+  survive DD 1
+  survive Dd 1
+  survive dd 1/2
+  pass Dd D 11/20
+  start D 1/10
+  run 40
+end
+
+world g222  # grid: DD 1, Dd 1, dd 1/2, pass 11/20, start 1/2
+  heredity copying
+  locus A: D d
+  per-organism 2
+  survive DD 1
+  survive Dd 1
+  survive dd 1/2
+  pass Dd D 11/20
+  start D 1/2
+  run 40
+end
+
+world g223  # grid: DD 1, Dd 1, dd 1/2, pass 9/10, start 1/20
+  heredity copying
+  locus A: D d
+  per-organism 2
+  survive DD 1
+  survive Dd 1
+  survive dd 1/2
+  pass Dd D 9/10
+  start D 1/20
+  run 40
+end
+
+world g224  # grid: DD 1, Dd 1, dd 1/2, pass 9/10, start 1/10
+  heredity copying
+  locus A: D d
+  per-organism 2
+  survive DD 1
+  survive Dd 1
+  survive dd 1/2
+  pass Dd D 9/10
+  start D 1/10
+  run 40
+end
+
+world g225  # grid: DD 1, Dd 1, dd 1/2, pass 9/10, start 1/2
+  heredity copying
+  locus A: D d
+  per-organism 2
+  survive DD 1
+  survive Dd 1
+  survive dd 1/2
+  pass Dd D 9/10
+  start D 1/2
+  run 40
+end
+
+world g226  # grid: DD 1, Dd 1, dd 7/10, pass absent, start 1/20
+  heredity copying
+  locus A: D d
+  per-organism 2
+  survive DD 1
+  survive Dd 1
+  survive dd 7/10
+  start D 1/20
+  run 40
+end
+
+world g227  # grid: DD 1, Dd 1, dd 7/10, pass absent, start 1/10
+  heredity copying
+  locus A: D d
+  per-organism 2
+  survive DD 1
+  survive Dd 1
+  survive dd 7/10
+  start D 1/10
+  run 40
+end
+
+world g228  # grid: DD 1, Dd 1, dd 7/10, pass absent, start 1/2
+  heredity copying
+  locus A: D d
+  per-organism 2
+  survive DD 1
+  survive Dd 1
+  survive dd 7/10
+  start D 1/2
+  run 40
+end
+
+world g229  # grid: DD 1, Dd 1, dd 7/10, pass 11/20, start 1/20
+  heredity copying
+  locus A: D d
+  per-organism 2
+  survive DD 1
+  survive Dd 1
+  survive dd 7/10
+  pass Dd D 11/20
+  start D 1/20
+  run 40
+end
+
+world g230  # grid: DD 1, Dd 1, dd 7/10, pass 11/20, start 1/10
+  heredity copying
+  locus A: D d
+  per-organism 2
+  survive DD 1
+  survive Dd 1
+  survive dd 7/10
+  pass Dd D 11/20
+  start D 1/10
+  run 40
+end
+
+world g231  # grid: DD 1, Dd 1, dd 7/10, pass 11/20, start 1/2
+  heredity copying
+  locus A: D d
+  per-organism 2
+  survive DD 1
+  survive Dd 1
+  survive dd 7/10
+  pass Dd D 11/20
+  start D 1/2
+  run 40
+end
+
+world g232  # grid: DD 1, Dd 1, dd 7/10, pass 9/10, start 1/20
+  heredity copying
+  locus A: D d
+  per-organism 2
+  survive DD 1
+  survive Dd 1
+  survive dd 7/10
+  pass Dd D 9/10
+  start D 1/20
+  run 40
+end
+
+world g233  # grid: DD 1, Dd 1, dd 7/10, pass 9/10, start 1/10
+  heredity copying
+  locus A: D d
+  per-organism 2
+  survive DD 1
+  survive Dd 1
+  survive dd 7/10
+  pass Dd D 9/10
+  start D 1/10
+  run 40
+end
+
+world g234  # grid: DD 1, Dd 1, dd 7/10, pass 9/10, start 1/2
+  heredity copying
+  locus A: D d
+  per-organism 2
+  survive DD 1
+  survive Dd 1
+  survive dd 7/10
+  pass Dd D 9/10
+  start D 1/2
+  run 40
+end
+
+world g235  # grid: DD 1, Dd 1, dd 1, pass absent, start 1/20
+  heredity copying
+  locus A: D d
+  per-organism 2
+  survive DD 1
+  survive Dd 1
+  survive dd 1
+  start D 1/20
+  run 40
+end
+
+world g236  # grid: DD 1, Dd 1, dd 1, pass absent, start 1/10
+  heredity copying
+  locus A: D d
+  per-organism 2
+  survive DD 1
+  survive Dd 1
+  survive dd 1
+  start D 1/10
+  run 40
+end
+
+world g237  # grid: DD 1, Dd 1, dd 1, pass absent, start 1/2
+  heredity copying
+  locus A: D d
+  per-organism 2
+  survive DD 1
+  survive Dd 1
+  survive dd 1
+  start D 1/2
+  run 40
+end
+
+world g238  # grid: DD 1, Dd 1, dd 1, pass 11/20, start 1/20
+  heredity copying
+  locus A: D d
+  per-organism 2
+  survive DD 1
+  survive Dd 1
+  survive dd 1
+  pass Dd D 11/20
+  start D 1/20
+  run 40
+end
+
+world g239  # grid: DD 1, Dd 1, dd 1, pass 11/20, start 1/10
+  heredity copying
+  locus A: D d
+  per-organism 2
+  survive DD 1
+  survive Dd 1
+  survive dd 1
+  pass Dd D 11/20
+  start D 1/10
+  run 40
+end
+
+world g240  # grid: DD 1, Dd 1, dd 1, pass 11/20, start 1/2
+  heredity copying
+  locus A: D d
+  per-organism 2
+  survive DD 1
+  survive Dd 1
+  survive dd 1
+  pass Dd D 11/20
+  start D 1/2
+  run 40
+end
+
+world g241  # grid: DD 1, Dd 1, dd 1, pass 9/10, start 1/20
+  heredity copying
+  locus A: D d
+  per-organism 2
+  survive DD 1
+  survive Dd 1
+  survive dd 1
+  pass Dd D 9/10
+  start D 1/20
+  run 40
+end
+
+world g242  # grid: DD 1, Dd 1, dd 1, pass 9/10, start 1/10
+  heredity copying
+  locus A: D d
+  per-organism 2
+  survive DD 1
+  survive Dd 1
+  survive dd 1
+  pass Dd D 9/10
+  start D 1/10
+  run 40
+end
+
+world g243  # grid: DD 1, Dd 1, dd 1, pass 9/10, start 1/2
+  heredity copying
+  locus A: D d
+  per-organism 2
+  survive DD 1
+  survive Dd 1
+  survive dd 1
+  pass Dd D 9/10
+  start D 1/2
+  run 40
+end
+
+world W5_DD_1_2  # W5 with `DD` changed from 7/10 to 1/2
+  heredity copying
+  locus A: D d
+  per-organism 2
+  survive DD 1/2
+  survive Dd 1
+  survive dd 4/5
+  start D 1/10
+  run 40
+end
+
+world W5_DD_1  # W5 with `DD` changed from 7/10 to 1
+  heredity copying
+  locus A: D d
+  per-organism 2
+  survive DD 1
+  survive Dd 1
+  survive dd 4/5
+  start D 1/10
+  run 40
+end
+
+world W5_Dd_1_2  # W5 with `Dd` changed from 1 to 1/2
+  heredity copying
+  locus A: D d
+  per-organism 2
+  survive DD 7/10
+  survive Dd 1/2
+  survive dd 4/5
+  start D 1/10
+  run 40
+end
+
+world W5_Dd_7_10  # W5 with `Dd` changed from 1 to 7/10
+  heredity copying
+  locus A: D d
+  per-organism 2
+  survive DD 7/10
+  survive Dd 7/10
+  survive dd 4/5
+  start D 1/10
+  run 40
+end
+
+world W5_pass_11_20  # W5 with `pass` changed from absent to 11/20
+  heredity copying
+  locus A: D d
+  per-organism 2
+  survive DD 7/10
+  survive Dd 1
+  survive dd 4/5
+  pass Dd D 11/20
+  start D 1/10
+  run 40
+end
+
+world W5_pass_9_10  # W5 with `pass` changed from absent to 9/10
+  heredity copying
+  locus A: D d
+  per-organism 2
+  survive DD 7/10
+  survive Dd 1
+  survive dd 4/5
+  pass Dd D 9/10
+  start D 1/10
+  run 40
+end
+
+world W5_start_1_20  # W5 with `start` changed from 1/10 to 1/20
+  heredity copying
+  locus A: D d
+  per-organism 2
+  survive DD 7/10
+  survive Dd 1
+  survive dd 4/5
+  start D 1/20
+  run 40
+end
+
+world W5_start_1_2  # W5 with `start` changed from 1/10 to 1/2
+  heredity copying
+  locus A: D d
+  per-organism 2
+  survive DD 7/10
+  survive Dd 1
+  survive dd 4/5
+  start D 1/2
+  run 40
+end
+
+world Wc_Dd_1_2  # Wc with `Dd` changed from 1 to 1/2
+  heredity copying
+  locus A: D d
+  per-organism 2
+  survive DD 1/100
+  survive Dd 1/2
+  survive dd 1
+  start D 1/10
+  run 40
+end
+
+world Wc_Dd_7_10  # Wc with `Dd` changed from 1 to 7/10
+  heredity copying
+  locus A: D d
+  per-organism 2
+  survive DD 1/100
+  survive Dd 7/10
+  survive dd 1
+  start D 1/10
+  run 40
+end
+
+world Wc_dd_1_2  # Wc with `dd` changed from 1 to 1/2
+  heredity copying
+  locus A: D d
+  per-organism 2
+  survive DD 1/100
+  survive Dd 1
+  survive dd 1/2
+  start D 1/10
+  run 40
+end
+
+world Wc_dd_7_10  # Wc with `dd` changed from 1 to 7/10
+  heredity copying
+  locus A: D d
+  per-organism 2
+  survive DD 1/100
+  survive Dd 1
+  survive dd 7/10
+  start D 1/10
+  run 40
+end
+
+world Wc_pass_11_20  # Wc with `pass` changed from absent to 11/20
+  heredity copying
+  locus A: D d
+  per-organism 2
+  survive DD 1/100
+  survive Dd 1
+  survive dd 1
+  pass Dd D 11/20
+  start D 1/10
+  run 40
+end
+
+world Wc_pass_9_10  # Wc with `pass` changed from absent to 9/10
+  heredity copying
+  locus A: D d
+  per-organism 2
+  survive DD 1/100
+  survive Dd 1
+  survive dd 1
+  pass Dd D 9/10
+  start D 1/10
+  run 40
+end
+
+world Wc_start_1_20  # Wc with `start` changed from 1/10 to 1/20
+  heredity copying
+  locus A: D d
+  per-organism 2
+  survive DD 1/100
+  survive Dd 1
+  survive dd 1
+  start D 1/20
+  run 40
+end
+
+world Wc_start_1_2  # Wc with `start` changed from 1/10 to 1/2
+  heredity copying
+  locus A: D d
+  per-organism 2
+  survive DD 1/100
+  survive Dd 1
+  survive dd 1
+  start D 1/2
+  run 40
+end
+
+world W6_DD_7_10  # W6 with `DD` changed from 1/2 to 7/10
+  heredity copying
+  locus A: D d e
+  per-organism 2
+  survive DD 7/10
+  survive Dd 1
+  survive De 1
+  survive dd 1
+  survive de 11/10
+  survive ee 6/5
+  pass Dd D 9/10
+  start D 1/10
+  start d 8/10
+  run 40
+end
+
+world W6_DD_1  # W6 with `DD` changed from 1/2 to 1
+  heredity copying
+  locus A: D d e
+  per-organism 2
+  survive DD 1
+  survive Dd 1
+  survive De 1
+  survive dd 1
+  survive de 11/10
+  survive ee 6/5
+  pass Dd D 9/10
+  start D 1/10
+  start d 8/10
+  run 40
+end
+
+world W6_Dd_1_2  # W6 with `Dd` changed from 1 to 1/2
+  heredity copying
+  locus A: D d e
+  per-organism 2
+  survive DD 1/2
+  survive Dd 1/2
+  survive De 1
+  survive dd 1
+  survive de 11/10
+  survive ee 6/5
+  pass Dd D 9/10
+  start D 1/10
+  start d 8/10
+  run 40
+end
+
+world W6_Dd_7_10  # W6 with `Dd` changed from 1 to 7/10
+  heredity copying
+  locus A: D d e
+  per-organism 2
+  survive DD 1/2
+  survive Dd 7/10
+  survive De 1
+  survive dd 1
+  survive de 11/10
+  survive ee 6/5
+  pass Dd D 9/10
+  start D 1/10
+  start d 8/10
+  run 40
+end
+
+world W6_dd_1_2  # W6 with `dd` changed from 1 to 1/2
+  heredity copying
+  locus A: D d e
+  per-organism 2
+  survive DD 1/2
+  survive Dd 1
+  survive De 1
+  survive dd 1/2
+  survive de 11/10
+  survive ee 6/5
+  pass Dd D 9/10
+  start D 1/10
+  start d 8/10
+  run 40
+end
+
+world W6_dd_7_10  # W6 with `dd` changed from 1 to 7/10
+  heredity copying
+  locus A: D d e
+  per-organism 2
+  survive DD 1/2
+  survive Dd 1
+  survive De 1
+  survive dd 7/10
+  survive de 11/10
+  survive ee 6/5
+  pass Dd D 9/10
+  start D 1/10
+  start d 8/10
+  run 40
+end
+
+world W6_pass_absent  # W6 with `pass` changed from 9/10 to absent
+  heredity copying
+  locus A: D d e
+  per-organism 2
+  survive DD 1/2
+  survive Dd 1
+  survive De 1
+  survive dd 1
+  survive de 11/10
+  survive ee 6/5
+  start D 1/10
+  start d 8/10
+  run 40
+end
+
+world W6_pass_11_20  # W6 with `pass` changed from 9/10 to 11/20
+  heredity copying
+  locus A: D d e
+  per-organism 2
+  survive DD 1/2
+  survive Dd 1
+  survive De 1
+  survive dd 1
+  survive de 11/10
+  survive ee 6/5
+  pass Dd D 11/20
+  start D 1/10
+  start d 8/10
+  run 40
+end
+
+world W6_start_1_20  # W6 with `start` changed from 1/10 to 1/20
+  heredity copying
+  locus A: D d e
+  per-organism 2
+  survive DD 1/2
+  survive Dd 1
+  survive De 1
+  survive dd 1
+  survive de 11/10
+  survive ee 6/5
+  pass Dd D 9/10
+  start D 1/20
+  start d 8/10
+  run 40
+end
+
+world W6_start_1_2  # W6 with `start` changed from 1/10 to 1/2 (refused: the start shares sum above 1)
+  heredity copying
+  locus A: D d e
+  per-organism 2
+  survive DD 1/2
+  survive Dd 1
+  survive De 1
+  survive dd 1
+  survive de 11/10
+  survive ee 6/5
+  pass Dd D 9/10
+  start D 1/2
+  start d 8/10
+  run 40
+end
+
+problem P6b
+  text: does any world of a set filed first give two accounts that tie on every stated world different verdicts
+  family S_GO: g001 g002 g003 g004 g005 g006 g007 g008 g009 g010 g011 g012 g013 g014 g015 g016 g017 g018 g019 g020 g021 g022 g023 g024 g025 g026 g027 g028 g029 g030 g031 g032 g033 g034 g035 g036 g037 g038 g039 g040 g041 g042 g043 g044 g045 g046 g047 g048 g049 g050 g051 g052 g053 g054 g055 g056 g057 g058 g059 g060 g061 g062 g063 g064 g065 g066 g067 g068 g069 g070 g071 g072 g073 g074 g075 g076 g077 g078 g079 g080 g081 g082 g083 g084 g085 g086 g087 g088 g089 g090 g091 g092 g093 g094 g095 g096 g097 g098 g099 g100 g101 g102 g103 g104 g105 g106 g107 g108 g109 g110 g111 g112 g113 g114 g115 g116 g117 g118 g119 g120 g121 g122 g123 g124 g125 g126 g127 g128 g129 g130 g131 g132 g133 g134 g135 g136 g137 g138 g139 g140 g141 g142 g143 g144 g145 g146 g147 g148 g149 g150 g151 g152 g153 g154 g155 g156 g157 g158 g159 g160 g161 g162 g163 g164 g165 g166 g167 g168 g169 g170 g171 g172 g173 g174 g175 g176 g177 g178 g179 g180 g181 g182 g183 g184 g185 g186 g187 g188 g189 g190 g191 g192 g193 g194 g195 g196 g197 g198 g199 g200 g201 g202 g203 g204 g205 g206 g207 g208 g209 g210 g211 g212 g213 g214 g215 g216 g217 g218 g219 g220 g221 g222 g223 g224 g225 g226 g227 g228 g229 g230 g231 g232 g233 g234 g235 g236 g237 g238 g239 g240 g241 g242 g243 W5_DD_1_2 W5_DD_1 W5_Dd_1_2 W5_Dd_7_10 W5_pass_11_20 W5_pass_9_10 W5_start_1_20 W5_start_1_2
+  family S_ck: g001 g002 g003 g004 g005 g006 g007 g008 g009 g010 g011 g012 g013 g014 g015 g016 g017 g018 g019 g020 g021 g022 g023 g024 g025 g026 g027 g028 g029 g030 g031 g032 g033 g034 g035 g036 g037 g038 g039 g040 g041 g042 g043 g044 g045 g046 g047 g048 g049 g050 g051 g052 g053 g054 g055 g056 g057 g058 g059 g060 g061 g062 g063 g064 g065 g066 g067 g068 g069 g070 g071 g072 g073 g074 g075 g076 g077 g078 g079 g080 g081 g082 g083 g084 g085 g086 g087 g088 g089 g090 g091 g092 g093 g094 g095 g096 g097 g098 g099 g100 g101 g102 g103 g104 g105 g106 g107 g108 g109 g110 g111 g112 g113 g114 g115 g116 g117 g118 g119 g120 g121 g122 g123 g124 g125 g126 g127 g128 g129 g130 g131 g132 g133 g134 g135 g136 g137 g138 g139 g140 g141 g142 g143 g144 g145 g146 g147 g148 g149 g150 g151 g152 g153 g154 g155 g156 g157 g158 g159 g160 g161 g162 g163 g164 g165 g166 g167 g168 g169 g170 g171 g172 g173 g174 g175 g176 g177 g178 g179 g180 g181 g182 g183 g184 g185 g186 g187 g188 g189 g190 g191 g192 g193 g194 g195 g196 g197 g198 g199 g200 g201 g202 g203 g204 g205 g206 g207 g208 g209 g210 g211 g212 g213 g214 g215 g216 g217 g218 g219 g220 g221 g222 g223 g224 g225 g226 g227 g228 g229 g230 g231 g232 g233 g234 g235 g237 g238 g239 g240 g241 g242 g243 W5_DD_1_2 W5_DD_1 W5_Dd_1_2 W5_Dd_7_10 W5_pass_11_20 W5_pass_9_10 W5_start_1_20 W5_start_1_2 Wc_Dd_1_2 Wc_Dd_7_10 Wc_dd_1_2 Wc_dd_7_10 Wc_pass_11_20 Wc_pass_9_10 Wc_start_1_20 Wc_start_1_2
+  family S_OOb: g001 g002 g003 g004 g005 g006 g007 g008 g009 g010 g011 g012 g013 g014 g015 g016 g017 g018 g019 g020 g021 g022 g023 g024 g025 g026 g027 g028 g029 g030 g031 g032 g033 g034 g035 g036 g037 g038 g039 g040 g041 g042 g043 g044 g045 g046 g047 g048 g049 g050 g051 g052 g053 g054 g055 g056 g057 g058 g059 g060 g061 g062 g063 g064 g065 g066 g067 g068 g069 g070 g071 g072 g073 g074 g075 g076 g077 g078 g079 g080 g081 g082 g083 g084 g085 g086 g087 g088 g089 g090 g091 g092 g093 g094 g095 g096 g097 g098 g099 g100 g101 g102 g103 g104 g105 g106 g107 g108 g109 g110 g111 g112 g113 g114 g115 g116 g117 g118 g119 g120 g121 g122 g123 g124 g125 g126 g127 g128 g129 g130 g131 g132 g133 g134 g135 g136 g137 g138 g139 g140 g141 g142 g143 g144 g145 g146 g147 g148 g149 g150 g151 g152 g153 g154 g155 g156 g157 g158 g159 g160 g161 g162 g163 g164 g165 g166 g167 g168 g169 g170 g171 g172 g173 g174 g175 g176 g177 g178 g179 g180 g181 g182 g183 g184 g185 g186 g187 g188 g189 g190 g191 g192 g193 g194 g195 g196 g197 g198 g199 g200 g201 g202 g203 g204 g205 g206 g207 g208 g209 g210 g211 g212 g213 g214 g215 g216 g217 g218 g219 g220 g221 g222 g223 g224 g225 g226 g227 g228 g229 g230 g231 g232 g233 g234 g235 g236 g237 g238 g239 g240 g241 g242 g243 W5_DD_1_2 W5_DD_1 W5_Dd_1_2 W5_Dd_7_10 W5_pass_11_20 W5_pass_9_10 W5_start_1_20 W5_start_1_2 W6_DD_7_10 W6_DD_1 W6_Dd_1_2 W6_Dd_7_10 W6_dd_1_2 W6_dd_7_10 W6_pass_absent W6_pass_11_20 W6_start_1_20
+  family S_gl1: g001 g002 g003 g004 g005 g006 g007 g008 g009 g010 g011 g012 g013 g014 g015 g016 g017 g018 g019 g020 g021 g022 g023 g024 g025 g026 g027 g028 g029 g030 g031 g032 g033 g034 g035 g036 g037 g038 g039 g040 g041 g042 g043 g044 g045 g046 g047 g048 g049 g050 g051 g052 g053 g054 g055 g056 g057 g058 g059 g060 g061 g062 g063 g064 g065 g066 g067 g068 g069 g070 g071 g072 g073 g074 g075 g076 g077 g078 g079 g080 g081 g082 g083 g084 g085 g086 g087 g088 g089 g090 g091 g092 g093 g094 g095 g096 g097 g098 g099 g100 g101 g102 g103 g104 g105 g106 g107 g108 g109 g110 g111 g112 g113 g114 g115 g116 g117 g118 g119 g120 g121 g122 g123 g124 g125 g126 g127 g128 g129 g130 g131 g132 g133 g134 g135 g136 g137 g138 g139 g140 g141 g142 g143 g144 g145 g146 g147 g148 g149 g150 g151 g152 g153 g154 g155 g156 g157 g158 g159 g160 g161 g162 g163 g164 g165 g166 g167 g168 g169 g170 g171 g172 g173 g174 g175 g176 g177 g178 g179 g180 g181 g182 g183 g184 g185 g186 g187 g188 g189 g190 g191 g192 g193 g194 g195 g196 g197 g198 g199 g200 g201 g202 g203 g204 g205 g206 g207 g208 g209 g210 g211 g212 g213 g214 g215 g216 g217 g218 g219 g220 g221 g222 g223 g224 g225 g226 g227 g228 g229 g230 g231 g232 g233 g234 g235 g236 g237 g238 g239 g240 g241 g242 g243
+  rivals: G O Ob Gu O_anch Gl Gh
+end

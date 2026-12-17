@@ -1,0 +1,7042 @@
+{
+ "_filed": "M6b stage 2, before any M6b code ran. Sources per key in _sources; [scratch] values were read from the second reader's full recomputation (its checker and runner outputs), which agree with stage 1's scratch runs; the stage 1 value of the clause in the second configuration was wrong (A7) and is not used.",
+ "_sources": {
+  "set": "[hand] section 2",
+  "ties": "[on file] expected_m1/m4/m5 and [scratch] for the one-edit controls",
+  "searches": "[scratch]",
+  "checker": "[scratch]",
+  "controls": "[scratch], against [on file] M1 (b)",
+  "kinds": "[hand] decision 16",
+  "record": "[hand] section 9.5, [scratch] for found counts",
+  "f1_runner": "[on file] M5 spec 8.2 and M4's one_locus; [scratch] for each verdict list"
+ },
+ "set": {
+  "blocks": 269,
+  "parsed": 268,
+  "refused": {
+   "W6_start_1_2": "value_out_of_range"
+  },
+  "sizes": {
+   "S_GO": 251,
+   "S_ck": 258,
+   "S_OOb": 260,
+   "S_gl1": 243
+  },
+  "orders": {
+   "S_GO": [
+    "g001",
+    "g002",
+    "g003",
+    "g004",
+    "g005",
+    "g006",
+    "g007",
+    "g008",
+    "g009",
+    "g010",
+    "g011",
+    "g012",
+    "g013",
+    "g014",
+    "g015",
+    "g016",
+    "g017",
+    "g018",
+    "g019",
+    "g020",
+    "g021",
+    "g022",
+    "g023",
+    "g024",
+    "g025",
+    "g026",
+    "g027",
+    "g028",
+    "g029",
+    "g030",
+    "g031",
+    "g032",
+    "g033",
+    "g034",
+    "g035",
+    "g036",
+    "g037",
+    "g038",
+    "g039",
+    "g040",
+    "g041",
+    "g042",
+    "g043",
+    "g044",
+    "g045",
+    "g046",
+    "g047",
+    "g048",
+    "g049",
+    "g050",
+    "g051",
+    "g052",
+    "g053",
+    "g054",
+    "g055",
+    "g056",
+    "g057",
+    "g058",
+    "g059",
+    "g060",
+    "g061",
+    "g062",
+    "g063",
+    "g064",
+    "g065",
+    "g066",
+    "g067",
+    "g068",
+    "g069",
+    "g070",
+    "g071",
+    "g072",
+    "g073",
+    "g074",
+    "g075",
+    "g076",
+    "g077",
+    "g078",
+    "g079",
+    "g080",
+    "g081",
+    "g082",
+    "g083",
+    "g084",
+    "g085",
+    "g086",
+    "g087",
+    "g088",
+    "g089",
+    "g090",
+    "g091",
+    "g092",
+    "g093",
+    "g094",
+    "g095",
+    "g096",
+    "g097",
+    "g098",
+    "g099",
+    "g100",
+    "g101",
+    "g102",
+    "g103",
+    "g104",
+    "g105",
+    "g106",
+    "g107",
+    "g108",
+    "g109",
+    "g110",
+    "g111",
+    "g112",
+    "g113",
+    "g114",
+    "g115",
+    "g116",
+    "g117",
+    "g118",
+    "g119",
+    "g120",
+    "g121",
+    "g122",
+    "g123",
+    "g124",
+    "g125",
+    "g126",
+    "g127",
+    "g128",
+    "g129",
+    "g130",
+    "g131",
+    "g132",
+    "g133",
+    "g134",
+    "g135",
+    "g136",
+    "g137",
+    "g138",
+    "g139",
+    "g140",
+    "g141",
+    "g142",
+    "g143",
+    "g144",
+    "g145",
+    "g146",
+    "g147",
+    "g148",
+    "g149",
+    "g150",
+    "g151",
+    "g152",
+    "g153",
+    "g154",
+    "g155",
+    "g156",
+    "g157",
+    "g158",
+    "g159",
+    "g160",
+    "g161",
+    "g162",
+    "g163",
+    "g164",
+    "g165",
+    "g166",
+    "g167",
+    "g168",
+    "g169",
+    "g170",
+    "g171",
+    "g172",
+    "g173",
+    "g174",
+    "g175",
+    "g176",
+    "g177",
+    "g178",
+    "g179",
+    "g180",
+    "g181",
+    "g182",
+    "g183",
+    "g184",
+    "g185",
+    "g186",
+    "g187",
+    "g188",
+    "g189",
+    "g190",
+    "g191",
+    "g192",
+    "g193",
+    "g194",
+    "g195",
+    "g196",
+    "g197",
+    "g198",
+    "g199",
+    "g200",
+    "g201",
+    "g202",
+    "g203",
+    "g204",
+    "g205",
+    "g206",
+    "g207",
+    "g208",
+    "g209",
+    "g210",
+    "g211",
+    "g212",
+    "g213",
+    "g214",
+    "g215",
+    "g216",
+    "g217",
+    "g218",
+    "g219",
+    "g220",
+    "g221",
+    "g222",
+    "g223",
+    "g224",
+    "g225",
+    "g226",
+    "g227",
+    "g228",
+    "g229",
+    "g230",
+    "g231",
+    "g232",
+    "g233",
+    "g234",
+    "g235",
+    "g236",
+    "g237",
+    "g238",
+    "g239",
+    "g240",
+    "g241",
+    "g242",
+    "g243",
+    "W5_DD_1_2",
+    "W5_DD_1",
+    "W5_Dd_1_2",
+    "W5_Dd_7_10",
+    "W5_pass_11_20",
+    "W5_pass_9_10",
+    "W5_start_1_20",
+    "W5_start_1_2"
+   ],
+   "S_ck": [
+    "g001",
+    "g002",
+    "g003",
+    "g004",
+    "g005",
+    "g006",
+    "g007",
+    "g008",
+    "g009",
+    "g010",
+    "g011",
+    "g012",
+    "g013",
+    "g014",
+    "g015",
+    "g016",
+    "g017",
+    "g018",
+    "g019",
+    "g020",
+    "g021",
+    "g022",
+    "g023",
+    "g024",
+    "g025",
+    "g026",
+    "g027",
+    "g028",
+    "g029",
+    "g030",
+    "g031",
+    "g032",
+    "g033",
+    "g034",
+    "g035",
+    "g036",
+    "g037",
+    "g038",
+    "g039",
+    "g040",
+    "g041",
+    "g042",
+    "g043",
+    "g044",
+    "g045",
+    "g046",
+    "g047",
+    "g048",
+    "g049",
+    "g050",
+    "g051",
+    "g052",
+    "g053",
+    "g054",
+    "g055",
+    "g056",
+    "g057",
+    "g058",
+    "g059",
+    "g060",
+    "g061",
+    "g062",
+    "g063",
+    "g064",
+    "g065",
+    "g066",
+    "g067",
+    "g068",
+    "g069",
+    "g070",
+    "g071",
+    "g072",
+    "g073",
+    "g074",
+    "g075",
+    "g076",
+    "g077",
+    "g078",
+    "g079",
+    "g080",
+    "g081",
+    "g082",
+    "g083",
+    "g084",
+    "g085",
+    "g086",
+    "g087",
+    "g088",
+    "g089",
+    "g090",
+    "g091",
+    "g092",
+    "g093",
+    "g094",
+    "g095",
+    "g096",
+    "g097",
+    "g098",
+    "g099",
+    "g100",
+    "g101",
+    "g102",
+    "g103",
+    "g104",
+    "g105",
+    "g106",
+    "g107",
+    "g108",
+    "g109",
+    "g110",
+    "g111",
+    "g112",
+    "g113",
+    "g114",
+    "g115",
+    "g116",
+    "g117",
+    "g118",
+    "g119",
+    "g120",
+    "g121",
+    "g122",
+    "g123",
+    "g124",
+    "g125",
+    "g126",
+    "g127",
+    "g128",
+    "g129",
+    "g130",
+    "g131",
+    "g132",
+    "g133",
+    "g134",
+    "g135",
+    "g136",
+    "g137",
+    "g138",
+    "g139",
+    "g140",
+    "g141",
+    "g142",
+    "g143",
+    "g144",
+    "g145",
+    "g146",
+    "g147",
+    "g148",
+    "g149",
+    "g150",
+    "g151",
+    "g152",
+    "g153",
+    "g154",
+    "g155",
+    "g156",
+    "g157",
+    "g158",
+    "g159",
+    "g160",
+    "g161",
+    "g162",
+    "g163",
+    "g164",
+    "g165",
+    "g166",
+    "g167",
+    "g168",
+    "g169",
+    "g170",
+    "g171",
+    "g172",
+    "g173",
+    "g174",
+    "g175",
+    "g176",
+    "g177",
+    "g178",
+    "g179",
+    "g180",
+    "g181",
+    "g182",
+    "g183",
+    "g184",
+    "g185",
+    "g186",
+    "g187",
+    "g188",
+    "g189",
+    "g190",
+    "g191",
+    "g192",
+    "g193",
+    "g194",
+    "g195",
+    "g196",
+    "g197",
+    "g198",
+    "g199",
+    "g200",
+    "g201",
+    "g202",
+    "g203",
+    "g204",
+    "g205",
+    "g206",
+    "g207",
+    "g208",
+    "g209",
+    "g210",
+    "g211",
+    "g212",
+    "g213",
+    "g214",
+    "g215",
+    "g216",
+    "g217",
+    "g218",
+    "g219",
+    "g220",
+    "g221",
+    "g222",
+    "g223",
+    "g224",
+    "g225",
+    "g226",
+    "g227",
+    "g228",
+    "g229",
+    "g230",
+    "g231",
+    "g232",
+    "g233",
+    "g234",
+    "g235",
+    "g237",
+    "g238",
+    "g239",
+    "g240",
+    "g241",
+    "g242",
+    "g243",
+    "W5_DD_1_2",
+    "W5_DD_1",
+    "W5_Dd_1_2",
+    "W5_Dd_7_10",
+    "W5_pass_11_20",
+    "W5_pass_9_10",
+    "W5_start_1_20",
+    "W5_start_1_2",
+    "Wc_Dd_1_2",
+    "Wc_Dd_7_10",
+    "Wc_dd_1_2",
+    "Wc_dd_7_10",
+    "Wc_pass_11_20",
+    "Wc_pass_9_10",
+    "Wc_start_1_20",
+    "Wc_start_1_2"
+   ],
+   "S_OOb": [
+    "g001",
+    "g002",
+    "g003",
+    "g004",
+    "g005",
+    "g006",
+    "g007",
+    "g008",
+    "g009",
+    "g010",
+    "g011",
+    "g012",
+    "g013",
+    "g014",
+    "g015",
+    "g016",
+    "g017",
+    "g018",
+    "g019",
+    "g020",
+    "g021",
+    "g022",
+    "g023",
+    "g024",
+    "g025",
+    "g026",
+    "g027",
+    "g028",
+    "g029",
+    "g030",
+    "g031",
+    "g032",
+    "g033",
+    "g034",
+    "g035",
+    "g036",
+    "g037",
+    "g038",
+    "g039",
+    "g040",
+    "g041",
+    "g042",
+    "g043",
+    "g044",
+    "g045",
+    "g046",
+    "g047",
+    "g048",
+    "g049",
+    "g050",
+    "g051",
+    "g052",
+    "g053",
+    "g054",
+    "g055",
+    "g056",
+    "g057",
+    "g058",
+    "g059",
+    "g060",
+    "g061",
+    "g062",
+    "g063",
+    "g064",
+    "g065",
+    "g066",
+    "g067",
+    "g068",
+    "g069",
+    "g070",
+    "g071",
+    "g072",
+    "g073",
+    "g074",
+    "g075",
+    "g076",
+    "g077",
+    "g078",
+    "g079",
+    "g080",
+    "g081",
+    "g082",
+    "g083",
+    "g084",
+    "g085",
+    "g086",
+    "g087",
+    "g088",
+    "g089",
+    "g090",
+    "g091",
+    "g092",
+    "g093",
+    "g094",
+    "g095",
+    "g096",
+    "g097",
+    "g098",
+    "g099",
+    "g100",
+    "g101",
+    "g102",
+    "g103",
+    "g104",
+    "g105",
+    "g106",
+    "g107",
+    "g108",
+    "g109",
+    "g110",
+    "g111",
+    "g112",
+    "g113",
+    "g114",
+    "g115",
+    "g116",
+    "g117",
+    "g118",
+    "g119",
+    "g120",
+    "g121",
+    "g122",
+    "g123",
+    "g124",
+    "g125",
+    "g126",
+    "g127",
+    "g128",
+    "g129",
+    "g130",
+    "g131",
+    "g132",
+    "g133",
+    "g134",
+    "g135",
+    "g136",
+    "g137",
+    "g138",
+    "g139",
+    "g140",
+    "g141",
+    "g142",
+    "g143",
+    "g144",
+    "g145",
+    "g146",
+    "g147",
+    "g148",
+    "g149",
+    "g150",
+    "g151",
+    "g152",
+    "g153",
+    "g154",
+    "g155",
+    "g156",
+    "g157",
+    "g158",
+    "g159",
+    "g160",
+    "g161",
+    "g162",
+    "g163",
+    "g164",
+    "g165",
+    "g166",
+    "g167",
+    "g168",
+    "g169",
+    "g170",
+    "g171",
+    "g172",
+    "g173",
+    "g174",
+    "g175",
+    "g176",
+    "g177",
+    "g178",
+    "g179",
+    "g180",
+    "g181",
+    "g182",
+    "g183",
+    "g184",
+    "g185",
+    "g186",
+    "g187",
+    "g188",
+    "g189",
+    "g190",
+    "g191",
+    "g192",
+    "g193",
+    "g194",
+    "g195",
+    "g196",
+    "g197",
+    "g198",
+    "g199",
+    "g200",
+    "g201",
+    "g202",
+    "g203",
+    "g204",
+    "g205",
+    "g206",
+    "g207",
+    "g208",
+    "g209",
+    "g210",
+    "g211",
+    "g212",
+    "g213",
+    "g214",
+    "g215",
+    "g216",
+    "g217",
+    "g218",
+    "g219",
+    "g220",
+    "g221",
+    "g222",
+    "g223",
+    "g224",
+    "g225",
+    "g226",
+    "g227",
+    "g228",
+    "g229",
+    "g230",
+    "g231",
+    "g232",
+    "g233",
+    "g234",
+    "g235",
+    "g236",
+    "g237",
+    "g238",
+    "g239",
+    "g240",
+    "g241",
+    "g242",
+    "g243",
+    "W5_DD_1_2",
+    "W5_DD_1",
+    "W5_Dd_1_2",
+    "W5_Dd_7_10",
+    "W5_pass_11_20",
+    "W5_pass_9_10",
+    "W5_start_1_20",
+    "W5_start_1_2",
+    "W6_DD_7_10",
+    "W6_DD_1",
+    "W6_Dd_1_2",
+    "W6_Dd_7_10",
+    "W6_dd_1_2",
+    "W6_dd_7_10",
+    "W6_pass_absent",
+    "W6_pass_11_20",
+    "W6_start_1_20"
+   ],
+   "S_gl1": [
+    "g001",
+    "g002",
+    "g003",
+    "g004",
+    "g005",
+    "g006",
+    "g007",
+    "g008",
+    "g009",
+    "g010",
+    "g011",
+    "g012",
+    "g013",
+    "g014",
+    "g015",
+    "g016",
+    "g017",
+    "g018",
+    "g019",
+    "g020",
+    "g021",
+    "g022",
+    "g023",
+    "g024",
+    "g025",
+    "g026",
+    "g027",
+    "g028",
+    "g029",
+    "g030",
+    "g031",
+    "g032",
+    "g033",
+    "g034",
+    "g035",
+    "g036",
+    "g037",
+    "g038",
+    "g039",
+    "g040",
+    "g041",
+    "g042",
+    "g043",
+    "g044",
+    "g045",
+    "g046",
+    "g047",
+    "g048",
+    "g049",
+    "g050",
+    "g051",
+    "g052",
+    "g053",
+    "g054",
+    "g055",
+    "g056",
+    "g057",
+    "g058",
+    "g059",
+    "g060",
+    "g061",
+    "g062",
+    "g063",
+    "g064",
+    "g065",
+    "g066",
+    "g067",
+    "g068",
+    "g069",
+    "g070",
+    "g071",
+    "g072",
+    "g073",
+    "g074",
+    "g075",
+    "g076",
+    "g077",
+    "g078",
+    "g079",
+    "g080",
+    "g081",
+    "g082",
+    "g083",
+    "g084",
+    "g085",
+    "g086",
+    "g087",
+    "g088",
+    "g089",
+    "g090",
+    "g091",
+    "g092",
+    "g093",
+    "g094",
+    "g095",
+    "g096",
+    "g097",
+    "g098",
+    "g099",
+    "g100",
+    "g101",
+    "g102",
+    "g103",
+    "g104",
+    "g105",
+    "g106",
+    "g107",
+    "g108",
+    "g109",
+    "g110",
+    "g111",
+    "g112",
+    "g113",
+    "g114",
+    "g115",
+    "g116",
+    "g117",
+    "g118",
+    "g119",
+    "g120",
+    "g121",
+    "g122",
+    "g123",
+    "g124",
+    "g125",
+    "g126",
+    "g127",
+    "g128",
+    "g129",
+    "g130",
+    "g131",
+    "g132",
+    "g133",
+    "g134",
+    "g135",
+    "g136",
+    "g137",
+    "g138",
+    "g139",
+    "g140",
+    "g141",
+    "g142",
+    "g143",
+    "g144",
+    "g145",
+    "g146",
+    "g147",
+    "g148",
+    "g149",
+    "g150",
+    "g151",
+    "g152",
+    "g153",
+    "g154",
+    "g155",
+    "g156",
+    "g157",
+    "g158",
+    "g159",
+    "g160",
+    "g161",
+    "g162",
+    "g163",
+    "g164",
+    "g165",
+    "g166",
+    "g167",
+    "g168",
+    "g169",
+    "g170",
+    "g171",
+    "g172",
+    "g173",
+    "g174",
+    "g175",
+    "g176",
+    "g177",
+    "g178",
+    "g179",
+    "g180",
+    "g181",
+    "g182",
+    "g183",
+    "g184",
+    "g185",
+    "g186",
+    "g187",
+    "g188",
+    "g189",
+    "g190",
+    "g191",
+    "g192",
+    "g193",
+    "g194",
+    "g195",
+    "g196",
+    "g197",
+    "g198",
+    "g199",
+    "g200",
+    "g201",
+    "g202",
+    "g203",
+    "g204",
+    "g205",
+    "g206",
+    "g207",
+    "g208",
+    "g209",
+    "g210",
+    "g211",
+    "g212",
+    "g213",
+    "g214",
+    "g215",
+    "g216",
+    "g217",
+    "g218",
+    "g219",
+    "g220",
+    "g221",
+    "g222",
+    "g223",
+    "g224",
+    "g225",
+    "g226",
+    "g227",
+    "g228",
+    "g229",
+    "g230",
+    "g231",
+    "g232",
+    "g233",
+    "g234",
+    "g235",
+    "g236",
+    "g237",
+    "g238",
+    "g239",
+    "g240",
+    "g241",
+    "g242",
+    "g243"
+   ]
+  },
+  "grid_copies": {
+   "W0": "g236",
+   "W1": "g074",
+   "W2": "g242",
+   "W3": "g080",
+   "W4": "g076"
+  }
+ },
+ "stated_worlds": {
+  "T_GO": {
+   "pair": [
+    "G",
+    "O"
+   ],
+   "side": "runner",
+   "list": "F1",
+   "worlds": [
+    "W0",
+    "W1",
+    "W5",
+    "B1"
+   ],
+   "left_out": [
+    "W2",
+    "W3",
+    "W4",
+    "W6"
+   ]
+  },
+  "T_ck": {
+   "pair": [
+    "Gu",
+    "O_anch"
+   ],
+   "side": "checker",
+   "list": "M1 (b) jobs",
+   "worlds": [
+    "W1",
+    "W5",
+    "Wc"
+   ],
+   "left_out": [
+    "W2",
+    "W3",
+    "W4",
+    "Wt"
+   ]
+  },
+  "T_OOb": {
+   "pair": [
+    "O",
+    "Ob"
+   ],
+   "side": "runner",
+   "list": "F1",
+   "worlds": [
+    "W0",
+    "W1",
+    "W2",
+    "W3",
+    "W4",
+    "W5",
+    "W6",
+    "B1"
+   ],
+   "left_out": []
+  },
+  "T_gl1": {
+   "pair": [
+    "Gl",
+    "Gh"
+   ],
+   "side": "runner",
+   "list": "F1",
+   "worlds": [
+    "W0",
+    "W1",
+    "W2",
+    "W3",
+    "W4",
+    "W5",
+    "W6",
+    "B1"
+   ],
+   "left_out": []
+  },
+  "T_gl2": {
+   "pair": [
+    "Gl",
+    "Gh"
+   ],
+   "side": "runner",
+   "list": "X9",
+   "worlds": [
+    "E0",
+    "L0",
+    "L001",
+    "L01",
+    "L05",
+    "H0",
+    "H001",
+    "H01",
+    "H05",
+    "N"
+   ],
+   "left_out": []
+  }
+ },
+ "ties": {
+  "T_GO": {
+   "follows": {
+    "tie": "tied",
+    "tie_worlds": [
+     "W0",
+     "W1",
+     "W5"
+    ],
+    "separating": [],
+    "not_compared": [
+     "B1"
+    ],
+    "left_out_separating": [
+     "W2",
+     "W3",
+     "W4",
+     "W6"
+    ]
+   },
+   "every claim (ii)": {
+    "tie": "tied",
+    "tie_worlds": [
+     "W0",
+     "W1",
+     "W5",
+     "B1"
+    ],
+    "separating": [],
+    "not_compared": [],
+    "left_out_separating": [
+     "W2",
+     "W3",
+     "W4",
+     "W6"
+    ]
+   },
+   "every claim (i)": {
+    "tie": "not compared",
+    "tie_worlds": [],
+    "separating": [],
+    "not_compared": [
+     "W0",
+     "W1",
+     "W5",
+     "B1"
+    ],
+    "left_out_separating": []
+   }
+  },
+  "T_ck": {
+   "strengthened_v1/pos": {
+    "tie": "tied",
+    "tie_worlds": [
+     "W1",
+     "W5",
+     "Wc"
+    ],
+    "separating": [],
+    "not_compared": [],
+    "left_out_separating": [
+     "W2",
+     "W3",
+     "W4",
+     "Wt"
+    ]
+   },
+   "strengthened_v2_assigned/pos": {
+    "tie": "tied",
+    "tie_worlds": [
+     "W1",
+     "W5",
+     "Wc"
+    ],
+    "separating": [],
+    "not_compared": [],
+    "left_out_separating": [
+     "W2",
+     "W3",
+     "W4",
+     "Wt"
+    ]
+   }
+  },
+  "T_OOb": {
+   "one claim": {
+    "tie": "tied",
+    "tie_worlds": [
+     "W0",
+     "W1",
+     "W2",
+     "W3",
+     "W4",
+     "W5",
+     "W6"
+    ],
+    "separating": [],
+    "not_compared": [
+     "B1"
+    ],
+    "left_out_separating": []
+   }
+  },
+  "T_gl1": {
+   "one claim": {
+    "tie": "not compared",
+    "tie_worlds": [],
+    "separating": [],
+    "not_compared": [
+     "W0",
+     "W1",
+     "W2",
+     "W3",
+     "W4",
+     "W5",
+     "W6",
+     "B1"
+    ],
+    "left_out_separating": []
+   }
+  },
+  "T_gl2": {
+   "one claim": {
+    "tie": "separated",
+    "tie_worlds": [],
+    "separating": [
+     "L0",
+     "H0",
+     "N"
+    ],
+    "not_compared": [],
+    "left_out_separating": []
+   }
+  }
+ },
+ "refused_search": {
+  "pair": [
+   "Gu",
+   "O_anch"
+  ],
+  "list": "M1 (b)'s full list",
+  "tie": "separated",
+  "separating": [
+   "W2",
+   "W3",
+   "W4",
+   "Wt"
+  ]
+ },
+ "searches": {
+  "R1": {
+   "pair": [
+    "G",
+    "O"
+   ],
+   "set": "S_GO",
+   "found": [
+    "g004",
+    "g005",
+    "g006",
+    "g007",
+    "g008",
+    "g009",
+    "g016",
+    "g017",
+    "g018",
+    "g027",
+    "g031",
+    "g032",
+    "g033",
+    "g034",
+    "g035",
+    "g036",
+    "g040",
+    "g041",
+    "g043",
+    "g044",
+    "g045",
+    "g052",
+    "g053",
+    "g054",
+    "g058",
+    "g059",
+    "g060",
+    "g061",
+    "g062",
+    "g063",
+    "g067",
+    "g068",
+    "g069",
+    "g070",
+    "g071",
+    "g072",
+    "g076",
+    "g077",
+    "g079",
+    "g080",
+    "g081",
+    "g096",
+    "g097",
+    "g098",
+    "g099",
+    "g108",
+    "g121",
+    "g122",
+    "g123",
+    "g124",
+    "g125",
+    "g126",
+    "g133",
+    "g134",
+    "g135",
+    "g139",
+    "g140",
+    "g141",
+    "g142",
+    "g143",
+    "g144",
+    "g148",
+    "g149",
+    "g150",
+    "g151",
+    "g152",
+    "g153",
+    "g157",
+    "g158",
+    "g160",
+    "g161",
+    "g162",
+    "g178",
+    "g179",
+    "g186",
+    "g188",
+    "g189",
+    "g213",
+    "g214",
+    "g215",
+    "g216",
+    "g238",
+    "g239",
+    "g240",
+    "g241",
+    "g242",
+    "g243",
+    "W5_pass_11_20",
+    "W5_pass_9_10"
+   ],
+   "first": "g004",
+   "classes": {
+    "differ": 89,
+    "same": {
+     "holds": 162
+    },
+    "no_verdict": 0
+   },
+   "outcome": "separated_by_adding_kind",
+   "background": [
+    "heredity",
+    "locus#1",
+    "per-organism",
+    "run",
+    "start allele",
+    "survive het@1",
+    "survive hom@1"
+   ],
+   "added": [
+    "pass het@1"
+   ],
+   "outside_language": {},
+   "control": false
+  },
+  "R2": {
+   "pair": [
+    "G",
+    "O"
+   ],
+   "set": "S_GO",
+   "found": [
+    "g004",
+    "g005",
+    "g006",
+    "g007",
+    "g008",
+    "g009",
+    "g016",
+    "g017",
+    "g018",
+    "g027",
+    "g031",
+    "g032",
+    "g033",
+    "g034",
+    "g035",
+    "g036",
+    "g040",
+    "g041",
+    "g043",
+    "g044",
+    "g045",
+    "g052",
+    "g053",
+    "g054",
+    "g058",
+    "g059",
+    "g060",
+    "g061",
+    "g062",
+    "g063",
+    "g067",
+    "g068",
+    "g069",
+    "g070",
+    "g071",
+    "g072",
+    "g076",
+    "g077",
+    "g079",
+    "g080",
+    "g081",
+    "g096",
+    "g097",
+    "g098",
+    "g099",
+    "g108",
+    "g121",
+    "g122",
+    "g123",
+    "g124",
+    "g125",
+    "g126",
+    "g133",
+    "g134",
+    "g135",
+    "g139",
+    "g140",
+    "g141",
+    "g142",
+    "g143",
+    "g144",
+    "g148",
+    "g149",
+    "g150",
+    "g151",
+    "g152",
+    "g153",
+    "g157",
+    "g158",
+    "g160",
+    "g161",
+    "g162",
+    "g178",
+    "g179",
+    "g186",
+    "g188",
+    "g189",
+    "g213",
+    "g214",
+    "g215",
+    "g216",
+    "g238",
+    "g239",
+    "g240",
+    "g241",
+    "g242",
+    "g243",
+    "W5_pass_11_20",
+    "W5_pass_9_10"
+   ],
+   "first": "g004",
+   "classes": {
+    "differ": 89,
+    "same": {
+     "holds": 162
+    },
+    "no_verdict": 0
+   },
+   "outcome": "separated_by_adding_kind",
+   "background": [
+    "heredity",
+    "locus#1",
+    "per-organism",
+    "run",
+    "start allele",
+    "start dist",
+    "survive het@1",
+    "survive hom@1",
+    "survive trait",
+    "trait"
+   ],
+   "added": [
+    "pass het@1"
+   ],
+   "outside_language": {},
+   "control": false
+  },
+  "C1": {
+   "pair": [
+    "Gu",
+    "O_anch"
+   ],
+   "set": "S_ck",
+   "configuration": "strengthened_v1/pos",
+   "found_count": 165,
+   "first": "g004",
+   "classes": {
+    "differ": 165,
+    "same": {
+     "certified": 90,
+     "refuted": 3
+    },
+    "no_verdict": 0
+   },
+   "outcome": "separated_within",
+   "background": [
+    "Gen",
+    "Init",
+    "KsAA",
+    "KsAa",
+    "Ksaa",
+    "Kt"
+   ],
+   "control": false
+  },
+  "C2": {
+   "pair": [
+    "Gu",
+    "O_anch"
+   ],
+   "set": "S_ck",
+   "configuration": "strengthened_v2_assigned/pos",
+   "found_count": 165,
+   "first": "g004",
+   "classes": {
+    "differ": 165,
+    "same": {
+     "certified": 90,
+     "refuted": 3
+    },
+    "no_verdict": 0
+   },
+   "outcome": "separated_within",
+   "background": [
+    "Gen",
+    "Init",
+    "KsAA",
+    "KsAa",
+    "Ksaa",
+    "Kt"
+   ],
+   "control": false
+  },
+  "R3": {
+   "pair": [
+    "O",
+    "Ob"
+   ],
+   "set": "S_OOb",
+   "found": [],
+   "first": null,
+   "classes": {
+    "differ": 0,
+    "same": {
+     "holds": 163,
+     "fails": 97
+    },
+    "no_verdict": 0
+   },
+   "outcome": "none_found_in_set",
+   "background": [
+    "heredity",
+    "locus#1",
+    "pass het@1",
+    "per-organism",
+    "run",
+    "start allele",
+    "survive het@1",
+    "survive hom@1"
+   ],
+   "control": false
+  },
+  "R4": {
+   "pair": [
+    "Gl",
+    "Gh"
+   ],
+   "set": "S_gl1",
+   "found": [],
+   "first": null,
+   "classes": {
+    "differ": 0,
+    "same": {},
+    "no_verdict": 243
+   },
+   "outcome": "none_found_in_set",
+   "background": [
+    "heredity",
+    "locus#1",
+    "pass het@1",
+    "per-organism",
+    "run",
+    "start allele",
+    "start dist",
+    "survive het@1",
+    "survive hom@1",
+    "survive trait",
+    "trait"
+   ],
+   "control": true
+  }
+ },
+ "not_searched": [
+  {
+   "pair": [
+    "G",
+    "O"
+   ],
+   "claims": "every claim",
+   "reading": "i",
+   "why": "not compared on T_GO"
+  }
+ ],
+ "checker": {
+  "strengthened_v1/pos": {
+   "found": [
+    "g004",
+    "g005",
+    "g006",
+    "g007",
+    "g008",
+    "g009",
+    "g013",
+    "g014",
+    "g015",
+    "g016",
+    "g017",
+    "g018",
+    "g022",
+    "g023",
+    "g024",
+    "g025",
+    "g026",
+    "g027",
+    "g031",
+    "g032",
+    "g033",
+    "g034",
+    "g035",
+    "g036",
+    "g040",
+    "g041",
+    "g042",
+    "g043",
+    "g044",
+    "g045",
+    "g049",
+    "g050",
+    "g051",
+    "g052",
+    "g053",
+    "g054",
+    "g058",
+    "g059",
+    "g060",
+    "g061",
+    "g062",
+    "g063",
+    "g067",
+    "g068",
+    "g069",
+    "g070",
+    "g071",
+    "g072",
+    "g076",
+    "g077",
+    "g078",
+    "g079",
+    "g080",
+    "g081",
+    "g085",
+    "g086",
+    "g087",
+    "g088",
+    "g089",
+    "g090",
+    "g094",
+    "g095",
+    "g096",
+    "g097",
+    "g098",
+    "g099",
+    "g103",
+    "g104",
+    "g105",
+    "g106",
+    "g107",
+    "g108",
+    "g112",
+    "g113",
+    "g114",
+    "g115",
+    "g116",
+    "g117",
+    "g121",
+    "g122",
+    "g123",
+    "g124",
+    "g125",
+    "g126",
+    "g130",
+    "g131",
+    "g132",
+    "g133",
+    "g134",
+    "g135",
+    "g139",
+    "g140",
+    "g141",
+    "g142",
+    "g143",
+    "g144",
+    "g148",
+    "g149",
+    "g150",
+    "g151",
+    "g152",
+    "g153",
+    "g157",
+    "g158",
+    "g159",
+    "g160",
+    "g161",
+    "g162",
+    "g166",
+    "g167",
+    "g168",
+    "g169",
+    "g170",
+    "g171",
+    "g175",
+    "g176",
+    "g177",
+    "g178",
+    "g179",
+    "g180",
+    "g184",
+    "g185",
+    "g186",
+    "g187",
+    "g189",
+    "g193",
+    "g194",
+    "g195",
+    "g196",
+    "g197",
+    "g198",
+    "g202",
+    "g203",
+    "g204",
+    "g205",
+    "g206",
+    "g207",
+    "g211",
+    "g212",
+    "g213",
+    "g214",
+    "g215",
+    "g216",
+    "g220",
+    "g221",
+    "g222",
+    "g223",
+    "g224",
+    "g225",
+    "g229",
+    "g230",
+    "g231",
+    "g232",
+    "g233",
+    "g234",
+    "g238",
+    "g239",
+    "g240",
+    "g241",
+    "g242",
+    "g243",
+    "W5_pass_11_20",
+    "W5_pass_9_10",
+    "Wc_pass_11_20",
+    "Wc_pass_9_10"
+   ],
+   "first": "g004",
+   "same_certified": [
+    "g001",
+    "g003",
+    "g010",
+    "g011",
+    "g012",
+    "g019",
+    "g020",
+    "g021",
+    "g028",
+    "g029",
+    "g030",
+    "g037",
+    "g038",
+    "g039",
+    "g046",
+    "g047",
+    "g048",
+    "g055",
+    "g056",
+    "g057",
+    "g064",
+    "g065",
+    "g066",
+    "g073",
+    "g074",
+    "g075",
+    "g082",
+    "g083",
+    "g084",
+    "g091",
+    "g092",
+    "g093",
+    "g100",
+    "g101",
+    "g102",
+    "g109",
+    "g110",
+    "g111",
+    "g118",
+    "g120",
+    "g127",
+    "g128",
+    "g129",
+    "g136",
+    "g137",
+    "g138",
+    "g145",
+    "g146",
+    "g147",
+    "g154",
+    "g155",
+    "g156",
+    "g163",
+    "g164",
+    "g165",
+    "g172",
+    "g173",
+    "g174",
+    "g181",
+    "g182",
+    "g183",
+    "g190",
+    "g191",
+    "g192",
+    "g199",
+    "g200",
+    "g201",
+    "g208",
+    "g209",
+    "g210",
+    "g217",
+    "g218",
+    "g219",
+    "g226",
+    "g227",
+    "g228",
+    "g235",
+    "g237",
+    "W5_DD_1_2",
+    "W5_DD_1",
+    "W5_Dd_1_2",
+    "W5_Dd_7_10",
+    "W5_start_1_20",
+    "W5_start_1_2",
+    "Wc_Dd_1_2",
+    "Wc_Dd_7_10",
+    "Wc_dd_1_2",
+    "Wc_dd_7_10",
+    "Wc_start_1_20",
+    "Wc_start_1_2"
+   ],
+   "same_refuted": [
+    "g002",
+    "g119",
+    "g188"
+   ],
+   "no_verdict": [],
+   "refutations": {
+    "g002": {
+     "Gu": {
+      "kind": "NonCircularityDefect",
+      "nc_failed_clause": "NC-2b",
+      "pair": "none",
+      "failed_conjuncts": [
+       "Account",
+       "NonCircular"
+      ]
+     },
+     "O_anch": {
+      "kind": "NonCircularityDefect",
+      "nc_failed_clause": "NC-2b",
+      "pair": "none",
+      "failed_conjuncts": [
+       "Account",
+       "NonCircular"
+      ]
+     }
+    },
+    "g004": {
+     "O_anch": {
+      "kind": "F1Counterexample",
+      "nc_failed_clause": null,
+      "pair": "eg004",
+      "failed_conjuncts": [
+       "A",
+       "Account",
+       "F1",
+       "F2"
+      ]
+     }
+    },
+    "g005": {
+     "O_anch": {
+      "kind": "F1Counterexample",
+      "nc_failed_clause": "NC-2b",
+      "pair": "eg005",
+      "failed_conjuncts": [
+       "A",
+       "Account",
+       "F1",
+       "F2",
+       "NonCircular"
+      ]
+     }
+    },
+    "g006": {
+     "O_anch": {
+      "kind": "F1Counterexample",
+      "nc_failed_clause": null,
+      "pair": "eg006",
+      "failed_conjuncts": [
+       "A",
+       "Account",
+       "F1",
+       "F2"
+      ]
+     }
+    },
+    "g007": {
+     "O_anch": {
+      "kind": "F1Counterexample",
+      "nc_failed_clause": null,
+      "pair": "eg007",
+      "failed_conjuncts": [
+       "A",
+       "Account",
+       "F1",
+       "F2"
+      ]
+     }
+    },
+    "g008": {
+     "O_anch": {
+      "kind": "F1Counterexample",
+      "nc_failed_clause": "NC-2b",
+      "pair": "eg008",
+      "failed_conjuncts": [
+       "A",
+       "Account",
+       "F1",
+       "F2",
+       "NonCircular"
+      ]
+     }
+    },
+    "g009": {
+     "O_anch": {
+      "kind": "F1Counterexample",
+      "nc_failed_clause": null,
+      "pair": "eg009",
+      "failed_conjuncts": [
+       "A",
+       "Account",
+       "F1",
+       "F2"
+      ]
+     }
+    },
+    "g013": {
+     "O_anch": {
+      "kind": "F1Counterexample",
+      "nc_failed_clause": null,
+      "pair": "eg013",
+      "failed_conjuncts": [
+       "A",
+       "Account",
+       "F1",
+       "F2"
+      ]
+     }
+    },
+    "g014": {
+     "O_anch": {
+      "kind": "F1Counterexample",
+      "nc_failed_clause": null,
+      "pair": "eg014",
+      "failed_conjuncts": [
+       "A",
+       "Account",
+       "F1",
+       "F2"
+      ]
+     }
+    },
+    "g015": {
+     "O_anch": {
+      "kind": "F1Counterexample",
+      "nc_failed_clause": null,
+      "pair": "eg015",
+      "failed_conjuncts": [
+       "A",
+       "Account",
+       "F1",
+       "F2"
+      ]
+     }
+    },
+    "g016": {
+     "O_anch": {
+      "kind": "F1Counterexample",
+      "nc_failed_clause": null,
+      "pair": "eg016",
+      "failed_conjuncts": [
+       "A",
+       "Account",
+       "F1",
+       "F2"
+      ]
+     }
+    },
+    "g017": {
+     "O_anch": {
+      "kind": "F1Counterexample",
+      "nc_failed_clause": null,
+      "pair": "eg017",
+      "failed_conjuncts": [
+       "A",
+       "Account",
+       "F1",
+       "F2"
+      ]
+     }
+    },
+    "g018": {
+     "O_anch": {
+      "kind": "F1Counterexample",
+      "nc_failed_clause": null,
+      "pair": "eg018",
+      "failed_conjuncts": [
+       "A",
+       "Account",
+       "F1",
+       "F2"
+      ]
+     }
+    },
+    "g022": {
+     "O_anch": {
+      "kind": "F1Counterexample",
+      "nc_failed_clause": null,
+      "pair": "eg022",
+      "failed_conjuncts": [
+       "A",
+       "Account",
+       "F1",
+       "F2"
+      ]
+     }
+    },
+    "g023": {
+     "O_anch": {
+      "kind": "F1Counterexample",
+      "nc_failed_clause": null,
+      "pair": "eg023",
+      "failed_conjuncts": [
+       "A",
+       "Account",
+       "F1",
+       "F2"
+      ]
+     }
+    },
+    "g024": {
+     "O_anch": {
+      "kind": "F1Counterexample",
+      "nc_failed_clause": null,
+      "pair": "eg024",
+      "failed_conjuncts": [
+       "A",
+       "Account",
+       "F1",
+       "F2"
+      ]
+     }
+    },
+    "g025": {
+     "O_anch": {
+      "kind": "F1Counterexample",
+      "nc_failed_clause": null,
+      "pair": "eg025",
+      "failed_conjuncts": [
+       "A",
+       "Account",
+       "F1",
+       "F2"
+      ]
+     }
+    },
+    "g026": {
+     "O_anch": {
+      "kind": "F1Counterexample",
+      "nc_failed_clause": null,
+      "pair": "eg026",
+      "failed_conjuncts": [
+       "A",
+       "Account",
+       "F1",
+       "F2"
+      ]
+     }
+    },
+    "g027": {
+     "O_anch": {
+      "kind": "F1Counterexample",
+      "nc_failed_clause": null,
+      "pair": "eg027",
+      "failed_conjuncts": [
+       "A",
+       "Account",
+       "F1",
+       "F2"
+      ]
+     }
+    },
+    "g031": {
+     "O_anch": {
+      "kind": "F1Counterexample",
+      "nc_failed_clause": null,
+      "pair": "eg031",
+      "failed_conjuncts": [
+       "A",
+       "Account",
+       "F1",
+       "F2"
+      ]
+     }
+    },
+    "g032": {
+     "O_anch": {
+      "kind": "F1Counterexample",
+      "nc_failed_clause": null,
+      "pair": "eg032",
+      "failed_conjuncts": [
+       "A",
+       "Account",
+       "F1",
+       "F2"
+      ]
+     }
+    },
+    "g033": {
+     "O_anch": {
+      "kind": "F1Counterexample",
+      "nc_failed_clause": null,
+      "pair": "eg033",
+      "failed_conjuncts": [
+       "A",
+       "Account",
+       "F1",
+       "F2"
+      ]
+     }
+    },
+    "g034": {
+     "O_anch": {
+      "kind": "F1Counterexample",
+      "nc_failed_clause": null,
+      "pair": "eg034",
+      "failed_conjuncts": [
+       "A",
+       "Account",
+       "F1",
+       "F2"
+      ]
+     }
+    },
+    "g035": {
+     "O_anch": {
+      "kind": "F1Counterexample",
+      "nc_failed_clause": null,
+      "pair": "eg035",
+      "failed_conjuncts": [
+       "A",
+       "Account",
+       "F1",
+       "F2"
+      ]
+     }
+    },
+    "g036": {
+     "O_anch": {
+      "kind": "F1Counterexample",
+      "nc_failed_clause": null,
+      "pair": "eg036",
+      "failed_conjuncts": [
+       "A",
+       "Account",
+       "F1",
+       "F2"
+      ]
+     }
+    },
+    "g040": {
+     "O_anch": {
+      "kind": "F1Counterexample",
+      "nc_failed_clause": null,
+      "pair": "eg040",
+      "failed_conjuncts": [
+       "A",
+       "Account",
+       "F1",
+       "F2"
+      ]
+     }
+    },
+    "g041": {
+     "O_anch": {
+      "kind": "F1Counterexample",
+      "nc_failed_clause": null,
+      "pair": "eg041",
+      "failed_conjuncts": [
+       "A",
+       "Account",
+       "F1",
+       "F2"
+      ]
+     }
+    },
+    "g042": {
+     "O_anch": {
+      "kind": "F1Counterexample",
+      "nc_failed_clause": null,
+      "pair": "eg042",
+      "failed_conjuncts": [
+       "A",
+       "Account",
+       "F1",
+       "F2"
+      ]
+     }
+    },
+    "g043": {
+     "O_anch": {
+      "kind": "F1Counterexample",
+      "nc_failed_clause": null,
+      "pair": "eg043",
+      "failed_conjuncts": [
+       "A",
+       "Account",
+       "F1",
+       "F2"
+      ]
+     }
+    },
+    "g044": {
+     "O_anch": {
+      "kind": "F1Counterexample",
+      "nc_failed_clause": null,
+      "pair": "eg044",
+      "failed_conjuncts": [
+       "A",
+       "Account",
+       "F1",
+       "F2"
+      ]
+     }
+    },
+    "g045": {
+     "O_anch": {
+      "kind": "F1Counterexample",
+      "nc_failed_clause": null,
+      "pair": "eg045",
+      "failed_conjuncts": [
+       "A",
+       "Account",
+       "F1",
+       "F2"
+      ]
+     }
+    },
+    "g049": {
+     "O_anch": {
+      "kind": "F1Counterexample",
+      "nc_failed_clause": null,
+      "pair": "eg049",
+      "failed_conjuncts": [
+       "A",
+       "Account",
+       "F1",
+       "F2"
+      ]
+     }
+    },
+    "g050": {
+     "O_anch": {
+      "kind": "F1Counterexample",
+      "nc_failed_clause": null,
+      "pair": "eg050",
+      "failed_conjuncts": [
+       "A",
+       "Account",
+       "F1",
+       "F2"
+      ]
+     }
+    },
+    "g051": {
+     "O_anch": {
+      "kind": "F1Counterexample",
+      "nc_failed_clause": null,
+      "pair": "eg051",
+      "failed_conjuncts": [
+       "A",
+       "Account",
+       "F1",
+       "F2"
+      ]
+     }
+    },
+    "g052": {
+     "O_anch": {
+      "kind": "F1Counterexample",
+      "nc_failed_clause": null,
+      "pair": "eg052",
+      "failed_conjuncts": [
+       "A",
+       "Account",
+       "F1",
+       "F2"
+      ]
+     }
+    },
+    "g053": {
+     "O_anch": {
+      "kind": "F1Counterexample",
+      "nc_failed_clause": null,
+      "pair": "eg053",
+      "failed_conjuncts": [
+       "A",
+       "Account",
+       "F1",
+       "F2"
+      ]
+     }
+    },
+    "g054": {
+     "O_anch": {
+      "kind": "F1Counterexample",
+      "nc_failed_clause": null,
+      "pair": "eg054",
+      "failed_conjuncts": [
+       "A",
+       "Account",
+       "F1",
+       "F2"
+      ]
+     }
+    },
+    "g058": {
+     "O_anch": {
+      "kind": "F1Counterexample",
+      "nc_failed_clause": null,
+      "pair": "eg058",
+      "failed_conjuncts": [
+       "A",
+       "Account",
+       "F1",
+       "F2"
+      ]
+     }
+    },
+    "g059": {
+     "O_anch": {
+      "kind": "F1Counterexample",
+      "nc_failed_clause": null,
+      "pair": "eg059",
+      "failed_conjuncts": [
+       "A",
+       "Account",
+       "F1",
+       "F2"
+      ]
+     }
+    },
+    "g060": {
+     "O_anch": {
+      "kind": "F1Counterexample",
+      "nc_failed_clause": null,
+      "pair": "eg060",
+      "failed_conjuncts": [
+       "A",
+       "Account",
+       "F1",
+       "F2"
+      ]
+     }
+    },
+    "g061": {
+     "O_anch": {
+      "kind": "F1Counterexample",
+      "nc_failed_clause": null,
+      "pair": "eg061",
+      "failed_conjuncts": [
+       "A",
+       "Account",
+       "F1",
+       "F2"
+      ]
+     }
+    },
+    "g062": {
+     "O_anch": {
+      "kind": "F1Counterexample",
+      "nc_failed_clause": null,
+      "pair": "eg062",
+      "failed_conjuncts": [
+       "A",
+       "Account",
+       "F1",
+       "F2"
+      ]
+     }
+    },
+    "g063": {
+     "O_anch": {
+      "kind": "F1Counterexample",
+      "nc_failed_clause": null,
+      "pair": "eg063",
+      "failed_conjuncts": [
+       "A",
+       "Account",
+       "F1",
+       "F2"
+      ]
+     }
+    },
+    "g067": {
+     "O_anch": {
+      "kind": "F1Counterexample",
+      "nc_failed_clause": null,
+      "pair": "eg067",
+      "failed_conjuncts": [
+       "A",
+       "Account",
+       "F1",
+       "F2"
+      ]
+     }
+    },
+    "g068": {
+     "O_anch": {
+      "kind": "F1Counterexample",
+      "nc_failed_clause": null,
+      "pair": "eg068",
+      "failed_conjuncts": [
+       "A",
+       "Account",
+       "F1",
+       "F2"
+      ]
+     }
+    },
+    "g069": {
+     "O_anch": {
+      "kind": "F1Counterexample",
+      "nc_failed_clause": null,
+      "pair": "eg069",
+      "failed_conjuncts": [
+       "A",
+       "Account",
+       "F1",
+       "F2"
+      ]
+     }
+    },
+    "g070": {
+     "O_anch": {
+      "kind": "F1Counterexample",
+      "nc_failed_clause": null,
+      "pair": "eg070",
+      "failed_conjuncts": [
+       "A",
+       "Account",
+       "F1",
+       "F2"
+      ]
+     }
+    },
+    "g071": {
+     "O_anch": {
+      "kind": "F1Counterexample",
+      "nc_failed_clause": null,
+      "pair": "eg071",
+      "failed_conjuncts": [
+       "A",
+       "Account",
+       "F1",
+       "F2"
+      ]
+     }
+    },
+    "g072": {
+     "O_anch": {
+      "kind": "F1Counterexample",
+      "nc_failed_clause": null,
+      "pair": "eg072",
+      "failed_conjuncts": [
+       "A",
+       "Account",
+       "F1",
+       "F2"
+      ]
+     }
+    },
+    "g076": {
+     "O_anch": {
+      "kind": "F1Counterexample",
+      "nc_failed_clause": null,
+      "pair": "eg076",
+      "failed_conjuncts": [
+       "A",
+       "Account",
+       "F1",
+       "F2"
+      ]
+     }
+    },
+    "g077": {
+     "O_anch": {
+      "kind": "F1Counterexample",
+      "nc_failed_clause": null,
+      "pair": "eg077",
+      "failed_conjuncts": [
+       "A",
+       "Account",
+       "F1",
+       "F2"
+      ]
+     }
+    },
+    "g078": {
+     "O_anch": {
+      "kind": "F1Counterexample",
+      "nc_failed_clause": null,
+      "pair": "eg078",
+      "failed_conjuncts": [
+       "A",
+       "Account",
+       "F1",
+       "F2"
+      ]
+     }
+    },
+    "g079": {
+     "O_anch": {
+      "kind": "F1Counterexample",
+      "nc_failed_clause": null,
+      "pair": "eg079",
+      "failed_conjuncts": [
+       "A",
+       "Account",
+       "F1",
+       "F2"
+      ]
+     }
+    },
+    "g080": {
+     "O_anch": {
+      "kind": "F1Counterexample",
+      "nc_failed_clause": null,
+      "pair": "eg080",
+      "failed_conjuncts": [
+       "A",
+       "Account",
+       "F1",
+       "F2"
+      ]
+     }
+    },
+    "g081": {
+     "O_anch": {
+      "kind": "F1Counterexample",
+      "nc_failed_clause": null,
+      "pair": "eg081",
+      "failed_conjuncts": [
+       "A",
+       "Account",
+       "F1",
+       "F2"
+      ]
+     }
+    },
+    "g085": {
+     "O_anch": {
+      "kind": "F1Counterexample",
+      "nc_failed_clause": null,
+      "pair": "eg085",
+      "failed_conjuncts": [
+       "A",
+       "Account",
+       "F1",
+       "F2"
+      ]
+     }
+    },
+    "g086": {
+     "O_anch": {
+      "kind": "F1Counterexample",
+      "nc_failed_clause": null,
+      "pair": "eg086",
+      "failed_conjuncts": [
+       "A",
+       "Account",
+       "F1",
+       "F2"
+      ]
+     }
+    },
+    "g087": {
+     "O_anch": {
+      "kind": "F1Counterexample",
+      "nc_failed_clause": null,
+      "pair": "eg087",
+      "failed_conjuncts": [
+       "A",
+       "Account",
+       "F1",
+       "F2"
+      ]
+     }
+    },
+    "g088": {
+     "O_anch": {
+      "kind": "F1Counterexample",
+      "nc_failed_clause": null,
+      "pair": "eg088",
+      "failed_conjuncts": [
+       "A",
+       "Account",
+       "F1",
+       "F2"
+      ]
+     }
+    },
+    "g089": {
+     "O_anch": {
+      "kind": "F1Counterexample",
+      "nc_failed_clause": null,
+      "pair": "eg089",
+      "failed_conjuncts": [
+       "A",
+       "Account",
+       "F1",
+       "F2"
+      ]
+     }
+    },
+    "g090": {
+     "O_anch": {
+      "kind": "F1Counterexample",
+      "nc_failed_clause": null,
+      "pair": "eg090",
+      "failed_conjuncts": [
+       "A",
+       "Account",
+       "F1",
+       "F2"
+      ]
+     }
+    },
+    "g094": {
+     "O_anch": {
+      "kind": "F1Counterexample",
+      "nc_failed_clause": null,
+      "pair": "eg094",
+      "failed_conjuncts": [
+       "A",
+       "Account",
+       "F1",
+       "F2"
+      ]
+     }
+    },
+    "g095": {
+     "O_anch": {
+      "kind": "F1Counterexample",
+      "nc_failed_clause": null,
+      "pair": "eg095",
+      "failed_conjuncts": [
+       "A",
+       "Account",
+       "F1",
+       "F2"
+      ]
+     }
+    },
+    "g096": {
+     "O_anch": {
+      "kind": "F1Counterexample",
+      "nc_failed_clause": null,
+      "pair": "eg096",
+      "failed_conjuncts": [
+       "A",
+       "Account",
+       "F1",
+       "F2"
+      ]
+     }
+    },
+    "g097": {
+     "O_anch": {
+      "kind": "F1Counterexample",
+      "nc_failed_clause": null,
+      "pair": "eg097",
+      "failed_conjuncts": [
+       "A",
+       "Account",
+       "F1",
+       "F2"
+      ]
+     }
+    },
+    "g098": {
+     "O_anch": {
+      "kind": "F1Counterexample",
+      "nc_failed_clause": null,
+      "pair": "eg098",
+      "failed_conjuncts": [
+       "A",
+       "Account",
+       "F1",
+       "F2"
+      ]
+     }
+    },
+    "g099": {
+     "O_anch": {
+      "kind": "F1Counterexample",
+      "nc_failed_clause": null,
+      "pair": "eg099",
+      "failed_conjuncts": [
+       "A",
+       "Account",
+       "F1",
+       "F2"
+      ]
+     }
+    },
+    "g103": {
+     "O_anch": {
+      "kind": "F1Counterexample",
+      "nc_failed_clause": null,
+      "pair": "eg103",
+      "failed_conjuncts": [
+       "A",
+       "Account",
+       "F1",
+       "F2"
+      ]
+     }
+    },
+    "g104": {
+     "O_anch": {
+      "kind": "F1Counterexample",
+      "nc_failed_clause": null,
+      "pair": "eg104",
+      "failed_conjuncts": [
+       "A",
+       "Account",
+       "F1",
+       "F2"
+      ]
+     }
+    },
+    "g105": {
+     "O_anch": {
+      "kind": "F1Counterexample",
+      "nc_failed_clause": null,
+      "pair": "eg105",
+      "failed_conjuncts": [
+       "A",
+       "Account",
+       "F1",
+       "F2"
+      ]
+     }
+    },
+    "g106": {
+     "O_anch": {
+      "kind": "F1Counterexample",
+      "nc_failed_clause": null,
+      "pair": "eg106",
+      "failed_conjuncts": [
+       "A",
+       "Account",
+       "F1",
+       "F2"
+      ]
+     }
+    },
+    "g107": {
+     "O_anch": {
+      "kind": "F1Counterexample",
+      "nc_failed_clause": null,
+      "pair": "eg107",
+      "failed_conjuncts": [
+       "A",
+       "Account",
+       "F1",
+       "F2"
+      ]
+     }
+    },
+    "g108": {
+     "O_anch": {
+      "kind": "F1Counterexample",
+      "nc_failed_clause": null,
+      "pair": "eg108",
+      "failed_conjuncts": [
+       "A",
+       "Account",
+       "F1",
+       "F2"
+      ]
+     }
+    },
+    "g112": {
+     "O_anch": {
+      "kind": "F1Counterexample",
+      "nc_failed_clause": null,
+      "pair": "eg112",
+      "failed_conjuncts": [
+       "A",
+       "Account",
+       "F1",
+       "F2"
+      ]
+     }
+    },
+    "g113": {
+     "O_anch": {
+      "kind": "F1Counterexample",
+      "nc_failed_clause": null,
+      "pair": "eg113",
+      "failed_conjuncts": [
+       "A",
+       "Account",
+       "F1",
+       "F2"
+      ]
+     }
+    },
+    "g114": {
+     "O_anch": {
+      "kind": "F1Counterexample",
+      "nc_failed_clause": null,
+      "pair": "eg114",
+      "failed_conjuncts": [
+       "A",
+       "Account",
+       "F1",
+       "F2"
+      ]
+     }
+    },
+    "g115": {
+     "O_anch": {
+      "kind": "F1Counterexample",
+      "nc_failed_clause": null,
+      "pair": "eg115",
+      "failed_conjuncts": [
+       "A",
+       "Account",
+       "F1",
+       "F2"
+      ]
+     }
+    },
+    "g116": {
+     "O_anch": {
+      "kind": "F1Counterexample",
+      "nc_failed_clause": null,
+      "pair": "eg116",
+      "failed_conjuncts": [
+       "A",
+       "Account",
+       "F1",
+       "F2"
+      ]
+     }
+    },
+    "g117": {
+     "O_anch": {
+      "kind": "F1Counterexample",
+      "nc_failed_clause": null,
+      "pair": "eg117",
+      "failed_conjuncts": [
+       "A",
+       "Account",
+       "F1",
+       "F2"
+      ]
+     }
+    },
+    "g119": {
+     "Gu": {
+      "kind": "NonCircularityDefect",
+      "nc_failed_clause": "NC-2b",
+      "pair": "none",
+      "failed_conjuncts": [
+       "Account",
+       "NonCircular"
+      ]
+     },
+     "O_anch": {
+      "kind": "NonCircularityDefect",
+      "nc_failed_clause": "NC-2b",
+      "pair": "none",
+      "failed_conjuncts": [
+       "Account",
+       "NonCircular"
+      ]
+     }
+    },
+    "g121": {
+     "O_anch": {
+      "kind": "F1Counterexample",
+      "nc_failed_clause": null,
+      "pair": "eg121",
+      "failed_conjuncts": [
+       "A",
+       "Account",
+       "F1",
+       "F2"
+      ]
+     }
+    },
+    "g122": {
+     "O_anch": {
+      "kind": "F1Counterexample",
+      "nc_failed_clause": "NC-2b",
+      "pair": "eg122",
+      "failed_conjuncts": [
+       "A",
+       "Account",
+       "F1",
+       "F2",
+       "NonCircular"
+      ]
+     }
+    },
+    "g123": {
+     "O_anch": {
+      "kind": "F1Counterexample",
+      "nc_failed_clause": null,
+      "pair": "eg123",
+      "failed_conjuncts": [
+       "A",
+       "Account",
+       "F1",
+       "F2"
+      ]
+     }
+    },
+    "g124": {
+     "O_anch": {
+      "kind": "F1Counterexample",
+      "nc_failed_clause": null,
+      "pair": "eg124",
+      "failed_conjuncts": [
+       "A",
+       "Account",
+       "F1",
+       "F2"
+      ]
+     }
+    },
+    "g125": {
+     "O_anch": {
+      "kind": "F1Counterexample",
+      "nc_failed_clause": "NC-2b",
+      "pair": "eg125",
+      "failed_conjuncts": [
+       "A",
+       "Account",
+       "F1",
+       "F2",
+       "NonCircular"
+      ]
+     }
+    },
+    "g126": {
+     "O_anch": {
+      "kind": "F1Counterexample",
+      "nc_failed_clause": null,
+      "pair": "eg126",
+      "failed_conjuncts": [
+       "A",
+       "Account",
+       "F1",
+       "F2"
+      ]
+     }
+    },
+    "g130": {
+     "O_anch": {
+      "kind": "F1Counterexample",
+      "nc_failed_clause": null,
+      "pair": "eg130",
+      "failed_conjuncts": [
+       "A",
+       "Account",
+       "F1",
+       "F2"
+      ]
+     }
+    },
+    "g131": {
+     "O_anch": {
+      "kind": "F1Counterexample",
+      "nc_failed_clause": null,
+      "pair": "eg131",
+      "failed_conjuncts": [
+       "A",
+       "Account",
+       "F1",
+       "F2"
+      ]
+     }
+    },
+    "g132": {
+     "O_anch": {
+      "kind": "F1Counterexample",
+      "nc_failed_clause": null,
+      "pair": "eg132",
+      "failed_conjuncts": [
+       "A",
+       "Account",
+       "F1",
+       "F2"
+      ]
+     }
+    },
+    "g133": {
+     "O_anch": {
+      "kind": "F1Counterexample",
+      "nc_failed_clause": null,
+      "pair": "eg133",
+      "failed_conjuncts": [
+       "A",
+       "Account",
+       "F1",
+       "F2"
+      ]
+     }
+    },
+    "g134": {
+     "O_anch": {
+      "kind": "F1Counterexample",
+      "nc_failed_clause": null,
+      "pair": "eg134",
+      "failed_conjuncts": [
+       "A",
+       "Account",
+       "F1",
+       "F2"
+      ]
+     }
+    },
+    "g135": {
+     "O_anch": {
+      "kind": "F1Counterexample",
+      "nc_failed_clause": null,
+      "pair": "eg135",
+      "failed_conjuncts": [
+       "A",
+       "Account",
+       "F1",
+       "F2"
+      ]
+     }
+    },
+    "g139": {
+     "O_anch": {
+      "kind": "F1Counterexample",
+      "nc_failed_clause": null,
+      "pair": "eg139",
+      "failed_conjuncts": [
+       "A",
+       "Account",
+       "F1",
+       "F2"
+      ]
+     }
+    },
+    "g140": {
+     "O_anch": {
+      "kind": "F1Counterexample",
+      "nc_failed_clause": null,
+      "pair": "eg140",
+      "failed_conjuncts": [
+       "A",
+       "Account",
+       "F1",
+       "F2"
+      ]
+     }
+    },
+    "g141": {
+     "O_anch": {
+      "kind": "F1Counterexample",
+      "nc_failed_clause": null,
+      "pair": "eg141",
+      "failed_conjuncts": [
+       "A",
+       "Account",
+       "F1",
+       "F2"
+      ]
+     }
+    },
+    "g142": {
+     "O_anch": {
+      "kind": "F1Counterexample",
+      "nc_failed_clause": null,
+      "pair": "eg142",
+      "failed_conjuncts": [
+       "A",
+       "Account",
+       "F1",
+       "F2"
+      ]
+     }
+    },
+    "g143": {
+     "O_anch": {
+      "kind": "F1Counterexample",
+      "nc_failed_clause": null,
+      "pair": "eg143",
+      "failed_conjuncts": [
+       "A",
+       "Account",
+       "F1",
+       "F2"
+      ]
+     }
+    },
+    "g144": {
+     "O_anch": {
+      "kind": "F1Counterexample",
+      "nc_failed_clause": null,
+      "pair": "eg144",
+      "failed_conjuncts": [
+       "A",
+       "Account",
+       "F1",
+       "F2"
+      ]
+     }
+    },
+    "g148": {
+     "O_anch": {
+      "kind": "F1Counterexample",
+      "nc_failed_clause": null,
+      "pair": "eg148",
+      "failed_conjuncts": [
+       "A",
+       "Account",
+       "F1",
+       "F2"
+      ]
+     }
+    },
+    "g149": {
+     "O_anch": {
+      "kind": "F1Counterexample",
+      "nc_failed_clause": null,
+      "pair": "eg149",
+      "failed_conjuncts": [
+       "A",
+       "Account",
+       "F1",
+       "F2"
+      ]
+     }
+    },
+    "g150": {
+     "O_anch": {
+      "kind": "F1Counterexample",
+      "nc_failed_clause": null,
+      "pair": "eg150",
+      "failed_conjuncts": [
+       "A",
+       "Account",
+       "F1",
+       "F2"
+      ]
+     }
+    },
+    "g151": {
+     "O_anch": {
+      "kind": "F1Counterexample",
+      "nc_failed_clause": null,
+      "pair": "eg151",
+      "failed_conjuncts": [
+       "A",
+       "Account",
+       "F1",
+       "F2"
+      ]
+     }
+    },
+    "g152": {
+     "O_anch": {
+      "kind": "F1Counterexample",
+      "nc_failed_clause": null,
+      "pair": "eg152",
+      "failed_conjuncts": [
+       "A",
+       "Account",
+       "F1",
+       "F2"
+      ]
+     }
+    },
+    "g153": {
+     "O_anch": {
+      "kind": "F1Counterexample",
+      "nc_failed_clause": null,
+      "pair": "eg153",
+      "failed_conjuncts": [
+       "A",
+       "Account",
+       "F1",
+       "F2"
+      ]
+     }
+    },
+    "g157": {
+     "O_anch": {
+      "kind": "F1Counterexample",
+      "nc_failed_clause": null,
+      "pair": "eg157",
+      "failed_conjuncts": [
+       "A",
+       "Account",
+       "F1",
+       "F2"
+      ]
+     }
+    },
+    "g158": {
+     "O_anch": {
+      "kind": "F1Counterexample",
+      "nc_failed_clause": null,
+      "pair": "eg158",
+      "failed_conjuncts": [
+       "A",
+       "Account",
+       "F1",
+       "F2"
+      ]
+     }
+    },
+    "g159": {
+     "O_anch": {
+      "kind": "F1Counterexample",
+      "nc_failed_clause": null,
+      "pair": "eg159",
+      "failed_conjuncts": [
+       "A",
+       "Account",
+       "F1",
+       "F2"
+      ]
+     }
+    },
+    "g160": {
+     "O_anch": {
+      "kind": "F1Counterexample",
+      "nc_failed_clause": null,
+      "pair": "eg160",
+      "failed_conjuncts": [
+       "A",
+       "Account",
+       "F1",
+       "F2"
+      ]
+     }
+    },
+    "g161": {
+     "O_anch": {
+      "kind": "F1Counterexample",
+      "nc_failed_clause": null,
+      "pair": "eg161",
+      "failed_conjuncts": [
+       "A",
+       "Account",
+       "F1",
+       "F2"
+      ]
+     }
+    },
+    "g162": {
+     "O_anch": {
+      "kind": "F1Counterexample",
+      "nc_failed_clause": null,
+      "pair": "eg162",
+      "failed_conjuncts": [
+       "A",
+       "Account",
+       "F1",
+       "F2"
+      ]
+     }
+    },
+    "g166": {
+     "O_anch": {
+      "kind": "F1Counterexample",
+      "nc_failed_clause": null,
+      "pair": "eg166",
+      "failed_conjuncts": [
+       "A",
+       "Account",
+       "F1",
+       "F2"
+      ]
+     }
+    },
+    "g167": {
+     "O_anch": {
+      "kind": "F1Counterexample",
+      "nc_failed_clause": null,
+      "pair": "eg167",
+      "failed_conjuncts": [
+       "A",
+       "Account",
+       "F1",
+       "F2"
+      ]
+     }
+    },
+    "g168": {
+     "O_anch": {
+      "kind": "F1Counterexample",
+      "nc_failed_clause": null,
+      "pair": "eg168",
+      "failed_conjuncts": [
+       "A",
+       "Account",
+       "F1",
+       "F2"
+      ]
+     }
+    },
+    "g169": {
+     "O_anch": {
+      "kind": "F1Counterexample",
+      "nc_failed_clause": null,
+      "pair": "eg169",
+      "failed_conjuncts": [
+       "A",
+       "Account",
+       "F1",
+       "F2"
+      ]
+     }
+    },
+    "g170": {
+     "O_anch": {
+      "kind": "F1Counterexample",
+      "nc_failed_clause": null,
+      "pair": "eg170",
+      "failed_conjuncts": [
+       "A",
+       "Account",
+       "F1",
+       "F2"
+      ]
+     }
+    },
+    "g171": {
+     "O_anch": {
+      "kind": "F1Counterexample",
+      "nc_failed_clause": null,
+      "pair": "eg171",
+      "failed_conjuncts": [
+       "A",
+       "Account",
+       "F1",
+       "F2"
+      ]
+     }
+    },
+    "g175": {
+     "O_anch": {
+      "kind": "F1Counterexample",
+      "nc_failed_clause": null,
+      "pair": "eg175",
+      "failed_conjuncts": [
+       "A",
+       "Account",
+       "F1",
+       "F2"
+      ]
+     }
+    },
+    "g176": {
+     "O_anch": {
+      "kind": "F1Counterexample",
+      "nc_failed_clause": null,
+      "pair": "eg176",
+      "failed_conjuncts": [
+       "A",
+       "Account",
+       "F1",
+       "F2"
+      ]
+     }
+    },
+    "g177": {
+     "O_anch": {
+      "kind": "F1Counterexample",
+      "nc_failed_clause": null,
+      "pair": "eg177",
+      "failed_conjuncts": [
+       "A",
+       "Account",
+       "F1",
+       "F2"
+      ]
+     }
+    },
+    "g178": {
+     "O_anch": {
+      "kind": "F1Counterexample",
+      "nc_failed_clause": null,
+      "pair": "eg178",
+      "failed_conjuncts": [
+       "A",
+       "Account",
+       "F1",
+       "F2"
+      ]
+     }
+    },
+    "g179": {
+     "O_anch": {
+      "kind": "F1Counterexample",
+      "nc_failed_clause": null,
+      "pair": "eg179",
+      "failed_conjuncts": [
+       "A",
+       "Account",
+       "F1",
+       "F2"
+      ]
+     }
+    },
+    "g180": {
+     "O_anch": {
+      "kind": "F1Counterexample",
+      "nc_failed_clause": null,
+      "pair": "eg180",
+      "failed_conjuncts": [
+       "A",
+       "Account",
+       "F1",
+       "F2"
+      ]
+     }
+    },
+    "g184": {
+     "O_anch": {
+      "kind": "F1Counterexample",
+      "nc_failed_clause": null,
+      "pair": "eg184",
+      "failed_conjuncts": [
+       "A",
+       "Account",
+       "F1",
+       "F2"
+      ]
+     }
+    },
+    "g185": {
+     "O_anch": {
+      "kind": "F1Counterexample",
+      "nc_failed_clause": null,
+      "pair": "eg185",
+      "failed_conjuncts": [
+       "A",
+       "Account",
+       "F1",
+       "F2"
+      ]
+     }
+    },
+    "g186": {
+     "O_anch": {
+      "kind": "F1Counterexample",
+      "nc_failed_clause": null,
+      "pair": "eg186",
+      "failed_conjuncts": [
+       "A",
+       "Account",
+       "F1",
+       "F2"
+      ]
+     }
+    },
+    "g187": {
+     "O_anch": {
+      "kind": "F1Counterexample",
+      "nc_failed_clause": null,
+      "pair": "eg187",
+      "failed_conjuncts": [
+       "A",
+       "Account",
+       "F1",
+       "F2"
+      ]
+     }
+    },
+    "g188": {
+     "Gu": {
+      "kind": "NonCircularityDefect",
+      "nc_failed_clause": "NC-2b",
+      "pair": "none",
+      "failed_conjuncts": [
+       "Account",
+       "NonCircular"
+      ]
+     },
+     "O_anch": {
+      "kind": "F1Counterexample",
+      "nc_failed_clause": null,
+      "pair": "eg188",
+      "failed_conjuncts": [
+       "A",
+       "Account",
+       "F1",
+       "F2"
+      ]
+     }
+    },
+    "g189": {
+     "O_anch": {
+      "kind": "F1Counterexample",
+      "nc_failed_clause": null,
+      "pair": "eg189",
+      "failed_conjuncts": [
+       "A",
+       "Account",
+       "F1",
+       "F2"
+      ]
+     }
+    },
+    "g193": {
+     "O_anch": {
+      "kind": "F1Counterexample",
+      "nc_failed_clause": null,
+      "pair": "eg193",
+      "failed_conjuncts": [
+       "A",
+       "Account",
+       "F1",
+       "F2"
+      ]
+     }
+    },
+    "g194": {
+     "O_anch": {
+      "kind": "F1Counterexample",
+      "nc_failed_clause": null,
+      "pair": "eg194",
+      "failed_conjuncts": [
+       "A",
+       "Account",
+       "F1",
+       "F2"
+      ]
+     }
+    },
+    "g195": {
+     "O_anch": {
+      "kind": "F1Counterexample",
+      "nc_failed_clause": null,
+      "pair": "eg195",
+      "failed_conjuncts": [
+       "A",
+       "Account",
+       "F1",
+       "F2"
+      ]
+     }
+    },
+    "g196": {
+     "O_anch": {
+      "kind": "F1Counterexample",
+      "nc_failed_clause": null,
+      "pair": "eg196",
+      "failed_conjuncts": [
+       "A",
+       "Account",
+       "F1",
+       "F2"
+      ]
+     }
+    },
+    "g197": {
+     "O_anch": {
+      "kind": "F1Counterexample",
+      "nc_failed_clause": null,
+      "pair": "eg197",
+      "failed_conjuncts": [
+       "A",
+       "Account",
+       "F1",
+       "F2"
+      ]
+     }
+    },
+    "g198": {
+     "O_anch": {
+      "kind": "F1Counterexample",
+      "nc_failed_clause": null,
+      "pair": "eg198",
+      "failed_conjuncts": [
+       "A",
+       "Account",
+       "F1",
+       "F2"
+      ]
+     }
+    },
+    "g202": {
+     "O_anch": {
+      "kind": "F1Counterexample",
+      "nc_failed_clause": null,
+      "pair": "eg202",
+      "failed_conjuncts": [
+       "A",
+       "Account",
+       "F1",
+       "F2"
+      ]
+     }
+    },
+    "g203": {
+     "O_anch": {
+      "kind": "F1Counterexample",
+      "nc_failed_clause": null,
+      "pair": "eg203",
+      "failed_conjuncts": [
+       "A",
+       "Account",
+       "F1",
+       "F2"
+      ]
+     }
+    },
+    "g204": {
+     "O_anch": {
+      "kind": "F1Counterexample",
+      "nc_failed_clause": null,
+      "pair": "eg204",
+      "failed_conjuncts": [
+       "A",
+       "Account",
+       "F1",
+       "F2"
+      ]
+     }
+    },
+    "g205": {
+     "O_anch": {
+      "kind": "F1Counterexample",
+      "nc_failed_clause": null,
+      "pair": "eg205",
+      "failed_conjuncts": [
+       "A",
+       "Account",
+       "F1",
+       "F2"
+      ]
+     }
+    },
+    "g206": {
+     "O_anch": {
+      "kind": "F1Counterexample",
+      "nc_failed_clause": null,
+      "pair": "eg206",
+      "failed_conjuncts": [
+       "A",
+       "Account",
+       "F1",
+       "F2"
+      ]
+     }
+    },
+    "g207": {
+     "O_anch": {
+      "kind": "F1Counterexample",
+      "nc_failed_clause": null,
+      "pair": "eg207",
+      "failed_conjuncts": [
+       "A",
+       "Account",
+       "F1",
+       "F2"
+      ]
+     }
+    },
+    "g211": {
+     "O_anch": {
+      "kind": "F1Counterexample",
+      "nc_failed_clause": null,
+      "pair": "eg211",
+      "failed_conjuncts": [
+       "A",
+       "Account",
+       "F1",
+       "F2"
+      ]
+     }
+    },
+    "g212": {
+     "O_anch": {
+      "kind": "F1Counterexample",
+      "nc_failed_clause": null,
+      "pair": "eg212",
+      "failed_conjuncts": [
+       "A",
+       "Account",
+       "F1",
+       "F2"
+      ]
+     }
+    },
+    "g213": {
+     "O_anch": {
+      "kind": "F1Counterexample",
+      "nc_failed_clause": null,
+      "pair": "eg213",
+      "failed_conjuncts": [
+       "A",
+       "Account",
+       "F1",
+       "F2"
+      ]
+     }
+    },
+    "g214": {
+     "O_anch": {
+      "kind": "F1Counterexample",
+      "nc_failed_clause": null,
+      "pair": "eg214",
+      "failed_conjuncts": [
+       "A",
+       "Account",
+       "F1",
+       "F2"
+      ]
+     }
+    },
+    "g215": {
+     "O_anch": {
+      "kind": "F1Counterexample",
+      "nc_failed_clause": null,
+      "pair": "eg215",
+      "failed_conjuncts": [
+       "A",
+       "Account",
+       "F1",
+       "F2"
+      ]
+     }
+    },
+    "g216": {
+     "O_anch": {
+      "kind": "F1Counterexample",
+      "nc_failed_clause": null,
+      "pair": "eg216",
+      "failed_conjuncts": [
+       "A",
+       "Account",
+       "F1",
+       "F2"
+      ]
+     }
+    },
+    "g220": {
+     "O_anch": {
+      "kind": "F1Counterexample",
+      "nc_failed_clause": null,
+      "pair": "eg220",
+      "failed_conjuncts": [
+       "A",
+       "Account",
+       "F1",
+       "F2"
+      ]
+     }
+    },
+    "g221": {
+     "O_anch": {
+      "kind": "F1Counterexample",
+      "nc_failed_clause": null,
+      "pair": "eg221",
+      "failed_conjuncts": [
+       "A",
+       "Account",
+       "F1",
+       "F2"
+      ]
+     }
+    },
+    "g222": {
+     "O_anch": {
+      "kind": "F1Counterexample",
+      "nc_failed_clause": null,
+      "pair": "eg222",
+      "failed_conjuncts": [
+       "A",
+       "Account",
+       "F1",
+       "F2"
+      ]
+     }
+    },
+    "g223": {
+     "O_anch": {
+      "kind": "F1Counterexample",
+      "nc_failed_clause": null,
+      "pair": "eg223",
+      "failed_conjuncts": [
+       "A",
+       "Account",
+       "F1",
+       "F2"
+      ]
+     }
+    },
+    "g224": {
+     "O_anch": {
+      "kind": "F1Counterexample",
+      "nc_failed_clause": null,
+      "pair": "eg224",
+      "failed_conjuncts": [
+       "A",
+       "Account",
+       "F1",
+       "F2"
+      ]
+     }
+    },
+    "g225": {
+     "O_anch": {
+      "kind": "F1Counterexample",
+      "nc_failed_clause": null,
+      "pair": "eg225",
+      "failed_conjuncts": [
+       "A",
+       "Account",
+       "F1",
+       "F2"
+      ]
+     }
+    },
+    "g229": {
+     "O_anch": {
+      "kind": "F1Counterexample",
+      "nc_failed_clause": null,
+      "pair": "eg229",
+      "failed_conjuncts": [
+       "A",
+       "Account",
+       "F1",
+       "F2"
+      ]
+     }
+    },
+    "g230": {
+     "O_anch": {
+      "kind": "F1Counterexample",
+      "nc_failed_clause": null,
+      "pair": "eg230",
+      "failed_conjuncts": [
+       "A",
+       "Account",
+       "F1",
+       "F2"
+      ]
+     }
+    },
+    "g231": {
+     "O_anch": {
+      "kind": "F1Counterexample",
+      "nc_failed_clause": null,
+      "pair": "eg231",
+      "failed_conjuncts": [
+       "A",
+       "Account",
+       "F1",
+       "F2"
+      ]
+     }
+    },
+    "g232": {
+     "O_anch": {
+      "kind": "F1Counterexample",
+      "nc_failed_clause": null,
+      "pair": "eg232",
+      "failed_conjuncts": [
+       "A",
+       "Account",
+       "F1",
+       "F2"
+      ]
+     }
+    },
+    "g233": {
+     "O_anch": {
+      "kind": "F1Counterexample",
+      "nc_failed_clause": null,
+      "pair": "eg233",
+      "failed_conjuncts": [
+       "A",
+       "Account",
+       "F1",
+       "F2"
+      ]
+     }
+    },
+    "g234": {
+     "O_anch": {
+      "kind": "F1Counterexample",
+      "nc_failed_clause": null,
+      "pair": "eg234",
+      "failed_conjuncts": [
+       "A",
+       "Account",
+       "F1",
+       "F2"
+      ]
+     }
+    },
+    "g238": {
+     "O_anch": {
+      "kind": "F1Counterexample",
+      "nc_failed_clause": null,
+      "pair": "eg238",
+      "failed_conjuncts": [
+       "A",
+       "Account",
+       "F1",
+       "F2"
+      ]
+     }
+    },
+    "g239": {
+     "O_anch": {
+      "kind": "F1Counterexample",
+      "nc_failed_clause": "NC-2b",
+      "pair": "eg239",
+      "failed_conjuncts": [
+       "A",
+       "Account",
+       "F1",
+       "F2",
+       "NonCircular",
+       "NonVacuous"
+      ]
+     }
+    },
+    "g240": {
+     "O_anch": {
+      "kind": "F1Counterexample",
+      "nc_failed_clause": null,
+      "pair": "eg240",
+      "failed_conjuncts": [
+       "A",
+       "Account",
+       "F1",
+       "F2"
+      ]
+     }
+    },
+    "g241": {
+     "O_anch": {
+      "kind": "F1Counterexample",
+      "nc_failed_clause": null,
+      "pair": "eg241",
+      "failed_conjuncts": [
+       "A",
+       "Account",
+       "F1",
+       "F2"
+      ]
+     }
+    },
+    "g242": {
+     "O_anch": {
+      "kind": "F1Counterexample",
+      "nc_failed_clause": "NC-2b",
+      "pair": "eg242",
+      "failed_conjuncts": [
+       "A",
+       "Account",
+       "F1",
+       "F2",
+       "NonCircular",
+       "NonVacuous"
+      ]
+     }
+    },
+    "g243": {
+     "O_anch": {
+      "kind": "F1Counterexample",
+      "nc_failed_clause": null,
+      "pair": "eg243",
+      "failed_conjuncts": [
+       "A",
+       "Account",
+       "F1",
+       "F2"
+      ]
+     }
+    },
+    "W5_pass_11_20": {
+     "O_anch": {
+      "kind": "F1Counterexample",
+      "nc_failed_clause": null,
+      "pair": "eW5_pass_11_20",
+      "failed_conjuncts": [
+       "A",
+       "Account",
+       "F1",
+       "F2"
+      ]
+     }
+    },
+    "W5_pass_9_10": {
+     "O_anch": {
+      "kind": "F1Counterexample",
+      "nc_failed_clause": null,
+      "pair": "eW5_pass_9_10",
+      "failed_conjuncts": [
+       "A",
+       "Account",
+       "F1",
+       "F2"
+      ]
+     }
+    },
+    "Wc_pass_11_20": {
+     "O_anch": {
+      "kind": "F1Counterexample",
+      "nc_failed_clause": null,
+      "pair": "eWc_pass_11_20",
+      "failed_conjuncts": [
+       "A",
+       "Account",
+       "F1",
+       "F2"
+      ]
+     }
+    },
+    "Wc_pass_9_10": {
+     "O_anch": {
+      "kind": "F1Counterexample",
+      "nc_failed_clause": null,
+      "pair": "eWc_pass_9_10",
+      "failed_conjuncts": [
+       "A",
+       "Account",
+       "F1",
+       "F2"
+      ]
+     }
+    }
+   }
+  },
+  "strengthened_v2_assigned/pos": {
+   "found": [
+    "g004",
+    "g005",
+    "g006",
+    "g007",
+    "g008",
+    "g009",
+    "g013",
+    "g014",
+    "g015",
+    "g016",
+    "g017",
+    "g018",
+    "g022",
+    "g023",
+    "g024",
+    "g025",
+    "g026",
+    "g027",
+    "g031",
+    "g032",
+    "g033",
+    "g034",
+    "g035",
+    "g036",
+    "g040",
+    "g041",
+    "g042",
+    "g043",
+    "g044",
+    "g045",
+    "g049",
+    "g050",
+    "g051",
+    "g052",
+    "g053",
+    "g054",
+    "g058",
+    "g059",
+    "g060",
+    "g061",
+    "g062",
+    "g063",
+    "g067",
+    "g068",
+    "g069",
+    "g070",
+    "g071",
+    "g072",
+    "g076",
+    "g077",
+    "g078",
+    "g079",
+    "g080",
+    "g081",
+    "g085",
+    "g086",
+    "g087",
+    "g088",
+    "g089",
+    "g090",
+    "g094",
+    "g095",
+    "g096",
+    "g097",
+    "g098",
+    "g099",
+    "g103",
+    "g104",
+    "g105",
+    "g106",
+    "g107",
+    "g108",
+    "g112",
+    "g113",
+    "g114",
+    "g115",
+    "g116",
+    "g117",
+    "g121",
+    "g122",
+    "g123",
+    "g124",
+    "g125",
+    "g126",
+    "g130",
+    "g131",
+    "g132",
+    "g133",
+    "g134",
+    "g135",
+    "g139",
+    "g140",
+    "g141",
+    "g142",
+    "g143",
+    "g144",
+    "g148",
+    "g149",
+    "g150",
+    "g151",
+    "g152",
+    "g153",
+    "g157",
+    "g158",
+    "g159",
+    "g160",
+    "g161",
+    "g162",
+    "g166",
+    "g167",
+    "g168",
+    "g169",
+    "g170",
+    "g171",
+    "g175",
+    "g176",
+    "g177",
+    "g178",
+    "g179",
+    "g180",
+    "g184",
+    "g185",
+    "g186",
+    "g187",
+    "g189",
+    "g193",
+    "g194",
+    "g195",
+    "g196",
+    "g197",
+    "g198",
+    "g202",
+    "g203",
+    "g204",
+    "g205",
+    "g206",
+    "g207",
+    "g211",
+    "g212",
+    "g213",
+    "g214",
+    "g215",
+    "g216",
+    "g220",
+    "g221",
+    "g222",
+    "g223",
+    "g224",
+    "g225",
+    "g229",
+    "g230",
+    "g231",
+    "g232",
+    "g233",
+    "g234",
+    "g238",
+    "g239",
+    "g240",
+    "g241",
+    "g242",
+    "g243",
+    "W5_pass_11_20",
+    "W5_pass_9_10",
+    "Wc_pass_11_20",
+    "Wc_pass_9_10"
+   ],
+   "first": "g004",
+   "same_certified": [
+    "g001",
+    "g003",
+    "g010",
+    "g011",
+    "g012",
+    "g019",
+    "g020",
+    "g021",
+    "g028",
+    "g029",
+    "g030",
+    "g037",
+    "g038",
+    "g039",
+    "g046",
+    "g047",
+    "g048",
+    "g055",
+    "g056",
+    "g057",
+    "g064",
+    "g065",
+    "g066",
+    "g073",
+    "g074",
+    "g075",
+    "g082",
+    "g083",
+    "g084",
+    "g091",
+    "g092",
+    "g093",
+    "g100",
+    "g101",
+    "g102",
+    "g109",
+    "g110",
+    "g111",
+    "g118",
+    "g120",
+    "g127",
+    "g128",
+    "g129",
+    "g136",
+    "g137",
+    "g138",
+    "g145",
+    "g146",
+    "g147",
+    "g154",
+    "g155",
+    "g156",
+    "g163",
+    "g164",
+    "g165",
+    "g172",
+    "g173",
+    "g174",
+    "g181",
+    "g182",
+    "g183",
+    "g190",
+    "g191",
+    "g192",
+    "g199",
+    "g200",
+    "g201",
+    "g208",
+    "g209",
+    "g210",
+    "g217",
+    "g218",
+    "g219",
+    "g226",
+    "g227",
+    "g228",
+    "g235",
+    "g237",
+    "W5_DD_1_2",
+    "W5_DD_1",
+    "W5_Dd_1_2",
+    "W5_Dd_7_10",
+    "W5_start_1_20",
+    "W5_start_1_2",
+    "Wc_Dd_1_2",
+    "Wc_Dd_7_10",
+    "Wc_dd_1_2",
+    "Wc_dd_7_10",
+    "Wc_start_1_20",
+    "Wc_start_1_2"
+   ],
+   "same_refuted": [
+    "g002",
+    "g119",
+    "g188"
+   ],
+   "no_verdict": [],
+   "refutations": {
+    "g002": {
+     "Gu": {
+      "kind": "NonCircularityDefect",
+      "nc_failed_clause": "NC-3",
+      "pair": "none",
+      "failed_conjuncts": [
+       "Account",
+       "NonCircular"
+      ]
+     },
+     "O_anch": {
+      "kind": "NonCircularityDefect",
+      "nc_failed_clause": "NC-3",
+      "pair": "none",
+      "failed_conjuncts": [
+       "Account",
+       "NonCircular"
+      ]
+     }
+    },
+    "g004": {
+     "O_anch": {
+      "kind": "F1Counterexample",
+      "nc_failed_clause": null,
+      "pair": "eg004",
+      "failed_conjuncts": [
+       "A",
+       "Account",
+       "F1",
+       "F2"
+      ]
+     }
+    },
+    "g005": {
+     "O_anch": {
+      "kind": "F1Counterexample",
+      "nc_failed_clause": "NC-3",
+      "pair": "eg005",
+      "failed_conjuncts": [
+       "A",
+       "Account",
+       "F1",
+       "F2",
+       "NonCircular"
+      ]
+     }
+    },
+    "g006": {
+     "O_anch": {
+      "kind": "F1Counterexample",
+      "nc_failed_clause": null,
+      "pair": "eg006",
+      "failed_conjuncts": [
+       "A",
+       "Account",
+       "F1",
+       "F2"
+      ]
+     }
+    },
+    "g007": {
+     "O_anch": {
+      "kind": "F1Counterexample",
+      "nc_failed_clause": null,
+      "pair": "eg007",
+      "failed_conjuncts": [
+       "A",
+       "Account",
+       "F1",
+       "F2"
+      ]
+     }
+    },
+    "g008": {
+     "O_anch": {
+      "kind": "F1Counterexample",
+      "nc_failed_clause": "NC-3",
+      "pair": "eg008",
+      "failed_conjuncts": [
+       "A",
+       "Account",
+       "F1",
+       "F2",
+       "NonCircular"
+      ]
+     }
+    },
+    "g009": {
+     "O_anch": {
+      "kind": "F1Counterexample",
+      "nc_failed_clause": null,
+      "pair": "eg009",
+      "failed_conjuncts": [
+       "A",
+       "Account",
+       "F1",
+       "F2"
+      ]
+     }
+    },
+    "g013": {
+     "O_anch": {
+      "kind": "F1Counterexample",
+      "nc_failed_clause": null,
+      "pair": "eg013",
+      "failed_conjuncts": [
+       "A",
+       "Account",
+       "F1",
+       "F2"
+      ]
+     }
+    },
+    "g014": {
+     "O_anch": {
+      "kind": "F1Counterexample",
+      "nc_failed_clause": null,
+      "pair": "eg014",
+      "failed_conjuncts": [
+       "A",
+       "Account",
+       "F1",
+       "F2"
+      ]
+     }
+    },
+    "g015": {
+     "O_anch": {
+      "kind": "F1Counterexample",
+      "nc_failed_clause": null,
+      "pair": "eg015",
+      "failed_conjuncts": [
+       "A",
+       "Account",
+       "F1",
+       "F2"
+      ]
+     }
+    },
+    "g016": {
+     "O_anch": {
+      "kind": "F1Counterexample",
+      "nc_failed_clause": null,
+      "pair": "eg016",
+      "failed_conjuncts": [
+       "A",
+       "Account",
+       "F1",
+       "F2"
+      ]
+     }
+    },
+    "g017": {
+     "O_anch": {
+      "kind": "F1Counterexample",
+      "nc_failed_clause": null,
+      "pair": "eg017",
+      "failed_conjuncts": [
+       "A",
+       "Account",
+       "F1",
+       "F2"
+      ]
+     }
+    },
+    "g018": {
+     "O_anch": {
+      "kind": "F1Counterexample",
+      "nc_failed_clause": null,
+      "pair": "eg018",
+      "failed_conjuncts": [
+       "A",
+       "Account",
+       "F1",
+       "F2"
+      ]
+     }
+    },
+    "g022": {
+     "O_anch": {
+      "kind": "F1Counterexample",
+      "nc_failed_clause": null,
+      "pair": "eg022",
+      "failed_conjuncts": [
+       "A",
+       "Account",
+       "F1",
+       "F2"
+      ]
+     }
+    },
+    "g023": {
+     "O_anch": {
+      "kind": "F1Counterexample",
+      "nc_failed_clause": null,
+      "pair": "eg023",
+      "failed_conjuncts": [
+       "A",
+       "Account",
+       "F1",
+       "F2"
+      ]
+     }
+    },
+    "g024": {
+     "O_anch": {
+      "kind": "F1Counterexample",
+      "nc_failed_clause": null,
+      "pair": "eg024",
+      "failed_conjuncts": [
+       "A",
+       "Account",
+       "F1",
+       "F2"
+      ]
+     }
+    },
+    "g025": {
+     "O_anch": {
+      "kind": "F1Counterexample",
+      "nc_failed_clause": null,
+      "pair": "eg025",
+      "failed_conjuncts": [
+       "A",
+       "Account",
+       "F1",
+       "F2"
+      ]
+     }
+    },
+    "g026": {
+     "O_anch": {
+      "kind": "F1Counterexample",
+      "nc_failed_clause": null,
+      "pair": "eg026",
+      "failed_conjuncts": [
+       "A",
+       "Account",
+       "F1",
+       "F2"
+      ]
+     }
+    },
+    "g027": {
+     "O_anch": {
+      "kind": "F1Counterexample",
+      "nc_failed_clause": null,
+      "pair": "eg027",
+      "failed_conjuncts": [
+       "A",
+       "Account",
+       "F1",
+       "F2"
+      ]
+     }
+    },
+    "g031": {
+     "O_anch": {
+      "kind": "F1Counterexample",
+      "nc_failed_clause": null,
+      "pair": "eg031",
+      "failed_conjuncts": [
+       "A",
+       "Account",
+       "F1",
+       "F2"
+      ]
+     }
+    },
+    "g032": {
+     "O_anch": {
+      "kind": "F1Counterexample",
+      "nc_failed_clause": null,
+      "pair": "eg032",
+      "failed_conjuncts": [
+       "A",
+       "Account",
+       "F1",
+       "F2"
+      ]
+     }
+    },
+    "g033": {
+     "O_anch": {
+      "kind": "F1Counterexample",
+      "nc_failed_clause": null,
+      "pair": "eg033",
+      "failed_conjuncts": [
+       "A",
+       "Account",
+       "F1",
+       "F2"
+      ]
+     }
+    },
+    "g034": {
+     "O_anch": {
+      "kind": "F1Counterexample",
+      "nc_failed_clause": null,
+      "pair": "eg034",
+      "failed_conjuncts": [
+       "A",
+       "Account",
+       "F1",
+       "F2"
+      ]
+     }
+    },
+    "g035": {
+     "O_anch": {
+      "kind": "F1Counterexample",
+      "nc_failed_clause": null,
+      "pair": "eg035",
+      "failed_conjuncts": [
+       "A",
+       "Account",
+       "F1",
+       "F2"
+      ]
+     }
+    },
+    "g036": {
+     "O_anch": {
+      "kind": "F1Counterexample",
+      "nc_failed_clause": null,
+      "pair": "eg036",
+      "failed_conjuncts": [
+       "A",
+       "Account",
+       "F1",
+       "F2"
+      ]
+     }
+    },
+    "g040": {
+     "O_anch": {
+      "kind": "F1Counterexample",
+      "nc_failed_clause": null,
+      "pair": "eg040",
+      "failed_conjuncts": [
+       "A",
+       "Account",
+       "F1",
+       "F2"
+      ]
+     }
+    },
+    "g041": {
+     "O_anch": {
+      "kind": "F1Counterexample",
+      "nc_failed_clause": null,
+      "pair": "eg041",
+      "failed_conjuncts": [
+       "A",
+       "Account",
+       "F1",
+       "F2"
+      ]
+     }
+    },
+    "g042": {
+     "O_anch": {
+      "kind": "F1Counterexample",
+      "nc_failed_clause": null,
+      "pair": "eg042",
+      "failed_conjuncts": [
+       "A",
+       "Account",
+       "F1",
+       "F2"
+      ]
+     }
+    },
+    "g043": {
+     "O_anch": {
+      "kind": "F1Counterexample",
+      "nc_failed_clause": null,
+      "pair": "eg043",
+      "failed_conjuncts": [
+       "A",
+       "Account",
+       "F1",
+       "F2"
+      ]
+     }
+    },
+    "g044": {
+     "O_anch": {
+      "kind": "F1Counterexample",
+      "nc_failed_clause": null,
+      "pair": "eg044",
+      "failed_conjuncts": [
+       "A",
+       "Account",
+       "F1",
+       "F2"
+      ]
+     }
+    },
+    "g045": {
+     "O_anch": {
+      "kind": "F1Counterexample",
+      "nc_failed_clause": null,
+      "pair": "eg045",
+      "failed_conjuncts": [
+       "A",
+       "Account",
+       "F1",
+       "F2"
+      ]
+     }
+    },
+    "g049": {
+     "O_anch": {
+      "kind": "F1Counterexample",
+      "nc_failed_clause": null,
+      "pair": "eg049",
+      "failed_conjuncts": [
+       "A",
+       "Account",
+       "F1",
+       "F2"
+      ]
+     }
+    },
+    "g050": {
+     "O_anch": {
+      "kind": "F1Counterexample",
+      "nc_failed_clause": null,
+      "pair": "eg050",
+      "failed_conjuncts": [
+       "A",
+       "Account",
+       "F1",
+       "F2"
+      ]
+     }
+    },
+    "g051": {
+     "O_anch": {
+      "kind": "F1Counterexample",
+      "nc_failed_clause": null,
+      "pair": "eg051",
+      "failed_conjuncts": [
+       "A",
+       "Account",
+       "F1",
+       "F2"
+      ]
+     }
+    },
+    "g052": {
+     "O_anch": {
+      "kind": "F1Counterexample",
+      "nc_failed_clause": null,
+      "pair": "eg052",
+      "failed_conjuncts": [
+       "A",
+       "Account",
+       "F1",
+       "F2"
+      ]
+     }
+    },
+    "g053": {
+     "O_anch": {
+      "kind": "F1Counterexample",
+      "nc_failed_clause": null,
+      "pair": "eg053",
+      "failed_conjuncts": [
+       "A",
+       "Account",
+       "F1",
+       "F2"
+      ]
+     }
+    },
+    "g054": {
+     "O_anch": {
+      "kind": "F1Counterexample",
+      "nc_failed_clause": null,
+      "pair": "eg054",
+      "failed_conjuncts": [
+       "A",
+       "Account",
+       "F1",
+       "F2"
+      ]
+     }
+    },
+    "g058": {
+     "O_anch": {
+      "kind": "F1Counterexample",
+      "nc_failed_clause": null,
+      "pair": "eg058",
+      "failed_conjuncts": [
+       "A",
+       "Account",
+       "F1",
+       "F2"
+      ]
+     }
+    },
+    "g059": {
+     "O_anch": {
+      "kind": "F1Counterexample",
+      "nc_failed_clause": null,
+      "pair": "eg059",
+      "failed_conjuncts": [
+       "A",
+       "Account",
+       "F1",
+       "F2"
+      ]
+     }
+    },
+    "g060": {
+     "O_anch": {
+      "kind": "F1Counterexample",
+      "nc_failed_clause": null,
+      "pair": "eg060",
+      "failed_conjuncts": [
+       "A",
+       "Account",
+       "F1",
+       "F2"
+      ]
+     }
+    },
+    "g061": {
+     "O_anch": {
+      "kind": "F1Counterexample",
+      "nc_failed_clause": null,
+      "pair": "eg061",
+      "failed_conjuncts": [
+       "A",
+       "Account",
+       "F1",
+       "F2"
+      ]
+     }
+    },
+    "g062": {
+     "O_anch": {
+      "kind": "F1Counterexample",
+      "nc_failed_clause": null,
+      "pair": "eg062",
+      "failed_conjuncts": [
+       "A",
+       "Account",
+       "F1",
+       "F2"
+      ]
+     }
+    },
+    "g063": {
+     "O_anch": {
+      "kind": "F1Counterexample",
+      "nc_failed_clause": null,
+      "pair": "eg063",
+      "failed_conjuncts": [
+       "A",
+       "Account",
+       "F1",
+       "F2"
+      ]
+     }
+    },
+    "g067": {
+     "O_anch": {
+      "kind": "F1Counterexample",
+      "nc_failed_clause": null,
+      "pair": "eg067",
+      "failed_conjuncts": [
+       "A",
+       "Account",
+       "F1",
+       "F2"
+      ]
+     }
+    },
+    "g068": {
+     "O_anch": {
+      "kind": "F1Counterexample",
+      "nc_failed_clause": null,
+      "pair": "eg068",
+      "failed_conjuncts": [
+       "A",
+       "Account",
+       "F1",
+       "F2"
+      ]
+     }
+    },
+    "g069": {
+     "O_anch": {
+      "kind": "F1Counterexample",
+      "nc_failed_clause": null,
+      "pair": "eg069",
+      "failed_conjuncts": [
+       "A",
+       "Account",
+       "F1",
+       "F2"
+      ]
+     }
+    },
+    "g070": {
+     "O_anch": {
+      "kind": "F1Counterexample",
+      "nc_failed_clause": null,
+      "pair": "eg070",
+      "failed_conjuncts": [
+       "A",
+       "Account",
+       "F1",
+       "F2"
+      ]
+     }
+    },
+    "g071": {
+     "O_anch": {
+      "kind": "F1Counterexample",
+      "nc_failed_clause": null,
+      "pair": "eg071",
+      "failed_conjuncts": [
+       "A",
+       "Account",
+       "F1",
+       "F2"
+      ]
+     }
+    },
+    "g072": {
+     "O_anch": {
+      "kind": "F1Counterexample",
+      "nc_failed_clause": null,
+      "pair": "eg072",
+      "failed_conjuncts": [
+       "A",
+       "Account",
+       "F1",
+       "F2"
+      ]
+     }
+    },
+    "g076": {
+     "O_anch": {
+      "kind": "F1Counterexample",
+      "nc_failed_clause": null,
+      "pair": "eg076",
+      "failed_conjuncts": [
+       "A",
+       "Account",
+       "F1",
+       "F2"
+      ]
+     }
+    },
+    "g077": {
+     "O_anch": {
+      "kind": "F1Counterexample",
+      "nc_failed_clause": null,
+      "pair": "eg077",
+      "failed_conjuncts": [
+       "A",
+       "Account",
+       "F1",
+       "F2"
+      ]
+     }
+    },
+    "g078": {
+     "O_anch": {
+      "kind": "F1Counterexample",
+      "nc_failed_clause": null,
+      "pair": "eg078",
+      "failed_conjuncts": [
+       "A",
+       "Account",
+       "F1",
+       "F2"
+      ]
+     }
+    },
+    "g079": {
+     "O_anch": {
+      "kind": "F1Counterexample",
+      "nc_failed_clause": null,
+      "pair": "eg079",
+      "failed_conjuncts": [
+       "A",
+       "Account",
+       "F1",
+       "F2"
+      ]
+     }
+    },
+    "g080": {
+     "O_anch": {
+      "kind": "F1Counterexample",
+      "nc_failed_clause": null,
+      "pair": "eg080",
+      "failed_conjuncts": [
+       "A",
+       "Account",
+       "F1",
+       "F2"
+      ]
+     }
+    },
+    "g081": {
+     "O_anch": {
+      "kind": "F1Counterexample",
+      "nc_failed_clause": null,
+      "pair": "eg081",
+      "failed_conjuncts": [
+       "A",
+       "Account",
+       "F1",
+       "F2"
+      ]
+     }
+    },
+    "g085": {
+     "O_anch": {
+      "kind": "F1Counterexample",
+      "nc_failed_clause": null,
+      "pair": "eg085",
+      "failed_conjuncts": [
+       "A",
+       "Account",
+       "F1",
+       "F2"
+      ]
+     }
+    },
+    "g086": {
+     "O_anch": {
+      "kind": "F1Counterexample",
+      "nc_failed_clause": null,
+      "pair": "eg086",
+      "failed_conjuncts": [
+       "A",
+       "Account",
+       "F1",
+       "F2"
+      ]
+     }
+    },
+    "g087": {
+     "O_anch": {
+      "kind": "F1Counterexample",
+      "nc_failed_clause": null,
+      "pair": "eg087",
+      "failed_conjuncts": [
+       "A",
+       "Account",
+       "F1",
+       "F2"
+      ]
+     }
+    },
+    "g088": {
+     "O_anch": {
+      "kind": "F1Counterexample",
+      "nc_failed_clause": null,
+      "pair": "eg088",
+      "failed_conjuncts": [
+       "A",
+       "Account",
+       "F1",
+       "F2"
+      ]
+     }
+    },
+    "g089": {
+     "O_anch": {
+      "kind": "F1Counterexample",
+      "nc_failed_clause": null,
+      "pair": "eg089",
+      "failed_conjuncts": [
+       "A",
+       "Account",
+       "F1",
+       "F2"
+      ]
+     }
+    },
+    "g090": {
+     "O_anch": {
+      "kind": "F1Counterexample",
+      "nc_failed_clause": null,
+      "pair": "eg090",
+      "failed_conjuncts": [
+       "A",
+       "Account",
+       "F1",
+       "F2"
+      ]
+     }
+    },
+    "g094": {
+     "O_anch": {
+      "kind": "F1Counterexample",
+      "nc_failed_clause": null,
+      "pair": "eg094",
+      "failed_conjuncts": [
+       "A",
+       "Account",
+       "F1",
+       "F2"
+      ]
+     }
+    },
+    "g095": {
+     "O_anch": {
+      "kind": "F1Counterexample",
+      "nc_failed_clause": null,
+      "pair": "eg095",
+      "failed_conjuncts": [
+       "A",
+       "Account",
+       "F1",
+       "F2"
+      ]
+     }
+    },
+    "g096": {
+     "O_anch": {
+      "kind": "F1Counterexample",
+      "nc_failed_clause": null,
+      "pair": "eg096",
+      "failed_conjuncts": [
+       "A",
+       "Account",
+       "F1",
+       "F2"
+      ]
+     }
+    },
+    "g097": {
+     "O_anch": {
+      "kind": "F1Counterexample",
+      "nc_failed_clause": null,
+      "pair": "eg097",
+      "failed_conjuncts": [
+       "A",
+       "Account",
+       "F1",
+       "F2"
+      ]
+     }
+    },
+    "g098": {
+     "O_anch": {
+      "kind": "F1Counterexample",
+      "nc_failed_clause": null,
+      "pair": "eg098",
+      "failed_conjuncts": [
+       "A",
+       "Account",
+       "F1",
+       "F2"
+      ]
+     }
+    },
+    "g099": {
+     "O_anch": {
+      "kind": "F1Counterexample",
+      "nc_failed_clause": null,
+      "pair": "eg099",
+      "failed_conjuncts": [
+       "A",
+       "Account",
+       "F1",
+       "F2"
+      ]
+     }
+    },
+    "g103": {
+     "O_anch": {
+      "kind": "F1Counterexample",
+      "nc_failed_clause": null,
+      "pair": "eg103",
+      "failed_conjuncts": [
+       "A",
+       "Account",
+       "F1",
+       "F2"
+      ]
+     }
+    },
+    "g104": {
+     "O_anch": {
+      "kind": "F1Counterexample",
+      "nc_failed_clause": null,
+      "pair": "eg104",
+      "failed_conjuncts": [
+       "A",
+       "Account",
+       "F1",
+       "F2"
+      ]
+     }
+    },
+    "g105": {
+     "O_anch": {
+      "kind": "F1Counterexample",
+      "nc_failed_clause": null,
+      "pair": "eg105",
+      "failed_conjuncts": [
+       "A",
+       "Account",
+       "F1",
+       "F2"
+      ]
+     }
+    },
+    "g106": {
+     "O_anch": {
+      "kind": "F1Counterexample",
+      "nc_failed_clause": null,
+      "pair": "eg106",
+      "failed_conjuncts": [
+       "A",
+       "Account",
+       "F1",
+       "F2"
+      ]
+     }
+    },
+    "g107": {
+     "O_anch": {
+      "kind": "F1Counterexample",
+      "nc_failed_clause": null,
+      "pair": "eg107",
+      "failed_conjuncts": [
+       "A",
+       "Account",
+       "F1",
+       "F2"
+      ]
+     }
+    },
+    "g108": {
+     "O_anch": {
+      "kind": "F1Counterexample",
+      "nc_failed_clause": null,
+      "pair": "eg108",
+      "failed_conjuncts": [
+       "A",
+       "Account",
+       "F1",
+       "F2"
+      ]
+     }
+    },
+    "g112": {
+     "O_anch": {
+      "kind": "F1Counterexample",
+      "nc_failed_clause": null,
+      "pair": "eg112",
+      "failed_conjuncts": [
+       "A",
+       "Account",
+       "F1",
+       "F2"
+      ]
+     }
+    },
+    "g113": {
+     "O_anch": {
+      "kind": "F1Counterexample",
+      "nc_failed_clause": null,
+      "pair": "eg113",
+      "failed_conjuncts": [
+       "A",
+       "Account",
+       "F1",
+       "F2"
+      ]
+     }
+    },
+    "g114": {
+     "O_anch": {
+      "kind": "F1Counterexample",
+      "nc_failed_clause": null,
+      "pair": "eg114",
+      "failed_conjuncts": [
+       "A",
+       "Account",
+       "F1",
+       "F2"
+      ]
+     }
+    },
+    "g115": {
+     "O_anch": {
+      "kind": "F1Counterexample",
+      "nc_failed_clause": null,
+      "pair": "eg115",
+      "failed_conjuncts": [
+       "A",
+       "Account",
+       "F1",
+       "F2"
+      ]
+     }
+    },
+    "g116": {
+     "O_anch": {
+      "kind": "F1Counterexample",
+      "nc_failed_clause": null,
+      "pair": "eg116",
+      "failed_conjuncts": [
+       "A",
+       "Account",
+       "F1",
+       "F2"
+      ]
+     }
+    },
+    "g117": {
+     "O_anch": {
+      "kind": "F1Counterexample",
+      "nc_failed_clause": null,
+      "pair": "eg117",
+      "failed_conjuncts": [
+       "A",
+       "Account",
+       "F1",
+       "F2"
+      ]
+     }
+    },
+    "g119": {
+     "Gu": {
+      "kind": "NonCircularityDefect",
+      "nc_failed_clause": "NC-3",
+      "pair": "none",
+      "failed_conjuncts": [
+       "Account",
+       "NonCircular"
+      ]
+     },
+     "O_anch": {
+      "kind": "NonCircularityDefect",
+      "nc_failed_clause": "NC-3",
+      "pair": "none",
+      "failed_conjuncts": [
+       "Account",
+       "NonCircular"
+      ]
+     }
+    },
+    "g121": {
+     "O_anch": {
+      "kind": "F1Counterexample",
+      "nc_failed_clause": null,
+      "pair": "eg121",
+      "failed_conjuncts": [
+       "A",
+       "Account",
+       "F1",
+       "F2"
+      ]
+     }
+    },
+    "g122": {
+     "O_anch": {
+      "kind": "F1Counterexample",
+      "nc_failed_clause": "NC-3",
+      "pair": "eg122",
+      "failed_conjuncts": [
+       "A",
+       "Account",
+       "F1",
+       "F2",
+       "NonCircular"
+      ]
+     }
+    },
+    "g123": {
+     "O_anch": {
+      "kind": "F1Counterexample",
+      "nc_failed_clause": null,
+      "pair": "eg123",
+      "failed_conjuncts": [
+       "A",
+       "Account",
+       "F1",
+       "F2"
+      ]
+     }
+    },
+    "g124": {
+     "O_anch": {
+      "kind": "F1Counterexample",
+      "nc_failed_clause": null,
+      "pair": "eg124",
+      "failed_conjuncts": [
+       "A",
+       "Account",
+       "F1",
+       "F2"
+      ]
+     }
+    },
+    "g125": {
+     "O_anch": {
+      "kind": "F1Counterexample",
+      "nc_failed_clause": "NC-3",
+      "pair": "eg125",
+      "failed_conjuncts": [
+       "A",
+       "Account",
+       "F1",
+       "F2",
+       "NonCircular"
+      ]
+     }
+    },
+    "g126": {
+     "O_anch": {
+      "kind": "F1Counterexample",
+      "nc_failed_clause": null,
+      "pair": "eg126",
+      "failed_conjuncts": [
+       "A",
+       "Account",
+       "F1",
+       "F2"
+      ]
+     }
+    },
+    "g130": {
+     "O_anch": {
+      "kind": "F1Counterexample",
+      "nc_failed_clause": null,
+      "pair": "eg130",
+      "failed_conjuncts": [
+       "A",
+       "Account",
+       "F1",
+       "F2"
+      ]
+     }
+    },
+    "g131": {
+     "O_anch": {
+      "kind": "F1Counterexample",
+      "nc_failed_clause": null,
+      "pair": "eg131",
+      "failed_conjuncts": [
+       "A",
+       "Account",
+       "F1",
+       "F2"
+      ]
+     }
+    },
+    "g132": {
+     "O_anch": {
+      "kind": "F1Counterexample",
+      "nc_failed_clause": null,
+      "pair": "eg132",
+      "failed_conjuncts": [
+       "A",
+       "Account",
+       "F1",
+       "F2"
+      ]
+     }
+    },
+    "g133": {
+     "O_anch": {
+      "kind": "F1Counterexample",
+      "nc_failed_clause": null,
+      "pair": "eg133",
+      "failed_conjuncts": [
+       "A",
+       "Account",
+       "F1",
+       "F2"
+      ]
+     }
+    },
+    "g134": {
+     "O_anch": {
+      "kind": "F1Counterexample",
+      "nc_failed_clause": null,
+      "pair": "eg134",
+      "failed_conjuncts": [
+       "A",
+       "Account",
+       "F1",
+       "F2"
+      ]
+     }
+    },
+    "g135": {
+     "O_anch": {
+      "kind": "F1Counterexample",
+      "nc_failed_clause": null,
+      "pair": "eg135",
+      "failed_conjuncts": [
+       "A",
+       "Account",
+       "F1",
+       "F2"
+      ]
+     }
+    },
+    "g139": {
+     "O_anch": {
+      "kind": "F1Counterexample",
+      "nc_failed_clause": null,
+      "pair": "eg139",
+      "failed_conjuncts": [
+       "A",
+       "Account",
+       "F1",
+       "F2"
+      ]
+     }
+    },
+    "g140": {
+     "O_anch": {
+      "kind": "F1Counterexample",
+      "nc_failed_clause": null,
+      "pair": "eg140",
+      "failed_conjuncts": [
+       "A",
+       "Account",
+       "F1",
+       "F2"
+      ]
+     }
+    },
+    "g141": {
+     "O_anch": {
+      "kind": "F1Counterexample",
+      "nc_failed_clause": null,
+      "pair": "eg141",
+      "failed_conjuncts": [
+       "A",
+       "Account",
+       "F1",
+       "F2"
+      ]
+     }
+    },
+    "g142": {
+     "O_anch": {
+      "kind": "F1Counterexample",
+      "nc_failed_clause": null,
+      "pair": "eg142",
+      "failed_conjuncts": [
+       "A",
+       "Account",
+       "F1",
+       "F2"
+      ]
+     }
+    },
+    "g143": {
+     "O_anch": {
+      "kind": "F1Counterexample",
+      "nc_failed_clause": null,
+      "pair": "eg143",
+      "failed_conjuncts": [
+       "A",
+       "Account",
+       "F1",
+       "F2"
+      ]
+     }
+    },
+    "g144": {
+     "O_anch": {
+      "kind": "F1Counterexample",
+      "nc_failed_clause": null,
+      "pair": "eg144",
+      "failed_conjuncts": [
+       "A",
+       "Account",
+       "F1",
+       "F2"
+      ]
+     }
+    },
+    "g148": {
+     "O_anch": {
+      "kind": "F1Counterexample",
+      "nc_failed_clause": null,
+      "pair": "eg148",
+      "failed_conjuncts": [
+       "A",
+       "Account",
+       "F1",
+       "F2"
+      ]
+     }
+    },
+    "g149": {
+     "O_anch": {
+      "kind": "F1Counterexample",
+      "nc_failed_clause": null,
+      "pair": "eg149",
+      "failed_conjuncts": [
+       "A",
+       "Account",
+       "F1",
+       "F2"
+      ]
+     }
+    },
+    "g150": {
+     "O_anch": {
+      "kind": "F1Counterexample",
+      "nc_failed_clause": null,
+      "pair": "eg150",
+      "failed_conjuncts": [
+       "A",
+       "Account",
+       "F1",
+       "F2"
+      ]
+     }
+    },
+    "g151": {
+     "O_anch": {
+      "kind": "F1Counterexample",
+      "nc_failed_clause": null,
+      "pair": "eg151",
+      "failed_conjuncts": [
+       "A",
+       "Account",
+       "F1",
+       "F2"
+      ]
+     }
+    },
+    "g152": {
+     "O_anch": {
+      "kind": "F1Counterexample",
+      "nc_failed_clause": null,
+      "pair": "eg152",
+      "failed_conjuncts": [
+       "A",
+       "Account",
+       "F1",
+       "F2"
+      ]
+     }
+    },
+    "g153": {
+     "O_anch": {
+      "kind": "F1Counterexample",
+      "nc_failed_clause": null,
+      "pair": "eg153",
+      "failed_conjuncts": [
+       "A",
+       "Account",
+       "F1",
+       "F2"
+      ]
+     }
+    },
+    "g157": {
+     "O_anch": {
+      "kind": "F1Counterexample",
+      "nc_failed_clause": null,
+      "pair": "eg157",
+      "failed_conjuncts": [
+       "A",
+       "Account",
+       "F1",
+       "F2"
+      ]
+     }
+    },
+    "g158": {
+     "O_anch": {
+      "kind": "F1Counterexample",
+      "nc_failed_clause": null,
+      "pair": "eg158",
+      "failed_conjuncts": [
+       "A",
+       "Account",
+       "F1",
+       "F2"
+      ]
+     }
+    },
+    "g159": {
+     "O_anch": {
+      "kind": "F1Counterexample",
+      "nc_failed_clause": null,
+      "pair": "eg159",
+      "failed_conjuncts": [
+       "A",
+       "Account",
+       "F1",
+       "F2"
+      ]
+     }
+    },
+    "g160": {
+     "O_anch": {
+      "kind": "F1Counterexample",
+      "nc_failed_clause": null,
+      "pair": "eg160",
+      "failed_conjuncts": [
+       "A",
+       "Account",
+       "F1",
+       "F2"
+      ]
+     }
+    },
+    "g161": {
+     "O_anch": {
+      "kind": "F1Counterexample",
+      "nc_failed_clause": null,
+      "pair": "eg161",
+      "failed_conjuncts": [
+       "A",
+       "Account",
+       "F1",
+       "F2"
+      ]
+     }
+    },
+    "g162": {
+     "O_anch": {
+      "kind": "F1Counterexample",
+      "nc_failed_clause": null,
+      "pair": "eg162",
+      "failed_conjuncts": [
+       "A",
+       "Account",
+       "F1",
+       "F2"
+      ]
+     }
+    },
+    "g166": {
+     "O_anch": {
+      "kind": "F1Counterexample",
+      "nc_failed_clause": null,
+      "pair": "eg166",
+      "failed_conjuncts": [
+       "A",
+       "Account",
+       "F1",
+       "F2"
+      ]
+     }
+    },
+    "g167": {
+     "O_anch": {
+      "kind": "F1Counterexample",
+      "nc_failed_clause": null,
+      "pair": "eg167",
+      "failed_conjuncts": [
+       "A",
+       "Account",
+       "F1",
+       "F2"
+      ]
+     }
+    },
+    "g168": {
+     "O_anch": {
+      "kind": "F1Counterexample",
+      "nc_failed_clause": null,
+      "pair": "eg168",
+      "failed_conjuncts": [
+       "A",
+       "Account",
+       "F1",
+       "F2"
+      ]
+     }
+    },
+    "g169": {
+     "O_anch": {
+      "kind": "F1Counterexample",
+      "nc_failed_clause": null,
+      "pair": "eg169",
+      "failed_conjuncts": [
+       "A",
+       "Account",
+       "F1",
+       "F2"
+      ]
+     }
+    },
+    "g170": {
+     "O_anch": {
+      "kind": "F1Counterexample",
+      "nc_failed_clause": null,
+      "pair": "eg170",
+      "failed_conjuncts": [
+       "A",
+       "Account",
+       "F1",
+       "F2"
+      ]
+     }
+    },
+    "g171": {
+     "O_anch": {
+      "kind": "F1Counterexample",
+      "nc_failed_clause": null,
+      "pair": "eg171",
+      "failed_conjuncts": [
+       "A",
+       "Account",
+       "F1",
+       "F2"
+      ]
+     }
+    },
+    "g175": {
+     "O_anch": {
+      "kind": "F1Counterexample",
+      "nc_failed_clause": null,
+      "pair": "eg175",
+      "failed_conjuncts": [
+       "A",
+       "Account",
+       "F1",
+       "F2"
+      ]
+     }
+    },
+    "g176": {
+     "O_anch": {
+      "kind": "F1Counterexample",
+      "nc_failed_clause": null,
+      "pair": "eg176",
+      "failed_conjuncts": [
+       "A",
+       "Account",
+       "F1",
+       "F2"
+      ]
+     }
+    },
+    "g177": {
+     "O_anch": {
+      "kind": "F1Counterexample",
+      "nc_failed_clause": null,
+      "pair": "eg177",
+      "failed_conjuncts": [
+       "A",
+       "Account",
+       "F1",
+       "F2"
+      ]
+     }
+    },
+    "g178": {
+     "O_anch": {
+      "kind": "F1Counterexample",
+      "nc_failed_clause": null,
+      "pair": "eg178",
+      "failed_conjuncts": [
+       "A",
+       "Account",
+       "F1",
+       "F2"
+      ]
+     }
+    },
+    "g179": {
+     "O_anch": {
+      "kind": "F1Counterexample",
+      "nc_failed_clause": null,
+      "pair": "eg179",
+      "failed_conjuncts": [
+       "A",
+       "Account",
+       "F1",
+       "F2"
+      ]
+     }
+    },
+    "g180": {
+     "O_anch": {
+      "kind": "F1Counterexample",
+      "nc_failed_clause": null,
+      "pair": "eg180",
+      "failed_conjuncts": [
+       "A",
+       "Account",
+       "F1",
+       "F2"
+      ]
+     }
+    },
+    "g184": {
+     "O_anch": {
+      "kind": "F1Counterexample",
+      "nc_failed_clause": null,
+      "pair": "eg184",
+      "failed_conjuncts": [
+       "A",
+       "Account",
+       "F1",
+       "F2"
+      ]
+     }
+    },
+    "g185": {
+     "O_anch": {
+      "kind": "F1Counterexample",
+      "nc_failed_clause": null,
+      "pair": "eg185",
+      "failed_conjuncts": [
+       "A",
+       "Account",
+       "F1",
+       "F2"
+      ]
+     }
+    },
+    "g186": {
+     "O_anch": {
+      "kind": "F1Counterexample",
+      "nc_failed_clause": null,
+      "pair": "eg186",
+      "failed_conjuncts": [
+       "A",
+       "Account",
+       "F1",
+       "F2"
+      ]
+     }
+    },
+    "g187": {
+     "O_anch": {
+      "kind": "F1Counterexample",
+      "nc_failed_clause": null,
+      "pair": "eg187",
+      "failed_conjuncts": [
+       "A",
+       "Account",
+       "F1",
+       "F2"
+      ]
+     }
+    },
+    "g188": {
+     "Gu": {
+      "kind": "NonCircularityDefect",
+      "nc_failed_clause": "NC-3",
+      "pair": "none",
+      "failed_conjuncts": [
+       "Account",
+       "NonCircular"
+      ]
+     },
+     "O_anch": {
+      "kind": "F1Counterexample",
+      "nc_failed_clause": null,
+      "pair": "eg188",
+      "failed_conjuncts": [
+       "A",
+       "Account",
+       "F1",
+       "F2"
+      ]
+     }
+    },
+    "g189": {
+     "O_anch": {
+      "kind": "F1Counterexample",
+      "nc_failed_clause": null,
+      "pair": "eg189",
+      "failed_conjuncts": [
+       "A",
+       "Account",
+       "F1",
+       "F2"
+      ]
+     }
+    },
+    "g193": {
+     "O_anch": {
+      "kind": "F1Counterexample",
+      "nc_failed_clause": null,
+      "pair": "eg193",
+      "failed_conjuncts": [
+       "A",
+       "Account",
+       "F1",
+       "F2"
+      ]
+     }
+    },
+    "g194": {
+     "O_anch": {
+      "kind": "F1Counterexample",
+      "nc_failed_clause": null,
+      "pair": "eg194",
+      "failed_conjuncts": [
+       "A",
+       "Account",
+       "F1",
+       "F2"
+      ]
+     }
+    },
+    "g195": {
+     "O_anch": {
+      "kind": "F1Counterexample",
+      "nc_failed_clause": null,
+      "pair": "eg195",
+      "failed_conjuncts": [
+       "A",
+       "Account",
+       "F1",
+       "F2"
+      ]
+     }
+    },
+    "g196": {
+     "O_anch": {
+      "kind": "F1Counterexample",
+      "nc_failed_clause": null,
+      "pair": "eg196",
+      "failed_conjuncts": [
+       "A",
+       "Account",
+       "F1",
+       "F2"
+      ]
+     }
+    },
+    "g197": {
+     "O_anch": {
+      "kind": "F1Counterexample",
+      "nc_failed_clause": null,
+      "pair": "eg197",
+      "failed_conjuncts": [
+       "A",
+       "Account",
+       "F1",
+       "F2"
+      ]
+     }
+    },
+    "g198": {
+     "O_anch": {
+      "kind": "F1Counterexample",
+      "nc_failed_clause": null,
+      "pair": "eg198",
+      "failed_conjuncts": [
+       "A",
+       "Account",
+       "F1",
+       "F2"
+      ]
+     }
+    },
+    "g202": {
+     "O_anch": {
+      "kind": "F1Counterexample",
+      "nc_failed_clause": null,
+      "pair": "eg202",
+      "failed_conjuncts": [
+       "A",
+       "Account",
+       "F1",
+       "F2"
+      ]
+     }
+    },
+    "g203": {
+     "O_anch": {
+      "kind": "F1Counterexample",
+      "nc_failed_clause": null,
+      "pair": "eg203",
+      "failed_conjuncts": [
+       "A",
+       "Account",
+       "F1",
+       "F2"
+      ]
+     }
+    },
+    "g204": {
+     "O_anch": {
+      "kind": "F1Counterexample",
+      "nc_failed_clause": null,
+      "pair": "eg204",
+      "failed_conjuncts": [
+       "A",
+       "Account",
+       "F1",
+       "F2"
+      ]
+     }
+    },
+    "g205": {
+     "O_anch": {
+      "kind": "F1Counterexample",
+      "nc_failed_clause": null,
+      "pair": "eg205",
+      "failed_conjuncts": [
+       "A",
+       "Account",
+       "F1",
+       "F2"
+      ]
+     }
+    },
+    "g206": {
+     "O_anch": {
+      "kind": "F1Counterexample",
+      "nc_failed_clause": null,
+      "pair": "eg206",
+      "failed_conjuncts": [
+       "A",
+       "Account",
+       "F1",
+       "F2"
+      ]
+     }
+    },
+    "g207": {
+     "O_anch": {
+      "kind": "F1Counterexample",
+      "nc_failed_clause": null,
+      "pair": "eg207",
+      "failed_conjuncts": [
+       "A",
+       "Account",
+       "F1",
+       "F2"
+      ]
+     }
+    },
+    "g211": {
+     "O_anch": {
+      "kind": "F1Counterexample",
+      "nc_failed_clause": null,
+      "pair": "eg211",
+      "failed_conjuncts": [
+       "A",
+       "Account",
+       "F1",
+       "F2"
+      ]
+     }
+    },
+    "g212": {
+     "O_anch": {
+      "kind": "F1Counterexample",
+      "nc_failed_clause": null,
+      "pair": "eg212",
+      "failed_conjuncts": [
+       "A",
+       "Account",
+       "F1",
+       "F2"
+      ]
+     }
+    },
+    "g213": {
+     "O_anch": {
+      "kind": "F1Counterexample",
+      "nc_failed_clause": null,
+      "pair": "eg213",
+      "failed_conjuncts": [
+       "A",
+       "Account",
+       "F1",
+       "F2"
+      ]
+     }
+    },
+    "g214": {
+     "O_anch": {
+      "kind": "F1Counterexample",
+      "nc_failed_clause": null,
+      "pair": "eg214",
+      "failed_conjuncts": [
+       "A",
+       "Account",
+       "F1",
+       "F2"
+      ]
+     }
+    },
+    "g215": {
+     "O_anch": {
+      "kind": "F1Counterexample",
+      "nc_failed_clause": null,
+      "pair": "eg215",
+      "failed_conjuncts": [
+       "A",
+       "Account",
+       "F1",
+       "F2"
+      ]
+     }
+    },
+    "g216": {
+     "O_anch": {
+      "kind": "F1Counterexample",
+      "nc_failed_clause": null,
+      "pair": "eg216",
+      "failed_conjuncts": [
+       "A",
+       "Account",
+       "F1",
+       "F2"
+      ]
+     }
+    },
+    "g220": {
+     "O_anch": {
+      "kind": "F1Counterexample",
+      "nc_failed_clause": null,
+      "pair": "eg220",
+      "failed_conjuncts": [
+       "A",
+       "Account",
+       "F1",
+       "F2"
+      ]
+     }
+    },
+    "g221": {
+     "O_anch": {
+      "kind": "F1Counterexample",
+      "nc_failed_clause": null,
+      "pair": "eg221",
+      "failed_conjuncts": [
+       "A",
+       "Account",
+       "F1",
+       "F2"
+      ]
+     }
+    },
+    "g222": {
+     "O_anch": {
+      "kind": "F1Counterexample",
+      "nc_failed_clause": null,
+      "pair": "eg222",
+      "failed_conjuncts": [
+       "A",
+       "Account",
+       "F1",
+       "F2"
+      ]
+     }
+    },
+    "g223": {
+     "O_anch": {
+      "kind": "F1Counterexample",
+      "nc_failed_clause": null,
+      "pair": "eg223",
+      "failed_conjuncts": [
+       "A",
+       "Account",
+       "F1",
+       "F2"
+      ]
+     }
+    },
+    "g224": {
+     "O_anch": {
+      "kind": "F1Counterexample",
+      "nc_failed_clause": null,
+      "pair": "eg224",
+      "failed_conjuncts": [
+       "A",
+       "Account",
+       "F1",
+       "F2"
+      ]
+     }
+    },
+    "g225": {
+     "O_anch": {
+      "kind": "F1Counterexample",
+      "nc_failed_clause": null,
+      "pair": "eg225",
+      "failed_conjuncts": [
+       "A",
+       "Account",
+       "F1",
+       "F2"
+      ]
+     }
+    },
+    "g229": {
+     "O_anch": {
+      "kind": "F1Counterexample",
+      "nc_failed_clause": null,
+      "pair": "eg229",
+      "failed_conjuncts": [
+       "A",
+       "Account",
+       "F1",
+       "F2"
+      ]
+     }
+    },
+    "g230": {
+     "O_anch": {
+      "kind": "F1Counterexample",
+      "nc_failed_clause": null,
+      "pair": "eg230",
+      "failed_conjuncts": [
+       "A",
+       "Account",
+       "F1",
+       "F2"
+      ]
+     }
+    },
+    "g231": {
+     "O_anch": {
+      "kind": "F1Counterexample",
+      "nc_failed_clause": null,
+      "pair": "eg231",
+      "failed_conjuncts": [
+       "A",
+       "Account",
+       "F1",
+       "F2"
+      ]
+     }
+    },
+    "g232": {
+     "O_anch": {
+      "kind": "F1Counterexample",
+      "nc_failed_clause": null,
+      "pair": "eg232",
+      "failed_conjuncts": [
+       "A",
+       "Account",
+       "F1",
+       "F2"
+      ]
+     }
+    },
+    "g233": {
+     "O_anch": {
+      "kind": "F1Counterexample",
+      "nc_failed_clause": null,
+      "pair": "eg233",
+      "failed_conjuncts": [
+       "A",
+       "Account",
+       "F1",
+       "F2"
+      ]
+     }
+    },
+    "g234": {
+     "O_anch": {
+      "kind": "F1Counterexample",
+      "nc_failed_clause": null,
+      "pair": "eg234",
+      "failed_conjuncts": [
+       "A",
+       "Account",
+       "F1",
+       "F2"
+      ]
+     }
+    },
+    "g238": {
+     "O_anch": {
+      "kind": "F1Counterexample",
+      "nc_failed_clause": null,
+      "pair": "eg238",
+      "failed_conjuncts": [
+       "A",
+       "Account",
+       "F1",
+       "F2"
+      ]
+     }
+    },
+    "g239": {
+     "O_anch": {
+      "kind": "F1Counterexample",
+      "nc_failed_clause": "NC-3",
+      "pair": "eg239",
+      "failed_conjuncts": [
+       "A",
+       "Account",
+       "F1",
+       "F2",
+       "NonCircular",
+       "NonVacuous"
+      ]
+     }
+    },
+    "g240": {
+     "O_anch": {
+      "kind": "F1Counterexample",
+      "nc_failed_clause": null,
+      "pair": "eg240",
+      "failed_conjuncts": [
+       "A",
+       "Account",
+       "F1",
+       "F2"
+      ]
+     }
+    },
+    "g241": {
+     "O_anch": {
+      "kind": "F1Counterexample",
+      "nc_failed_clause": null,
+      "pair": "eg241",
+      "failed_conjuncts": [
+       "A",
+       "Account",
+       "F1",
+       "F2"
+      ]
+     }
+    },
+    "g242": {
+     "O_anch": {
+      "kind": "F1Counterexample",
+      "nc_failed_clause": "NC-3",
+      "pair": "eg242",
+      "failed_conjuncts": [
+       "A",
+       "Account",
+       "F1",
+       "F2",
+       "NonCircular",
+       "NonVacuous"
+      ]
+     }
+    },
+    "g243": {
+     "O_anch": {
+      "kind": "F1Counterexample",
+      "nc_failed_clause": null,
+      "pair": "eg243",
+      "failed_conjuncts": [
+       "A",
+       "Account",
+       "F1",
+       "F2"
+      ]
+     }
+    },
+    "W5_pass_11_20": {
+     "O_anch": {
+      "kind": "F1Counterexample",
+      "nc_failed_clause": null,
+      "pair": "eW5_pass_11_20",
+      "failed_conjuncts": [
+       "A",
+       "Account",
+       "F1",
+       "F2"
+      ]
+     }
+    },
+    "W5_pass_9_10": {
+     "O_anch": {
+      "kind": "F1Counterexample",
+      "nc_failed_clause": null,
+      "pair": "eW5_pass_9_10",
+      "failed_conjuncts": [
+       "A",
+       "Account",
+       "F1",
+       "F2"
+      ]
+     }
+    },
+    "Wc_pass_11_20": {
+     "O_anch": {
+      "kind": "F1Counterexample",
+      "nc_failed_clause": null,
+      "pair": "eWc_pass_11_20",
+      "failed_conjuncts": [
+       "A",
+       "Account",
+       "F1",
+       "F2"
+      ]
+     }
+    },
+    "Wc_pass_9_10": {
+     "O_anch": {
+      "kind": "F1Counterexample",
+      "nc_failed_clause": null,
+      "pair": "eWc_pass_9_10",
+      "failed_conjuncts": [
+       "A",
+       "Account",
+       "F1",
+       "F2"
+      ]
+     }
+    }
+   }
+  }
+ },
+ "checker_found_O_anch": {
+  "kind": "F1Counterexample",
+  "direction": "forward",
+  "at_own_edit": 165
+ },
+ "checker_found_with_nc": {
+  "strengthened_v1/pos": {
+   "g005": "NC-2b",
+   "g008": "NC-2b",
+   "g122": "NC-2b",
+   "g125": "NC-2b",
+   "g239": "NC-2b",
+   "g242": "NC-2b"
+  },
+  "strengthened_v2_assigned/pos": {
+   "g005": "NC-3",
+   "g008": "NC-3",
+   "g122": "NC-3",
+   "g125": "NC-3",
+   "g239": "NC-3",
+   "g242": "NC-3"
+  }
+ },
+ "controls": {
+  "strengthened_v1/pos": {
+   "W1": {
+    "Gu": "certified",
+    "O_anch": "certified"
+   },
+   "W2": {
+    "Gu": "certified",
+    "O_anch": "refuted"
+   },
+   "W3": {
+    "Gu": "certified",
+    "O_anch": "refuted"
+   },
+   "W4": {
+    "Gu": "certified",
+    "O_anch": "refuted"
+   },
+   "W5": {
+    "Gu": "certified",
+    "O_anch": "certified"
+   },
+   "Wc": {
+    "Gu": "certified",
+    "O_anch": "certified"
+   },
+   "Wt": {
+    "Gu": "certified",
+    "O_anch": "refuted"
+   }
+  },
+  "strengthened_v2_assigned/pos": {
+   "W1": {
+    "Gu": "certified",
+    "O_anch": "certified"
+   },
+   "W2": {
+    "Gu": "certified",
+    "O_anch": "refuted"
+   },
+   "W3": {
+    "Gu": "certified",
+    "O_anch": "refuted"
+   },
+   "W4": {
+    "Gu": "certified",
+    "O_anch": "refuted"
+   },
+   "W5": {
+    "Gu": "certified",
+    "O_anch": "certified"
+   },
+   "Wc": {
+    "Gu": "certified",
+    "O_anch": "certified"
+   },
+   "Wt": {
+    "Gu": "certified",
+    "O_anch": "refuted"
+   }
+  }
+ },
+ "runner": {
+  "G_on_S_GO": [
+   "holds",
+   "not applicable",
+   "read"
+  ],
+  "O_on_S_GO": {
+   "holds": 162,
+   "fails": 89
+  },
+  "O_Ob_on_S_OOb": {
+   "holds": 163,
+   "fails": 97
+  },
+  "Gl_on_grid": "holds",
+  "Gh_on_grid": "not applicable",
+  "Gl_max_error_on_grid": 0.0
+ },
+ "f1_runner": {
+  "G": {
+   "W0": [
+    "holds",
+    "not applicable",
+    "read"
+   ],
+   "W1": [
+    "holds",
+    "not applicable",
+    "read"
+   ],
+   "W2": [
+    "holds",
+    "not applicable",
+    "read"
+   ],
+   "W3": [
+    "holds",
+    "not applicable",
+    "read"
+   ],
+   "W4": [
+    "holds",
+    "not applicable",
+    "read"
+   ],
+   "W5": [
+    "holds",
+    "not applicable",
+    "read"
+   ],
+   "W6": [
+    "holds",
+    "not applicable",
+    "read"
+   ],
+   "B1": [
+    "not applicable",
+    "holds",
+    "not applicable"
+   ]
+  },
+  "O": {
+   "W0": [
+    "holds"
+   ],
+   "W1": [
+    "holds"
+   ],
+   "W2": [
+    "fails"
+   ],
+   "W3": [
+    "fails"
+   ],
+   "W4": [
+    "fails"
+   ],
+   "W5": [
+    "holds"
+   ],
+   "W6": [
+    "fails"
+   ],
+   "B1": [
+    "holds"
+   ]
+  },
+  "Ob": {
+   "W0": [
+    "holds"
+   ],
+   "W1": [
+    "holds"
+   ],
+   "W2": [
+    "fails"
+   ],
+   "W3": [
+    "fails"
+   ],
+   "W4": [
+    "fails"
+   ],
+   "W5": [
+    "holds"
+   ],
+   "W6": [
+    "fails"
+   ],
+   "B1": [
+    "not applicable"
+   ]
+  },
+  "Gl": {
+   "W0": [
+    "holds"
+   ],
+   "W1": [
+    "holds"
+   ],
+   "W2": [
+    "holds"
+   ],
+   "W3": [
+    "holds"
+   ],
+   "W4": [
+    "holds"
+   ],
+   "W5": [
+    "holds"
+   ],
+   "W6": [
+    "holds"
+   ],
+   "B1": [
+    "not applicable"
+   ]
+  },
+  "Gh": {
+   "W0": [
+    "not applicable"
+   ],
+   "W1": [
+    "not applicable"
+   ],
+   "W2": [
+    "not applicable"
+   ],
+   "W3": [
+    "not applicable"
+   ],
+   "W4": [
+    "not applicable"
+   ],
+   "W5": [
+    "not applicable"
+   ],
+   "W6": [
+    "not applicable"
+   ],
+   "B1": [
+    "not applicable"
+   ]
+  }
+ },
+ "x9": {
+  "Gl": {
+   "E0": "holds",
+   "L0": "fails",
+   "L001": "fails",
+   "L01": "fails",
+   "L05": "fails",
+   "H0": "fails",
+   "H001": "fails",
+   "H01": "fails",
+   "H05": "fails",
+   "N": "holds"
+  },
+  "Gh": {
+   "E0": "holds",
+   "L0": "holds",
+   "L001": "fails",
+   "L01": "fails",
+   "L05": "fails",
+   "H0": "holds",
+   "H001": "fails",
+   "H01": "fails",
+   "H05": "fails",
+   "N": "fails"
+  }
+ },
+ "gl_gh": {
+  "L2": {
+   "stated": "T_gl1",
+   "tie": "not compared",
+   "search": "R4",
+   "outcome": "none_found_in_set"
+  },
+  "L3": {
+   "stated": "T_gl2",
+   "tie": "separated",
+   "separating": [
+    "L0",
+    "H0",
+    "N"
+   ],
+   "kinds_added": [
+    "locus#2",
+    "recombine",
+    "start haplotype",
+    "survive het@2",
+    "survive hom@2",
+    "survive-across-loci"
+   ],
+   "outside_L2": [
+    "locus#2",
+    "recombine",
+    "start haplotype",
+    "survive het@2",
+    "survive hom@2",
+    "survive-across-loci"
+   ]
+  }
+ },
+ "kinds": {
+  "W0": [
+   "heredity",
+   "locus#1",
+   "per-organism",
+   "run",
+   "start allele",
+   "survive het@1",
+   "survive hom@1"
+  ],
+  "W2": [
+   "heredity",
+   "locus#1",
+   "pass het@1",
+   "per-organism",
+   "run",
+   "start allele",
+   "survive het@1",
+   "survive hom@1"
+  ],
+  "B1": [
+   "heredity",
+   "run",
+   "start dist",
+   "survive trait",
+   "trait"
+  ],
+  "L0": [
+   "heredity",
+   "locus#1",
+   "locus#2",
+   "per-organism",
+   "recombine",
+   "run",
+   "start haplotype",
+   "survive het@1",
+   "survive het@2",
+   "survive hom@1",
+   "survive hom@2",
+   "survive-across-loci"
+  ],
+  "L2_language": [
+   "heredity",
+   "locus#1",
+   "pass het@1",
+   "per-organism",
+   "run",
+   "start allele",
+   "start dist",
+   "survive het@1",
+   "survive hom@1",
+   "survive trait",
+   "trait"
+  ],
+  "L3_adds": [
+   "locus#2",
+   "recombine",
+   "start haplotype",
+   "survive het@2",
+   "survive hom@2",
+   "survive-across-loci"
+  ]
+ },
+ "record": {
+  "set_statements": 269,
+  "set_refusals": 1,
+  "set_inputs": 4,
+  "stated_worlds_inputs": 5,
+  "runner_cells": 1835,
+  "checks": 1060,
+  "compiles": 1060,
+  "bits_inputs": 6,
+  "search_events": 6,
+  "found_statements": {
+   "R1": 89,
+   "R2": 89,
+   "C1": 165,
+   "C2": 165,
+   "R3": 0,
+   "R4": 0
+  },
+  "found_total": 508,
+  "admissions": 0
+ }
+}

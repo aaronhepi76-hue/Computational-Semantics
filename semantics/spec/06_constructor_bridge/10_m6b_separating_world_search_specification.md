@@ -2,7 +2,7 @@
 title: "Constructor bridge 10: specification of milestone M6b, a search for a world that separates two accounts"
 created: 2026-12-17
 status: draft
-method: "LLM-assisted. Written by the agent that builds M6b, before any M6b code, from M6b's text in 02_milestones.md (its rules, the table of files to bring in, the first case and M6b itself), sections 4.3, 4.4, 4.4a and 9 of 01_bridge_theory.md, the parts of 03_evidence_from_build_sessions.md M6b cites (X001, X003, X008, X009, X011, X013, C005, C013, C018, C023, C024, sections 6b to 6d), the M1, M2, M4, M5 and M6 specifications, the M3 as-built file, src/fable_constructor/ and the fixtures m1 to m6. The set searched was fixed (section 2) before any result over it was computed; the expected values of section 9 were then computed by hand where the section says so and otherwise by scratch scripts of the same agent, which are not kept; section 0 lists what was seen when. Stage 2: a second agent read the specification and recomputed every set and sweep; its findings, and the rulings on them, were answered by revising the passages they name (section 14 lists each answer) before any M6b code was written; the expectations were then filed. Nothing here is approved; it changes nothing in the canonical text, the kernel, the harness tests or the other files of the proposal."
+method: "LLM-assisted. Written by the agent that builds M6b, before any M6b code, from M6b's text in 02_milestones.md (its rules, the table of files to bring in, the first case and M6b itself), sections 4.3, 4.4, 4.4a and 9 of 01_bridge_theory.md, the parts of 03_evidence_from_build_sessions.md M6b cites (X001, X003, X008, X009, X011, X013, C005, C013, C018, C023, C024, sections 6b to 6d), the M1, M2, M4, M5 and M6 specifications, the M3 as-built file, src/fable_constructor/ and the fixtures m1 to m6. The set searched was fixed (section 2) before any result over it was computed; the expected values of section 9 were then computed by hand where the section says so and otherwise by scratch scripts of the same agent, which are not kept; section 0 lists what was seen when. Stage 2: a second agent read the specification and recomputed every set and sweep; its findings, and the rulings on them, were answered by revising the passages they name (section 14 lists each answer) before any M6b code was written; the expectations were then filed. Fix round 1: a second agent re-ran and read the build; its findings, and the rulings on them, were answered by changing the record's rule, the driver, the test and this file (section 16 lists each answer; section 17 says what was built and run), with the round's expectations committed before the round's code. Nothing here is approved; it changes nothing in the canonical text, the kernel, the harness tests or the other files of the proposal."
 sources:
   - semantics/spec/06_constructor_bridge/02_milestones.md
   - semantics/spec/06_constructor_bridge/01_bridge_theory.md
@@ -38,6 +38,13 @@ and this specification differ, the specification governs and says why (section 1
 **Every tie below was made by leaving out worlds the writer knew to separate the pair.** M6b gets the ties of G
 and O so ("tied by leaving out the F1 worlds that separate them"), and on the checker this specification leaves out
 Wt as well (section 3.4). The report says so in its first lines.
+
+**A guard inside the same Python process is not a boundary against a search written to get round it** (fix round
+1). Every filed sweep runs in a guarded process that ends at the first event it does not allow; what the tests show
+is that the search as filed, named by its sha256, causes no refused event in any filed sweep, and that the routes
+tried against the guard are stopped (6.5). **Every search's outcome was fixed before the run**; what was open was
+the list of worlds where O fails (R1, R2) and the list of found worlds (C1, C2) (decision 18). The report says both
+in its first lines.
 
 Nothing M6b computes is evidence about the gene-level account, the organism-level account or any theory of
 selection. Every world searched, every value set, every account and every expectation below was written by
@@ -82,10 +89,19 @@ results:
    (section 14, A7). The rulings on its findings changed the form of the record and the report (the stated worlds
    as an input, the bits as an event, positions in place of world ids, the report's fields), dropped R5 as a
    search (X9 is Gl and Gh's own family) and added four controls on the checker; no set and no verdict changed.
-   Every expectation of `expected_m6b.json` was filed after both scratch runs and before any M6b code ran. The
+   What git shows: `expected_m6b.json` was committed in `b957d97` (2026-12-17 13:47:42 +0000), the change to
+   `record.py` in `ff1b978` (13:48:13) and the code in `c3e3e8d` (13:54:36), so the expectations were committed
+   before the code was committed. The code was written before the expectations were committed; that none of it was
+   run before `b957d97` is the builder's statement, which git cannot show (section 16, 2.2). The
    expectations that are new in stage 2 (the per-configuration clause, the six found worlds where O_anch is also
    refuted by a clause, the controls W1 to W4 in the one-edit form) were read from the reader's checker output,
    which the build's first run recomputes.
+6. Fix round 1. A second agent re-ran the build at `03f277b` (32 passed in 634.86 s), recomputed the sets and the
+   runner verdicts with its own code and a sample of the checker set, and read the build. Everything it recomputed
+   agreed with `expected_m6b.json`. Its findings changed what the search may read and what the record refuses, not a
+   set, a verdict or a found list. The round's expectations (`expected_m6b.json`, key `fix_round_1`) were committed in
+   `695a0c1` after run 1 and the review and before the round's code; the event at which each guard control is
+   stopped was read from a trial run of the controls against the new guarded process before that commit.
 
 ## 1. Where things are
 
@@ -99,7 +115,8 @@ results:
 | `tests/fable_constructor/fixtures/m6b/set_m6b.l2` | every world of every set, as world blocks, and the problem block P6b naming the sets as families; generated and committed before any run |
 | `tests/fable_constructor/fixtures/m6b/kinds_m6b.py` | the line kinds of a world statement (section 8.2), read from its parsed content |
 | `tests/fable_constructor/fixtures/m6b/m6b_driver.py` | files the sources, statements, inputs and cells into one record; the runner functions of decision 9; derives and files the bits, calls the search, files the search events and the found worlds, replays the statements and runner cells, and builds the report from the record; the static check of section 6.5. Imports M1's, M2's, M3's, M4's and M6's fixture code read-only |
-| `tests/fable_constructor/fixtures/m6b/n2_sweep.py` | the process N2 starts (section 6.5) |
+| `tests/fable_constructor/fixtures/m6b/guarded_sweep.py` | the guarded process every filed sweep runs in (6.2, 6.5; fix round 1, replacing `n2_sweep.py`) |
+| `tests/fable_constructor/fixtures/m6b/guard_controls/` | the routes tried against the guard, each expected stopped (6.5; fix round 1) |
 | `tests/fable_constructor/fixtures/m6b/expected_m6b.json` | every expectation of section 9 with its source, filed and committed before the first run |
 | `tests/fable_constructor/test_m6b.py` | the test |
 
@@ -116,8 +133,30 @@ nothing but positions and bits.
   `job_family` input already must), and that a `separation_bits` input reads exactly one `set_searched` input;
 - one rule for the `search` kind, which M2 listed and M3 left unchecked: a `search` event is filed by a writer whose
   `as` is `search` (an entry in `WRITERS_OF_KIND`), reads exactly one `set_searched` input and exactly one
-  `separation_bits` input, and reads nothing else but accounts (`record.is_account`: an account statement, a source,
-  or a variant input).
+  `separation_bits` input, and reads nothing else but accounts (`record.is_account`: any account statement, any
+  source and any variant input, whatever it holds; a source can hold worlds and a variant input a verdict table).
+
+As first built (`ff1b978`) that was all, and the record accepted the ten events the review wrote (section 16, 1.2).
+**Since fix round 1** (`8dde297`) the rule is:
+
+- a `search` event is filed by a writer `as` `search`; reads exactly one `set_searched` input, exactly one
+  `separation_bits` input, which reads that same set, and two accounts, each an account statement or an input of the
+  new role `account_block`, and nothing else; its payload's `set`, `bits` and `pair` name what it reads; its
+  `handed` list is the bits input's bits, position by position; every `found` entry is at a position of the set whose
+  bit is `True`, names the set's statement at that position and has `admission: null`; and when it says it swept,
+  its found positions are every position whose bit is `True`, in order;
+- a `separation_bits` input is filed by a script; reads exactly one `set_searched` input and, besides it, only
+  cells (runner cells or checks), each on one world of that set (a runner cell's world statement; a check's job
+  family's worlds), with a cell on every world of the set; holds one `bool` per world of the set; and, if its value
+  names a set, names that one;
+- a statement written `as` `search` reads exactly one search event and the set's statement of a world that search
+  found, names that search as `found_by` and has that statement's content digest;
+- a `set_searched` or `stated_worlds` input's value is an object naming at least one world, and every world it
+  names (left-out ones too) is a world statement it reads;
+- an `account_block` input names an account, a source and a text; reads that source and nothing else; its text is
+  in the source's text, opens with `account <the account>` and is one block. (This reads the first two words of a
+  block, the only place the record reads a language's words; `record.is_account`, which a compile reads, is
+  unchanged.)
 
 Nothing else in `record.py` changes. *Why:* M2 spec decision 12a has the search as the writer of what it finds;
 without the rule a model could file a search event and the record would not refuse it; and the record itself, not
@@ -444,12 +483,20 @@ Then, for each search:
    `separation_bits`, writer `{name: "fable_constructor.separation (m6b driver)", as: "script"}`, value `{search,
    pair, side, claims, reading, configuration, set: <set input digest>, bits: [bit at position 0, bit at position
    1, ...]}`, reading the set input and every cell the bits were derived from.
-2. **The sweep.** The driver wraps `{position: bit}` in `Differ` and calls `sweep(list(range(size)), differ)`.
-3. **The search event** (section 7), reading the bits input, the set input and the two accounts' events, nothing
-   else.
+2. **The sweep**, in the guarded process (fix round 1, ruling 1): the driver starts
+   `fixtures/m6b/guarded_sweep.py` with `-I -B` and hands it the search's path, the positions and the bits as JSON on
+   standard input; the process installs its audit hook, then loads `search.py` by path, wraps `{position: bit}` in
+   `Differ` and calls `sweep(list(range(size)), differ)`, and writes the result. What the search event files is that
+   result; a sweep the guard stops (exit 97) is not filed and the driver raises. The search event names the guarded
+   process, its sha256, its exit code and the events it allowed.
+3. **The search event** (section 7), reading the bits input, the set input and the two accounts' events (for G, O
+   and Ob, since fix round 1, the `account_block` input naming the account's block of its source), nothing else.
 
 The verdicts are computed by the runners and the checker and stored in the record before the first bits input; the
-search is never given the record, a cell, a table, an account, a world's id, a world's content or a verdict.
+search is never given the record, a cell, a table, an account, a world's id, a world's content or a verdict. As first
+built, the filed sweeps ran in the driver's process, where a search could reach all of these through the caller's
+frames (section 16, 1.1); since fix round 1 the frames a filed sweep can reach hold the request (positions, bits and
+the search's path) and the guarded process's own names, nothing of the record.
 
 ### 6.3 What the search is handed
 
@@ -474,22 +521,26 @@ worlds, not new jobs, and none of them is filed as found or written by the searc
 
 ### 6.5 The tests of what the search reads
 
-What the tests show, and all they show: **the search reads its two arguments and nothing else, and with the ids
-replaced by positions those arguments carry nothing of a world's lines.**
+What the tests show, and all they show (narrowed in fix round 1, section 16, 1.1): **the search as filed, named by
+its sha256 in every search event, causes no event the guard refuses in any filed sweep; the routes tried against the
+guard (listed in N2) are stopped; the search is handed two arguments, and with the ids replaced by positions those
+arguments carry nothing of a world's lines.** A guard inside the same Python process is not a boundary against a
+search written to get round it: a route nobody tried, or one CPython does not audit, is not excluded, and a search
+that reaches its caller's frames in the guarded process finds only the request there.
 
 | Check | What it checks |
 |---|---|
-| N1 (static) | `search.py`'s syntax tree imports only `__future__`; it names none of `open`, `eval`, `exec`, `compile`, `__import__`, `globals`, `locals`, `vars`, `getattr`, `setattr`, `delattr`, `input`, `breakpoint`, `importlib`, `sys`, `os`, `builtins`, `subprocess`, `socket`, `pathlib`, `io`, `json`, `pickle`, `inspect`, `gc`, `modules`, `record`, `retention`, `derive`, `separation`, `fable_harness`, as a name or an attribute; no name, attribute, function or argument name in it begins with two underscores other than `__init__`, `__call__`, `__slots__`; no string constant in it is one of those names |
-| N2 (at run time) | in a process started with `-I -B`, `search.py` loaded by path, R1's positions and bits read as JSON from standard input, then an audit hook installed that refuses `open`, `import`, `exec`, `compile`, `os.*`, `subprocess.*`, `socket.*`, `urllib.*`, `ctypes.*`, `sqlite3.*`, `marshal.*`, `pickle.*`, `object.__getattr__` on a frame or code object; `sweep` raises nothing and gives R1's result |
-| N3 (what it is handed) | the driver keeps the two arguments of every `sweep` call: a list equal to `range(size)` and a `Differ` whose bits equal the filed bits input's, position for position, every value of type `bool`; `Differ` refuses an `int` value, a `str` key, a `bool` key and a position not held; an instrumented `Differ` subclass records that `sweep` called it once per position, in the given order, and with nothing else |
+| N1 (static) | `search.py`'s syntax tree imports only `__future__`; it names none of `open`, `eval`, `exec`, `compile`, `__import__`, `globals`, `locals`, `vars`, `getattr`, `setattr`, `delattr`, `input`, `breakpoint`, `importlib`, `sys`, `os`, `builtins`, `subprocess`, `socket`, `pathlib`, `io`, `json`, `pickle`, `inspect`, `gc`, `modules`, `record`, `retention`, `derive`, `separation`, `fable_harness`, and (fix round 1) `linecache`, `traceback`, `ctypes`, `marshal`, `types`, `weakref`, `getmembers`, `currentframe`, `exc_info` and the frame, generator, coroutine and traceback attributes `f_back`, `f_locals`, `f_globals`, `f_builtins`, `f_code`, `f_trace`, `tb_frame`, `tb_next`, `gi_frame`, `gi_code`, `gi_yieldfrom`, `cr_frame`, `cr_code`, `cr_await`, `ag_frame`, `ag_code`, `ag_await`, as a name or an attribute; no name, attribute, function or argument name in it begins with two underscores other than `__init__`, `__call__`, `__slots__`, or (fix round 1) with one underscore other than `_bits`, `Differ`'s slot; no string constant in it is one of those names |
+| N2 (at run time; fix round 1) | every filed sweep runs in `guarded_sweep.py` (6.2 step 2): started with `-I -B`; the request read; an audit hook installed whose allowed events are fixed when it is made (immutable default arguments) and which no frame reaches; then `search.py` loaded by path. The hook allows `open` of the search's file or its cached bytecode, `compile`, `exec` of code with that file name and `marshal.loads`, writes every event it sees to standard error, and at the first other event ends the process (exit 97), so nothing is returned. Every search event names the process, its sha256, exit 0 and the events allowed. The controls in `guard_controls/`, each run on every filed search's own bits, are stopped at: the reviewer's frame-walking search, `object.__getattr__` (`gi_frame`), except on R1's and R2's 251 positions, where it behaves; a sweep calling `sys._getframe`, `sys._getframe`; one reaching a frame through a traceback, `object.__getattr__` (`tb_frame`); one opening another file, `open`; one listing a folder, `os.listdir`; one importing `gc`, `import`; and at load, a module opening another file, `open`, and one importing `subprocess`, `import`. CPython does not audit `f_back` or `f_locals`, and importing a module already loaded raises no event |
+| N3 (what it is handed) | the positions handed equal `range(size)` and the bits handed equal the filed bits input's, every value of type `bool`; the search event's `handed` equals them; `Differ` refuses an `int` value, a `str` key, a `bool` key and a position not held; an instrumented `Differ` subclass records that `sweep` called it once per position, in the given order, and with nothing else (in the test's process, not filed) |
 | N4 (a property of `separation.bit`, not of the search) | for each runner search, the cells with every `holds` turned to `fails` and every `fails` to `holds` (both accounts), and with the two accounts swapped, give the same bits and the same `sweep` result; for each checker search, the same with `certified` and `refuted` exchanged |
-| N5 (the record) | every `search` event is filed by a writer with `as` `search` and reads exactly its bits input, its set input and the events that file the two accounts (for G and O, the one L1 source event; for Ob, the L1b source; for Gu, O_anch, Gl, Gh, their statements); its `handed` list equals the bits input's bits; the bits input's bits equal a recomputation by `separation.bit` from the cells it reads, and it reads no cell on a world outside its set |
-| N6 (negative controls) | N1's check flags a code string that imports `json`, one that calls `open`, one that reads `x.__globals__`, one that calls `__builtins__["open"]`, one that calls `__loader__.get_data(__file__)`, and one that names `"open"` in a string; N2's hook refuses a function that opens a file |
+| N5 (the record) | every `search` event is filed by a writer with `as` `search` and reads exactly its bits input, its set input and the events that file the two accounts (for G, O and Ob their `account_block` inputs; for Gu, O_anch, Gl, Gh their statements); the bits are recomputed from the cells the bits input reads and from nothing else (fix round 1, ruling 3), and those cells are exactly the set's worlds for the pair, the claims named and, on the checker, the configuration named; the search event's `handed` equals the bits. The record refuses each event the review found it accepted (decision 2) |
+| N6 (negative controls) | N1's check flags every name it lists, as a name, an attribute and a string, and code that imports `json` or anything from `os`, reads `x.__globals__`, calls `__builtins__["open"]` or `__loader__.get_data(__file__)`, reads a private attribute or defines a private name, or walks `gi_frame.f_back.f_locals`; and it flags the reviewer's search |
 
 *What the tests do not show:* that a search fed the same bits by another route could not be steered by its caller.
 The caller (the driver) holds the record and chooses the set and the order; the tests fix both against the filed set
-(N3, N5) and show that the search itself can reach nothing else. N4 shows that the bits cannot depend on which
-account holds; it is a property of the bit, not of the search.
+(N3, N5). They do not show that no route round the guard exists: only the routes listed are tried. N4 shows that the
+bits cannot depend on which account holds; it is a property of the bit, not of the search.
 
 ## 7. How a found world is filed, and what a reader can take from it
 
@@ -501,8 +552,10 @@ account holds; it is a property of the bit, not of the search.
   digest>, bits: <bits input digest>, swept: true, positions: size, handed: [[position, bit], ...], found:
   [{position, world: id, statement: <event digest>, content_digest, admission: null}], first, code: {file:
   "src/fable_constructor/search.py", sha256}}` (the driver maps found positions to worlds through the set input);
-- reads: the bits input, the set input, and the events that file the two accounts (for G and O the one L1 source;
-  for Ob the L1b source; for the others their statements), and nothing else (decision 2).
+- reads: the bits input, the set input, and the events that file the two accounts (since fix round 1, for G, O and
+  Ob the `account_block` input naming each one's block of its source; as first built, the L1 source for G and O and
+  the L1b source for Ob, which hold F1's worlds too; for the others their statements), and nothing else (decision 2);
+- since fix round 1 the payload also has `guard: {process, sha256, flags, returncode, events}` (6.2 step 2).
 
 **Decision 15 (the found worlds).** Then, for each found world, in the order found, one `statement` event: the same
 world block text and parsed content as the set's filing of it (so the same content digest), writer `{name:
@@ -533,9 +586,16 @@ set (C013).
 
 ```
 {"record": {"head": {seq, digest}},
- "notice": [the first lines: each tie was made by leaving out worlds the writer knew to separate the pair (named per
-            tie); X9's worlds are Gl and Gh's stated worlds, and the tie at one-locus lines was broken by lines the
-            specification added, not by the search],
+ "notice": [the first lines (fix round 1, ruling 5): M6b's own list of what the test does not show (search, record
+            and report tested, not finding the unknown; everything written by holders of the gene-level answer, every
+            world unadmitted; G holds in every copying world (C005), so for G and O the bit cannot be told from aiming
+            at O's failure, and every search's outcome was fixed before the run; the passing share a line the answer
+            holder wrote, and Wt already separating the pair on the checker; one target's parameter edits (S-1);
+            "none found" relative to the set (C013), one reading of item 11, one transport, no world shown
+            admissible); that a guard inside the same Python process is not a boundary against a search written to
+            get round it, and what the guard does show, with the search's sha256; then each tie made by leaving out
+            worlds the writer knew to separate the pair (named per tie); X9's worlds are Gl and Gh's stated worlds,
+            and the tie at one-locus lines was broken by lines the specification added, not by the search],
  "ties": {<stated-worlds input>: {"pair", "side", "list", "worlds", "left_out": [{"id", "why"}],
           "left_out_known_to_separate",
           "by": {<claims, reading or configuration>: {"tie": "tied" | "separated" | "not compared",
@@ -549,7 +609,10 @@ set (C013).
     "found_within": [...], "found_adding": {<world>: [kinds added]},
     "outcome": "separated_within" | "separated_by_adding_kind" | "none_found_in_set",
     "outside_language": {<world>: [kinds]},
-    "refutations": {<world>: {<account>: {"kind", "nc_failed_clause", "failed_conjuncts", "pair"}}}}},
+    "refutations": {<world>: {<account>: {"kind", "nc_failed_clause", "failed_conjuncts", "pair"}}},
+    "fixed_before_run": {"fixed", "by", "open"},
+    "code": {"file", "sha256"}, "guard": {"process", "sha256", "flags", "returncode"}}},
+ "read_through_rerun": [{"world", "configuration", "variant", "status"}],
  "gl_gh": {"by_language": {"L2": {...}, "L3": {...}}},
  "not_searched": [{"pair", "claims", "reading", "why"}]}
 ```
@@ -561,7 +624,11 @@ fields. `refutations` (checker searches) lists every world with a refuted cell, 
 cell its counterexample's kind, `nc_failed_clause`, failed conjuncts and the pair it was decided at, written `id`,
 `e<world>` or `none` (a refutation with no pair, such as a non-circularity defect). A certified cell has no entry,
 so an absent entry means "not refuted" and nothing else; no field holds `null` for a missing value except
-`first` when nothing was found.
+`first` when nothing was found and `fixed_before_run.open` when nothing was open. `fixed_before_run` (fix round 1)
+says, per search, whether its outcome was fixed before the run, by what, and what was open (decision 18).
+`read_through_rerun` (fix round 1) lists every checker cell whose first call timed out and whose re-run gave a
+status, with that status; such a cell is read through its re-run, as `retention.effective_status` reads it, and a
+cell that timed out twice has no verdict and is in `classes.no_verdict`.
 
 ### 8.2 Line kinds, background, and the rule between (1) and (2)
 
@@ -599,8 +666,15 @@ The outcome is computed from the found worlds' kinds and the background alone; i
 [Marr:A] **Where the set fixes the outcome before the run:** every world of `S_ck` has a target with the
 background's components, so C1 and C2 can only be (1) or none found, and (2) is excluded by how the set is built,
 not by a result. Every world of `S_gl1` is one-locus, where `runner_m4.applies` gives Gh no verdict, so R4 can only
-be none found: the control has no power on its set, by how the set and the runner are built. Only R1, R2 and R3 can
-come out more than one way.
+be none found: the control has no power on its set, by how the set and the runner are built. As stage 1 had it,
+only R1, R2 and R3 could come out more than one way; the review showed otherwise (section 16, 2.1). R3 is fixed by
+9.3's identity, which holds in every copying world, so O and Ob agree on any world anyone could add. For R1 and R2
+the outcome rests on O's verdicts alone, since G holds in every copying world (C005): the bit is whether O fails;
+the grid's copies of W2, W3 and W4 are in `S_GO`, so something is found, and by 9.1's hand argument every found
+world has a `pass` line, so the outcome is (2). On the checker the same copies are in `S_ck`, so C1 and C2 find
+something and give (1). So with these runners and sets every search's outcome was fixed before the run; what was
+open was the list of worlds where O fails (R1, R2) and the list of found worlds (C1, C2). The report says so per
+search (`fixed_before_run`).
 
 **Decision 19 (Gl and Gh, and reason (3)).** Gl and Gh are reported against both of their lists and per language,
 and no single outcome is asserted for the pair:
@@ -793,12 +867,12 @@ would show a fault in M4's runner or in its file.
 | runner cells | 1835 (section 4) | [hand] |
 | checker cells | 1060 (1032 + 28), each with a `compile` and a `check` event | [hand] |
 | bits inputs | 6 (R1 to R4, C1, C2), each reading one set input and only cells on its set's worlds | [hand] |
-| search events | 6, each writer `as` `search`, each reading exactly its bits input, its set input and the two accounts | [hand] |
+| search events | 6, each writer `as` `search`, each reading exactly its bits input, its set input and the two accounts (fix round 1: for G, O and Ob their `account_block` inputs, 3 in all; no search reads a source); each sweep run in the guarded process, exit 0 | [hand] |
 | found-world statements | 89 + 89 + 165 + 165 + 0 + 0 = **508**, each a duplicate filing of a set statement, writer `as` `search`, reading its search event | [scratch] for the counts |
 | admission events | 0; every world in the record unadmitted and a conjecture | [hand] |
 | not searched | G and O, every claim, (i): not compared on `T_GO` | [on file] |
 | refused search | a search of Gu and O_anch over `S_ck` on M1 (b)'s full list (nothing left out) is refused by the driver: separated | [on file] |
-| N1 to N6 | pass | [hand] |
+| N1 to N6 | pass; with fix round 1, every guard control stopped on every filed search's bits but the reviewer's search on R1's and R2's, and the record's 20 controls refused | [hand] |
 | replay | every statement and runner cell recomputed from the record equals its filing (M4's replay); the checks are not re-run | [hand] |
 | the grid's copies of F1 worlds | `g236`, `g074`, `g242`, `g080`, `g076` give W0 to W4's runner verdicts for G, O, Ob, Gl, Gh; `g074`, `g242`, `g080`, `g076` give W1 to W4's checker verdicts | [hand] |
 
@@ -870,9 +944,13 @@ checker.
 5. **"By the checker in both modes"** is two configurations, not the three runs of M1 (decision 13).
 6. **"Edits of M1(b)'s target"**: each searched world is the one edit of a target with M1 (b)'s components; it is
    not added to M1 (b)'s seven-edit target (decision 12).
-7. **"Found worlds are recorded with ... the two accounts"**: for G and O (and Ob) the accounts are read as sources,
-   not statements, since L2 refuses G and O as menu forms; this departs from M2 spec decision 12a's "the two accounts
-   it aimed at (statements by event digest)".
+7. **"Found worlds are recorded with ... the two accounts"**: for G and O (and Ob) the accounts are not statements,
+   since L2 refuses G and O as menu forms; this departs from M2 spec decision 12a's "the two accounts it aimed at
+   (statements by event digest)". As first built the search read the L1 source for G and O and the L1b source for
+   Ob; the L1 source holds F1's world blocks, W2, W3, W4 and W6 among them, the very worlds left out to make the tie,
+   so by the record the search read the lines of the separating worlds (section 16, 1.2 and wording 5). Since fix
+   round 1 it reads one `account_block` input per account, naming that account's block of the source and nothing
+   else.
 8. **"Leaving (1) beyond it, (3) and (4) open"**: reported as text in the outcome `none_found_in_set`; nothing is
    computed for (3) or (4) except decision 19's report by language.
 9. **"A test checks that it reads nothing else"**: N1 to N6 check the search code and its arguments; the driver that
@@ -897,8 +975,12 @@ checker.
 - C1 and C2 restate the anchor map: O_anch's verdict turns on the passing share alone (evidence 6a). The search
   finds the worlds with a passing share other than 1/2, which is the line M6b says the answer holder wrote (C018),
   except `g188`, which it misses because Gu is refuted there through non-circularity (9.2).
-- C1, C2 and R4 have outcomes fixed by how their sets are built (decision 18); only R1 to R3 could have come out
-  otherwise.
+- Every search's outcome was fixed before the run (decision 18, as corrected in fix round 1): C1, C2 and R4 by how
+  their sets are built, R3 by 9.3's identity, R1 and R2 by G holding in every copying world, the copies of W2 to W4
+  in the set and 9.1's hand argument. What was open was R1's and R2's list of worlds where O fails and C1's and
+  C2's list of found worlds.
+- The guard of N2 is inside the process the search runs in; it is not a boundary against a search written to get
+  round it (6.5).
 - No at-state call is made, so whether a checker separation is at the world's state or only through the encoding
   is shown only by the pair the refutation was decided at (8.4), which is not the world-state reading of M1.
 - The one-edit targets differ from M1 (b)'s seven-edit target; the controls check seven jobs, not the rule.
@@ -943,10 +1025,11 @@ rulings on them are in the same folder (`stage_2.md`). Each row says what was ch
 
 ### 15.1 Commits, in order
 
-1. `b957d97`: this specification after the reading (section 14), with `make_set.py`, `set_m6b.l2` and
-   `expected_m6b.json`, before any M6b code.
-2. `ff1b978`: the change to `record.py` (decision 2), alone.
-3. `c3e3e8d`: `search.py`, `separation.py`, `kinds_m6b.py`, `m6b_driver.py`, `n2_sweep.py` and `test_m6b.py`.
+1. `b957d97` (13:47:42 +0000): this specification after the reading (section 14), with `make_set.py`, `set_m6b.l2`
+   and `expected_m6b.json`, committed before any M6b code was committed (the code was written before; that it was
+   not run before is the builder's statement: section 0 item 5).
+2. `ff1b978` (13:48:13): the change to `record.py` (decision 2), alone.
+3. `c3e3e8d` (13:54:36): `search.py`, `separation.py`, `kinds_m6b.py`, `m6b_driver.py`, `n2_sweep.py` and `test_m6b.py`.
 4. This section.
 
 Nothing was brought in and the manifest is unchanged (decision 1).
@@ -963,7 +1046,8 @@ Nothing was brought in and the manifest is unchanged (decision 1).
   calling `retention.checker_cells_of_checks` on each group, so each call has one target (A4). The route is M6's
   `m6_driver.m6_spec`; the compile reference names it (`route: m6_driver.m6_spec`).
 - **The bits of a runner search** read only the cells of the claims the search names: R1's bits input reads G's
-  `follows` cells and O's cells, not G's other two claims.
+  `follows` cells and O's cells, not G's other two claims. (As first built no test checked this, section 16, 2.4;
+  since fix round 1, N5 checks that the cells read are exactly the set's worlds × the pair × the claims named.)
 - **R1, R3 and R4** are computed under reading (i), and the driver asserts that (ii) gives the same verdict pair on
   every world of the set before it files the bits.
 - **R4's background**, where the pair has no tie world, is the kinds of every world of its stated list (decision
@@ -971,11 +1055,13 @@ Nothing was brought in and the manifest is unchanged (decision 1).
 - **The refutation fields** carry the counterexample's kind, the clause, the failed conjuncts and the pair. The
   kernel's recorded reason for a clause, which 9.2 marked [reported], is not carried into the report: the cell holds
   only the digest of `details_json`. That part of 9.2 is not built.
-- **A smoke parameter**: `build_record(..., only_jobs=[...])` restricts the checker cells to named worlds. It was used
-  once, before the test's first run, on 11 worlds; the test never passes it.
+- **A smoke parameter**: `build_record(..., only_jobs=[...])` restricted the checker cells to named worlds. It was used
+  once, before the test's first run, on 11 worlds; the test never passed it. Taken out in fix round 1 (ruling 7).
 - **The record rule of decision 2** is tested on a small record the test builds, with negative controls for a
   search filed by a model, a search that reads a cell, a search that reads no bits, a set that does not read the
-  statement it names, and bits that read no set.
+  statement it names, and bits that read no set. (As first built the rule accepted the review's ten events, and there
+  was no control for a search without a set or for a `stated_worlds` input, section 16, 2.4; fix round 1 changed the
+  rule and replaced these controls by the twenty of `expected_m6b.json`, `fix_round_1.record_controls`.)
 
 ### 15.3 What the runs showed
 
@@ -992,11 +1078,11 @@ Nothing was brought in and the manifest is unchanged (decision 1).
 
 | M6b's "Done when" | Shown? |
 |---|---|
-| the search has run on the three pairs, each result next to an expectation filed first | yes: R1, R2 (G and O, runner), C1, C2 (Gu and O_anch, checker), R3 (O and Ob), R4 (Gl and Gh on the grid), plus the pair on X9 as a stated list, all beside `expected_m6b.json` (`b957d97`, before any code) |
+| the search has run on the three pairs, each result next to an expectation filed first | yes: R1, R2 (G and O, runner), C1, C2 (Gu and O_anch, checker), R3 (O and Ob), R4 (Gl and Gh on the grid), plus the pair on X9 as a stated list, all beside `expected_m6b.json` (`b957d97`, committed before the code was committed) |
 | either outcome completing it | yes: the outcomes are (2) for R1 and R2, (1) for C1 and C2, and none found for R3 and R4. Gl and Gh are reported per language |
 | for O and Ob the report says only that none was found | yes: `none_found_in_set`, with the text "none found in the set, swept; leaving (1) beyond it, (3) and (4) open" |
-| the reads-nothing-else test passes | yes, as narrowed in 6.5: N1 to N6 pass (with N4 a property of the bit) |
-| a second agent re-runs it | not yet |
+| the reads-nothing-else test passes | as first built, N1 to N6 passed, and they would have passed for a search reading the caller's frames (section 16, 1.1 and 2.3); since fix round 1, only as 6.5 now narrows it: the search as filed caused no refused event in any filed sweep, and the routes tried are stopped |
+| a second agent re-runs it | yes: 32 passed in 634.86 s at `03f277b` (section 16, 2.5) |
 
 ### 15.5 What the tests do not show
 
@@ -1004,10 +1090,107 @@ Nothing was brought in and the manifest is unchanged (decision 1).
   The driver chooses the set and the order and holds the map from positions to worlds.
 - N1 is syntactic. It refuses the names and attributes it lists, every name beginning with two underscores, and the
   listed names as strings. A route that builds a forbidden name at run time from other strings is caught only by N2's
-  hook, and only for the events the hook lists.
+  hook, and only for the events the hook lists. (As first built a route that names nothing forbidden, frame
+  attributes, passed N1, and N2's hook saw only R1's sweep, section 16, 2.3; since fix round 1 the frame attributes
+  are listed, every filed sweep is guarded, and the guard is still not a boundary, 6.5.)
 - The checks are not re-run by the replay, only the statements and runner cells. The checker table rests on the one
   run inside the test, compared with the filed expectations.
 - That the one-edit form gives M1 (b)'s verdicts beyond the seven jobs checked.
 - Anything about the accounts. Every outcome holds for the sets, runners, target, kinds and stated lists written by an
   answer holder, and three of the six searches (C1, C2, R4) could only come out as they did, given how their sets are
-  built (decision 18).
+  built (decision 18). (Corrected in fix round 1, section 16, 2.1: all six could only come out as they did; R3 by
+  9.3's identity, and R1 and R2 rest on O's verdicts alone; what was open was the list of worlds where O fails.)
+
+## 16. After the review
+
+A second agent re-ran the build at `03f277b` and read it; its findings are in the bridge's working folder
+(`m6b_build/review.md`), under its own numbers, with the rulings on them in `m6b_build/fix_round_1.md`. One row per
+finding: what was changed and where, or why not.
+
+| Finding | What was done |
+|---|---|
+| 1.1 (a search reading the record through the caller's frames passed N1 to N6 and the 32 tests) | Right. Every sweep whose result is filed now runs in `guarded_sweep.py`, built on M6's reworked guarded process (fixtures/m6/guarded_apply.py): the hook is made with its allowed events as immutable default arguments and reached by no frame, is installed before `search.py` is loaded by path, and ends the process (exit 97) at the first event it does not allow; what is filed is what that process returns, and the search event names the process, its sha256, its exit code and the events allowed (6.2, decision 14). M6's process fitted with one change: it allows what loading one file by path needs, and nothing at the sweep. N1 lists the frame, generator, coroutine and traceback attributes and bans private names (6.5). The reviewer's search is a control (`guard_controls/search_frames.py`), stopped on every filed search's bits but R1's and R2's, where it behaves and returns the filed result. The claim is cut (6.5, 15.4, the report's first lines): the search as filed, named by its sha256, causes no refused event in any filed sweep, the routes listed are stopped, and a guard inside the same Python process is not a boundary against a search written to get round it |
+| 1.2 (the record accepts a search that reads verdicts, or bits of another set) | Right. Decision 2 now states the rule of `8dde297`: the set a search reads is the one its bits read; `handed` is the bits position by position; every found entry is the set's statement at a position whose bit is `True`, unadmitted, and all of them when swept; the payload names what is read; a bits input is a script's, reads one set and cells each on one world of it, every world covered, one bool per world; a statement by a search reads that search and a world it found; a set or stated-worlds input names world statements and reads them; a search reads two accounts, account statements or `account_block` inputs, nothing wider. For G, O and Ob the search reads an `account_block` input per account, not the source (section 12 item 7). The review's ten events and the ruling's further controls are refused, twenty in all (N5) |
+| 1.3 (N5 does not recompute the bits from the cells read) | Right. N5 now recomputes the bits from the cells the bits input reads and nothing else, and checks those cells are exactly the set's worlds × the pair × the claims named, and on the checker the configuration named (6.5) |
+| 1.4 (things the tests claim that can change unnoticed) | Taken row by row. Every world of every set is checked against 2.1 to 2.3 by code in the test that does not import `make_set.py` (the grid from the index rule on W0's lines, the one-line changes of W5, Wc and W6 from decision 3, the refused change, the four orders). Every entry of `expected_m6b.json` is now read by a test: `runner` (G's three verdicts on every world of `S_GO`, O's counts, O and Ob's, Gl holds and Gh not applicable on the grid, Gl's largest error 0), `set.parsed`, `stated_worlds.*.list` (its name, before the driver's gloss in brackets), `checker_found_O_anch.at_own_edit`, each search's `pair` and `set`, and the checker's `first`. The swapped configurations are caught by N5's check of the configuration of the cells read. Every name N1 lists has a control as a name, an attribute and a string; the guard now allows four events and refuses everything else, and the routes tried are the controls of 6.5. The record's rules for a stated-worlds input and a search without a set have controls. A checker cell whose status is not a verdict (`unsettled`, `error`, `timeout`, `timeout` twice) has a control on a small fixture. The driver's check that readings (i) and (ii) agree stays a guard in the driver, not a test |
+| 1.5 (the report's first lines do not say what the milestone does not show) | Right. The notice opens with M6b's own list of what the test does not show and the guard sentence; each search has `fixed_before_run` (8.1) |
+| 2.1 (only R1, R2 and R3 can come out more than one way) | Right: R3 is fixed by 9.3's identity, and R1 and R2 rest on O's verdicts alone; so is every outcome, and what was open was the list of worlds where O fails (R1, R2) and the found list (C1, C2). Decision 18, 13 and 15.5 corrected; the report says so per search |
+| 2.2 (filed before any code ran) | Right. Section 0 item 5 and 15.1 now say what git shows, with the commit times: expectations committed (`b957d97`, 13:47:42) before the code was committed (`c3e3e8d`, 13:54:36), `ff1b978` (13:48:13) between; that no code was run before is the builder's statement. 15.3's two smoke runs were before the test's first run; git cannot date them against `b957d97` |
+| 2.3 (15.4's reads-nothing-else row and 15.5's second bullet) | Right; both narrowed (15.4, 15.5) |
+| 2.4 (15.2 on the bits' cells and the record rule's controls) | Right; 15.2 notes both, and N5 and the record's controls now check them |
+| 2.5 (15.4, a second agent re-runs it) | Done by the review: 32 passed in 634.86 s at `03f277b`; 15.4 says so |
+| 2.6 (`only_jobs`) | Taken out of `build_record` (ruling 7); 15.2 says so |
+| 2.7 (the clause and the kernel's reason) | Confirmed; nothing to change: 15.2 already says the report carries the clause and failed conjuncts and not the kernel's reason |
+| Wording 1 (N2's hook described as refusing `object.__getattr__` on a frame or code object) | N2 is rewritten for the new process and says what the code does: an allow-list of four events; everything else, `object.__getattr__` on any object included, ends the process |
+| Wording 2 (N5's "from the cells it reads") | The test was changed to match the words (1.3) |
+| Wording 3 (`is_account` counts any source and any variant input) | Decision 2 says so of the first rule, and states the rule that replaced it for a search |
+| Wording 4 (9.1, 9.4, 9.5 values no test read) | Asserted now (1.4); `_sources`' "every asserted value is in expected_m6b.json" now holds both ways, but for two entries of the round's key (`guard.filed_sweeps`, `o_anch_direction`) that describe in words what a test checks |
+| Wording 5 (the L1 source holds F1's worlds, the left-out ones included) | Section 12 item 7 says so, and that the search now reads account blocks |
+
+**The failure of a combined run** (fix round 1's message). In a run of `test_m6.py` and `test_m6b.py` in one process,
+`test_found_O_anch_direction` failed once with "a counterexample with no direction". That test read each found
+world's O_anch cell's *first* result, while every other reading of a checker cell goes through `effective_status`
+or `cells.effective`, which read a re-run where the first call timed out. A first call that timed out (the kernel's
+time limit, the more likely under the load of two tests in one process) has no counterexample, though its re-run
+does. That is the one thing found that can move between runs; it was not reproduced. The dependence is removed: the
+test reads through the re-run, and the report lists every cell read through a re-run (`read_through_rerun`). A cell
+that timed out twice has no verdict and is filed as what it is, a `timeout`, which `classes.no_verdict` counts; the
+test then fails on the classes, saying which cell.
+
+
+## 17. As built in fix round 1
+
+### 17.1 Commits, in order
+
+1. `695a0c1` (2026-12-17 16:23:56 +0000): the round's expectations (`expected_m6b.json`, key `fix_round_1`) and the
+   guard controls (`guard_controls/`), filed after run 1 of stage 2 and the review and before the round's code.
+2. `8dde297`: the change to `record.py` (decision 2, since fix round 1), alone; the tests of M3 to M6 run after it.
+3. `0f296d3` (17:12:04): `guarded_sweep.py` (replacing `n2_sweep.py`, removed), `m6b_driver.py` and `test_m6b.py`.
+   `search.py` and `separation.py` are unchanged.
+4. This section and sections 0, 1, 6.2, 6.5, 7, 8.1, 8.2, 9.5, 12, 13, 15 and 16 as corrected.
+
+### 17.2 Choices made while building
+
+- **The guarded process** is M6's, cut to a sweep: it imports what it needs (`__future__`, `importlib.util`, `json`,
+  `os`, `sys`) before the hook, reads the request, installs the hook, then loads `search.py` by path. It allows
+  `open` of the search's file or its cached bytecode, `compile`, `exec` of code with that file name and
+  `marshal.loads`; nothing else, at load or during the sweep. A sweep may therefore open its own source again; that
+  is allowed because loading needs it, and it gives the search nothing it does not hold.
+- **The account block** is filed by the driver as a script: the L1 or L1b parser's block text for the account, which
+  the record checks is in the source's text, opens with `account <id>` and is one block. `search.py` is unchanged, so
+  every search event names the same sha256 as stage 2's.
+- **N1 allows one private name**, `_bits`, `Differ`'s slot, and bans every other name beginning with one underscore.
+- **The stated lists' names.** `expected_m6b.json` files `T_gl1`'s list as `F1` and `T_gl2`'s as `X9`; the driver
+  files `F1 (one-locus lines)` and `X9 (the family the claims are stated over)`. The test reads the name and allows a
+  gloss in brackets after it. This was a value no test read before the round (section 16, wording 4).
+- **The guard controls' events** were read from a trial run of the controls against the new guarded process, before
+  `695a0c1`; `expected_m6b.json` says so.
+
+### 17.3 What the runs showed
+
+- **M3 to M6 after `8dde297`**: 120 passed in 1218.63 s.
+- **Run 1 of the round** (the code of `0f296d3` before two test lines were corrected): 82 passed, 2 failed in 640 s.
+  Both failures were faults of the new test, not of an expectation or of the code: the stated list's name was read
+  by cutting at `" ("`, which cuts `M1 (b) jobs`; and a set was popped inside a generator, once per line. Both were
+  corrected before the commit. No expectation was changed.
+- **Run 2 of the round** (at `0f296d3`, `FABLE_SLA_SCALE=2.0`): 84 passed in 608 s. The record held 5598 events (stage
+  2's 5595 and the three account blocks). One checker cell (`g118`, `strengthened_v1/pos`, Gu) timed out at its first
+  call and was read through its re-run, `certified`; the report lists it under `read_through_rerun`. In run 1 of the
+  round no cell was. So a first call's result does move between runs, which is what the combined run's failure needed.
+- **The whole folder**: see 17.4.
+
+### 17.4 The whole folder
+
+`tests/fable_constructor` at `0f296d3`, in one process (so `test_m6.py` and `test_m6b.py` together, the run in
+which the direction test once failed): 285 passed in 1615.52 s.
+
+### 17.5 What the round does not show
+
+- That no route round the guard exists. The guard is inside the process the search runs in; the routes tried are
+  the eight controls; CPython does not audit `f_back` or `f_locals`, and an import of a module already loaded raises
+  no event. A search that reaches a frame in the guarded process finds the request and the process's own names.
+- That the search could not have been aimed. The driver still chooses the set and the order and holds the map from
+  positions to worlds; the record now says, and refuses otherwise, that the search was handed the bits of the cells
+  over its set, position by position.
+- That a cell timed out twice would leave the found lists as filed: such a cell has no verdict, and the test would
+  fail on the classes. No cell timed out twice in the round's runs.

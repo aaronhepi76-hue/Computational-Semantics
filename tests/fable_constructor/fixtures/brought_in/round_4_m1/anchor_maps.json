@@ -1,0 +1,14 @@
+{
+  "_filed": "2026-12-16 20:15 UTC, before any run of this build",
+  "_writer": "round-4 build agent (maps 'filed' to 'far' transcribed from round_3/swap/results_runs.md; 'B9' is this agent's own)",
+  "_accepted_by": "nobody",
+  "_note": "Each value is O_Gen's anchor list; every O parameter component O_K is anchored to its counterpart K. 'glossary' means the default glossary transport, no anchor list.",
+  "filed": ["Gen", "Kt"],
+  "S1a": ["Gen"],
+  "S1c_glossary": "glossary",
+  "S1d": ["Gen", "Kt", "Init"],
+  "S1e": ["Gen", "Kt", "KsAA"],
+  "S1f": ["Gen", "Init", "KsAA", "KsAa", "Ksaa"],
+  "far": ["Gen", "Kt", "KsAA", "KsAa", "Ksaa"],
+  "B9": ["Gen", "Kt", "KsAa"]
+}

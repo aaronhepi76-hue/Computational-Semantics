@@ -1,0 +1,36 @@
+# X008 part B accounts (session S06): no quantity is supplied by the layer; each account defines its own
+# from the world's primitives. Worlds W0..W6, B1 are read from statements.l1 unchanged.
+
+problem P2
+  text: some heritable variants spread while the organisms that carry them survive less often than others
+  text: and some variants that help their carriers survive do not spread
+  family F1: W0 W1 W2 W3 W4 W5 W6 B1
+  rivals: Gb Ob Cb Xb
+end
+
+account Gb gene-level, quantity defined
+  kind replicator: something of which copies are made, each copy made from an earlier copy
+  quantity copies(R) = sum(freq(g)*survive(g)*share(g,R)) / (p(R) * sum(freq(g)*survive(g)))
+  claim follows change copies over F1
+  words: what spreads is what gets copied more
+end
+
+account Ob organism-level, carriers counted by copies
+  kind organism: something that lives or dies and leaves young that resemble it
+  quantity carriers(R) = sum(freq(g)*survive(g)*count(g,R)/2) / (p(R) * sum(freq(g)*survive(g)))
+  claim follows change carriers over F1
+  words: what spreads is what helps the organisms that carry it to survive
+end
+
+account Cb organism-level, each carrier counted once
+  kind organism: something that lives or dies and leaves young that resemble it
+  quantity carrierfit(R) = (sum(freq(g)*survive(g)*count(g,R)*(3-count(g,R))/2) / sum(freq(g)*count(g,R)*(3-count(g,R))/2)) / sum(freq(g)*survive(g))
+  claim follows change carrierfit over F1
+  words: a variant spreads when the organisms that carry it, each counted once, survive better than the average organism
+end
+
+account Xb a mistyped account, expected refused
+  quantity bad(R) = sum(fitness(g)) / p(R)
+  quantity worse(R) = survive(g) / p(R)
+  claim follows change undefinedq over F1
+end

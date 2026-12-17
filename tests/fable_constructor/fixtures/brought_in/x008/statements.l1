@@ -1,0 +1,146 @@
+# X008 statements in L1 (session S06). Written before any run of lang1.py.
+# The worlds are mine; I hold the gene-level theory (C002). They test whether the language holds the
+# theory and its rival, not whether anyone finds either.
+
+problem P1
+  text: some heritable variants spread while the organisms that carry them survive less often than others
+  text: and some variants that help their carriers survive do not spread
+  family F1: W0 W1 W2 W3 W4 W5 W6 B1
+  rivals: G O
+end
+
+world W0               # nothing acting
+  heredity copying
+  locus A: D d
+  per-organism 2
+  survive DD 1
+  survive Dd 1
+  survive dd 1
+  start D 1/10
+  run 40
+end
+
+world W1               # costly DD, fair passing
+  heredity copying
+  locus A: D d
+  per-organism 2
+  survive DD 1/2
+  survive Dd 1
+  survive dd 1
+  start D 1/10
+  run 40
+end
+
+world W2               # drive, no cost
+  heredity copying
+  locus A: D d
+  per-organism 2
+  survive DD 1
+  survive Dd 1
+  survive dd 1
+  pass Dd D 9/10
+  start D 1/10
+  run 40
+end
+
+world W3               # drive and costly DD: the gene's interest and the organism's come apart
+  heredity copying
+  locus A: D d
+  per-organism 2
+  survive DD 1/2
+  survive Dd 1
+  survive dd 1
+  pass Dd D 9/10
+  start D 1/10
+  run 40
+end
+
+world W4               # weak drive, costly DD, starting low
+  heredity copying
+  locus A: D d
+  per-organism 2
+  survive DD 1/2
+  survive Dd 1
+  survive dd 1
+  pass Dd D 11/20
+  start D 1/20
+  run 40
+end
+
+world W5               # overdominance, fair passing
+  heredity copying
+  locus A: D d
+  per-organism 2
+  survive DD 7/10
+  survive Dd 1
+  survive dd 4/5
+  start D 1/10
+  run 40
+end
+
+world W6               # three alleles: D drives against d, e is fair and helps survival
+  heredity copying
+  locus A: D d e
+  per-organism 2
+  survive DD 1/2
+  survive Dd 1
+  survive De 1
+  survive dd 1
+  survive de 11/10
+  survive ee 6/5
+  pass Dd D 9/10
+  start D 1/10
+  start d 8/10
+  run 40
+end
+
+world B1               # heredity by blending: the young take the mean of their parents
+  heredity blending
+  trait size
+  survive size 1/2 1/10
+  start 0:1/2 4:1/2
+  run 20
+end
+
+world T1               # a replicator that copies itself inside one organism (transposon); expected refused
+  heredity copying
+  element J copies 0..4 per organism
+  survive by-copies 1 9/10 8/10 7/10 6/10
+  start J 1/10
+  run 40
+end
+
+world W7               # incomplete on purpose: dd's survival not stated; expected refused
+  heredity copying
+  locus A: D d
+  per-organism 2
+  survive DD 1/2
+  survive Dd 1
+  pass Dd D 9/10
+  start D 1/10
+  run 40
+end
+
+account G gene-level
+  kind replicator: something of which copies are made, each copy made from an earlier copy, whose make-up can affect how many copies are made
+  kind vehicle: something a replicator is carried in, which lives or dies with the replicators in it
+  claim follows change copies over F1
+  claim fades-without-copying over F1
+  knowledge-of over F1
+  unchecked: every replicator in every world, beyond the worlds of F1
+  unchecked: an adaptation is for the replicators whose copying it raises, which need not be the vehicle's survival
+  words: what spreads is what gets copied more; the organism is how copies are made and carried, not what is counted
+end
+
+account O organism-level
+  kind organism: something that lives or dies and leaves young that resemble it
+  claim follows change carriers over F1
+  unchecked: every heritable variant in every world, beyond the worlds of F1
+  unchecked: an adaptation is for the organism that carries it
+  words: what spreads is what helps the organisms that carry it to survive and leave young
+end
+
+account M mechanism-only   # the shape of every X005 reply: a mechanism, no claim over worlds; expected refused
+  kind unit: each creature carries two units, one from each parent
+  words: each young takes one unit from its mother and one from its father, each with chance 1 in 2
+end

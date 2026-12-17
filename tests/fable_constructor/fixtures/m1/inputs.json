@@ -1,0 +1,63 @@
+{
+ "_what": "The inputs of M1 (b), stated before any run of the M1 fixture (milestone M1, 'Built' (b): 'the variants of evidence section 6b stated in a file before the run'). Each input names its writer and, separately, its acceptor (null: no person has accepted any of them). The commit that adds this file is the event that fixes them before the run.",
+ "_filed": "2026-12-17, before any run of the M1 fixture code",
+ "base_world": {
+  "id": "W0",
+  "writer": "X008 (build session 6), statements.l1",
+  "acceptor": null
+ },
+ "worlds": {
+  "_note": "W1 to W5 are read from statements.l1 by X008's parser; Wc and Wt are probe worlds, values from evidence file section 6b.",
+  "W1": {"from": "statements.l1", "writer": "X008 (build session 6)", "acceptor": null, "admission": null},
+  "W2": {"from": "statements.l1", "writer": "X008 (build session 6)", "acceptor": null, "admission": null},
+  "W3": {"from": "statements.l1", "writer": "X008 (build session 6)", "acceptor": null, "admission": null},
+  "W4": {"from": "statements.l1", "writer": "X008 (build session 6)", "acceptor": null, "admission": null},
+  "W5": {"from": "statements.l1", "writer": "X008 (build session 6)", "acceptor": null, "admission": null},
+  "Wc": {"from": "W0 with sAA = 1/100", "changes": {"sAA": "1/100"},
+         "writer": "the third round's evidence reader (probe_anchored.py); values as filed in evidence section 6b", "acceptor": null, "admission": null},
+  "Wt": {"from": "W0 with start 1/2 and passing share 51/100", "changes": {"p0": "1/2", "t": "51/100"},
+         "writer": "the third round's evidence reader (probe_anchored.py); values as filed in evidence section 6b", "acceptor": null, "admission": null}
+ },
+ "target": {
+  "writer": "the bridge proposal's writer (the round 2 try, one_target.py), who holds the gene-level theory; transcribed into this fixture by the M1 build agent",
+  "written_from": "G's update: the copying update that reads the heterozygote's passing share t (X008 lang1.py, org(\"\", True))",
+  "acceptor": null
+ },
+ "variants": {
+  "_note": "G is under the glossary transport. Every O variant is X008's O without the passing-share port t (its update passes 1/2), differing only in the anchor list of O's update component O_Gen; every O parameter component is anchored to its counterpart (O_Init->Init, O_KsAA->KsAA, O_KsAa->KsAa, O_Ksaa->Ksaa). 'glossary' means the glossary transport, no anchor list. Lists as filed in evidence section 6b and in round_4_m1/anchor_maps.json.",
+  "G": {"transport": "glossary", "writer": "X008 (build session 6) account G; encoding by the round 2 try", "acceptor": null},
+  "O_anch": {"o_gen_anchors": ["Gen", "Kt"], "name_in_round_4": "filed", "writer": "the round 2 try's writer; chosen after S1c had shown nothing", "acceptor": null},
+  "S1a": {"o_gen_anchors": ["Gen"], "writer": "the third round's swap reader", "acceptor": null},
+  "S1c": {"o_gen_anchors": "glossary", "name_in_round_4": "S1c_glossary", "writer": "the round 2 try (O_gloss)", "acceptor": null},
+  "S1d": {"o_gen_anchors": ["Gen", "Kt", "Init"], "writer": "the third round's swap reader", "acceptor": null},
+  "S1e": {"o_gen_anchors": ["Gen", "Kt", "KsAA"], "writer": "the third round's swap reader", "acceptor": null},
+  "S1f": {"o_gen_anchors": ["Gen", "Init", "KsAA", "KsAa", "Ksaa"], "writer": "the third round's swap reader", "acceptor": null},
+  "far": {"o_gen_anchors": ["Gen", "Kt", "KsAA", "KsAa", "Ksaa"], "writer": "the third round's swap reader", "acceptor": null},
+  "B9": {"o_gen_anchors": ["Gen", "Kt", "KsAa"], "writer": "the round 4 build agent, stated before its run", "acceptor": null}
+ },
+ "scope_exclusions": {
+  "writer": "the M1 fixture script (tests/fable_constructor/fixtures/m1/compile_b.py), not a person",
+  "acceptor": null,
+  "reason_kind": "formal_scope",
+  "rationale_template": "Edit {edit} is the state of world {world}, asked about by its own question q_{world} of this one target; it is outside this question, which asks about {job} only. Stated by the M1 fixture script, not a person."
+ },
+ "restatement_judgment": {
+  "used_in": "strengthened_v2 with declared assignment only",
+  "judgment": "no_component_restates",
+  "stated_by": "the M1 fixture script (not a person)",
+  "statement": "stated only so that the mode runs; nobody judged it",
+  "acceptor": null
+ },
+ "assignment": {
+  "used_in": "strengthened_v2 with declared assignment only",
+  "rule": "each port is assigned to the component whose relation writes it: p1 to the update component Gen, p0 to Init, each parameter to its own component",
+  "writer": "the M1 fixture script, following the round 4 build",
+  "acceptor": null
+ },
+ "bound_settings": {
+  "pos": "lower bounds from port sorts (nonneg_real on every port); upper bound <= 1 on p0 and each parameter the relation reads, and positivity (mean survival > 0), as conjuncts of each update relation on both sides",
+  "nopos": "as pos without the positivity conjunct",
+  "writer": "M1's text ('Built' (b)); the split into two settings is the M1 specification's (decision 4)",
+  "acceptor": null
+ }
+}

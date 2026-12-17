@@ -1,0 +1,36 @@
+384c384
+< def compile_down(world_id: str, world: dict, base: dict, claims: dict[str, dict]) -> dict:
+---
+> def compile_down(world_id: str, world: dict, base: dict, claims: dict[str, dict], mode: str = "strengthened_v1") -> dict:
+436c436
+<             "question": {"question_id": f"q_{world_id}", "cfs_semantics_mode": "strengthened_v1",
+---
+>             "question": {"question_id": f"q_{world_id}", "cfs_semantics_mode": mode,
+440c440
+<                 "candidate_id": f"cand_{acc}", "cfs_semantics_mode": "strengthened_v1",
+---
+>                 "candidate_id": f"cand_{acc}", "cfs_semantics_mode": mode,
+457c457,460
+<             out["verdicts"][acc] = {"status": v.status, "claim_quantity": q}
+---
+>             out["verdicts"][acc] = {"status": v.status, "claim_quantity": q, "mode": mode,
+>                                     "relations_compared": {"target": spec["target_org"]["relations"],
+>                                                            "candidate": spec["candidate"]["model_org"]["relations"]},
+>                                     **verdict_details(v), "_spec": spec}
+460a464,479
+> 
+> 
+> def verdict_details(v) -> dict:
+>     """Added for the M1 trial: conjunct statuses, the NC rule, and the pair and witness of a refutation."""
+>     d = json.loads(v.details_json) if v.details_json else {}
+>     ce = v.counterexample.model_dump() if v.counterexample is not None else None
+>     wit = None
+>     if ce:
+>         fr = lambda z: f"{z['value']['num']}/{z['value']['den']}" if isinstance(z.get("value"), dict) and "num" in z["value"] else str(z.get("value"))
+>         wit = {"kind": type(v.counterexample).__name__, "subset": ce.get("subset_U"),
+>                "pair": ce.get("pair") or ce.get("edit_id"),
+>                "y": {z["port_id"]: fr(z) for z in ce.get("y_witness", []) or []},
+>                "x": {z["port_id"]: fr(z) for z in ce.get("x_witness", []) or []}}
+>     nc = d.get("nc_rule") or {}
+>     return {"conjunct_status": d.get("conjunct_status"), "nc_rule": {k: nc.get(k) for k in ("rule", "requirement") if k in nc} or None,
+>             "counterexample": wit}

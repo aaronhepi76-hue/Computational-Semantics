@@ -1,0 +1,101 @@
+{
+ "_what": "Expected cells and counts for milestone M1 (02_milestones.md), filed before the first run of the M1 test and of any M1 fixture code. Drawn from M1's text and from the evidence file (03_evidence_from_build_sessions.md, sections 2, 6b, 6c and 6d); where neither gives a value, the entry says it is this build's own and why. An expectation changed after a run is changed in a later commit whose message names the run.",
+ "_filed": "2026-12-17, before any run",
+ "_writer": "M1 build agent (LLM-assisted)",
+ "_acceptor": null,
+ "checker": {
+  "_source": "M1 rules ('the commit of the last change to src/fable_harness with a clean tree for that path, and the solver and runtime versions; a test that finds others fails and says so'). Values read from git and the interpreter before filing.",
+  "commit": "bbe94755cc4004906eac6f16e4153897c5a04082",
+  "tree_clean": true,
+  "versions": {"python": "3.12.3", "z3-solver": "5.5.0.0", "clingo": "5.8.3", "pydantic": "2.14.4"}
+ },
+ "a": {
+  "_source": "evidence section 2 (X008) and section 6b (the text and code reader's v2 re-run); M2's 'refuses T1, W7, M and Xb as M1 records them'",
+  "compiled": ["W1", "W2", "W3", "W4", "W5"],
+  "not_compiled": {"W0": "base", "W6": "three alleles", "B1": "blending"},
+  "strengthened_v1": {
+   "G/W1": {"status": "certified"}, "G/W2": {"status": "certified"}, "G/W3": {"status": "certified"},
+   "G/W4": {"status": "certified"}, "G/W5": {"status": "certified"},
+   "O/W1": {"status": "certified"}, "O/W5": {"status": "certified"},
+   "O/W2": {"status": "refuted", "pair": "id", "witness_frequency": "2"},
+   "O/W3": {"status": "refuted", "pair": "id", "witness_frequency": "2"},
+   "O/W4": {"status": "refuted", "pair": "id", "witness_frequency": "2"}
+  },
+  "strengthened_v2": {
+   "_note": "every one of the ten cells; NonCircular read from the details, not from the envelope's counterexample",
+   "cells": 10, "status": "refuted", "NonCircular": "false", "nc_failed_clause": "NC-1"
+  },
+  "r1_count": {"strengthened_v1": 0, "strengthened_v2": 0,
+               "_why": "this build's own: the only F1 witnesses (O in W2 to W4) have frequency 2, outside (0, 1); in v2 the F1 conjunct is expected as in v1"},
+  "runner_A": {
+   "G/follows": {"W0": "holds", "W1": "holds", "W2": "holds", "W3": "holds", "W4": "holds", "W5": "holds", "W6": "holds", "B1": "not applicable"},
+   "O/follows": {"W0": "holds", "W1": "holds", "W2": [54, 80], "W3": [80, 80], "W4": [80, 80], "W5": "holds", "W6": [20, 120], "B1": "holds"},
+   "G/fades-without-copying": {"W0": "not applicable", "W1": "not applicable", "W2": "not applicable", "W3": "not applicable", "W4": "not applicable", "W5": "not applicable", "W6": "not applicable", "B1": "holds"},
+   "G/knowledge-of": {"_note": "verdict 'read' in every world where it applies (evidence 6b); where it applies is not filed, so only the verdict values are expected", "verdicts_in": ["read", "not applicable"]},
+   "_pairs": "[failures, checks]; checks = generations x alleles",
+   "_source_B1_and_W0": "evidence 6c, last bullet: O kept in W0, W1, W5 and B1; G's three claims as in 6b"
+  },
+  "W3_run": {"_source": "evidence section 2: 'in W3 the driving variant fixes while mean survival falls from 0.995 to 0.5'",
+             "first_mean_survival": 0.995, "last_mean_survival_within": [0.5, 0.51], "end_D_at_least": 0.99},
+  "runner_B": {
+   "_source": "evidence section 2: part B reproduces part A's verdicts exactly; Ob 54 of 67 in W2; Cb fails at W5 40 of 80 and W6 21 of 120; part B loses the blending world. 'Cb fails where Ob fails' is the round 4 build's A4.",
+   "Gb": {"W0": "holds", "W1": "holds", "W2": "holds", "W3": "holds", "W4": "holds", "W5": "holds", "W6": "holds", "B1": "not applicable"},
+   "Ob": {"W0": "holds", "W1": "holds", "W2": [54, 67], "W3": "fails", "W4": "fails", "W5": "holds", "W6": "fails", "B1": "not applicable"},
+   "Cb": {"W0": "holds", "W1": "holds", "W2": "fails", "W3": "fails", "W4": "fails", "W5": [40, 80], "W6": [21, 120], "B1": "not applicable"}
+  },
+  "refusals": {"_source": "round 4 build, A5 (passed); M2's list", "T1": [107, 108, null, null], "W7": 1, "M": 1, "Xb": [33, 34, 35],
+               "refused_blocks": ["M", "T1", "W7", "Xb"]}
+ },
+ "b": {
+  "_source": "evidence sections 6b (cells), 6c and 6d (world-state readings); M1 'Done when' (b)",
+  "configurations": ["strengthened_v1/pos", "strengthened_v1/nopos", "strengthened_v2_assigned/pos", "strengthened_v2_assigned/nopos", "strengthened_v2_unassigned/pos", "strengthened_v2_unassigned/nopos"],
+  "jobs": ["W1", "W2", "W3", "W4", "W5", "Wc", "Wt"],
+  "variants": ["G", "O_anch", "S1a", "S1c", "S1d", "S1e", "S1f", "far", "B9"],
+  "cells_per_configuration": 63,
+  "timeouts": 0,
+  "with_assignment_or_v1": {
+   "_applies_to": ["strengthened_v1", "strengthened_v2_assigned"],
+   "G": {"certified": ["W1", "W2", "W3", "W4", "W5", "Wc", "Wt"]},
+   "O_anch": {"certified": ["W1", "W5", "Wc"], "refuted_at_own_edit": ["W2", "W3", "W4", "Wt"],
+              "witness_model_side": {"O_p0": "3/4", "O_sAA": "0", "O_sAa": "1/2", "O_saa": "0"}},
+   "other_seven": {"refuted_at_identity_pair": ["W1", "W2", "W3", "W4", "W5", "Wc", "Wt"],
+                   "_why_Wc_Wt": "evidence 6b gives W1 to W5 at the identity pair; for the probes this build expects the same, since the identity pair is W0's state in every job of the one target"},
+   "every_O_variant_in_W2": {"NonVacuous": "false", "NonCircular": "false"},
+   "counts": {"certified": 10, "refuted": 53},
+   "F1_false_exactly_where_refuted": true
+  },
+  "unassigned": {
+   "_applies_to": ["strengthened_v2_unassigned"],
+   "_why": "this build's own: with no assignment every read port lacks an assigner, so NC-1 refutes every cell (as in X008's own v2 compile, evidence 6b); the F1 conjunct is expected not to depend on the assignment",
+   "status": "refuted", "NonCircular": "false", "nc_failed_clause": "NC-1",
+   "F1_conjunct_as_in": "strengthened_v1",
+   "counts": {"certified": 0, "refuted": 63}
+  },
+  "positivity_changes_nothing": {"_source": "evidence 6b: 'Positivity changes no verdict or witness'", "verdicts": true, "witnesses": true},
+  "readings": {
+   "_note": "asked only of cells whose F1 conjunct is false (specification, decision 9); counts per configuration over the 7 jobs",
+   "asked": 53,
+   "r1": 0,
+   "r2": 4,
+   "r2_cells": ["O_anch/W2", "O_anch/W3", "O_anch/W4", "O_anch/Wt"],
+   "r3": 32,
+   "r3_worlds": ["W2", "W3", "W4", "Wt"],
+   "_why_r1": "this build's own, under the specification's reading (decision 10): O_anch's witness has sAA 0 (no world); S1a's and S1c's have sAA 0; S1d's, S1e's, far's and B9's have p0 0; S1f's (p0 1/10, survivals 1, p1 1/8, round 4) needs t = 23/36 on the target side, no world's share"
+  },
+  "evidence_values": {
+   "_note": "reported beside the counts, not asserted (M1: 'a difference is reported, not fixed')",
+   "r1": "0 to 7 cells by which world is compared and whether t is imputed (6c, arithmetic under the round 4 choices)",
+   "r2": "O_anch's in W2 to W4 and Wt, none of the seven refuted at the identity pair (6c arithmetic; 6d checker): 4",
+   "r3": "every variant's in W2 to W4 and Wt (6c arithmetic; 6d checker): 32"
+  },
+  "at_state": {
+   "_source": "evidence 6d, the rebased form; every configuration and bound setting",
+   "status": "refuted",
+   "G": {"F1_true_in": ["W0", "W1", "W2", "W3", "W4", "W5", "Wc", "Wt"]},
+   "every_O_variant": {"F1_false_in": ["W2", "W3", "W4", "Wt"], "F1_true_in": ["W0", "W1", "W5", "Wc"], "direction": "forward",
+                       "target_side_p1": {"W2": "43/250", "W3": "167/995", "W4": "214/3995", "Wt": "101/200"}},
+   "agrees_with_runner_part_A_on": ["W0", "W1", "W2", "W3", "W4", "W5"]
+  }
+ },
+ "subset_lists": {"_source": "M1, 'Subset lists, filed here'", "checker": 31, "runner": 255}
+}

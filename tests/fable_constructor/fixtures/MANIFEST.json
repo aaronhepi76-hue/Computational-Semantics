@@ -1,0 +1,155 @@
+{
+ "_what": "Files brought in for milestone M1 of semantics/spec/06_constructor_bridge/02_milestones.md, table 'What has to be brought in first', the rows whose 'For' column names M1. Each file is copied unchanged from its source; sha256 is the full digest of the copy, table_prefix the first 16 hex digits the table files.",
+ "_writer": "M1 build agent (LLM-assisted), 2026-12-17",
+ "_acceptor": null,
+ "_sources_read_only": "The sources are in the build sessions' workspace and the audit rounds' folders, which git does not track; nothing was written into them.",
+ "files": [
+  {
+   "path": "brought_in/x008/lang1.py",
+   "source": ".superpowers/construction/env/work/experiments/X008_gene_level_in_L1/lang1.py",
+   "for": "M1, M2, M5, M6b",
+   "sha256": "cde389c2e4dba916821b2da7c0dfd4b65e9785b7ec7c06d69d8255a90b698f4f",
+   "table_prefix": "cde389c2e4dba916"
+  },
+  {
+   "path": "brought_in/x008/lang1b.py",
+   "source": ".superpowers/construction/env/work/experiments/X008_gene_level_in_L1/lang1b.py",
+   "for": "M1, M2, M5, M6b",
+   "sha256": "87d14803a66eeb9cc3dafc4bf1d35cec329372b5b6390ef0bab27779001a5ee0",
+   "table_prefix": "87d14803a66eeb9c"
+  },
+  {
+   "path": "brought_in/x008/statements.l1",
+   "source": ".superpowers/construction/env/work/experiments/X008_gene_level_in_L1/statements.l1",
+   "for": "M1, M2, M5, M6b",
+   "sha256": "5e8237bdb0029d0dc9ad80f6ef31c270495f0553ee0fa4a95a07b0fe8ed6639c",
+   "table_prefix": "5e8237bdb0029d0d"
+  },
+  {
+   "path": "brought_in/x008/statements_b.l1",
+   "source": ".superpowers/construction/env/work/experiments/X008_gene_level_in_L1/statements_b.l1",
+   "for": "M1, M2, M5, M6b",
+   "sha256": "cde952cffcfbe85be744d49c4e8560e40b1e8481dd628e7cbb4a19417ba8c6be",
+   "table_prefix": "cde952cffcfbe85b"
+  },
+  {
+   "path": "brought_in/round_2_try/params.py",
+   "source": ".superpowers/bridge/round_2/try/params.py",
+   "for": "M1 (b)",
+   "sha256": "923d5bbe21cbc6f5b66c86ac3178c336442b5a4bfaf3af757aea8313e9b4df50",
+   "table_prefix": "923d5bbe21cbc6f5"
+  },
+  {
+   "path": "brought_in/round_2_try/one_target.py",
+   "source": ".superpowers/bridge/round_2/try/one_target.py",
+   "for": "M1 (b)",
+   "sha256": "fde9b4b16d3a6e6cb7137c4789bd42db43b241e1d64fb0eaf9224b938daacbb0",
+   "table_prefix": "fde9b4b16d3a6e6c"
+  },
+  {
+   "path": "brought_in/round_2_try/anchored.py",
+   "source": ".superpowers/bridge/round_2/try/anchored.py",
+   "for": "M1 (b)",
+   "sha256": "0ca3242cbc3d2c7e14e7b56cb43feee371995390fdf582f7e8fdfece62526216",
+   "table_prefix": "0ca3242cbc3d2c7e"
+  },
+  {
+   "path": "brought_in/round_2_try/anchored_full.py",
+   "source": ".superpowers/bridge/round_2/try/anchored_full.py",
+   "for": "M1 (b)",
+   "sha256": "98aca1c6f2b0eea0a2e242462a27bd356f47cfc396ed75a90824d4e54d3408ed",
+   "table_prefix": "98aca1c6f2b0eea0"
+  },
+  {
+   "path": "brought_in/round_3_probes/probe_anchored.py",
+   "source": ".superpowers/bridge/round_3/rerun/try/probe_anchored.py",
+   "for": "M1 (b), probes",
+   "sha256": "40b9d7225fa8e23ee14e79a063486e07e3ef201c124aa9b27d21ee60d14ff6b1",
+   "table_prefix": "40b9d7225fa8e23e"
+  },
+  {
+   "path": "brought_in/round_3_probes/probe_anch_pos.py",
+   "source": ".superpowers/bridge/round_3/rerun/try/probe_anch_pos.py",
+   "for": "M1 (b), probes",
+   "sha256": "e1e70371e3b8f2254f32a4591975b324031bbed3006c3dfc7f09a90c3ce69c69",
+   "table_prefix": "e1e70371e3b8f225"
+  },
+  {
+   "path": "brought_in/round_3_swap/swap1.py",
+   "source": ".superpowers/bridge/round_3/swap/run/swap1.py",
+   "for": "M1 (b), variants",
+   "sha256": "8e599cb77e5cfc1304fcc8a7fb0546b51a28e5d122284fc78fa852db7935d24b",
+   "table_prefix": "8e599cb77e5cfc13"
+  },
+  {
+   "path": "brought_in/round_3_swap/swap2.py",
+   "source": ".superpowers/bridge/round_3/swap/run/swap2.py",
+   "for": "M1 (b), variants",
+   "sha256": "eca5ea2744b5068763290d8fa68827e37dca6ed38cea8c2157b5109611bdfd9e",
+   "table_prefix": "eca5ea2744b50687"
+  },
+  {
+   "path": "brought_in/round_4_m1/m1a.py",
+   "source": ".superpowers/bridge/round_4/build/m1/m1a.py",
+   "for": "M1, M5, as references",
+   "sha256": "664f67166c796c1ab3aa877ac7ebdeab7cacdab3fea97061663cd89d1202b800",
+   "table_prefix": "664f67166c796c1a"
+  },
+  {
+   "path": "brought_in/round_4_m1/m1b.py",
+   "source": ".superpowers/bridge/round_4/build/m1/m1b.py",
+   "for": "M1, M5, as references",
+   "sha256": "a06ff3774aaa9e55db4e03160e3a8d744a6e1e2fedb3b829cd91ee0273bed0b1",
+   "table_prefix": "a06ff3774aaa9e55"
+  },
+  {
+   "path": "brought_in/round_4_m1/same_relation.py",
+   "source": ".superpowers/bridge/round_4/build/m1/same_relation.py",
+   "for": "M1, M5, as references",
+   "sha256": "8b307ed7b27675ab72a160e2f9085211e2ff53c3057fef3ffb1fd595ce876c45",
+   "table_prefix": "8b307ed7b27675ab"
+  },
+  {
+   "path": "brought_in/round_4_m1/test_m1.py",
+   "source": ".superpowers/bridge/round_4/build/m1/test_m1.py",
+   "for": "M1, M5, as references",
+   "sha256": "6afa401a965799eaa8843bd4283a9499cc8fb0a81430b0b8f96c70c91c7be156",
+   "table_prefix": "6afa401a965799ea"
+  },
+  {
+   "path": "brought_in/round_4_m1/anchor_maps.json",
+   "source": ".superpowers/bridge/round_4/build/m1/anchor_maps.json",
+   "for": "M1, M5, as references",
+   "sha256": "a7c47dc9c37b2a11018c28623aab2ee526c3aa6662d7c56c3453100429df42aa",
+   "table_prefix": "a7c47dc9c37b2a11"
+  },
+  {
+   "path": "brought_in/round_4_m1/expected_m1.md",
+   "source": ".superpowers/bridge/round_4/build/m1/expected_m1.md",
+   "for": "M1, M5, as references",
+   "sha256": "8d715a6f2c2299f862e04a46bcaca8d2153795bc78d21895aecb926e3f3e7ee1",
+   "table_prefix": "8d715a6f2c2299f8"
+  },
+  {
+   "path": "brought_in/round_4_m1/lang1_changes.diff",
+   "source": ".superpowers/bridge/round_4/build/m1/lang1_changes.diff",
+   "for": "M1, M5, as references",
+   "sha256": "2f044f239e3a84ff1eb3906543b11769eb6d5c27aa98d37aaff55df124ab50ce",
+   "table_prefix": "2f044f239e3a84ff"
+  },
+  {
+   "path": "brought_in/round_6_m1/m1b_atstate.py",
+   "source": ".superpowers/bridge/round_6/rerun/m1/m1b_atstate.py",
+   "for": "M1 (b), references for (r2) and (r3)",
+   "sha256": "8e2a52eb3261b385251e5aa22232f4634ea26e04348c64942e5a1f23af7a93d5",
+   "table_prefix": "8e2a52eb3261b385"
+  },
+  {
+   "path": "brought_in/round_6_m1/m1b_pinned.py",
+   "source": ".superpowers/bridge/round_6/rerun/m1/m1b_pinned.py",
+   "for": "M1 (b), references for (r2) and (r3)",
+   "sha256": "31bd88df0b4ad4898485b7c60e1bd0b73d9473bdde6a64d5b7d0a9a3aff8c78a",
+   "table_prefix": "31bd88df0b4ad489"
+  }
+ ]
+}

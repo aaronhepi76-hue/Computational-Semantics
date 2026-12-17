@@ -1975,3 +1975,12 @@ audit cycles "until the revisions become pedantic". The proposal is `semantics/s
   refusals with a reason and no repair hint; admission of a world written only by a person;
   worlds written by a search or a model marked as conjectures. None of these is approved. The
   index of the proposal, section 2b, gives the detail.
+- **Instruction from the owner on 2026-12-17: finish the build.** Told that M2 was done, that M3
+  had begun, and that M3's code was going into a new folder `src/fable_constructor/` that the
+  owner had not confirmed, the owner answered: "That's fine. Keep going. No need to consult me.
+  Finish build first, look at what's missing, ask good questions, then start again." So the
+  folder stands; the milestones are built in order to the last without stopping for the
+  owner; each specification states the choices it is written under where a choice is the
+  owner's, and marks them as its own; and at the end the orchestrating session looks at what is
+  missing and puts its questions to the owner before a second pass. Nothing built this way is
+  approved by being built.

@@ -166,6 +166,27 @@
    "sha256": "196057dee232b41198a19b476cc3650f2df771765f8a969b5236cc16b7b33240",
    "table_prefix": "196057dee232b411",
    "_writer": "M4 build agent (LLM-assisted), 2026-12-17"
+  },
+  {
+   "path": "brought_in/round_4_m5/retention.py",
+   "source": ".superpowers/bridge/round_4/build/m5/retention.py",
+   "for": "M5, as references",
+   "sha256": "c742ccef83cbf925d00c390ecb9722eaf83fc36b03263b17b4acdb2d0f6a1cff",
+   "table_prefix": "c742ccef83cbf925"
+  },
+  {
+   "path": "brought_in/round_4_m5/test_m5.py",
+   "source": ".superpowers/bridge/round_4/build/m5/test_m5.py",
+   "for": "M5, as references",
+   "sha256": "6192ddb6fa6d231888fa451a90bf3cc6d315e0d361f13677f2300c0af18b279b",
+   "table_prefix": "6192ddb6fa6d2318"
+  },
+  {
+   "path": "brought_in/round_4_m5/expected_m5.md",
+   "source": ".superpowers/bridge/round_4/build/m5/expected_m5.md",
+   "for": "M5, as references",
+   "sha256": "c1d318d56b5343ddf30f823575c3035e1be7f36899934fbf249ad30a1ea8ad97",
+   "table_prefix": "c1d318d56b5343dd"
   }
  ]
 }

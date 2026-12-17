@@ -1953,3 +1953,14 @@ audit cycles "until the revisions become pedantic". The proposal is `semantics/s
   leave as is." So nothing that observes, and no step that admits a world from a filed
   measurement, is added to the proposal or the milestones. Not yet worked into the proposal's
   text: section 4.4 still sets out both readings as open.
+- **Instruction from the owner on 2026-12-17: continue without revising.** Told that a verdict
+  on a made-up world can show where two accounts disagree but cannot say which is false, the
+  owner answered: "Which is false because the world in this situation is like a conjecture? If
+  so, that's fine. And the point is for me to eventually not be the one to tell the
+  difference. But that's a future problem. Continue without revising. See what happens". So a
+  world a search or a model writes is itself a conjecture; taking the person out of the step
+  that tells which account is false is wanted in the end and is not built now; and the
+  milestones go on in order from M2 with the proposal's text left as it stands. Where a
+  milestone's text and the owner's answers above differ (reading (B); nothing that observes),
+  the builder is told the answers and the milestone's own specification records which it
+  followed.

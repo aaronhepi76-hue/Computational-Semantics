@@ -108,9 +108,9 @@ are compared and listed the same way.
 **B11. Vary with W3′ (S3).** W3′ is filed as an L2 world statement written by the M3 build agent (`as` `model`, so a
 conjecture, unadmitted); a new job-family input lists the eight worlds; `compile_b` compiles a new target with
 eight edits in every run and bound setting, and every variant is checked on every job (432 cells). The at-state
-cells of W0 to Wt do not depend on the job family (a world's state with no edits): the vary files a compile for
-each, checks that its spec has the content digest of the recorded one, and reuses the recorded check instead of
-running it again; only W3′'s 54 at-state calls are new. Jobs are paired by the world statement's content digest.
+cells of W0 to Wt do not depend on the job family (a world's state with no edits): the vary recompiles
+each, checks that its spec has the content digest of the recorded compile, and reuses the recorded compile and
+check instead of filing them again; only W3′'s 54 at-state calls are new. Jobs are paired by the world statement's content digest.
 
 **B12. The head file and what is committed.** The head is written to `<log>.head` after every append. The
 test's logs, among them the M1 record of about 30 MB, are written to temporary directories; no record is committed

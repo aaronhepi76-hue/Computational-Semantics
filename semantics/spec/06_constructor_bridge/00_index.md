@@ -176,11 +176,12 @@ table says which.
 | M3, the record with replay and vary | built; re-run and reviewed by a second agent; fixes made; tests run by the orchestrating session | `src/fable_constructor/`, `tests/fable_constructor/test_m3.py`, `06_m3_record_as_built.md` |
 | M4, grain and span lines, two-locus worlds, the origin of a runner claim | built; re-run and reviewed by a second agent; fixes made; tests run by the orchestrating session | `07_m4_grain_span_and_origin_specification.md`, `src/fable_constructor/origin.py`, `tests/fable_constructor/fixtures/m4/`, `test_m4.py` |
 | M5, retention | built; re-run and reviewed by a second agent; fixes made; tests run by the orchestrating session | `08_m5_retention_specification.md`, `src/fable_constructor/retention.py`, `tests/fable_constructor/fixtures/m5/`, `test_m5.py` |
-| M6, operators | built; re-run and reviewed by a second agent (its recomputation agrees with every filed figure it sampled; it got past the guard of the test that the operators read no verdict); fixes under way | `09_m6_operators_specification.md`, `src/fable_constructor/variation.py`, `tests/fable_constructor/fixtures/m6/`, `test_m6.py` |
+| M6, operators | built; re-run and reviewed by a second agent; fixes made; test run by the orchestrating session | `09_m6_operators_specification.md`, `src/fable_constructor/variation.py`, `applier.py`, `tests/fable_constructor/fixtures/m6/`, `test_m6.py` |
 | M6b, the search for a separating world | built (tests run by the builder only); not yet re-run by a second agent | `10_m6b_separating_world_search_specification.md`, `src/fable_constructor/search.py`, `separation.py`, `tests/fable_constructor/fixtures/m6b/`, `test_m6b.py` |
 | M7, how much of a claim the checker can settle | specification written and read (11 points that change the build); not built | `11_m7_checker_share_specification.md` |
 | M8, the parser sheet | specification written and read (12 points that change the build); not built | `12_m8_parser_sheet_specification.md` |
-| M9, world lines for the sealed problem | specification written; being read; not built | `13_m9_world_lines_specification.md` |
+| M9, world lines for the sealed problem | specification written and read (7 points that change the build); not built | `13_m9_world_lines_specification.md` |
+| M10, a measured run on a sealed problem | specification written; being read; not built | `14_m10_measured_run_specification.md` |
 
 **M3.** M1's runs were made again with the record on (about 1,900 events: every source, statement, input,
 compile, check and runner cell, each with its writer), and a replay of that record gave the same result for
@@ -224,6 +225,22 @@ encoding and not a shared misreading; no real run has had an undecided checker c
 those rows are exercised only by hand-made tables; the pair families were filed after the verdicts they are
 computed over. In a clean checkout at this point the folder gives 147 passed and 26 skipped (the skipped ones
 compare copied-in files with working material outside the repository) in about twenty-three minutes.
+
+**M6.** The language gained drive at a two-locus world and an `options` block, and six blind operators (cross,
+drop, mirror, stretch, span, transport) now vary filed accounts; a directed operator is specified and has no
+body. From the first case's accounts they give 110 outputs: 46 members (40 of them with runner verdicts), 32
+duplicates of an account already on file and 32 refusals, in nine groups of members no world on file tells
+apart. No starting account is accommodated at the three contrary worlds stated. The second agent's own
+recomputation agreed with every filed figure it sampled, and it got past the test that the operators read no
+verdict: a module of its own passed all six checks while reading every expected verdict from disk, by changing
+the guard's state from inside. After the fix round the guard keeps no state the guarded code can reach, is in
+place before the operators are imported and ends the process at the first event it does not allow; the
+reviewer's module and five other routes are controls the test expects to be stopped. What stands and is said
+in the specification's opening: a guard inside the same Python process is not a boundary against an operator
+written to get round it, so the test shows that the operators as filed cause no refused event, and no more;
+the meaning of `share` at a stretch grain in a drive world decides whether one of the contrary worlds is
+contrary at all, and is reported under both meanings; the contrary world L0 was designated after its results
+were known.
 
 ## 3. What waits for the owner
 

@@ -2,7 +2,7 @@
 title: "Constructor bridge 04: specification of milestone M1, the fixture in two compiles"
 created: 2026-12-17
 status: draft
-method: "LLM-assisted. Written by the agent that builds M1, before any run of the fixture, from M1's text in 02_milestones.md (its rules, the table of files to bring in, the first case and M1 itself), from sections 2 and 6 to 6d of 03_evidence_from_build_sessions.md, from sections 4.4 and 4.6 of 01_bridge_theory.md, and from the round 4 build and the round 6 scripts as references. It settles what M1's text hands to its specification and what M1 leaves open that a build must decide. Nothing here is approved; it changes nothing in the canonical text, the kernel, the harness tests or the three proposal files."
+method: "LLM-assisted. Written by the agent that builds M1, before any run of the fixture, and revised after a second agent's re-run and review (decisions 2, 11, 14, 15, 16, 17 and 18 and section 8; marked \"After the review\"), before the run that first applied the revision, from M1's text in 02_milestones.md (its rules, the table of files to bring in, the first case and M1 itself), from sections 2 and 6 to 6d of 03_evidence_from_build_sessions.md, from sections 4.4 and 4.6 of 01_bridge_theory.md, and from the round 4 build and the round 6 scripts as references. It settles what M1's text hands to its specification and what M1 leaves open that a build must decide. Nothing here is approved; it changes nothing in the canonical text, the kernel, the harness tests or the three proposal files."
 sources:
   - semantics/spec/06_constructor_bridge/02_milestones.md
   - semantics/spec/06_constructor_bridge/03_evidence_from_build_sessions.md
@@ -40,7 +40,10 @@ in them.
 **Decision 2.** The copy of X008's library that (a) needs is `fixtures/m1/lang1_m1.py`: X008's `lang1.py` with
 `compile_down` alone changed. It takes a mode (`strengthened_v1` or `strengthened_v2`) and returns, per cell,
 the status, the conjunct statuses, the envelope's details as the checker returns them (`details_json`, parsed),
-the counterexample with both sides, and the spec it compiled (for the origin). The test asserts that every
+the counterexample with both sides, and the spec it compiled. *After the review:* `compile_a.py` reads that spec
+before it writes a cell's origin: it checks that the target's update is G's update (the candidate relation of the
+account whose quantity is `copies`, with its prefix removed) and that the candidate is the account named, and
+refuses to write the origin otherwise; the spec itself is not kept in the report. The test asserts that every
 top-level definition of the copy other than `compile_down` is identical to the brought-in `lang1.py`, so the
 parser is unchanged (M1, "Left out"). Part B runs the brought-in `lang1b.py` unchanged. *Why:* M1 asks for a
 copy with `compile_down` changed and forbids a change to the parser; comparing definitions shows both.
@@ -131,6 +134,15 @@ compared and whether `t` is imputed (evidence 6c: 0 to 7 cells). Comparing with 
 choice (M1's (r1) is "some world's state"); requiring the side that has the point to reach it at the world's
 share settles the second without imputing a share the point does not need.
 
+*After the review.* Two further rules the code applied and this decision did not state: a world matches only if
+the point's `p0` is strictly between 0 and 1 (always so when a world matches, since every world's is); and the
+needed `t` is also free when an input to it (`p0`, `p1` or a survival) is missing from the point. Neither changes
+a cell here. And (r1) is reported and asserted under two named readings, since the evidence's "0 to 7" spans
+them (review F3): **(r1)**, as above, reading both sides; and **(r1′), model side only**: the point is the model
+side alone (`y_witness`, mapped), every state variable it does not carry is free, and it is compared with all
+eight worlds (round 4's reading without imputing `t`). The difference is S1f: its identity-pair witness is W0's
+state on the model side, but its target side carries `t = 23/36`, so it counts under (r1′) and not under (r1).
+
 **Decision 12 ((r2) and (r3), how they are asked).** Both are asked of the checker in the rebased form of
 evidence 6d (`round_6_m1/m1b_atstate.py`), never in the pinned one-target form, which gives false refutations
 (6d). For each variant, each world X of the eight, each run of decision 5 and each bound setting, the target
@@ -146,14 +158,26 @@ side as the side that has the point; for (r2) and (r3) it is a witness like a fo
 false under every reading and is reported as such. (On this fixture no such cell is expected; the rule is filed
 so that one cannot be read after the fact.)
 
-**Decision 14 (the readings in compile (a)).** (r1) is reported for (a)'s cells. (r2) and (r3) are not asked
-there: X008's compile makes one edit per differing parameter, so the world of a pair such as `edit_t` alone is
-no world on file, and M1's "Done when" asks the world-state counts of (b).
+**Decision 14 (the readings in compile (a)), after the review.** (r1) and (r1′) are reported for (a)'s cells.
+(r2) and (r3) are asked for (a)'s cells whose `F1` is false, wherever a pair is a world's state. The first text
+of this decision said no pair of (a) was a world's state; that was false (review F2). In X008's compile a
+parameter that is not a knob is written in at the world's value, which equals the base's, and `p0` at the
+world's value, so a pair's state is: the knobs at the base's values at `id`, and at `edit_k` knob `k` at the
+world's value and the others at the base's. In W2's job, `id` is W0's state and `edit_t` W2's; in W3's, `id` is
+W0's, `edit_sAA` W1's and `edit_t` W2's; in W4's (`p0` 1/20) no pair is any world's state, and its cells are
+reported as "no world at the pair". The question is asked of the checker in X008's own encoding rebased at the
+world's state: `compile_down`'s target and candidate with no knob (every parameter written in at the world's
+value), `p0` fixed by `Init` at the world's value, contract `{id}`, in the cell's mode; a witness exists iff `F1`
+is false, forward or backward (decision 12). (r2) asks it at the reported pair's world; (r3) at each pair of the
+contract that is a world's state, true if any is.
 
 ## 6. Compile (a) and the runner
 
 **Decision 15.** (a) compiles W1 to W5 against W0 in both modes (W0, W6 and B1 are not compiled, for the
-reasons `compile_down` gives). The runner runs every claim of G and O over F1 (part A) and every claim of Gb,
+reasons `compile_down` gives). *After the review:* (a)'s `strengthened_v2` is run without assignment and without
+judgment only, as X008's own compile writes it (no `assigns`), because (a) is to reproduce X008's figures; the
+`strengthened_v2` run with declared assignment and a script-stated judgment that M1's "Takes in" names is (b)'s
+(decision 5). The runner runs every claim of G and O over F1 (part A) and every claim of Gb,
 Ob and Cb (part B), with counts as X008 filed them (generations times alleles in part A; checks of present
 variants in part B). The refusals of T1, W7, M and Xb are recorded with their lines. How a claim that does not
 apply enters a relation is M5's question (theory section 9, item 11); M1 reports each claim's verdict and
@@ -163,7 +187,12 @@ combines none.
 
 **Decision 16 (timeouts).** A call that returns `timeout` is recorded as such and re-run once; both results are
 kept in the cell, and the cell's status stays `timeout` with the re-run beside it. A timed-out at-state call
-makes the reading that needs it "undecided", counted apart.
+makes the reading that needs it "undecided", counted apart. *After the review:* this holds in compile (a) too
+(a world whose compile returns a timed-out cell is compiled once more and that account's cell kept as the
+re-run; an exception is recorded as an `error` cell, not raised). The number of timeouts is reported, not
+asserted; a timed-out cell is compared with the expectations through its re-run, and its readings are read from
+the re-run, so a timeout whose re-run gives the expected cell does not fail the test. A cell whose re-run also
+times out, or errs, fails.
 
 **Decision 17 (the report).** The run writes `m1_cells.json` (every cell with everything decision 8 to 13 lists,
 the inputs, the checker record and the subset lists of M1) and `m1_report.txt` (one line a cell, then the
@@ -175,12 +204,21 @@ every cell and was taken out).
 **Decision 18 (what fails the test).** A cell, count or reading that differs from `expected_m1.json` fails the
 test, which names it; the world-state counts are also printed beside the evidence's values with a mark where
 they differ, and that comparison asserts nothing (M1: "a difference is reported, not fixed"). An expectation
-found wrong by a run is changed in a later commit naming the run, not in the code.
+found wrong by a run is changed in a later commit naming the run; the comparison code changes with it only where
+the expectation's form changes, and the commit says so.
+
+*After the review.* The expectations filed first did not cover every field a cell carries (review F1). Every
+checker cell of both compiles is now also compared, field by field, with `pinned_from_run_2.json`: status, all
+six conjunct statuses, `nc_failed_clause`, the counterexample's kind, pair, direction and both witness sides,
+and the origin field. Those values were taken from the run of record (run 2) after it ran, and are marked so;
+they guard against change, and are not predictions. The subset lists themselves are filed in
+`expected_m1.json` and compared, not only their counts.
 
 ## 8. What M1's text could not have built as written, and what is done instead
 
 - "lower bounds from sorts" and "both bound settings": settled by decision 4.
 - "the pair at which a refutation was decided" for a cell refuted by `NonCircular` alone: there is none; such a
   cell reports the counterexample the envelope returns, with no pair (decision 8).
-- (r2) and (r3) for compile (a): not asked (decision 14).
-- The subset lists of M1 are put out with the report (counts 31 and 255); they are used by M5, not by M1.
+- (r2) and (r3) for compile (a): asked where a pair is a world's state, not for W4's job (decision 14, after the
+  review).
+- The subset lists of M1 are filed and put out with the report; they are used by M5, not by M1.

@@ -21,7 +21,7 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, os.path.join(HERE, "..", "m2"))
 import lang_m2 as L2  # noqa: E402
 
-PARSER_VERSION = "lang_m4 1"
+PARSER_VERSION = "lang_m4 2"     # 2: over lang_m2 3, whose resolve refuses more (M8 ruling 4; M8 fix round 1, ruling 9)
 Block = L2.Block
 ExprError = L2.ExprError
 

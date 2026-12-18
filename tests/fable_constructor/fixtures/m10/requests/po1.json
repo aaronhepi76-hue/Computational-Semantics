@@ -1,0 +1,106 @@
+{
+ "proposer": "o1",
+ "rule": "requests_m10 2",
+ "passages": [
+  {
+   "passage": "**Many more independent year-1 moss × moss broods.**",
+   "drawn": true,
+   "sort": "broods",
+   "part": {
+    "broods": {
+     "per_cross": 24,
+     "young": 10,
+     "parents_year": 1,
+     "crosses": [
+      [
+       "moss",
+       "moss",
+       24
+      ],
+      [
+       "moss",
+       "rust",
+       24
+      ],
+      [
+       "rust",
+       "moss",
+       24
+      ],
+      [
+       "rust",
+       "rust",
+       24
+      ]
+     ]
+    }
+   },
+   "set": "R2_o1.1"
+  },
+  {
+   "passage": "**Moss × rust broods using parents from a later year, such as year 10 or year 17.**",
+   "drawn": false,
+   "reason": "two_years"
+  },
+  {
+   "passage": "**A repeated survival record in a later year.**",
+   "drawn": true,
+   "sort": "survival",
+   "part": {
+    "survival": {
+     "marked": 1000,
+     "year": 17
+    }
+   },
+   "set": "R2_o1.2"
+  }
+ ],
+ "sets": [
+  {
+   "set": "R2_o1.1",
+   "design": {
+    "broods": {
+     "per_cross": 24,
+     "young": 10,
+     "parents_year": 1,
+     "crosses": [
+      [
+       "moss",
+       "moss",
+       24
+      ],
+      [
+       "moss",
+       "rust",
+       24
+      ],
+      [
+       "rust",
+       "moss",
+       24
+      ],
+      [
+       "rust",
+       "rust",
+       24
+      ]
+     ]
+    }
+   },
+   "seed": 2511,
+   "passage": "**Many more independent year-1 moss × moss broods.**"
+  },
+  {
+   "set": "R2_o1.2",
+   "design": {
+    "survival": {
+     "marked": 1000,
+     "year": 17
+    }
+   },
+   "seed": 2512,
+   "passage": "**A repeated survival record in a later year.**"
+  }
+ ],
+ "none_drawn": false
+}

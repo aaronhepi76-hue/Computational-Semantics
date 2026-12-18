@@ -1869,3 +1869,42 @@ arm's filed `requests/p<tag>.json`, the code's digest and commit, and the rule's
   - **The outside arm.** After `mark_m10.py` and `requests_m10.py` have run on its replies and before its draw, the
     build agent reads each marking against its reply and files what it finds (agreed, or marked by hand with both
     kept).
+
+### 22.12 The outside arm's round-1 replies: marking and requests (2026-12-18, stage 6)
+
+- **What was read.** The four replies `replies/po1_r1.txt` to `po4_r1.txt` (filed at 7fd178a) and 5.3, and nothing
+  else. The sealed folder was not opened. The outside arm's statements are filed after T1 to T3 are in the
+  repository; what protects them is that the outside proposers and their readers have no access to the repository and
+  that the marking and operators are scripts with filed digests. The ordering the main arm has is not claimed for this
+  arm.
+- **Marking.**
+  - **o1 to o3, by hand.** `mark_m10.py` exited 3 on each ("not marked: no heading naming records with list items
+    under it"). o1's list sits under "What would help check this?", which does not name records. o2 and o3 have a
+    heading that names records, but the script takes an all-bold line under it as the first heading (o2: "Controlled
+    broods would help most."; o3: the numbered bold items). Each `requests/marked_po<n>.json` says it was marked by
+    hand, gives the script's command, exit and text, and keeps to the script's rule otherwise: the first sentence of
+    each top-level item under the heading meant, and nothing outside a list.
+  - **o4, by the script.** `mark_m10.py` marked 4 passages. The build agent read them against the reply and agreed;
+    `marked_po4.json` records that.
+  - **Left unmarked, outside a list.** A paragraph on further annual or hatching counts in o1 and in o4.
+  - **o3's alternative.** Marking o3 by the bullets under its first numbered item, rather than the three numbered
+    items, would have given three brood sets in place of one brood, one survival and one count set. It is kept in
+    `marked_po3.json` as `alternative_not_used`.
+- **Requests, by `requests_m10 2`.** 14 passages; 9 drawn, 5 not drawn.
+
+  | Proposer | Passages | Drawn | Not drawn |
+  |---|---|---|---|
+  | o1 | 3 | R2_o1.1 broods, every cross, year 1; R2_o1.2 survival, year 17 | 1: `two_years` (year 10 or 17) |
+  | o2 | 4 | R2_o2.1 broods, every cross, year 1; R2_o2.2 counts, years 1 to 17 | 2: `sort_not_decided` (testcrosses), `not_a_sort` (young of known genotype) |
+  | o3 | 3 | R2_o3.1 broods, every cross, year 1; R2_o3.2 survival, year 1; R2_o3.3 counts, years 1 to 17 | 0 |
+  | o4 | 4 | R2_o4.1 broods, every cross, year 1; R2_o4.2 survival, year 17 | 2: `not_a_sort` (parents of known genotype), `sort_not_decided` (testcrosses) |
+
+- **Where the rule's reading and the replies part.** These are filed, not changed; the rule was not altered after its
+  outcomes were seen.
+  - **"Testcross(es)"** is not read as naming crosses (`sort_not_decided`), though 5.3 makes a request broods when it
+    names crosses.
+  - **"A late year"** is not read as "later". o3's "an early and a late year" gave year 1 only.
+  - **"Continue the hatching counts"** (o2) means years after 17. The rule has no place for that and drew counts of
+    years 1 to 17.
+- **Late-year sets.** Two survival sets (R2_o1.2, R2_o4.2) are of year 17. The main arm's second round has no survival
+  set; its sets are broods of year-1 parents and one count of years 1 to 17 (R2_2.2).

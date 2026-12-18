@@ -1,0 +1,24 @@
+{
+ "what": "the passages of po3's round-1 reply marked as asking for records (14 specification, 5.3, decision 11)",
+ "writer": "the M10 build agent (LLM-assisted), 2026-12-18, by hand (mark_m10.py exited 3 on this reply)",
+ "how_marked": "by hand, keeping to the marking rule written for the main arm (mark_m10.py; 14 specification, 5.3 and 22.8) in every part but the one the script could not apply, said under why_by_hand: the request sentence of each top-level list item of the section that asks for records (the item's first sentence, or, where it ends with a colon and sub-items follow, the item whole); sentences giving the proposer's reasons are not marked; passages outside a list are not marked, as for the main arm",
+ "passages": [
+  "**1. More targeted broods would be the most informative.**",
+  "**2. Repeat survival measurements in an early and a late year.**",
+  "**3. Additional yearly counts would be useful but are lower priority.**"
+ ],
+ "why_by_hand": "the section \"## Which further records would help most?\" names records, but its three requests are lines all in bold, numbered \"**1. ...**\" to \"**3. ...**\", which the script takes as headings, so it found no list item under the heading naming records. Each numbered bold line was taken as a top-level item and its request sentence marked whole (its \"1.\" is the item's number, not a sentence's end); none ends with a colon, so the bullets under the first are not marked, as the rule marks sub-items only after a lead ending in a colon",
+ "script": {
+  "command": "mark_m10.py o3",
+  "exit": 3,
+  "printed": "not marked: no heading naming records with list items under it; the M10 build agent marks this reply"
+ },
+ "alternative_not_used": {
+  "what": "the three bullets under the first bold line, which name the broods asked for more closely; not used, since the rule marks a lead's sub-items only when the lead ends with a colon",
+  "passages": [
+   "Obtain moss parents demonstrated by testcrosses to be \\(Mm\\), and breed \\(Mm\\times Mm\\).",
+   "Make many large moss × rust testcrosses, using several broods per moss parent where possible, so that \\(MM\\) and \\(Mm\\) parents can be distinguished reliably.",
+   "Repeat random testcrosses with moss parents taken in a late year, such as year 17."
+  ]
+ }
+}

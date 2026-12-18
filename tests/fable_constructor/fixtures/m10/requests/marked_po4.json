@@ -1,0 +1,19 @@
+{
+ "what": "the passages of po4's round-1 reply marked as asking for records (14 specification, 5.3, decision 11)",
+ "writer": "the M10 build agent (LLM-assisted), 2026-12-18, by its marking rule (mark_m10.py)",
+ "how_marked": "the request sentence of each top-level list item under the reply's first heading naming records with list items under it: the item's first sentence (to its first full stop, question mark or colon, \"e.g.\" not ending one), or, where that sentence ends with a colon and sub-items follow, the item whole with its sub-items (the lead names what the sub-items ask for). The sentences that give the proposer's reasons are not marked: they do not ask for records",
+ "passages": [
+  "**Many more randomly chosen moss-by-moss broods**, together with testcrosses of individual moss parents to rust.",
+  "**Reciprocal mixed crosses using parents of known genotype.**",
+  "**Similar testcrosses in later years, especially years 10 and 17.**",
+  "**Survival measurements in later years.**"
+ ],
+ "read_against_the_reply": {
+  "by": "the M10 build agent (LLM-assisted), 2026-12-18",
+  "finding": "agreed",
+  "note": "the script took the section \"### Records that would help most\" and its four numbered items, each item's first sentence, as the rule says; the reasons under each item are not marked. The closing paragraph \"Further hatching counts would improve precision and show whether rust eventually disappears or persists, but they would be less informative by themselves than the targeted broods.\" asks for counts outside the list and is not marked, as for the main arm",
+  "not_marked_outside_a_list": [
+   "Further hatching counts would improve precision and show whether rust eventually disappears or persists, but they would be less informative by themselves than the targeted broods."
+  ]
+ }
+}

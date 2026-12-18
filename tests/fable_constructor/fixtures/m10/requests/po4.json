@@ -1,0 +1,111 @@
+{
+ "proposer": "o4",
+ "rule": "requests_m10 2",
+ "passages": [
+  {
+   "passage": "**Many more randomly chosen moss-by-moss broods**, together with testcrosses of individual moss parents to rust.",
+   "drawn": true,
+   "sort": "broods",
+   "part": {
+    "broods": {
+     "per_cross": 24,
+     "young": 10,
+     "parents_year": 1,
+     "crosses": [
+      [
+       "moss",
+       "moss",
+       24
+      ],
+      [
+       "moss",
+       "rust",
+       24
+      ],
+      [
+       "rust",
+       "moss",
+       24
+      ],
+      [
+       "rust",
+       "rust",
+       24
+      ]
+     ]
+    }
+   },
+   "set": "R2_o4.1"
+  },
+  {
+   "passage": "**Reciprocal mixed crosses using parents of known genotype.**",
+   "drawn": false,
+   "reason": "not_a_sort"
+  },
+  {
+   "passage": "**Similar testcrosses in later years, especially years 10 and 17.**",
+   "drawn": false,
+   "reason": "sort_not_decided"
+  },
+  {
+   "passage": "**Survival measurements in later years.**",
+   "drawn": true,
+   "sort": "survival",
+   "part": {
+    "survival": {
+     "marked": 1000,
+     "year": 17
+    }
+   },
+   "set": "R2_o4.2"
+  }
+ ],
+ "sets": [
+  {
+   "set": "R2_o4.1",
+   "design": {
+    "broods": {
+     "per_cross": 24,
+     "young": 10,
+     "parents_year": 1,
+     "crosses": [
+      [
+       "moss",
+       "moss",
+       24
+      ],
+      [
+       "moss",
+       "rust",
+       24
+      ],
+      [
+       "rust",
+       "moss",
+       24
+      ],
+      [
+       "rust",
+       "rust",
+       24
+      ]
+     ]
+    }
+   },
+   "seed": 2541,
+   "passage": "**Many more randomly chosen moss-by-moss broods**, together with testcrosses of individual moss parents to rust."
+  },
+  {
+   "set": "R2_o4.2",
+   "design": {
+    "survival": {
+     "marked": 1000,
+     "year": 17
+    }
+   },
+   "seed": 2542,
+   "passage": "**Survival measurements in later years.**"
+  }
+ ],
+ "none_drawn": false
+}

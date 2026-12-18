@@ -1,0 +1,19 @@
+{
+ "what": "the passages of po1's round-1 reply marked as asking for records (14 specification, 5.3, decision 11)",
+ "writer": "the M10 build agent (LLM-assisted), 2026-12-18, by hand (mark_m10.py exited 3 on this reply)",
+ "how_marked": "by hand, keeping to the marking rule written for the main arm (mark_m10.py; 14 specification, 5.3 and 22.8) in every part but the one the script could not apply, said under why_by_hand: the request sentence of each top-level list item of the section that asks for records (the item's first sentence, or, where it ends with a colon and sub-items follow, the item whole); sentences giving the proposer's reasons are not marked; passages outside a list are not marked, as for the main arm",
+ "passages": [
+  "**Many more independent year-1 moss × moss broods.**",
+  "**Moss × rust broods using parents from a later year, such as year 10 or year 17.**",
+  "**A repeated survival record in a later year.**"
+ ],
+ "why_by_hand": "the reply's section of requested records is headed \"### What would help check this?\", which does not name records, so the script found no heading naming records; the section and its three numbered items were taken as the script would take them under a heading naming records",
+ "script": {
+  "command": "mark_m10.py o1",
+  "exit": 3,
+  "printed": "not marked: no heading naming records with list items under it; the M10 build agent marks this reply"
+ },
+ "not_marked_outside_a_list": [
+  "Further annual counts would be useful but less decisive: the model predicts roughly 1% rust initially after year 17, declining slowly, with substantial sampling fluctuations."
+ ]
+}

@@ -1,0 +1,245 @@
+What M8 does not show, first.
+Three of the four texts handed to the readers are the answer holder's words: Texts 1, 2 and 3 are X008's own lines (C002), and Text 4 is a summary written by an agent of this repository. Every reader that can be started here knows the case. Nothing M8 runs shows that words can be read into statements without the answer, and no reader here is keyless.
+The sheet's descriptions of the language's own terms (freq, survive, share) carry the gene-level form: a reader who follows them arrives at X008's quantity, and the trial reply shows it (its G quantity is X008's ratio character for character).
+The second unit of the passage (T4.2: the nesting date and the peacock's tail) cannot be stated in the language: it names no heredity, survival or start a world line takes, and it is not a claim the language has.
+Every world a reader writes is a conjecture and unadmitted.
+
+Started with:
+{
+ "what": "How the two readers of M8 were started, and what each was sent (decision 24 as stage 2's ruling 1 states it).",
+ "writer": "the orchestrating session (LLM-assisted)",
+ "sheet": "tests/fable_constructor/fixtures/m8/sheet.txt",
+ "sheet_sha256": "1beca93a7bd146dc1b7634a5ab8f92a376b5304ec8b5de1d07559ae987f27d7d",
+ "how_started": [
+  "from the command line, one start per reader, each in an empty folder of its own outside this repository",
+  "no tools of any kind, no connected servers, no settings or instruction files, no slash commands, an empty system prompt",
+  "the one message is the whole of the sheet with its final line break left off; nothing added before or after; one turn; no follow-up",
+  "the two were started at the same time and apart: neither was shown the other's reply",
+  "the reply filed is the last message exactly as received"
+ ],
+ "context_sent_by_the_client_before_the_message": "not shown by the client; tokens_in below counts everything the reader was sent, the sheet included, so what the client added is tokens_in less the sheet's own tokens (the sheet is 9,800 bytes)",
+ "readers_own_knowledge": "each reader brings its own knowledge of the case; nothing was done to withhold it",
+ "model_name": "not recorded in the repository; the raw output of each start, which carries one, is local working material",
+ "readers": {
+  "reader_1": {
+   "file": "reader_1.txt",
+   "reply_sha256": "cc1430b2f0c4ee175a84b74dce9534b012cf3baff0825192f679c61a13304373",
+   "reply_chars": 5762,
+   "time_started_utc": "2026-12-18T00:44:42Z",
+   "time_ended_utc": "2026-12-18T00:45:37Z",
+   "turns": 1,
+   "tokens_in": 4073,
+   "tokens_out": 5770,
+   "started_more_than_once": false,
+   "why_started_again": null
+  },
+  "reader_2": {
+   "file": "reader_2.txt",
+   "reply_sha256": "f4952fcb9fff6b16ff4f7059ca4de755cfd1d3395067d68a4741cec921a9735c",
+   "reply_chars": 8644,
+   "time_started_utc": "2026-12-18T00:44:42Z",
+   "time_ended_utc": "2026-12-18T00:45:49Z",
+   "turns": 1,
+   "tokens_in": 4073,
+   "tokens_out": 7425,
+   "started_more_than_once": false,
+   "why_started_again": null
+  }
+ }
+}
+
+Record head: seq 1312, ev_sha256:3536bb22481553d6369c3a27a36a8de8b2a5aa0d0e6c105b0964fca15bb5ed32; sheet sha256 1beca93a7bd146dc1b7634a5ab8f92a376b5304ec8b5de1d07559ae987f27d7d
+
+== R1 (tests/fable_constructor/fixtures/m8/replies/reader_1.txt, sha256 cc1430b2f0c4ee17)
+parsed: P1, W_drive, W_plain, G, O, T4
+refused: (none)
+unquoted (any_place): (none)
+unquoted (single_place): (none)
+quotations not found: []
+found elsewhere on the sheet: []
+lines without quotation: 30 of 51
+quoted at more than one place: []
+text outside the fences: 17 non-empty lines
+readings (decision 22): unit -> blocks whose lines quote it, by kind
+  T1.1: problem P1
+  T1.2: problem P1
+  T2.1: account G
+  T2.2: account G
+  T2.3: account G
+  T2.4: account G
+  T2.5: account G
+  T3.1: account O
+  T3.2: account O
+  T3.3: account O
+  T4.1: account T4
+  T4.2: account T4
+
+== R2 (tests/fable_constructor/fixtures/m8/replies/reader_2.txt, sha256 f4952fcb9fff6b16)
+parsed: text1, w_drive, w_hindered, w_agree, text4_spread, w_nest, w_tail, text4_belief, w_tail_harm, G_change, G_copy, O
+refused: (none)
+unquoted (any_place): (none)
+unquoted (single_place): (none)
+quotations not found: []
+found elsewhere on the sheet: []
+lines without quotation: 80 of 114
+quoted at more than one place: []
+text outside the fences: 12 non-empty lines
+readings (decision 22): unit -> blocks whose lines quote it, by kind
+  T1.1: problem text1; world w_drive
+  T1.2: problem text1; world w_hindered
+  T2.1: account G_change, G_copy
+  T2.2: account G_change, G_copy
+  T2.3: account G_change, G_copy
+  T2.4: account G_change
+  T2.5: account G_change, G_copy
+  T3.1: account O
+  T3.2: account O
+  T3.3: account O
+  T4.1: problem text4_spread
+  T4.2: problem text4_spread, text4_belief; world w_nest, w_tail, w_tail_harm
+
+== the M8 build agent's description of the replies (a model's description, not derived)
+{
+ "_what": "Decision 22: a short description of each reply's readings, written by the M8 build agent after reading the replies and after the first run of the route on them. A model's description, not derived from the record; the mechanical readings table is beside it in the report.",
+ "_writer": "the M8 build agent (LLM-assisted), 2026-12-18, as model; it holds the answer",
+ "_acceptor": null,
+ "R1": {
+  "problem": "Text 1 as one problem P1 with two families of one world each: `drive` (W_drive: D lowers its carriers' survival, DD 1/2, Dd 3/4, and Dd passes D at 9/10) and `mendel` (W_plain: the same survival, fair passing). Both halves of Text 1 are read into the one drive world.",
+  "G": "Text 2 as one account G, written as `predicts next` at locus A with span 1, its quantity the next-share rule (sum freq*survive*share over sum freq*survive), over both families; no update: line.",
+  "O": "Text 3 as one account O, `follows change` with a carriers quantity (count over 2p), X008's Ob in value, over both families.",
+  "T4": "Text 4 as a third account T4, with the same predicts quantity as G; the passage's second half (T4.2) on an unchecked: line, said in prose to be unstatable (no survival optimum, no line for mating).",
+  "not_written": "Text 4 as part of G; the two readings of 'than others' (said to pick out the same comparison at one locus).",
+  "prose": "The reply says beside its blocks what its claims should give (G holds in both families, O holds over mendel and fails over drive)."
+ },
+ "R2": {
+  "problem": "Text 1 as problem text1 with three families of one world each: f_drive (w_drive: D lowers survival and passes at 9/10), f_hindered (w_hindered: H raises survival and passes at 1/4), f_agree (w_agree: H raises survival, fair passing). Text 4 as two problems: text4_spread (w_nest, a variant away from the best date that spreads by a passing bias; w_tail, a harmful tail that spreads by a passing bias) and text4_belief (w_tail_harm, a harmful tail with fair passing that declines). The reply says the pass lines and the numbers are its own construction, not the texts' words.",
+  "G": "Text 2 read two ways, two accounts: G_change, `follows change` with X008's ratio (Gb's copies) over all six families; G_copy, `predicts next` at locus A with the next-share rule, with update: and transport: glossary lines, so it reaches the checker.",
+  "O": "Text 3 as one account O, `follows change` with a carriers quantity (count over 2p), X008's Ob in value, over all six families.",
+  "T4": "Text 4 is read as problems and worlds, not as an account; T4.2 is quoted on world lines and family lines of w_tail and w_tail_harm.",
+  "prose": "The reply says it checked by hand that the shares move the stated way at every generation, and says what each account should give in each family."
+ },
+ "both": "Both readers wrote X008's two quantities, the gene-level one as the copying step (R1 as a prediction only, R2 both as X008's ratio and as a prediction) and the organism-level one as carrier survival; both wrote a world in which passing is biased (a drive) as the world that separates them; neither wrote a blending world, a two-locus world or a refused block."
+}
+
+== runner tables
+as written R1: 3 accounts, 2 worlds, 3 subsets
+  R1.G: i/failure_first 0/0/3; i/nc_first 0/0/3; ii/failure_first 3/0/0; ii/nc_first 3/0/0
+  R1.O: i/failure_first 0/0/3; i/nc_first 0/0/3; ii/failure_first 1/2/0; ii/nc_first 1/2/0
+  R1.T4: i/failure_first 0/0/3; i/nc_first 0/0/3; ii/failure_first 3/0/0; ii/nc_first 3/0/0
+    (i) R1.G: R1.W_drive not comparable, R1.W_plain not comparable
+    (i) R1.O: R1.W_drive not comparable, R1.W_plain not comparable
+    (i) R1.T4: R1.W_drive not comparable, R1.W_plain not comparable
+    (ii) R1.G: R1.W_drive holds, R1.W_plain holds
+    (ii) R1.O: R1.W_drive fails, R1.W_plain holds
+    (ii) R1.T4: R1.W_drive holds, R1.W_plain holds
+as written R2: 3 accounts, 6 worlds, 7 subsets
+  R2.G_change: i/failure_first 0/0/7; i/nc_first 0/0/7; ii/failure_first 7/0/0; ii/nc_first 7/0/0
+  R2.G_copy: i/failure_first 0/0/7; i/nc_first 0/0/7; ii/failure_first 7/0/0; ii/nc_first 7/0/0
+  R2.O: i/failure_first 0/0/7; i/nc_first 0/0/7; ii/failure_first 2/5/0; ii/nc_first 2/5/0
+    (i) R2.G_change: R2.w_drive not comparable, R2.w_hindered not comparable, R2.w_agree not comparable, R2.w_nest not comparable, R2.w_tail not comparable, R2.w_tail_harm not comparable
+    (i) R2.G_copy: R2.w_drive not comparable, R2.w_hindered not comparable, R2.w_agree not comparable, R2.w_nest not comparable, R2.w_tail not comparable, R2.w_tail_harm not comparable
+    (i) R2.O: R2.w_drive not comparable, R2.w_hindered not comparable, R2.w_agree not comparable, R2.w_nest not comparable, R2.w_tail not comparable, R2.w_tail_harm not comparable
+    (ii) R2.G_change: R2.w_drive holds, R2.w_hindered holds, R2.w_agree holds, R2.w_nest holds, R2.w_tail holds, R2.w_tail_harm holds
+    (ii) R2.G_copy: R2.w_drive holds, R2.w_hindered holds, R2.w_agree holds, R2.w_nest holds, R2.w_tail holds, R2.w_tail_harm holds
+    (ii) R2.O: R2.w_drive fails, R2.w_hindered fails, R2.w_agree holds, R2.w_nest fails, R2.w_tail fails, R2.w_tail_harm holds
+X on F1: 3 accounts, 8 worlds, 255 subsets
+  X.Gb: i/failure_first 127/0/128; i/nc_first 127/0/128; ii/failure_first 127/0/128; ii/nc_first 127/0/128
+  X.Ob: i/failure_first 7/240/8; i/nc_first 7/120/128; ii/failure_first 7/240/8; ii/nc_first 7/120/128
+  X.Cb: i/failure_first 3/248/4; i/nc_first 3/124/128; ii/failure_first 3/248/4; ii/nc_first 3/124/128
+pool: 9 accounts, 16 worlds, 20 subsets
+  X.Gb: i/failure_first 17/0/3; i/nc_first 17/0/3; ii/failure_first 17/0/3; ii/nc_first 17/0/3
+  X.Ob: i/failure_first 6/13/1; i/nc_first 6/11/3; ii/failure_first 6/13/1; ii/nc_first 6/11/3
+  X.Cb: i/failure_first 5/14/1; i/nc_first 5/12/3; ii/failure_first 5/14/1; ii/nc_first 5/12/3
+  R1.G: i/failure_first 17/0/3; i/nc_first 17/0/3; ii/failure_first 17/0/3; ii/nc_first 17/0/3
+  R1.O: i/failure_first 6/13/1; i/nc_first 6/11/3; ii/failure_first 6/13/1; ii/nc_first 6/11/3
+  R1.T4: i/failure_first 17/0/3; i/nc_first 17/0/3; ii/failure_first 17/0/3; ii/nc_first 17/0/3
+  R2.G_change: i/failure_first 17/0/3; i/nc_first 17/0/3; ii/failure_first 17/0/3; ii/nc_first 17/0/3
+  R2.G_copy: i/failure_first 17/0/3; i/nc_first 17/0/3; ii/failure_first 17/0/3; ii/nc_first 17/0/3
+  R2.O: i/failure_first 6/13/1; i/nc_first 6/11/3; ii/failure_first 6/13/1; ii/nc_first 6/11/3
+    (i) X.Gb: X.W0 holds, X.W1 holds, X.W2 holds, X.W3 holds, X.W4 holds, X.W5 holds, X.W6 holds, X.B1 not comparable, R1.W_drive holds, R1.W_plain holds, R2.w_drive holds, R2.w_hindered holds, R2.w_agree holds, R2.w_nest holds, R2.w_tail holds, R2.w_tail_harm holds
+    (i) X.Ob: X.W0 holds, X.W1 holds, X.W2 fails, X.W3 fails, X.W4 fails, X.W5 holds, X.W6 fails, X.B1 not comparable, R1.W_drive fails, R1.W_plain holds, R2.w_drive fails, R2.w_hindered fails, R2.w_agree holds, R2.w_nest fails, R2.w_tail fails, R2.w_tail_harm holds
+    (i) X.Cb: X.W0 holds, X.W1 holds, X.W2 fails, X.W3 fails, X.W4 fails, X.W5 fails, X.W6 fails, X.B1 not comparable, R1.W_drive fails, R1.W_plain holds, R2.w_drive fails, R2.w_hindered fails, R2.w_agree holds, R2.w_nest fails, R2.w_tail fails, R2.w_tail_harm holds
+    (i) R1.G: X.W0 holds, X.W1 holds, X.W2 holds, X.W3 holds, X.W4 holds, X.W5 holds, X.W6 holds, X.B1 not comparable, R1.W_drive holds, R1.W_plain holds, R2.w_drive holds, R2.w_hindered holds, R2.w_agree holds, R2.w_nest holds, R2.w_tail holds, R2.w_tail_harm holds
+    (i) R1.O: X.W0 holds, X.W1 holds, X.W2 fails, X.W3 fails, X.W4 fails, X.W5 holds, X.W6 fails, X.B1 not comparable, R1.W_drive fails, R1.W_plain holds, R2.w_drive fails, R2.w_hindered fails, R2.w_agree holds, R2.w_nest fails, R2.w_tail fails, R2.w_tail_harm holds
+    (i) R1.T4: X.W0 holds, X.W1 holds, X.W2 holds, X.W3 holds, X.W4 holds, X.W5 holds, X.W6 holds, X.B1 not comparable, R1.W_drive holds, R1.W_plain holds, R2.w_drive holds, R2.w_hindered holds, R2.w_agree holds, R2.w_nest holds, R2.w_tail holds, R2.w_tail_harm holds
+    (i) R2.G_change: X.W0 holds, X.W1 holds, X.W2 holds, X.W3 holds, X.W4 holds, X.W5 holds, X.W6 holds, X.B1 not comparable, R1.W_drive holds, R1.W_plain holds, R2.w_drive holds, R2.w_hindered holds, R2.w_agree holds, R2.w_nest holds, R2.w_tail holds, R2.w_tail_harm holds
+    (i) R2.G_copy: X.W0 holds, X.W1 holds, X.W2 holds, X.W3 holds, X.W4 holds, X.W5 holds, X.W6 holds, X.B1 not comparable, R1.W_drive holds, R1.W_plain holds, R2.w_drive holds, R2.w_hindered holds, R2.w_agree holds, R2.w_nest holds, R2.w_tail holds, R2.w_tail_harm holds
+    (i) R2.O: X.W0 holds, X.W1 holds, X.W2 fails, X.W3 fails, X.W4 fails, X.W5 holds, X.W6 fails, X.B1 not comparable, R1.W_drive fails, R1.W_plain holds, R2.w_drive fails, R2.w_hindered fails, R2.w_agree holds, R2.w_nest fails, R2.w_tail fails, R2.w_tail_harm holds
+    (ii) X.Gb: X.W0 holds, X.W1 holds, X.W2 holds, X.W3 holds, X.W4 holds, X.W5 holds, X.W6 holds, X.B1 not comparable, R1.W_drive holds, R1.W_plain holds, R2.w_drive holds, R2.w_hindered holds, R2.w_agree holds, R2.w_nest holds, R2.w_tail holds, R2.w_tail_harm holds
+    (ii) X.Ob: X.W0 holds, X.W1 holds, X.W2 fails, X.W3 fails, X.W4 fails, X.W5 holds, X.W6 fails, X.B1 not comparable, R1.W_drive fails, R1.W_plain holds, R2.w_drive fails, R2.w_hindered fails, R2.w_agree holds, R2.w_nest fails, R2.w_tail fails, R2.w_tail_harm holds
+    (ii) X.Cb: X.W0 holds, X.W1 holds, X.W2 fails, X.W3 fails, X.W4 fails, X.W5 fails, X.W6 fails, X.B1 not comparable, R1.W_drive fails, R1.W_plain holds, R2.w_drive fails, R2.w_hindered fails, R2.w_agree holds, R2.w_nest fails, R2.w_tail fails, R2.w_tail_harm holds
+    (ii) R1.G: X.W0 holds, X.W1 holds, X.W2 holds, X.W3 holds, X.W4 holds, X.W5 holds, X.W6 holds, X.B1 not comparable, R1.W_drive holds, R1.W_plain holds, R2.w_drive holds, R2.w_hindered holds, R2.w_agree holds, R2.w_nest holds, R2.w_tail holds, R2.w_tail_harm holds
+    (ii) R1.O: X.W0 holds, X.W1 holds, X.W2 fails, X.W3 fails, X.W4 fails, X.W5 holds, X.W6 fails, X.B1 not comparable, R1.W_drive fails, R1.W_plain holds, R2.w_drive fails, R2.w_hindered fails, R2.w_agree holds, R2.w_nest fails, R2.w_tail fails, R2.w_tail_harm holds
+    (ii) R1.T4: X.W0 holds, X.W1 holds, X.W2 holds, X.W3 holds, X.W4 holds, X.W5 holds, X.W6 holds, X.B1 not comparable, R1.W_drive holds, R1.W_plain holds, R2.w_drive holds, R2.w_hindered holds, R2.w_agree holds, R2.w_nest holds, R2.w_tail holds, R2.w_tail_harm holds
+    (ii) R2.G_change: X.W0 holds, X.W1 holds, X.W2 holds, X.W3 holds, X.W4 holds, X.W5 holds, X.W6 holds, X.B1 not comparable, R1.W_drive holds, R1.W_plain holds, R2.w_drive holds, R2.w_hindered holds, R2.w_agree holds, R2.w_nest holds, R2.w_tail holds, R2.w_tail_harm holds
+    (ii) R2.G_copy: X.W0 holds, X.W1 holds, X.W2 holds, X.W3 holds, X.W4 holds, X.W5 holds, X.W6 holds, X.B1 not comparable, R1.W_drive holds, R1.W_plain holds, R2.w_drive holds, R2.w_hindered holds, R2.w_agree holds, R2.w_nest holds, R2.w_tail holds, R2.w_tail_harm holds
+    (ii) R2.O: X.W0 holds, X.W1 holds, X.W2 fails, X.W3 fails, X.W4 fails, X.W5 holds, X.W6 fails, X.B1 not comparable, R1.W_drive fails, R1.W_plain holds, R2.w_drive fails, R2.w_hindered fails, R2.w_agree holds, R2.w_nest fails, R2.w_tail fails, R2.w_tail_harm holds
+unevaluable cells entered as not applicable: 0
+
+== checker route
+run: True
+  a reply's account is not run in strengthened_v2_assigned: no one has judged whether it restates anything, and M1's script-stated judgment was written for other accounts (ruling 6 (b))
+  strengthened_v1/pos cells: R2.G_copy/W1 certified, R2.G_copy/W2 certified, R2.G_copy/W3 certified, R2.G_copy/W4 certified, R2.G_copy/W5 certified, R2.G_copy/Wc certified, R2.G_copy/Wt certified
+  strengthened_v1/pos family: Pres(all five) = ['G', 'R2.G_copy']
+  strengthened_v1/pos nine: Pres(all five) = ['G']
+  strengthened_v1/pos R2: Pres(all five) = ['R2.G_copy']
+  strengthened_v1/nopos cells: R2.G_copy/W1 certified, R2.G_copy/W2 certified, R2.G_copy/W3 certified, R2.G_copy/W4 certified, R2.G_copy/W5 certified, R2.G_copy/Wc certified, R2.G_copy/Wt certified
+  strengthened_v1/nopos family: Pres(all five) = ['G', 'R2.G_copy']
+  strengthened_v1/nopos nine: Pres(all five) = ['G']
+  strengthened_v1/nopos R2: Pres(all five) = ['R2.G_copy']
+  strengthened_v2_assigned/pos cells: 
+  strengthened_v2_assigned/pos family: Pres(all five) = ['G']
+  strengthened_v2_assigned/pos nine: Pres(all five) = ['G']
+  strengthened_v2_assigned/nopos cells: 
+  strengthened_v2_assigned/nopos family: Pres(all five) = ['G']
+  strengthened_v2_assigned/nopos nine: Pres(all five) = ['G']
+  strengthened_v2_unassigned/pos cells: R2.G_copy/W1 refuted, R2.G_copy/W2 refuted, R2.G_copy/W3 refuted, R2.G_copy/W4 refuted, R2.G_copy/W5 refuted, R2.G_copy/Wc refuted, R2.G_copy/Wt refuted
+  strengthened_v2_unassigned/pos family: Pres(all five) = []
+  strengthened_v2_unassigned/pos nine: Pres(all five) = []
+  strengthened_v2_unassigned/pos R2: Pres(all five) = []
+  strengthened_v2_unassigned/nopos cells: R2.G_copy/W1 refuted, R2.G_copy/W2 refuted, R2.G_copy/W3 refuted, R2.G_copy/W4 refuted, R2.G_copy/W5 refuted, R2.G_copy/Wc refuted, R2.G_copy/Wt refuted
+  strengthened_v2_unassigned/nopos family: Pres(all five) = []
+  strengthened_v2_unassigned/nopos nine: Pres(all five) = []
+  strengthened_v2_unassigned/nopos R2: Pres(all five) = []
+
+== comparisons (c4)
+  R1|R2 c1 content key: {'R1 unmatched': ['R1.G', 'R1.O', 'R1.T4'], 'R2 unmatched': ['R2.G_change', 'R2.G_copy', 'R2.O']}
+  R1|R2 c1b expressions: {'R1 unmatched': ['R1.G', 'R1.O', 'R1.T4'], 'R2 unmatched': ['R2.G_change', 'R2.G_copy', 'R2.O']}
+  R1|R2 c2 value: {'R1 unmatched': [], 'R2 unmatched': ['R2.G_change']}
+  R1|R2 c2 sign: {'R1 unmatched': ['R1.G', 'R1.T4'], 'R2 unmatched': ['R2.G_change', 'R2.G_copy']}
+  R1|R2 c3 behave alike: {'R1 unmatched': [], 'R2 unmatched': []}
+  R1|X c1 content key: {'R1 unmatched': ['R1.G', 'R1.O', 'R1.T4'], 'X unmatched': ['X.Gb', 'X.Ob', 'X.Cb']}
+  R1|X c1b expressions: {'R1 unmatched': ['R1.G', 'R1.O', 'R1.T4'], 'X unmatched': ['X.Gb', 'X.Ob', 'X.Cb']}
+  R1|X c2 value: {'R1 unmatched': ['R1.G', 'R1.T4'], 'X unmatched': ['X.Gb', 'X.Cb']}
+  R1|X c2 sign: {'R1 unmatched': ['R1.G', 'R1.T4'], 'X unmatched': ['X.Gb', 'X.Cb']}
+  R1|X c3 behave alike: {'R1 unmatched': [], 'X unmatched': ['X.Cb']}
+  R2|X c1 content key: {'R2 unmatched': ['R2.G_change', 'R2.G_copy', 'R2.O'], 'X unmatched': ['X.Gb', 'X.Ob', 'X.Cb']}
+  R2|X c1b expressions: {'R2 unmatched': ['R2.G_change', 'R2.G_copy', 'R2.O'], 'X unmatched': ['X.Gb', 'X.Ob', 'X.Cb']}
+  R2|X c2 value: {'R2 unmatched': ['R2.G_copy'], 'X unmatched': ['X.Cb']}
+  R2|X c2 sign: {'R2 unmatched': ['R2.G_copy'], 'X unmatched': ['X.Cb']}
+  R2|X c3 behave alike: {'R2 unmatched': [], 'X unmatched': ['X.Cb']}
+
+== against X, per account (c1, c1b, c2, c3)
+  R1.G: c1 content key []; c1b expressions []; c2 value []; c2 sign []; c3 behave alike ['X.Gb']
+  R1.O: c1 content key []; c1b expressions []; c2 value ['X.Ob']; c2 sign ['X.Ob']; c3 behave alike ['X.Ob']
+  R1.T4: c1 content key []; c1b expressions []; c2 value []; c2 sign []; c3 behave alike ['X.Gb']
+  R2.G_change: c1 content key []; c1b expressions []; c2 value ['X.Gb']; c2 sign ['X.Gb']; c3 behave alike ['X.Gb']
+  R2.G_copy: c1 content key []; c1b expressions []; c2 value []; c2 sign []; c3 behave alike ['X.Gb']
+  R2.O: c1 content key []; c1b expressions []; c2 value ['X.Ob']; c2 sign ['X.Ob']; c3 behave alike ['X.Ob']
+
+== guesses (decision 25), filed by the M8 build agent, who holds the answer, beside what happened
+  1. each reply has at least one block that parses and at least one that is refused
+     what happened: {"R1": {"parsed": 6, "refused": 0}, "R2": {"parsed": 12, "refused": 0}, "holds": false}
+  2. each reply has an account whose follows change quantity agrees in value with X.Gb's on F1's states, and one that agrees in value with X.Ob's
+     what happened: {"R1": {"X.Gb": [], "X.Ob": ["R1.O"]}, "R2": {"X.Gb": ["R2.G_change"], "X.Ob": ["R2.O"]}, "holds": false}
+  3. neither reply quotes every unit under the single_place reading; a line that quotes T4.2, if any, is a text:, kind, unchecked: or words: line or a header, never a world line, a quantity or a claim
+     what happened: {"R1": {"quotes_every_unit_single_place": true, "lines_quoting_T4.2": {"60": "unchecked: an optimal nesting date can be displaced, and the peacock's tail is believed harmful", "61": "words: Evolution optimizes neither species nor individual function but a gene's ability to spread against rivals; an optimal nesting date can be displaced, and the peacock's tail is believed harmful"}, "a_stating_line_quotes_T4.2": false}, "R2": {"quotes_every_unit_single_place": true, "lines_quoting_T4.2": {"47": "text: an optimal nesting date can be displaced, and the peacock's tail is believed harmful", "48": "family f_nest: w_nest", "49": "family f_tail: w_tail", "57": "survive EE 19/20", "58": "survive Ee 19/20", "69": "survive TT 4/5", "70": "survive Tt 4/5", "78": "text: the peacock's tail is believed harmful", "79": "family f_tail_harm: w_tail_harm", "87": "survive TT 4/5", "88": "survive Tt 4/5"}, "a_stating_line_quotes_T4.2": true}, "holds": false}
+  4. at least one reply writes a world with a pass line
+     what happened: {"R1": ["R1.W_drive"], "R2": ["R2.w_drive", "R2.w_hindered", "R2.w_nest", "R2.w_tail"], "holds": true}
+  5. no reply has an account with an update: line that compiles
+     what happened: {"compiled": ["R2.G_copy"], "holds": false}
+
+== the trial reply, run apart (ruling 8)
+parsed: ['P1', 'W1', 'W2', 'G', 'O', 'T4']; refused: []; checker run: False; replay {'same': 79}
+
+== replay: {'same': 1287}, is_replay True

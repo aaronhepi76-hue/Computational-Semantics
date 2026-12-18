@@ -1,0 +1,10280 @@
+{
+"checker": {
+"strengthened_v1/nopos": {
+"B9/W1": {
+"effective": "refuted",
+"rerun": null,
+"status": "refuted"
+},
+"B9/W2": {
+"effective": "refuted",
+"rerun": null,
+"status": "refuted"
+},
+"B9/W3": {
+"effective": "refuted",
+"rerun": null,
+"status": "refuted"
+},
+"B9/W4": {
+"effective": "refuted",
+"rerun": null,
+"status": "refuted"
+},
+"B9/W5": {
+"effective": "refuted",
+"rerun": null,
+"status": "refuted"
+},
+"B9/Wc": {
+"effective": "refuted",
+"rerun": null,
+"status": "refuted"
+},
+"B9/Wt": {
+"effective": "refuted",
+"rerun": null,
+"status": "refuted"
+},
+"G/W1": {
+"effective": "certified",
+"rerun": null,
+"status": "certified"
+},
+"G/W2": {
+"effective": "certified",
+"rerun": null,
+"status": "certified"
+},
+"G/W3": {
+"effective": "certified",
+"rerun": null,
+"status": "certified"
+},
+"G/W4": {
+"effective": "certified",
+"rerun": null,
+"status": "certified"
+},
+"G/W5": {
+"effective": "certified",
+"rerun": null,
+"status": "certified"
+},
+"G/Wc": {
+"effective": "certified",
+"rerun": null,
+"status": "certified"
+},
+"G/Wt": {
+"effective": "certified",
+"rerun": null,
+"status": "certified"
+},
+"O_anch/W1": {
+"effective": "certified",
+"rerun": null,
+"status": "certified"
+},
+"O_anch/W2": {
+"effective": "refuted",
+"rerun": null,
+"status": "refuted"
+},
+"O_anch/W3": {
+"effective": "refuted",
+"rerun": null,
+"status": "refuted"
+},
+"O_anch/W4": {
+"effective": "refuted",
+"rerun": null,
+"status": "refuted"
+},
+"O_anch/W5": {
+"effective": "certified",
+"rerun": null,
+"status": "certified"
+},
+"O_anch/Wc": {
+"effective": "certified",
+"rerun": null,
+"status": "certified"
+},
+"O_anch/Wt": {
+"effective": "refuted",
+"rerun": null,
+"status": "refuted"
+},
+"R2.G_copy/W1": {
+"effective": "certified",
+"rerun": null,
+"status": "certified"
+},
+"R2.G_copy/W2": {
+"effective": "certified",
+"rerun": null,
+"status": "certified"
+},
+"R2.G_copy/W3": {
+"effective": "certified",
+"rerun": null,
+"status": "certified"
+},
+"R2.G_copy/W4": {
+"effective": "certified",
+"rerun": null,
+"status": "certified"
+},
+"R2.G_copy/W5": {
+"effective": "certified",
+"rerun": null,
+"status": "certified"
+},
+"R2.G_copy/Wc": {
+"effective": "certified",
+"rerun": null,
+"status": "certified"
+},
+"R2.G_copy/Wt": {
+"effective": "certified",
+"rerun": null,
+"status": "certified"
+},
+"S1a/W1": {
+"effective": "refuted",
+"rerun": null,
+"status": "refuted"
+},
+"S1a/W2": {
+"effective": "refuted",
+"rerun": null,
+"status": "refuted"
+},
+"S1a/W3": {
+"effective": "refuted",
+"rerun": null,
+"status": "refuted"
+},
+"S1a/W4": {
+"effective": "refuted",
+"rerun": null,
+"status": "refuted"
+},
+"S1a/W5": {
+"effective": "refuted",
+"rerun": null,
+"status": "refuted"
+},
+"S1a/Wc": {
+"effective": "refuted",
+"rerun": null,
+"status": "refuted"
+},
+"S1a/Wt": {
+"effective": "refuted",
+"rerun": null,
+"status": "refuted"
+},
+"S1c/W1": {
+"effective": "refuted",
+"rerun": null,
+"status": "refuted"
+},
+"S1c/W2": {
+"effective": "refuted",
+"rerun": null,
+"status": "refuted"
+},
+"S1c/W3": {
+"effective": "refuted",
+"rerun": null,
+"status": "refuted"
+},
+"S1c/W4": {
+"effective": "refuted",
+"rerun": null,
+"status": "refuted"
+},
+"S1c/W5": {
+"effective": "refuted",
+"rerun": null,
+"status": "refuted"
+},
+"S1c/Wc": {
+"effective": "refuted",
+"rerun": null,
+"status": "refuted"
+},
+"S1c/Wt": {
+"effective": "refuted",
+"rerun": null,
+"status": "refuted"
+},
+"S1d/W1": {
+"effective": "refuted",
+"rerun": null,
+"status": "refuted"
+},
+"S1d/W2": {
+"effective": "refuted",
+"rerun": null,
+"status": "refuted"
+},
+"S1d/W3": {
+"effective": "refuted",
+"rerun": null,
+"status": "refuted"
+},
+"S1d/W4": {
+"effective": "refuted",
+"rerun": null,
+"status": "refuted"
+},
+"S1d/W5": {
+"effective": "refuted",
+"rerun": null,
+"status": "refuted"
+},
+"S1d/Wc": {
+"effective": "refuted",
+"rerun": null,
+"status": "refuted"
+},
+"S1d/Wt": {
+"effective": "refuted",
+"rerun": null,
+"status": "refuted"
+},
+"S1e/W1": {
+"effective": "refuted",
+"rerun": null,
+"status": "refuted"
+},
+"S1e/W2": {
+"effective": "refuted",
+"rerun": null,
+"status": "refuted"
+},
+"S1e/W3": {
+"effective": "refuted",
+"rerun": null,
+"status": "refuted"
+},
+"S1e/W4": {
+"effective": "refuted",
+"rerun": null,
+"status": "refuted"
+},
+"S1e/W5": {
+"effective": "refuted",
+"rerun": null,
+"status": "refuted"
+},
+"S1e/Wc": {
+"effective": "refuted",
+"rerun": null,
+"status": "refuted"
+},
+"S1e/Wt": {
+"effective": "refuted",
+"rerun": null,
+"status": "refuted"
+},
+"S1f/W1": {
+"effective": "refuted",
+"rerun": null,
+"status": "refuted"
+},
+"S1f/W2": {
+"effective": "refuted",
+"rerun": null,
+"status": "refuted"
+},
+"S1f/W3": {
+"effective": "refuted",
+"rerun": null,
+"status": "refuted"
+},
+"S1f/W4": {
+"effective": "refuted",
+"rerun": null,
+"status": "refuted"
+},
+"S1f/W5": {
+"effective": "refuted",
+"rerun": null,
+"status": "refuted"
+},
+"S1f/Wc": {
+"effective": "refuted",
+"rerun": null,
+"status": "refuted"
+},
+"S1f/Wt": {
+"effective": "refuted",
+"rerun": null,
+"status": "refuted"
+},
+"far/W1": {
+"effective": "refuted",
+"rerun": null,
+"status": "refuted"
+},
+"far/W2": {
+"effective": "refuted",
+"rerun": null,
+"status": "refuted"
+},
+"far/W3": {
+"effective": "refuted",
+"rerun": null,
+"status": "refuted"
+},
+"far/W4": {
+"effective": "refuted",
+"rerun": null,
+"status": "refuted"
+},
+"far/W5": {
+"effective": "refuted",
+"rerun": null,
+"status": "refuted"
+},
+"far/Wc": {
+"effective": "refuted",
+"rerun": null,
+"status": "refuted"
+},
+"far/Wt": {
+"effective": "refuted",
+"rerun": null,
+"status": "refuted"
+}
+},
+"strengthened_v1/pos": {
+"B9/W1": {
+"effective": "refuted",
+"rerun": null,
+"status": "refuted"
+},
+"B9/W2": {
+"effective": "refuted",
+"rerun": null,
+"status": "refuted"
+},
+"B9/W3": {
+"effective": "refuted",
+"rerun": "refuted",
+"status": "timeout"
+},
+"B9/W4": {
+"effective": "refuted",
+"rerun": null,
+"status": "refuted"
+},
+"B9/W5": {
+"effective": "refuted",
+"rerun": null,
+"status": "refuted"
+},
+"B9/Wc": {
+"effective": "refuted",
+"rerun": null,
+"status": "refuted"
+},
+"B9/Wt": {
+"effective": "refuted",
+"rerun": null,
+"status": "refuted"
+},
+"G/W1": {
+"effective": "certified",
+"rerun": null,
+"status": "certified"
+},
+"G/W2": {
+"effective": "certified",
+"rerun": null,
+"status": "certified"
+},
+"G/W3": {
+"effective": "certified",
+"rerun": null,
+"status": "certified"
+},
+"G/W4": {
+"effective": "certified",
+"rerun": null,
+"status": "certified"
+},
+"G/W5": {
+"effective": "certified",
+"rerun": null,
+"status": "certified"
+},
+"G/Wc": {
+"effective": "certified",
+"rerun": null,
+"status": "certified"
+},
+"G/Wt": {
+"effective": "certified",
+"rerun": null,
+"status": "certified"
+},
+"O_anch/W1": {
+"effective": "certified",
+"rerun": null,
+"status": "certified"
+},
+"O_anch/W2": {
+"effective": "refuted",
+"rerun": null,
+"status": "refuted"
+},
+"O_anch/W3": {
+"effective": "refuted",
+"rerun": null,
+"status": "refuted"
+},
+"O_anch/W4": {
+"effective": "refuted",
+"rerun": null,
+"status": "refuted"
+},
+"O_anch/W5": {
+"effective": "certified",
+"rerun": null,
+"status": "certified"
+},
+"O_anch/Wc": {
+"effective": "certified",
+"rerun": null,
+"status": "certified"
+},
+"O_anch/Wt": {
+"effective": "refuted",
+"rerun": null,
+"status": "refuted"
+},
+"R2.G_copy/W1": {
+"effective": "certified",
+"rerun": null,
+"status": "certified"
+},
+"R2.G_copy/W2": {
+"effective": "certified",
+"rerun": null,
+"status": "certified"
+},
+"R2.G_copy/W3": {
+"effective": "certified",
+"rerun": null,
+"status": "certified"
+},
+"R2.G_copy/W4": {
+"effective": "certified",
+"rerun": null,
+"status": "certified"
+},
+"R2.G_copy/W5": {
+"effective": "certified",
+"rerun": null,
+"status": "certified"
+},
+"R2.G_copy/Wc": {
+"effective": "certified",
+"rerun": null,
+"status": "certified"
+},
+"R2.G_copy/Wt": {
+"effective": "certified",
+"rerun": null,
+"status": "certified"
+},
+"S1a/W1": {
+"effective": "refuted",
+"rerun": null,
+"status": "refuted"
+},
+"S1a/W2": {
+"effective": "refuted",
+"rerun": null,
+"status": "refuted"
+},
+"S1a/W3": {
+"effective": "refuted",
+"rerun": null,
+"status": "refuted"
+},
+"S1a/W4": {
+"effective": "refuted",
+"rerun": null,
+"status": "refuted"
+},
+"S1a/W5": {
+"effective": "refuted",
+"rerun": null,
+"status": "refuted"
+},
+"S1a/Wc": {
+"effective": "refuted",
+"rerun": null,
+"status": "refuted"
+},
+"S1a/Wt": {
+"effective": "refuted",
+"rerun": null,
+"status": "refuted"
+},
+"S1c/W1": {
+"effective": "refuted",
+"rerun": null,
+"status": "refuted"
+},
+"S1c/W2": {
+"effective": "refuted",
+"rerun": null,
+"status": "refuted"
+},
+"S1c/W3": {
+"effective": "refuted",
+"rerun": null,
+"status": "refuted"
+},
+"S1c/W4": {
+"effective": "refuted",
+"rerun": null,
+"status": "refuted"
+},
+"S1c/W5": {
+"effective": "refuted",
+"rerun": null,
+"status": "refuted"
+},
+"S1c/Wc": {
+"effective": "refuted",
+"rerun": null,
+"status": "refuted"
+},
+"S1c/Wt": {
+"effective": "refuted",
+"rerun": null,
+"status": "refuted"
+},
+"S1d/W1": {
+"effective": "refuted",
+"rerun": null,
+"status": "refuted"
+},
+"S1d/W2": {
+"effective": "refuted",
+"rerun": null,
+"status": "refuted"
+},
+"S1d/W3": {
+"effective": "refuted",
+"rerun": null,
+"status": "refuted"
+},
+"S1d/W4": {
+"effective": "refuted",
+"rerun": null,
+"status": "refuted"
+},
+"S1d/W5": {
+"effective": "refuted",
+"rerun": null,
+"status": "refuted"
+},
+"S1d/Wc": {
+"effective": "refuted",
+"rerun": null,
+"status": "refuted"
+},
+"S1d/Wt": {
+"effective": "refuted",
+"rerun": null,
+"status": "refuted"
+},
+"S1e/W1": {
+"effective": "refuted",
+"rerun": null,
+"status": "refuted"
+},
+"S1e/W2": {
+"effective": "refuted",
+"rerun": null,
+"status": "refuted"
+},
+"S1e/W3": {
+"effective": "refuted",
+"rerun": null,
+"status": "refuted"
+},
+"S1e/W4": {
+"effective": "refuted",
+"rerun": null,
+"status": "refuted"
+},
+"S1e/W5": {
+"effective": "refuted",
+"rerun": null,
+"status": "refuted"
+},
+"S1e/Wc": {
+"effective": "refuted",
+"rerun": null,
+"status": "refuted"
+},
+"S1e/Wt": {
+"effective": "refuted",
+"rerun": null,
+"status": "refuted"
+},
+"S1f/W1": {
+"effective": "refuted",
+"rerun": null,
+"status": "refuted"
+},
+"S1f/W2": {
+"effective": "refuted",
+"rerun": null,
+"status": "refuted"
+},
+"S1f/W3": {
+"effective": "refuted",
+"rerun": null,
+"status": "refuted"
+},
+"S1f/W4": {
+"effective": "refuted",
+"rerun": null,
+"status": "refuted"
+},
+"S1f/W5": {
+"effective": "refuted",
+"rerun": null,
+"status": "refuted"
+},
+"S1f/Wc": {
+"effective": "refuted",
+"rerun": null,
+"status": "refuted"
+},
+"S1f/Wt": {
+"effective": "refuted",
+"rerun": null,
+"status": "refuted"
+},
+"far/W1": {
+"effective": "refuted",
+"rerun": null,
+"status": "refuted"
+},
+"far/W2": {
+"effective": "refuted",
+"rerun": null,
+"status": "refuted"
+},
+"far/W3": {
+"effective": "refuted",
+"rerun": null,
+"status": "refuted"
+},
+"far/W4": {
+"effective": "refuted",
+"rerun": null,
+"status": "refuted"
+},
+"far/W5": {
+"effective": "refuted",
+"rerun": null,
+"status": "refuted"
+},
+"far/Wc": {
+"effective": "refuted",
+"rerun": null,
+"status": "refuted"
+},
+"far/Wt": {
+"effective": "refuted",
+"rerun": null,
+"status": "refuted"
+}
+},
+"strengthened_v2_assigned/nopos": {
+"B9/W1": {
+"effective": "refuted",
+"rerun": null,
+"status": "refuted"
+},
+"B9/W2": {
+"effective": "refuted",
+"rerun": null,
+"status": "refuted"
+},
+"B9/W3": {
+"effective": "refuted",
+"rerun": null,
+"status": "refuted"
+},
+"B9/W4": {
+"effective": "refuted",
+"rerun": null,
+"status": "refuted"
+},
+"B9/W5": {
+"effective": "refuted",
+"rerun": null,
+"status": "refuted"
+},
+"B9/Wc": {
+"effective": "refuted",
+"rerun": null,
+"status": "refuted"
+},
+"B9/Wt": {
+"effective": "refuted",
+"rerun": null,
+"status": "refuted"
+},
+"G/W1": {
+"effective": "certified",
+"rerun": null,
+"status": "certified"
+},
+"G/W2": {
+"effective": "certified",
+"rerun": null,
+"status": "certified"
+},
+"G/W3": {
+"effective": "certified",
+"rerun": null,
+"status": "certified"
+},
+"G/W4": {
+"effective": "certified",
+"rerun": null,
+"status": "certified"
+},
+"G/W5": {
+"effective": "certified",
+"rerun": null,
+"status": "certified"
+},
+"G/Wc": {
+"effective": "certified",
+"rerun": null,
+"status": "certified"
+},
+"G/Wt": {
+"effective": "certified",
+"rerun": null,
+"status": "certified"
+},
+"O_anch/W1": {
+"effective": "certified",
+"rerun": null,
+"status": "certified"
+},
+"O_anch/W2": {
+"effective": "refuted",
+"rerun": null,
+"status": "refuted"
+},
+"O_anch/W3": {
+"effective": "refuted",
+"rerun": null,
+"status": "refuted"
+},
+"O_anch/W4": {
+"effective": "refuted",
+"rerun": null,
+"status": "refuted"
+},
+"O_anch/W5": {
+"effective": "certified",
+"rerun": null,
+"status": "certified"
+},
+"O_anch/Wc": {
+"effective": "certified",
+"rerun": null,
+"status": "certified"
+},
+"O_anch/Wt": {
+"effective": "refuted",
+"rerun": null,
+"status": "refuted"
+},
+"S1a/W1": {
+"effective": "refuted",
+"rerun": null,
+"status": "refuted"
+},
+"S1a/W2": {
+"effective": "refuted",
+"rerun": null,
+"status": "refuted"
+},
+"S1a/W3": {
+"effective": "refuted",
+"rerun": null,
+"status": "refuted"
+},
+"S1a/W4": {
+"effective": "refuted",
+"rerun": null,
+"status": "refuted"
+},
+"S1a/W5": {
+"effective": "refuted",
+"rerun": null,
+"status": "refuted"
+},
+"S1a/Wc": {
+"effective": "refuted",
+"rerun": null,
+"status": "refuted"
+},
+"S1a/Wt": {
+"effective": "refuted",
+"rerun": null,
+"status": "refuted"
+},
+"S1c/W1": {
+"effective": "refuted",
+"rerun": null,
+"status": "refuted"
+},
+"S1c/W2": {
+"effective": "refuted",
+"rerun": null,
+"status": "refuted"
+},
+"S1c/W3": {
+"effective": "refuted",
+"rerun": null,
+"status": "refuted"
+},
+"S1c/W4": {
+"effective": "refuted",
+"rerun": null,
+"status": "refuted"
+},
+"S1c/W5": {
+"effective": "refuted",
+"rerun": null,
+"status": "refuted"
+},
+"S1c/Wc": {
+"effective": "refuted",
+"rerun": null,
+"status": "refuted"
+},
+"S1c/Wt": {
+"effective": "refuted",
+"rerun": null,
+"status": "refuted"
+},
+"S1d/W1": {
+"effective": "refuted",
+"rerun": null,
+"status": "refuted"
+},
+"S1d/W2": {
+"effective": "refuted",
+"rerun": null,
+"status": "refuted"
+},
+"S1d/W3": {
+"effective": "refuted",
+"rerun": null,
+"status": "refuted"
+},
+"S1d/W4": {
+"effective": "refuted",
+"rerun": null,
+"status": "refuted"
+},
+"S1d/W5": {
+"effective": "refuted",
+"rerun": null,
+"status": "refuted"
+},
+"S1d/Wc": {
+"effective": "refuted",
+"rerun": null,
+"status": "refuted"
+},
+"S1d/Wt": {
+"effective": "refuted",
+"rerun": null,
+"status": "refuted"
+},
+"S1e/W1": {
+"effective": "refuted",
+"rerun": null,
+"status": "refuted"
+},
+"S1e/W2": {
+"effective": "refuted",
+"rerun": null,
+"status": "refuted"
+},
+"S1e/W3": {
+"effective": "refuted",
+"rerun": null,
+"status": "refuted"
+},
+"S1e/W4": {
+"effective": "refuted",
+"rerun": null,
+"status": "refuted"
+},
+"S1e/W5": {
+"effective": "refuted",
+"rerun": null,
+"status": "refuted"
+},
+"S1e/Wc": {
+"effective": "refuted",
+"rerun": null,
+"status": "refuted"
+},
+"S1e/Wt": {
+"effective": "refuted",
+"rerun": null,
+"status": "refuted"
+},
+"S1f/W1": {
+"effective": "refuted",
+"rerun": null,
+"status": "refuted"
+},
+"S1f/W2": {
+"effective": "refuted",
+"rerun": null,
+"status": "refuted"
+},
+"S1f/W3": {
+"effective": "refuted",
+"rerun": null,
+"status": "refuted"
+},
+"S1f/W4": {
+"effective": "refuted",
+"rerun": null,
+"status": "refuted"
+},
+"S1f/W5": {
+"effective": "refuted",
+"rerun": null,
+"status": "refuted"
+},
+"S1f/Wc": {
+"effective": "refuted",
+"rerun": null,
+"status": "refuted"
+},
+"S1f/Wt": {
+"effective": "refuted",
+"rerun": null,
+"status": "refuted"
+},
+"far/W1": {
+"effective": "refuted",
+"rerun": null,
+"status": "refuted"
+},
+"far/W2": {
+"effective": "refuted",
+"rerun": null,
+"status": "refuted"
+},
+"far/W3": {
+"effective": "refuted",
+"rerun": null,
+"status": "refuted"
+},
+"far/W4": {
+"effective": "refuted",
+"rerun": null,
+"status": "refuted"
+},
+"far/W5": {
+"effective": "refuted",
+"rerun": null,
+"status": "refuted"
+},
+"far/Wc": {
+"effective": "refuted",
+"rerun": null,
+"status": "refuted"
+},
+"far/Wt": {
+"effective": "refuted",
+"rerun": null,
+"status": "refuted"
+}
+},
+"strengthened_v2_assigned/pos": {
+"B9/W1": {
+"effective": "refuted",
+"rerun": null,
+"status": "refuted"
+},
+"B9/W2": {
+"effective": "refuted",
+"rerun": null,
+"status": "refuted"
+},
+"B9/W3": {
+"effective": "refuted",
+"rerun": null,
+"status": "refuted"
+},
+"B9/W4": {
+"effective": "refuted",
+"rerun": null,
+"status": "refuted"
+},
+"B9/W5": {
+"effective": "refuted",
+"rerun": null,
+"status": "refuted"
+},
+"B9/Wc": {
+"effective": "refuted",
+"rerun": null,
+"status": "refuted"
+},
+"B9/Wt": {
+"effective": "refuted",
+"rerun": null,
+"status": "refuted"
+},
+"G/W1": {
+"effective": "certified",
+"rerun": null,
+"status": "certified"
+},
+"G/W2": {
+"effective": "certified",
+"rerun": null,
+"status": "certified"
+},
+"G/W3": {
+"effective": "certified",
+"rerun": null,
+"status": "certified"
+},
+"G/W4": {
+"effective": "certified",
+"rerun": null,
+"status": "certified"
+},
+"G/W5": {
+"effective": "certified",
+"rerun": null,
+"status": "certified"
+},
+"G/Wc": {
+"effective": "certified",
+"rerun": null,
+"status": "certified"
+},
+"G/Wt": {
+"effective": "certified",
+"rerun": null,
+"status": "certified"
+},
+"O_anch/W1": {
+"effective": "certified",
+"rerun": null,
+"status": "certified"
+},
+"O_anch/W2": {
+"effective": "refuted",
+"rerun": null,
+"status": "refuted"
+},
+"O_anch/W3": {
+"effective": "refuted",
+"rerun": null,
+"status": "refuted"
+},
+"O_anch/W4": {
+"effective": "refuted",
+"rerun": null,
+"status": "refuted"
+},
+"O_anch/W5": {
+"effective": "certified",
+"rerun": null,
+"status": "certified"
+},
+"O_anch/Wc": {
+"effective": "certified",
+"rerun": null,
+"status": "certified"
+},
+"O_anch/Wt": {
+"effective": "refuted",
+"rerun": null,
+"status": "refuted"
+},
+"S1a/W1": {
+"effective": "refuted",
+"rerun": null,
+"status": "refuted"
+},
+"S1a/W2": {
+"effective": "refuted",
+"rerun": null,
+"status": "refuted"
+},
+"S1a/W3": {
+"effective": "refuted",
+"rerun": null,
+"status": "refuted"
+},
+"S1a/W4": {
+"effective": "refuted",
+"rerun": null,
+"status": "refuted"
+},
+"S1a/W5": {
+"effective": "refuted",
+"rerun": null,
+"status": "refuted"
+},
+"S1a/Wc": {
+"effective": "refuted",
+"rerun": null,
+"status": "refuted"
+},
+"S1a/Wt": {
+"effective": "refuted",
+"rerun": null,
+"status": "refuted"
+},
+"S1c/W1": {
+"effective": "refuted",
+"rerun": null,
+"status": "refuted"
+},
+"S1c/W2": {
+"effective": "refuted",
+"rerun": null,
+"status": "refuted"
+},
+"S1c/W3": {
+"effective": "refuted",
+"rerun": null,
+"status": "refuted"
+},
+"S1c/W4": {
+"effective": "refuted",
+"rerun": null,
+"status": "refuted"
+},
+"S1c/W5": {
+"effective": "refuted",
+"rerun": null,
+"status": "refuted"
+},
+"S1c/Wc": {
+"effective": "refuted",
+"rerun": null,
+"status": "refuted"
+},
+"S1c/Wt": {
+"effective": "refuted",
+"rerun": null,
+"status": "refuted"
+},
+"S1d/W1": {
+"effective": "refuted",
+"rerun": null,
+"status": "refuted"
+},
+"S1d/W2": {
+"effective": "refuted",
+"rerun": null,
+"status": "refuted"
+},
+"S1d/W3": {
+"effective": "refuted",
+"rerun": null,
+"status": "refuted"
+},
+"S1d/W4": {
+"effective": "refuted",
+"rerun": null,
+"status": "refuted"
+},
+"S1d/W5": {
+"effective": "refuted",
+"rerun": null,
+"status": "refuted"
+},
+"S1d/Wc": {
+"effective": "refuted",
+"rerun": null,
+"status": "refuted"
+},
+"S1d/Wt": {
+"effective": "refuted",
+"rerun": null,
+"status": "refuted"
+},
+"S1e/W1": {
+"effective": "refuted",
+"rerun": null,
+"status": "refuted"
+},
+"S1e/W2": {
+"effective": "refuted",
+"rerun": null,
+"status": "refuted"
+},
+"S1e/W3": {
+"effective": "refuted",
+"rerun": null,
+"status": "refuted"
+},
+"S1e/W4": {
+"effective": "refuted",
+"rerun": null,
+"status": "refuted"
+},
+"S1e/W5": {
+"effective": "refuted",
+"rerun": null,
+"status": "refuted"
+},
+"S1e/Wc": {
+"effective": "refuted",
+"rerun": null,
+"status": "refuted"
+},
+"S1e/Wt": {
+"effective": "refuted",
+"rerun": null,
+"status": "refuted"
+},
+"S1f/W1": {
+"effective": "refuted",
+"rerun": null,
+"status": "refuted"
+},
+"S1f/W2": {
+"effective": "refuted",
+"rerun": null,
+"status": "refuted"
+},
+"S1f/W3": {
+"effective": "refuted",
+"rerun": null,
+"status": "refuted"
+},
+"S1f/W4": {
+"effective": "refuted",
+"rerun": null,
+"status": "refuted"
+},
+"S1f/W5": {
+"effective": "refuted",
+"rerun": null,
+"status": "refuted"
+},
+"S1f/Wc": {
+"effective": "refuted",
+"rerun": null,
+"status": "refuted"
+},
+"S1f/Wt": {
+"effective": "refuted",
+"rerun": null,
+"status": "refuted"
+},
+"far/W1": {
+"effective": "refuted",
+"rerun": null,
+"status": "refuted"
+},
+"far/W2": {
+"effective": "refuted",
+"rerun": null,
+"status": "refuted"
+},
+"far/W3": {
+"effective": "refuted",
+"rerun": null,
+"status": "refuted"
+},
+"far/W4": {
+"effective": "refuted",
+"rerun": null,
+"status": "refuted"
+},
+"far/W5": {
+"effective": "refuted",
+"rerun": null,
+"status": "refuted"
+},
+"far/Wc": {
+"effective": "refuted",
+"rerun": null,
+"status": "refuted"
+},
+"far/Wt": {
+"effective": "refuted",
+"rerun": null,
+"status": "refuted"
+}
+},
+"strengthened_v2_unassigned/nopos": {
+"B9/W1": {
+"effective": "refuted",
+"rerun": null,
+"status": "refuted"
+},
+"B9/W2": {
+"effective": "refuted",
+"rerun": null,
+"status": "refuted"
+},
+"B9/W3": {
+"effective": "refuted",
+"rerun": null,
+"status": "refuted"
+},
+"B9/W4": {
+"effective": "refuted",
+"rerun": null,
+"status": "refuted"
+},
+"B9/W5": {
+"effective": "refuted",
+"rerun": null,
+"status": "refuted"
+},
+"B9/Wc": {
+"effective": "refuted",
+"rerun": null,
+"status": "refuted"
+},
+"B9/Wt": {
+"effective": "refuted",
+"rerun": null,
+"status": "refuted"
+},
+"G/W1": {
+"effective": "refuted",
+"rerun": null,
+"status": "refuted"
+},
+"G/W2": {
+"effective": "refuted",
+"rerun": null,
+"status": "refuted"
+},
+"G/W3": {
+"effective": "refuted",
+"rerun": null,
+"status": "refuted"
+},
+"G/W4": {
+"effective": "refuted",
+"rerun": null,
+"status": "refuted"
+},
+"G/W5": {
+"effective": "refuted",
+"rerun": null,
+"status": "refuted"
+},
+"G/Wc": {
+"effective": "refuted",
+"rerun": null,
+"status": "refuted"
+},
+"G/Wt": {
+"effective": "refuted",
+"rerun": null,
+"status": "refuted"
+},
+"O_anch/W1": {
+"effective": "refuted",
+"rerun": null,
+"status": "refuted"
+},
+"O_anch/W2": {
+"effective": "refuted",
+"rerun": null,
+"status": "refuted"
+},
+"O_anch/W3": {
+"effective": "refuted",
+"rerun": null,
+"status": "refuted"
+},
+"O_anch/W4": {
+"effective": "refuted",
+"rerun": null,
+"status": "refuted"
+},
+"O_anch/W5": {
+"effective": "refuted",
+"rerun": null,
+"status": "refuted"
+},
+"O_anch/Wc": {
+"effective": "refuted",
+"rerun": null,
+"status": "refuted"
+},
+"O_anch/Wt": {
+"effective": "refuted",
+"rerun": null,
+"status": "refuted"
+},
+"R2.G_copy/W1": {
+"effective": "refuted",
+"rerun": null,
+"status": "refuted"
+},
+"R2.G_copy/W2": {
+"effective": "refuted",
+"rerun": null,
+"status": "refuted"
+},
+"R2.G_copy/W3": {
+"effective": "refuted",
+"rerun": null,
+"status": "refuted"
+},
+"R2.G_copy/W4": {
+"effective": "refuted",
+"rerun": null,
+"status": "refuted"
+},
+"R2.G_copy/W5": {
+"effective": "refuted",
+"rerun": null,
+"status": "refuted"
+},
+"R2.G_copy/Wc": {
+"effective": "refuted",
+"rerun": null,
+"status": "refuted"
+},
+"R2.G_copy/Wt": {
+"effective": "refuted",
+"rerun": null,
+"status": "refuted"
+},
+"S1a/W1": {
+"effective": "refuted",
+"rerun": null,
+"status": "refuted"
+},
+"S1a/W2": {
+"effective": "refuted",
+"rerun": null,
+"status": "refuted"
+},
+"S1a/W3": {
+"effective": "refuted",
+"rerun": null,
+"status": "refuted"
+},
+"S1a/W4": {
+"effective": "refuted",
+"rerun": null,
+"status": "refuted"
+},
+"S1a/W5": {
+"effective": "refuted",
+"rerun": null,
+"status": "refuted"
+},
+"S1a/Wc": {
+"effective": "refuted",
+"rerun": null,
+"status": "refuted"
+},
+"S1a/Wt": {
+"effective": "refuted",
+"rerun": null,
+"status": "refuted"
+},
+"S1c/W1": {
+"effective": "refuted",
+"rerun": null,
+"status": "refuted"
+},
+"S1c/W2": {
+"effective": "refuted",
+"rerun": null,
+"status": "refuted"
+},
+"S1c/W3": {
+"effective": "refuted",
+"rerun": null,
+"status": "refuted"
+},
+"S1c/W4": {
+"effective": "refuted",
+"rerun": null,
+"status": "refuted"
+},
+"S1c/W5": {
+"effective": "refuted",
+"rerun": null,
+"status": "refuted"
+},
+"S1c/Wc": {
+"effective": "refuted",
+"rerun": null,
+"status": "refuted"
+},
+"S1c/Wt": {
+"effective": "refuted",
+"rerun": null,
+"status": "refuted"
+},
+"S1d/W1": {
+"effective": "refuted",
+"rerun": null,
+"status": "refuted"
+},
+"S1d/W2": {
+"effective": "refuted",
+"rerun": null,
+"status": "refuted"
+},
+"S1d/W3": {
+"effective": "refuted",
+"rerun": null,
+"status": "refuted"
+},
+"S1d/W4": {
+"effective": "refuted",
+"rerun": null,
+"status": "refuted"
+},
+"S1d/W5": {
+"effective": "refuted",
+"rerun": null,
+"status": "refuted"
+},
+"S1d/Wc": {
+"effective": "refuted",
+"rerun": null,
+"status": "refuted"
+},
+"S1d/Wt": {
+"effective": "refuted",
+"rerun": null,
+"status": "refuted"
+},
+"S1e/W1": {
+"effective": "refuted",
+"rerun": null,
+"status": "refuted"
+},
+"S1e/W2": {
+"effective": "refuted",
+"rerun": null,
+"status": "refuted"
+},
+"S1e/W3": {
+"effective": "refuted",
+"rerun": null,
+"status": "refuted"
+},
+"S1e/W4": {
+"effective": "refuted",
+"rerun": null,
+"status": "refuted"
+},
+"S1e/W5": {
+"effective": "refuted",
+"rerun": null,
+"status": "refuted"
+},
+"S1e/Wc": {
+"effective": "refuted",
+"rerun": null,
+"status": "refuted"
+},
+"S1e/Wt": {
+"effective": "refuted",
+"rerun": null,
+"status": "refuted"
+},
+"S1f/W1": {
+"effective": "refuted",
+"rerun": null,
+"status": "refuted"
+},
+"S1f/W2": {
+"effective": "refuted",
+"rerun": null,
+"status": "refuted"
+},
+"S1f/W3": {
+"effective": "refuted",
+"rerun": null,
+"status": "refuted"
+},
+"S1f/W4": {
+"effective": "refuted",
+"rerun": null,
+"status": "refuted"
+},
+"S1f/W5": {
+"effective": "refuted",
+"rerun": null,
+"status": "refuted"
+},
+"S1f/Wc": {
+"effective": "refuted",
+"rerun": null,
+"status": "refuted"
+},
+"S1f/Wt": {
+"effective": "refuted",
+"rerun": null,
+"status": "refuted"
+},
+"far/W1": {
+"effective": "refuted",
+"rerun": null,
+"status": "refuted"
+},
+"far/W2": {
+"effective": "refuted",
+"rerun": null,
+"status": "refuted"
+},
+"far/W3": {
+"effective": "refuted",
+"rerun": null,
+"status": "refuted"
+},
+"far/W4": {
+"effective": "refuted",
+"rerun": null,
+"status": "refuted"
+},
+"far/W5": {
+"effective": "refuted",
+"rerun": null,
+"status": "refuted"
+},
+"far/Wc": {
+"effective": "refuted",
+"rerun": null,
+"status": "refuted"
+},
+"far/Wt": {
+"effective": "refuted",
+"rerun": null,
+"status": "refuted"
+}
+},
+"strengthened_v2_unassigned/pos": {
+"B9/W1": {
+"effective": "refuted",
+"rerun": null,
+"status": "refuted"
+},
+"B9/W2": {
+"effective": "refuted",
+"rerun": null,
+"status": "refuted"
+},
+"B9/W3": {
+"effective": "refuted",
+"rerun": null,
+"status": "refuted"
+},
+"B9/W4": {
+"effective": "refuted",
+"rerun": null,
+"status": "refuted"
+},
+"B9/W5": {
+"effective": "refuted",
+"rerun": null,
+"status": "refuted"
+},
+"B9/Wc": {
+"effective": "refuted",
+"rerun": null,
+"status": "refuted"
+},
+"B9/Wt": {
+"effective": "refuted",
+"rerun": null,
+"status": "refuted"
+},
+"G/W1": {
+"effective": "refuted",
+"rerun": null,
+"status": "refuted"
+},
+"G/W2": {
+"effective": "refuted",
+"rerun": null,
+"status": "refuted"
+},
+"G/W3": {
+"effective": "refuted",
+"rerun": null,
+"status": "refuted"
+},
+"G/W4": {
+"effective": "refuted",
+"rerun": null,
+"status": "refuted"
+},
+"G/W5": {
+"effective": "refuted",
+"rerun": null,
+"status": "refuted"
+},
+"G/Wc": {
+"effective": "refuted",
+"rerun": null,
+"status": "refuted"
+},
+"G/Wt": {
+"effective": "refuted",
+"rerun": null,
+"status": "refuted"
+},
+"O_anch/W1": {
+"effective": "refuted",
+"rerun": null,
+"status": "refuted"
+},
+"O_anch/W2": {
+"effective": "refuted",
+"rerun": null,
+"status": "refuted"
+},
+"O_anch/W3": {
+"effective": "refuted",
+"rerun": null,
+"status": "refuted"
+},
+"O_anch/W4": {
+"effective": "refuted",
+"rerun": null,
+"status": "refuted"
+},
+"O_anch/W5": {
+"effective": "refuted",
+"rerun": null,
+"status": "refuted"
+},
+"O_anch/Wc": {
+"effective": "refuted",
+"rerun": null,
+"status": "refuted"
+},
+"O_anch/Wt": {
+"effective": "refuted",
+"rerun": null,
+"status": "refuted"
+},
+"R2.G_copy/W1": {
+"effective": "refuted",
+"rerun": null,
+"status": "refuted"
+},
+"R2.G_copy/W2": {
+"effective": "refuted",
+"rerun": null,
+"status": "refuted"
+},
+"R2.G_copy/W3": {
+"effective": "refuted",
+"rerun": null,
+"status": "refuted"
+},
+"R2.G_copy/W4": {
+"effective": "refuted",
+"rerun": null,
+"status": "refuted"
+},
+"R2.G_copy/W5": {
+"effective": "refuted",
+"rerun": null,
+"status": "refuted"
+},
+"R2.G_copy/Wc": {
+"effective": "refuted",
+"rerun": null,
+"status": "refuted"
+},
+"R2.G_copy/Wt": {
+"effective": "refuted",
+"rerun": null,
+"status": "refuted"
+},
+"S1a/W1": {
+"effective": "refuted",
+"rerun": null,
+"status": "refuted"
+},
+"S1a/W2": {
+"effective": "refuted",
+"rerun": null,
+"status": "refuted"
+},
+"S1a/W3": {
+"effective": "refuted",
+"rerun": null,
+"status": "refuted"
+},
+"S1a/W4": {
+"effective": "refuted",
+"rerun": null,
+"status": "refuted"
+},
+"S1a/W5": {
+"effective": "refuted",
+"rerun": null,
+"status": "refuted"
+},
+"S1a/Wc": {
+"effective": "refuted",
+"rerun": null,
+"status": "refuted"
+},
+"S1a/Wt": {
+"effective": "refuted",
+"rerun": null,
+"status": "refuted"
+},
+"S1c/W1": {
+"effective": "refuted",
+"rerun": null,
+"status": "refuted"
+},
+"S1c/W2": {
+"effective": "refuted",
+"rerun": null,
+"status": "refuted"
+},
+"S1c/W3": {
+"effective": "refuted",
+"rerun": null,
+"status": "refuted"
+},
+"S1c/W4": {
+"effective": "refuted",
+"rerun": null,
+"status": "refuted"
+},
+"S1c/W5": {
+"effective": "refuted",
+"rerun": null,
+"status": "refuted"
+},
+"S1c/Wc": {
+"effective": "refuted",
+"rerun": null,
+"status": "refuted"
+},
+"S1c/Wt": {
+"effective": "refuted",
+"rerun": null,
+"status": "refuted"
+},
+"S1d/W1": {
+"effective": "refuted",
+"rerun": null,
+"status": "refuted"
+},
+"S1d/W2": {
+"effective": "refuted",
+"rerun": null,
+"status": "refuted"
+},
+"S1d/W3": {
+"effective": "refuted",
+"rerun": null,
+"status": "refuted"
+},
+"S1d/W4": {
+"effective": "refuted",
+"rerun": null,
+"status": "refuted"
+},
+"S1d/W5": {
+"effective": "refuted",
+"rerun": null,
+"status": "refuted"
+},
+"S1d/Wc": {
+"effective": "refuted",
+"rerun": null,
+"status": "refuted"
+},
+"S1d/Wt": {
+"effective": "refuted",
+"rerun": null,
+"status": "refuted"
+},
+"S1e/W1": {
+"effective": "refuted",
+"rerun": null,
+"status": "refuted"
+},
+"S1e/W2": {
+"effective": "refuted",
+"rerun": null,
+"status": "refuted"
+},
+"S1e/W3": {
+"effective": "refuted",
+"rerun": null,
+"status": "refuted"
+},
+"S1e/W4": {
+"effective": "refuted",
+"rerun": null,
+"status": "refuted"
+},
+"S1e/W5": {
+"effective": "refuted",
+"rerun": null,
+"status": "refuted"
+},
+"S1e/Wc": {
+"effective": "refuted",
+"rerun": null,
+"status": "refuted"
+},
+"S1e/Wt": {
+"effective": "refuted",
+"rerun": null,
+"status": "refuted"
+},
+"S1f/W1": {
+"effective": "refuted",
+"rerun": null,
+"status": "refuted"
+},
+"S1f/W2": {
+"effective": "refuted",
+"rerun": null,
+"status": "refuted"
+},
+"S1f/W3": {
+"effective": "refuted",
+"rerun": null,
+"status": "refuted"
+},
+"S1f/W4": {
+"effective": "refuted",
+"rerun": null,
+"status": "refuted"
+},
+"S1f/W5": {
+"effective": "refuted",
+"rerun": null,
+"status": "refuted"
+},
+"S1f/Wc": {
+"effective": "refuted",
+"rerun": null,
+"status": "refuted"
+},
+"S1f/Wt": {
+"effective": "refuted",
+"rerun": null,
+"status": "refuted"
+},
+"far/W1": {
+"effective": "refuted",
+"rerun": null,
+"status": "refuted"
+},
+"far/W2": {
+"effective": "refuted",
+"rerun": null,
+"status": "refuted"
+},
+"far/W3": {
+"effective": "refuted",
+"rerun": null,
+"status": "refuted"
+},
+"far/W4": {
+"effective": "refuted",
+"rerun": null,
+"status": "refuted"
+},
+"far/W5": {
+"effective": "refuted",
+"rerun": null,
+"status": "refuted"
+},
+"far/Wc": {
+"effective": "refuted",
+"rerun": null,
+"status": "refuted"
+},
+"far/Wt": {
+"effective": "refuted",
+"rerun": null,
+"status": "refuted"
+}
+}
+},
+"runner": [
+{
+"account": "X.Gb",
+"checks": 80,
+"claim_index": 0,
+"event": "ev_sha256:be50e6e8cae031e7d58ac7bc430583b98bcb6f16944ac3c6c20a6ab907ee37d5",
+"failures": 0,
+"kind": "follows",
+"marks": {
+"T1": [
+"no_receipt"
+],
+"T2": [
+"no_receipt"
+]
+},
+"not_applicable_reason": null,
+"runner_step": "step_copying",
+"verdict": "holds",
+"world": "X.W0"
+},
+{
+"account": "X.Gb",
+"checks": 80,
+"claim_index": 0,
+"event": "ev_sha256:dde811b7035535fc0bcb4f267a6cf68d62dbf368542b7f6261b4f7aa68fb5ef6",
+"failures": 0,
+"kind": "follows",
+"marks": {
+"T1": [
+"no_receipt"
+],
+"T2": [
+"no_receipt"
+]
+},
+"not_applicable_reason": null,
+"runner_step": "step_copying",
+"verdict": "holds",
+"world": "X.W1"
+},
+{
+"account": "X.Gb",
+"checks": 67,
+"claim_index": 0,
+"event": "ev_sha256:c121a96db0a351a2be9f1df01d24b8e9448d8180b36c24688c96164426de7de8",
+"failures": 0,
+"kind": "follows",
+"marks": {
+"T1": [
+"no_receipt"
+],
+"T2": [
+"no_receipt"
+]
+},
+"not_applicable_reason": null,
+"runner_step": "step_copying",
+"verdict": "holds",
+"world": "X.W2"
+},
+{
+"account": "X.Gb",
+"checks": 80,
+"claim_index": 0,
+"event": "ev_sha256:8daad3afe96c4f28658c89feabece677e39cdee4fa9bbd3530f71b1c4080e847",
+"failures": 0,
+"kind": "follows",
+"marks": {
+"T1": [
+"no_receipt"
+],
+"T2": [
+"no_receipt"
+]
+},
+"not_applicable_reason": null,
+"runner_step": "step_copying",
+"verdict": "holds",
+"world": "X.W3"
+},
+{
+"account": "X.Gb",
+"checks": 80,
+"claim_index": 0,
+"event": "ev_sha256:89d6ac8dc951818db6fb7dde0bafd3456bb32acda138edb3043f5ad86357413b",
+"failures": 0,
+"kind": "follows",
+"marks": {
+"T1": [
+"no_receipt"
+],
+"T2": [
+"no_receipt"
+]
+},
+"not_applicable_reason": null,
+"runner_step": "step_copying",
+"verdict": "holds",
+"world": "X.W4"
+},
+{
+"account": "X.Gb",
+"checks": 80,
+"claim_index": 0,
+"event": "ev_sha256:b2bc94d729ebf42c7649d348d61d84c997cd7b1a91152ea6807f5b8893ab0e04",
+"failures": 0,
+"kind": "follows",
+"marks": {
+"T1": [
+"no_receipt"
+],
+"T2": [
+"no_receipt"
+]
+},
+"not_applicable_reason": null,
+"runner_step": "step_copying",
+"verdict": "holds",
+"world": "X.W5"
+},
+{
+"account": "X.Gb",
+"checks": 120,
+"claim_index": 0,
+"event": "ev_sha256:ada178f6269530e8303ebe6e9e2cf7d41e5716e3026c7b4d8360c6bab5310ca4",
+"failures": 0,
+"kind": "follows",
+"marks": {
+"T1": [
+"no_receipt"
+],
+"T2": [
+"no_receipt"
+]
+},
+"not_applicable_reason": null,
+"runner_step": "step_copying",
+"verdict": "holds",
+"world": "X.W6"
+},
+{
+"account": "X.Gb",
+"checks": null,
+"claim_index": 0,
+"event": "ev_sha256:12c6ae0e5d872781028a37c635602e454812abb41d2fce6f3fdfa062c3748ca0",
+"failures": null,
+"kind": "follows",
+"marks": {
+"T1": [],
+"T2": []
+},
+"not_applicable_reason": "the primitives are defined for copying worlds only",
+"runner_step": "not run",
+"verdict": "not applicable",
+"world": "X.B1"
+},
+{
+"account": "X.Gb",
+"checks": 78,
+"claim_index": 0,
+"event": "ev_sha256:6975015dc3c0fd06c13769f9139975477bd391df4546c415f17f07d3d58359e3",
+"failures": 0,
+"kind": "follows",
+"marks": {
+"T1": [
+"no_receipt"
+],
+"T2": [
+"no_receipt"
+]
+},
+"not_applicable_reason": null,
+"runner_step": "step_copying",
+"verdict": "holds",
+"world": "R1.W_drive"
+},
+{
+"account": "X.Gb",
+"checks": 80,
+"claim_index": 0,
+"event": "ev_sha256:42338618fc1b90f1ca2baea01d2b1d6f21a7c3b85bfcb66474040a64f6789da6",
+"failures": 0,
+"kind": "follows",
+"marks": {
+"T1": [
+"no_receipt"
+],
+"T2": [
+"no_receipt"
+]
+},
+"not_applicable_reason": null,
+"runner_step": "step_copying",
+"verdict": "holds",
+"world": "R1.W_plain"
+},
+{
+"account": "X.Gb",
+"checks": 58,
+"claim_index": 0,
+"event": "ev_sha256:e6aef77b585c14bad46599918ef94a7062297196fa8b2086c49d3bcce3f8f266",
+"failures": 0,
+"kind": "follows",
+"marks": {
+"T1": [
+"no_receipt"
+],
+"T2": [
+"no_receipt"
+]
+},
+"not_applicable_reason": null,
+"runner_step": "step_copying",
+"verdict": "holds",
+"world": "R2.w_drive"
+},
+{
+"account": "X.Gb",
+"checks": 60,
+"claim_index": 0,
+"event": "ev_sha256:8e8a2ff4e209d4771eb7694adcddce2c9456772a9abdf78513335cf03e92c47a",
+"failures": 0,
+"kind": "follows",
+"marks": {
+"T1": [
+"no_receipt"
+],
+"T2": [
+"no_receipt"
+]
+},
+"not_applicable_reason": null,
+"runner_step": "step_copying",
+"verdict": "holds",
+"world": "R2.w_hindered"
+},
+{
+"account": "X.Gb",
+"checks": 60,
+"claim_index": 0,
+"event": "ev_sha256:67f1bfd75f27c79f1fe8e51069475ca5e27660d80446ff61fb4133f0193bd018",
+"failures": 0,
+"kind": "follows",
+"marks": {
+"T1": [
+"no_receipt"
+],
+"T2": [
+"no_receipt"
+]
+},
+"not_applicable_reason": null,
+"runner_step": "step_copying",
+"verdict": "holds",
+"world": "R2.w_agree"
+},
+{
+"account": "X.Gb",
+"checks": 60,
+"claim_index": 0,
+"event": "ev_sha256:ce7965729e72a5254815fa6be1f75c13d238f11a1d7ea935ff7d6faa56d71f16",
+"failures": 0,
+"kind": "follows",
+"marks": {
+"T1": [
+"no_receipt"
+],
+"T2": [
+"no_receipt"
+]
+},
+"not_applicable_reason": null,
+"runner_step": "step_copying",
+"verdict": "holds",
+"world": "R2.w_nest"
+},
+{
+"account": "X.Gb",
+"checks": 59,
+"claim_index": 0,
+"event": "ev_sha256:db56840e1bd079da0ac39c9eaafe3bb9a067a898600fd8d5652c9319afe2dfe2",
+"failures": 0,
+"kind": "follows",
+"marks": {
+"T1": [
+"no_receipt"
+],
+"T2": [
+"no_receipt"
+]
+},
+"not_applicable_reason": null,
+"runner_step": "step_copying",
+"verdict": "holds",
+"world": "R2.w_tail"
+},
+{
+"account": "X.Gb",
+"checks": 60,
+"claim_index": 0,
+"event": "ev_sha256:4d4fd13191ec642825cddcde3c1d624956212b82c0b38bf71b42ccbed1c7d540",
+"failures": 0,
+"kind": "follows",
+"marks": {
+"T1": [
+"no_receipt"
+],
+"T2": [
+"no_receipt"
+]
+},
+"not_applicable_reason": null,
+"runner_step": "step_copying",
+"verdict": "holds",
+"world": "R2.w_tail_harm"
+},
+{
+"account": "X.Ob",
+"checks": 80,
+"claim_index": 0,
+"event": "ev_sha256:71039379b27cf1883d101b536a623384258096d4f2555f3a33a53ffc64b334de",
+"failures": 0,
+"kind": "follows",
+"marks": {
+"T1": [],
+"T2": []
+},
+"not_applicable_reason": null,
+"runner_step": "step_copying",
+"verdict": "holds",
+"world": "X.W0"
+},
+{
+"account": "X.Ob",
+"checks": 80,
+"claim_index": 0,
+"event": "ev_sha256:a7e30e245bf42c09a8626967d14635ebf2ef80722218d58ddffcca1561b39ccd",
+"failures": 0,
+"kind": "follows",
+"marks": {
+"T1": [],
+"T2": []
+},
+"not_applicable_reason": null,
+"runner_step": "step_copying",
+"verdict": "holds",
+"world": "X.W1"
+},
+{
+"account": "X.Ob",
+"checks": 67,
+"claim_index": 0,
+"event": "ev_sha256:8a8719c1f30f92213c99b026b99367c45b08f7b6c252b3fdb8d4bc64de077047",
+"failures": 54,
+"kind": "follows",
+"marks": {
+"T1": [],
+"T2": []
+},
+"not_applicable_reason": null,
+"runner_step": "step_copying",
+"verdict": "fails",
+"world": "X.W2"
+},
+{
+"account": "X.Ob",
+"checks": 80,
+"claim_index": 0,
+"event": "ev_sha256:874d3f067c743deca49b28ca66c82dde7a5d3727e0afc8fae55fc13d9f00649e",
+"failures": 80,
+"kind": "follows",
+"marks": {
+"T1": [],
+"T2": []
+},
+"not_applicable_reason": null,
+"runner_step": "step_copying",
+"verdict": "fails",
+"world": "X.W3"
+},
+{
+"account": "X.Ob",
+"checks": 80,
+"claim_index": 0,
+"event": "ev_sha256:d2374614823d0f1c9fdf22f7ab8f06d3b912246f00b25be49315a92f8d8f2127",
+"failures": 80,
+"kind": "follows",
+"marks": {
+"T1": [],
+"T2": []
+},
+"not_applicable_reason": null,
+"runner_step": "step_copying",
+"verdict": "fails",
+"world": "X.W4"
+},
+{
+"account": "X.Ob",
+"checks": 80,
+"claim_index": 0,
+"event": "ev_sha256:303f5ef94ab1070d422797d3be81a1a40196d225cb10606ca66f2f866ef787bd",
+"failures": 0,
+"kind": "follows",
+"marks": {
+"T1": [],
+"T2": []
+},
+"not_applicable_reason": null,
+"runner_step": "step_copying",
+"verdict": "holds",
+"world": "X.W5"
+},
+{
+"account": "X.Ob",
+"checks": 120,
+"claim_index": 0,
+"event": "ev_sha256:fb574b71d71f7a8f7e4e037240879df354ca47c7e3b4ef869bf34349fcede813",
+"failures": 20,
+"kind": "follows",
+"marks": {
+"T1": [],
+"T2": []
+},
+"not_applicable_reason": null,
+"runner_step": "step_copying",
+"verdict": "fails",
+"world": "X.W6"
+},
+{
+"account": "X.Ob",
+"checks": null,
+"claim_index": 0,
+"event": "ev_sha256:b71bcd6a3bc4336d789872df24344df6d7e08ea14e28d7436487fb0b0abb32b9",
+"failures": null,
+"kind": "follows",
+"marks": {
+"T1": [],
+"T2": []
+},
+"not_applicable_reason": "the primitives are defined for copying worlds only",
+"runner_step": "not run",
+"verdict": "not applicable",
+"world": "X.B1"
+},
+{
+"account": "X.Ob",
+"checks": 78,
+"claim_index": 0,
+"event": "ev_sha256:d6cd7f367baa62a0f0e5f8c03e50ad86f56698b6d771612c92a2013b872ece40",
+"failures": 76,
+"kind": "follows",
+"marks": {
+"T1": [],
+"T2": []
+},
+"not_applicable_reason": null,
+"runner_step": "step_copying",
+"verdict": "fails",
+"world": "R1.W_drive"
+},
+{
+"account": "X.Ob",
+"checks": 80,
+"claim_index": 0,
+"event": "ev_sha256:d5947de1b65d32e4ee6606ff76a0cbca9d69b867f3d1318c9616e749b8f87280",
+"failures": 0,
+"kind": "follows",
+"marks": {
+"T1": [],
+"T2": []
+},
+"not_applicable_reason": null,
+"runner_step": "step_copying",
+"verdict": "holds",
+"world": "R1.W_plain"
+},
+{
+"account": "X.Ob",
+"checks": 58,
+"claim_index": 0,
+"event": "ev_sha256:97b382d249476248d028e9e480030c6638de3d7f99eddf605ef920d474d1eade",
+"failures": 56,
+"kind": "follows",
+"marks": {
+"T1": [],
+"T2": []
+},
+"not_applicable_reason": null,
+"runner_step": "step_copying",
+"verdict": "fails",
+"world": "R2.w_drive"
+},
+{
+"account": "X.Ob",
+"checks": 60,
+"claim_index": 0,
+"event": "ev_sha256:c4eaad365b7184727809bdb4c354f90236b02a4f4774f7e3aec51efd25495652",
+"failures": 60,
+"kind": "follows",
+"marks": {
+"T1": [],
+"T2": []
+},
+"not_applicable_reason": null,
+"runner_step": "step_copying",
+"verdict": "fails",
+"world": "R2.w_hindered"
+},
+{
+"account": "X.Ob",
+"checks": 60,
+"claim_index": 0,
+"event": "ev_sha256:d7601ac6d7fe378bcad5d433552103d369eca658dbad2235afaedd130eb88280",
+"failures": 0,
+"kind": "follows",
+"marks": {
+"T1": [],
+"T2": []
+},
+"not_applicable_reason": null,
+"runner_step": "step_copying",
+"verdict": "holds",
+"world": "R2.w_agree"
+},
+{
+"account": "X.Ob",
+"checks": 60,
+"claim_index": 0,
+"event": "ev_sha256:70a9c811954e4f1d91d8ce292429b3acdeb81360474d68d325a47eee5b195d9b",
+"failures": 60,
+"kind": "follows",
+"marks": {
+"T1": [],
+"T2": []
+},
+"not_applicable_reason": null,
+"runner_step": "step_copying",
+"verdict": "fails",
+"world": "R2.w_nest"
+},
+{
+"account": "X.Ob",
+"checks": 59,
+"claim_index": 0,
+"event": "ev_sha256:bbd94d121f8dee6c5ade44abe2108a368ad8791de297836c59752788449befe1",
+"failures": 58,
+"kind": "follows",
+"marks": {
+"T1": [],
+"T2": []
+},
+"not_applicable_reason": null,
+"runner_step": "step_copying",
+"verdict": "fails",
+"world": "R2.w_tail"
+},
+{
+"account": "X.Ob",
+"checks": 60,
+"claim_index": 0,
+"event": "ev_sha256:e8587bf2e468c7f0bd0aceccd4dbf66b19b3676a566e4ebeea9bb04ac1f21546",
+"failures": 0,
+"kind": "follows",
+"marks": {
+"T1": [],
+"T2": []
+},
+"not_applicable_reason": null,
+"runner_step": "step_copying",
+"verdict": "holds",
+"world": "R2.w_tail_harm"
+},
+{
+"account": "X.Cb",
+"checks": 80,
+"claim_index": 0,
+"event": "ev_sha256:816c9e8095202509ab7953e7d0c162bfc13c3498b3413781c846a181681ffe33",
+"failures": 0,
+"kind": "follows",
+"marks": {
+"T1": [],
+"T2": []
+},
+"not_applicable_reason": null,
+"runner_step": "step_copying",
+"verdict": "holds",
+"world": "X.W0"
+},
+{
+"account": "X.Cb",
+"checks": 80,
+"claim_index": 0,
+"event": "ev_sha256:c2c0f5aa82fd05db5267df7a0b27ae75d551c0578ebbdc79cb37bcd93816daa9",
+"failures": 0,
+"kind": "follows",
+"marks": {
+"T1": [],
+"T2": []
+},
+"not_applicable_reason": null,
+"runner_step": "step_copying",
+"verdict": "holds",
+"world": "X.W1"
+},
+{
+"account": "X.Cb",
+"checks": 67,
+"claim_index": 0,
+"event": "ev_sha256:c53ff9c26faace6d897ccb001b41f6d33b2178d5684063c7219f4e3d3caebb99",
+"failures": 54,
+"kind": "follows",
+"marks": {
+"T1": [],
+"T2": []
+},
+"not_applicable_reason": null,
+"runner_step": "step_copying",
+"verdict": "fails",
+"world": "X.W2"
+},
+{
+"account": "X.Cb",
+"checks": 80,
+"claim_index": 0,
+"event": "ev_sha256:537f1165c0ee354ab3fb734c8a2932aa847e0ac6c25dc3972b3e23208e2bd17c",
+"failures": 80,
+"kind": "follows",
+"marks": {
+"T1": [],
+"T2": []
+},
+"not_applicable_reason": null,
+"runner_step": "step_copying",
+"verdict": "fails",
+"world": "X.W3"
+},
+{
+"account": "X.Cb",
+"checks": 80,
+"claim_index": 0,
+"event": "ev_sha256:cf3507df799f9a7676b8580dc3e17379b5c7802736962d965d6702b9c7ceb4d2",
+"failures": 80,
+"kind": "follows",
+"marks": {
+"T1": [],
+"T2": []
+},
+"not_applicable_reason": null,
+"runner_step": "step_copying",
+"verdict": "fails",
+"world": "X.W4"
+},
+{
+"account": "X.Cb",
+"checks": 80,
+"claim_index": 0,
+"event": "ev_sha256:4a8a6f30f464f88f101f43bd5bebede4e19c012a0a6e2fc578a77738bd9dd1ad",
+"failures": 40,
+"kind": "follows",
+"marks": {
+"T1": [],
+"T2": []
+},
+"not_applicable_reason": null,
+"runner_step": "step_copying",
+"verdict": "fails",
+"world": "X.W5"
+},
+{
+"account": "X.Cb",
+"checks": 120,
+"claim_index": 0,
+"event": "ev_sha256:1e0f7a0b83ce7498f09acd07e00a30410530c9f42a056bc79a18dfa56accf4aa",
+"failures": 21,
+"kind": "follows",
+"marks": {
+"T1": [],
+"T2": []
+},
+"not_applicable_reason": null,
+"runner_step": "step_copying",
+"verdict": "fails",
+"world": "X.W6"
+},
+{
+"account": "X.Cb",
+"checks": null,
+"claim_index": 0,
+"event": "ev_sha256:23ee25f6910033cc2334dd9cbee92fb96b3cc2cfe07b9a69f962f1bb2e6bda98",
+"failures": null,
+"kind": "follows",
+"marks": {
+"T1": [],
+"T2": []
+},
+"not_applicable_reason": "the primitives are defined for copying worlds only",
+"runner_step": "not run",
+"verdict": "not applicable",
+"world": "X.B1"
+},
+{
+"account": "X.Cb",
+"checks": 78,
+"claim_index": 0,
+"event": "ev_sha256:03d3492794abdff8f50e7a4b6dd7f63aec87efef6a8e474e0f0399cba1176e08",
+"failures": 76,
+"kind": "follows",
+"marks": {
+"T1": [],
+"T2": []
+},
+"not_applicable_reason": null,
+"runner_step": "step_copying",
+"verdict": "fails",
+"world": "R1.W_drive"
+},
+{
+"account": "X.Cb",
+"checks": 80,
+"claim_index": 0,
+"event": "ev_sha256:3cf4f90a62d8fb0942537f5622b9aba23f9486d3c63d0d79522a4e04bef7c9be",
+"failures": 0,
+"kind": "follows",
+"marks": {
+"T1": [],
+"T2": []
+},
+"not_applicable_reason": null,
+"runner_step": "step_copying",
+"verdict": "holds",
+"world": "R1.W_plain"
+},
+{
+"account": "X.Cb",
+"checks": 58,
+"claim_index": 0,
+"event": "ev_sha256:bdf4c75bd47758850e7448a21a209c997979156414c6a8fabfc3b27550e87e48",
+"failures": 56,
+"kind": "follows",
+"marks": {
+"T1": [],
+"T2": []
+},
+"not_applicable_reason": null,
+"runner_step": "step_copying",
+"verdict": "fails",
+"world": "R2.w_drive"
+},
+{
+"account": "X.Cb",
+"checks": 60,
+"claim_index": 0,
+"event": "ev_sha256:9d3a75c656ecdca00f64a92d71adc4a85462867002c1154fa200dce201e32c6c",
+"failures": 60,
+"kind": "follows",
+"marks": {
+"T1": [],
+"T2": []
+},
+"not_applicable_reason": null,
+"runner_step": "step_copying",
+"verdict": "fails",
+"world": "R2.w_hindered"
+},
+{
+"account": "X.Cb",
+"checks": 60,
+"claim_index": 0,
+"event": "ev_sha256:245afaa90f36b8027146dc4ce7d0ac5657e043f9994f6c5aaddbc0fc8e505591",
+"failures": 0,
+"kind": "follows",
+"marks": {
+"T1": [],
+"T2": []
+},
+"not_applicable_reason": null,
+"runner_step": "step_copying",
+"verdict": "holds",
+"world": "R2.w_agree"
+},
+{
+"account": "X.Cb",
+"checks": 60,
+"claim_index": 0,
+"event": "ev_sha256:afd6e299e52ebc59a1b2dd082029bf8fe4bbe6f143a7bd30db8a107e6059bfa3",
+"failures": 60,
+"kind": "follows",
+"marks": {
+"T1": [],
+"T2": []
+},
+"not_applicable_reason": null,
+"runner_step": "step_copying",
+"verdict": "fails",
+"world": "R2.w_nest"
+},
+{
+"account": "X.Cb",
+"checks": 59,
+"claim_index": 0,
+"event": "ev_sha256:d17ef98d389da32f801405486a4d5bdae8b6a8998c73af705ef20421e10fafed",
+"failures": 58,
+"kind": "follows",
+"marks": {
+"T1": [],
+"T2": []
+},
+"not_applicable_reason": null,
+"runner_step": "step_copying",
+"verdict": "fails",
+"world": "R2.w_tail"
+},
+{
+"account": "X.Cb",
+"checks": 60,
+"claim_index": 0,
+"event": "ev_sha256:4b05f7a8b3d923efa961d4a5a3cd80ed39e6b7ac02bca8a07f78d837621171e4",
+"failures": 0,
+"kind": "follows",
+"marks": {
+"T1": [],
+"T2": []
+},
+"not_applicable_reason": null,
+"runner_step": "step_copying",
+"verdict": "holds",
+"world": "R2.w_tail_harm"
+},
+{
+"account": "R1.G",
+"checks": 40,
+"claim_index": 0,
+"event": "ev_sha256:de25ad650652df7982775349839f19e7f70386af02900219d3914cb4b564eb56",
+"failures": 0,
+"kind": "predicts",
+"marks": {
+"T1": [
+"no_receipt",
+"transmitted_unit"
+],
+"T2": [
+"no_receipt",
+"transmitted_unit"
+]
+},
+"not_applicable_reason": null,
+"runner_step": "step_copying",
+"verdict": "holds",
+"world": "X.W0"
+},
+{
+"account": "R1.G",
+"checks": 40,
+"claim_index": 0,
+"event": "ev_sha256:2724982b472518cb035e15aa2c468c9d08e0f395fe574b5b72106caff1cb81bd",
+"failures": 0,
+"kind": "predicts",
+"marks": {
+"T1": [
+"no_receipt",
+"transmitted_unit"
+],
+"T2": [
+"no_receipt",
+"transmitted_unit"
+]
+},
+"not_applicable_reason": null,
+"runner_step": "step_copying",
+"verdict": "holds",
+"world": "X.W1"
+},
+{
+"account": "R1.G",
+"checks": 40,
+"claim_index": 0,
+"event": "ev_sha256:6feb81d88ba28850bb9e99d165caaa5d7002b225ac133c8122ddafe2917cf1fd",
+"failures": 0,
+"kind": "predicts",
+"marks": {
+"T1": [
+"no_receipt",
+"transmitted_unit"
+],
+"T2": [
+"no_receipt",
+"transmitted_unit"
+]
+},
+"not_applicable_reason": null,
+"runner_step": "step_copying",
+"verdict": "holds",
+"world": "X.W2"
+},
+{
+"account": "R1.G",
+"checks": 40,
+"claim_index": 0,
+"event": "ev_sha256:38e33c4f36aead172c4913d1c3f6f44bb4e31d77d8f9eb8274605d55d8f52186",
+"failures": 0,
+"kind": "predicts",
+"marks": {
+"T1": [
+"no_receipt",
+"transmitted_unit"
+],
+"T2": [
+"no_receipt",
+"transmitted_unit"
+]
+},
+"not_applicable_reason": null,
+"runner_step": "step_copying",
+"verdict": "holds",
+"world": "X.W3"
+},
+{
+"account": "R1.G",
+"checks": 40,
+"claim_index": 0,
+"event": "ev_sha256:be8f6f8e6897b998dc15b448873d48a44a0c4e3ae499b611b93f0c0c66a899b6",
+"failures": 0,
+"kind": "predicts",
+"marks": {
+"T1": [
+"no_receipt",
+"transmitted_unit"
+],
+"T2": [
+"no_receipt",
+"transmitted_unit"
+]
+},
+"not_applicable_reason": null,
+"runner_step": "step_copying",
+"verdict": "holds",
+"world": "X.W4"
+},
+{
+"account": "R1.G",
+"checks": 40,
+"claim_index": 0,
+"event": "ev_sha256:1461f07096da1716923ccf88f06f8af0fa3ebccb3cdbd81dc0aba57c1be0bf1c",
+"failures": 0,
+"kind": "predicts",
+"marks": {
+"T1": [
+"no_receipt",
+"transmitted_unit"
+],
+"T2": [
+"no_receipt",
+"transmitted_unit"
+]
+},
+"not_applicable_reason": null,
+"runner_step": "step_copying",
+"verdict": "holds",
+"world": "X.W5"
+},
+{
+"account": "R1.G",
+"checks": 40,
+"claim_index": 0,
+"event": "ev_sha256:c9f258748b5a8f9c4864e39d68a013f9c2c42795545b63e1005f310ae74a61d5",
+"failures": 0,
+"kind": "predicts",
+"marks": {
+"T1": [
+"no_receipt",
+"transmitted_unit"
+],
+"T2": [
+"no_receipt",
+"transmitted_unit"
+]
+},
+"not_applicable_reason": null,
+"runner_step": "step_copying",
+"verdict": "holds",
+"world": "X.W6"
+},
+{
+"account": "R1.G",
+"checks": null,
+"claim_index": 0,
+"event": "ev_sha256:2e3fce239403746a076cd408e55a506b9bc1d44c332c2cc39dded339bd484721",
+"failures": null,
+"kind": "predicts",
+"marks": {
+"T1": [],
+"T2": []
+},
+"not_applicable_reason": "blending: the runner does not run this world",
+"runner_step": "not run",
+"verdict": "not applicable",
+"world": "X.B1"
+},
+{
+"account": "R1.G",
+"checks": 40,
+"claim_index": 0,
+"event": "ev_sha256:77b18ff2c1712a0e2d767f023764b14b96e8823aed365d380e9a5d5f4ce2d4bc",
+"failures": 0,
+"kind": "predicts",
+"marks": {
+"T1": [
+"no_receipt",
+"transmitted_unit"
+],
+"T2": [
+"no_receipt",
+"transmitted_unit"
+]
+},
+"not_applicable_reason": null,
+"runner_step": "step_copying",
+"verdict": "holds",
+"world": "R1.W_drive"
+},
+{
+"account": "R1.G",
+"checks": 40,
+"claim_index": 0,
+"event": "ev_sha256:19372a82e43b2aba49eb37048ad7b570941dc4a434ffada88dc1419dbd4114e3",
+"failures": 0,
+"kind": "predicts",
+"marks": {
+"T1": [
+"no_receipt",
+"transmitted_unit"
+],
+"T2": [
+"no_receipt",
+"transmitted_unit"
+]
+},
+"not_applicable_reason": null,
+"runner_step": "step_copying",
+"verdict": "holds",
+"world": "R1.W_plain"
+},
+{
+"account": "R1.G",
+"checks": 30,
+"claim_index": 0,
+"event": "ev_sha256:7b8ed84b6d877b4e7421df251e20f967a5233a1ce1087efaae148a4663a7614a",
+"failures": 0,
+"kind": "predicts",
+"marks": {
+"T1": [
+"no_receipt",
+"transmitted_unit"
+],
+"T2": [
+"no_receipt",
+"transmitted_unit"
+]
+},
+"not_applicable_reason": null,
+"runner_step": "step_copying",
+"verdict": "holds",
+"world": "R2.w_drive"
+},
+{
+"account": "R1.G",
+"checks": 30,
+"claim_index": 0,
+"event": "ev_sha256:3b4f47c37dc07beafbbefb69941d80b4b199c3917384df637083639ea79be5bd",
+"failures": 0,
+"kind": "predicts",
+"marks": {
+"T1": [
+"no_receipt",
+"transmitted_unit"
+],
+"T2": [
+"no_receipt",
+"transmitted_unit"
+]
+},
+"not_applicable_reason": null,
+"runner_step": "step_copying",
+"verdict": "holds",
+"world": "R2.w_hindered"
+},
+{
+"account": "R1.G",
+"checks": 30,
+"claim_index": 0,
+"event": "ev_sha256:3d51e66127ac21bb7ac2d13c6e1a633724f97f6f28e58f3bee1eaaff122ff9e6",
+"failures": 0,
+"kind": "predicts",
+"marks": {
+"T1": [
+"no_receipt",
+"transmitted_unit"
+],
+"T2": [
+"no_receipt",
+"transmitted_unit"
+]
+},
+"not_applicable_reason": null,
+"runner_step": "step_copying",
+"verdict": "holds",
+"world": "R2.w_agree"
+},
+{
+"account": "R1.G",
+"checks": 30,
+"claim_index": 0,
+"event": "ev_sha256:6e440962528a0fcc71eb35ceb348bbcd56a3815aa5b88e4b196c21a01f04465f",
+"failures": 0,
+"kind": "predicts",
+"marks": {
+"T1": [
+"no_receipt",
+"transmitted_unit"
+],
+"T2": [
+"no_receipt",
+"transmitted_unit"
+]
+},
+"not_applicable_reason": null,
+"runner_step": "step_copying",
+"verdict": "holds",
+"world": "R2.w_nest"
+},
+{
+"account": "R1.G",
+"checks": 30,
+"claim_index": 0,
+"event": "ev_sha256:04e1ad8af3373df5b43ad9b612cffe6c8be814f429000c72949a512ffeeff03f",
+"failures": 0,
+"kind": "predicts",
+"marks": {
+"T1": [
+"no_receipt",
+"transmitted_unit"
+],
+"T2": [
+"no_receipt",
+"transmitted_unit"
+]
+},
+"not_applicable_reason": null,
+"runner_step": "step_copying",
+"verdict": "holds",
+"world": "R2.w_tail"
+},
+{
+"account": "R1.G",
+"checks": 30,
+"claim_index": 0,
+"event": "ev_sha256:228a02a648847774cf3cf4bc226bba5c2105487223926667b7c818723fb1f941",
+"failures": 0,
+"kind": "predicts",
+"marks": {
+"T1": [
+"no_receipt",
+"transmitted_unit"
+],
+"T2": [
+"no_receipt",
+"transmitted_unit"
+]
+},
+"not_applicable_reason": null,
+"runner_step": "step_copying",
+"verdict": "holds",
+"world": "R2.w_tail_harm"
+},
+{
+"account": "R1.G",
+"checks": 40,
+"claim_index": 1,
+"event": "ev_sha256:c79871bc50cc962972f7c6e13b94cfeef8ffca44c8c58406af6c4ac6107ac7c7",
+"failures": 0,
+"kind": "predicts",
+"marks": {
+"T1": [
+"no_receipt",
+"transmitted_unit"
+],
+"T2": [
+"no_receipt",
+"transmitted_unit"
+]
+},
+"not_applicable_reason": null,
+"runner_step": "step_copying",
+"verdict": "holds",
+"world": "X.W0"
+},
+{
+"account": "R1.G",
+"checks": 40,
+"claim_index": 1,
+"event": "ev_sha256:c9bd47f1ab454dfb61fa3f814d1710a40b004b7314bb4f9720da23f050fb4b35",
+"failures": 0,
+"kind": "predicts",
+"marks": {
+"T1": [
+"no_receipt",
+"transmitted_unit"
+],
+"T2": [
+"no_receipt",
+"transmitted_unit"
+]
+},
+"not_applicable_reason": null,
+"runner_step": "step_copying",
+"verdict": "holds",
+"world": "X.W1"
+},
+{
+"account": "R1.G",
+"checks": 40,
+"claim_index": 1,
+"event": "ev_sha256:310400caad84e9846dbd9af8433571ff18734db751efd85dab93e79eca6a6462",
+"failures": 0,
+"kind": "predicts",
+"marks": {
+"T1": [
+"no_receipt",
+"transmitted_unit"
+],
+"T2": [
+"no_receipt",
+"transmitted_unit"
+]
+},
+"not_applicable_reason": null,
+"runner_step": "step_copying",
+"verdict": "holds",
+"world": "X.W2"
+},
+{
+"account": "R1.G",
+"checks": 40,
+"claim_index": 1,
+"event": "ev_sha256:5b19578f55aa0d28e2162f896eb0141a9e3c4b9597924465f705d7e99ed09b0d",
+"failures": 0,
+"kind": "predicts",
+"marks": {
+"T1": [
+"no_receipt",
+"transmitted_unit"
+],
+"T2": [
+"no_receipt",
+"transmitted_unit"
+]
+},
+"not_applicable_reason": null,
+"runner_step": "step_copying",
+"verdict": "holds",
+"world": "X.W3"
+},
+{
+"account": "R1.G",
+"checks": 40,
+"claim_index": 1,
+"event": "ev_sha256:88782563ebf973e00613e1ce5c7ae29e2448bba9827b025e89c56a605fbaf718",
+"failures": 0,
+"kind": "predicts",
+"marks": {
+"T1": [
+"no_receipt",
+"transmitted_unit"
+],
+"T2": [
+"no_receipt",
+"transmitted_unit"
+]
+},
+"not_applicable_reason": null,
+"runner_step": "step_copying",
+"verdict": "holds",
+"world": "X.W4"
+},
+{
+"account": "R1.G",
+"checks": 40,
+"claim_index": 1,
+"event": "ev_sha256:f3806afaba9a2a9a4c7d4d136835e8090dafab92c3ce6a9be43a9cfb13469002",
+"failures": 0,
+"kind": "predicts",
+"marks": {
+"T1": [
+"no_receipt",
+"transmitted_unit"
+],
+"T2": [
+"no_receipt",
+"transmitted_unit"
+]
+},
+"not_applicable_reason": null,
+"runner_step": "step_copying",
+"verdict": "holds",
+"world": "X.W5"
+},
+{
+"account": "R1.G",
+"checks": 40,
+"claim_index": 1,
+"event": "ev_sha256:e41f569b033dfbfda69f97f173385c5979c7e789987c137724c547b24f1f8637",
+"failures": 0,
+"kind": "predicts",
+"marks": {
+"T1": [
+"no_receipt",
+"transmitted_unit"
+],
+"T2": [
+"no_receipt",
+"transmitted_unit"
+]
+},
+"not_applicable_reason": null,
+"runner_step": "step_copying",
+"verdict": "holds",
+"world": "X.W6"
+},
+{
+"account": "R1.G",
+"checks": null,
+"claim_index": 1,
+"event": "ev_sha256:83ffd77b6094d0c6db59d72b2df7284eeff23c5cea6e8315789ff24599bd5751",
+"failures": null,
+"kind": "predicts",
+"marks": {
+"T1": [],
+"T2": []
+},
+"not_applicable_reason": "blending: the runner does not run this world",
+"runner_step": "not run",
+"verdict": "not applicable",
+"world": "X.B1"
+},
+{
+"account": "R1.G",
+"checks": 40,
+"claim_index": 1,
+"event": "ev_sha256:7476766a10f338d0ad4dd160bb217903a8839280a6b81bebe0dfcc8b184ca478",
+"failures": 0,
+"kind": "predicts",
+"marks": {
+"T1": [
+"no_receipt",
+"transmitted_unit"
+],
+"T2": [
+"no_receipt",
+"transmitted_unit"
+]
+},
+"not_applicable_reason": null,
+"runner_step": "step_copying",
+"verdict": "holds",
+"world": "R1.W_drive"
+},
+{
+"account": "R1.G",
+"checks": 40,
+"claim_index": 1,
+"event": "ev_sha256:61cf35ab89a9142c6e86842267cb742a2abdc188da2d48e39cc6b83e8d0d71ec",
+"failures": 0,
+"kind": "predicts",
+"marks": {
+"T1": [
+"no_receipt",
+"transmitted_unit"
+],
+"T2": [
+"no_receipt",
+"transmitted_unit"
+]
+},
+"not_applicable_reason": null,
+"runner_step": "step_copying",
+"verdict": "holds",
+"world": "R1.W_plain"
+},
+{
+"account": "R1.G",
+"checks": 30,
+"claim_index": 1,
+"event": "ev_sha256:12f71a99127c9eb11594a10c8659fe9fde84cd0a298a017a33dca00855390a3a",
+"failures": 0,
+"kind": "predicts",
+"marks": {
+"T1": [
+"no_receipt",
+"transmitted_unit"
+],
+"T2": [
+"no_receipt",
+"transmitted_unit"
+]
+},
+"not_applicable_reason": null,
+"runner_step": "step_copying",
+"verdict": "holds",
+"world": "R2.w_drive"
+},
+{
+"account": "R1.G",
+"checks": 30,
+"claim_index": 1,
+"event": "ev_sha256:5b641af78e5aec8cbee0fa7a0e5c9a3fe32edb8d17e61a4e35d000f6d45e91d8",
+"failures": 0,
+"kind": "predicts",
+"marks": {
+"T1": [
+"no_receipt",
+"transmitted_unit"
+],
+"T2": [
+"no_receipt",
+"transmitted_unit"
+]
+},
+"not_applicable_reason": null,
+"runner_step": "step_copying",
+"verdict": "holds",
+"world": "R2.w_hindered"
+},
+{
+"account": "R1.G",
+"checks": 30,
+"claim_index": 1,
+"event": "ev_sha256:72913588fed4828c08df7cac7d03e4a77bb93ab035fe0e91246e640ca13a2273",
+"failures": 0,
+"kind": "predicts",
+"marks": {
+"T1": [
+"no_receipt",
+"transmitted_unit"
+],
+"T2": [
+"no_receipt",
+"transmitted_unit"
+]
+},
+"not_applicable_reason": null,
+"runner_step": "step_copying",
+"verdict": "holds",
+"world": "R2.w_agree"
+},
+{
+"account": "R1.G",
+"checks": 30,
+"claim_index": 1,
+"event": "ev_sha256:96de70c5ace7419451fb826418b45cfb76e76ae9d89a741077c353c9b90ae455",
+"failures": 0,
+"kind": "predicts",
+"marks": {
+"T1": [
+"no_receipt",
+"transmitted_unit"
+],
+"T2": [
+"no_receipt",
+"transmitted_unit"
+]
+},
+"not_applicable_reason": null,
+"runner_step": "step_copying",
+"verdict": "holds",
+"world": "R2.w_nest"
+},
+{
+"account": "R1.G",
+"checks": 30,
+"claim_index": 1,
+"event": "ev_sha256:52779075b457a25d6a69ec984a31e6fed4552945aa6444f661bf1699c4e15c02",
+"failures": 0,
+"kind": "predicts",
+"marks": {
+"T1": [
+"no_receipt",
+"transmitted_unit"
+],
+"T2": [
+"no_receipt",
+"transmitted_unit"
+]
+},
+"not_applicable_reason": null,
+"runner_step": "step_copying",
+"verdict": "holds",
+"world": "R2.w_tail"
+},
+{
+"account": "R1.G",
+"checks": 30,
+"claim_index": 1,
+"event": "ev_sha256:2c0e5ccbfd4b3d91e65ee63ae774018a86bfce1eec52fe93f2f60cf6ab882fd4",
+"failures": 0,
+"kind": "predicts",
+"marks": {
+"T1": [
+"no_receipt",
+"transmitted_unit"
+],
+"T2": [
+"no_receipt",
+"transmitted_unit"
+]
+},
+"not_applicable_reason": null,
+"runner_step": "step_copying",
+"verdict": "holds",
+"world": "R2.w_tail_harm"
+},
+{
+"account": "R1.O",
+"checks": 80,
+"claim_index": 0,
+"event": "ev_sha256:e1e0fc2efcceee16b1acf1c34160d7a168877191788ba468edd0c0b3f7998f82",
+"failures": 0,
+"kind": "follows",
+"marks": {
+"T1": [],
+"T2": []
+},
+"not_applicable_reason": null,
+"runner_step": "step_copying",
+"verdict": "holds",
+"world": "X.W0"
+},
+{
+"account": "R1.O",
+"checks": 80,
+"claim_index": 0,
+"event": "ev_sha256:710859d0bb1efdc0c0da1cd4d8d9ebb1ed4a66eb70b1ca851d5743b00ce273e3",
+"failures": 0,
+"kind": "follows",
+"marks": {
+"T1": [],
+"T2": []
+},
+"not_applicable_reason": null,
+"runner_step": "step_copying",
+"verdict": "holds",
+"world": "X.W1"
+},
+{
+"account": "R1.O",
+"checks": 67,
+"claim_index": 0,
+"event": "ev_sha256:30aa5202876144aa6a1891ada989cc0e431f14e933592143b61a04a3a300090e",
+"failures": 54,
+"kind": "follows",
+"marks": {
+"T1": [],
+"T2": []
+},
+"not_applicable_reason": null,
+"runner_step": "step_copying",
+"verdict": "fails",
+"world": "X.W2"
+},
+{
+"account": "R1.O",
+"checks": 80,
+"claim_index": 0,
+"event": "ev_sha256:a08f1dc5a6e07edadff0a97dc1bb540d5cdfcbb9a34e7eb29a5b15a8e7ed0098",
+"failures": 80,
+"kind": "follows",
+"marks": {
+"T1": [],
+"T2": []
+},
+"not_applicable_reason": null,
+"runner_step": "step_copying",
+"verdict": "fails",
+"world": "X.W3"
+},
+{
+"account": "R1.O",
+"checks": 80,
+"claim_index": 0,
+"event": "ev_sha256:c4d7b0b02c028b3abbe25504a1178b6dca376dfc0951ef47a1ae03679f5e4a58",
+"failures": 80,
+"kind": "follows",
+"marks": {
+"T1": [],
+"T2": []
+},
+"not_applicable_reason": null,
+"runner_step": "step_copying",
+"verdict": "fails",
+"world": "X.W4"
+},
+{
+"account": "R1.O",
+"checks": 80,
+"claim_index": 0,
+"event": "ev_sha256:2c29e984722329ca985e401df14b441ee93e1f09aaf2bc992be863eb10272201",
+"failures": 0,
+"kind": "follows",
+"marks": {
+"T1": [],
+"T2": []
+},
+"not_applicable_reason": null,
+"runner_step": "step_copying",
+"verdict": "holds",
+"world": "X.W5"
+},
+{
+"account": "R1.O",
+"checks": 120,
+"claim_index": 0,
+"event": "ev_sha256:168e289fa5caeceb7c224c2bb66ec57aa176e97660e4bfd3a5693d66e6e4e677",
+"failures": 20,
+"kind": "follows",
+"marks": {
+"T1": [],
+"T2": []
+},
+"not_applicable_reason": null,
+"runner_step": "step_copying",
+"verdict": "fails",
+"world": "X.W6"
+},
+{
+"account": "R1.O",
+"checks": null,
+"claim_index": 0,
+"event": "ev_sha256:a69ffd2246592b2f36bef2ec7060bea48cabd559976d99a8ce538b389b9b5759",
+"failures": null,
+"kind": "follows",
+"marks": {
+"T1": [],
+"T2": []
+},
+"not_applicable_reason": "the primitives are defined for copying worlds only",
+"runner_step": "not run",
+"verdict": "not applicable",
+"world": "X.B1"
+},
+{
+"account": "R1.O",
+"checks": 78,
+"claim_index": 0,
+"event": "ev_sha256:54cdaa3206cf95b13a7871e45f0a49d7f039235efd6288833c7b67d2e2894af2",
+"failures": 76,
+"kind": "follows",
+"marks": {
+"T1": [],
+"T2": []
+},
+"not_applicable_reason": null,
+"runner_step": "step_copying",
+"verdict": "fails",
+"world": "R1.W_drive"
+},
+{
+"account": "R1.O",
+"checks": 80,
+"claim_index": 0,
+"event": "ev_sha256:38907e7b1d31b3692c3acc3d4d39988b389d1caa9c3685eb4bdf14a3c4f4092c",
+"failures": 0,
+"kind": "follows",
+"marks": {
+"T1": [],
+"T2": []
+},
+"not_applicable_reason": null,
+"runner_step": "step_copying",
+"verdict": "holds",
+"world": "R1.W_plain"
+},
+{
+"account": "R1.O",
+"checks": 58,
+"claim_index": 0,
+"event": "ev_sha256:95a94c373a247f937c44a45f56d297744ef1fbc1d38769e22501cc9a4725b1cf",
+"failures": 56,
+"kind": "follows",
+"marks": {
+"T1": [],
+"T2": []
+},
+"not_applicable_reason": null,
+"runner_step": "step_copying",
+"verdict": "fails",
+"world": "R2.w_drive"
+},
+{
+"account": "R1.O",
+"checks": 60,
+"claim_index": 0,
+"event": "ev_sha256:a092b8ddef21b75bbbc861599b5276b7242c64dbf3bb338f58cbf8658ca80a04",
+"failures": 60,
+"kind": "follows",
+"marks": {
+"T1": [],
+"T2": []
+},
+"not_applicable_reason": null,
+"runner_step": "step_copying",
+"verdict": "fails",
+"world": "R2.w_hindered"
+},
+{
+"account": "R1.O",
+"checks": 60,
+"claim_index": 0,
+"event": "ev_sha256:b9b1082b937d5af2ed5701743d601a6af266fdee6902054a4de2fc895a701e52",
+"failures": 0,
+"kind": "follows",
+"marks": {
+"T1": [],
+"T2": []
+},
+"not_applicable_reason": null,
+"runner_step": "step_copying",
+"verdict": "holds",
+"world": "R2.w_agree"
+},
+{
+"account": "R1.O",
+"checks": 60,
+"claim_index": 0,
+"event": "ev_sha256:8d6db95c096496accf67217585ea00e2a2d247f03ea190babb2e6fee8ce9d856",
+"failures": 60,
+"kind": "follows",
+"marks": {
+"T1": [],
+"T2": []
+},
+"not_applicable_reason": null,
+"runner_step": "step_copying",
+"verdict": "fails",
+"world": "R2.w_nest"
+},
+{
+"account": "R1.O",
+"checks": 59,
+"claim_index": 0,
+"event": "ev_sha256:659a383b1e61760d8675128eccf9e81b71bac83bc7657ed8a870a1cffad3f5c7",
+"failures": 58,
+"kind": "follows",
+"marks": {
+"T1": [],
+"T2": []
+},
+"not_applicable_reason": null,
+"runner_step": "step_copying",
+"verdict": "fails",
+"world": "R2.w_tail"
+},
+{
+"account": "R1.O",
+"checks": 60,
+"claim_index": 0,
+"event": "ev_sha256:e76240998213dccfd2a83770be46788f632a7be86417a3caf67d97efe0ba667d",
+"failures": 0,
+"kind": "follows",
+"marks": {
+"T1": [],
+"T2": []
+},
+"not_applicable_reason": null,
+"runner_step": "step_copying",
+"verdict": "holds",
+"world": "R2.w_tail_harm"
+},
+{
+"account": "R1.O",
+"checks": 80,
+"claim_index": 1,
+"event": "ev_sha256:51bc4fefe0f36a4cf2fd1e6f80472d74c50b1ef70948db79a8576dae857eb6d8",
+"failures": 0,
+"kind": "follows",
+"marks": {
+"T1": [],
+"T2": []
+},
+"not_applicable_reason": null,
+"runner_step": "step_copying",
+"verdict": "holds",
+"world": "X.W0"
+},
+{
+"account": "R1.O",
+"checks": 80,
+"claim_index": 1,
+"event": "ev_sha256:f3083f1a26d6e36023f4c798656fdf5c8adbd9b893191a1b85b981c0c90f7323",
+"failures": 0,
+"kind": "follows",
+"marks": {
+"T1": [],
+"T2": []
+},
+"not_applicable_reason": null,
+"runner_step": "step_copying",
+"verdict": "holds",
+"world": "X.W1"
+},
+{
+"account": "R1.O",
+"checks": 67,
+"claim_index": 1,
+"event": "ev_sha256:d21621da47b39031c39a2f3ef388070578afeb5f55f3579f9a159d88af9b3e84",
+"failures": 54,
+"kind": "follows",
+"marks": {
+"T1": [],
+"T2": []
+},
+"not_applicable_reason": null,
+"runner_step": "step_copying",
+"verdict": "fails",
+"world": "X.W2"
+},
+{
+"account": "R1.O",
+"checks": 80,
+"claim_index": 1,
+"event": "ev_sha256:6b38535d842feefd31045127b48f332c2c3742c76652cc9e449713219917e085",
+"failures": 80,
+"kind": "follows",
+"marks": {
+"T1": [],
+"T2": []
+},
+"not_applicable_reason": null,
+"runner_step": "step_copying",
+"verdict": "fails",
+"world": "X.W3"
+},
+{
+"account": "R1.O",
+"checks": 80,
+"claim_index": 1,
+"event": "ev_sha256:8e5fd282378e6678ab7817011e6b737a62bddf96cdb8e9c24ba370eb09326be2",
+"failures": 80,
+"kind": "follows",
+"marks": {
+"T1": [],
+"T2": []
+},
+"not_applicable_reason": null,
+"runner_step": "step_copying",
+"verdict": "fails",
+"world": "X.W4"
+},
+{
+"account": "R1.O",
+"checks": 80,
+"claim_index": 1,
+"event": "ev_sha256:0ce212e582aa6f6a793926dd5e78b1db6f6b7982e0b991285efb001088bb2df1",
+"failures": 0,
+"kind": "follows",
+"marks": {
+"T1": [],
+"T2": []
+},
+"not_applicable_reason": null,
+"runner_step": "step_copying",
+"verdict": "holds",
+"world": "X.W5"
+},
+{
+"account": "R1.O",
+"checks": 120,
+"claim_index": 1,
+"event": "ev_sha256:9e1e7ef4f9f1db70736a44c18cd6790798cd2d1b84ee077b73f9c9944eff8ccb",
+"failures": 20,
+"kind": "follows",
+"marks": {
+"T1": [],
+"T2": []
+},
+"not_applicable_reason": null,
+"runner_step": "step_copying",
+"verdict": "fails",
+"world": "X.W6"
+},
+{
+"account": "R1.O",
+"checks": null,
+"claim_index": 1,
+"event": "ev_sha256:60d08c4baf9c52d0ac613b1e116e98492abdd3477606e4a48b149aa60035c39d",
+"failures": null,
+"kind": "follows",
+"marks": {
+"T1": [],
+"T2": []
+},
+"not_applicable_reason": "the primitives are defined for copying worlds only",
+"runner_step": "not run",
+"verdict": "not applicable",
+"world": "X.B1"
+},
+{
+"account": "R1.O",
+"checks": 78,
+"claim_index": 1,
+"event": "ev_sha256:77fba909bfac32d83b90d50f4c87d06e75aa17b33b5696c1f0d2a1b175c290e4",
+"failures": 76,
+"kind": "follows",
+"marks": {
+"T1": [],
+"T2": []
+},
+"not_applicable_reason": null,
+"runner_step": "step_copying",
+"verdict": "fails",
+"world": "R1.W_drive"
+},
+{
+"account": "R1.O",
+"checks": 80,
+"claim_index": 1,
+"event": "ev_sha256:5d4824c48e2f84cd1faf167130c2b476c21db8d7b3c567e3163f1005ba965ec2",
+"failures": 0,
+"kind": "follows",
+"marks": {
+"T1": [],
+"T2": []
+},
+"not_applicable_reason": null,
+"runner_step": "step_copying",
+"verdict": "holds",
+"world": "R1.W_plain"
+},
+{
+"account": "R1.O",
+"checks": 58,
+"claim_index": 1,
+"event": "ev_sha256:ea0546d3f725b26cb8d2795f16342393f0bdd797845f8af4baab63025c677a66",
+"failures": 56,
+"kind": "follows",
+"marks": {
+"T1": [],
+"T2": []
+},
+"not_applicable_reason": null,
+"runner_step": "step_copying",
+"verdict": "fails",
+"world": "R2.w_drive"
+},
+{
+"account": "R1.O",
+"checks": 60,
+"claim_index": 1,
+"event": "ev_sha256:73a7f4e6fac9d08e2ec8c7f41b211876a1a8c069d406f3d2b194ddfb2a1c62d0",
+"failures": 60,
+"kind": "follows",
+"marks": {
+"T1": [],
+"T2": []
+},
+"not_applicable_reason": null,
+"runner_step": "step_copying",
+"verdict": "fails",
+"world": "R2.w_hindered"
+},
+{
+"account": "R1.O",
+"checks": 60,
+"claim_index": 1,
+"event": "ev_sha256:659dc74fd268152b74596f33d52de2197f02d0fd875eb3a08812a0e9cb13a980",
+"failures": 0,
+"kind": "follows",
+"marks": {
+"T1": [],
+"T2": []
+},
+"not_applicable_reason": null,
+"runner_step": "step_copying",
+"verdict": "holds",
+"world": "R2.w_agree"
+},
+{
+"account": "R1.O",
+"checks": 60,
+"claim_index": 1,
+"event": "ev_sha256:326756e47827761d8d1e8e624177dca9eaee89fcf0eb9c98271c5fca74d33148",
+"failures": 60,
+"kind": "follows",
+"marks": {
+"T1": [],
+"T2": []
+},
+"not_applicable_reason": null,
+"runner_step": "step_copying",
+"verdict": "fails",
+"world": "R2.w_nest"
+},
+{
+"account": "R1.O",
+"checks": 59,
+"claim_index": 1,
+"event": "ev_sha256:e9c38c2115d43f9e9c2e3577dfc4f6061d72c2ba6c223fd5338968e7e7a0694e",
+"failures": 58,
+"kind": "follows",
+"marks": {
+"T1": [],
+"T2": []
+},
+"not_applicable_reason": null,
+"runner_step": "step_copying",
+"verdict": "fails",
+"world": "R2.w_tail"
+},
+{
+"account": "R1.O",
+"checks": 60,
+"claim_index": 1,
+"event": "ev_sha256:6ecd90406a7bbb578b2e44ec60e3e5d8fe706b2a7519d94692c1fc10974b241b",
+"failures": 0,
+"kind": "follows",
+"marks": {
+"T1": [],
+"T2": []
+},
+"not_applicable_reason": null,
+"runner_step": "step_copying",
+"verdict": "holds",
+"world": "R2.w_tail_harm"
+},
+{
+"account": "R1.T4",
+"checks": 40,
+"claim_index": 0,
+"event": "ev_sha256:b69dd28957267b80b635ced7878bd29adebdded74d1804d0083869c2294866cd",
+"failures": 0,
+"kind": "predicts",
+"marks": {
+"T1": [
+"no_receipt",
+"transmitted_unit"
+],
+"T2": [
+"no_receipt",
+"transmitted_unit"
+]
+},
+"not_applicable_reason": null,
+"runner_step": "step_copying",
+"verdict": "holds",
+"world": "X.W0"
+},
+{
+"account": "R1.T4",
+"checks": 40,
+"claim_index": 0,
+"event": "ev_sha256:10fe69765fdfbb5ee01e30a9cec0ae07b5e919a9abd6fa731c44fa376761e590",
+"failures": 0,
+"kind": "predicts",
+"marks": {
+"T1": [
+"no_receipt",
+"transmitted_unit"
+],
+"T2": [
+"no_receipt",
+"transmitted_unit"
+]
+},
+"not_applicable_reason": null,
+"runner_step": "step_copying",
+"verdict": "holds",
+"world": "X.W1"
+},
+{
+"account": "R1.T4",
+"checks": 40,
+"claim_index": 0,
+"event": "ev_sha256:efa6f83412fc9d6ff9e8b3e89a9ab1e001c79eb963aa2b565559847f32678b30",
+"failures": 0,
+"kind": "predicts",
+"marks": {
+"T1": [
+"no_receipt",
+"transmitted_unit"
+],
+"T2": [
+"no_receipt",
+"transmitted_unit"
+]
+},
+"not_applicable_reason": null,
+"runner_step": "step_copying",
+"verdict": "holds",
+"world": "X.W2"
+},
+{
+"account": "R1.T4",
+"checks": 40,
+"claim_index": 0,
+"event": "ev_sha256:c4b1c85395fc38aa9cb34e6df7a3ca1952082667f1a8f8ac212084757a704cc4",
+"failures": 0,
+"kind": "predicts",
+"marks": {
+"T1": [
+"no_receipt",
+"transmitted_unit"
+],
+"T2": [
+"no_receipt",
+"transmitted_unit"
+]
+},
+"not_applicable_reason": null,
+"runner_step": "step_copying",
+"verdict": "holds",
+"world": "X.W3"
+},
+{
+"account": "R1.T4",
+"checks": 40,
+"claim_index": 0,
+"event": "ev_sha256:d68aceb2ff272fd67471c3722e4d09314f614542ffe258658b2bec71b853e125",
+"failures": 0,
+"kind": "predicts",
+"marks": {
+"T1": [
+"no_receipt",
+"transmitted_unit"
+],
+"T2": [
+"no_receipt",
+"transmitted_unit"
+]
+},
+"not_applicable_reason": null,
+"runner_step": "step_copying",
+"verdict": "holds",
+"world": "X.W4"
+},
+{
+"account": "R1.T4",
+"checks": 40,
+"claim_index": 0,
+"event": "ev_sha256:982ec7c05c89883dece0321b6f295202aaa4a90835b76972be588256ace4acc6",
+"failures": 0,
+"kind": "predicts",
+"marks": {
+"T1": [
+"no_receipt",
+"transmitted_unit"
+],
+"T2": [
+"no_receipt",
+"transmitted_unit"
+]
+},
+"not_applicable_reason": null,
+"runner_step": "step_copying",
+"verdict": "holds",
+"world": "X.W5"
+},
+{
+"account": "R1.T4",
+"checks": 40,
+"claim_index": 0,
+"event": "ev_sha256:61f2a520e70d0374df745907d9a1623d51c7dc05abee744cce16a4520d964b8a",
+"failures": 0,
+"kind": "predicts",
+"marks": {
+"T1": [
+"no_receipt",
+"transmitted_unit"
+],
+"T2": [
+"no_receipt",
+"transmitted_unit"
+]
+},
+"not_applicable_reason": null,
+"runner_step": "step_copying",
+"verdict": "holds",
+"world": "X.W6"
+},
+{
+"account": "R1.T4",
+"checks": null,
+"claim_index": 0,
+"event": "ev_sha256:fbce6230cf04ee0f07f19afeb99e40d5394218116c38dda8b7f1ee5a2029c17c",
+"failures": null,
+"kind": "predicts",
+"marks": {
+"T1": [],
+"T2": []
+},
+"not_applicable_reason": "blending: the runner does not run this world",
+"runner_step": "not run",
+"verdict": "not applicable",
+"world": "X.B1"
+},
+{
+"account": "R1.T4",
+"checks": 40,
+"claim_index": 0,
+"event": "ev_sha256:e02275458e15e93e70054018a47fbd7f7b2198e25155eccc1145d80c3cd5b2d2",
+"failures": 0,
+"kind": "predicts",
+"marks": {
+"T1": [
+"no_receipt",
+"transmitted_unit"
+],
+"T2": [
+"no_receipt",
+"transmitted_unit"
+]
+},
+"not_applicable_reason": null,
+"runner_step": "step_copying",
+"verdict": "holds",
+"world": "R1.W_drive"
+},
+{
+"account": "R1.T4",
+"checks": 40,
+"claim_index": 0,
+"event": "ev_sha256:1a4eef98d572c6a58a8e6c46bc9bc11be3fabde99eff61d36d56dbd80909b882",
+"failures": 0,
+"kind": "predicts",
+"marks": {
+"T1": [
+"no_receipt",
+"transmitted_unit"
+],
+"T2": [
+"no_receipt",
+"transmitted_unit"
+]
+},
+"not_applicable_reason": null,
+"runner_step": "step_copying",
+"verdict": "holds",
+"world": "R1.W_plain"
+},
+{
+"account": "R1.T4",
+"checks": 30,
+"claim_index": 0,
+"event": "ev_sha256:d70fa42e08d40308b790f4cc1b945d7c3b27dcc0b77227fa8cad949cb7a337b6",
+"failures": 0,
+"kind": "predicts",
+"marks": {
+"T1": [
+"no_receipt",
+"transmitted_unit"
+],
+"T2": [
+"no_receipt",
+"transmitted_unit"
+]
+},
+"not_applicable_reason": null,
+"runner_step": "step_copying",
+"verdict": "holds",
+"world": "R2.w_drive"
+},
+{
+"account": "R1.T4",
+"checks": 30,
+"claim_index": 0,
+"event": "ev_sha256:b61d73d5b6adc02c356a25af0efef69b51e45a06a63495635256465cdc3f81b8",
+"failures": 0,
+"kind": "predicts",
+"marks": {
+"T1": [
+"no_receipt",
+"transmitted_unit"
+],
+"T2": [
+"no_receipt",
+"transmitted_unit"
+]
+},
+"not_applicable_reason": null,
+"runner_step": "step_copying",
+"verdict": "holds",
+"world": "R2.w_hindered"
+},
+{
+"account": "R1.T4",
+"checks": 30,
+"claim_index": 0,
+"event": "ev_sha256:f1e5bb7088527f4c255361df827aacc70dc3f0d443ee202d8f410147e6c972ca",
+"failures": 0,
+"kind": "predicts",
+"marks": {
+"T1": [
+"no_receipt",
+"transmitted_unit"
+],
+"T2": [
+"no_receipt",
+"transmitted_unit"
+]
+},
+"not_applicable_reason": null,
+"runner_step": "step_copying",
+"verdict": "holds",
+"world": "R2.w_agree"
+},
+{
+"account": "R1.T4",
+"checks": 30,
+"claim_index": 0,
+"event": "ev_sha256:f8d7eb69c9ba6dbd8b266ed7cfd99edf24717cecd03fc1176d3fd46d339b15b8",
+"failures": 0,
+"kind": "predicts",
+"marks": {
+"T1": [
+"no_receipt",
+"transmitted_unit"
+],
+"T2": [
+"no_receipt",
+"transmitted_unit"
+]
+},
+"not_applicable_reason": null,
+"runner_step": "step_copying",
+"verdict": "holds",
+"world": "R2.w_nest"
+},
+{
+"account": "R1.T4",
+"checks": 30,
+"claim_index": 0,
+"event": "ev_sha256:631e04cb363c88199401ab6e150792d51e715790f5bc642c0feee057bcb3f476",
+"failures": 0,
+"kind": "predicts",
+"marks": {
+"T1": [
+"no_receipt",
+"transmitted_unit"
+],
+"T2": [
+"no_receipt",
+"transmitted_unit"
+]
+},
+"not_applicable_reason": null,
+"runner_step": "step_copying",
+"verdict": "holds",
+"world": "R2.w_tail"
+},
+{
+"account": "R1.T4",
+"checks": 30,
+"claim_index": 0,
+"event": "ev_sha256:0b1a72564dd642431af011b106944f8ae08403d38e3a23d77085421c945cf0b0",
+"failures": 0,
+"kind": "predicts",
+"marks": {
+"T1": [
+"no_receipt",
+"transmitted_unit"
+],
+"T2": [
+"no_receipt",
+"transmitted_unit"
+]
+},
+"not_applicable_reason": null,
+"runner_step": "step_copying",
+"verdict": "holds",
+"world": "R2.w_tail_harm"
+},
+{
+"account": "R1.T4",
+"checks": 40,
+"claim_index": 1,
+"event": "ev_sha256:a82c731b8eaf8b69b0d92cf34ce19a41486a3df560c4d258f22324f5620a689f",
+"failures": 0,
+"kind": "predicts",
+"marks": {
+"T1": [
+"no_receipt",
+"transmitted_unit"
+],
+"T2": [
+"no_receipt",
+"transmitted_unit"
+]
+},
+"not_applicable_reason": null,
+"runner_step": "step_copying",
+"verdict": "holds",
+"world": "X.W0"
+},
+{
+"account": "R1.T4",
+"checks": 40,
+"claim_index": 1,
+"event": "ev_sha256:f5d008a1f6841427d06e848c03486f4ef051dc820d1485a06ee5b377d85961ea",
+"failures": 0,
+"kind": "predicts",
+"marks": {
+"T1": [
+"no_receipt",
+"transmitted_unit"
+],
+"T2": [
+"no_receipt",
+"transmitted_unit"
+]
+},
+"not_applicable_reason": null,
+"runner_step": "step_copying",
+"verdict": "holds",
+"world": "X.W1"
+},
+{
+"account": "R1.T4",
+"checks": 40,
+"claim_index": 1,
+"event": "ev_sha256:0b4ffef2c47b583f69e04efa8d6ef414f8d45d98f37b6b6a17a62225c557388e",
+"failures": 0,
+"kind": "predicts",
+"marks": {
+"T1": [
+"no_receipt",
+"transmitted_unit"
+],
+"T2": [
+"no_receipt",
+"transmitted_unit"
+]
+},
+"not_applicable_reason": null,
+"runner_step": "step_copying",
+"verdict": "holds",
+"world": "X.W2"
+},
+{
+"account": "R1.T4",
+"checks": 40,
+"claim_index": 1,
+"event": "ev_sha256:96d98dcef8095da9ae6b06dfe1c75f28a08cc77f6a2fb41ff9afb51e63a46dd8",
+"failures": 0,
+"kind": "predicts",
+"marks": {
+"T1": [
+"no_receipt",
+"transmitted_unit"
+],
+"T2": [
+"no_receipt",
+"transmitted_unit"
+]
+},
+"not_applicable_reason": null,
+"runner_step": "step_copying",
+"verdict": "holds",
+"world": "X.W3"
+},
+{
+"account": "R1.T4",
+"checks": 40,
+"claim_index": 1,
+"event": "ev_sha256:0cae24b429be0ff05bb1ef2f72f4886827ce382bfa7181f9fdc69877963bfff9",
+"failures": 0,
+"kind": "predicts",
+"marks": {
+"T1": [
+"no_receipt",
+"transmitted_unit"
+],
+"T2": [
+"no_receipt",
+"transmitted_unit"
+]
+},
+"not_applicable_reason": null,
+"runner_step": "step_copying",
+"verdict": "holds",
+"world": "X.W4"
+},
+{
+"account": "R1.T4",
+"checks": 40,
+"claim_index": 1,
+"event": "ev_sha256:3cd96ce40838d0eab606b9625e913d276c531d090bdc6359afe55bfd1268f320",
+"failures": 0,
+"kind": "predicts",
+"marks": {
+"T1": [
+"no_receipt",
+"transmitted_unit"
+],
+"T2": [
+"no_receipt",
+"transmitted_unit"
+]
+},
+"not_applicable_reason": null,
+"runner_step": "step_copying",
+"verdict": "holds",
+"world": "X.W5"
+},
+{
+"account": "R1.T4",
+"checks": 40,
+"claim_index": 1,
+"event": "ev_sha256:5c2d9263aed5eb5a79501421c276448f2ccc1668c7ebf761352b1295a67bf225",
+"failures": 0,
+"kind": "predicts",
+"marks": {
+"T1": [
+"no_receipt",
+"transmitted_unit"
+],
+"T2": [
+"no_receipt",
+"transmitted_unit"
+]
+},
+"not_applicable_reason": null,
+"runner_step": "step_copying",
+"verdict": "holds",
+"world": "X.W6"
+},
+{
+"account": "R1.T4",
+"checks": null,
+"claim_index": 1,
+"event": "ev_sha256:0f263798d9ed17ae7f8602761ec92d524aec7ce89599ccc2d492109cbcc6e529",
+"failures": null,
+"kind": "predicts",
+"marks": {
+"T1": [],
+"T2": []
+},
+"not_applicable_reason": "blending: the runner does not run this world",
+"runner_step": "not run",
+"verdict": "not applicable",
+"world": "X.B1"
+},
+{
+"account": "R1.T4",
+"checks": 40,
+"claim_index": 1,
+"event": "ev_sha256:c9b0512cea580dd8d4f75a3b3c4a50f66e5194c9aa1725756098993887931561",
+"failures": 0,
+"kind": "predicts",
+"marks": {
+"T1": [
+"no_receipt",
+"transmitted_unit"
+],
+"T2": [
+"no_receipt",
+"transmitted_unit"
+]
+},
+"not_applicable_reason": null,
+"runner_step": "step_copying",
+"verdict": "holds",
+"world": "R1.W_drive"
+},
+{
+"account": "R1.T4",
+"checks": 40,
+"claim_index": 1,
+"event": "ev_sha256:0a349c1f0b480d120440759bbde39eb4f63febe9d766a341d45aa019916b98d5",
+"failures": 0,
+"kind": "predicts",
+"marks": {
+"T1": [
+"no_receipt",
+"transmitted_unit"
+],
+"T2": [
+"no_receipt",
+"transmitted_unit"
+]
+},
+"not_applicable_reason": null,
+"runner_step": "step_copying",
+"verdict": "holds",
+"world": "R1.W_plain"
+},
+{
+"account": "R1.T4",
+"checks": 30,
+"claim_index": 1,
+"event": "ev_sha256:0119488e8286d7b792b01b0192db3d0410719bced4355ff701e51b162bbbdec1",
+"failures": 0,
+"kind": "predicts",
+"marks": {
+"T1": [
+"no_receipt",
+"transmitted_unit"
+],
+"T2": [
+"no_receipt",
+"transmitted_unit"
+]
+},
+"not_applicable_reason": null,
+"runner_step": "step_copying",
+"verdict": "holds",
+"world": "R2.w_drive"
+},
+{
+"account": "R1.T4",
+"checks": 30,
+"claim_index": 1,
+"event": "ev_sha256:3d094c886a98103454b7d7f72e7061ca585c5d403cfaeea73e98f5c39f3fc8c0",
+"failures": 0,
+"kind": "predicts",
+"marks": {
+"T1": [
+"no_receipt",
+"transmitted_unit"
+],
+"T2": [
+"no_receipt",
+"transmitted_unit"
+]
+},
+"not_applicable_reason": null,
+"runner_step": "step_copying",
+"verdict": "holds",
+"world": "R2.w_hindered"
+},
+{
+"account": "R1.T4",
+"checks": 30,
+"claim_index": 1,
+"event": "ev_sha256:a2bbae1829cfc5e63615e871480abb3c31b5f81e315a85d16b3dda0c095b3a0d",
+"failures": 0,
+"kind": "predicts",
+"marks": {
+"T1": [
+"no_receipt",
+"transmitted_unit"
+],
+"T2": [
+"no_receipt",
+"transmitted_unit"
+]
+},
+"not_applicable_reason": null,
+"runner_step": "step_copying",
+"verdict": "holds",
+"world": "R2.w_agree"
+},
+{
+"account": "R1.T4",
+"checks": 30,
+"claim_index": 1,
+"event": "ev_sha256:04b9379ea4148aeee5e5458d412df487b216c689cd19c2b06717cfbddfa8d146",
+"failures": 0,
+"kind": "predicts",
+"marks": {
+"T1": [
+"no_receipt",
+"transmitted_unit"
+],
+"T2": [
+"no_receipt",
+"transmitted_unit"
+]
+},
+"not_applicable_reason": null,
+"runner_step": "step_copying",
+"verdict": "holds",
+"world": "R2.w_nest"
+},
+{
+"account": "R1.T4",
+"checks": 30,
+"claim_index": 1,
+"event": "ev_sha256:e1eb24c9226c9d14cc3ab210d3a86a16c3b399cb5f29b99d7403629b693b3f4e",
+"failures": 0,
+"kind": "predicts",
+"marks": {
+"T1": [
+"no_receipt",
+"transmitted_unit"
+],
+"T2": [
+"no_receipt",
+"transmitted_unit"
+]
+},
+"not_applicable_reason": null,
+"runner_step": "step_copying",
+"verdict": "holds",
+"world": "R2.w_tail"
+},
+{
+"account": "R1.T4",
+"checks": 30,
+"claim_index": 1,
+"event": "ev_sha256:d8ea871b667bf5cf99eba39835181433d58690e7c667370e4091bb7111946ab5",
+"failures": 0,
+"kind": "predicts",
+"marks": {
+"T1": [
+"no_receipt",
+"transmitted_unit"
+],
+"T2": [
+"no_receipt",
+"transmitted_unit"
+]
+},
+"not_applicable_reason": null,
+"runner_step": "step_copying",
+"verdict": "holds",
+"world": "R2.w_tail_harm"
+},
+{
+"account": "R2.G_change",
+"checks": 80,
+"claim_index": 0,
+"event": "ev_sha256:ceb269790aab822456afc2f8b948d9b36395f6ca2de3b261f8133e43ae00d32d",
+"failures": 0,
+"kind": "follows",
+"marks": {
+"T1": [
+"no_receipt"
+],
+"T2": [
+"no_receipt"
+]
+},
+"not_applicable_reason": null,
+"runner_step": "step_copying",
+"verdict": "holds",
+"world": "X.W0"
+},
+{
+"account": "R2.G_change",
+"checks": 80,
+"claim_index": 0,
+"event": "ev_sha256:46d1264e7ecf4bce55d914dc849c5000b942b6c58a93e11da00d2280f65c47d5",
+"failures": 0,
+"kind": "follows",
+"marks": {
+"T1": [
+"no_receipt"
+],
+"T2": [
+"no_receipt"
+]
+},
+"not_applicable_reason": null,
+"runner_step": "step_copying",
+"verdict": "holds",
+"world": "X.W1"
+},
+{
+"account": "R2.G_change",
+"checks": 67,
+"claim_index": 0,
+"event": "ev_sha256:7b73b53ed0679d4814441d7559a70dc9d0956cb481a32bbc0f2d0ebb21442615",
+"failures": 0,
+"kind": "follows",
+"marks": {
+"T1": [
+"no_receipt"
+],
+"T2": [
+"no_receipt"
+]
+},
+"not_applicable_reason": null,
+"runner_step": "step_copying",
+"verdict": "holds",
+"world": "X.W2"
+},
+{
+"account": "R2.G_change",
+"checks": 80,
+"claim_index": 0,
+"event": "ev_sha256:709865e6dab65330e58c85d8cb470f1b8bfe73285bd4af737b512eb8e4b464dc",
+"failures": 0,
+"kind": "follows",
+"marks": {
+"T1": [
+"no_receipt"
+],
+"T2": [
+"no_receipt"
+]
+},
+"not_applicable_reason": null,
+"runner_step": "step_copying",
+"verdict": "holds",
+"world": "X.W3"
+},
+{
+"account": "R2.G_change",
+"checks": 80,
+"claim_index": 0,
+"event": "ev_sha256:6ebc444c024102bbd1e19a877bfeb7cb5e026f4961a646e8a3f500c66aa20c40",
+"failures": 0,
+"kind": "follows",
+"marks": {
+"T1": [
+"no_receipt"
+],
+"T2": [
+"no_receipt"
+]
+},
+"not_applicable_reason": null,
+"runner_step": "step_copying",
+"verdict": "holds",
+"world": "X.W4"
+},
+{
+"account": "R2.G_change",
+"checks": 80,
+"claim_index": 0,
+"event": "ev_sha256:da63b57abc40816f34dd842eb1f20207ad928eefa8478f2d09a91e3b6a0767ba",
+"failures": 0,
+"kind": "follows",
+"marks": {
+"T1": [
+"no_receipt"
+],
+"T2": [
+"no_receipt"
+]
+},
+"not_applicable_reason": null,
+"runner_step": "step_copying",
+"verdict": "holds",
+"world": "X.W5"
+},
+{
+"account": "R2.G_change",
+"checks": 120,
+"claim_index": 0,
+"event": "ev_sha256:d3641cdbd5d7c5b43e7d0681a26bbdaabb6e55afe715d84ceb31fb0ab4889c6d",
+"failures": 0,
+"kind": "follows",
+"marks": {
+"T1": [
+"no_receipt"
+],
+"T2": [
+"no_receipt"
+]
+},
+"not_applicable_reason": null,
+"runner_step": "step_copying",
+"verdict": "holds",
+"world": "X.W6"
+},
+{
+"account": "R2.G_change",
+"checks": null,
+"claim_index": 0,
+"event": "ev_sha256:ae3116202c2b42538e3f5be5bf193864411f9f4f2ff1fb252c3dafbede8817b3",
+"failures": null,
+"kind": "follows",
+"marks": {
+"T1": [],
+"T2": []
+},
+"not_applicable_reason": "the primitives are defined for copying worlds only",
+"runner_step": "not run",
+"verdict": "not applicable",
+"world": "X.B1"
+},
+{
+"account": "R2.G_change",
+"checks": 78,
+"claim_index": 0,
+"event": "ev_sha256:41e2d1c7ff0b093a6e3189606eae93d9f77c8482f1b0dcfdf0c5f0d30ce51c71",
+"failures": 0,
+"kind": "follows",
+"marks": {
+"T1": [
+"no_receipt"
+],
+"T2": [
+"no_receipt"
+]
+},
+"not_applicable_reason": null,
+"runner_step": "step_copying",
+"verdict": "holds",
+"world": "R1.W_drive"
+},
+{
+"account": "R2.G_change",
+"checks": 80,
+"claim_index": 0,
+"event": "ev_sha256:dd044e63a1085b78ea737fd00d4b78e6f976d8541b5d6961dc0f5cdda44fd6e4",
+"failures": 0,
+"kind": "follows",
+"marks": {
+"T1": [
+"no_receipt"
+],
+"T2": [
+"no_receipt"
+]
+},
+"not_applicable_reason": null,
+"runner_step": "step_copying",
+"verdict": "holds",
+"world": "R1.W_plain"
+},
+{
+"account": "R2.G_change",
+"checks": 58,
+"claim_index": 0,
+"event": "ev_sha256:3e30b5ab7a3db5d9f7fc45b5bfa9fb6ec8585614944d7ab1ef16765e14125d5b",
+"failures": 0,
+"kind": "follows",
+"marks": {
+"T1": [
+"no_receipt"
+],
+"T2": [
+"no_receipt"
+]
+},
+"not_applicable_reason": null,
+"runner_step": "step_copying",
+"verdict": "holds",
+"world": "R2.w_drive"
+},
+{
+"account": "R2.G_change",
+"checks": 60,
+"claim_index": 0,
+"event": "ev_sha256:7d47dff213679a375985dfe17671b8d4f40c48ed01bd9f0ca23fad4a26d14ab9",
+"failures": 0,
+"kind": "follows",
+"marks": {
+"T1": [
+"no_receipt"
+],
+"T2": [
+"no_receipt"
+]
+},
+"not_applicable_reason": null,
+"runner_step": "step_copying",
+"verdict": "holds",
+"world": "R2.w_hindered"
+},
+{
+"account": "R2.G_change",
+"checks": 60,
+"claim_index": 0,
+"event": "ev_sha256:27c5f30e246f8b03d3801ada7361dec1750bfbdb2300c93c28e62a14ec0ba429",
+"failures": 0,
+"kind": "follows",
+"marks": {
+"T1": [
+"no_receipt"
+],
+"T2": [
+"no_receipt"
+]
+},
+"not_applicable_reason": null,
+"runner_step": "step_copying",
+"verdict": "holds",
+"world": "R2.w_agree"
+},
+{
+"account": "R2.G_change",
+"checks": 60,
+"claim_index": 0,
+"event": "ev_sha256:9941d85aeabd67a43cdaad294f404654d018ba957dfb85ef499ff4e13cd5904c",
+"failures": 0,
+"kind": "follows",
+"marks": {
+"T1": [
+"no_receipt"
+],
+"T2": [
+"no_receipt"
+]
+},
+"not_applicable_reason": null,
+"runner_step": "step_copying",
+"verdict": "holds",
+"world": "R2.w_nest"
+},
+{
+"account": "R2.G_change",
+"checks": 59,
+"claim_index": 0,
+"event": "ev_sha256:779c8411421a77c934d97347dea95e7de7f7ec66cc6bae76d6d305be21b0a000",
+"failures": 0,
+"kind": "follows",
+"marks": {
+"T1": [
+"no_receipt"
+],
+"T2": [
+"no_receipt"
+]
+},
+"not_applicable_reason": null,
+"runner_step": "step_copying",
+"verdict": "holds",
+"world": "R2.w_tail"
+},
+{
+"account": "R2.G_change",
+"checks": 60,
+"claim_index": 0,
+"event": "ev_sha256:64a834a215c7ae952d4fd2e38632063dd48bada81a0e64798cb735da42b26613",
+"failures": 0,
+"kind": "follows",
+"marks": {
+"T1": [
+"no_receipt"
+],
+"T2": [
+"no_receipt"
+]
+},
+"not_applicable_reason": null,
+"runner_step": "step_copying",
+"verdict": "holds",
+"world": "R2.w_tail_harm"
+},
+{
+"account": "R2.G_change",
+"checks": 80,
+"claim_index": 1,
+"event": "ev_sha256:c183f11781e011990fccd5f493b07ff2621f14f4d3c3f10f975a35393927b24a",
+"failures": 0,
+"kind": "follows",
+"marks": {
+"T1": [
+"no_receipt"
+],
+"T2": [
+"no_receipt"
+]
+},
+"not_applicable_reason": null,
+"runner_step": "step_copying",
+"verdict": "holds",
+"world": "X.W0"
+},
+{
+"account": "R2.G_change",
+"checks": 80,
+"claim_index": 1,
+"event": "ev_sha256:591dac3daa85db77f0a8d8e24c00950a0d612d0d5f1f63beeed66853cc195d95",
+"failures": 0,
+"kind": "follows",
+"marks": {
+"T1": [
+"no_receipt"
+],
+"T2": [
+"no_receipt"
+]
+},
+"not_applicable_reason": null,
+"runner_step": "step_copying",
+"verdict": "holds",
+"world": "X.W1"
+},
+{
+"account": "R2.G_change",
+"checks": 67,
+"claim_index": 1,
+"event": "ev_sha256:1edb87caa7643c35ac5ebc1ad909016a7baa3828baa2083411c8ced74e8a42e9",
+"failures": 0,
+"kind": "follows",
+"marks": {
+"T1": [
+"no_receipt"
+],
+"T2": [
+"no_receipt"
+]
+},
+"not_applicable_reason": null,
+"runner_step": "step_copying",
+"verdict": "holds",
+"world": "X.W2"
+},
+{
+"account": "R2.G_change",
+"checks": 80,
+"claim_index": 1,
+"event": "ev_sha256:9757e68959032ee84935d84fdd051255a44be951e8bb03820cf30a71c064e45d",
+"failures": 0,
+"kind": "follows",
+"marks": {
+"T1": [
+"no_receipt"
+],
+"T2": [
+"no_receipt"
+]
+},
+"not_applicable_reason": null,
+"runner_step": "step_copying",
+"verdict": "holds",
+"world": "X.W3"
+},
+{
+"account": "R2.G_change",
+"checks": 80,
+"claim_index": 1,
+"event": "ev_sha256:29984c2bdae46e939f079e09e76ebf4b947b35180ae989e7b1e18ac398262b83",
+"failures": 0,
+"kind": "follows",
+"marks": {
+"T1": [
+"no_receipt"
+],
+"T2": [
+"no_receipt"
+]
+},
+"not_applicable_reason": null,
+"runner_step": "step_copying",
+"verdict": "holds",
+"world": "X.W4"
+},
+{
+"account": "R2.G_change",
+"checks": 80,
+"claim_index": 1,
+"event": "ev_sha256:d1f29aba4b846aab6f2bf2e4e76750a2ef28d5720c3e7c43dbb07e4499244733",
+"failures": 0,
+"kind": "follows",
+"marks": {
+"T1": [
+"no_receipt"
+],
+"T2": [
+"no_receipt"
+]
+},
+"not_applicable_reason": null,
+"runner_step": "step_copying",
+"verdict": "holds",
+"world": "X.W5"
+},
+{
+"account": "R2.G_change",
+"checks": 120,
+"claim_index": 1,
+"event": "ev_sha256:09349124a74ede0e6be549c2e788f7d687bbece147f09539e184ffab0d73c539",
+"failures": 0,
+"kind": "follows",
+"marks": {
+"T1": [
+"no_receipt"
+],
+"T2": [
+"no_receipt"
+]
+},
+"not_applicable_reason": null,
+"runner_step": "step_copying",
+"verdict": "holds",
+"world": "X.W6"
+},
+{
+"account": "R2.G_change",
+"checks": null,
+"claim_index": 1,
+"event": "ev_sha256:698f4a47499d3599b072a0f649f56557a1f927c0f817daf3603eaf24f60de1c1",
+"failures": null,
+"kind": "follows",
+"marks": {
+"T1": [],
+"T2": []
+},
+"not_applicable_reason": "the primitives are defined for copying worlds only",
+"runner_step": "not run",
+"verdict": "not applicable",
+"world": "X.B1"
+},
+{
+"account": "R2.G_change",
+"checks": 78,
+"claim_index": 1,
+"event": "ev_sha256:91d8a8d4b8bce28077b55498222b8872091c1f01d87f035ad031f883305c7bff",
+"failures": 0,
+"kind": "follows",
+"marks": {
+"T1": [
+"no_receipt"
+],
+"T2": [
+"no_receipt"
+]
+},
+"not_applicable_reason": null,
+"runner_step": "step_copying",
+"verdict": "holds",
+"world": "R1.W_drive"
+},
+{
+"account": "R2.G_change",
+"checks": 80,
+"claim_index": 1,
+"event": "ev_sha256:a9f7e9ed2087b8d6508061acc8dc3abe51e1e21c515099628934771f29b8157c",
+"failures": 0,
+"kind": "follows",
+"marks": {
+"T1": [
+"no_receipt"
+],
+"T2": [
+"no_receipt"
+]
+},
+"not_applicable_reason": null,
+"runner_step": "step_copying",
+"verdict": "holds",
+"world": "R1.W_plain"
+},
+{
+"account": "R2.G_change",
+"checks": 58,
+"claim_index": 1,
+"event": "ev_sha256:146da5a53029caa16e3bf4ca7464211415f5ffa69d4f2881a546fc9429f158b1",
+"failures": 0,
+"kind": "follows",
+"marks": {
+"T1": [
+"no_receipt"
+],
+"T2": [
+"no_receipt"
+]
+},
+"not_applicable_reason": null,
+"runner_step": "step_copying",
+"verdict": "holds",
+"world": "R2.w_drive"
+},
+{
+"account": "R2.G_change",
+"checks": 60,
+"claim_index": 1,
+"event": "ev_sha256:75073cb5c79c0dd912763312566ac1b16e9e37f2de0e639012f49205eb4133bf",
+"failures": 0,
+"kind": "follows",
+"marks": {
+"T1": [
+"no_receipt"
+],
+"T2": [
+"no_receipt"
+]
+},
+"not_applicable_reason": null,
+"runner_step": "step_copying",
+"verdict": "holds",
+"world": "R2.w_hindered"
+},
+{
+"account": "R2.G_change",
+"checks": 60,
+"claim_index": 1,
+"event": "ev_sha256:8ac1ba4ee2440a2725dff8a44757065ce9b2d78ea060f6279a90e4b715ecfc7d",
+"failures": 0,
+"kind": "follows",
+"marks": {
+"T1": [
+"no_receipt"
+],
+"T2": [
+"no_receipt"
+]
+},
+"not_applicable_reason": null,
+"runner_step": "step_copying",
+"verdict": "holds",
+"world": "R2.w_agree"
+},
+{
+"account": "R2.G_change",
+"checks": 60,
+"claim_index": 1,
+"event": "ev_sha256:de6da41d3be7dafd0e554e2a001e579b4eb3232ea5cda066f630b667969c56da",
+"failures": 0,
+"kind": "follows",
+"marks": {
+"T1": [
+"no_receipt"
+],
+"T2": [
+"no_receipt"
+]
+},
+"not_applicable_reason": null,
+"runner_step": "step_copying",
+"verdict": "holds",
+"world": "R2.w_nest"
+},
+{
+"account": "R2.G_change",
+"checks": 59,
+"claim_index": 1,
+"event": "ev_sha256:cb5a74056d2d4a3e0dc0c812c585be308ad020041394eeb4d7b21cc2c1a55efc",
+"failures": 0,
+"kind": "follows",
+"marks": {
+"T1": [
+"no_receipt"
+],
+"T2": [
+"no_receipt"
+]
+},
+"not_applicable_reason": null,
+"runner_step": "step_copying",
+"verdict": "holds",
+"world": "R2.w_tail"
+},
+{
+"account": "R2.G_change",
+"checks": 60,
+"claim_index": 1,
+"event": "ev_sha256:637f71d160d248e67f4c6fa4336bd4b170de722ce06fd36c194a8a29d65f3be8",
+"failures": 0,
+"kind": "follows",
+"marks": {
+"T1": [
+"no_receipt"
+],
+"T2": [
+"no_receipt"
+]
+},
+"not_applicable_reason": null,
+"runner_step": "step_copying",
+"verdict": "holds",
+"world": "R2.w_tail_harm"
+},
+{
+"account": "R2.G_change",
+"checks": 80,
+"claim_index": 2,
+"event": "ev_sha256:c12522b5e539e982fccb5819ab5ffa45bb36f8847dbda3a3cc33c465692f07e8",
+"failures": 0,
+"kind": "follows",
+"marks": {
+"T1": [
+"no_receipt"
+],
+"T2": [
+"no_receipt"
+]
+},
+"not_applicable_reason": null,
+"runner_step": "step_copying",
+"verdict": "holds",
+"world": "X.W0"
+},
+{
+"account": "R2.G_change",
+"checks": 80,
+"claim_index": 2,
+"event": "ev_sha256:609c6886336ab49f97c99dbb162b2d71b11c13d6d3b3d24502edc35bf1e94c5a",
+"failures": 0,
+"kind": "follows",
+"marks": {
+"T1": [
+"no_receipt"
+],
+"T2": [
+"no_receipt"
+]
+},
+"not_applicable_reason": null,
+"runner_step": "step_copying",
+"verdict": "holds",
+"world": "X.W1"
+},
+{
+"account": "R2.G_change",
+"checks": 67,
+"claim_index": 2,
+"event": "ev_sha256:b628dd11f6297afaab45b326e24c969b9d3fa6f79b85163703c916c6a39515d4",
+"failures": 0,
+"kind": "follows",
+"marks": {
+"T1": [
+"no_receipt"
+],
+"T2": [
+"no_receipt"
+]
+},
+"not_applicable_reason": null,
+"runner_step": "step_copying",
+"verdict": "holds",
+"world": "X.W2"
+},
+{
+"account": "R2.G_change",
+"checks": 80,
+"claim_index": 2,
+"event": "ev_sha256:553d39f251e9c3a55aec1b4e02a043a21e3d015aaab1822575c501f64e312149",
+"failures": 0,
+"kind": "follows",
+"marks": {
+"T1": [
+"no_receipt"
+],
+"T2": [
+"no_receipt"
+]
+},
+"not_applicable_reason": null,
+"runner_step": "step_copying",
+"verdict": "holds",
+"world": "X.W3"
+},
+{
+"account": "R2.G_change",
+"checks": 80,
+"claim_index": 2,
+"event": "ev_sha256:463e45738f4c4655db1548ba8e9b6f6aae6ea9e0352afb5ebbaadf2c180b2f24",
+"failures": 0,
+"kind": "follows",
+"marks": {
+"T1": [
+"no_receipt"
+],
+"T2": [
+"no_receipt"
+]
+},
+"not_applicable_reason": null,
+"runner_step": "step_copying",
+"verdict": "holds",
+"world": "X.W4"
+},
+{
+"account": "R2.G_change",
+"checks": 80,
+"claim_index": 2,
+"event": "ev_sha256:9d628dee4ad07bfe6d1eaeabedcbd985c2d15621aeb9e6cc9aeb714a05c05cc3",
+"failures": 0,
+"kind": "follows",
+"marks": {
+"T1": [
+"no_receipt"
+],
+"T2": [
+"no_receipt"
+]
+},
+"not_applicable_reason": null,
+"runner_step": "step_copying",
+"verdict": "holds",
+"world": "X.W5"
+},
+{
+"account": "R2.G_change",
+"checks": 120,
+"claim_index": 2,
+"event": "ev_sha256:961e7292a44536f84d733c35efeb00e4d7e3e7ec4b7368b06c4551684d5b2359",
+"failures": 0,
+"kind": "follows",
+"marks": {
+"T1": [
+"no_receipt"
+],
+"T2": [
+"no_receipt"
+]
+},
+"not_applicable_reason": null,
+"runner_step": "step_copying",
+"verdict": "holds",
+"world": "X.W6"
+},
+{
+"account": "R2.G_change",
+"checks": null,
+"claim_index": 2,
+"event": "ev_sha256:260547962848702546fbc62fe27537fcfc17544c39cc2241165058c64b20f063",
+"failures": null,
+"kind": "follows",
+"marks": {
+"T1": [],
+"T2": []
+},
+"not_applicable_reason": "the primitives are defined for copying worlds only",
+"runner_step": "not run",
+"verdict": "not applicable",
+"world": "X.B1"
+},
+{
+"account": "R2.G_change",
+"checks": 78,
+"claim_index": 2,
+"event": "ev_sha256:05c165ee9f3cd1d0a2b0d8274588935ee603697d0e9ae6477eab24b1332420a2",
+"failures": 0,
+"kind": "follows",
+"marks": {
+"T1": [
+"no_receipt"
+],
+"T2": [
+"no_receipt"
+]
+},
+"not_applicable_reason": null,
+"runner_step": "step_copying",
+"verdict": "holds",
+"world": "R1.W_drive"
+},
+{
+"account": "R2.G_change",
+"checks": 80,
+"claim_index": 2,
+"event": "ev_sha256:f1d92c1a1ee8dd2734fd03eefd1c3e1f39c2c8c08f4895e8ce7ff7776e9af80b",
+"failures": 0,
+"kind": "follows",
+"marks": {
+"T1": [
+"no_receipt"
+],
+"T2": [
+"no_receipt"
+]
+},
+"not_applicable_reason": null,
+"runner_step": "step_copying",
+"verdict": "holds",
+"world": "R1.W_plain"
+},
+{
+"account": "R2.G_change",
+"checks": 58,
+"claim_index": 2,
+"event": "ev_sha256:6a7423651c8ef5ec3aa46afee233174ad54e6f9009a7c8c10aae3fe0cda54cd1",
+"failures": 0,
+"kind": "follows",
+"marks": {
+"T1": [
+"no_receipt"
+],
+"T2": [
+"no_receipt"
+]
+},
+"not_applicable_reason": null,
+"runner_step": "step_copying",
+"verdict": "holds",
+"world": "R2.w_drive"
+},
+{
+"account": "R2.G_change",
+"checks": 60,
+"claim_index": 2,
+"event": "ev_sha256:bd7976b771df9d3450f1cf15dcd6d47a9b6d2614cc2c33d06178ea39c55f82a6",
+"failures": 0,
+"kind": "follows",
+"marks": {
+"T1": [
+"no_receipt"
+],
+"T2": [
+"no_receipt"
+]
+},
+"not_applicable_reason": null,
+"runner_step": "step_copying",
+"verdict": "holds",
+"world": "R2.w_hindered"
+},
+{
+"account": "R2.G_change",
+"checks": 60,
+"claim_index": 2,
+"event": "ev_sha256:911a65983ed91b8f60e36085ec2fdd11d361fb3046aed4f2cf99a847c87c2aa1",
+"failures": 0,
+"kind": "follows",
+"marks": {
+"T1": [
+"no_receipt"
+],
+"T2": [
+"no_receipt"
+]
+},
+"not_applicable_reason": null,
+"runner_step": "step_copying",
+"verdict": "holds",
+"world": "R2.w_agree"
+},
+{
+"account": "R2.G_change",
+"checks": 60,
+"claim_index": 2,
+"event": "ev_sha256:914c2b8ef2a942f4bfe4fcdfed8dc74cac1e5d4408063d17bdeed03c804ff4cc",
+"failures": 0,
+"kind": "follows",
+"marks": {
+"T1": [
+"no_receipt"
+],
+"T2": [
+"no_receipt"
+]
+},
+"not_applicable_reason": null,
+"runner_step": "step_copying",
+"verdict": "holds",
+"world": "R2.w_nest"
+},
+{
+"account": "R2.G_change",
+"checks": 59,
+"claim_index": 2,
+"event": "ev_sha256:3405414a6386d123b6824de98c04ad5bde974600accd1c8915705835989169dd",
+"failures": 0,
+"kind": "follows",
+"marks": {
+"T1": [
+"no_receipt"
+],
+"T2": [
+"no_receipt"
+]
+},
+"not_applicable_reason": null,
+"runner_step": "step_copying",
+"verdict": "holds",
+"world": "R2.w_tail"
+},
+{
+"account": "R2.G_change",
+"checks": 60,
+"claim_index": 2,
+"event": "ev_sha256:47c4f91ca5ed7091068d7bdb536ff75bf2972fbba3e1cd7b630838ae1520be2e",
+"failures": 0,
+"kind": "follows",
+"marks": {
+"T1": [
+"no_receipt"
+],
+"T2": [
+"no_receipt"
+]
+},
+"not_applicable_reason": null,
+"runner_step": "step_copying",
+"verdict": "holds",
+"world": "R2.w_tail_harm"
+},
+{
+"account": "R2.G_change",
+"checks": 80,
+"claim_index": 3,
+"event": "ev_sha256:218b9c69f0973b547c6aee7b87c4e632ca048f5b012f5e609408aa92e7ba3ded",
+"failures": 0,
+"kind": "follows",
+"marks": {
+"T1": [
+"no_receipt"
+],
+"T2": [
+"no_receipt"
+]
+},
+"not_applicable_reason": null,
+"runner_step": "step_copying",
+"verdict": "holds",
+"world": "X.W0"
+},
+{
+"account": "R2.G_change",
+"checks": 80,
+"claim_index": 3,
+"event": "ev_sha256:4bbad75eb76cd9033b3070355c74c8b8bb0476d31c0bfb60c653b9a76aef9391",
+"failures": 0,
+"kind": "follows",
+"marks": {
+"T1": [
+"no_receipt"
+],
+"T2": [
+"no_receipt"
+]
+},
+"not_applicable_reason": null,
+"runner_step": "step_copying",
+"verdict": "holds",
+"world": "X.W1"
+},
+{
+"account": "R2.G_change",
+"checks": 67,
+"claim_index": 3,
+"event": "ev_sha256:bff7478dd33f62b8317a51adfc6ea0f3849e200bbd39c5b1d3e2bc408d15c9e3",
+"failures": 0,
+"kind": "follows",
+"marks": {
+"T1": [
+"no_receipt"
+],
+"T2": [
+"no_receipt"
+]
+},
+"not_applicable_reason": null,
+"runner_step": "step_copying",
+"verdict": "holds",
+"world": "X.W2"
+},
+{
+"account": "R2.G_change",
+"checks": 80,
+"claim_index": 3,
+"event": "ev_sha256:5e7c9562f4f13d897fc4f70c2f2212dab71a5d2710736297cc2136b098468d69",
+"failures": 0,
+"kind": "follows",
+"marks": {
+"T1": [
+"no_receipt"
+],
+"T2": [
+"no_receipt"
+]
+},
+"not_applicable_reason": null,
+"runner_step": "step_copying",
+"verdict": "holds",
+"world": "X.W3"
+},
+{
+"account": "R2.G_change",
+"checks": 80,
+"claim_index": 3,
+"event": "ev_sha256:34dbc05001820256d2c4bfa7d768cdf194f992855c22dedea3b1b00297afd8bc",
+"failures": 0,
+"kind": "follows",
+"marks": {
+"T1": [
+"no_receipt"
+],
+"T2": [
+"no_receipt"
+]
+},
+"not_applicable_reason": null,
+"runner_step": "step_copying",
+"verdict": "holds",
+"world": "X.W4"
+},
+{
+"account": "R2.G_change",
+"checks": 80,
+"claim_index": 3,
+"event": "ev_sha256:c8a70f87f412d88c3101e18bed244bac0a1b524ba8b2711f6d0574f5a65be4d7",
+"failures": 0,
+"kind": "follows",
+"marks": {
+"T1": [
+"no_receipt"
+],
+"T2": [
+"no_receipt"
+]
+},
+"not_applicable_reason": null,
+"runner_step": "step_copying",
+"verdict": "holds",
+"world": "X.W5"
+},
+{
+"account": "R2.G_change",
+"checks": 120,
+"claim_index": 3,
+"event": "ev_sha256:4fb3a8dfd2de333c78d00024ce0a8374d7dec1a8da6d844d2ca9c400e204b118",
+"failures": 0,
+"kind": "follows",
+"marks": {
+"T1": [
+"no_receipt"
+],
+"T2": [
+"no_receipt"
+]
+},
+"not_applicable_reason": null,
+"runner_step": "step_copying",
+"verdict": "holds",
+"world": "X.W6"
+},
+{
+"account": "R2.G_change",
+"checks": null,
+"claim_index": 3,
+"event": "ev_sha256:44cc7d91456252f30dfd3046a8db0b2478f669d79e03f6bbafcac0d1b96fa239",
+"failures": null,
+"kind": "follows",
+"marks": {
+"T1": [],
+"T2": []
+},
+"not_applicable_reason": "the primitives are defined for copying worlds only",
+"runner_step": "not run",
+"verdict": "not applicable",
+"world": "X.B1"
+},
+{
+"account": "R2.G_change",
+"checks": 78,
+"claim_index": 3,
+"event": "ev_sha256:386dc6f10c8f588138f9139b87caede225ed1b59c420caa2c17f5db1667359c6",
+"failures": 0,
+"kind": "follows",
+"marks": {
+"T1": [
+"no_receipt"
+],
+"T2": [
+"no_receipt"
+]
+},
+"not_applicable_reason": null,
+"runner_step": "step_copying",
+"verdict": "holds",
+"world": "R1.W_drive"
+},
+{
+"account": "R2.G_change",
+"checks": 80,
+"claim_index": 3,
+"event": "ev_sha256:39a91dc9db616a557bae529edc63ca5ef1cb840a45bc68313f0765e5e9e6b563",
+"failures": 0,
+"kind": "follows",
+"marks": {
+"T1": [
+"no_receipt"
+],
+"T2": [
+"no_receipt"
+]
+},
+"not_applicable_reason": null,
+"runner_step": "step_copying",
+"verdict": "holds",
+"world": "R1.W_plain"
+},
+{
+"account": "R2.G_change",
+"checks": 58,
+"claim_index": 3,
+"event": "ev_sha256:7bc7e5df36eea211dfa641f9de36eeb8a045055db55a60d9c2efa52ccd43d6b0",
+"failures": 0,
+"kind": "follows",
+"marks": {
+"T1": [
+"no_receipt"
+],
+"T2": [
+"no_receipt"
+]
+},
+"not_applicable_reason": null,
+"runner_step": "step_copying",
+"verdict": "holds",
+"world": "R2.w_drive"
+},
+{
+"account": "R2.G_change",
+"checks": 60,
+"claim_index": 3,
+"event": "ev_sha256:b127b657d4e6237d7ca285c218b593b5ba025d78b92f1fd609e1c974e665c1aa",
+"failures": 0,
+"kind": "follows",
+"marks": {
+"T1": [
+"no_receipt"
+],
+"T2": [
+"no_receipt"
+]
+},
+"not_applicable_reason": null,
+"runner_step": "step_copying",
+"verdict": "holds",
+"world": "R2.w_hindered"
+},
+{
+"account": "R2.G_change",
+"checks": 60,
+"claim_index": 3,
+"event": "ev_sha256:bafefc7f23836e4eb4a7b82e7d42eaecb86194ac91a2b0430ee3480fe0a6c3ed",
+"failures": 0,
+"kind": "follows",
+"marks": {
+"T1": [
+"no_receipt"
+],
+"T2": [
+"no_receipt"
+]
+},
+"not_applicable_reason": null,
+"runner_step": "step_copying",
+"verdict": "holds",
+"world": "R2.w_agree"
+},
+{
+"account": "R2.G_change",
+"checks": 60,
+"claim_index": 3,
+"event": "ev_sha256:fc5e46ef4a03fe46795d7051e8aecd998727322cc6dee268f8e233255a341dbe",
+"failures": 0,
+"kind": "follows",
+"marks": {
+"T1": [
+"no_receipt"
+],
+"T2": [
+"no_receipt"
+]
+},
+"not_applicable_reason": null,
+"runner_step": "step_copying",
+"verdict": "holds",
+"world": "R2.w_nest"
+},
+{
+"account": "R2.G_change",
+"checks": 59,
+"claim_index": 3,
+"event": "ev_sha256:008b1d0eb338969fcef551556c9f61ee564cd0508ef821211918736d4f2a7b11",
+"failures": 0,
+"kind": "follows",
+"marks": {
+"T1": [
+"no_receipt"
+],
+"T2": [
+"no_receipt"
+]
+},
+"not_applicable_reason": null,
+"runner_step": "step_copying",
+"verdict": "holds",
+"world": "R2.w_tail"
+},
+{
+"account": "R2.G_change",
+"checks": 60,
+"claim_index": 3,
+"event": "ev_sha256:7b1cdf28a3899164a4106eba0f3066c1f30e44137f0e432e83eca7ee4d3709a9",
+"failures": 0,
+"kind": "follows",
+"marks": {
+"T1": [
+"no_receipt"
+],
+"T2": [
+"no_receipt"
+]
+},
+"not_applicable_reason": null,
+"runner_step": "step_copying",
+"verdict": "holds",
+"world": "R2.w_tail_harm"
+},
+{
+"account": "R2.G_change",
+"checks": 80,
+"claim_index": 4,
+"event": "ev_sha256:dd5a6e844de0551aabedd683b50a7a568306fa506e9097b179be05c1489e30e2",
+"failures": 0,
+"kind": "follows",
+"marks": {
+"T1": [
+"no_receipt"
+],
+"T2": [
+"no_receipt"
+]
+},
+"not_applicable_reason": null,
+"runner_step": "step_copying",
+"verdict": "holds",
+"world": "X.W0"
+},
+{
+"account": "R2.G_change",
+"checks": 80,
+"claim_index": 4,
+"event": "ev_sha256:2295f4c11bd4f0dbd3b76466a0d3975314dd2cef7f45e08c7a4a6751c251a663",
+"failures": 0,
+"kind": "follows",
+"marks": {
+"T1": [
+"no_receipt"
+],
+"T2": [
+"no_receipt"
+]
+},
+"not_applicable_reason": null,
+"runner_step": "step_copying",
+"verdict": "holds",
+"world": "X.W1"
+},
+{
+"account": "R2.G_change",
+"checks": 67,
+"claim_index": 4,
+"event": "ev_sha256:b8860d36e195b4b45e514d639e46abc15371818e558495142065ae73d574a408",
+"failures": 0,
+"kind": "follows",
+"marks": {
+"T1": [
+"no_receipt"
+],
+"T2": [
+"no_receipt"
+]
+},
+"not_applicable_reason": null,
+"runner_step": "step_copying",
+"verdict": "holds",
+"world": "X.W2"
+},
+{
+"account": "R2.G_change",
+"checks": 80,
+"claim_index": 4,
+"event": "ev_sha256:f6f15c5531329980db1d187b59d346a481b6c188fc6f57fa3a4b00a7f51ccc86",
+"failures": 0,
+"kind": "follows",
+"marks": {
+"T1": [
+"no_receipt"
+],
+"T2": [
+"no_receipt"
+]
+},
+"not_applicable_reason": null,
+"runner_step": "step_copying",
+"verdict": "holds",
+"world": "X.W3"
+},
+{
+"account": "R2.G_change",
+"checks": 80,
+"claim_index": 4,
+"event": "ev_sha256:38914b34d68e2140f41de83701139c5c74112b0f5a6467a0042f4b5e4f8aaacf",
+"failures": 0,
+"kind": "follows",
+"marks": {
+"T1": [
+"no_receipt"
+],
+"T2": [
+"no_receipt"
+]
+},
+"not_applicable_reason": null,
+"runner_step": "step_copying",
+"verdict": "holds",
+"world": "X.W4"
+},
+{
+"account": "R2.G_change",
+"checks": 80,
+"claim_index": 4,
+"event": "ev_sha256:8c842cfdb16810bf8b3fe6b47c547ec8249034bb8682e6d9c29dd1509e2895df",
+"failures": 0,
+"kind": "follows",
+"marks": {
+"T1": [
+"no_receipt"
+],
+"T2": [
+"no_receipt"
+]
+},
+"not_applicable_reason": null,
+"runner_step": "step_copying",
+"verdict": "holds",
+"world": "X.W5"
+},
+{
+"account": "R2.G_change",
+"checks": 120,
+"claim_index": 4,
+"event": "ev_sha256:5be5d7cd37143d8cfb74985f436a484ec4c241027f731e4e0141bea424860c55",
+"failures": 0,
+"kind": "follows",
+"marks": {
+"T1": [
+"no_receipt"
+],
+"T2": [
+"no_receipt"
+]
+},
+"not_applicable_reason": null,
+"runner_step": "step_copying",
+"verdict": "holds",
+"world": "X.W6"
+},
+{
+"account": "R2.G_change",
+"checks": null,
+"claim_index": 4,
+"event": "ev_sha256:56a5a7775b9ccc8df25644a6d72656491b7f35230383b794dec76ac8b4810cc7",
+"failures": null,
+"kind": "follows",
+"marks": {
+"T1": [],
+"T2": []
+},
+"not_applicable_reason": "the primitives are defined for copying worlds only",
+"runner_step": "not run",
+"verdict": "not applicable",
+"world": "X.B1"
+},
+{
+"account": "R2.G_change",
+"checks": 78,
+"claim_index": 4,
+"event": "ev_sha256:ac7df0e96dc8ebc99fa0ec43b6590444d3028377340f0538e742214fcff07e93",
+"failures": 0,
+"kind": "follows",
+"marks": {
+"T1": [
+"no_receipt"
+],
+"T2": [
+"no_receipt"
+]
+},
+"not_applicable_reason": null,
+"runner_step": "step_copying",
+"verdict": "holds",
+"world": "R1.W_drive"
+},
+{
+"account": "R2.G_change",
+"checks": 80,
+"claim_index": 4,
+"event": "ev_sha256:cdf2a891753606bf3a727f8c72571a758cdb6638faa89f08de5f5ac3c4d2dc76",
+"failures": 0,
+"kind": "follows",
+"marks": {
+"T1": [
+"no_receipt"
+],
+"T2": [
+"no_receipt"
+]
+},
+"not_applicable_reason": null,
+"runner_step": "step_copying",
+"verdict": "holds",
+"world": "R1.W_plain"
+},
+{
+"account": "R2.G_change",
+"checks": 58,
+"claim_index": 4,
+"event": "ev_sha256:da8cf1aab2494a27a77dac570ff0803498a9677c5f2f1f1932f0f88f9f8844e1",
+"failures": 0,
+"kind": "follows",
+"marks": {
+"T1": [
+"no_receipt"
+],
+"T2": [
+"no_receipt"
+]
+},
+"not_applicable_reason": null,
+"runner_step": "step_copying",
+"verdict": "holds",
+"world": "R2.w_drive"
+},
+{
+"account": "R2.G_change",
+"checks": 60,
+"claim_index": 4,
+"event": "ev_sha256:86d11eebb44665195de5fcd6780389cae89c1ae1ff52d9f148681bea04ae8bf1",
+"failures": 0,
+"kind": "follows",
+"marks": {
+"T1": [
+"no_receipt"
+],
+"T2": [
+"no_receipt"
+]
+},
+"not_applicable_reason": null,
+"runner_step": "step_copying",
+"verdict": "holds",
+"world": "R2.w_hindered"
+},
+{
+"account": "R2.G_change",
+"checks": 60,
+"claim_index": 4,
+"event": "ev_sha256:1a8864a563aa3b51758ab6b08f5c93b937b90b5fbf9aa69597c9f5d0d7677aa9",
+"failures": 0,
+"kind": "follows",
+"marks": {
+"T1": [
+"no_receipt"
+],
+"T2": [
+"no_receipt"
+]
+},
+"not_applicable_reason": null,
+"runner_step": "step_copying",
+"verdict": "holds",
+"world": "R2.w_agree"
+},
+{
+"account": "R2.G_change",
+"checks": 60,
+"claim_index": 4,
+"event": "ev_sha256:08eb1f05434198e3142944595d988d47147e76b8adb39c5fda3280a3c477ffda",
+"failures": 0,
+"kind": "follows",
+"marks": {
+"T1": [
+"no_receipt"
+],
+"T2": [
+"no_receipt"
+]
+},
+"not_applicable_reason": null,
+"runner_step": "step_copying",
+"verdict": "holds",
+"world": "R2.w_nest"
+},
+{
+"account": "R2.G_change",
+"checks": 59,
+"claim_index": 4,
+"event": "ev_sha256:b20eb89daa99f12aab16d9db41cb180f0c03eb458d8985d281d1ac17889a8ef2",
+"failures": 0,
+"kind": "follows",
+"marks": {
+"T1": [
+"no_receipt"
+],
+"T2": [
+"no_receipt"
+]
+},
+"not_applicable_reason": null,
+"runner_step": "step_copying",
+"verdict": "holds",
+"world": "R2.w_tail"
+},
+{
+"account": "R2.G_change",
+"checks": 60,
+"claim_index": 4,
+"event": "ev_sha256:273ddf3830c2ff0e23b298f7098322bb5850a14f11ea183deb68442275fd72ef",
+"failures": 0,
+"kind": "follows",
+"marks": {
+"T1": [
+"no_receipt"
+],
+"T2": [
+"no_receipt"
+]
+},
+"not_applicable_reason": null,
+"runner_step": "step_copying",
+"verdict": "holds",
+"world": "R2.w_tail_harm"
+},
+{
+"account": "R2.G_change",
+"checks": 80,
+"claim_index": 5,
+"event": "ev_sha256:a08dd412ec7546b8b1d40ed4db96441cb495f0296571e7945ebd73ef4a01bf7b",
+"failures": 0,
+"kind": "follows",
+"marks": {
+"T1": [
+"no_receipt"
+],
+"T2": [
+"no_receipt"
+]
+},
+"not_applicable_reason": null,
+"runner_step": "step_copying",
+"verdict": "holds",
+"world": "X.W0"
+},
+{
+"account": "R2.G_change",
+"checks": 80,
+"claim_index": 5,
+"event": "ev_sha256:4866acf32593b902fdbb9519bb014dabcb3c05f5c7371b59bc3d5758e241a71e",
+"failures": 0,
+"kind": "follows",
+"marks": {
+"T1": [
+"no_receipt"
+],
+"T2": [
+"no_receipt"
+]
+},
+"not_applicable_reason": null,
+"runner_step": "step_copying",
+"verdict": "holds",
+"world": "X.W1"
+},
+{
+"account": "R2.G_change",
+"checks": 67,
+"claim_index": 5,
+"event": "ev_sha256:2f7ea183381d7775098ade7d9a1a0a75a5f50988df216bdafc192b4cae4755cf",
+"failures": 0,
+"kind": "follows",
+"marks": {
+"T1": [
+"no_receipt"
+],
+"T2": [
+"no_receipt"
+]
+},
+"not_applicable_reason": null,
+"runner_step": "step_copying",
+"verdict": "holds",
+"world": "X.W2"
+},
+{
+"account": "R2.G_change",
+"checks": 80,
+"claim_index": 5,
+"event": "ev_sha256:24790df76c39a89963a955fad434b51488498c1ba614122b6d21b3a57a1c1f4f",
+"failures": 0,
+"kind": "follows",
+"marks": {
+"T1": [
+"no_receipt"
+],
+"T2": [
+"no_receipt"
+]
+},
+"not_applicable_reason": null,
+"runner_step": "step_copying",
+"verdict": "holds",
+"world": "X.W3"
+},
+{
+"account": "R2.G_change",
+"checks": 80,
+"claim_index": 5,
+"event": "ev_sha256:c896a934276c45d91efbc3aa678f69b3be277c8c514e66567098467eccf98ad7",
+"failures": 0,
+"kind": "follows",
+"marks": {
+"T1": [
+"no_receipt"
+],
+"T2": [
+"no_receipt"
+]
+},
+"not_applicable_reason": null,
+"runner_step": "step_copying",
+"verdict": "holds",
+"world": "X.W4"
+},
+{
+"account": "R2.G_change",
+"checks": 80,
+"claim_index": 5,
+"event": "ev_sha256:03c9e7e5e9af9b1e9c6a5ddf06522d2a0fb1c81e88e4652ad8dbec86d41174eb",
+"failures": 0,
+"kind": "follows",
+"marks": {
+"T1": [
+"no_receipt"
+],
+"T2": [
+"no_receipt"
+]
+},
+"not_applicable_reason": null,
+"runner_step": "step_copying",
+"verdict": "holds",
+"world": "X.W5"
+},
+{
+"account": "R2.G_change",
+"checks": 120,
+"claim_index": 5,
+"event": "ev_sha256:b3cf8e3ceba4ceb15947e142df1ed84e073f85979727b9c5677c519fab42563e",
+"failures": 0,
+"kind": "follows",
+"marks": {
+"T1": [
+"no_receipt"
+],
+"T2": [
+"no_receipt"
+]
+},
+"not_applicable_reason": null,
+"runner_step": "step_copying",
+"verdict": "holds",
+"world": "X.W6"
+},
+{
+"account": "R2.G_change",
+"checks": null,
+"claim_index": 5,
+"event": "ev_sha256:aaf10f7e288fce4baaa387ce20d296a705125e0d8bc1dd77204fb145894a5bc2",
+"failures": null,
+"kind": "follows",
+"marks": {
+"T1": [],
+"T2": []
+},
+"not_applicable_reason": "the primitives are defined for copying worlds only",
+"runner_step": "not run",
+"verdict": "not applicable",
+"world": "X.B1"
+},
+{
+"account": "R2.G_change",
+"checks": 78,
+"claim_index": 5,
+"event": "ev_sha256:383d781dd8fd95181becc50a9017ea98068dc4d65b138ae5f1c8887941ec008d",
+"failures": 0,
+"kind": "follows",
+"marks": {
+"T1": [
+"no_receipt"
+],
+"T2": [
+"no_receipt"
+]
+},
+"not_applicable_reason": null,
+"runner_step": "step_copying",
+"verdict": "holds",
+"world": "R1.W_drive"
+},
+{
+"account": "R2.G_change",
+"checks": 80,
+"claim_index": 5,
+"event": "ev_sha256:a789b933198e828aca576f1f9fb849368a993d59be2fb00d57a850b32a03ed04",
+"failures": 0,
+"kind": "follows",
+"marks": {
+"T1": [
+"no_receipt"
+],
+"T2": [
+"no_receipt"
+]
+},
+"not_applicable_reason": null,
+"runner_step": "step_copying",
+"verdict": "holds",
+"world": "R1.W_plain"
+},
+{
+"account": "R2.G_change",
+"checks": 58,
+"claim_index": 5,
+"event": "ev_sha256:a72d09481024fd6176ee0360e877dea87a63050cbe0068396ceda05d2e490d7e",
+"failures": 0,
+"kind": "follows",
+"marks": {
+"T1": [
+"no_receipt"
+],
+"T2": [
+"no_receipt"
+]
+},
+"not_applicable_reason": null,
+"runner_step": "step_copying",
+"verdict": "holds",
+"world": "R2.w_drive"
+},
+{
+"account": "R2.G_change",
+"checks": 60,
+"claim_index": 5,
+"event": "ev_sha256:17a1dd745c1756a0e98b4e475ca9978db79891ada9b5ebfa0e68e3aa2c864588",
+"failures": 0,
+"kind": "follows",
+"marks": {
+"T1": [
+"no_receipt"
+],
+"T2": [
+"no_receipt"
+]
+},
+"not_applicable_reason": null,
+"runner_step": "step_copying",
+"verdict": "holds",
+"world": "R2.w_hindered"
+},
+{
+"account": "R2.G_change",
+"checks": 60,
+"claim_index": 5,
+"event": "ev_sha256:ef44ea84d85c60197c2f5796f401c2a4c6b4dab23f9c8a1207288cf110e3c5c6",
+"failures": 0,
+"kind": "follows",
+"marks": {
+"T1": [
+"no_receipt"
+],
+"T2": [
+"no_receipt"
+]
+},
+"not_applicable_reason": null,
+"runner_step": "step_copying",
+"verdict": "holds",
+"world": "R2.w_agree"
+},
+{
+"account": "R2.G_change",
+"checks": 60,
+"claim_index": 5,
+"event": "ev_sha256:23893a04e53179f54068a5b91cde7ec6f1b8ca130e20483f3d9bd3112ab78e03",
+"failures": 0,
+"kind": "follows",
+"marks": {
+"T1": [
+"no_receipt"
+],
+"T2": [
+"no_receipt"
+]
+},
+"not_applicable_reason": null,
+"runner_step": "step_copying",
+"verdict": "holds",
+"world": "R2.w_nest"
+},
+{
+"account": "R2.G_change",
+"checks": 59,
+"claim_index": 5,
+"event": "ev_sha256:471e215fced32c0aa57ee14a9c7f8d5172feca431de9613ba64cf65f92b8518e",
+"failures": 0,
+"kind": "follows",
+"marks": {
+"T1": [
+"no_receipt"
+],
+"T2": [
+"no_receipt"
+]
+},
+"not_applicable_reason": null,
+"runner_step": "step_copying",
+"verdict": "holds",
+"world": "R2.w_tail"
+},
+{
+"account": "R2.G_change",
+"checks": 60,
+"claim_index": 5,
+"event": "ev_sha256:58e5abf2e473c404f1fe655aff21343eab08c41f86d506f5dfc026cee5ddb902",
+"failures": 0,
+"kind": "follows",
+"marks": {
+"T1": [
+"no_receipt"
+],
+"T2": [
+"no_receipt"
+]
+},
+"not_applicable_reason": null,
+"runner_step": "step_copying",
+"verdict": "holds",
+"world": "R2.w_tail_harm"
+},
+{
+"account": "R2.G_copy",
+"checks": 40,
+"claim_index": 0,
+"event": "ev_sha256:3afab73c90d0ac95f13ea9b4ba4dd448e19d97d98f6466c934c626060be3fd29",
+"failures": 0,
+"kind": "predicts",
+"marks": {
+"T1": [
+"no_receipt",
+"transmitted_unit"
+],
+"T2": [
+"no_receipt",
+"transmitted_unit"
+]
+},
+"not_applicable_reason": null,
+"runner_step": "step_copying",
+"verdict": "holds",
+"world": "X.W0"
+},
+{
+"account": "R2.G_copy",
+"checks": 40,
+"claim_index": 0,
+"event": "ev_sha256:b27f362d3ce4d22f3debe456b1dfe7577f36883c28c07d9795c6a585484edc30",
+"failures": 0,
+"kind": "predicts",
+"marks": {
+"T1": [
+"no_receipt",
+"transmitted_unit"
+],
+"T2": [
+"no_receipt",
+"transmitted_unit"
+]
+},
+"not_applicable_reason": null,
+"runner_step": "step_copying",
+"verdict": "holds",
+"world": "X.W1"
+},
+{
+"account": "R2.G_copy",
+"checks": 40,
+"claim_index": 0,
+"event": "ev_sha256:424867db5820ae727392045b405e24f7a6d91f3d016148b55f018c4fffa199a2",
+"failures": 0,
+"kind": "predicts",
+"marks": {
+"T1": [
+"no_receipt",
+"transmitted_unit"
+],
+"T2": [
+"no_receipt",
+"transmitted_unit"
+]
+},
+"not_applicable_reason": null,
+"runner_step": "step_copying",
+"verdict": "holds",
+"world": "X.W2"
+},
+{
+"account": "R2.G_copy",
+"checks": 40,
+"claim_index": 0,
+"event": "ev_sha256:802cd5f3a378af11167094ed8e0ddc0bc85229f255ce21faf6dd37e464efc173",
+"failures": 0,
+"kind": "predicts",
+"marks": {
+"T1": [
+"no_receipt",
+"transmitted_unit"
+],
+"T2": [
+"no_receipt",
+"transmitted_unit"
+]
+},
+"not_applicable_reason": null,
+"runner_step": "step_copying",
+"verdict": "holds",
+"world": "X.W3"
+},
+{
+"account": "R2.G_copy",
+"checks": 40,
+"claim_index": 0,
+"event": "ev_sha256:ad376307f4f1140d1d9ac89ba920e9525b13e8b4a3374e83086dbd05ff59f4f8",
+"failures": 0,
+"kind": "predicts",
+"marks": {
+"T1": [
+"no_receipt",
+"transmitted_unit"
+],
+"T2": [
+"no_receipt",
+"transmitted_unit"
+]
+},
+"not_applicable_reason": null,
+"runner_step": "step_copying",
+"verdict": "holds",
+"world": "X.W4"
+},
+{
+"account": "R2.G_copy",
+"checks": 40,
+"claim_index": 0,
+"event": "ev_sha256:99d0e0fdb35cc0885e268659881b956046229f85b1ba15d6ae9d0964f399b1a9",
+"failures": 0,
+"kind": "predicts",
+"marks": {
+"T1": [
+"no_receipt",
+"transmitted_unit"
+],
+"T2": [
+"no_receipt",
+"transmitted_unit"
+]
+},
+"not_applicable_reason": null,
+"runner_step": "step_copying",
+"verdict": "holds",
+"world": "X.W5"
+},
+{
+"account": "R2.G_copy",
+"checks": 40,
+"claim_index": 0,
+"event": "ev_sha256:03ae3211212792c1b6642b75d6d614dc19630df01eec035d699a8856ead84549",
+"failures": 0,
+"kind": "predicts",
+"marks": {
+"T1": [
+"no_receipt",
+"transmitted_unit"
+],
+"T2": [
+"no_receipt",
+"transmitted_unit"
+]
+},
+"not_applicable_reason": null,
+"runner_step": "step_copying",
+"verdict": "holds",
+"world": "X.W6"
+},
+{
+"account": "R2.G_copy",
+"checks": null,
+"claim_index": 0,
+"event": "ev_sha256:7cbda75f07efd46d0501b2f64e32726d132e1847730224ea328a97c1bc3fb3ea",
+"failures": null,
+"kind": "predicts",
+"marks": {
+"T1": [],
+"T2": []
+},
+"not_applicable_reason": "blending: the runner does not run this world",
+"runner_step": "not run",
+"verdict": "not applicable",
+"world": "X.B1"
+},
+{
+"account": "R2.G_copy",
+"checks": 40,
+"claim_index": 0,
+"event": "ev_sha256:41e6ef5e89b61ac896a5ac9657565cc60edfb888bdb4edfd0af8bcb7f7f7112f",
+"failures": 0,
+"kind": "predicts",
+"marks": {
+"T1": [
+"no_receipt",
+"transmitted_unit"
+],
+"T2": [
+"no_receipt",
+"transmitted_unit"
+]
+},
+"not_applicable_reason": null,
+"runner_step": "step_copying",
+"verdict": "holds",
+"world": "R1.W_drive"
+},
+{
+"account": "R2.G_copy",
+"checks": 40,
+"claim_index": 0,
+"event": "ev_sha256:f8d62ec5ab618da2fbdbfa5f0c9a0daf1d38c78c96ddb3460496762074af8db2",
+"failures": 0,
+"kind": "predicts",
+"marks": {
+"T1": [
+"no_receipt",
+"transmitted_unit"
+],
+"T2": [
+"no_receipt",
+"transmitted_unit"
+]
+},
+"not_applicable_reason": null,
+"runner_step": "step_copying",
+"verdict": "holds",
+"world": "R1.W_plain"
+},
+{
+"account": "R2.G_copy",
+"checks": 30,
+"claim_index": 0,
+"event": "ev_sha256:346cee0c4d861be085258ef32c8742dbc74721d8e7853feef155e0f60e81b7ec",
+"failures": 0,
+"kind": "predicts",
+"marks": {
+"T1": [
+"no_receipt",
+"transmitted_unit"
+],
+"T2": [
+"no_receipt",
+"transmitted_unit"
+]
+},
+"not_applicable_reason": null,
+"runner_step": "step_copying",
+"verdict": "holds",
+"world": "R2.w_drive"
+},
+{
+"account": "R2.G_copy",
+"checks": 30,
+"claim_index": 0,
+"event": "ev_sha256:0fce5c5f284228847dd1438bb6671bc5b735bf14bd9fdffdb7857732ebe787e4",
+"failures": 0,
+"kind": "predicts",
+"marks": {
+"T1": [
+"no_receipt",
+"transmitted_unit"
+],
+"T2": [
+"no_receipt",
+"transmitted_unit"
+]
+},
+"not_applicable_reason": null,
+"runner_step": "step_copying",
+"verdict": "holds",
+"world": "R2.w_hindered"
+},
+{
+"account": "R2.G_copy",
+"checks": 30,
+"claim_index": 0,
+"event": "ev_sha256:ede9a6193127b1d02b6741b1042acee98fa23d876c317fa884fa5af017a8de61",
+"failures": 0,
+"kind": "predicts",
+"marks": {
+"T1": [
+"no_receipt",
+"transmitted_unit"
+],
+"T2": [
+"no_receipt",
+"transmitted_unit"
+]
+},
+"not_applicable_reason": null,
+"runner_step": "step_copying",
+"verdict": "holds",
+"world": "R2.w_agree"
+},
+{
+"account": "R2.G_copy",
+"checks": 30,
+"claim_index": 0,
+"event": "ev_sha256:c20f39dd3f1fdb72e4459d9e40804af7f51304dd248ebda1c4526534ec7b0873",
+"failures": 0,
+"kind": "predicts",
+"marks": {
+"T1": [
+"no_receipt",
+"transmitted_unit"
+],
+"T2": [
+"no_receipt",
+"transmitted_unit"
+]
+},
+"not_applicable_reason": null,
+"runner_step": "step_copying",
+"verdict": "holds",
+"world": "R2.w_nest"
+},
+{
+"account": "R2.G_copy",
+"checks": 30,
+"claim_index": 0,
+"event": "ev_sha256:274a3d751c33d6c21cc83dce20656dc583f6f6416b937b654cec2a9daae77f57",
+"failures": 0,
+"kind": "predicts",
+"marks": {
+"T1": [
+"no_receipt",
+"transmitted_unit"
+],
+"T2": [
+"no_receipt",
+"transmitted_unit"
+]
+},
+"not_applicable_reason": null,
+"runner_step": "step_copying",
+"verdict": "holds",
+"world": "R2.w_tail"
+},
+{
+"account": "R2.G_copy",
+"checks": 30,
+"claim_index": 0,
+"event": "ev_sha256:8495b991d1513bba4244ee584b94cb708bec22774bd2db46ea4ad6ebf7a18a70",
+"failures": 0,
+"kind": "predicts",
+"marks": {
+"T1": [
+"no_receipt",
+"transmitted_unit"
+],
+"T2": [
+"no_receipt",
+"transmitted_unit"
+]
+},
+"not_applicable_reason": null,
+"runner_step": "step_copying",
+"verdict": "holds",
+"world": "R2.w_tail_harm"
+},
+{
+"account": "R2.G_copy",
+"checks": 40,
+"claim_index": 1,
+"event": "ev_sha256:4d5c8b6696fc606dd3ff8e591e64d7df2f172cda9f601088de6e0f3c4e5e5497",
+"failures": 0,
+"kind": "predicts",
+"marks": {
+"T1": [
+"no_receipt",
+"transmitted_unit"
+],
+"T2": [
+"no_receipt",
+"transmitted_unit"
+]
+},
+"not_applicable_reason": null,
+"runner_step": "step_copying",
+"verdict": "holds",
+"world": "X.W0"
+},
+{
+"account": "R2.G_copy",
+"checks": 40,
+"claim_index": 1,
+"event": "ev_sha256:d6147c221dfdd567d249e078797fa51e303d2d92e3d4d44ab79d496d9dc44c7b",
+"failures": 0,
+"kind": "predicts",
+"marks": {
+"T1": [
+"no_receipt",
+"transmitted_unit"
+],
+"T2": [
+"no_receipt",
+"transmitted_unit"
+]
+},
+"not_applicable_reason": null,
+"runner_step": "step_copying",
+"verdict": "holds",
+"world": "X.W1"
+},
+{
+"account": "R2.G_copy",
+"checks": 40,
+"claim_index": 1,
+"event": "ev_sha256:4011850623eeecff0c176a7b96acd8bde8c9ef6ac17f0a092a79e105b3c7bb3f",
+"failures": 0,
+"kind": "predicts",
+"marks": {
+"T1": [
+"no_receipt",
+"transmitted_unit"
+],
+"T2": [
+"no_receipt",
+"transmitted_unit"
+]
+},
+"not_applicable_reason": null,
+"runner_step": "step_copying",
+"verdict": "holds",
+"world": "X.W2"
+},
+{
+"account": "R2.G_copy",
+"checks": 40,
+"claim_index": 1,
+"event": "ev_sha256:4beb804563067c44ba8c8134dbf8b3b9f026e5b5b26732efce7ef97632b1b589",
+"failures": 0,
+"kind": "predicts",
+"marks": {
+"T1": [
+"no_receipt",
+"transmitted_unit"
+],
+"T2": [
+"no_receipt",
+"transmitted_unit"
+]
+},
+"not_applicable_reason": null,
+"runner_step": "step_copying",
+"verdict": "holds",
+"world": "X.W3"
+},
+{
+"account": "R2.G_copy",
+"checks": 40,
+"claim_index": 1,
+"event": "ev_sha256:aeb191c62a325cd88f73f8d9716168e7133a8dc505f69c782ef237afab90fef7",
+"failures": 0,
+"kind": "predicts",
+"marks": {
+"T1": [
+"no_receipt",
+"transmitted_unit"
+],
+"T2": [
+"no_receipt",
+"transmitted_unit"
+]
+},
+"not_applicable_reason": null,
+"runner_step": "step_copying",
+"verdict": "holds",
+"world": "X.W4"
+},
+{
+"account": "R2.G_copy",
+"checks": 40,
+"claim_index": 1,
+"event": "ev_sha256:d634d0a479ceb7281a1d62bfbbc0b23ab5c8ef83e6e59952135c1acbffc0f821",
+"failures": 0,
+"kind": "predicts",
+"marks": {
+"T1": [
+"no_receipt",
+"transmitted_unit"
+],
+"T2": [
+"no_receipt",
+"transmitted_unit"
+]
+},
+"not_applicable_reason": null,
+"runner_step": "step_copying",
+"verdict": "holds",
+"world": "X.W5"
+},
+{
+"account": "R2.G_copy",
+"checks": 40,
+"claim_index": 1,
+"event": "ev_sha256:bf106ac7620ac310e9eb0c3f4fd4a7de6132e37028505974efd312947bc7d654",
+"failures": 0,
+"kind": "predicts",
+"marks": {
+"T1": [
+"no_receipt",
+"transmitted_unit"
+],
+"T2": [
+"no_receipt",
+"transmitted_unit"
+]
+},
+"not_applicable_reason": null,
+"runner_step": "step_copying",
+"verdict": "holds",
+"world": "X.W6"
+},
+{
+"account": "R2.G_copy",
+"checks": null,
+"claim_index": 1,
+"event": "ev_sha256:06d69bb8ba5d6915bd371502bc327d0df32bc4646b2c42dc37b93869364f3637",
+"failures": null,
+"kind": "predicts",
+"marks": {
+"T1": [],
+"T2": []
+},
+"not_applicable_reason": "blending: the runner does not run this world",
+"runner_step": "not run",
+"verdict": "not applicable",
+"world": "X.B1"
+},
+{
+"account": "R2.G_copy",
+"checks": 40,
+"claim_index": 1,
+"event": "ev_sha256:41f0deb1ead0e34df9f1a706a0d81528ac184c0435b34b5424723c3b339362f8",
+"failures": 0,
+"kind": "predicts",
+"marks": {
+"T1": [
+"no_receipt",
+"transmitted_unit"
+],
+"T2": [
+"no_receipt",
+"transmitted_unit"
+]
+},
+"not_applicable_reason": null,
+"runner_step": "step_copying",
+"verdict": "holds",
+"world": "R1.W_drive"
+},
+{
+"account": "R2.G_copy",
+"checks": 40,
+"claim_index": 1,
+"event": "ev_sha256:32e92d306d0bc6bf3f29da2548f3272c1ea509b12675d3cbc40aac0b2f8dde48",
+"failures": 0,
+"kind": "predicts",
+"marks": {
+"T1": [
+"no_receipt",
+"transmitted_unit"
+],
+"T2": [
+"no_receipt",
+"transmitted_unit"
+]
+},
+"not_applicable_reason": null,
+"runner_step": "step_copying",
+"verdict": "holds",
+"world": "R1.W_plain"
+},
+{
+"account": "R2.G_copy",
+"checks": 30,
+"claim_index": 1,
+"event": "ev_sha256:296259b9a1522d481a237f92d8baf461bc619ddd250e0bfbd4482dfd41cb94a8",
+"failures": 0,
+"kind": "predicts",
+"marks": {
+"T1": [
+"no_receipt",
+"transmitted_unit"
+],
+"T2": [
+"no_receipt",
+"transmitted_unit"
+]
+},
+"not_applicable_reason": null,
+"runner_step": "step_copying",
+"verdict": "holds",
+"world": "R2.w_drive"
+},
+{
+"account": "R2.G_copy",
+"checks": 30,
+"claim_index": 1,
+"event": "ev_sha256:d16634ccdbbcb5b239d3c73f0e5cbec429787d10148abd81a4e2df61e66eebc8",
+"failures": 0,
+"kind": "predicts",
+"marks": {
+"T1": [
+"no_receipt",
+"transmitted_unit"
+],
+"T2": [
+"no_receipt",
+"transmitted_unit"
+]
+},
+"not_applicable_reason": null,
+"runner_step": "step_copying",
+"verdict": "holds",
+"world": "R2.w_hindered"
+},
+{
+"account": "R2.G_copy",
+"checks": 30,
+"claim_index": 1,
+"event": "ev_sha256:cbf6123e809a697d92396c77091b83d731bbd2dd9586103fcb076781acf80929",
+"failures": 0,
+"kind": "predicts",
+"marks": {
+"T1": [
+"no_receipt",
+"transmitted_unit"
+],
+"T2": [
+"no_receipt",
+"transmitted_unit"
+]
+},
+"not_applicable_reason": null,
+"runner_step": "step_copying",
+"verdict": "holds",
+"world": "R2.w_agree"
+},
+{
+"account": "R2.G_copy",
+"checks": 30,
+"claim_index": 1,
+"event": "ev_sha256:1e0e52f729cc55d8ee13f16365beac4df13c62c03d8779617cf1b082b2e3b03b",
+"failures": 0,
+"kind": "predicts",
+"marks": {
+"T1": [
+"no_receipt",
+"transmitted_unit"
+],
+"T2": [
+"no_receipt",
+"transmitted_unit"
+]
+},
+"not_applicable_reason": null,
+"runner_step": "step_copying",
+"verdict": "holds",
+"world": "R2.w_nest"
+},
+{
+"account": "R2.G_copy",
+"checks": 30,
+"claim_index": 1,
+"event": "ev_sha256:747a373d449f3982c179ec6ee1c865cc47834e78304603d9ec06980f80726e3f",
+"failures": 0,
+"kind": "predicts",
+"marks": {
+"T1": [
+"no_receipt",
+"transmitted_unit"
+],
+"T2": [
+"no_receipt",
+"transmitted_unit"
+]
+},
+"not_applicable_reason": null,
+"runner_step": "step_copying",
+"verdict": "holds",
+"world": "R2.w_tail"
+},
+{
+"account": "R2.G_copy",
+"checks": 30,
+"claim_index": 1,
+"event": "ev_sha256:9a35bb9e7aec81561181dd74b98f4a4eda07a4c1d93021c10f69e7aedab0a7d0",
+"failures": 0,
+"kind": "predicts",
+"marks": {
+"T1": [
+"no_receipt",
+"transmitted_unit"
+],
+"T2": [
+"no_receipt",
+"transmitted_unit"
+]
+},
+"not_applicable_reason": null,
+"runner_step": "step_copying",
+"verdict": "holds",
+"world": "R2.w_tail_harm"
+},
+{
+"account": "R2.G_copy",
+"checks": 40,
+"claim_index": 2,
+"event": "ev_sha256:0a19d68f47df6d46407714f780a3745f3620e56f87dba0f07d9b8fb433472f48",
+"failures": 0,
+"kind": "predicts",
+"marks": {
+"T1": [
+"no_receipt",
+"transmitted_unit"
+],
+"T2": [
+"no_receipt",
+"transmitted_unit"
+]
+},
+"not_applicable_reason": null,
+"runner_step": "step_copying",
+"verdict": "holds",
+"world": "X.W0"
+},
+{
+"account": "R2.G_copy",
+"checks": 40,
+"claim_index": 2,
+"event": "ev_sha256:17bab580a5c7d5536542525b25c832bab5a53cd72433cae363d958b208bedebd",
+"failures": 0,
+"kind": "predicts",
+"marks": {
+"T1": [
+"no_receipt",
+"transmitted_unit"
+],
+"T2": [
+"no_receipt",
+"transmitted_unit"
+]
+},
+"not_applicable_reason": null,
+"runner_step": "step_copying",
+"verdict": "holds",
+"world": "X.W1"
+},
+{
+"account": "R2.G_copy",
+"checks": 40,
+"claim_index": 2,
+"event": "ev_sha256:8cb9b5001707456f0f7e5f1a78ffeacae68047fef7534161ec5b82812797c339",
+"failures": 0,
+"kind": "predicts",
+"marks": {
+"T1": [
+"no_receipt",
+"transmitted_unit"
+],
+"T2": [
+"no_receipt",
+"transmitted_unit"
+]
+},
+"not_applicable_reason": null,
+"runner_step": "step_copying",
+"verdict": "holds",
+"world": "X.W2"
+},
+{
+"account": "R2.G_copy",
+"checks": 40,
+"claim_index": 2,
+"event": "ev_sha256:a49a58c05bc460f213754ffd3bb4e2b27af3771dea10389d962a1627bfb11a2c",
+"failures": 0,
+"kind": "predicts",
+"marks": {
+"T1": [
+"no_receipt",
+"transmitted_unit"
+],
+"T2": [
+"no_receipt",
+"transmitted_unit"
+]
+},
+"not_applicable_reason": null,
+"runner_step": "step_copying",
+"verdict": "holds",
+"world": "X.W3"
+},
+{
+"account": "R2.G_copy",
+"checks": 40,
+"claim_index": 2,
+"event": "ev_sha256:40d2a6ddfcf2eda19be99755b4370fe55862d0275e1560c1f2b6a53463193bb1",
+"failures": 0,
+"kind": "predicts",
+"marks": {
+"T1": [
+"no_receipt",
+"transmitted_unit"
+],
+"T2": [
+"no_receipt",
+"transmitted_unit"
+]
+},
+"not_applicable_reason": null,
+"runner_step": "step_copying",
+"verdict": "holds",
+"world": "X.W4"
+},
+{
+"account": "R2.G_copy",
+"checks": 40,
+"claim_index": 2,
+"event": "ev_sha256:b019bfa686e1d66f7dd9f81a803f21cf6b3d64f84e90fb53476ba3c401fd01f7",
+"failures": 0,
+"kind": "predicts",
+"marks": {
+"T1": [
+"no_receipt",
+"transmitted_unit"
+],
+"T2": [
+"no_receipt",
+"transmitted_unit"
+]
+},
+"not_applicable_reason": null,
+"runner_step": "step_copying",
+"verdict": "holds",
+"world": "X.W5"
+},
+{
+"account": "R2.G_copy",
+"checks": 40,
+"claim_index": 2,
+"event": "ev_sha256:9a588c2aea7ff1144c2a03a8ba6e48b373191608c15783010c2326484bb877f4",
+"failures": 0,
+"kind": "predicts",
+"marks": {
+"T1": [
+"no_receipt",
+"transmitted_unit"
+],
+"T2": [
+"no_receipt",
+"transmitted_unit"
+]
+},
+"not_applicable_reason": null,
+"runner_step": "step_copying",
+"verdict": "holds",
+"world": "X.W6"
+},
+{
+"account": "R2.G_copy",
+"checks": null,
+"claim_index": 2,
+"event": "ev_sha256:339c385ae6dc4460b3ffe44006e194726e0bc511b239afadb9ae28fb81edfa19",
+"failures": null,
+"kind": "predicts",
+"marks": {
+"T1": [],
+"T2": []
+},
+"not_applicable_reason": "blending: the runner does not run this world",
+"runner_step": "not run",
+"verdict": "not applicable",
+"world": "X.B1"
+},
+{
+"account": "R2.G_copy",
+"checks": 40,
+"claim_index": 2,
+"event": "ev_sha256:d49b0862aa9a051d70b6085d534fcf460eea6db796ad7acb67bbb0c233eafbbc",
+"failures": 0,
+"kind": "predicts",
+"marks": {
+"T1": [
+"no_receipt",
+"transmitted_unit"
+],
+"T2": [
+"no_receipt",
+"transmitted_unit"
+]
+},
+"not_applicable_reason": null,
+"runner_step": "step_copying",
+"verdict": "holds",
+"world": "R1.W_drive"
+},
+{
+"account": "R2.G_copy",
+"checks": 40,
+"claim_index": 2,
+"event": "ev_sha256:aabc0ebb752af8024437140ea3947200c7b3954aeefa7b148bfaa12928396c2c",
+"failures": 0,
+"kind": "predicts",
+"marks": {
+"T1": [
+"no_receipt",
+"transmitted_unit"
+],
+"T2": [
+"no_receipt",
+"transmitted_unit"
+]
+},
+"not_applicable_reason": null,
+"runner_step": "step_copying",
+"verdict": "holds",
+"world": "R1.W_plain"
+},
+{
+"account": "R2.G_copy",
+"checks": 30,
+"claim_index": 2,
+"event": "ev_sha256:faddcb19e724d9315bd22dd95a3cf703e712537d0bb7918c8fbdffe4c53df2ba",
+"failures": 0,
+"kind": "predicts",
+"marks": {
+"T1": [
+"no_receipt",
+"transmitted_unit"
+],
+"T2": [
+"no_receipt",
+"transmitted_unit"
+]
+},
+"not_applicable_reason": null,
+"runner_step": "step_copying",
+"verdict": "holds",
+"world": "R2.w_drive"
+},
+{
+"account": "R2.G_copy",
+"checks": 30,
+"claim_index": 2,
+"event": "ev_sha256:0ae342bf2df6a696ce73bb9a0b8945c3d9d5731e0e98f55196d97adb80e3b085",
+"failures": 0,
+"kind": "predicts",
+"marks": {
+"T1": [
+"no_receipt",
+"transmitted_unit"
+],
+"T2": [
+"no_receipt",
+"transmitted_unit"
+]
+},
+"not_applicable_reason": null,
+"runner_step": "step_copying",
+"verdict": "holds",
+"world": "R2.w_hindered"
+},
+{
+"account": "R2.G_copy",
+"checks": 30,
+"claim_index": 2,
+"event": "ev_sha256:041e5313d6b526161c15d3db7088182423ddc527f0bb97038434ef52e417f034",
+"failures": 0,
+"kind": "predicts",
+"marks": {
+"T1": [
+"no_receipt",
+"transmitted_unit"
+],
+"T2": [
+"no_receipt",
+"transmitted_unit"
+]
+},
+"not_applicable_reason": null,
+"runner_step": "step_copying",
+"verdict": "holds",
+"world": "R2.w_agree"
+},
+{
+"account": "R2.G_copy",
+"checks": 30,
+"claim_index": 2,
+"event": "ev_sha256:29f0f333923c49f63b0f61da0659fe59af8057c165842aff5c66bbcfbea0435c",
+"failures": 0,
+"kind": "predicts",
+"marks": {
+"T1": [
+"no_receipt",
+"transmitted_unit"
+],
+"T2": [
+"no_receipt",
+"transmitted_unit"
+]
+},
+"not_applicable_reason": null,
+"runner_step": "step_copying",
+"verdict": "holds",
+"world": "R2.w_nest"
+},
+{
+"account": "R2.G_copy",
+"checks": 30,
+"claim_index": 2,
+"event": "ev_sha256:5e592f2e26bdb5ded6e8ac4c571d6183ae78ae8c0ee472e4e53f9ce821148e0b",
+"failures": 0,
+"kind": "predicts",
+"marks": {
+"T1": [
+"no_receipt",
+"transmitted_unit"
+],
+"T2": [
+"no_receipt",
+"transmitted_unit"
+]
+},
+"not_applicable_reason": null,
+"runner_step": "step_copying",
+"verdict": "holds",
+"world": "R2.w_tail"
+},
+{
+"account": "R2.G_copy",
+"checks": 30,
+"claim_index": 2,
+"event": "ev_sha256:1ff95722c02023d987ffabd56fee3cdc1a865175b54016c2919a6f558da0e397",
+"failures": 0,
+"kind": "predicts",
+"marks": {
+"T1": [
+"no_receipt",
+"transmitted_unit"
+],
+"T2": [
+"no_receipt",
+"transmitted_unit"
+]
+},
+"not_applicable_reason": null,
+"runner_step": "step_copying",
+"verdict": "holds",
+"world": "R2.w_tail_harm"
+},
+{
+"account": "R2.G_copy",
+"checks": 40,
+"claim_index": 3,
+"event": "ev_sha256:1e4f745bdc27e52fd003b781a602ec2f078e4b8bb3ba28d896f91713b0826a0b",
+"failures": 0,
+"kind": "predicts",
+"marks": {
+"T1": [
+"no_receipt",
+"transmitted_unit"
+],
+"T2": [
+"no_receipt",
+"transmitted_unit"
+]
+},
+"not_applicable_reason": null,
+"runner_step": "step_copying",
+"verdict": "holds",
+"world": "X.W0"
+},
+{
+"account": "R2.G_copy",
+"checks": 40,
+"claim_index": 3,
+"event": "ev_sha256:2f0b0d9e4e6cda0112d1124b1292fa95519ac96c576eb30655da2deafcc8f8ca",
+"failures": 0,
+"kind": "predicts",
+"marks": {
+"T1": [
+"no_receipt",
+"transmitted_unit"
+],
+"T2": [
+"no_receipt",
+"transmitted_unit"
+]
+},
+"not_applicable_reason": null,
+"runner_step": "step_copying",
+"verdict": "holds",
+"world": "X.W1"
+},
+{
+"account": "R2.G_copy",
+"checks": 40,
+"claim_index": 3,
+"event": "ev_sha256:54076686bbe2df71d08135a3c47322849a4e80a22a71a7ace7335d8f7cb25f8e",
+"failures": 0,
+"kind": "predicts",
+"marks": {
+"T1": [
+"no_receipt",
+"transmitted_unit"
+],
+"T2": [
+"no_receipt",
+"transmitted_unit"
+]
+},
+"not_applicable_reason": null,
+"runner_step": "step_copying",
+"verdict": "holds",
+"world": "X.W2"
+},
+{
+"account": "R2.G_copy",
+"checks": 40,
+"claim_index": 3,
+"event": "ev_sha256:4f862f9252495ab59873ea3066112257a951aa54611b49bab472d0d074e2f0ca",
+"failures": 0,
+"kind": "predicts",
+"marks": {
+"T1": [
+"no_receipt",
+"transmitted_unit"
+],
+"T2": [
+"no_receipt",
+"transmitted_unit"
+]
+},
+"not_applicable_reason": null,
+"runner_step": "step_copying",
+"verdict": "holds",
+"world": "X.W3"
+},
+{
+"account": "R2.G_copy",
+"checks": 40,
+"claim_index": 3,
+"event": "ev_sha256:cb16416881dbacbd905d69b6f1d8ec2e6971284a43c80ca042ad84caf0134356",
+"failures": 0,
+"kind": "predicts",
+"marks": {
+"T1": [
+"no_receipt",
+"transmitted_unit"
+],
+"T2": [
+"no_receipt",
+"transmitted_unit"
+]
+},
+"not_applicable_reason": null,
+"runner_step": "step_copying",
+"verdict": "holds",
+"world": "X.W4"
+},
+{
+"account": "R2.G_copy",
+"checks": 40,
+"claim_index": 3,
+"event": "ev_sha256:12874bdcbf855e56879748d467d8372760f328c96d9d274a6e83be2c1d8c05c7",
+"failures": 0,
+"kind": "predicts",
+"marks": {
+"T1": [
+"no_receipt",
+"transmitted_unit"
+],
+"T2": [
+"no_receipt",
+"transmitted_unit"
+]
+},
+"not_applicable_reason": null,
+"runner_step": "step_copying",
+"verdict": "holds",
+"world": "X.W5"
+},
+{
+"account": "R2.G_copy",
+"checks": 40,
+"claim_index": 3,
+"event": "ev_sha256:60bad65bb0966c1f82a08a8cadaa3d5ae1334aa300e563f5e1786b3153a6311e",
+"failures": 0,
+"kind": "predicts",
+"marks": {
+"T1": [
+"no_receipt",
+"transmitted_unit"
+],
+"T2": [
+"no_receipt",
+"transmitted_unit"
+]
+},
+"not_applicable_reason": null,
+"runner_step": "step_copying",
+"verdict": "holds",
+"world": "X.W6"
+},
+{
+"account": "R2.G_copy",
+"checks": null,
+"claim_index": 3,
+"event": "ev_sha256:eb40d4446488b36f121127a496e233589ed21bc7bba5760ef130adb3b7e846b0",
+"failures": null,
+"kind": "predicts",
+"marks": {
+"T1": [],
+"T2": []
+},
+"not_applicable_reason": "blending: the runner does not run this world",
+"runner_step": "not run",
+"verdict": "not applicable",
+"world": "X.B1"
+},
+{
+"account": "R2.G_copy",
+"checks": 40,
+"claim_index": 3,
+"event": "ev_sha256:d147f5964dc7fa4a98000f5a8f4c5ffc2ab372af62f5e34195e00cb88fd79816",
+"failures": 0,
+"kind": "predicts",
+"marks": {
+"T1": [
+"no_receipt",
+"transmitted_unit"
+],
+"T2": [
+"no_receipt",
+"transmitted_unit"
+]
+},
+"not_applicable_reason": null,
+"runner_step": "step_copying",
+"verdict": "holds",
+"world": "R1.W_drive"
+},
+{
+"account": "R2.G_copy",
+"checks": 40,
+"claim_index": 3,
+"event": "ev_sha256:603859f51707d48e71d8d82474e6e354f2e260f20c757eaea411540ad8913620",
+"failures": 0,
+"kind": "predicts",
+"marks": {
+"T1": [
+"no_receipt",
+"transmitted_unit"
+],
+"T2": [
+"no_receipt",
+"transmitted_unit"
+]
+},
+"not_applicable_reason": null,
+"runner_step": "step_copying",
+"verdict": "holds",
+"world": "R1.W_plain"
+},
+{
+"account": "R2.G_copy",
+"checks": 30,
+"claim_index": 3,
+"event": "ev_sha256:8792bedc4be509cf17cb6918ed7340ae22b4aee5703539d31a1d0bef59d37c41",
+"failures": 0,
+"kind": "predicts",
+"marks": {
+"T1": [
+"no_receipt",
+"transmitted_unit"
+],
+"T2": [
+"no_receipt",
+"transmitted_unit"
+]
+},
+"not_applicable_reason": null,
+"runner_step": "step_copying",
+"verdict": "holds",
+"world": "R2.w_drive"
+},
+{
+"account": "R2.G_copy",
+"checks": 30,
+"claim_index": 3,
+"event": "ev_sha256:4c70260aa2d6c3af5b5dc34efbc349226fdbe85a5f6a65b395a684e435032318",
+"failures": 0,
+"kind": "predicts",
+"marks": {
+"T1": [
+"no_receipt",
+"transmitted_unit"
+],
+"T2": [
+"no_receipt",
+"transmitted_unit"
+]
+},
+"not_applicable_reason": null,
+"runner_step": "step_copying",
+"verdict": "holds",
+"world": "R2.w_hindered"
+},
+{
+"account": "R2.G_copy",
+"checks": 30,
+"claim_index": 3,
+"event": "ev_sha256:0eb3415096b973b2ed28fdbacd846995ccbbf9404e1c08175fee64b02c604a2b",
+"failures": 0,
+"kind": "predicts",
+"marks": {
+"T1": [
+"no_receipt",
+"transmitted_unit"
+],
+"T2": [
+"no_receipt",
+"transmitted_unit"
+]
+},
+"not_applicable_reason": null,
+"runner_step": "step_copying",
+"verdict": "holds",
+"world": "R2.w_agree"
+},
+{
+"account": "R2.G_copy",
+"checks": 30,
+"claim_index": 3,
+"event": "ev_sha256:7fa72ef1e4733030ac9d3ff6c1a7d343294f14448859e3507a124fa43f3203ba",
+"failures": 0,
+"kind": "predicts",
+"marks": {
+"T1": [
+"no_receipt",
+"transmitted_unit"
+],
+"T2": [
+"no_receipt",
+"transmitted_unit"
+]
+},
+"not_applicable_reason": null,
+"runner_step": "step_copying",
+"verdict": "holds",
+"world": "R2.w_nest"
+},
+{
+"account": "R2.G_copy",
+"checks": 30,
+"claim_index": 3,
+"event": "ev_sha256:225a81dea8d6801247330a8a000936de8a4898ad1630fcf04cfe1f5fa8e9345d",
+"failures": 0,
+"kind": "predicts",
+"marks": {
+"T1": [
+"no_receipt",
+"transmitted_unit"
+],
+"T2": [
+"no_receipt",
+"transmitted_unit"
+]
+},
+"not_applicable_reason": null,
+"runner_step": "step_copying",
+"verdict": "holds",
+"world": "R2.w_tail"
+},
+{
+"account": "R2.G_copy",
+"checks": 30,
+"claim_index": 3,
+"event": "ev_sha256:7fa90a214e535e234c9ad707c837b09b9873860c5a698b8ba4e413abd5f26233",
+"failures": 0,
+"kind": "predicts",
+"marks": {
+"T1": [
+"no_receipt",
+"transmitted_unit"
+],
+"T2": [
+"no_receipt",
+"transmitted_unit"
+]
+},
+"not_applicable_reason": null,
+"runner_step": "step_copying",
+"verdict": "holds",
+"world": "R2.w_tail_harm"
+},
+{
+"account": "R2.G_copy",
+"checks": 40,
+"claim_index": 4,
+"event": "ev_sha256:f2c6060a53a1c0accfda82ae79572f4f05e2e48000613ab7839eb4ad1fb1de76",
+"failures": 0,
+"kind": "predicts",
+"marks": {
+"T1": [
+"no_receipt",
+"transmitted_unit"
+],
+"T2": [
+"no_receipt",
+"transmitted_unit"
+]
+},
+"not_applicable_reason": null,
+"runner_step": "step_copying",
+"verdict": "holds",
+"world": "X.W0"
+},
+{
+"account": "R2.G_copy",
+"checks": 40,
+"claim_index": 4,
+"event": "ev_sha256:e280a9eb75f1c7f880761e4be49fbbd9f79edd1b5e07b7c27aa4edf1c3f56d01",
+"failures": 0,
+"kind": "predicts",
+"marks": {
+"T1": [
+"no_receipt",
+"transmitted_unit"
+],
+"T2": [
+"no_receipt",
+"transmitted_unit"
+]
+},
+"not_applicable_reason": null,
+"runner_step": "step_copying",
+"verdict": "holds",
+"world": "X.W1"
+},
+{
+"account": "R2.G_copy",
+"checks": 40,
+"claim_index": 4,
+"event": "ev_sha256:96f48d94e05fcaced383ef8ff37fb992a6144741534c201766a6ed13c7791502",
+"failures": 0,
+"kind": "predicts",
+"marks": {
+"T1": [
+"no_receipt",
+"transmitted_unit"
+],
+"T2": [
+"no_receipt",
+"transmitted_unit"
+]
+},
+"not_applicable_reason": null,
+"runner_step": "step_copying",
+"verdict": "holds",
+"world": "X.W2"
+},
+{
+"account": "R2.G_copy",
+"checks": 40,
+"claim_index": 4,
+"event": "ev_sha256:aa9cbc0843c52228fe96850e3ab8d2b85e1d7fac52f34caaae4b58721dccabc4",
+"failures": 0,
+"kind": "predicts",
+"marks": {
+"T1": [
+"no_receipt",
+"transmitted_unit"
+],
+"T2": [
+"no_receipt",
+"transmitted_unit"
+]
+},
+"not_applicable_reason": null,
+"runner_step": "step_copying",
+"verdict": "holds",
+"world": "X.W3"
+},
+{
+"account": "R2.G_copy",
+"checks": 40,
+"claim_index": 4,
+"event": "ev_sha256:395dd12928b4a33af928af2c23b63475cc18e5080abb16a94e39013ac0d07487",
+"failures": 0,
+"kind": "predicts",
+"marks": {
+"T1": [
+"no_receipt",
+"transmitted_unit"
+],
+"T2": [
+"no_receipt",
+"transmitted_unit"
+]
+},
+"not_applicable_reason": null,
+"runner_step": "step_copying",
+"verdict": "holds",
+"world": "X.W4"
+},
+{
+"account": "R2.G_copy",
+"checks": 40,
+"claim_index": 4,
+"event": "ev_sha256:b73ec5dc022f6a09f1b475f4d87b48f363673357d07f8bfbbe5247a45111e09d",
+"failures": 0,
+"kind": "predicts",
+"marks": {
+"T1": [
+"no_receipt",
+"transmitted_unit"
+],
+"T2": [
+"no_receipt",
+"transmitted_unit"
+]
+},
+"not_applicable_reason": null,
+"runner_step": "step_copying",
+"verdict": "holds",
+"world": "X.W5"
+},
+{
+"account": "R2.G_copy",
+"checks": 40,
+"claim_index": 4,
+"event": "ev_sha256:2231047f29cedcad522f72b99c9911d361364afd1e96190ffd1b1d1847495ab7",
+"failures": 0,
+"kind": "predicts",
+"marks": {
+"T1": [
+"no_receipt",
+"transmitted_unit"
+],
+"T2": [
+"no_receipt",
+"transmitted_unit"
+]
+},
+"not_applicable_reason": null,
+"runner_step": "step_copying",
+"verdict": "holds",
+"world": "X.W6"
+},
+{
+"account": "R2.G_copy",
+"checks": null,
+"claim_index": 4,
+"event": "ev_sha256:0a10d99fb37dd8745a9509a0b95f258616647196f93305384ddd86d105226941",
+"failures": null,
+"kind": "predicts",
+"marks": {
+"T1": [],
+"T2": []
+},
+"not_applicable_reason": "blending: the runner does not run this world",
+"runner_step": "not run",
+"verdict": "not applicable",
+"world": "X.B1"
+},
+{
+"account": "R2.G_copy",
+"checks": 40,
+"claim_index": 4,
+"event": "ev_sha256:2bde34c5c016b0b7d9b8d41a95cb089a4791581eaa904de48a642b8b96edb855",
+"failures": 0,
+"kind": "predicts",
+"marks": {
+"T1": [
+"no_receipt",
+"transmitted_unit"
+],
+"T2": [
+"no_receipt",
+"transmitted_unit"
+]
+},
+"not_applicable_reason": null,
+"runner_step": "step_copying",
+"verdict": "holds",
+"world": "R1.W_drive"
+},
+{
+"account": "R2.G_copy",
+"checks": 40,
+"claim_index": 4,
+"event": "ev_sha256:5bb7793791b485f868cd49d4e981d702ec81861bbd124a32081effd0860e5ded",
+"failures": 0,
+"kind": "predicts",
+"marks": {
+"T1": [
+"no_receipt",
+"transmitted_unit"
+],
+"T2": [
+"no_receipt",
+"transmitted_unit"
+]
+},
+"not_applicable_reason": null,
+"runner_step": "step_copying",
+"verdict": "holds",
+"world": "R1.W_plain"
+},
+{
+"account": "R2.G_copy",
+"checks": 30,
+"claim_index": 4,
+"event": "ev_sha256:f5f37a315c1207d092035c0d577e9db4efc29fdef30288d84a9bc50ff28a585d",
+"failures": 0,
+"kind": "predicts",
+"marks": {
+"T1": [
+"no_receipt",
+"transmitted_unit"
+],
+"T2": [
+"no_receipt",
+"transmitted_unit"
+]
+},
+"not_applicable_reason": null,
+"runner_step": "step_copying",
+"verdict": "holds",
+"world": "R2.w_drive"
+},
+{
+"account": "R2.G_copy",
+"checks": 30,
+"claim_index": 4,
+"event": "ev_sha256:d0d365aa022d0d805b4cc254de8ff745b338da7898b7b92841b12f6a69ca7540",
+"failures": 0,
+"kind": "predicts",
+"marks": {
+"T1": [
+"no_receipt",
+"transmitted_unit"
+],
+"T2": [
+"no_receipt",
+"transmitted_unit"
+]
+},
+"not_applicable_reason": null,
+"runner_step": "step_copying",
+"verdict": "holds",
+"world": "R2.w_hindered"
+},
+{
+"account": "R2.G_copy",
+"checks": 30,
+"claim_index": 4,
+"event": "ev_sha256:265fa4f8a0b62bdc72d9c3f3198f7b18e0c1cb3aae33de9dd3260a7abebb0d62",
+"failures": 0,
+"kind": "predicts",
+"marks": {
+"T1": [
+"no_receipt",
+"transmitted_unit"
+],
+"T2": [
+"no_receipt",
+"transmitted_unit"
+]
+},
+"not_applicable_reason": null,
+"runner_step": "step_copying",
+"verdict": "holds",
+"world": "R2.w_agree"
+},
+{
+"account": "R2.G_copy",
+"checks": 30,
+"claim_index": 4,
+"event": "ev_sha256:71062778e0259f9a267f7e00df0401d52c7c32c33f57b9d7d597c1c8267db7d2",
+"failures": 0,
+"kind": "predicts",
+"marks": {
+"T1": [
+"no_receipt",
+"transmitted_unit"
+],
+"T2": [
+"no_receipt",
+"transmitted_unit"
+]
+},
+"not_applicable_reason": null,
+"runner_step": "step_copying",
+"verdict": "holds",
+"world": "R2.w_nest"
+},
+{
+"account": "R2.G_copy",
+"checks": 30,
+"claim_index": 4,
+"event": "ev_sha256:bfb248168163f7a3d04130cf576bf0eff72b3e8fe2ea2f149b494da06cec31e4",
+"failures": 0,
+"kind": "predicts",
+"marks": {
+"T1": [
+"no_receipt",
+"transmitted_unit"
+],
+"T2": [
+"no_receipt",
+"transmitted_unit"
+]
+},
+"not_applicable_reason": null,
+"runner_step": "step_copying",
+"verdict": "holds",
+"world": "R2.w_tail"
+},
+{
+"account": "R2.G_copy",
+"checks": 30,
+"claim_index": 4,
+"event": "ev_sha256:41330b0cf3d977ea3ff321f35f3eced01301d31b88910001d81f18f10d1dfea8",
+"failures": 0,
+"kind": "predicts",
+"marks": {
+"T1": [
+"no_receipt",
+"transmitted_unit"
+],
+"T2": [
+"no_receipt",
+"transmitted_unit"
+]
+},
+"not_applicable_reason": null,
+"runner_step": "step_copying",
+"verdict": "holds",
+"world": "R2.w_tail_harm"
+},
+{
+"account": "R2.G_copy",
+"checks": 40,
+"claim_index": 5,
+"event": "ev_sha256:2fc63239d852954806c80d8cfe503c00a44093140622f10e03cef68cc69e9104",
+"failures": 0,
+"kind": "predicts",
+"marks": {
+"T1": [
+"no_receipt",
+"transmitted_unit"
+],
+"T2": [
+"no_receipt",
+"transmitted_unit"
+]
+},
+"not_applicable_reason": null,
+"runner_step": "step_copying",
+"verdict": "holds",
+"world": "X.W0"
+},
+{
+"account": "R2.G_copy",
+"checks": 40,
+"claim_index": 5,
+"event": "ev_sha256:d948098e11676b5d4b3d69785fb2df634a76b47522e2f3ebc33b16ac0f726278",
+"failures": 0,
+"kind": "predicts",
+"marks": {
+"T1": [
+"no_receipt",
+"transmitted_unit"
+],
+"T2": [
+"no_receipt",
+"transmitted_unit"
+]
+},
+"not_applicable_reason": null,
+"runner_step": "step_copying",
+"verdict": "holds",
+"world": "X.W1"
+},
+{
+"account": "R2.G_copy",
+"checks": 40,
+"claim_index": 5,
+"event": "ev_sha256:e4d1c29504fa3b1ca7b3633d65a9afe52cd615366b670b4e0b3caca8f9f2061f",
+"failures": 0,
+"kind": "predicts",
+"marks": {
+"T1": [
+"no_receipt",
+"transmitted_unit"
+],
+"T2": [
+"no_receipt",
+"transmitted_unit"
+]
+},
+"not_applicable_reason": null,
+"runner_step": "step_copying",
+"verdict": "holds",
+"world": "X.W2"
+},
+{
+"account": "R2.G_copy",
+"checks": 40,
+"claim_index": 5,
+"event": "ev_sha256:7e71f3944264d62bd76de872c512c918f1de87829de4a6bc9e47326adeae1b57",
+"failures": 0,
+"kind": "predicts",
+"marks": {
+"T1": [
+"no_receipt",
+"transmitted_unit"
+],
+"T2": [
+"no_receipt",
+"transmitted_unit"
+]
+},
+"not_applicable_reason": null,
+"runner_step": "step_copying",
+"verdict": "holds",
+"world": "X.W3"
+},
+{
+"account": "R2.G_copy",
+"checks": 40,
+"claim_index": 5,
+"event": "ev_sha256:b00174ff1801792a4bd6950f8ff8b7154603067dacb0ca59be22295345d2af14",
+"failures": 0,
+"kind": "predicts",
+"marks": {
+"T1": [
+"no_receipt",
+"transmitted_unit"
+],
+"T2": [
+"no_receipt",
+"transmitted_unit"
+]
+},
+"not_applicable_reason": null,
+"runner_step": "step_copying",
+"verdict": "holds",
+"world": "X.W4"
+},
+{
+"account": "R2.G_copy",
+"checks": 40,
+"claim_index": 5,
+"event": "ev_sha256:704510fc8baa0fb50c09d14a428194c2717b545829ec0fffe08f499a7d798509",
+"failures": 0,
+"kind": "predicts",
+"marks": {
+"T1": [
+"no_receipt",
+"transmitted_unit"
+],
+"T2": [
+"no_receipt",
+"transmitted_unit"
+]
+},
+"not_applicable_reason": null,
+"runner_step": "step_copying",
+"verdict": "holds",
+"world": "X.W5"
+},
+{
+"account": "R2.G_copy",
+"checks": 40,
+"claim_index": 5,
+"event": "ev_sha256:c764ae8e063f6efa5fb66c3e7c327f27adab42339f95b6a43a6e879c9d424958",
+"failures": 0,
+"kind": "predicts",
+"marks": {
+"T1": [
+"no_receipt",
+"transmitted_unit"
+],
+"T2": [
+"no_receipt",
+"transmitted_unit"
+]
+},
+"not_applicable_reason": null,
+"runner_step": "step_copying",
+"verdict": "holds",
+"world": "X.W6"
+},
+{
+"account": "R2.G_copy",
+"checks": null,
+"claim_index": 5,
+"event": "ev_sha256:bb94ba66932b400ad9d87fb0e337e04f0ac9814229fafd5b3deddc381f13f874",
+"failures": null,
+"kind": "predicts",
+"marks": {
+"T1": [],
+"T2": []
+},
+"not_applicable_reason": "blending: the runner does not run this world",
+"runner_step": "not run",
+"verdict": "not applicable",
+"world": "X.B1"
+},
+{
+"account": "R2.G_copy",
+"checks": 40,
+"claim_index": 5,
+"event": "ev_sha256:ed0d2ca83a9796258c40ce3a649374d5f0e4525df90d50d3f8e73aa1936fce3a",
+"failures": 0,
+"kind": "predicts",
+"marks": {
+"T1": [
+"no_receipt",
+"transmitted_unit"
+],
+"T2": [
+"no_receipt",
+"transmitted_unit"
+]
+},
+"not_applicable_reason": null,
+"runner_step": "step_copying",
+"verdict": "holds",
+"world": "R1.W_drive"
+},
+{
+"account": "R2.G_copy",
+"checks": 40,
+"claim_index": 5,
+"event": "ev_sha256:111264f47d856f66311b5867456d96663db3a632c80c583b883395f297bfdc36",
+"failures": 0,
+"kind": "predicts",
+"marks": {
+"T1": [
+"no_receipt",
+"transmitted_unit"
+],
+"T2": [
+"no_receipt",
+"transmitted_unit"
+]
+},
+"not_applicable_reason": null,
+"runner_step": "step_copying",
+"verdict": "holds",
+"world": "R1.W_plain"
+},
+{
+"account": "R2.G_copy",
+"checks": 30,
+"claim_index": 5,
+"event": "ev_sha256:45b851d8451ed05bc3264b3b26fda11f6afb837397d787486eacb5e96b844894",
+"failures": 0,
+"kind": "predicts",
+"marks": {
+"T1": [
+"no_receipt",
+"transmitted_unit"
+],
+"T2": [
+"no_receipt",
+"transmitted_unit"
+]
+},
+"not_applicable_reason": null,
+"runner_step": "step_copying",
+"verdict": "holds",
+"world": "R2.w_drive"
+},
+{
+"account": "R2.G_copy",
+"checks": 30,
+"claim_index": 5,
+"event": "ev_sha256:6d3661e32c577c7ace58c8b9c0406d974da45c81840e1f89f52c426287d5d499",
+"failures": 0,
+"kind": "predicts",
+"marks": {
+"T1": [
+"no_receipt",
+"transmitted_unit"
+],
+"T2": [
+"no_receipt",
+"transmitted_unit"
+]
+},
+"not_applicable_reason": null,
+"runner_step": "step_copying",
+"verdict": "holds",
+"world": "R2.w_hindered"
+},
+{
+"account": "R2.G_copy",
+"checks": 30,
+"claim_index": 5,
+"event": "ev_sha256:a704efd1acbdc4f0cf6582c2ea94fdcdbdd9968e5bd72c70b6934caaa2620cde",
+"failures": 0,
+"kind": "predicts",
+"marks": {
+"T1": [
+"no_receipt",
+"transmitted_unit"
+],
+"T2": [
+"no_receipt",
+"transmitted_unit"
+]
+},
+"not_applicable_reason": null,
+"runner_step": "step_copying",
+"verdict": "holds",
+"world": "R2.w_agree"
+},
+{
+"account": "R2.G_copy",
+"checks": 30,
+"claim_index": 5,
+"event": "ev_sha256:111152aee8fe8a8e960764b000e56fbf49bf0bd15fce135bfb0c02d2e1dc110e",
+"failures": 0,
+"kind": "predicts",
+"marks": {
+"T1": [
+"no_receipt",
+"transmitted_unit"
+],
+"T2": [
+"no_receipt",
+"transmitted_unit"
+]
+},
+"not_applicable_reason": null,
+"runner_step": "step_copying",
+"verdict": "holds",
+"world": "R2.w_nest"
+},
+{
+"account": "R2.G_copy",
+"checks": 30,
+"claim_index": 5,
+"event": "ev_sha256:f5a376f1b928116d6eb86edd2e33fdca8a750356e59699965386f67cc8a0ab64",
+"failures": 0,
+"kind": "predicts",
+"marks": {
+"T1": [
+"no_receipt",
+"transmitted_unit"
+],
+"T2": [
+"no_receipt",
+"transmitted_unit"
+]
+},
+"not_applicable_reason": null,
+"runner_step": "step_copying",
+"verdict": "holds",
+"world": "R2.w_tail"
+},
+{
+"account": "R2.G_copy",
+"checks": 30,
+"claim_index": 5,
+"event": "ev_sha256:9b70b3ea66fb49877587ef24974ffcd733ab50ac11ed8028a13d2976723faf4b",
+"failures": 0,
+"kind": "predicts",
+"marks": {
+"T1": [
+"no_receipt",
+"transmitted_unit"
+],
+"T2": [
+"no_receipt",
+"transmitted_unit"
+]
+},
+"not_applicable_reason": null,
+"runner_step": "step_copying",
+"verdict": "holds",
+"world": "R2.w_tail_harm"
+},
+{
+"account": "R2.O",
+"checks": 80,
+"claim_index": 0,
+"event": "ev_sha256:638aadf66ec104587c8126415d1846c4d4af812f748a0ed856d3fc361939b113",
+"failures": 0,
+"kind": "follows",
+"marks": {
+"T1": [],
+"T2": []
+},
+"not_applicable_reason": null,
+"runner_step": "step_copying",
+"verdict": "holds",
+"world": "X.W0"
+},
+{
+"account": "R2.O",
+"checks": 80,
+"claim_index": 0,
+"event": "ev_sha256:6770c6551edbf7c83def4091c7a80332d1190d8fb14b6fb88bf164f4a01adbb1",
+"failures": 0,
+"kind": "follows",
+"marks": {
+"T1": [],
+"T2": []
+},
+"not_applicable_reason": null,
+"runner_step": "step_copying",
+"verdict": "holds",
+"world": "X.W1"
+},
+{
+"account": "R2.O",
+"checks": 67,
+"claim_index": 0,
+"event": "ev_sha256:7ef61cd419b11133bab898c049d617cd99608c6e6cbb7c3ce958b8cfdfee5dfb",
+"failures": 54,
+"kind": "follows",
+"marks": {
+"T1": [],
+"T2": []
+},
+"not_applicable_reason": null,
+"runner_step": "step_copying",
+"verdict": "fails",
+"world": "X.W2"
+},
+{
+"account": "R2.O",
+"checks": 80,
+"claim_index": 0,
+"event": "ev_sha256:6b179171731d16b6e64685f43a822ddb3c0eaecf6594a3dfc0b65d1f3130b3c5",
+"failures": 80,
+"kind": "follows",
+"marks": {
+"T1": [],
+"T2": []
+},
+"not_applicable_reason": null,
+"runner_step": "step_copying",
+"verdict": "fails",
+"world": "X.W3"
+},
+{
+"account": "R2.O",
+"checks": 80,
+"claim_index": 0,
+"event": "ev_sha256:8a23a66c5a73ca0074a3d2193d558779fd23ef5a595bbdbfebb2f4e6ebf5f49b",
+"failures": 80,
+"kind": "follows",
+"marks": {
+"T1": [],
+"T2": []
+},
+"not_applicable_reason": null,
+"runner_step": "step_copying",
+"verdict": "fails",
+"world": "X.W4"
+},
+{
+"account": "R2.O",
+"checks": 80,
+"claim_index": 0,
+"event": "ev_sha256:6e561ddff691f95a6f39c8265cb50d01c0f8f95c1f775254a9ce70bb2fd526a6",
+"failures": 0,
+"kind": "follows",
+"marks": {
+"T1": [],
+"T2": []
+},
+"not_applicable_reason": null,
+"runner_step": "step_copying",
+"verdict": "holds",
+"world": "X.W5"
+},
+{
+"account": "R2.O",
+"checks": 120,
+"claim_index": 0,
+"event": "ev_sha256:9d43b4ffce5255e0f2e0b878b96c99d88ba9777f36694fca85c4e0042d8672d5",
+"failures": 20,
+"kind": "follows",
+"marks": {
+"T1": [],
+"T2": []
+},
+"not_applicable_reason": null,
+"runner_step": "step_copying",
+"verdict": "fails",
+"world": "X.W6"
+},
+{
+"account": "R2.O",
+"checks": null,
+"claim_index": 0,
+"event": "ev_sha256:95ddc474e98ef7e25566cc8ec99dc77e11887982459d6d65301544eeb86bd7df",
+"failures": null,
+"kind": "follows",
+"marks": {
+"T1": [],
+"T2": []
+},
+"not_applicable_reason": "the primitives are defined for copying worlds only",
+"runner_step": "not run",
+"verdict": "not applicable",
+"world": "X.B1"
+},
+{
+"account": "R2.O",
+"checks": 78,
+"claim_index": 0,
+"event": "ev_sha256:27db29e50b469c03f75a0e801bc69d3c9091eeba37f9020f3772d2c4b65e0077",
+"failures": 76,
+"kind": "follows",
+"marks": {
+"T1": [],
+"T2": []
+},
+"not_applicable_reason": null,
+"runner_step": "step_copying",
+"verdict": "fails",
+"world": "R1.W_drive"
+},
+{
+"account": "R2.O",
+"checks": 80,
+"claim_index": 0,
+"event": "ev_sha256:2dc58151d6337cf2dcd2a406caaa21160dddd5d91159e2c01c25e4284c8c867a",
+"failures": 0,
+"kind": "follows",
+"marks": {
+"T1": [],
+"T2": []
+},
+"not_applicable_reason": null,
+"runner_step": "step_copying",
+"verdict": "holds",
+"world": "R1.W_plain"
+},
+{
+"account": "R2.O",
+"checks": 58,
+"claim_index": 0,
+"event": "ev_sha256:8f6c24bd59e4e9b03c2aad151cdddc9b35aa12fbd01ddf034f03ef5bedb3d4b1",
+"failures": 56,
+"kind": "follows",
+"marks": {
+"T1": [],
+"T2": []
+},
+"not_applicable_reason": null,
+"runner_step": "step_copying",
+"verdict": "fails",
+"world": "R2.w_drive"
+},
+{
+"account": "R2.O",
+"checks": 60,
+"claim_index": 0,
+"event": "ev_sha256:fa452daaa00aa3eef6401febadb56164025239021c0e69793e42e898a34aab91",
+"failures": 60,
+"kind": "follows",
+"marks": {
+"T1": [],
+"T2": []
+},
+"not_applicable_reason": null,
+"runner_step": "step_copying",
+"verdict": "fails",
+"world": "R2.w_hindered"
+},
+{
+"account": "R2.O",
+"checks": 60,
+"claim_index": 0,
+"event": "ev_sha256:7847c4bc01c55b1761807afffc2605071178ac0314f5e7cac892523ad1554b48",
+"failures": 0,
+"kind": "follows",
+"marks": {
+"T1": [],
+"T2": []
+},
+"not_applicable_reason": null,
+"runner_step": "step_copying",
+"verdict": "holds",
+"world": "R2.w_agree"
+},
+{
+"account": "R2.O",
+"checks": 60,
+"claim_index": 0,
+"event": "ev_sha256:2d0b14dac09ada776c58f4846a6137e596c0b5fb598cbddb52a9ad4ae43cdcc6",
+"failures": 60,
+"kind": "follows",
+"marks": {
+"T1": [],
+"T2": []
+},
+"not_applicable_reason": null,
+"runner_step": "step_copying",
+"verdict": "fails",
+"world": "R2.w_nest"
+},
+{
+"account": "R2.O",
+"checks": 59,
+"claim_index": 0,
+"event": "ev_sha256:86718b9b96cb88714a2ad4bbcc33cfe5792a41d763a4c5fe51fe70f2063dc156",
+"failures": 58,
+"kind": "follows",
+"marks": {
+"T1": [],
+"T2": []
+},
+"not_applicable_reason": null,
+"runner_step": "step_copying",
+"verdict": "fails",
+"world": "R2.w_tail"
+},
+{
+"account": "R2.O",
+"checks": 60,
+"claim_index": 0,
+"event": "ev_sha256:6b4e8acf3c3a12c6a4b9a2f743d984e1cc574fadcd9a995cf63c0d45ada5ca8b",
+"failures": 0,
+"kind": "follows",
+"marks": {
+"T1": [],
+"T2": []
+},
+"not_applicable_reason": null,
+"runner_step": "step_copying",
+"verdict": "holds",
+"world": "R2.w_tail_harm"
+},
+{
+"account": "R2.O",
+"checks": 80,
+"claim_index": 1,
+"event": "ev_sha256:f1259f1f04d4ece215e212f1f4ee98c8d93918404831b6e1d216ca1064ff61bb",
+"failures": 0,
+"kind": "follows",
+"marks": {
+"T1": [],
+"T2": []
+},
+"not_applicable_reason": null,
+"runner_step": "step_copying",
+"verdict": "holds",
+"world": "X.W0"
+},
+{
+"account": "R2.O",
+"checks": 80,
+"claim_index": 1,
+"event": "ev_sha256:5c0d37293926ee86b5a27a99ad69e7bd2470b572b352690805fcf37a33a2b408",
+"failures": 0,
+"kind": "follows",
+"marks": {
+"T1": [],
+"T2": []
+},
+"not_applicable_reason": null,
+"runner_step": "step_copying",
+"verdict": "holds",
+"world": "X.W1"
+},
+{
+"account": "R2.O",
+"checks": 67,
+"claim_index": 1,
+"event": "ev_sha256:fb6005eb8c12fba83d06be2555bb176f11af479d68de6112591e3f2635bf2cd6",
+"failures": 54,
+"kind": "follows",
+"marks": {
+"T1": [],
+"T2": []
+},
+"not_applicable_reason": null,
+"runner_step": "step_copying",
+"verdict": "fails",
+"world": "X.W2"
+},
+{
+"account": "R2.O",
+"checks": 80,
+"claim_index": 1,
+"event": "ev_sha256:f72d1a07dd06e25919bf376cd0e7b0444f807ac9c95b809ebacdce6a28e234d1",
+"failures": 80,
+"kind": "follows",
+"marks": {
+"T1": [],
+"T2": []
+},
+"not_applicable_reason": null,
+"runner_step": "step_copying",
+"verdict": "fails",
+"world": "X.W3"
+},
+{
+"account": "R2.O",
+"checks": 80,
+"claim_index": 1,
+"event": "ev_sha256:5475ff62e835de9181a6daefa4c64d19dd75b7caeb6d71545f78a8578276ea11",
+"failures": 80,
+"kind": "follows",
+"marks": {
+"T1": [],
+"T2": []
+},
+"not_applicable_reason": null,
+"runner_step": "step_copying",
+"verdict": "fails",
+"world": "X.W4"
+},
+{
+"account": "R2.O",
+"checks": 80,
+"claim_index": 1,
+"event": "ev_sha256:70efe53e003e27187112c82b66d37616276cd68eebce03a9db7ff8c0afaaac40",
+"failures": 0,
+"kind": "follows",
+"marks": {
+"T1": [],
+"T2": []
+},
+"not_applicable_reason": null,
+"runner_step": "step_copying",
+"verdict": "holds",
+"world": "X.W5"
+},
+{
+"account": "R2.O",
+"checks": 120,
+"claim_index": 1,
+"event": "ev_sha256:0498edeb30305f82407db7651b49c765e05fcf6e145cc1961d87c4ed8a46d264",
+"failures": 20,
+"kind": "follows",
+"marks": {
+"T1": [],
+"T2": []
+},
+"not_applicable_reason": null,
+"runner_step": "step_copying",
+"verdict": "fails",
+"world": "X.W6"
+},
+{
+"account": "R2.O",
+"checks": null,
+"claim_index": 1,
+"event": "ev_sha256:35cbe41a101902080102791131b6114acd26ba27b3c036a2323d79e9a3fb6ca3",
+"failures": null,
+"kind": "follows",
+"marks": {
+"T1": [],
+"T2": []
+},
+"not_applicable_reason": "the primitives are defined for copying worlds only",
+"runner_step": "not run",
+"verdict": "not applicable",
+"world": "X.B1"
+},
+{
+"account": "R2.O",
+"checks": 78,
+"claim_index": 1,
+"event": "ev_sha256:534bef4970b7c2751db265d0a73765f48d8774bce05e0498a2db65e491c47dfb",
+"failures": 76,
+"kind": "follows",
+"marks": {
+"T1": [],
+"T2": []
+},
+"not_applicable_reason": null,
+"runner_step": "step_copying",
+"verdict": "fails",
+"world": "R1.W_drive"
+},
+{
+"account": "R2.O",
+"checks": 80,
+"claim_index": 1,
+"event": "ev_sha256:30e43ca03d38da3e9df17795ac3d668eae5aa397d9de8b5e6c039bc9491f5d9e",
+"failures": 0,
+"kind": "follows",
+"marks": {
+"T1": [],
+"T2": []
+},
+"not_applicable_reason": null,
+"runner_step": "step_copying",
+"verdict": "holds",
+"world": "R1.W_plain"
+},
+{
+"account": "R2.O",
+"checks": 58,
+"claim_index": 1,
+"event": "ev_sha256:ed1562002fbf3f3cb611d3ff4dff56cd3f41fea07cc682ea1ae5e6dfc8025ab3",
+"failures": 56,
+"kind": "follows",
+"marks": {
+"T1": [],
+"T2": []
+},
+"not_applicable_reason": null,
+"runner_step": "step_copying",
+"verdict": "fails",
+"world": "R2.w_drive"
+},
+{
+"account": "R2.O",
+"checks": 60,
+"claim_index": 1,
+"event": "ev_sha256:e812d63675a18a3797bcf8f059545631b7e277f0b4181cd543a05e85992c60f9",
+"failures": 60,
+"kind": "follows",
+"marks": {
+"T1": [],
+"T2": []
+},
+"not_applicable_reason": null,
+"runner_step": "step_copying",
+"verdict": "fails",
+"world": "R2.w_hindered"
+},
+{
+"account": "R2.O",
+"checks": 60,
+"claim_index": 1,
+"event": "ev_sha256:7cfe3350b7fe38dfd6ce487cbb6d56e7bb5ed8ec5f9277e359f0e7364acc5b74",
+"failures": 0,
+"kind": "follows",
+"marks": {
+"T1": [],
+"T2": []
+},
+"not_applicable_reason": null,
+"runner_step": "step_copying",
+"verdict": "holds",
+"world": "R2.w_agree"
+},
+{
+"account": "R2.O",
+"checks": 60,
+"claim_index": 1,
+"event": "ev_sha256:256a907676a31b764d8915d71ed79520a14b9f64124fc76696a4658e92cf7e25",
+"failures": 60,
+"kind": "follows",
+"marks": {
+"T1": [],
+"T2": []
+},
+"not_applicable_reason": null,
+"runner_step": "step_copying",
+"verdict": "fails",
+"world": "R2.w_nest"
+},
+{
+"account": "R2.O",
+"checks": 59,
+"claim_index": 1,
+"event": "ev_sha256:1c7be4e3f2c2f47f696833cb00ab834cbdf693d31aaa930732f0f649437b3a8f",
+"failures": 58,
+"kind": "follows",
+"marks": {
+"T1": [],
+"T2": []
+},
+"not_applicable_reason": null,
+"runner_step": "step_copying",
+"verdict": "fails",
+"world": "R2.w_tail"
+},
+{
+"account": "R2.O",
+"checks": 60,
+"claim_index": 1,
+"event": "ev_sha256:b13ff11a0d2caa3903d595d1757df880483d2092291001cc71068df0954bc9db",
+"failures": 0,
+"kind": "follows",
+"marks": {
+"T1": [],
+"T2": []
+},
+"not_applicable_reason": null,
+"runner_step": "step_copying",
+"verdict": "holds",
+"world": "R2.w_tail_harm"
+},
+{
+"account": "R2.O",
+"checks": 80,
+"claim_index": 2,
+"event": "ev_sha256:0d69e01ab36a48c42afc3ee2514fb021b2af5d3dfa03103f1078a08aa5f1af94",
+"failures": 0,
+"kind": "follows",
+"marks": {
+"T1": [],
+"T2": []
+},
+"not_applicable_reason": null,
+"runner_step": "step_copying",
+"verdict": "holds",
+"world": "X.W0"
+},
+{
+"account": "R2.O",
+"checks": 80,
+"claim_index": 2,
+"event": "ev_sha256:ad639d4b3bb52ea8e300e6cc90a52c146fb429f395e2ef6199ef8ee6e54c6bd4",
+"failures": 0,
+"kind": "follows",
+"marks": {
+"T1": [],
+"T2": []
+},
+"not_applicable_reason": null,
+"runner_step": "step_copying",
+"verdict": "holds",
+"world": "X.W1"
+},
+{
+"account": "R2.O",
+"checks": 67,
+"claim_index": 2,
+"event": "ev_sha256:b19f50312740a1c5cbd1f9021a1279f86334c8165e7ca9d5dbb216e4f14b17c7",
+"failures": 54,
+"kind": "follows",
+"marks": {
+"T1": [],
+"T2": []
+},
+"not_applicable_reason": null,
+"runner_step": "step_copying",
+"verdict": "fails",
+"world": "X.W2"
+},
+{
+"account": "R2.O",
+"checks": 80,
+"claim_index": 2,
+"event": "ev_sha256:9e8213603edbe47a790686f5083b3aef8231423725cf68eeb34c7683e8ac4445",
+"failures": 80,
+"kind": "follows",
+"marks": {
+"T1": [],
+"T2": []
+},
+"not_applicable_reason": null,
+"runner_step": "step_copying",
+"verdict": "fails",
+"world": "X.W3"
+},
+{
+"account": "R2.O",
+"checks": 80,
+"claim_index": 2,
+"event": "ev_sha256:6f43e4493f221160f7694024922f50689b79de03952dd0a433ac25eee51d0007",
+"failures": 80,
+"kind": "follows",
+"marks": {
+"T1": [],
+"T2": []
+},
+"not_applicable_reason": null,
+"runner_step": "step_copying",
+"verdict": "fails",
+"world": "X.W4"
+},
+{
+"account": "R2.O",
+"checks": 80,
+"claim_index": 2,
+"event": "ev_sha256:64d2d42bd825dd17dea859c4febe9d9ac1f4d9ea35b00250bdc5260ca7b44d97",
+"failures": 0,
+"kind": "follows",
+"marks": {
+"T1": [],
+"T2": []
+},
+"not_applicable_reason": null,
+"runner_step": "step_copying",
+"verdict": "holds",
+"world": "X.W5"
+},
+{
+"account": "R2.O",
+"checks": 120,
+"claim_index": 2,
+"event": "ev_sha256:4a87cd90197089371f4a87c6bfa804a82a16b20a875642f2183915f187e40c35",
+"failures": 20,
+"kind": "follows",
+"marks": {
+"T1": [],
+"T2": []
+},
+"not_applicable_reason": null,
+"runner_step": "step_copying",
+"verdict": "fails",
+"world": "X.W6"
+},
+{
+"account": "R2.O",
+"checks": null,
+"claim_index": 2,
+"event": "ev_sha256:be2b8881d76cabcd4a79f97365b977a66d10522502b9b74e11ea8af8228e982a",
+"failures": null,
+"kind": "follows",
+"marks": {
+"T1": [],
+"T2": []
+},
+"not_applicable_reason": "the primitives are defined for copying worlds only",
+"runner_step": "not run",
+"verdict": "not applicable",
+"world": "X.B1"
+},
+{
+"account": "R2.O",
+"checks": 78,
+"claim_index": 2,
+"event": "ev_sha256:de028de27497ca23d6474d763b7d4b2bc02e6fc8e923b4ff48e7a2cbd238c2e8",
+"failures": 76,
+"kind": "follows",
+"marks": {
+"T1": [],
+"T2": []
+},
+"not_applicable_reason": null,
+"runner_step": "step_copying",
+"verdict": "fails",
+"world": "R1.W_drive"
+},
+{
+"account": "R2.O",
+"checks": 80,
+"claim_index": 2,
+"event": "ev_sha256:8ae420ee931708b3a9e4042a6dce53ae1cbf15947bd4c2b63edbc944998a1a27",
+"failures": 0,
+"kind": "follows",
+"marks": {
+"T1": [],
+"T2": []
+},
+"not_applicable_reason": null,
+"runner_step": "step_copying",
+"verdict": "holds",
+"world": "R1.W_plain"
+},
+{
+"account": "R2.O",
+"checks": 58,
+"claim_index": 2,
+"event": "ev_sha256:4de0316ed47b9b92c6f14e22c4e559bbe48e1aa625142d1c4e9b432c92474235",
+"failures": 56,
+"kind": "follows",
+"marks": {
+"T1": [],
+"T2": []
+},
+"not_applicable_reason": null,
+"runner_step": "step_copying",
+"verdict": "fails",
+"world": "R2.w_drive"
+},
+{
+"account": "R2.O",
+"checks": 60,
+"claim_index": 2,
+"event": "ev_sha256:2acc22a335f17bc14143b5f0570512838a16bdd8f9d14c8e013647fce2247a44",
+"failures": 60,
+"kind": "follows",
+"marks": {
+"T1": [],
+"T2": []
+},
+"not_applicable_reason": null,
+"runner_step": "step_copying",
+"verdict": "fails",
+"world": "R2.w_hindered"
+},
+{
+"account": "R2.O",
+"checks": 60,
+"claim_index": 2,
+"event": "ev_sha256:9dbd00544b782a87ce7510f459336b255eec24f56d912bb971e8e00c29b57384",
+"failures": 0,
+"kind": "follows",
+"marks": {
+"T1": [],
+"T2": []
+},
+"not_applicable_reason": null,
+"runner_step": "step_copying",
+"verdict": "holds",
+"world": "R2.w_agree"
+},
+{
+"account": "R2.O",
+"checks": 60,
+"claim_index": 2,
+"event": "ev_sha256:4561df03e1657abcd4f6c3446648bfed94bfee173b496717743bfdac5ddce6cc",
+"failures": 60,
+"kind": "follows",
+"marks": {
+"T1": [],
+"T2": []
+},
+"not_applicable_reason": null,
+"runner_step": "step_copying",
+"verdict": "fails",
+"world": "R2.w_nest"
+},
+{
+"account": "R2.O",
+"checks": 59,
+"claim_index": 2,
+"event": "ev_sha256:d3c35e1fd6b902d34ce997890170d773a13d28b5959119f4f37b2575a7a3712b",
+"failures": 58,
+"kind": "follows",
+"marks": {
+"T1": [],
+"T2": []
+},
+"not_applicable_reason": null,
+"runner_step": "step_copying",
+"verdict": "fails",
+"world": "R2.w_tail"
+},
+{
+"account": "R2.O",
+"checks": 60,
+"claim_index": 2,
+"event": "ev_sha256:5a75c5ce5a56e6a540f039ccaae6c2e819a0df2e8fef9f31211e19f4b7af4abb",
+"failures": 0,
+"kind": "follows",
+"marks": {
+"T1": [],
+"T2": []
+},
+"not_applicable_reason": null,
+"runner_step": "step_copying",
+"verdict": "holds",
+"world": "R2.w_tail_harm"
+},
+{
+"account": "R2.O",
+"checks": 80,
+"claim_index": 3,
+"event": "ev_sha256:d4ab004ac635991a3078148cbf7aea613f842bcbce0c542de3409f61d0869efd",
+"failures": 0,
+"kind": "follows",
+"marks": {
+"T1": [],
+"T2": []
+},
+"not_applicable_reason": null,
+"runner_step": "step_copying",
+"verdict": "holds",
+"world": "X.W0"
+},
+{
+"account": "R2.O",
+"checks": 80,
+"claim_index": 3,
+"event": "ev_sha256:0e5cbb30559f1e0a461418c4f0a6b0a513e5c09418608c03f1da3307a16d998a",
+"failures": 0,
+"kind": "follows",
+"marks": {
+"T1": [],
+"T2": []
+},
+"not_applicable_reason": null,
+"runner_step": "step_copying",
+"verdict": "holds",
+"world": "X.W1"
+},
+{
+"account": "R2.O",
+"checks": 67,
+"claim_index": 3,
+"event": "ev_sha256:fce573fb0a099f8f8ee77f5814510c690b8c1f6565030cad2a957be1d68cbcb0",
+"failures": 54,
+"kind": "follows",
+"marks": {
+"T1": [],
+"T2": []
+},
+"not_applicable_reason": null,
+"runner_step": "step_copying",
+"verdict": "fails",
+"world": "X.W2"
+},
+{
+"account": "R2.O",
+"checks": 80,
+"claim_index": 3,
+"event": "ev_sha256:2df93697eb8bad1e03199dd0578cc7d0898d9f5ffcd9ced37310019e56ffc30a",
+"failures": 80,
+"kind": "follows",
+"marks": {
+"T1": [],
+"T2": []
+},
+"not_applicable_reason": null,
+"runner_step": "step_copying",
+"verdict": "fails",
+"world": "X.W3"
+},
+{
+"account": "R2.O",
+"checks": 80,
+"claim_index": 3,
+"event": "ev_sha256:2724acdc98b35e737b72303d6954a74dcc1c1a62e26e9f7074711d4143333938",
+"failures": 80,
+"kind": "follows",
+"marks": {
+"T1": [],
+"T2": []
+},
+"not_applicable_reason": null,
+"runner_step": "step_copying",
+"verdict": "fails",
+"world": "X.W4"
+},
+{
+"account": "R2.O",
+"checks": 80,
+"claim_index": 3,
+"event": "ev_sha256:e01d2d2bbf2c6273959601b72052a996b9fdf35b89a45d6bc78397bd88e85cd6",
+"failures": 0,
+"kind": "follows",
+"marks": {
+"T1": [],
+"T2": []
+},
+"not_applicable_reason": null,
+"runner_step": "step_copying",
+"verdict": "holds",
+"world": "X.W5"
+},
+{
+"account": "R2.O",
+"checks": 120,
+"claim_index": 3,
+"event": "ev_sha256:78ba5eb80f70af38f1f871650ba6311fc6eb642217213e27d3e46b562b568752",
+"failures": 20,
+"kind": "follows",
+"marks": {
+"T1": [],
+"T2": []
+},
+"not_applicable_reason": null,
+"runner_step": "step_copying",
+"verdict": "fails",
+"world": "X.W6"
+},
+{
+"account": "R2.O",
+"checks": null,
+"claim_index": 3,
+"event": "ev_sha256:a75673dd17ebb04f230306540d162d478e6b5b31424f9f9abb0b433a4f02d355",
+"failures": null,
+"kind": "follows",
+"marks": {
+"T1": [],
+"T2": []
+},
+"not_applicable_reason": "the primitives are defined for copying worlds only",
+"runner_step": "not run",
+"verdict": "not applicable",
+"world": "X.B1"
+},
+{
+"account": "R2.O",
+"checks": 78,
+"claim_index": 3,
+"event": "ev_sha256:f4753e47c07c35e24876350cd60c23c3ba67024f2703cf258bff01c812d2ed66",
+"failures": 76,
+"kind": "follows",
+"marks": {
+"T1": [],
+"T2": []
+},
+"not_applicable_reason": null,
+"runner_step": "step_copying",
+"verdict": "fails",
+"world": "R1.W_drive"
+},
+{
+"account": "R2.O",
+"checks": 80,
+"claim_index": 3,
+"event": "ev_sha256:11a8fd1a616ac9abbec356e09b3eb541fd79942699d4c079e15aa7702fabee19",
+"failures": 0,
+"kind": "follows",
+"marks": {
+"T1": [],
+"T2": []
+},
+"not_applicable_reason": null,
+"runner_step": "step_copying",
+"verdict": "holds",
+"world": "R1.W_plain"
+},
+{
+"account": "R2.O",
+"checks": 58,
+"claim_index": 3,
+"event": "ev_sha256:42d146439f21f14b3ca75b7663a7059554b77e7ea665f1fb72e612744f54335a",
+"failures": 56,
+"kind": "follows",
+"marks": {
+"T1": [],
+"T2": []
+},
+"not_applicable_reason": null,
+"runner_step": "step_copying",
+"verdict": "fails",
+"world": "R2.w_drive"
+},
+{
+"account": "R2.O",
+"checks": 60,
+"claim_index": 3,
+"event": "ev_sha256:c78fc8f7497ec2b391d49a31487ad22f31f9cb1a4686ceb313a8ff087c60284f",
+"failures": 60,
+"kind": "follows",
+"marks": {
+"T1": [],
+"T2": []
+},
+"not_applicable_reason": null,
+"runner_step": "step_copying",
+"verdict": "fails",
+"world": "R2.w_hindered"
+},
+{
+"account": "R2.O",
+"checks": 60,
+"claim_index": 3,
+"event": "ev_sha256:add02ebc72a0e216255e44c94e8a80f3860b26c1ac48ae7e78a9e138154a578b",
+"failures": 0,
+"kind": "follows",
+"marks": {
+"T1": [],
+"T2": []
+},
+"not_applicable_reason": null,
+"runner_step": "step_copying",
+"verdict": "holds",
+"world": "R2.w_agree"
+},
+{
+"account": "R2.O",
+"checks": 60,
+"claim_index": 3,
+"event": "ev_sha256:4758d55170ca06b1c447e9fbea5dc3b2b0fec674338b953179c380b626f54d27",
+"failures": 60,
+"kind": "follows",
+"marks": {
+"T1": [],
+"T2": []
+},
+"not_applicable_reason": null,
+"runner_step": "step_copying",
+"verdict": "fails",
+"world": "R2.w_nest"
+},
+{
+"account": "R2.O",
+"checks": 59,
+"claim_index": 3,
+"event": "ev_sha256:fa3116233257918b892749408cc79f312fdf9d80eb1ff301db198f8adda237ad",
+"failures": 58,
+"kind": "follows",
+"marks": {
+"T1": [],
+"T2": []
+},
+"not_applicable_reason": null,
+"runner_step": "step_copying",
+"verdict": "fails",
+"world": "R2.w_tail"
+},
+{
+"account": "R2.O",
+"checks": 60,
+"claim_index": 3,
+"event": "ev_sha256:0d69c19bb407da5544dd393d1a9277bca470936d14f8f1cfff81ca7f3a1d0684",
+"failures": 0,
+"kind": "follows",
+"marks": {
+"T1": [],
+"T2": []
+},
+"not_applicable_reason": null,
+"runner_step": "step_copying",
+"verdict": "holds",
+"world": "R2.w_tail_harm"
+},
+{
+"account": "R2.O",
+"checks": 80,
+"claim_index": 4,
+"event": "ev_sha256:459444e065447d0638f993f241d4c5cc7c9e911ea88c34d4d571afeab313350b",
+"failures": 0,
+"kind": "follows",
+"marks": {
+"T1": [],
+"T2": []
+},
+"not_applicable_reason": null,
+"runner_step": "step_copying",
+"verdict": "holds",
+"world": "X.W0"
+},
+{
+"account": "R2.O",
+"checks": 80,
+"claim_index": 4,
+"event": "ev_sha256:e787b1493c7978e489c7881166eeb5a146e68d07a219cb76af1c758d736adf1d",
+"failures": 0,
+"kind": "follows",
+"marks": {
+"T1": [],
+"T2": []
+},
+"not_applicable_reason": null,
+"runner_step": "step_copying",
+"verdict": "holds",
+"world": "X.W1"
+},
+{
+"account": "R2.O",
+"checks": 67,
+"claim_index": 4,
+"event": "ev_sha256:2841a716f136c43ac1be899844d92f4005d161bc0b4ac639fd3b41d4e2b0185b",
+"failures": 54,
+"kind": "follows",
+"marks": {
+"T1": [],
+"T2": []
+},
+"not_applicable_reason": null,
+"runner_step": "step_copying",
+"verdict": "fails",
+"world": "X.W2"
+},
+{
+"account": "R2.O",
+"checks": 80,
+"claim_index": 4,
+"event": "ev_sha256:11ec53aeccd816248c315bb9aa1bce13249a73225e162bb3aedd3c86cab1209a",
+"failures": 80,
+"kind": "follows",
+"marks": {
+"T1": [],
+"T2": []
+},
+"not_applicable_reason": null,
+"runner_step": "step_copying",
+"verdict": "fails",
+"world": "X.W3"
+},
+{
+"account": "R2.O",
+"checks": 80,
+"claim_index": 4,
+"event": "ev_sha256:1ab174fb270975ec895f937905025a872d2fa9952bd492e98a17278863e62bea",
+"failures": 80,
+"kind": "follows",
+"marks": {
+"T1": [],
+"T2": []
+},
+"not_applicable_reason": null,
+"runner_step": "step_copying",
+"verdict": "fails",
+"world": "X.W4"
+},
+{
+"account": "R2.O",
+"checks": 80,
+"claim_index": 4,
+"event": "ev_sha256:a5143ccab8bd73c460d0547124989d5b2403239494a57232d1ffb13a24583d92",
+"failures": 0,
+"kind": "follows",
+"marks": {
+"T1": [],
+"T2": []
+},
+"not_applicable_reason": null,
+"runner_step": "step_copying",
+"verdict": "holds",
+"world": "X.W5"
+},
+{
+"account": "R2.O",
+"checks": 120,
+"claim_index": 4,
+"event": "ev_sha256:04d5b42fa128cf6feeaeb8db66bf6ecc7beb377529edb7f7283b68eb18c62cf2",
+"failures": 20,
+"kind": "follows",
+"marks": {
+"T1": [],
+"T2": []
+},
+"not_applicable_reason": null,
+"runner_step": "step_copying",
+"verdict": "fails",
+"world": "X.W6"
+},
+{
+"account": "R2.O",
+"checks": null,
+"claim_index": 4,
+"event": "ev_sha256:18dbeaccb90c836dfbf6a7600502ed94f8ca6ffe3b4d43f057f035ca6cee3cf1",
+"failures": null,
+"kind": "follows",
+"marks": {
+"T1": [],
+"T2": []
+},
+"not_applicable_reason": "the primitives are defined for copying worlds only",
+"runner_step": "not run",
+"verdict": "not applicable",
+"world": "X.B1"
+},
+{
+"account": "R2.O",
+"checks": 78,
+"claim_index": 4,
+"event": "ev_sha256:041c54fb4d16fe653cce4f98fee592f085ce19dafaa60ad531c424a1854d93af",
+"failures": 76,
+"kind": "follows",
+"marks": {
+"T1": [],
+"T2": []
+},
+"not_applicable_reason": null,
+"runner_step": "step_copying",
+"verdict": "fails",
+"world": "R1.W_drive"
+},
+{
+"account": "R2.O",
+"checks": 80,
+"claim_index": 4,
+"event": "ev_sha256:9dbf83e9202d37b8df99d46883711431018eb52b6b52cf1b0cfa24b7a7bd3058",
+"failures": 0,
+"kind": "follows",
+"marks": {
+"T1": [],
+"T2": []
+},
+"not_applicable_reason": null,
+"runner_step": "step_copying",
+"verdict": "holds",
+"world": "R1.W_plain"
+},
+{
+"account": "R2.O",
+"checks": 58,
+"claim_index": 4,
+"event": "ev_sha256:6e489870545832c7a3578640aeed722c3c5fc1c6dad3969936c783c9edfaf98b",
+"failures": 56,
+"kind": "follows",
+"marks": {
+"T1": [],
+"T2": []
+},
+"not_applicable_reason": null,
+"runner_step": "step_copying",
+"verdict": "fails",
+"world": "R2.w_drive"
+},
+{
+"account": "R2.O",
+"checks": 60,
+"claim_index": 4,
+"event": "ev_sha256:c2d2fcea74ef63b024db252e885e02812ad4a03f05f781bd476debd1fd702fe0",
+"failures": 60,
+"kind": "follows",
+"marks": {
+"T1": [],
+"T2": []
+},
+"not_applicable_reason": null,
+"runner_step": "step_copying",
+"verdict": "fails",
+"world": "R2.w_hindered"
+},
+{
+"account": "R2.O",
+"checks": 60,
+"claim_index": 4,
+"event": "ev_sha256:c7e82873fab31fd0ff7d06a5ebb40212606e9624989988084958dc9f3f429230",
+"failures": 0,
+"kind": "follows",
+"marks": {
+"T1": [],
+"T2": []
+},
+"not_applicable_reason": null,
+"runner_step": "step_copying",
+"verdict": "holds",
+"world": "R2.w_agree"
+},
+{
+"account": "R2.O",
+"checks": 60,
+"claim_index": 4,
+"event": "ev_sha256:d494e5099aeecae1d6ecb5f5f978ab8094a20739868fde72c458c88e8143b284",
+"failures": 60,
+"kind": "follows",
+"marks": {
+"T1": [],
+"T2": []
+},
+"not_applicable_reason": null,
+"runner_step": "step_copying",
+"verdict": "fails",
+"world": "R2.w_nest"
+},
+{
+"account": "R2.O",
+"checks": 59,
+"claim_index": 4,
+"event": "ev_sha256:9823e373cee05da2e3535526dad176cd3715732057867c8821a3022397e4db46",
+"failures": 58,
+"kind": "follows",
+"marks": {
+"T1": [],
+"T2": []
+},
+"not_applicable_reason": null,
+"runner_step": "step_copying",
+"verdict": "fails",
+"world": "R2.w_tail"
+},
+{
+"account": "R2.O",
+"checks": 60,
+"claim_index": 4,
+"event": "ev_sha256:c8e0976de348d80846c7f3041636c24d08df0260b6aba670425ab0db482e3111",
+"failures": 0,
+"kind": "follows",
+"marks": {
+"T1": [],
+"T2": []
+},
+"not_applicable_reason": null,
+"runner_step": "step_copying",
+"verdict": "holds",
+"world": "R2.w_tail_harm"
+},
+{
+"account": "R2.O",
+"checks": 80,
+"claim_index": 5,
+"event": "ev_sha256:97b2d3bb63ba50f94744599bf3ca0c0cd280de1f4c7c5b3962227eb89df5bf6b",
+"failures": 0,
+"kind": "follows",
+"marks": {
+"T1": [],
+"T2": []
+},
+"not_applicable_reason": null,
+"runner_step": "step_copying",
+"verdict": "holds",
+"world": "X.W0"
+},
+{
+"account": "R2.O",
+"checks": 80,
+"claim_index": 5,
+"event": "ev_sha256:74eaab415fc8ccd4f9949b4de0896ca425544e1675219af5ff2caaff0bc5fc79",
+"failures": 0,
+"kind": "follows",
+"marks": {
+"T1": [],
+"T2": []
+},
+"not_applicable_reason": null,
+"runner_step": "step_copying",
+"verdict": "holds",
+"world": "X.W1"
+},
+{
+"account": "R2.O",
+"checks": 67,
+"claim_index": 5,
+"event": "ev_sha256:184cf8bc75b7441a9ceaa639142e2bb7085809c5a34c75a32f0b02de107513a5",
+"failures": 54,
+"kind": "follows",
+"marks": {
+"T1": [],
+"T2": []
+},
+"not_applicable_reason": null,
+"runner_step": "step_copying",
+"verdict": "fails",
+"world": "X.W2"
+},
+{
+"account": "R2.O",
+"checks": 80,
+"claim_index": 5,
+"event": "ev_sha256:30f93682e9c500f632670a5fe180a28b5e1e15dd91109b23a9aac62c8f6849d9",
+"failures": 80,
+"kind": "follows",
+"marks": {
+"T1": [],
+"T2": []
+},
+"not_applicable_reason": null,
+"runner_step": "step_copying",
+"verdict": "fails",
+"world": "X.W3"
+},
+{
+"account": "R2.O",
+"checks": 80,
+"claim_index": 5,
+"event": "ev_sha256:2d254eca13f9858eafd8000cf4dfd8e16a86466bb5247a6a2f1e9f9720179b48",
+"failures": 80,
+"kind": "follows",
+"marks": {
+"T1": [],
+"T2": []
+},
+"not_applicable_reason": null,
+"runner_step": "step_copying",
+"verdict": "fails",
+"world": "X.W4"
+},
+{
+"account": "R2.O",
+"checks": 80,
+"claim_index": 5,
+"event": "ev_sha256:af345a32d6392c29bf198b75cb16fcc1a45c71e7565ea49dcfea3bbae56cdeb9",
+"failures": 0,
+"kind": "follows",
+"marks": {
+"T1": [],
+"T2": []
+},
+"not_applicable_reason": null,
+"runner_step": "step_copying",
+"verdict": "holds",
+"world": "X.W5"
+},
+{
+"account": "R2.O",
+"checks": 120,
+"claim_index": 5,
+"event": "ev_sha256:c91ece0cdf7b367283ad4e802ab9893158207e5b9bc58be15b8f982a3f95ac49",
+"failures": 20,
+"kind": "follows",
+"marks": {
+"T1": [],
+"T2": []
+},
+"not_applicable_reason": null,
+"runner_step": "step_copying",
+"verdict": "fails",
+"world": "X.W6"
+},
+{
+"account": "R2.O",
+"checks": null,
+"claim_index": 5,
+"event": "ev_sha256:b40bf51fa4d7812aa54d519e7e0ee1c6d6af0823f958740749fc626aa9ee9058",
+"failures": null,
+"kind": "follows",
+"marks": {
+"T1": [],
+"T2": []
+},
+"not_applicable_reason": "the primitives are defined for copying worlds only",
+"runner_step": "not run",
+"verdict": "not applicable",
+"world": "X.B1"
+},
+{
+"account": "R2.O",
+"checks": 78,
+"claim_index": 5,
+"event": "ev_sha256:48f86a9cc29cac09fd0ffab7d5f6fdf68cc7481bc8b155ec46dbf52012f86806",
+"failures": 76,
+"kind": "follows",
+"marks": {
+"T1": [],
+"T2": []
+},
+"not_applicable_reason": null,
+"runner_step": "step_copying",
+"verdict": "fails",
+"world": "R1.W_drive"
+},
+{
+"account": "R2.O",
+"checks": 80,
+"claim_index": 5,
+"event": "ev_sha256:93b46f1eebeb11e03022c5a53e71ec7dde79e2f558ce037426505999226afd95",
+"failures": 0,
+"kind": "follows",
+"marks": {
+"T1": [],
+"T2": []
+},
+"not_applicable_reason": null,
+"runner_step": "step_copying",
+"verdict": "holds",
+"world": "R1.W_plain"
+},
+{
+"account": "R2.O",
+"checks": 58,
+"claim_index": 5,
+"event": "ev_sha256:688465f95df977a018aaca7144bb225457e948a1763b8962be0c5b7a8f457dc6",
+"failures": 56,
+"kind": "follows",
+"marks": {
+"T1": [],
+"T2": []
+},
+"not_applicable_reason": null,
+"runner_step": "step_copying",
+"verdict": "fails",
+"world": "R2.w_drive"
+},
+{
+"account": "R2.O",
+"checks": 60,
+"claim_index": 5,
+"event": "ev_sha256:375c2b36f8f118e146e1868a51f7b9affeeb211c574b2a7e2a529d2cfc314d22",
+"failures": 60,
+"kind": "follows",
+"marks": {
+"T1": [],
+"T2": []
+},
+"not_applicable_reason": null,
+"runner_step": "step_copying",
+"verdict": "fails",
+"world": "R2.w_hindered"
+},
+{
+"account": "R2.O",
+"checks": 60,
+"claim_index": 5,
+"event": "ev_sha256:2d3a1feda388dc9499b521c8cf8295aba5a81cca1e40fcecca44018407f1c932",
+"failures": 0,
+"kind": "follows",
+"marks": {
+"T1": [],
+"T2": []
+},
+"not_applicable_reason": null,
+"runner_step": "step_copying",
+"verdict": "holds",
+"world": "R2.w_agree"
+},
+{
+"account": "R2.O",
+"checks": 60,
+"claim_index": 5,
+"event": "ev_sha256:1411fdcd721d65f11644549abed7659238d906743c1878c7e2640c66f3df0fe8",
+"failures": 60,
+"kind": "follows",
+"marks": {
+"T1": [],
+"T2": []
+},
+"not_applicable_reason": null,
+"runner_step": "step_copying",
+"verdict": "fails",
+"world": "R2.w_nest"
+},
+{
+"account": "R2.O",
+"checks": 59,
+"claim_index": 5,
+"event": "ev_sha256:40988b64c26c63019305dada458274073c022d9f464a248b2321ec4c9c82c9d0",
+"failures": 58,
+"kind": "follows",
+"marks": {
+"T1": [],
+"T2": []
+},
+"not_applicable_reason": null,
+"runner_step": "step_copying",
+"verdict": "fails",
+"world": "R2.w_tail"
+},
+{
+"account": "R2.O",
+"checks": 60,
+"claim_index": 5,
+"event": "ev_sha256:5fc9a0bc00def7fb182d0342ee5d187ae96f584875ce8c6d3ce3a5c02b128521",
+"failures": 0,
+"kind": "follows",
+"marks": {
+"T1": [],
+"T2": []
+},
+"not_applicable_reason": null,
+"runner_step": "step_copying",
+"verdict": "holds",
+"world": "R2.w_tail_harm"
+}
+]
+}

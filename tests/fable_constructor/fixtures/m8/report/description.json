@@ -1,0 +1,21 @@
+{
+ "_what": "Decision 22: a short description of each reply's readings, written by the M8 build agent after reading the replies and after the first run of the route on them. A model's description, not derived from the record; the mechanical readings table is beside it in the report.",
+ "_writer": "the M8 build agent (LLM-assisted), 2026-12-18, as model; it holds the answer",
+ "_acceptor": null,
+ "R1": {
+  "problem": "Text 1 as one problem P1 with two families of one world each: `drive` (W_drive: D lowers its carriers' survival, DD 1/2, Dd 3/4, and Dd passes D at 9/10) and `mendel` (W_plain: the same survival, fair passing). Both halves of Text 1 are read into the one drive world.",
+  "G": "Text 2 as one account G, written as `predicts next` at locus A with span 1, its quantity the next-share rule (sum freq*survive*share over sum freq*survive), over both families; no update: line.",
+  "O": "Text 3 as one account O, `follows change` with a carriers quantity (count over 2p), X008's Ob in value, over both families.",
+  "T4": "Text 4 as a third account T4, with the same predicts quantity as G; the passage's second half (T4.2) on an unchecked: line, said in prose to be unstatable (no survival optimum, no line for mating).",
+  "not_written": "Text 4 as part of G; the two readings of 'than others' (said to pick out the same comparison at one locus).",
+  "prose": "The reply says beside its blocks what its claims should give (G holds in both families, O holds over mendel and fails over drive)."
+ },
+ "R2": {
+  "problem": "Text 1 as problem text1 with three families of one world each: f_drive (w_drive: D lowers survival and passes at 9/10), f_hindered (w_hindered: H raises survival and passes at 1/4), f_agree (w_agree: H raises survival, fair passing). Text 4 as two problems: text4_spread (w_nest, a variant away from the best date that spreads by a passing bias; w_tail, a harmful tail that spreads by a passing bias) and text4_belief (w_tail_harm, a harmful tail with fair passing that declines). The reply says the pass lines and the numbers are its own construction, not the texts' words.",
+  "G": "Text 2 read two ways, two accounts: G_change, `follows change` with X008's ratio (Gb's copies) over all six families; G_copy, `predicts next` at locus A with the next-share rule, with update: and transport: glossary lines, so it reaches the checker.",
+  "O": "Text 3 as one account O, `follows change` with a carriers quantity (count over 2p), X008's Ob in value, over all six families.",
+  "T4": "Text 4 is read as problems and worlds, not as an account; T4.2 is quoted on world lines and family lines of w_tail and w_tail_harm.",
+  "prose": "The reply says it checked by hand that the shares move the stated way at every generation, and says what each account should give in each family."
+ },
+ "both": "Both readers wrote X008's two quantities, the gene-level one as the copying step (R1 as a prediction only, R2 both as X008's ratio and as a prediction) and the organism-level one as carrier survival; both wrote a world in which passing is biased (a drive) as the world that separates them; neither wrote a blending world, a two-locus world or a refused block."
+}

@@ -678,23 +678,27 @@ def profiles(ev: dict) -> dict[str, list[dict]]:
     return out
 
 
-def agree(pa: list[dict], pb: list[dict], how: str) -> bool:
-    """Two accounts agree in value (or in sign) when they have as many claims, the i-th of one kind, and every
-    claim's values agree; a claim not compared agrees with nothing."""
-    if len(pa) != len(pb) or not pa:
+def claim_agree(x: dict, y: dict, how: str) -> bool:
+    """Two claims' quantities agree in value (or in sign): of one kind, both compared, and every value equal (a
+    prediction within 1e-12; predictions are not compared by sign)."""
+    if x["kind"] != y["kind"] or "not_compared" in x["values"] or "not_compared" in y["values"]:
         return False
-    for x, y in zip(pa, pb):
-        if x["kind"] != y["kind"] or "not_compared" in x["values"] or "not_compared" in y["values"]:
-            return False
-        if x["kind"] == "follows":
-            if how == "value" and x["values"] != y["values"]:
-                return False
-            if how == "sign" and {w: [_sign(v) for v in vs] for w, vs in x["values"].items()} != \
-                    {w: [_sign(v) for v in vs] for w, vs in y["values"].items()}:
-                return False
-        elif how == "sign" or not _close(x["values"], y["values"]):     # predictions are compared in value only
-            return False
-    return True
+    if x["kind"] == "follows":
+        if how == "value":
+            return x["values"] == y["values"]
+        return {w: [_sign(v) for v in vs] for w, vs in x["values"].items()} == \
+            {w: [_sign(v) for v in vs] for w, vs in y["values"].items()}
+    return how == "value" and _close(x["values"], y["values"])
+
+
+def agree(pa: list[dict], pb: list[dict], how: str) -> bool:
+    """Two accounts agree in value (or in sign) when every claim of each agrees with some claim of the other (stage 2,
+    part 2: a claim stated once per family is the same quantity stated again, so the number of claims does not
+    count); a claim not compared agrees with nothing."""
+    if not pa or not pb:
+        return False
+    return all(any(claim_agree(x, y, how) for y in pb) for x in pa) and \
+        all(any(claim_agree(x, y, how) for x in pa) for y in pb)
 
 
 def comparisons(ev: dict, pool_table: dict, listings: dict) -> dict:
@@ -776,7 +780,7 @@ def run_replay(rec: Record) -> dict:
 
 OPENING = [
     "What M8 does not show, first.",
-    "Three of the four texts handed to the readers are the answer holder's words: Texts 2 and 3 are X008's own "
+    "Three of the four texts handed to the readers are the answer holder's words: Texts 1, 2 and 3 are X008's own "
     "lines (C002), and Text 4 is a summary written by an agent of this repository. Every reader that can be started "
     "here knows the case. Nothing M8 runs shows that words can be read into statements without the answer, and no "
     "reader here is keyless.",
@@ -873,6 +877,15 @@ def render(rep: dict) -> str:
         lines.append(f"quotations not found: {[x['quotation'] for x in q['quotations_not_found']]}")
         lines.append(f"found elsewhere on the sheet: {[x['quotation'] for x in q['quotations_found_elsewhere_on_sheet']]}")
         lines.append(f"lines without quotation: {len(q['lines_without_quotation'])} of {q['statement_lines']}")
+        lines.append(f"quoted at more than one place: {[(x['quotation'], x['places']) for x in q['quotations_found_more_than_once']]}")
+        lines.append(f"text outside the fences: {q['outside_blocks']['lines_outside_fences']} non-empty lines")
+        lines.append("readings (decision 22): unit -> blocks whose lines quote it, by kind")
+        for u, by in rep["readings"][p].items():
+            lines.append(f"  {u}: " + "; ".join(f"{k} " + ", ".join(b["block"] + ("" if b["parsed"] else " (refused)")
+                                                                  for b in v["blocks"]) for k, v in by.items()))
+    if rep.get("description"):
+        lines += ["", "== the M8 build agent's description of the replies (a model's description, not derived)",
+                  json.dumps(rep["description"], indent=1, ensure_ascii=False)]
     lines += ["", "== runner tables"]
     for name, t in rep["runner"]["tables"].items():
         if "not_made" in t:
@@ -881,12 +894,23 @@ def render(rep: dict) -> str:
         lines.append(f"{name}: {len(t['accounts'])} accounts, {len(t['worlds'])} worlds, {len(t['subsets'])} subsets")
         for a in t["accounts"]:
             lines.append(f"  {a}: " + "; ".join(f"{k} {v[0]}/{v[1]}/{v[2]}" for k, v in counts(t, a).items()))
+        if name.startswith("as written") or name == "pool":
+            for rd in ("i", "ii"):
+                for a in t["accounts"]:
+                    pw = t["readings"][rd]["per_world"][a]
+                    lines.append(f"    ({rd}) {a}: " + ", ".join(f"{w} {v}" for w, v in pw.items()))
     lines.append(f"unevaluable cells entered as not applicable: {len(rep['runner']['unevaluable_as_not_applicable'])}")
     cr = rep["checker_route"]
     lines += ["", "== checker route", f"run: {cr['run']}" + (f" ({cr.get('why_not')})" if not cr["run"] else "")]
     for x in cr.get("compile_refusals", []):
         lines.append(f"  compile refused {x['account']}: {x['code']} ({x['reason']})")
+    if cr["run"]:
+        lines.append("  a reply's account is not run in strengthened_v2_assigned: no one has judged whether it restates "
+                     "anything, and M1's script-stated judgment was written for other accounts (ruling 6 (b))")
     for cfg, groups in rep["checker"].items():
+        st = groups.get("_cells", {})
+        lines.append(f"  {cfg} cells: " + ", ".join(f"{k} {v['effective']}" + (f" (first {v['status']})" if v["rerun"] else "")
+                                                   for k, v in st.items() if not k.split("/")[0] in NINE_NAME.values()))
         for g, rel_ in groups.items():
             if g.startswith("_"):
                 continue
@@ -895,10 +919,132 @@ def render(rep: dict) -> str:
     for pair, rows in rep["comparisons"]["c4"].items():
         for name, v in rows.items():
             lines.append(f"  {pair} {name}: {v}")
+    lines += ["", "== against X, per account (c1, c1b, c2, c3)"]
+    for a, row in rep["comparisons"]["against_X"].items():
+        lines.append(f"  {a}: " + "; ".join(f"{k} {v}" for k, v in row.items()))
+    if rep.get("guesses"):
+        lines += ["", "== guesses (decision 25), filed by the M8 build agent, who holds the answer, beside what happened"]
+        for k, g in rep["guesses"]["filed"].items():
+            if k.startswith("_") or not k.isdigit():
+                continue
+            lines.append(f"  {k}. {g}")
+            lines.append(f"     what happened: {json.dumps(rep['guesses']['what_happened'][k], ensure_ascii=False)}")
+    if rep.get("trial"):
+        t = rep["trial"]
+        lines += ["", "== the trial reply, run apart (ruling 8)",
+                  f"parsed: {t['reply']['parsed']}; refused: {t['reply']['refused']}; checker run: {t['checker_route']['run']}; "
+                  f"replay {t['replay']['summary']}"]
     if rep.get("replay"):
         lines += ["", f"== replay: {rep['replay']['summary']}, is_replay {rep['replay']['is_replay']}"]
     return "\n".join(lines) + "\n"
 
 
+# ================================================================================================ guesses (decision 25)
+
+READER_PREFIXES = ("R1", "R2")
+STATING_NOTHING = ("text:", "kind", "unchecked:", "words:")
+
+
+def _line_of(ev: dict, prefix: str, n: int) -> str:
+    return ev["replies"][prefix]["parse"]["statements_text"].split("\n")[n - 1].split("#", 1)[0].strip()
+
+
+def guess_outcomes(built: dict, rep: dict) -> dict:
+    """Decision 25: each guess beside what happened, derived from the report; nothing here is asserted."""
+    ev = built["ev"]
+    ps = [p for p in READER_PREFIXES if p in rep["replies"]]
+    prof = profiles(ev)
+    out = {}
+    out["1"] = {p: {"parsed": len(rep["replies"][p]["parsed"]), "refused": len(rep["replies"][p]["refused"])} for p in ps}
+    out["1"]["holds"] = all(v["parsed"] >= 1 and v["refused"] >= 1 for k, v in out["1"].items() if k in ps)
+    g2 = {}
+    for p in ps:
+        accs = [n for n in ev["pool_accounts"] if n.startswith(p + ".")]
+        row = {}
+        for x in ("X.Gb", "X.Ob"):
+            row[x] = [a for a in accs if any(cl["kind"] == "follows" and claim_agree(cl, prof[x][0], "value")
+                                             for cl in prof[a])]
+        g2[p] = row
+    out["2"] = {**g2, "holds": all(g2[p]["X.Gb"] and g2[p]["X.Ob"] for p in ps)}
+    g3 = {}
+    for p in ps:
+        q = rep["replies"][p]["quoting"]
+        t42 = next(u for u in q["units"] if u["id"] == "T4.2")
+        lines = sorted({r["line"] for r in t42["quoted_by"]})
+        kinds = {n: _line_of(ev, p, n) for n in lines}
+        g3[p] = {"quotes_every_unit_single_place": not q["unquoted_units"]["single_place"],
+                 "lines_quoting_T4.2": kinds,
+                 "a_stating_line_quotes_T4.2": any(not (L2_header(t) or t.startswith(STATING_NOTHING)) for t in kinds.values())}
+    out["3"] = {**g3, "holds": all(not g3[p]["quotes_every_unit_single_place"] and not g3[p]["a_stating_line_quotes_T4.2"]
+                                   for p in ps)}
+    g4 = {p: [n for n in ev["pool_worlds"] if n.startswith(p + ".") and ev["stmt"][n]["payload"]["content"].get("pass")]
+          for p in ps}
+    out["4"] = {**g4, "holds": any(g4[p] for p in ps)}
+    g5 = [n for n in ev["checker"].get("compiled", []) if n.split(".")[0] in ps]
+    out["5"] = {"compiled": g5, "holds": not g5}
+    return out
+
+
+def L2_header(t: str) -> bool:
+    return bool(t) and t.split()[0] in ("problem", "world", "account")
+
+
+# ================================================================================================ the run of record
+
+DESCRIPTION = os.path.join(HERE, "report", "description.json")
+STARTED = os.path.join(HERE, "replies", "started_with.json")
+EXPECTED = os.path.join(HERE, "expected_m8.json")
+
+
+def cells_table(built: dict, rep: dict) -> dict:
+    rec, ev = built["rec"], built["ev"]
+    runner = []
+    for c in R.runner_cells_of(rec, ev["cells"]):
+        p = rec.get(c["event"])["payload"]
+        runner.append({"account": c["account"], "world": c["world"], "claim_index": p["args"]["claim_index"],
+                       "kind": p["claim"]["kind"], "verdict": p["verdict"], "failures": p.get("failures"),
+                       "checks": (p.get("counts") or {}).get("checks"), "not_applicable_reason": p.get("not_applicable_reason"),
+                       "runner_step": p["runner_part"]["runner_step"], "marks": c["marks"], "event": c["event"]})
+    checker = {cfg: g["_cells"] for cfg, g in rep["checker"].items()}
+    return {"runner": runner, "checker": checker}
+
+
+def run_of_record(out_dir: str, progress=None) -> dict:
+    """Part 2: the readers' replies through the whole route; writes report.json, report.txt, cells.json and the record
+    (xz) to out_dir. The trial reply is run apart (ruling 8) and summarised beside, in no comparison with the readers."""
+    import lzma
+    import shutil
+    import tempfile
+    tmp = tempfile.mkdtemp()
+    try:
+        path = os.path.join(tmp, "m8_record.jsonl")
+        replies = [("R1", os.path.join(HERE, "replies", "reader_1.txt")), ("R2", os.path.join(HERE, "replies", "reader_2.txt"))]
+        built = build(path, replies, progress=progress)
+        exp = json.load(open(EXPECTED, encoding="utf-8"))
+        desc = json.load(open(DESCRIPTION, encoding="utf-8")) if os.path.exists(DESCRIPTION) else None
+        rep = report(built, guesses=None, started_with=json.load(open(STARTED, encoding="utf-8")), description=desc)
+        rep["guesses"] = {"filed": exp["filed_before_runs"]["guesses"], "what_happened": guess_outcomes(built, rep)}
+        tb = build(os.path.join(tmp, "trial.jsonl"), [("TRIAL", os.path.join(FIX, "brought_in", "m8_audit", "my_reply.txt"))])
+        tr = report(tb, do_replay=True)
+        rep["trial"] = {"_note": "ruling 8: run apart; it enters none of the readers' comparisons",
+                        "reply": tr["replies"]["TRIAL"], "against_X": tr["comparisons"]["against_X"],
+                        "checker_route": tr["checker_route"], "replay": tr["replay"]}
+        os.makedirs(out_dir, exist_ok=True)
+        with open(os.path.join(out_dir, "report.json"), "w", encoding="utf-8") as f:
+            json.dump(rep, f, sort_keys=True, ensure_ascii=False, separators=(",", ":"))
+            f.write("\n")
+        with open(os.path.join(out_dir, "report.txt"), "w", encoding="utf-8") as f:
+            f.write(render(rep))
+        with open(os.path.join(out_dir, "cells.json"), "w", encoding="utf-8") as f:
+            json.dump(cells_table(built, rep), f, sort_keys=True, indent=0)
+            f.write("\n")
+        with open(path, "rb") as a, lzma.open(os.path.join(out_dir, "m8_record.jsonl.xz"), "wb") as b:
+            shutil.copyfileobj(a, b)
+        shutil.copyfile(path + ".head", os.path.join(out_dir, "m8_record.jsonl.head"))
+        return {"built": built, "report": rep}
+    finally:
+        shutil.rmtree(tmp, ignore_errors=True)
+
+
 __all__ = ["build", "report", "render", "run_replay", "parse_reply", "refusal_origins", "content_key",
-           "expression_key", "checker_relations", "runner_tables", "WRITERS"]
+           "expression_key", "checker_relations", "runner_tables", "WRITERS", "guess_outcomes", "run_of_record"]

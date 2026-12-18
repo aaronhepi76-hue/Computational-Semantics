@@ -426,6 +426,146 @@ def test_replies_parse_again_and_without_comments(path: str) -> None:
     test_parse_again_and_without_comments(path)
 
 
+REPORT_DIR = os.path.join(M8, "report")
+
+
+def _stored() -> dict:
+    return json.load(open(os.path.join(REPORT_DIR, "report.json"), encoding="utf-8"))
+
+
+def _stored_on_file() -> bool:
+    return all(os.path.exists(os.path.join(REPORT_DIR, f)) for f in ("report.json", "report.txt", "cells.json",
+                                                                       "m8_record.jsonl.xz", "m8_record.jsonl.head"))
+
+
+needs_run = pytest.mark.skipif(not (_replies_on_file() and _stored_on_file()),
+                               reason="the run of record on the readers' replies is not on file (fixtures/m8/report/)")
+
+
+@pytest.fixture(scope="module")
+def stored_record(tmp_path_factory) -> Record:
+    import lzma
+    import shutil
+    d = tmp_path_factory.mktemp("m8rec")
+    path = str(d / "m8_record.jsonl")
+    with lzma.open(os.path.join(REPORT_DIR, "m8_record.jsonl.xz"), "rb") as a, open(path, "wb") as b:
+        shutil.copyfileobj(a, b)
+    shutil.copyfile(os.path.join(REPORT_DIR, "m8_record.jsonl.head"), path + ".head")
+    return Record.load(path)
+
+
+@needs_run
+def test_run_of_record_record(stored_record: Record) -> None:
+    """6.6, static over the stored record: it loads with its chain and head; the replies are the files on file; every
+    block is a statement or a refusal; reader events are the reader's, as model, acceptor null; no admission."""
+    rec = stored_record
+    rep = _stored()
+    assert rec.events[-1]["kind"] == "replay"          # the report's head is the record's before the replay event
+    assert rep["head"] == {"seq": rec.events[-2]["seq"], "digest": rec.events[-2]["digest"]}
+    assert not rec.of_kind("admission")
+    srcs = {e["payload"]["file"]: e for e in rec.of_kind("source") if e["payload"]["language"] == "reply"}
+    for n, p in enumerate(READERS, 1):
+        e = srcs[os.path.relpath(p, REPO)]
+        assert e["payload"]["text"] == read(p) and e["writer"] == D.reader_writer(n) and e["acceptor"] is None
+        blocks = D.parse_reply(read(p))["blocks"]
+        stmts = [x for x in rec.of_kind("statement") if x["payload"]["source"] == e["digest"]]
+        refs = [x for x in rec.of_kind("refusal") if x["reads"] == [e["digest"]]]
+        assert len(stmts) + len(refs) == len(blocks)
+        assert {x["payload"]["id"]: x["payload"]["content_digest"] for x in stmts} == \
+            {b.id: L3.identity(b) for b in blocks if not b.refusals}
+        for x in stmts:
+            assert x["writer"] == D.reader_writer(n) and x["acceptor"] is None and x["boundary"] == "inside_beta"
+
+
+@needs_run
+def test_run_of_record_cells(stored_record: Record) -> None:
+    """6.6: every pool cell exists once, every verdict is one of four, every world is unadmitted and a conjecture;
+    every statement, compile and runner cell replayed as the same."""
+    rec = stored_record
+    rep = _stored()
+    S = {e["digest"]: e for e in rec.of_kind("statement")}
+    cells = rec.of_kind("runner_cell")
+    assert {c["payload"]["verdict"] for c in cells} <= {"holds", "fails", "not applicable", "unevaluable"}
+    accs = rep["runner"]["tables"]["pool"]["accounts"]
+    worlds = rep["runner"]["tables"]["pool"]["worlds"]
+    got = [(c["payload"]["account"], c["payload"]["args"]["claim_index"], c["payload"]["world"]) for c in cells]
+    nclaims = {}
+    for c in cells:
+        a = [S[r] for r in c["reads"] if r in S and S[r]["payload"]["block_kind"] == "account"][0]
+        nclaims[c["payload"]["account"]] = len(a["payload"]["content"]["claims"])
+    assert len(got) == len(set(got))
+    assert set(got) == {(a, i, w) for a in accs for i in range(nclaims[a]) for w in worlds}
+    assert all(not v["admitted"] and v["conjecture"] for v in rep["worlds"].values())
+    assert rep["replay"]["is_replay"] and rep["replay"]["not_same"] == [] and set(rep["replay"]["summary"]) == {"same"}
+    rp = rec.of_kind("replay")[-1]["payload"]
+    assert rp["summary"] == rep["replay"]["summary"]
+    stored = json.load(open(os.path.join(REPORT_DIR, "cells.json")))["runner"]
+    assert sorted((c["account"], c["world"], c["claim_index"], c["verdict"]) for c in stored) == \
+        sorted((c["payload"]["account"], c["payload"]["world"], c["payload"]["args"]["claim_index"], c["payload"]["verdict"])
+               for c in cells)
+
+
+@needs_run
+def test_run_of_record_runner_again(tmp_path) -> None:
+    """The runner cells of the run of record come out the same when the replies are run again (no checker)."""
+    b = D.build(str(tmp_path / "again.jsonl"), [("R1", READERS[0]), ("R2", READERS[1])], checker_configs=[])
+    stored = json.load(open(os.path.join(REPORT_DIR, "cells.json")))["runner"]
+    want = {(c["account"], c["world"], c["claim_index"]): (c["verdict"], c["failures"], c["checks"], c["runner_step"])
+            for c in stored}
+    got = {(c["payload"]["account"], c["payload"]["world"], c["payload"]["args"]["claim_index"]):
+           (c["payload"]["verdict"], c["payload"].get("failures"), (c["payload"].get("counts") or {}).get("checks"),
+            c["payload"]["runner_part"]["runner_step"]) for c in b["ev"]["cells"]}
+    assert got == want
+
+
+@needs_run
+def test_run_of_record_checker() -> None:
+    """Decisions 18 and 20, static over the stored cells: the nine's statuses are M1 (b)'s in all six configurations
+    (a cell that timed out twice passes and is printed); the nine's relation is M5's V9 but for the marked column of
+    the rows W1, W5, W1+W5 (M5's stated mark); a reply's account is in no configuration that needs a judgment."""
+    rep = _stored()
+    cr = rep["checker_route"]
+    m1 = json.load(open(os.path.join(FIX, "m1", "report", "m1_cells.json")))
+    v9s = json.load(open(os.path.join(FIX, "m5", "expected_m5.json")))["checker"]
+    nine = set(D.NINE_NAME.values())
+    if not cr["run"]:
+        assert not cr["compiled"] if "compiled" in cr else True
+        return
+    assert sorted(rep["checker"]) == sorted(f"{r}/{b}" for r, b in D.CONFIGS)
+    for cfg, g in rep["checker"].items():
+        run, bound = cfg.split("/")
+        want = {f"{x['variant']}/{x['world']}": x["status"] for x in m1["b"]["cells"] if (x["run"], x["bound"]) == (run, bound)}
+        got = {k: v["effective"] for k, v in g["_cells"].items() if k.split("/")[0] in nine}
+        assert set(got) == set(want)
+        twice = sorted(k for k, v in got.items() if v == "timeout")
+        if twice:
+            print(cfg, "cells that timed out on both calls:", twice)
+        assert {k: v for k, v in got.items() if v != "timeout"} == {k: v for k, v in want.items() if got[k] != "timeout"}
+        readers = {k.split("/")[0] for k in g["_cells"] if k.split("/")[0] not in nine}
+        if run in D.NEEDS_JUDGMENT:
+            assert readers == set()
+        else:
+            assert readers == set(cr["compiled"])
+        if twice:
+            continue
+        v9, mine = v9s[cfg]["V9"], g["nine"]
+        for a, b in zip(v9["rows"], mine["rows"]):
+            for k in ("F", "pres_F", "out_refuted", "out_unsettled", "out_timeout", "out_error"):
+                assert a[k] == b[k], (cfg, a["F"], k)
+        assert v9["separating"] == mine["separating"] and v9["probe_cells"] == mine["probe_cells"]
+
+
+@needs_run
+def test_run_of_record_report_opens_as_decision_26() -> None:
+    txt = read(os.path.join(REPORT_DIR, "report.txt"))
+    assert txt.startswith("\n".join(D.OPENING))
+    rep = _stored()
+    assert rep["started_with"] == json.load(open(STARTED, encoding="utf-8"))
+    assert rep["sheet_sha256"] == sha(open(os.path.join(M8, "sheet.txt"), "rb").read())
+    assert rep["guesses"]["filed"] == BEFORE["guesses"]
+    assert set(rep["replies"]) == {"R1", "R2"} and "TRIAL" not in rep["comparisons"]["c4"]
+
+
 # ================================================================================================ the runner (ruling 5)
 
 def test_runner_dead_world_is_unevaluable_and_not_applicable_is_not_run() -> None:

@@ -115,3 +115,24 @@ While listing the record's `input` events to find the designs, seeds and subsets
 of the `survivors` input (seq 2924), and showed the first fifteen names of the build's kept list for K1 any before
 my code was written. I read no other part of it, nor any `runner_cell` event or `report/phase_a.json`, before
 `report.json` was written and committed.
+
+# Comparison with the build's cells (written after report.json was committed)
+
+Compared with `tests/fable_constructor/fixtures/m10/report/phase_a.json` (its `cells` and `relations`), after
+`report.json` was committed unchanged:
+
+- **Cells: 1728 of 1728 agree.** The two reports have the same keys (arm, criterion, reading, world, set), and
+  every verdict is the same. There is **no difference** to report.
+- **Kept lists: 5 of 5 agree**, name for name and in the same order (K1 any 25; K2 any, K2 single, K3 any,
+  K3 single 18 each); the build also reports its readings and orders as agreeing.
+- Beside the verdicts (not asked for, checked because the build files them): for every cell and every family B,
+  S and Y, the number of statistics tested, the number outside and the number decisive in the build's `counts`
+  equal mine. So the agreement is not only at the level of verdicts but of which statistics fail.
+
+What the agreement does and does not show: the two implementations agree on this record, where (from the margins
+above) no verdict sits within 3% of a rule, every fill and refit draw is reproduced exactly, and none of the
+choices 3, 4, 13 and 16 above was exercised. The choices the text left open that did not arise here (a survival
+chance above 1, weights or chances of 0, a refill that cannot give a statistic, a decisive condition under K2 or
+K3, a cell not applicable) were therefore not tested by this comparison, and two implementations may still read
+them differently. Choice 8 (a cell with no statistic holds) and choice 7 (operator outputs filed with
+`same_content_as` are in no table) were exercised, and the build read them the same way.

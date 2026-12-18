@@ -623,10 +623,11 @@ def _small(tmp_path) -> tuple[Record, dict]:
     """A small record with two world statements, three account statements, a source holding an account block, a
     variant input, two sets, a cell on each world, bits over the first set and two account blocks.
 
-    The ground is written by the raw writer (the 15 specification, ruling A1): its statements name no source and its
-    cells no runner, so record schema 1 refuses them (G1, C3.runner, C3.account). The tests below append only the
-    events under test with `Record.append`, and expect record.py's search rules (reported by schema 1 as S1, C6 and
-    P2) to refuse the probes and to accept the searches as their rule states."""
+    The ground is written by the raw writer (the 15 specification, ruling A1): its cells hold no args, account or
+    world and read no runner input and no account (G1, C3.runner, C3.account), and its two account_block inputs, a
+    script's, are filed after the first cell (O2); test_small_ground_breaks_what_it_says asserts it. The tests below
+    append only the events under test with `Record.append`, and expect record.py's search rules (reported by schema
+    1 as S1, C6 and P2) to refuse the probes and to accept the searches as their rule states."""
     r = Record(str(tmp_path / "small.jsonl"))
     x: dict = {}
 
@@ -666,6 +667,16 @@ def _payload(x, accs, **over) -> dict:
          "found": [{"position": 0, "world": "w1", "statement": x["w1"]["digest"], "admission": None}]}
     p.update(over)
     return p
+
+
+def test_small_ground_breaks_what_it_says(tmp_path):
+    """Ruling A1 of the reading and 2.2 of the review: what the checker reports on the raw ground, by property and
+    tag."""
+    from fable_constructor import logcheck as LC
+    r, _ = _small(tmp_path)
+    got = {(b["property"], b["tag"]) for b in LC.check_log(r.path)["breaks"]}
+    assert got == {("G1", "runner_cell"), ("C3.runner", "runner_cell"), ("C3.account", "runner_cell"),
+                   ("O2", "input:account_block")}
 
 
 def test_the_record_accepts_a_search_as_its_rule_states(tmp_path):
@@ -760,14 +771,17 @@ def test_the_record_refuses_what_the_review_found_accepted(tmp_path):
 def test_replay_of_statements_and_runner_cells(built):
     rev = D.run_replay(built["rec"])
     p = rev["payload"]
-    # the 15 specification, R1 and R4: a replay that leaves a kind out says which and why, and is not a replay
-    kinds = p["left_out"].get("kinds", {})
-    assert set(kinds) <= {"compiles", "checks"} and all(kinds.values()), kinds
-    assert p["is_replay"] is (not kinds)
+    # the 15 specification, R1 and R4, and 1.10 of the review: the record built here holds the checker route's
+    # compiles and checks (build_record with checks), which M6b's replay leaves out as M6's does, saying why; it is
+    # then not a replay
+    assert built["rec"].of_kind("compile") and built["rec"].of_kind("check")
+    kinds = p["left_out"]["kinds"]
+    assert set(kinds) == {"compiles", "checks"} and all(kinds.values()), kinds
+    assert p["is_replay"] is False
     assert set(p["summary"]) == {"same"}, p["summary"]
     assert len(p["runner_cells"]) == EXP["record"]["runner_cells"]
 
 
 def test_record_conforms_to_record_schema_1(built) -> None:
     """The 15 specification, 7.1: after the searches and the replay filed above."""
-    assert_conforms(built["rec"].path)
+    assert_conforms(built["rec"].path, "M6b (test_m6b: m6b_driver.build_record, run_searches, run_replay)")

@@ -493,6 +493,6 @@ def test_report(res, rep) -> None:
 def test_records_conform_to_record_schema_1(res) -> None:
     """The 15 specification, 7.1: M5's copies of M1's and M4's records, with its pair families, break no property
     (the pair families filed after the checks are notes, N1)."""
-    for name in ("m1_record", "m4_record"):
-        r = assert_conforms(os.path.join(res["dir"], name + ".jsonl"))
-        assert name == "m4_record" or any(n["note"] == "N1" for n in r["notes"])
+    for name, entry in (("m1_record", "M5's copy of M1's record, with its pair families (test_m5)"),
+                        ("m4_record", "M5's copy of M4's record (test_m5)")):
+        assert_conforms(os.path.join(res["dir"], name + ".jsonl"), entry)

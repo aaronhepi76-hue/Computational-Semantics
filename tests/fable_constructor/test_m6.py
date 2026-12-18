@@ -604,4 +604,4 @@ def test_report(built, tmp_path) -> None:
 
 def test_record_conforms_to_record_schema_1(built) -> None:
     """The 15 specification, 7.1."""
-    assert_conforms(built["rec"].path)
+    assert_conforms(built["rec"].path, "M6 (test_m6: m6_driver.build_record, run_replay)")

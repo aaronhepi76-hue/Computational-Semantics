@@ -413,6 +413,14 @@
    "prompted_by": "record schema 1 (semantics/spec/06_constructor_bridge/15_record_schema_specification.md, revised after its reading)",
    "why": "so that a record the driver writes conforms to record schema 1: each runner cell reads the runner input (C3.runner); a reader's refused block is filed under the parser's script with the reader named in the payload (W4); phase C's controls source reads the prior_record input naming the log whose draws it used (O4), and so does each one-part replacement, which names its survivor's statement in phase A (P1). Only what the record declares changes: no cell, verdict, kept list or count. The phase A and phase C logs on file are not made again; their breaks are recorded in tests/fable_constructor/fixtures/record_schema/breaks_on_file.json and left",
    "outcomes_that_changed": []
+  },
+  {
+   "file": "tests/fable_constructor/fixtures/m10/m10_driver.py",
+   "sha256_before": "b21f6fc2d42c8d57e8147c65790cbd45eae1753315493f25f0f4bac01e157f81",
+   "sha256_now": "9c7d7b60b6f096d640fbcee469dc79a0d2e552d59501310f2ddfae146ac9ad43",
+   "prompted_by": "the rulings on the review of the build of record schema 1 (1.5)",
+   "why": "a correction to the entry above, which is left as written: its sentence that no count changes was wrong for one reported figure. summary_statements counted refusals by their writer, so filing a reader's refused block under the parser's script moved the reported refusals.by_readers (report/phase_a_statements.json) from 1 to 0 and other from 0 to 1 on a re-run. The count is now made by refusal_by, which counts a refusal as a reader's when its payload names a reader (the form since record schema 1) or its writer is the reader (the form on file), so the figure filed stands for either form; a test (test_refusal_counts_are_the_same_for_either_form) holds both forms and the filed figure. The record, cells, verdicts and kept lists are untouched",
+   "outcomes_that_changed": []
   }
  ]
 }

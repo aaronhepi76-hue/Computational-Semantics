@@ -405,4 +405,4 @@ def test_report(built, tmp_path_factory) -> None:
 
 def test_record_conforms_to_record_schema_1(built) -> None:
     """The 15 specification, 7.1: the record built here (with its replay, filed above) breaks no property."""
-    assert_conforms(built["rec"].path)
+    assert_conforms(built["rec"].path, "M4 (test_m4: m4_driver.build_record, run_replay)")

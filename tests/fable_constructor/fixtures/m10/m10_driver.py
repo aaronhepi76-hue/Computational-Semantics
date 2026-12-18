@@ -1214,6 +1214,23 @@ def proposer_writer(tag: str) -> dict:
 
 # ------------------------------------------------------------------------------------------------ the reports
 
+def refusal_by(e: dict) -> str:
+    """Whose block a refusal refuses: a reader's when the payload names the reader (a refusal filed under the parser
+    since record schema 1, W4) or, for records filed before that change, when the reader is the writer (`model`)."""
+    r = e["payload"].get("reader")
+    if (isinstance(r, dict) and r.get("as") in ("model", "person")) or e["writer"]["as"] == "model":
+        return "by_readers"
+    return "by_operators" if e["writer"]["as"] == "operator" else "other"
+
+
+def refusal_counts(refusals: list[dict]) -> dict:
+    """The figure the report gives (report/phase_a_statements.json, `refusals`), the same for either form."""
+    out = {"by_readers": 0, "by_operators": 0, "other": 0}
+    for e in refusals:
+        out[refusal_by(e)] += 1
+    return out
+
+
 def summary_statements(ph: PhaseA) -> dict:
     by_reader: dict = {}
     for wid, nd in ph.nodes.items():
@@ -1226,9 +1243,7 @@ def summary_statements(ph: PhaseA) -> dict:
                              "not_drawn": [r["passage"] for r in rq["passages"] if not r["drawn"]]}
                          for t, rq in ph.requests.items()},
             "readers": {k: v for k, v in sorted(by_reader.items())},
-            "refusals": {"by_readers": sum(1 for e in refusals if e["writer"]["as"] == "model"),
-                         "by_operators": sum(1 for e in refusals if e["writer"]["as"] == "operator"),
-                         "other": sum(1 for e in refusals if e["writer"]["as"] not in ("model", "operator"))},
+            "refusals": refusal_counts(refusals),
             "worlds": len(ph.world_ids), "fills": len(ph.fill_ids), "operator_outputs": len(ph.op_ids),
             "duplicates": sum(1 for n in ph.nodes.values() if n.get("duplicate")),
             "accounts": len(ph.ev["account"]),

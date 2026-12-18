@@ -478,4 +478,4 @@ def test_reproduces_the_pins_of_run_2(built):
 
 def test_record_conforms_to_record_schema_1(built) -> None:
     """The 15 specification, 7.1 (a live run only; the kept records are checked in test_record_schema.py)."""
-    assert_conforms(built["path"])
+    assert_conforms(built["path"], "M7's live record (test_m7, the long test)")

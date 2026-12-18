@@ -433,7 +433,8 @@ def checker_route(rec: Record, ev: dict, configs: list[tuple[str, str]], say) ->
             compiled.append(n)
         except CM.CompileRefusal as e:
             r = rec.append("refusal", W_COMPILE_REFUSAL, {"block": S[n]["payload"]["id"], "account": n,
-                                                          "compiler": COMPILE_M2, "code": e.code, "reason": e.reason},
+                                                          "compiler": COMPILE_M2, "code": e.code, "reason": e.reason,
+                                                          "refuses": "compile"},     # 15, 3.2: the kind it refuses
                            reads=[S[n]["digest"], *common])
             out["compile_refusals"].append({"account": n, "code": e.code, "reason": e.reason, "event": r["digest"]})
     out["compiled"] = compiled

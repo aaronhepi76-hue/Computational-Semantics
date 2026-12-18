@@ -343,8 +343,8 @@ WORLD_X = {"survive": {"DD": "1"}}
 
 def small_record(tmp_path) -> tuple[Record, dict]:
     """The ground of the refusal tests, written raw (tests/fable_constructor/raw_writer.py): its statement has no id
-    and no name, which record schema 1 refuses (G1); the probes after it expect record.py's own codes, which
-    `Record.append` applies first."""
+    and no name, which record schema 1 refuses (G1; test_raw_grounds_break_what_they_say asserts it); the probes
+    after it expect record.py's own codes, which `Record.append` applies first."""
     rec = Record(str(tmp_path / "small.jsonl"), clock=lambda: "2026-12-17T00:00:00+00:00")
     w = raw_append(rec, "statement", MODEL, {"text": "world X", "language": "L2", "parser": {}, "block_kind": "world",
                                         "content": WORLD_X, "content_digest": statement_digest("world", WORLD_X)},
@@ -360,7 +360,8 @@ def _compile_payload(spec: dict) -> dict:
 def small_cells(rec: Record, w: dict) -> dict:
     """A job family, two variants, a family of the first, a job set, a compile of the first variant, and a check
     of it: what record.py's rules accept, as the ground for the refusals after the review. Written raw: the job set
-    has no jobs (C9), the compile and the check bare payloads (G1, D3), which record schema 1 refuses."""
+    has no jobs (C9), the compile a bare payload (G1, D3, P3.target, P3.question) and the check one (G1, C2.form),
+    which record schema 1 refuses (test_raw_grounds_break_what_they_say asserts it)."""
     ev = {"w": w}
     ev["fam"] = raw_append(rec, "input", MODEL, input_payload("job_family", {}), boundary="inside_beta")
     ev["var"] = raw_append(rec, "input", MODEL, input_payload("variant", {"name": "v"}), boundary="inside_beta")
@@ -707,5 +708,16 @@ def test_m2_run_replay(m2rec) -> None:
 
 def test_records_conform_to_record_schema_1(m1rec, varied, m2rec) -> None:
     """The 15 specification, 7.1: M1's record with its replay and vary, and the second recorded run."""
-    assert_conforms(m1rec["path"])
-    assert_conforms(m2rec["path"])
+    assert_conforms(m1rec["path"], "M1 record (test_m3: m3_driver.build_m1_record, with its replay and vary)")
+    assert_conforms(m2rec["path"], "M3's second recorded run (test_m3: m3_driver.build_m2_record)")
+
+
+def test_raw_grounds_break_what_they_say(tmp_path) -> None:
+    """Ruling A1 of the reading and 2.2 of the review: what the checker reports on the two raw grounds, by event."""
+    from fable_constructor import logcheck as LC
+    rec, w = small_record(tmp_path)
+    assert [(b["property"], b["seq"]) for b in LC.check_log(rec.path)["breaks"]] == [("G1", 0)]
+    small_cells(rec, w)
+    got = {(b["property"], b["seq"]) for b in LC.check_log(rec.path)["breaks"]}
+    assert got == {("G1", 0), ("C9", 5), ("G1", 6), ("D3", 6), ("P3.target", 6), ("P3.question", 6), ("G1", 7),
+                   ("C2.form", 7)}

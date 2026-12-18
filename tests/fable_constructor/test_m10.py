@@ -703,8 +703,9 @@ def test_phase_a_and_c_on_fixture_files(tmp_path):
     assert pc["H_own"]["within"] and pc["H_own"]["asserted"]
     Record.load(os.path.join(files, "record", "phase_c.log"))
     # the 15 specification, 7.1: both logs of the fixture run break no property (phase C with phase A handed in)
-    assert_conforms(os.path.join(files, "record", "phase_a.log"))
-    assert_conforms(os.path.join(files, "record", "phase_c.log"), prior=os.path.join(files, "record", "phase_a.log"))
+    assert_conforms(os.path.join(files, "record", "phase_a.log"), "M10's fixture run, phase A (test_m10)")
+    assert_conforms(os.path.join(files, "record", "phase_c.log"), "M10's fixture run, phase C, phase A handed in (test_m10)",
+                    prior=os.path.join(files, "record", "phase_a.log"))
     txt = open(os.path.join(files, "report", "phase_a.txt"), encoding="utf-8").read()
     assert txt.split("\n")[2].startswith("What M10 does not show, first.")
     assert txt.index("Seal tries:") < txt.index("How each session was started:") < txt.index(
@@ -1217,3 +1218,20 @@ def test_first_staters_from_the_quotations(tmp_path, monkeypatch):
                 assert DRV.plain(got["parts"]) == r["parts"], r["world"]
                 n += 1
     assert n == 133
+
+
+def test_refusal_counts_are_the_same_for_either_form() -> None:
+    """1.5 of the review of record schema 1: a reader's refused block filed under the reader (`model`, the record on
+    file) and filed under the parser with the reader named (since record schema 1) count alike, so the reported
+    figure (report/phase_a_statements.json, `refusals`) does not move."""
+    reader = {"name": "reader 3", "as": "model"}
+    on_file = {"writer": reader, "payload": {"block": "b"}}
+    since = {"writer": DRV.W_PARSE, "payload": {"block": "b", "reader": reader}}
+    op = {"writer": {"name": "an operator", "as": "operator"}, "payload": {}}
+    other = {"writer": DRV.W_PARSE, "payload": {}}
+    assert DRV.refusal_counts([on_file]) == DRV.refusal_counts([since]) == {"by_readers": 1, "by_operators": 0, "other": 0}
+    assert DRV.refusal_counts([on_file, since, op, other]) == {"by_readers": 2, "by_operators": 1, "other": 1}
+    filed = json.load(open(os.path.join(M10, "report", "phase_a_statements.json"), encoding="utf-8"))["statements"]["refusals"]
+    with open(os.path.join(M10, "record", "phase_a.log"), encoding="ascii") as f:
+        refusals = [e for e in (json.loads(l) for l in f) if e["kind"] == "refusal"]
+    assert DRV.refusal_counts(refusals) == filed

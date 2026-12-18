@@ -678,4 +678,4 @@ def test_every_expectation_has_its_tests() -> None:
 
 def test_record_conforms_to_record_schema_1(built) -> None:
     """The 15 specification, 7.1."""
-    assert_conforms(built["path"])
+    assert_conforms(built["path"], "M9 (test_m9: m9_driver.build_record, run_replay)")

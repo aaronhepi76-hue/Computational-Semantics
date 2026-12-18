@@ -1,0 +1,17 @@
+{
+ "tries": [
+  {
+   "try": 1,
+   "commitment": "5560e2d81ec36ed1996aa9038dd4f64d831b75ea9c81ccc2cac74ba03284d50e",
+   "codes": [],
+   "accepted": true,
+   "sheet_sha256": "61eaf0f2ea34e3e23b297f9cf50a0880dbd0bc20db370cfe1808cf34cdd8b2c7",
+   "sent_sha256": "5af51527203a8e1a3995cef53c89af311319b09b1a224b6bd02834ae8ea366d3",
+   "sent_bytes": 4673,
+   "sent_note": "what is sent is the sheet's bytes without its last byte (the final line break), as for M8's readers; the context the client adds before the message is not seen and not recorded",
+   "started": "a fresh session with no tools, an empty system prompt and the sealing sheet as its one message (start_sessions.txt, step 2); its output piped into seal_m10.py capture",
+   "tokens_in": 2534,
+   "tokens_out": 524
+  }
+ ]
+}

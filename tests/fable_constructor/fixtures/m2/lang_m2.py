@@ -21,7 +21,7 @@ from fractions import Fraction
 from itertools import combinations_with_replacement
 from typing import Any
 
-PARSER_VERSION = "lang_m2 2"          # recorded on every statement event (section 3.2)
+PARSER_VERSION = "lang_m2 3"          # recorded on every statement event (section 3.2); 3: M8 ruling 4 (resolve)
 BLOCK_KINDS = ("world", "account", "problem")
 # L1's quantity menu, which L2 removes (decision 3): named so that a refusal can say a line is a menu form.
 MENU_QUANTITIES = {"change", "copies", "carriers"}
@@ -511,18 +511,25 @@ def resolve(sources: list[tuple[str, list[Block]]]) -> None:
         mine_ok = {b.id: b for b in blocks if not b.refusals}
         known = {k: v for k, v in filed.items() if not v.refusals and v is filed.get(k)}
         known.update(mine_ok)
-        # families of this source's parsed problems, checked against earlier families
+        # families of this source's parsed problems, checked against earlier families and, in block order, against
+        # those of this source's earlier parsed problems (M8 ruling 4: within one source the second statement of a
+        # family id with other worlds is refused, as decision 9 says)
+        local: dict[str, list[str]] = {}
         for b in blocks:
             if b.kind != "problem" or b.refusals:
                 continue
             for fid, ws in list(b.parsed["families"].items()):
                 n = b.parsed["_family_lines"][fid]
-                if fid in families and families[fid] != ws:
+                prior = families.get(fid, local.get(fid))
+                if prior is not None and prior != ws:
                     b.refuse(n, None, "duplicate_id", f"family {fid} is already filed with other worlds")
                     continue
                 missing = [w for w in ws if not (w in known and known[w].kind == "world")]
                 if missing:
                     b.refuse(n, None, "unresolved_reference", f"family {fid} names {', '.join(missing)}, filed as no world")
+            if not b.refusals:
+                for fid, ws in b.parsed["families"].items():
+                    local.setdefault(fid, ws)
         for b in blocks:
             if b.kind == "problem" and not b.refusals:
                 for fid, ws in b.parsed["families"].items():

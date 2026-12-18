@@ -291,3 +291,54 @@ def test_compile_refusals(setting) -> None:
         with pytest.raises(CM.CompileRefusal) as e:
             CM.update_relation(upd, setting["base_world"], lambda n: n, "pos")
         assert e.value.code == code
+
+
+def test_family_restated_in_one_source() -> None:
+    """M8 ruling 4 (12_m8 specification, section 12, A4): within one source, a second problem that states a family
+    id already stated with other worlds is refused (`duplicate_id`), as decision 9 says; the first stands, and a
+    claim over the family resolves to it. Restated with the same worlds, it is a duplicate filing and parses."""
+    src = """world W1
+  heredity copying
+  locus A: D d
+  per-organism 2
+  survive DD 1
+  survive Dd 1
+  survive dd 1
+  start D 1/2
+  run 5
+end
+world W2
+  heredity copying
+  locus A: D d
+  per-organism 2
+  survive DD 1/2
+  survive Dd 1
+  survive dd 1
+  start D 1/2
+  run 5
+end
+problem P1
+  text: one
+  family F1: W1
+  rivals: G
+end
+problem P1b
+  text: two
+  family F1: W2
+  rivals: G
+end
+problem P1c
+  text: three
+  family F1: W1
+  rivals: G
+end
+account G g
+  quantity q(R) = p(R)
+  claim follows change q over F1
+end
+"""
+    bs = L2.parse(src)
+    L2.resolve([("one", bs)])
+    by = {b.id: b for b in bs}
+    assert [r.code for r in by["P1b"].refusals] == ["duplicate_id"]
+    assert not by["P1"].refusals and not by["P1c"].refusals and not by["G"].refusals

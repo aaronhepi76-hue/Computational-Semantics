@@ -399,7 +399,18 @@ survivors; two of the 18 fail a record set on file that is not among the held-ou
 was kept, which is a result about M6's operators on this mechanism; the kept counts of most runs of the
 opened world's table are checked against their filed values and not drawn again by the test; which of the
 readers' worlds that were not kept have each part of the hidden world is not built; and the test of first
-staters uses the driver's own code. No model or service is named in the repository. [Marr:A]
+staters uses the driver's own code. A later check of 68 leads (audit 18) found 24 places where this
+milestone's code or report differs from its specification and 15 statements a test could hold and did not,
+none of which changes a reported result. In the fix round that followed, three places in the code were
+changed to the specification with a test each, the other sentences of the specification were corrected to
+the code or to the filed report, and a test now recomputes the figures of the main arm's report from the
+filed record, so that each of the six changed copies of the report that the audit's script showed passing
+is noticed; the orchestrating session ran the tests (55 passed) and that script. Both logs and every filed
+figure are byte for byte as before. One difference is left and stated in the specification (an empty
+design is drawn and not refused, because the file that would change has its digest on every draw event of
+the filed record); the count of flagged quotations stays as filed, with the counts under the specification's
+own word list and under the reading in use recomputed beside it by a test. No model or service is named in
+the repository. [Marr:A]
 
 **Second pass, first item: record schema 1.** The first build left the record's rules spread over M3's code,
 each milestone's specification and tests by example. They are now one schema held as data (the kinds of event,
@@ -421,7 +432,7 @@ keys to the replay code found that a check's re-run was not compared when the fi
 fixed. One ruling was carried out otherwise than given: a script may file a restatement judgment in the one
 form M1's specification uses, named narrowly, where the alternative was to change M1's record. The
 orchestrating session ran every touched test file at the final commit (record schema with M4, 68 passed; M3
-29; M5 44; M6 25; M6b 86; the whole of M7 with its live record, 35; M8 40; M9 37; M10 47; M1 8; M2 17; the
+29; M5 44; M6 25; M6b 86; the whole of M7 with its live record, 35; M8 40; M9 37; M10 47 (55 after the later fix round); M1 8; M2 17; the
 manifest 67) and made four changed copies of its own, each noticed by a test. The second agent did not re-run
 after the fix round. What stands: `append` decides the two cross-log reading rules within one log only, and
 the whole-log checker decides them when the other log is handed in; the rule that an operator's output is

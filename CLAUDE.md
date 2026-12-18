@@ -117,6 +117,8 @@ decisions on it are at the end of section 8 of the ledger. A first attack on the
 against a restated answer is in `semantics/audit/14_rule_attack_round/`.
 A check of 79 leads on the canonical text from bulk reading passes by a second reader (which stand, which do
 not, which turn on a reading; with two scripts) is `semantics/audit/16_leads_on_the_canonical_text/`.
+A check of 97 leads that the code of a built milestone of the constructor bridge differs from its specification
+(69 stand, none changes a reported result; with nine scripts) is `semantics/audit/17_leads_on_the_built_milestones/`.
 The audit of the construction side (what is stated, specified, built and shown to work on how
 questions, conjectures and accounts are produced, as distinct from checked) is
 `semantics/audit/15_construction_side/` (start with its `00_summary.md`).

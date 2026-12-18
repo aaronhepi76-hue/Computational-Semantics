@@ -179,7 +179,7 @@ table says which.
 | M6, operators | built; re-run and reviewed by a second agent; fixes made; test run by the orchestrating session | `09_m6_operators_specification.md`, `src/fable_constructor/variation.py`, `applier.py`, `tests/fable_constructor/fixtures/m6/`, `test_m6.py` |
 | M6b, the search for a separating world | built; re-run and reviewed by a second agent; fixes made; test run by the orchestrating session | `10_m6b_separating_world_search_specification.md`, `src/fable_constructor/search.py`, `separation.py`, `tests/fable_constructor/fixtures/m6b/`, `test_m6b.py` |
 | M7, how much of a claim the checker can settle | built; re-run and reviewed by a second agent; fixes made; test run by the orchestrating session | `11_m7_checker_share_specification.md`, `src/fable_constructor/footprint.py`, `tests/fable_constructor/fixtures/m7/`, `fixtures/brought_in/x010/`, `test_m7.py` |
-| M8, the parser sheet | specification written and read (12 points that change the build); not built | `12_m8_parser_sheet_specification.md` |
+| M8, the parser sheet | built; re-run and reviewed by a second agent; fixes made; test run by the orchestrating session | `12_m8_parser_sheet_specification.md`, `tests/fable_constructor/fixtures/m8/` (the sheet, the quoting script, the driver, the two replies, the run of record), `test_m8.py` |
 | M9, world lines for the sealed problem | specification written and read (7 points that change the build); not built | `13_m9_world_lines_specification.md` |
 | M10, a measured run on a sealed problem | specification written, read (19 points that change the build or the run) and revised; not built | `14_m10_measured_run_specification.md` |
 
@@ -291,6 +291,35 @@ the counts filed before the first run did not hold and were regenerated; no pers
 for two of the three accounts the stated lists equal the rule's; the one-to-one claims that do settle are
 refuted at a pair off the world's own state, so in most cells only one of the first milestone's three
 readings carries information. [Marr:A]
+
+**M8.** A sheet hands a reader four short texts and the description of the statement language and asks for
+what the texts say, as statements, each line quoting its words; a script lists the units of the texts that no
+line quotes. Two readers were started by the orchestrating session with no tools, an empty system prompt and
+the sheet as the one message, after the expectations had been committed. Both replies parse whole (6 and 12
+blocks, nothing refused), every unit is quoted under both readings of the quoting rule, and the runner, the
+checker route (for the one reader account that carries an update and a transport) and the retention step of
+M5 were run on each reader's accounts. What the replies show is narrow, and the report's opening says so:
+three of the four texts are the answer holder's, the readers bring their own knowledge of the case, the
+sheet's terms lead to the earlier trial's quantity, and no one has judged whether a reader's account restates
+another's. Every gene-level account a reader wrote behaves as the trial's gene-level account does on the
+pool, and its holding cells carry the mark of a claim that repeats the world's own lines; one reader's
+gene-level quantity is the trial's own expression and the two readers' organism-level expressions are the
+same, character for character. Four of the five guesses filed before the readers ran did not hold. The
+second agent's re-run passed and its own recomputation of every runner cell, quotation and table agreed with
+the stored run; it found that one comparison still counted claims where it should compare quantities (so the
+report said no expression matched any other), that under one reading of the retention step every account of
+both replies is "not comparable" in every world for any reply written one claim to a one-world family, that
+fourteen changes to the report or the code passed the tests unnoticed, and that the write-up misreported a
+checker cell that had timed out once. After the fix round the two comparisons are reported under both rules
+(the second written after the replies had been read), the as-written tables under two rules for a claim
+outside its family with neither asserted, the report is derived again from the stored record by a test, the
+run of record was made once more, and every change the reviewer had made is noticed. The second agent did
+not re-run after the fixes; the orchestrating session ran the test (39 passed, with M2's 17). What stands:
+M8 shows that the route runs on a reader's words, and nothing about a reader finding an account; which rule
+an as-written table should use is the owner's; the sheet's own example carries the run length of the trial's
+worlds, and one reader wrote it; the client that starts a reader adds context the session cannot see; the
+description of what each reader wrote is a model's prose; and M8 changed two earlier parsers' behaviour or
+version (a family restated with other worlds is now refused). [Marr:A]
 
 ## 3. What waits for the owner
 

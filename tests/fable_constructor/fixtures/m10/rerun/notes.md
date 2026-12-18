@@ -1,7 +1,7 @@
 ---
 title: "M10 step 12: the second agent's computation of every cell and kept list, and the choices the text left"
 created: 2026-12-18
-method: "LLM-assisted. Written by the second agent of the M10 measured run, from sections 4.2, 7, 8, 10, 22.2 and 22.7 of semantics/spec/06_constructor_bridge/14_m10_measured_run_specification.md, the phase-A record and the fixtures, as .superpowers/bridge/m10_build/rerun_brief.md asks. The code is rerun_m10.py beside this file. The build's claim_m10.py, fill_m10.py, draws_m10.py, calibrate_m10.py, fit.py, operators_m10.py and m10_driver.py were not opened."
+method: "LLM-assisted. Written by the second agent of the M10 measured run, from sections 4.2, 7, 8, 10, 22.2 and 22.7 of semantics/spec/06_constructor_bridge/14_m10_measured_run_specification.md, the phase-A record and the fixtures, as its brief asks. The code is rerun_m10.py beside this file. The build's claim_m10.py, fill_m10.py, draws_m10.py, calibrate_m10.py, fit.py, operators_m10.py and m10_driver.py were not opened."
 writer: the M10 step-12 second agent
 accepted_by: nobody
 ---

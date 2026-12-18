@@ -67,8 +67,10 @@ why (section 18).
 
 **What the owner has said that bears on M10.** The answers recorded in the M2 spec's opening sections apply: no
 world is admitted from a filed measurement ("If that functionality is missing, don't add it. Just leave as is"),
-and a world a model writes is a conjecture ("If so, that's fine"); the records drawn here are a world's, not
-observations. On variation, reading (B) "sounds closer", and no reading is fixed by an event (M6 spec, section
+and, in the owner's words, "Which is false because the world in this situation is like a conjecture? If so,
+that's fine" (ledger, section 8); that a world a search or a model writes is itself a conjecture is the orchestrating
+session's reading of those words, not the owner's (corrected 2026-12-18, section 22). The records drawn here are a
+world's, not observations. On variation, reading (B) "sounds closer", and no reading is fixed by an event (M6 spec, section
 9.3), so no directed operator is built. On writing for a model reader (the brief of this build): wording that
 sounds like an authority draws early agreement; forms to fill draw effort into filling them; asking for
 generalisation draws confabulation; a hint of a grader or an answer sheet draws searching for it; naming what a
@@ -1398,3 +1400,140 @@ Under the reader's numbers. "Ruling n" is the orchestrating session's (`stage_2.
 No ruling was left unfollowed. Two choices the rulings left to this file are marked: K3's way of carrying the fill
 forward (a parametric bootstrap of the fill from the filled world, M = 50) and the rule naming a criterion (least
 margin over the fixture worlds above 0.2).
+
+## 22. Dated additions at the build (2026-12-18, step 0)
+
+Written by the M10 build agent at step 0, under the orchestrating session's `stage_3.md`, before the sealing session
+exists. Where this section and an earlier one differ, this section governs. Nothing here was changed after any
+measurement of 7.5 or 10.2 had run except where it says so.
+
+### 22.1 What M8's and M9's builds showed, and what changed here for it
+
+- **M9's functions.** M10 calls `runner_m9.Law`, `series` and `draw` as M9's section 15 names them, and also two
+  helpers M9 keeps private, `_Cat` (an exact categorical draw) and `_year_weights` (the year weights a draw uses: exact
+  in year 1, the binary64 shares converted exactly after), read-only, so that M10's draws and laws are those of M9's
+  draws by construction. The census draw uses the binary64 shares as weights, as 7.3 assumes. An id with dots is
+  accepted in a sexed world. M10's laws are compared with M9's independent law (`indep_law_m9.py`) in the test (22.6).
+- **The record's rules as they now are** (`ae9afb9`). A draw of side `world` reads a statement and names its content
+  digest. Decision 2 is built against that: a draw may read one `sealed_world` input in place of the statement; it is
+  then of side `world`, names the input's commitment as `sealed`, and names no `world`. Also added: a draw whose
+  design has no `broods` section need not hold broods (a request may ask for survival or counts alone; M9's rule
+  required broods in every record). Committed on its own (`86bee07`); the tests of M3 and M9 were run after the first
+  part of the change (63 passed) and again after the second (63 passed).
+- **How a no-tools session is recorded.** As M8's fix found: the client adds context the session cannot see, and
+  what is sent is the sheet less its final line break. `seal_m10.py check` records `sent_sha256`, `sent_bytes` and
+  `sent_note` beside the sheet's sha256; the proposers' and readers' `started_with` files take M8's form.
+- **The owner's words.** The opening's "What the owner has said" paragraph gave a paraphrase beside a fragment of the
+  owner's words; it now gives the owner's words (ledger, section 8) and names the paraphrase as the orchestrating
+  session's reading.
+
+### 22.2 Sizes of the measurements, changed before they ran
+
+The criterion table of 10.2 is drawn with **N = 200 runs** per right mechanism (not 400), and K3 uses **M = 20
+refits** (not 50), in the table and in the run. A refit draws only what the fill reads, survival in year 1 and the
+year-1 census (`calibrate_m10.REFIT_DESIGN`), at seeds 500001 to 500020, which has the law of those parts of a full
+record set but not its random stream; each refit's means and variances are computed in binary64 from the refilled
+world's moments and converted exactly to fractions for the normal rule. *Why:* at 400 runs and 50 full refits the
+table needed some five hours on the machine as it is loaded today, and the outside arm (22.5) has a deadline today;
+at 200 runs a share's 95% interval is at most about ±0.07, which the margin of 0.2 in the rule of 10.2 exceeds.
+*Against it:* the intervals are wider than the specification planned, and a fifth of the refits.
+
+The rates of 7.5 are as specified: 2000 record sets a world, seeds 100001 to 102000, for G1, G2, N1, N2, H1, `fen` and
+`fen_bykind` with their kinds renamed by the rule of 4.1 (`calibration/rates.json`). H1 is drawn at the base design over
+its own three years (the census of the base design counts every year of the world), not "shortened".
+
+**What they gave** (filed at step 0, before the sealing session; `calibration/`, digests in `inputs_m10.json`). Own-claim
+refusals in 2000 sets: G1 6, G2 7, N1 11, N2 9, H1 0, `fen` 9, `fen_bykind` 12. The criterion table (200 runs a right
+mechanism, every run drawn, 1816 s), r and the worst wrong neighbour's f:
+
+| right | K1 r / f | K2 r / f (neighbour) | K3 r / f (neighbour) |
+|---|---|---|---|
+| G1 | 0.62 / 0 | 0.965 / 0 | 0.975 / 0 |
+| G2 | 0.19 / 0 | 0.955 / 0.005 (bias added) | 0.975 / 0 |
+| N1 | 0.865 / 0 | 0.98 / 0.345 (bias added) | 0.925 / 0 |
+| N2 | 0.56 / 0 | 0.965 / 0.23 (bias moved) | 0.98 / 0.02 (bias moved) |
+| `fen` | 0.45 / 0 | 0.945 / 0.76 (egg in place) | 0.98 / 0.035 (bias moved) |
+| `fen_bykind` | 0.43 / 0 | 0.925 / 0.71 (egg in place) | 0.99 / 0.02 (bias moved) |
+
+s(K1) = 0.19, s(K2) = 0.185, s(K3) = 0.925: the rule of 10.2 names **K3** (`calibration/named.json`). K1's least
+margin is G2's (its r, 0.19, is low; why was not examined at step 0); K2's is `fen`'s, against the egg factor in the
+weight's place, which K2's families (B and S, no census) kept in 76% of runs.
+
+### 22.3 Choices made at the build
+
+- **Code digests in two parts** (ruling 11 asks for them "before the replies are read"). At step 0, in
+  `inputs_m10.json`: every file the draws, the claim, the fill, the operators, the units, the request rule, the seal
+  and the measurements run (`m10_driver.CODE_FILES_STEP0`). Before the first reply is read (step 6): `parts_m10.py` and
+  `m10_driver.py`, whose phase commands are written while the sealing session and the proposers run.
+- **Brood rows of the sealed world** are drawn with the crosses listed in the records' kind order (moss first), so the
+  order of the rows does not carry the order of the world's `shows` lines (the reasoning of 4.1, C6). At the base
+  design a fixture world's draw still equals `runner_m9.draw` at the same seed; the sealed world's does up to that
+  order, not field for field.
+- **The fill** fills start first and weights survival by the filled world's year-1 shares within a kind, which is the
+  weighting the claim's S law reads (section 8 said "W's year-1 start shares", which leaves open whether before or
+  after the fill).
+- **Exact tails.** `fit.binomial` computes the pmf from 0 upward (pmf(0) = (1 − p)^n, then the ratio recurrence), not
+  from the mode outward: Decimal's exponent range keeps every term at n up to 10^5, so the order changes no digit
+  that matters; the tails are summed from the far end inward as 7.3 says.
+- **The request rule** (5.3) is written out as the word lists in `requests_m10.py`'s docstring, filed at step 0: the
+  words that make a passage `not_a_sort` are checked first, so "the sex of each young in the broods" is `not_a_sort`
+  though it names broods, and "counted" (a verb) does not name the counts sort. The outside arm's sets are named
+  `R2_o<n>.<i>` with seeds 2500 + 10n + i.
+- **The sealing check's fixtures** are in `fixture_seal_worlds.l5`, apart from the worlds of the measurements
+  (`fixture_worlds.l5`). `S_years16` is refused `years_not_17` and `cannot_draw`: a world of 16 years has no year 17, so
+  "meeting every condition but the one named" cannot hold for it.
+- **The wrong neighbour "an egg factor in its place"** is written by a rule (`calibrate_m10.egg_in_place`): the weight
+  lines removed; a factor F (on, off) that a mother carrying `on` always passes and one carrying `off` passes one time in
+  five; a young with `on` lives a tenth more often for each unit of the sort the weight favoured. Duplicates of the
+  right mechanism or of an earlier neighbour are left out (none were, but N1's and G2's have no weight, so they have
+  "a bias added" in place of three of the rules).
+- **`capture`** reads the client's JSON output for the token counts and the reply; plain text is taken as the reply
+  with the counts `unknown`.
+
+### 22.4 Expectations filed after their code ran
+
+Section 14 asks for expectations filed before the code they check first runs. At step 0 these were not: the seal
+check's codes on the fixture worlds; G1's kind order; the rendering of the H1 record (not written by hand first:
+`render`'s output was read against 4.3 and filed); H1's year-3 bounds (checked in the test by a second method, the
+binomial pmf in exact fractions); the fill's four cases; the operators' outputs. `expected_m10.json` marks each
+`_filed_after`. They hold the code to what it did when first run, not to values fixed beforehand. The rewritten
+assertions of 14.1 and 11.6 (G1's refusals on 20 sets, H's own refusals) are bounds from rates measured first, as
+ruling 1 asks.
+
+### 22.5 The outside arm (ruling of stage 3), and what it can and cannot show
+
+On 2026-12-18 the owner allowed one outside model service, to be used as much as possible while an allowance lasts
+(until about 15:00 UTC that day). Under the orchestrating session's ruling on the detail:
+
+- Four further proposers are run by the orchestrating session's own script on that service: the round-1 message
+  (`messages/round1.txt`) exactly as the main proposers get it, as the one message, with no system prompt; round 2 as
+  the second message of the same conversation, sent with the first message and the reply because the service keeps no
+  conversation (the record says so).
+- Replies are filed as received under names that keep the arms apart (`replies/po<n>_r<r>.txt`), with
+  `replies/started_with_outside.json` of the main arm's form, naming "an outside model service" and no model or
+  service name.
+- They take the same route: requests by the same rule (sets `R2_o<n>.<i>`), readers started as the main arm's are,
+  statements, fill, claim, retention under the criterion named by the rule of 10.2. Everything about them is in tables
+  of their own: their accounts enter no table of the main arm, and the survivors M10 names are the main arm's; the
+  report says what the outside arm's accounts did under the same criterion.
+- **Asserted** about the outside arm: only what the route guarantees: each reply is filed as received with its
+  started-with entry; each passage the build agent marks gets the rule's outcome; each reader reply is parsed or
+  refused by the same parser; each account's cells are computed by the same code as the main arm's and replayed. **Not
+  asserted**: anything about what its proposers state, how its accounts fare, or how they compare with the main arm's.
+- **What it can show.** If the service's model is not of the family of the sealing session, a part of the opened
+  world that one of its proposers states is not explained by a prior shared with the sealing session in the way the
+  opening paragraph names for the main arm. **What it cannot show:** the record cannot show which family the
+  service's model is of; its replies are read into L5 by readers of the main family, who can carry that family's
+  prior into the statements (the first-stater rule of 11.3 separates what comes from words, which bounds this); four
+  proposers give no rate; and its round 2 is a reconstructed conversation, not a continued one.
+- If the allowance or the clock does not allow the arm, or part of it, the report says what was run and what was
+  not, and M10 is not held for it. Nothing about the order of sealing, filing and opening changes for it.
+
+### 22.6 Not done at step 0
+
+- M10's laws are compared with M9's independent law (`indep_law_m9.py`) at the base design on G1, G2, N1, N2 and H1
+  (`test_laws_against_the_independent_law`): B's and S's means and B's variance exactly, Y's shares to 10⁻¹² against
+  its Decimal series, each exact tail's mean against its moment. It was added at step 0, after the rest of the test.
+- `parts_m10.py` and the driver's phase commands are written before step 6, and their digests filed then (22.3).
+- The first-stater and shown tables (14.1, "First stater and shown") and "Parts and the world's renaming" are tested
+  with `parts_m10.py`.

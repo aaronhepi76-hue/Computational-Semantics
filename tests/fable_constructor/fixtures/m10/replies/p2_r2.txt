@@ -1,0 +1,91 @@
+
+<invoke name="Bash">
+<parameter name="command">mkdir -p /tmp/fen && cat > /tmp/fen/fit.py <<'EOF'
+import math
+obs=[752,519,403,326,277,172,167,118,98,68,76,82,52,53,43,52,39]
+old=[267,160,127,98,66,60,54,37,37,31,26,28,22,22,8,13,16]
+def traj(q,s,n=17):
+    out=[]
+    for _ in range(n):
+        out.append(q*q); q=q*(1-s*q)/(1-s*q*q)
+    return out
+def nll(q,s,data,N):
+    return -sum(k*math.log(p)+(N-k)*math.log(1-p) for k,p in zip(data,traj(q,s)))
+def best(data,N,sfix=None):
+    b=None
+    for qi in range(400,600):
+        q=qi/1000
+        for si in ([int(sfix*1000)] if sfix else range(300,800,2)):
+            s=si/1000;v=nll(q,s,data,N)
+            if b is None or v<b[0]: b=(v,q,s)
+    return b
+for name,d,N in [("new",obs,3000),("old",old,1000)]:
+    f=best(d,N); g=best(d,N,0.485)
+    print(name,"free",f,"s=.485",g,"LR",2*(g[0]-f[0]))
+    _,q,s=f; print([round(N*x) for x in traj(q,s)])
+# joint with survival data 515/1000
+b=None
+for qi in range(450,560):
+  for si in range(400,700,2):
+    q=qi/1000;s=si/1000
+    v=nll(q,s,obs,3000)+nll(q,s,old,1000)-(515*math.log(1-s)+485*math.log(s))
+    if b is None or v<b[0]: b=(v,q,s)
+print("joint",b)
+EOF
+python3 -I /tmp/fen/fit.py</parameter>
+</invoke>
+
+<invoke name="Bash">
+<parameter name="command">python3 -I /tmp/fen/fit.py 2>&1 | head -20</parameter>
+</invoke>
+<invoke name="Bash">
+<parameter name="command">cd /tmp/fen && python3 -I fit.py; echo EXIT $?</parameter>
+</invoke>
+
+# What the new records show
+
+**In short:** the new records support the simple picture and do not support the extra explanation I offered last time. Colour is one gene, with moss dominant over rust. Rust young survive to breed about half as often as moss young, and that alone accounts for the steady decline of rust. The year-1 oddities I flagged earlier (too few moss carriers, the difference between reciprocal crosses) now look like chance in small samples.
+
+## 1. The broods confirm simple dominance
+
+- **Rust × rust:** all 24 broods were all rust, so rust still breeds true.
+- **Moss × rust:** 17 of 24 broods produced both kinds. Pooled across those broods, 49% of young were moss, which fits the 1:1 expected when a carrier mates with rust.
+- **Rust × moss:** 19 of 24 broods produced both kinds, with 47% moss. Again 1:1.
+- **Moss × moss:** 10 of 24 broods now produce rust young, and those broods are 30% rust overall, close to the 3:1 (25%) expected when two carriers mate. Last time 0 of 8 did, which was the main oddity.
+
+## 2. My heterozygote-deficit idea doesn't hold up
+
+- **How common carriers are among year-1 moss.** In the crosses with rust, 46 of 64 moss parents were carriers (72%), counting the earlier broods. If year 1 were a randomly mating population with rust at about 25%, about 67% of moss should be carriers. The deficit idea needed about 57%, and the data don't support that.
+- **Moss × moss.** Under random mating, about 42% of these broods should produce rust young. The new 10 of 24 matches that. Even pooling in the earlier 0 of 8 gives 10 of 32, only about 1 standard deviation low.
+- **Reciprocal crosses.** The earlier mother/father difference (7 of 8 against 3 of 8 carriers) is now 17 against 19 of 24. So there's no sign of sex-linkage or a maternal effect.
+
+This also suggests that carriers survive as well as moss. If carriers did worse, they would be scarcer than random mating predicts, and they aren't.
+
+## 3. The counts fit selection against the recessive
+
+Year 1 now shows 752 rust out of 3000 (25.1%), so the rust allele frequency q is about 0.50. Applying only the measured survival cost (s ≈ 0.485, rust surviving at 515/1000) gives these predictions. I worked them out by hand, because my quick script's output didn't display.
+
+| year | predicted rust per 3000 | observed |
+|---|---|---|
+| 2 | 559 | 519 |
+| 3 | 422 | 403 |
+| 4 | 326 | 326 |
+| 6 | 205 | 172 |
+| 7 | 167 | 167 |
+| 10 | 99 | 68 |
+| 13 | 64 | 52 |
+| 15 | 50 | 43 |
+| 17 | 40 | 39 |
+
+The model matches the start and the end, from 25% down to 1.3%, using only the year-1 survival figure. The middle years run a little below prediction, and years 6 and 10 are noticeably low. That could be sampling noise. It could also be a slightly larger total cost to rust than survival alone measures, for example somewhat lower fertility in rust adults, with s around 0.5 to 0.55 instead of 0.485.
+
+The earlier count of 267 per 1000 in year 1 was probably high by chance, which made the first-year drop look too steep. With the larger sample, the year 1→2 drop is within about 2 sampling errors of prediction.
+
+## Overall
+
+This is classic selection against a recessive trait. Rust hides in moss carriers, so it declines more and more slowly as it becomes rare and will not disappear soon. If the selection stays the same, I'd expect rust at roughly 0.4 to 0.5% of hatchlings by around year 30.
+
+## What remains uncertain, and what would settle it
+
+- **Is the survival cost constant over time?** I've assumed it is, but it was measured only in year 1. Survival records from later years would test this; they couldn't be kept this time.
+- **Does rust pay a fertility cost as well?** Brood sizes from rust and moss parents, or the number of broods each produces, would show whether the cost is a bit more than survival alone. That would explain the slight shortfall in the middle years.

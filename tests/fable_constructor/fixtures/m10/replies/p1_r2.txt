@@ -1,0 +1,53 @@
+# What the fen hopper records show now
+
+## The short version
+
+Colour is controlled by **one gene with two forms. Moss is fully dominant and rust is recessive.** It is inherited normally, and it makes no difference which parent carries which colour. The odd moss × moss result from the first records was **chance**. The bigger question still open is why rust fell faster in the early years than the year-1 survival figure predicts.
+
+## What the new broods settle
+
+**Moss × moss pairs do produce rust young.**
+
+| | Broods | With rust young | Rust young in those broods |
+|---|---|---|---|
+| Set 1 | 24 | 15 | 42 of 150 (28%) |
+| Set 2 | 24 | 10 | 28 of 100 (28%) |
+| **Total** | **48** | **25** | **70 of 250 (28%)** |
+
+- These are carrier × carrier pairs, and they give rust in close to the expected 1 in 4. The figure sits a little above 25% because carrier pairs that happened to produce no rust are counted among the all-moss broods, which pushes the share up slightly.
+- About 46% of random moss × moss pairs should be carrier × carrier. That predicts about 22 of 48 broods with rust; 25 were seen.
+- The first records' 0 out of 8 was just an unlucky small sample, with about a 1% chance.
+
+**Moss × rust pairs confirm how many carriers there are.**
+
+| Pairing | All-moss broods (moss parent had no rust copy) | Mixed broods (moss parent was a carrier) |
+|---|---|---|
+| Moss mother × rust father | 1 + 12 = 13 of 56 | 43 of 56 |
+| Rust mother × moss father | 5 + 14 = 19 of 56 | 37 of 56 |
+
+- Mixed broods split close to 1:1. For example, the mixed broods in set 1 gave 97 rust out of 190 (51%) and 87 out of 190 (46%).
+- The difference between the two directions has shrunk to chance level. **There is no sign of sex linkage or an effect passed through the mother.**
+- Across all 112 moss parents tested, 80 (about 71%) were carriers. With the year-1 rust frequency of 26.7%, random mating predicts 68%.
+
+**This matters for the earlier puzzle.** In year 1 the wild population had as many carriers as random mating predicts, and the rust gene frequency really was about 0.52. So mate choice or a shortage of carriers cannot explain why rust fell so fast in the early years.
+
+## What remains unexplained: the speed of the early decline
+
+- If the only difference between the kinds is rust survival of 0.515, rust young should drop from 26.7% to about 20% in year 2 and about 9% by year 5.
+- The observed figures were 16% and 6.6%, each roughly 3 standard errors below the prediction.
+- Matching the drop from year 1 to year 2 would need rust fitness of only about 0.27.
+- Yet from about year 9 onward, the counts fit the 0.515 figure quite well. Years 15–17 average about 1.2% rust, against about 1.4% predicted.
+
+Since the inheritance is now clear, the cause must lie in **how selection acts**. Three explanations seem possible:
+
+1. **Selection against rust was stronger when rust was common** and weakened as it became rare. For example, predators may learn to look for rust while it is plentiful. The year-1 survival figure may therefore understate the early cost.
+2. **Rust may pay costs the survival record does not see.** Brood records fix the brood at ten young, so they say nothing about mating success or how many eggs are laid. Fewer matings or smaller clutches for rust parents would speed the early decline.
+3. **Selection may have varied from year to year,** with some harsh early years.
+
+The first fits the shape of the curve best: steep while rust is common, close to the 0.515 figure once it is rare. With only year-1 survival, I can't separate it from the other two.
+
+## Records that would help (within what can be kept)
+
+- **Survival of young hatched in year 2, 3 or 4.** This could not be kept for later years, but if the early years are possible it is the most direct test. Rust survival well below 0.5 at that point, rising toward 0.5 later, would point to explanation 1 or 3.
+- **Repeat or larger counts for years 1–6.** These would confirm that the steep early fall is real and not sampling noise.
+- **Broods recording the full number of young each pair produces, not just ten.** Together with mating success, this would test explanation 2: whether rust pays a cost in reproduction that the survival records miss.

@@ -1,0 +1,60 @@
+# What's behind the fen hopper records now
+
+## Short answer
+
+The new broods do not support the idea I favoured last time. Year-1 moss hoppers carry hidden rust at exactly the rate random mating predicts. The core explanation stands: colour is one gene, moss is dominant, and rust young survive about half as well, so rust is declining. The all-moss result in the first 8 moss × moss broods was a run of bad luck. The faster-than-expected drop from year 1 to year 2 is most likely sampling noise as well.
+
+## 1. Inheritance is confirmed
+
+- **Rust × rust:** all 48 new broods were entirely rust (480 of 480 young). Rust breeds true.
+- **Moss × moss:** 22 of 48 broods produced rust young. Within those broods, 64 of 220 young were rust (0.29). That is close to the 3 moss to 1 rust expected when both parents are carriers. It runs slightly above ¼ because broods that happened to show no rust are left out.
+- **Moss × rust, either direction:** broods were either all moss or close to half and half. In the half-and-half broods with a moss mother, 90 of 170 young were rust (0.53), which is about 1:1.
+- **Mother's or father's kind makes no difference.** Exactly 14 of 48 broods were all moss in each direction. There is no sign of sex linkage or a mother's effect.
+
+## 2. How many moss hoppers carry rust
+
+**From the moss × rust broods.** An all-moss brood means the moss parent carries no rust. A carrier would almost never give 10 moss and 0 rust by chance (about 1 in 1000).
+
+| | all-moss broods | moss parents that are carriers |
+|---|---|---|
+| new broods | 28 of 96 | 0.71 |
+| new and first broods together | 34 of 112 | **0.70 ± 0.04** |
+
+**From the moss × moss broods.** A pair shows rust young only if both parents carry rust. 22 of 48 new broods showed rust, which implies a carrier share of about 0.70. Including the first 8 broods (22 of 56) gives about 0.65.
+
+**Comparison with the two explanations:**
+- Random mating predicts **0.68**. This fits.
+- My carrier-shortage idea predicted **0.57**. This is about 3 standard errors below the data, so I'm dropping that idea.
+
+With random mating, 24.4 of the 56 moss × moss broods are expected to show rust, and 22 did. The first set's 0 of 8 was a chance run, with roughly a 1% probability.
+
+## 3. The population counts, revisited
+
+Starting from year 1, with rust surviving at 0.515 and random mating:
+
+| year | 2 | 3 | 4 | 5 | 6 | 7 | 8 | … | 17 |
+|---|---|---|---|---|---|---|---|---|---|
+| predicted rust per 1000 | 198 | 149 | 114 | 90 | 72 | 58 | 48 | … | 14 |
+| observed | 160 | 127 | 98 | 66 | 60 | 54 | 37 | … | 16 |
+
+Rust falls faster than predicted early on, then the two converge.
+
+Most of the gap comes from the single step between year 1 and year 2. Starting the same model from the observed year-2 count, it matches every later year within sampling noise.
+
+I think that step is mostly sampling error in the counts themselves.
+- Each count is a sample of 1000, with a standard error of about 14 at year 1 and about 12 at year 2.
+- If the year-1 count were 1 to 2 standard errors too high and the year-2 count 1 to 2 too low, the gap disappears.
+- That combination is unlikely, but not wildly so.
+
+The other possibility is that rust paid an extra cost in year 1 that the survival record misses, such as lower breeding success. This cannot have operated in later years, though: an ongoing extra cost would make the later counts fall faster than observed, and they don't.
+
+## 4. Conclusion
+
+- **Well supported:**
+  - Colour is one gene with no sex linkage, and moss is dominant.
+  - The year-1 population was in normal random-mating proportions.
+  - Rust is being selected out because rust young survive about half as well, while carriers survive as well as pure moss.
+- **Explained by chance:**
+  - the all-moss first moss × moss broods
+  - most of the year-1 to year-2 drop
+- **Still open:** whether year 1 also carried an extra, unrecorded cost to rust. Since survival in later years can't be recorded, the one remaining check is fresh, larger counts of young hatched in years 1 and 2. If they come out close to 245 and 180 rust per 1000, the anomaly was sampling noise.

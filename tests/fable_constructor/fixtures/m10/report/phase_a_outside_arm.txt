@@ -59,8 +59,9 @@ po1 to po3's twenty reader worlds have no fill: every survive and start line of 
 
 Replay: 4248 events the same, 21 sealed draws not replayed (the main arm's 12 and the outside arm's nine R2 sets).
 The second agent's re-run (rerun/report.json) was of the main arm only: its 1728 cells and five kept lists agree with
-this run with no difference; the 1045 differences the driver counts are the outside arm's 1040 cells and 5 kept lists,
-for which the re-run has no entry.
+this run with no difference (0 differences among the entries both have). The outside arm's 1040 cells and 5 kept
+lists are entries without a counterpart in the re-run, not differences (fix round C, ruling 6; the driver's line in
+phase_a.txt now says so).
 
 The driver's guess 5 (two readers' worlds differ in a mechanism part for at least half the replies) now counts both
 arms: 15 replies with two readers' worlds, none differing; it was missed before the outside arm and is missed now.

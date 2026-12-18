@@ -1457,8 +1457,14 @@ def report_text(rep: dict) -> str:
         out.append("")
         out.append(f"Replay: {rep['replay']}")
         if rep.get("rerun") is not None:
-            out.append(f"Second agent's re-run: {rep['rerun']['cells_compared']} cells compared, "
-                       f"{len(rep['rerun']['differences'])} differences")
+            # fix round C, ruling 6: an entry one side lacks is not a difference
+            d = rep["rerun"]["differences"]
+            both = sum(1 for x in d if x.get("phase_a") is not None and x.get("rerun") is not None)
+            here = sum(1 for x in d if x.get("rerun") is None)
+            there = sum(1 for x in d if x.get("phase_a") is None)
+            out.append(f"Second agent's re-run: {rep['rerun']['cells_compared']} cells of this run; {both} differences "
+                       f"among the entries both have; {here} entries of this run and {there} of the re-run without a "
+                       f"counterpart on the other side")
     if st["notes"]:
         out.append("")
         out += ["Notes:"] + ["- " + n for n in st["notes"]]

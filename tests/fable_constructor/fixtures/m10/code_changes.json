@@ -397,6 +397,14 @@
    "prompted_by": "fix round 1 (rulings 1, 2, 5, 7 and 8, and the request rule's version by arm): the second agent's review of the main arm's phase A",
    "why": "phase C stops (exit 4) before any output when the used try's opened world does not match its commitment or a re-drawn set differs from its filed payload; H's own refusals above the bound are written first in its report and exit 5; H's one-part replacements are built (statement and account in the phase-C record, run through the table drawn from H); the phase-A report is written in section 15's order with 22.9's points; beside each kept list the kept worlds by distinct content, whether each holds on every set of its arm on file, whether they share one mechanism, the worlds with no fill, and what the operators made; K3 records the refills used per cell and refuses a cell on fewer than the 20 filed; the request_rule input names the version of the rule that made each arm's requests. What shows the main arm's result untouched: the changed driver run once on copies of the filed files in a scratch folder gives the same 1728 cell verdicts, the same five kept lists and the same replay counts (report/phase_a_changed_driver_comparison.json), and test_filed_phase_a_rebuilds_from_its_record rebuilds the filed report from the filed record",
    "outcomes_that_changed": []
+  },
+  {
+   "file": "tests/fable_constructor/fixtures/m10/m10_driver.py",
+   "sha256_before": "d990fa723ebfdf20f5adc9463068d0e659dacc8425f595596e9700b38d0fddc9",
+   "sha256_now": "83fe77cb96ca9f63d2fb1b30bb35a7b161f63caffdbf71bc4154166a41a8b4d9",
+   "prompted_by": "fix round C, ruling 6: the second agent's reading of the outside arm, the opening and phase C",
+   "why": "report_text's line on the second agent's re-run counted entries one side lacks (the outside arm's 1040 cells and 5 kept lists) as differences; it now gives the differences among the entries both have (0) and the entries without a counterpart on each side. Only the report's wording changes: the record, the cells, the kept lists and phase_a.json are untouched, and report/phase_a.txt is regenerated from the filed phase_a.json by report_text (a test asserts the regeneration)",
+   "outcomes_that_changed": []
   }
  ]
 }

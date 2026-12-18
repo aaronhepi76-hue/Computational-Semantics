@@ -1099,3 +1099,116 @@ def test_filed_phase_c(tmp_path):
     json.dump({"seq": last["seq"], "digest": last["digest"]}, open(lp + ".head", "w"))
     with pytest.raises(AssertionError):
         _check_phase_c_files(dd)
+
+
+# ------------------------------------------------------------------------------------------------ fix round C (22.15)
+
+import closing_m10 as CL  # noqa: E402
+
+
+def _opened_h(files: str = M10):
+    com = json.load(open(os.path.join(files, "seal", "commitment.json")))
+    k = [t["try"] for t in com["tries"] if t["accepted"]][0]
+    raw = open(os.path.join(files, "opened", f"try{k}", "world.l5"), encoding="utf-8").read()
+    m = D.renaming(L6.parse(raw)[0].parsed)
+    ht = D.rename_world_text(raw, m)
+    return ht, F.parse_one(ht)
+
+
+def test_phase_a_reports_regenerate():
+    """Ruling 6: report/phase_a.txt and phase_a_statements.txt are report_text of their filed JSON."""
+    for name in ("phase_a", "phase_a_statements"):
+        rep = json.load(open(os.path.join(M10, "report", name + ".json"), encoding="utf-8"))
+        assert DRV.report_text(rep) == open(os.path.join(M10, "report", name + ".txt"), encoding="utf-8").read(), name
+
+
+def test_closing_report_regenerates():
+    """Ruling 2: report/closing.json and closing.txt are closing_m10's output from the filed files."""
+    c = CL.compute(M10)
+    assert json.loads(json.dumps(c, sort_keys=True)) == json.load(
+        open(os.path.join(M10, "report", "closing.json"), encoding="utf-8"))
+    assert CL.text(c) == open(os.path.join(M10, "report", "closing.txt"), encoding="utf-8").read()
+
+
+def test_phase_c_findings_recomputed():
+    """Ruling 2: phase_c.json's findings recomputed from what they rest on. The survivors' parts against H, from each
+    survivor's statement in the phase-A record (by the event digest the driver files) and the opened world; guess 8,
+    by this test's own count and by the driver's guess_8 on the filed inputs; the tries, from the phase-C openings and
+    seal/commitment.json; the one-part replacements, none because no survivor's part differs from H's; the table drawn
+    from H: its neighbours from H by 10.2's rules, r, f and f's neighbour from its kept counts, and five of its 200
+    runs drawn again here, each consistent with the filed counts (the kept counts themselves are held only by the
+    filed value)."""
+    import parts_m10 as P
+    rep = json.load(open(os.path.join(M10, "report", "phase_c.json"), encoding="utf-8"))
+    A = json.load(open(os.path.join(M10, "report", "phase_a.json"), encoding="utf-8"))
+    ht, hp = _opened_h()
+    texts = CL.statement_texts(os.path.join(M10, "record", "phase_a.log"),
+                               {r["statement"] for per in A["survivors"]["arms"].values() for v in per.values()
+                                for r in v["rows"]})
+    every, differing = [], []
+    for arm, per in rep["survivor_parts_against_H"]["arms"].items():
+        assert per.keys() == A["survivors"]["arms"][arm].keys()
+        for key, v in per.items():
+            rows_a = A["survivors"]["arms"][arm][key]["rows"]
+            assert [r["world"] for r in v["rows"]] == [r["world"] for r in rows_a] == v["kept"]
+            for r, ra in zip(v["rows"], rows_a):
+                assert {k: x for k, x in r.items() if k != "H_parts"} == ra
+                hpart = P.compare(hp, F.parse_one(texts[r["statement"]]))["parts"]
+                assert r["H_parts"] == hpart, r["world"]
+                if all(x in ("itself", "renaming") for x in hpart.values()):
+                    every.append(r["world"])
+                sp = P.parts(F.parse_one(texts[r["statement"]]))
+                differing += [(r["world"], k) for k in P.MECHANISM if k in sp and hpart.get(k) not in ("itself", "renaming")]
+    g = rep["guess_8"]
+    assert g["survivors_with_every_part_of_H"] == every and g["first_half_held"] == (not every)
+    neigh = K.neighbours(ht, "H")
+    assert {n: r for n, r, _t in neigh} == rep["H_table"]["neighbours"]
+    ms = [n for n, _r, _t in neigh if n.endswith(".mirror_sex")]
+    assert g["mirror_sex_neighbour"] == (ms[0] if ms else None)
+    if not ms:
+        assert g["second_half_held"] is None
+    assert DRV.guess_8(rep["survivor_parts_against_H"], rep["H_table"]) == g
+    rec = Record.load(os.path.join(M10, "record", "phase_c.log"))
+    com = json.load(open(os.path.join(M10, "seal", "commitment.json")))
+    acc = {t["try"]: t["accepted"] for t in com["tries"]}
+    assert rep["tries"] == {str(e["payload"]["try"]): {"matches": e["payload"]["matches"], "accepted": acc[e["payload"]["try"]]}
+                            for e in rec.of_kind("opening")}
+    op = rep["one_part_replacements"]
+    assert differing == [] and op["items"] == [] and op["made"] == [] and op["kept_under_each_criterion"] == {}
+    tab = rep["H_table"]
+    assert op["runs"] == tab["runs_drawn"]
+    n = tab["runs_drawn"]
+    for c, v in tab["criteria"].items():
+        assert v["r"] == v["kept"]["H"] / n, c
+        wrong = {k: v["kept"][k] / n for k, _r, _t in neigh}  # the driver's order: the neighbours as 10.2 lists them
+        worst = max(wrong, key=lambda k: wrong[k])
+        assert (v["f"], v["f_neighbour"]) == (wrong[worst], worst), c
+    for j in range(5):
+        _w, _j, row = K._table_run(("H", ht, neigh, j))
+        assert row is not None
+        for c, v in tab["criteria"].items():
+            for cid, kept in v["kept"].items():
+                if kept == 0:
+                    assert not row[cid][c], (j, c, cid)
+                if kept == n:
+                    assert row[cid][c], (j, c, cid)
+
+
+def test_first_staters_from_the_quotations(tmp_path, monkeypatch):
+    """Ruling 2 (the reader's "not sure"): the first stater, what it was shown and where the part appears, for every
+    part of every survivor row in phase_a.json, rebuilt from the replies, the readers' replies and their quotations
+    by the driver's statements part on a scratch record."""
+    monkeypatch.setattr(DRV, "FILES", M10)
+    ph = DRV.PhaseA(str(tmp_path / "phase_a.log"))
+    ph.statements_part()
+    z = DRV._z_parsed()
+    A = json.load(open(os.path.join(M10, "report", "phase_a.json"), encoding="utf-8"))
+    n = 0
+    for arm, per in A["survivors"]["arms"].items():
+        for key, v in per.items():
+            rd = key.split()[1]
+            for r in v["rows"]:
+                got = ph.survivor_row(r["world"], rd, z)
+                assert DRV.plain(got["parts"]) == r["parts"], r["world"]
+                n += 1
+    assert n == 133

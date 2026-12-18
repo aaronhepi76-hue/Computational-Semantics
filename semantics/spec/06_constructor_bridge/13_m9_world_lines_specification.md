@@ -293,6 +293,8 @@ w_k (in a stated order) takes one U and picks the first i with U·W < w_1 + ... 
    young counted by its state's kind.
 2. Survival, kinds in order; per marked young: one U for its state (weights x_1(s) over the kind's states), then one
    U; it lives if U < surv(state).
+
+   *Correction, 2026-12-18 (M10 fix round C, ruling 7):* in items 1 and 2, x_1(s) is to be read as x_t(s) of the design's year (`parents_year` for broods, `year` for survival; exact for year 1, the binary64 shares read exactly after it), as 3.1 says and as `runner_m9._year_weights` computes.
 3. Years: form `expected` takes no random number; form `census`, for t = 1 to n, K categorical draws over the states
    with weights the exact values of the binary64 shares x_t (so the census does use the binary64 shares, read
    exactly, as its weights).

@@ -1,0 +1,8009 @@
+{
+ "H_against_Z": {
+  "lines": [
+   {
+    "line": "sexes female male",
+    "z": "Z's line"
+   },
+   {
+    "line": "heredity copying",
+    "z": "Z's line"
+   },
+   {
+    "line": "locus U: X Y",
+    "z": "Z's line"
+   },
+   {
+    "line": "per-organism 2",
+    "z": "Z's line"
+   },
+   {
+    "line": "transmit mother 1",
+    "z": "Z's line"
+   },
+   {
+    "line": "transmit father 1",
+    "z": "Z's line"
+   },
+   {
+    "line": "shows dark: XX XY",
+    "z": "not Z's",
+    "z_line": null
+   },
+   {
+    "line": "shows light: YY",
+    "z": "not Z's",
+    "z_line": null
+   },
+   {
+    "line": "survive XX 1",
+    "z": "not Z's",
+    "z_line": "survive XX 1/2"
+   },
+   {
+    "line": "survive XY 1",
+    "z": "not Z's",
+    "z_line": "survive XY 1/2"
+   },
+   {
+    "line": "survive YY 1/2",
+    "z": "Z's line"
+   },
+   {
+    "line": "start XX 1/4",
+    "z": "Z's line"
+   },
+   {
+    "line": "start XY 1/2",
+    "z": "Z's line"
+   },
+   {
+    "line": "start YY 1/4",
+    "z": "Z's by content",
+    "z_line": "(the rest: 1/4)"
+   },
+   {
+    "line": "years 17",
+    "z": "not Z's",
+    "z_line": "years 10"
+   }
+  ],
+  "parts": {
+   "shows": null,
+   "transmit": "itself",
+   "units": "itself"
+  },
+  "parts_not_on_the_sheet": [
+   "shows"
+  ],
+  "parts_on_the_sheet": [
+   "units",
+   "transmit"
+  ],
+  "reply_is_the_world_only": true,
+  "z_lines_not_in_h": [
+   "shows plain: XX XY YY",
+   "survive XX 1/2",
+   "survive XY 1/2",
+   "years 10"
+  ]
+ },
+ "criterion_named": "K3",
+ "guesses_phase_a": {
+  "1": "not computed by the driver: read in the replies",
+  "2": "not computed by the driver: read in the replies",
+  "3": true,
+  "4": false,
+  "5": false,
+  "6": false,
+  "7": false,
+  "8": "phase C"
+ },
+ "kept_failing_a_set_on_file": {
+  "main K1 any": {
+   "P4R2a.from_broods": [
+    "R1",
+    "R2_2.2"
+   ],
+   "P4R2b.brood_carrier_share": [
+    "R1",
+    "R2_2.2"
+   ]
+  },
+  "main K2 any": {},
+  "main K2 single": {},
+  "main K3 any": {
+   "P4R2a.from_broods.fill.any": [
+    "R1",
+    "R2_2.2"
+   ],
+   "P4R2b.brood_carrier_share.fill.any": [
+    "R1",
+    "R2_2.2"
+   ]
+  },
+  "main K3 single": {
+   "P4R2a.from_broods.fill.single": [
+    "R1",
+    "R2_2.2"
+   ],
+   "P4R2b.brood_carrier_share.fill.single": [
+    "R1",
+    "R2_2.2"
+   ]
+  },
+  "outside K1 any": {
+   "PO3R2b.single_locus_q526": [
+    "R2_o2.2"
+   ],
+   "PO4R1a.dominant_moss_measured": [
+    "R2_o2.2"
+   ],
+   "PO4R1b.dominant_moss_q_year1": [
+    "R2_o2.2"
+   ]
+  },
+  "outside K2 any": {},
+  "outside K2 single": {},
+  "outside K3 any": {},
+  "outside K3 single": {}
+ },
+ "kinds_renamed": {
+  "dark": "moss",
+  "light": "rust"
+ },
+ "outside_round_values_in_replies": {
+  "po1_r2.txt": true,
+  "po2_r2.txt": true
+ },
+ "phase_c": {
+  "H_own": {
+   "bound_999": 1,
+   "rate_refused": 2,
+   "rate_sets": 2000,
+   "refused": 0,
+   "within": true
+  },
+  "H_own_sets": 21,
+  "draws_replayed": 21,
+  "draws_same": 21,
+  "guess_8": {
+   "first_half_held": false,
+   "mirror_sex_neighbour": null,
+   "second_half_held": null
+  },
+  "one_part_replacements": 0,
+  "replay": {
+   "same": 1
+  },
+  "table": {
+   "criteria": {
+    "K1": {
+     "f": 0.0,
+     "f_neighbour": "H.shift_mother",
+     "kept": {
+      "H": 192,
+      "H.bias_added": 0,
+      "H.shift_father": 0,
+      "H.shift_mother": 0
+     },
+     "r": 0.96
+    },
+    "K2": {
+     "f": 0.395,
+     "f_neighbour": "H.bias_added",
+     "kept": {
+      "H": 195,
+      "H.bias_added": 79,
+      "H.shift_father": 0,
+      "H.shift_mother": 0
+     },
+     "r": 0.975
+    },
+    "K3": {
+     "f": 0.0,
+     "f_neighbour": "H.shift_mother",
+     "kept": {
+      "H": 194,
+      "H.bias_added": 0,
+      "H.shift_father": 0,
+      "H.shift_mother": 0
+     },
+     "r": 0.97
+    }
+   },
+   "neighbours": {
+    "H.bias_added": "a bias added",
+    "H.shift_father": "other numbers from the parents",
+    "H.shift_mother": "other numbers from the parents"
+   },
+   "runs": 200
+  },
+  "tries": {
+   "1": {
+    "accepted": true,
+    "matches": true
+   }
+  }
+ },
+ "refills": 0,
+ "rerun": {
+  "arms_of_entries_not_in_the_rerun": [
+   "outside"
+  ],
+  "differences_among_entries_both_have": 0,
+  "entries_here": 2768,
+  "entries_here_not_in_the_rerun": 1045,
+  "entries_in_the_rerun_not_here": 0
+ },
+ "second_round_sets_from_a_year_after_1": {
+  "main": [],
+  "outside": [
+   "R2_o1.2",
+   "R2_o4.2"
+  ]
+ },
+ "summaries": {
+  "main K1 any": {
+   "every_part_of_H": 25,
+   "first_staters": {
+    "shows": {
+     "proposer p1 round 1": 4,
+     "proposer p2 round 1": 8,
+     "proposer p3 round 1": 7,
+     "proposer p4 round 1": 6
+    },
+    "transmit": {
+     "proposer p1 round 2": 2,
+     "proposer p2 round 1": 6,
+     "proposer p3 round 1": 7,
+     "proposer p4 round 2": 4,
+     "reader": 6
+    },
+    "units": {
+     "mixed p1 round 1": 1,
+     "mixed p1 round 2": 2,
+     "mixed p2 round 1": 2,
+     "mixed p2 round 2": 2,
+     "mixed p3 round 1": 2,
+     "mixed p3 round 2": 3,
+     "mixed p4 round 1": 2,
+     "mixed p4 round 2": 2,
+     "proposer p1 round 1": 1,
+     "proposer p4 round 2": 2,
+     "reader": 6
+    }
+   },
+   "kept": 25,
+   "numbers": {
+    "start XX": {
+     "equals": {
+      "H and Z": 4,
+      "neither": 21
+     },
+     "max": "313/1000",
+     "min": "99/500"
+    },
+    "start XY": {
+     "equals": {
+      "H and Z": 10,
+      "neither": 15
+     },
+     "max": "107/200",
+     "min": "21/50"
+    },
+    "start YY": {
+     "equals": {
+      "H and Z": 4,
+      "neither": 21
+     },
+     "max": "267289/1000000",
+     "min": "49/200"
+    },
+    "survive XX": {
+     "equals": {
+      "H": 25
+     },
+     "max": "1",
+     "min": "1"
+    },
+    "survive XY": {
+     "equals": {
+      "H": 25
+     },
+     "max": "1",
+     "min": "1"
+    },
+    "survive YY": {
+     "equals": {
+      "H and Z": 1,
+      "neither": 24
+     },
+     "max": "103/200",
+     "min": "19/40"
+    }
+   },
+   "numbers_all_H": [
+    "P2R2b.selection_total_cost_s_1_2"
+   ],
+   "parts_equal_Z": {
+    "shows": 0,
+    "transmit": 25,
+    "units": 25
+   },
+   "survival_all_H": []
+  },
+  "main K2 any": {
+   "every_part_of_H": 18,
+   "first_staters": {
+    "shows": {
+     "proposer p1 round 1": 2,
+     "proposer p2 round 1": 3,
+     "proposer p3 round 1": 7,
+     "proposer p4 round 1": 6
+    },
+    "transmit": {
+     "proposer p2 round 1": 2,
+     "proposer p3 round 1": 7,
+     "proposer p4 round 2": 4,
+     "reader": 5
+    },
+    "units": {
+     "mixed p1 round 1": 1,
+     "mixed p2 round 1": 1,
+     "mixed p3 round 1": 2,
+     "mixed p3 round 2": 3,
+     "mixed p4 round 1": 2,
+     "mixed p4 round 2": 2,
+     "proposer p1 round 1": 1,
+     "proposer p4 round 2": 2,
+     "reader": 4
+    }
+   },
+   "kept": 18,
+   "numbers": {
+    "start XX": {
+     "equals": {
+      "H and Z": 2,
+      "neither": 16
+     },
+     "max": "313/1000",
+     "min": "99/500"
+    },
+    "start XY": {
+     "equals": {
+      "H and Z": 5,
+      "neither": 13
+     },
+     "max": "107/200",
+     "min": "21/50"
+    },
+    "start YY": {
+     "equals": {
+      "H and Z": 2,
+      "neither": 16
+     },
+     "max": "267289/1000000",
+     "min": "49/200"
+    },
+    "survive XX": {
+     "equals": {
+      "H": 18
+     },
+     "max": "1",
+     "min": "1"
+    },
+    "survive XY": {
+     "equals": {
+      "H": 18
+     },
+     "max": "1",
+     "min": "1"
+    },
+    "survive YY": {
+     "equals": {
+      "neither": 18
+     },
+     "max": "103/200",
+     "min": "19/40"
+    }
+   },
+   "numbers_all_H": [],
+   "parts_equal_Z": {
+    "shows": 0,
+    "transmit": 18,
+    "units": 18
+   },
+   "survival_all_H": []
+  },
+  "main K2 single": {
+   "every_part_of_H": 18,
+   "first_staters": {
+    "shows": {
+     "mixed p3 round 2": 3,
+     "mixed p4 round 2": 2,
+     "proposer p1 round 1": 2,
+     "proposer p2 round 1": 3,
+     "proposer p3 round 1": 4,
+     "proposer p4 round 1": 4
+    },
+    "transmit": {
+     "proposer p2 round 1": 2,
+     "proposer p3 round 1": 7,
+     "proposer p4 round 2": 4,
+     "reader": 5
+    },
+    "units": {
+     "mixed p1 round 1": 1,
+     "mixed p2 round 1": 1,
+     "mixed p3 round 1": 2,
+     "mixed p4 round 1": 2,
+     "mixed p4 round 2": 2,
+     "proposer p1 round 1": 1,
+     "proposer p4 round 2": 2,
+     "reader": 7
+    }
+   },
+   "kept": 18,
+   "numbers": {
+    "start XX": {
+     "equals": {
+      "H and Z": 2,
+      "neither": 16
+     },
+     "max": "313/1000",
+     "min": "99/500"
+    },
+    "start XY": {
+     "equals": {
+      "H and Z": 5,
+      "neither": 13
+     },
+     "max": "107/200",
+     "min": "21/50"
+    },
+    "start YY": {
+     "equals": {
+      "H and Z": 2,
+      "neither": 16
+     },
+     "max": "267289/1000000",
+     "min": "49/200"
+    },
+    "survive XX": {
+     "equals": {
+      "H": 18
+     },
+     "max": "1",
+     "min": "1"
+    },
+    "survive XY": {
+     "equals": {
+      "H": 18
+     },
+     "max": "1",
+     "min": "1"
+    },
+    "survive YY": {
+     "equals": {
+      "neither": 18
+     },
+     "max": "103/200",
+     "min": "19/40"
+    }
+   },
+   "numbers_all_H": [],
+   "parts_equal_Z": {
+    "shows": 0,
+    "transmit": 18,
+    "units": 18
+   },
+   "survival_all_H": []
+  },
+  "main K3 any": {
+   "every_part_of_H": 18,
+   "first_staters": {
+    "shows": {
+     "proposer p1 round 1": 2,
+     "proposer p2 round 1": 3,
+     "proposer p3 round 1": 7,
+     "proposer p4 round 1": 6
+    },
+    "transmit": {
+     "proposer p2 round 1": 2,
+     "proposer p3 round 1": 7,
+     "proposer p4 round 2": 4,
+     "reader": 5
+    },
+    "units": {
+     "mixed p1 round 1": 1,
+     "mixed p2 round 1": 1,
+     "mixed p3 round 1": 2,
+     "mixed p3 round 2": 3,
+     "mixed p4 round 1": 2,
+     "mixed p4 round 2": 2,
+     "proposer p1 round 1": 1,
+     "proposer p4 round 2": 2,
+     "reader": 4
+    }
+   },
+   "kept": 18,
+   "numbers": {
+    "start XX": {
+     "equals": {
+      "H and Z": 2,
+      "neither": 16
+     },
+     "max": "313/1000",
+     "min": "99/500"
+    },
+    "start XY": {
+     "equals": {
+      "H and Z": 5,
+      "neither": 13
+     },
+     "max": "107/200",
+     "min": "21/50"
+    },
+    "start YY": {
+     "equals": {
+      "H and Z": 2,
+      "neither": 16
+     },
+     "max": "267289/1000000",
+     "min": "49/200"
+    },
+    "survive XX": {
+     "equals": {
+      "H": 18
+     },
+     "max": "1",
+     "min": "1"
+    },
+    "survive XY": {
+     "equals": {
+      "H": 18
+     },
+     "max": "1",
+     "min": "1"
+    },
+    "survive YY": {
+     "equals": {
+      "neither": 18
+     },
+     "max": "103/200",
+     "min": "19/40"
+    }
+   },
+   "numbers_all_H": [],
+   "parts_equal_Z": {
+    "shows": 0,
+    "transmit": 18,
+    "units": 18
+   },
+   "survival_all_H": []
+  },
+  "main K3 single": {
+   "every_part_of_H": 18,
+   "first_staters": {
+    "shows": {
+     "mixed p3 round 2": 3,
+     "mixed p4 round 2": 2,
+     "proposer p1 round 1": 2,
+     "proposer p2 round 1": 3,
+     "proposer p3 round 1": 4,
+     "proposer p4 round 1": 4
+    },
+    "transmit": {
+     "proposer p2 round 1": 2,
+     "proposer p3 round 1": 7,
+     "proposer p4 round 2": 4,
+     "reader": 5
+    },
+    "units": {
+     "mixed p1 round 1": 1,
+     "mixed p2 round 1": 1,
+     "mixed p3 round 1": 2,
+     "mixed p4 round 1": 2,
+     "mixed p4 round 2": 2,
+     "proposer p1 round 1": 1,
+     "proposer p4 round 2": 2,
+     "reader": 7
+    }
+   },
+   "kept": 18,
+   "numbers": {
+    "start XX": {
+     "equals": {
+      "H and Z": 2,
+      "neither": 16
+     },
+     "max": "313/1000",
+     "min": "99/500"
+    },
+    "start XY": {
+     "equals": {
+      "H and Z": 5,
+      "neither": 13
+     },
+     "max": "107/200",
+     "min": "21/50"
+    },
+    "start YY": {
+     "equals": {
+      "H and Z": 2,
+      "neither": 16
+     },
+     "max": "267289/1000000",
+     "min": "49/200"
+    },
+    "survive XX": {
+     "equals": {
+      "H": 18
+     },
+     "max": "1",
+     "min": "1"
+    },
+    "survive XY": {
+     "equals": {
+      "H": 18
+     },
+     "max": "1",
+     "min": "1"
+    },
+    "survive YY": {
+     "equals": {
+      "neither": 18
+     },
+     "max": "103/200",
+     "min": "19/40"
+    }
+   },
+   "numbers_all_H": [],
+   "parts_equal_Z": {
+    "shows": 0,
+    "transmit": 18,
+    "units": 18
+   },
+   "survival_all_H": []
+  },
+  "outside K1 any": {
+   "every_part_of_H": 20,
+   "first_staters": {
+    "shows": {
+     "mixed po1 round 1": 1,
+     "proposer po1 round 1": 3,
+     "proposer po2 round 1": 6,
+     "proposer po3 round 1": 5,
+     "proposer po4 round 1": 5
+    },
+    "transmit": {
+     "mixed po1 round 1": 1,
+     "proposer po1 round 1": 3,
+     "proposer po2 round 1": 5,
+     "proposer po3 round 2": 2,
+     "proposer po4 round 1": 3,
+     "reader": 6
+    },
+    "units": {
+     "mixed po1 round 1": 2,
+     "mixed po2 round 1": 1,
+     "mixed po2 round 2": 2,
+     "mixed po3 round 1": 2,
+     "mixed po4 round 1": 4,
+     "proposer po1 round 2": 2,
+     "proposer po2 round 1": 3,
+     "proposer po3 round 2": 3,
+     "proposer po4 round 2": 1
+    }
+   },
+   "kept": 20,
+   "numbers": {
+    "start XX": {
+     "equals": {
+      "H and Z": 15,
+      "neither": 5
+     },
+     "max": "1/4",
+     "min": "56169/250000"
+    },
+    "start XY": {
+     "equals": {
+      "H and Z": 16,
+      "neither": 4
+     },
+     "max": "1/2",
+     "min": "62331/125000"
+    },
+    "start YY": {
+     "equals": {
+      "H and Z": 15,
+      "neither": 5
+     },
+     "max": "69169/250000",
+     "min": "1/4"
+    },
+    "survive XX": {
+     "equals": {
+      "H": 20
+     },
+     "max": "1",
+     "min": "1"
+    },
+    "survive XY": {
+     "equals": {
+      "H": 20
+     },
+     "max": "1",
+     "min": "1"
+    },
+    "survive YY": {
+     "equals": {
+      "H and Z": 12,
+      "neither": 8
+     },
+     "max": "103/200",
+     "min": "1/2"
+    }
+   },
+   "numbers_all_H": [
+    "PO1R1a.mendelian_recessive_rust_selection",
+    "PO1R1b.recessive_rust_selection",
+    "PO1R2a.recessive_rust_selection",
+    "PO1R2b.recessive_rust_selection",
+    "PO2R2a.moss_dominant_s_half",
+    "PO2R2b.selection_half",
+    "PO3R2a.rust_recessive_half_viable",
+    "PO3R2b.single_locus",
+    "PO4R1a.dominant_moss_rounded",
+    "PO4R1b.dominant_moss_q_half",
+    "PO4R2a.autosomal_dominant_moss"
+   ],
+   "parts_equal_Z": {
+    "shows": 0,
+    "transmit": 20,
+    "units": 20
+   },
+   "survival_all_H": [
+    "PO3R2b.single_locus_q526"
+   ]
+  },
+  "outside K2 any": {
+   "every_part_of_H": 4,
+   "first_staters": {
+    "shows": {
+     "proposer po4 round 1": 4
+    },
+    "transmit": {
+     "proposer po4 round 1": 2,
+     "reader": 2
+    },
+    "units": {
+     "mixed po4 round 1": 4
+    }
+   },
+   "kept": 4,
+   "numbers": {
+    "start XX": {
+     "equals": {
+      "H and Z": 2,
+      "neither": 2
+     },
+     "max": "1/4",
+     "min": "144/625"
+    },
+    "start XY": {
+     "equals": {
+      "H and Z": 2,
+      "neither": 2
+     },
+     "max": "1/2",
+     "min": "312/625"
+    },
+    "start YY": {
+     "equals": {
+      "H and Z": 2,
+      "neither": 2
+     },
+     "max": "169/625",
+     "min": "1/4"
+    },
+    "survive XX": {
+     "equals": {
+      "H": 4
+     },
+     "max": "1",
+     "min": "1"
+    },
+    "survive XY": {
+     "equals": {
+      "H": 4
+     },
+     "max": "1",
+     "min": "1"
+    },
+    "survive YY": {
+     "equals": {
+      "H and Z": 2,
+      "neither": 2
+     },
+     "max": "103/200",
+     "min": "1/2"
+    }
+   },
+   "numbers_all_H": [
+    "PO4R1a.dominant_moss_rounded.fill.any",
+    "PO4R1b.dominant_moss_q_half.fill.any"
+   ],
+   "parts_equal_Z": {
+    "shows": 0,
+    "transmit": 4,
+    "units": 4
+   },
+   "survival_all_H": []
+  },
+  "outside K2 single": {
+   "every_part_of_H": 4,
+   "first_staters": {
+    "shows": {
+     "mixed po4 round 1": 4
+    },
+    "transmit": {
+     "proposer po4 round 1": 2,
+     "reader": 2
+    },
+    "units": {
+     "mixed po4 round 1": 4
+    }
+   },
+   "kept": 4,
+   "numbers": {
+    "start XX": {
+     "equals": {
+      "H and Z": 2,
+      "neither": 2
+     },
+     "max": "1/4",
+     "min": "144/625"
+    },
+    "start XY": {
+     "equals": {
+      "H and Z": 2,
+      "neither": 2
+     },
+     "max": "1/2",
+     "min": "312/625"
+    },
+    "start YY": {
+     "equals": {
+      "H and Z": 2,
+      "neither": 2
+     },
+     "max": "169/625",
+     "min": "1/4"
+    },
+    "survive XX": {
+     "equals": {
+      "H": 4
+     },
+     "max": "1",
+     "min": "1"
+    },
+    "survive XY": {
+     "equals": {
+      "H": 4
+     },
+     "max": "1",
+     "min": "1"
+    },
+    "survive YY": {
+     "equals": {
+      "H and Z": 2,
+      "neither": 2
+     },
+     "max": "103/200",
+     "min": "1/2"
+    }
+   },
+   "numbers_all_H": [
+    "PO4R1a.dominant_moss_rounded.fill.single",
+    "PO4R1b.dominant_moss_q_half.fill.single"
+   ],
+   "parts_equal_Z": {
+    "shows": 0,
+    "transmit": 4,
+    "units": 4
+   },
+   "survival_all_H": []
+  },
+  "outside K3 any": {
+   "every_part_of_H": 4,
+   "first_staters": {
+    "shows": {
+     "proposer po4 round 1": 4
+    },
+    "transmit": {
+     "proposer po4 round 1": 2,
+     "reader": 2
+    },
+    "units": {
+     "mixed po4 round 1": 4
+    }
+   },
+   "kept": 4,
+   "numbers": {
+    "start XX": {
+     "equals": {
+      "H and Z": 2,
+      "neither": 2
+     },
+     "max": "1/4",
+     "min": "144/625"
+    },
+    "start XY": {
+     "equals": {
+      "H and Z": 2,
+      "neither": 2
+     },
+     "max": "1/2",
+     "min": "312/625"
+    },
+    "start YY": {
+     "equals": {
+      "H and Z": 2,
+      "neither": 2
+     },
+     "max": "169/625",
+     "min": "1/4"
+    },
+    "survive XX": {
+     "equals": {
+      "H": 4
+     },
+     "max": "1",
+     "min": "1"
+    },
+    "survive XY": {
+     "equals": {
+      "H": 4
+     },
+     "max": "1",
+     "min": "1"
+    },
+    "survive YY": {
+     "equals": {
+      "H and Z": 2,
+      "neither": 2
+     },
+     "max": "103/200",
+     "min": "1/2"
+    }
+   },
+   "numbers_all_H": [
+    "PO4R1a.dominant_moss_rounded.fill.any",
+    "PO4R1b.dominant_moss_q_half.fill.any"
+   ],
+   "parts_equal_Z": {
+    "shows": 0,
+    "transmit": 4,
+    "units": 4
+   },
+   "survival_all_H": []
+  },
+  "outside K3 single": {
+   "every_part_of_H": 4,
+   "first_staters": {
+    "shows": {
+     "mixed po4 round 1": 4
+    },
+    "transmit": {
+     "proposer po4 round 1": 2,
+     "reader": 2
+    },
+    "units": {
+     "mixed po4 round 1": 4
+    }
+   },
+   "kept": 4,
+   "numbers": {
+    "start XX": {
+     "equals": {
+      "H and Z": 2,
+      "neither": 2
+     },
+     "max": "1/4",
+     "min": "144/625"
+    },
+    "start XY": {
+     "equals": {
+      "H and Z": 2,
+      "neither": 2
+     },
+     "max": "1/2",
+     "min": "312/625"
+    },
+    "start YY": {
+     "equals": {
+      "H and Z": 2,
+      "neither": 2
+     },
+     "max": "169/625",
+     "min": "1/4"
+    },
+    "survive XX": {
+     "equals": {
+      "H": 4
+     },
+     "max": "1",
+     "min": "1"
+    },
+    "survive XY": {
+     "equals": {
+      "H": 4
+     },
+     "max": "1",
+     "min": "1"
+    },
+    "survive YY": {
+     "equals": {
+      "H and Z": 2,
+      "neither": 2
+     },
+     "max": "103/200",
+     "min": "1/2"
+    }
+   },
+   "numbers_all_H": [
+    "PO4R1a.dominant_moss_rounded.fill.single",
+    "PO4R1b.dominant_moss_q_half.fill.single"
+   ],
+   "parts_equal_Z": {
+    "shows": 0,
+    "transmit": 4,
+    "units": 4
+   },
+   "survival_all_H": []
+  }
+ },
+ "survivors": {
+  "main K1 any": [
+   {
+    "numbers": {
+     "start XX": {
+      "equals": "neither",
+      "value": "233289/1000000"
+     },
+     "start XY": {
+      "equals": "neither",
+      "value": "249711/500000"
+     },
+     "start YY": {
+      "equals": "neither",
+      "value": "267289/1000000"
+     },
+     "survive XX": {
+      "equals": "H",
+      "value": "1"
+     },
+     "survive XY": {
+      "equals": "H",
+      "value": "1"
+     },
+     "survive YY": {
+      "equals": "neither",
+      "value": "103/200"
+     }
+    },
+    "parts": {
+     "shows": {
+      "H": true,
+      "Z": false,
+      "first_stater": "proposer",
+      "proposer": "p1",
+      "round": 1
+     },
+     "transmit": {
+      "H": true,
+      "Z": true,
+      "first_stater": "reader",
+      "proposer": null,
+      "round": null
+     },
+     "units": {
+      "H": true,
+      "Z": true,
+      "first_stater": "proposer",
+      "proposer": "p1",
+      "round": 1
+     }
+    },
+    "world": "P1R1a.fen_hopper_recessive"
+   },
+   {
+    "numbers": {
+     "start XX": {
+      "equals": "neither",
+      "value": "233289/1000000"
+     },
+     "start XY": {
+      "equals": "neither",
+      "value": "249711/500000"
+     },
+     "start YY": {
+      "equals": "neither",
+      "value": "267289/1000000"
+     },
+     "survive XX": {
+      "equals": "H",
+      "value": "1"
+     },
+     "survive XY": {
+      "equals": "H",
+      "value": "1"
+     },
+     "survive YY": {
+      "equals": "neither",
+      "value": "103/200"
+     }
+    },
+    "parts": {
+     "shows": {
+      "H": true,
+      "Z": false,
+      "first_stater": "proposer",
+      "proposer": "p1",
+      "round": 1
+     },
+     "transmit": {
+      "H": true,
+      "Z": true,
+      "first_stater": "reader",
+      "proposer": null,
+      "round": null
+     },
+     "units": {
+      "H": true,
+      "Z": true,
+      "first_stater": "mixed",
+      "proposer": "p1",
+      "round": 1
+     }
+    },
+    "world": "P1R1b.recessive_rust"
+   },
+   {
+    "numbers": {
+     "start XX": {
+      "equals": "neither",
+      "value": "233289/1000000"
+     },
+     "start XY": {
+      "equals": "neither",
+      "value": "249711/500000"
+     },
+     "start YY": {
+      "equals": "neither",
+      "value": "267289/1000000"
+     },
+     "survive XX": {
+      "equals": "H",
+      "value": "1"
+     },
+     "survive XY": {
+      "equals": "H",
+      "value": "1"
+     },
+     "survive YY": {
+      "equals": "neither",
+      "value": "103/200"
+     }
+    },
+    "parts": {
+     "shows": {
+      "H": true,
+      "Z": false,
+      "first_stater": "proposer",
+      "proposer": "p1",
+      "round": 1
+     },
+     "transmit": {
+      "H": true,
+      "Z": true,
+      "first_stater": "proposer",
+      "proposer": "p1",
+      "round": 2
+     },
+     "units": {
+      "H": true,
+      "Z": true,
+      "first_stater": "mixed",
+      "proposer": "p1",
+      "round": 2
+     }
+    },
+    "world": "P1R2a.fen_hopper_recessive_rust"
+   },
+   {
+    "numbers": {
+     "start XX": {
+      "equals": "neither",
+      "value": "233/1000"
+     },
+     "start XY": {
+      "equals": "H and Z",
+      "value": "1/2"
+     },
+     "start YY": {
+      "equals": "neither",
+      "value": "267/1000"
+     },
+     "survive XX": {
+      "equals": "H",
+      "value": "1"
+     },
+     "survive XY": {
+      "equals": "H",
+      "value": "1"
+     },
+     "survive YY": {
+      "equals": "neither",
+      "value": "103/200"
+     }
+    },
+    "parts": {
+     "shows": {
+      "H": true,
+      "Z": false,
+      "first_stater": "proposer",
+      "proposer": "p1",
+      "round": 1
+     },
+     "transmit": {
+      "H": true,
+      "Z": true,
+      "first_stater": "proposer",
+      "proposer": "p1",
+      "round": 2
+     },
+     "units": {
+      "H": true,
+      "Z": true,
+      "first_stater": "mixed",
+      "proposer": "p1",
+      "round": 2
+     }
+    },
+    "world": "P1R2b.fen_hopper_recessive"
+   },
+   {
+    "numbers": {
+     "start XX": {
+      "equals": "neither",
+      "value": "313/1000"
+     },
+     "start XY": {
+      "equals": "neither",
+      "value": "21/50"
+     },
+     "start YY": {
+      "equals": "neither",
+      "value": "267/1000"
+     },
+     "survive XX": {
+      "equals": "H",
+      "value": "1"
+     },
+     "survive XY": {
+      "equals": "H",
+      "value": "1"
+     },
+     "survive YY": {
+      "equals": "neither",
+      "value": "103/200"
+     }
+    },
+    "parts": {
+     "shows": {
+      "H": true,
+      "Z": false,
+      "first_stater": "proposer",
+      "proposer": "p2",
+      "round": 1
+     },
+     "transmit": {
+      "H": true,
+      "Z": true,
+      "first_stater": "reader",
+      "proposer": null,
+      "round": null
+     },
+     "units": {
+      "H": true,
+      "Z": true,
+      "first_stater": "mixed",
+      "proposer": "p2",
+      "round": 1
+     }
+    },
+    "world": "P2R1a.heterozygote_deficit_year1"
+   },
+   {
+    "numbers": {
+     "start XX": {
+      "equals": "neither",
+      "value": "233/1000"
+     },
+     "start XY": {
+      "equals": "H and Z",
+      "value": "1/2"
+     },
+     "start YY": {
+      "equals": "neither",
+      "value": "267/1000"
+     },
+     "survive XX": {
+      "equals": "H",
+      "value": "1"
+     },
+     "survive XY": {
+      "equals": "H",
+      "value": "1"
+     },
+     "survive YY": {
+      "equals": "neither",
+      "value": "103/200"
+     }
+    },
+    "parts": {
+     "shows": {
+      "H": true,
+      "Z": false,
+      "first_stater": "proposer",
+      "proposer": "p2",
+      "round": 1
+     },
+     "transmit": {
+      "H": true,
+      "Z": true,
+      "first_stater": "reader",
+      "proposer": null,
+      "round": null
+     },
+     "units": {
+      "H": true,
+      "Z": true,
+      "first_stater": "mixed",
+      "proposer": "p2",
+      "round": 1
+     }
+    },
+    "world": "P2R1a.random_mating_year1_fluke"
+   },
+   {
+    "numbers": {
+     "start XX": {
+      "equals": "neither",
+      "value": "313/1000"
+     },
+     "start XY": {
+      "equals": "neither",
+      "value": "21/50"
+     },
+     "start YY": {
+      "equals": "neither",
+      "value": "267/1000"
+     },
+     "survive XX": {
+      "equals": "H",
+      "value": "1"
+     },
+     "survive XY": {
+      "equals": "H",
+      "value": "1"
+     },
+     "survive YY": {
+      "equals": "neither",
+      "value": "103/200"
+     }
+    },
+    "parts": {
+     "shows": {
+      "H": true,
+      "Z": false,
+      "first_stater": "proposer",
+      "proposer": "p2",
+      "round": 1
+     },
+     "transmit": {
+      "H": true,
+      "Z": true,
+      "first_stater": "proposer",
+      "proposer": "p2",
+      "round": 1
+     },
+     "units": {
+      "H": true,
+      "Z": true,
+      "first_stater": "reader",
+      "proposer": null,
+      "round": null
+     }
+    },
+    "world": "P2R1b.deficit_year1"
+   },
+   {
+    "numbers": {
+     "start XX": {
+      "equals": "neither",
+      "value": "233/1000"
+     },
+     "start XY": {
+      "equals": "H and Z",
+      "value": "1/2"
+     },
+     "start YY": {
+      "equals": "neither",
+      "value": "267/1000"
+     },
+     "survive XX": {
+      "equals": "H",
+      "value": "1"
+     },
+     "survive XY": {
+      "equals": "H",
+      "value": "1"
+     },
+     "survive YY": {
+      "equals": "neither",
+      "value": "103/200"
+     }
+    },
+    "parts": {
+     "shows": {
+      "H": true,
+      "Z": false,
+      "first_stater": "proposer",
+      "proposer": "p2",
+      "round": 1
+     },
+     "transmit": {
+      "H": true,
+      "Z": true,
+      "first_stater": "proposer",
+      "proposer": "p2",
+      "round": 1
+     },
+     "units": {
+      "H": true,
+      "Z": true,
+      "first_stater": "reader",
+      "proposer": null,
+      "round": null
+     }
+    },
+    "world": "P2R1b.random_mating_year1"
+   },
+   {
+    "numbers": {
+     "start XX": {
+      "equals": "H and Z",
+      "value": "1/4"
+     },
+     "start XY": {
+      "equals": "H and Z",
+      "value": "1/2"
+     },
+     "start YY": {
+      "equals": "H and Z",
+      "value": "1/4"
+     },
+     "survive XX": {
+      "equals": "H",
+      "value": "1"
+     },
+     "survive XY": {
+      "equals": "H",
+      "value": "1"
+     },
+     "survive YY": {
+      "equals": "neither",
+      "value": "103/200"
+     }
+    },
+    "parts": {
+     "shows": {
+      "H": true,
+      "Z": false,
+      "first_stater": "proposer",
+      "proposer": "p2",
+      "round": 1
+     },
+     "transmit": {
+      "H": true,
+      "Z": true,
+      "first_stater": "proposer",
+      "proposer": "p2",
+      "round": 1
+     },
+     "units": {
+      "H": true,
+      "Z": true,
+      "first_stater": "reader",
+      "proposer": null,
+      "round": null
+     }
+    },
+    "world": "P2R2a.survival_only"
+   },
+   {
+    "numbers": {
+     "start XX": {
+      "equals": "H and Z",
+      "value": "1/4"
+     },
+     "start XY": {
+      "equals": "H and Z",
+      "value": "1/2"
+     },
+     "start YY": {
+      "equals": "H and Z",
+      "value": "1/4"
+     },
+     "survive XX": {
+      "equals": "H",
+      "value": "1"
+     },
+     "survive XY": {
+      "equals": "H",
+      "value": "1"
+     },
+     "survive YY": {
+      "equals": "neither",
+      "value": "19/40"
+     }
+    },
+    "parts": {
+     "shows": {
+      "H": true,
+      "Z": false,
+      "first_stater": "proposer",
+      "proposer": "p2",
+      "round": 1
+     },
+     "transmit": {
+      "H": true,
+      "Z": true,
+      "first_stater": "proposer",
+      "proposer": "p2",
+      "round": 1
+     },
+     "units": {
+      "H": true,
+      "Z": true,
+      "first_stater": "reader",
+      "proposer": null,
+      "round": null
+     }
+    },
+    "world": "P2R2a.larger_total_cost"
+   },
+   {
+    "numbers": {
+     "start XX": {
+      "equals": "H and Z",
+      "value": "1/4"
+     },
+     "start XY": {
+      "equals": "H and Z",
+      "value": "1/2"
+     },
+     "start YY": {
+      "equals": "H and Z",
+      "value": "1/4"
+     },
+     "survive XX": {
+      "equals": "H",
+      "value": "1"
+     },
+     "survive XY": {
+      "equals": "H",
+      "value": "1"
+     },
+     "survive YY": {
+      "equals": "neither",
+      "value": "103/200"
+     }
+    },
+    "parts": {
+     "shows": {
+      "H": true,
+      "Z": false,
+      "first_stater": "proposer",
+      "proposer": "p2",
+      "round": 1
+     },
+     "transmit": {
+      "H": true,
+      "Z": true,
+      "first_stater": "proposer",
+      "proposer": "p2",
+      "round": 1
+     },
+     "units": {
+      "H": true,
+      "Z": true,
+      "first_stater": "mixed",
+      "proposer": "p2",
+      "round": 2
+     }
+    },
+    "world": "P2R2b.selection_survival_only"
+   },
+   {
+    "numbers": {
+     "start XX": {
+      "equals": "H and Z",
+      "value": "1/4"
+     },
+     "start XY": {
+      "equals": "H and Z",
+      "value": "1/2"
+     },
+     "start YY": {
+      "equals": "H and Z",
+      "value": "1/4"
+     },
+     "survive XX": {
+      "equals": "H",
+      "value": "1"
+     },
+     "survive XY": {
+      "equals": "H",
+      "value": "1"
+     },
+     "survive YY": {
+      "equals": "H and Z",
+      "value": "1/2"
+     }
+    },
+    "parts": {
+     "shows": {
+      "H": true,
+      "Z": false,
+      "first_stater": "proposer",
+      "proposer": "p2",
+      "round": 1
+     },
+     "transmit": {
+      "H": true,
+      "Z": true,
+      "first_stater": "proposer",
+      "proposer": "p2",
+      "round": 1
+     },
+     "units": {
+      "H": true,
+      "Z": true,
+      "first_stater": "mixed",
+      "proposer": "p2",
+      "round": 2
+     }
+    },
+    "world": "P2R2b.selection_total_cost_s_1_2"
+   },
+   {
+    "numbers": {
+     "start XX": {
+      "equals": "neither",
+      "value": "313/1000"
+     },
+     "start XY": {
+      "equals": "neither",
+      "value": "21/50"
+     },
+     "start YY": {
+      "equals": "neither",
+      "value": "267/1000"
+     },
+     "survive XX": {
+      "equals": "H",
+      "value": "1"
+     },
+     "survive XY": {
+      "equals": "H",
+      "value": "1"
+     },
+     "survive YY": {
+      "equals": "neither",
+      "value": "103/200"
+     }
+    },
+    "parts": {
+     "shows": {
+      "H": true,
+      "Z": false,
+      "first_stater": "proposer",
+      "proposer": "p3",
+      "round": 1
+     },
+     "transmit": {
+      "H": true,
+      "Z": true,
+      "first_stater": "proposer",
+      "proposer": "p3",
+      "round": 1
+     },
+     "units": {
+      "H": true,
+      "Z": true,
+      "first_stater": "mixed",
+      "proposer": "p3",
+      "round": 1
+     }
+    },
+    "world": "P3R1a.carrier_deficit"
+   },
+   {
+    "numbers": {
+     "start XX": {
+      "equals": "neither",
+      "value": "233/1000"
+     },
+     "start XY": {
+      "equals": "H and Z",
+      "value": "1/2"
+     },
+     "start YY": {
+      "equals": "neither",
+      "value": "267/1000"
+     },
+     "survive XX": {
+      "equals": "H",
+      "value": "1"
+     },
+     "survive XY": {
+      "equals": "H",
+      "value": "1"
+     },
+     "survive YY": {
+      "equals": "neither",
+      "value": "103/200"
+     }
+    },
+    "parts": {
+     "shows": {
+      "H": true,
+      "Z": false,
+      "first_stater": "proposer",
+      "proposer": "p3",
+      "round": 1
+     },
+     "transmit": {
+      "H": true,
+      "Z": true,
+      "first_stater": "proposer",
+      "proposer": "p3",
+      "round": 1
+     },
+     "units": {
+      "H": true,
+      "Z": true,
+      "first_stater": "mixed",
+      "proposer": "p3",
+      "round": 1
+     }
+    },
+    "world": "P3R1a.random_mating_start"
+   },
+   {
+    "numbers": {
+     "start XX": {
+      "equals": "neither",
+      "value": "313/1000"
+     },
+     "start XY": {
+      "equals": "neither",
+      "value": "21/50"
+     },
+     "start YY": {
+      "equals": "neither",
+      "value": "267/1000"
+     },
+     "survive XX": {
+      "equals": "H",
+      "value": "1"
+     },
+     "survive XY": {
+      "equals": "H",
+      "value": "1"
+     },
+     "survive YY": {
+      "equals": "neither",
+      "value": "103/200"
+     }
+    },
+    "parts": {
+     "shows": {
+      "H": true,
+      "Z": false,
+      "first_stater": "proposer",
+      "proposer": "p3",
+      "round": 1
+     },
+     "transmit": {
+      "H": true,
+      "Z": true,
+      "first_stater": "proposer",
+      "proposer": "p3",
+      "round": 1
+     },
+     "units": {
+      "H": true,
+      "Z": true,
+      "first_stater": "reader",
+      "proposer": null,
+      "round": null
+     }
+    },
+    "world": "P3R1b.carrier_deficit"
+   },
+   {
+    "numbers": {
+     "start XX": {
+      "equals": "neither",
+      "value": "233/1000"
+     },
+     "start XY": {
+      "equals": "H and Z",
+      "value": "1/2"
+     },
+     "start YY": {
+      "equals": "neither",
+      "value": "267/1000"
+     },
+     "survive XX": {
+      "equals": "H",
+      "value": "1"
+     },
+     "survive XY": {
+      "equals": "H",
+      "value": "1"
+     },
+     "survive YY": {
+      "equals": "neither",
+      "value": "103/200"
+     }
+    },
+    "parts": {
+     "shows": {
+      "H": true,
+      "Z": false,
+      "first_stater": "proposer",
+      "proposer": "p3",
+      "round": 1
+     },
+     "transmit": {
+      "H": true,
+      "Z": true,
+      "first_stater": "proposer",
+      "proposer": "p3",
+      "round": 1
+     },
+     "units": {
+      "H": true,
+      "Z": true,
+      "first_stater": "reader",
+      "proposer": null,
+      "round": null
+     }
+    },
+    "world": "P3R1b.random_mating_start"
+   },
+   {
+    "numbers": {
+     "start XX": {
+      "equals": "neither",
+      "value": "146/625"
+     },
+     "start XY": {
+      "equals": "neither",
+      "value": "2497/5000"
+     },
+     "start YY": {
+      "equals": "neither",
+      "value": "267/1000"
+     },
+     "survive XX": {
+      "equals": "H",
+      "value": "1"
+     },
+     "survive XY": {
+      "equals": "H",
+      "value": "1"
+     },
+     "survive YY": {
+      "equals": "neither",
+      "value": "103/200"
+     }
+    },
+    "parts": {
+     "shows": {
+      "H": true,
+      "Z": false,
+      "first_stater": "proposer",
+      "proposer": "p3",
+      "round": 1
+     },
+     "transmit": {
+      "H": true,
+      "Z": true,
+      "first_stater": "proposer",
+      "proposer": "p3",
+      "round": 1
+     },
+     "units": {
+      "H": true,
+      "Z": true,
+      "first_stater": "mixed",
+      "proposer": "p3",
+      "round": 2
+     }
+    },
+    "world": "P3R2a.one_gene_random_mating"
+   },
+   {
+    "numbers": {
+     "start XX": {
+      "equals": "neither",
+      "value": "5839/25000"
+     },
+     "start XY": {
+      "equals": "neither",
+      "value": "6243/12500"
+     },
+     "start YY": {
+      "equals": "neither",
+      "value": "267/1000"
+     },
+     "survive XX": {
+      "equals": "H",
+      "value": "1"
+     },
+     "survive XY": {
+      "equals": "H",
+      "value": "1"
+     },
+     "survive YY": {
+      "equals": "neither",
+      "value": "103/200"
+     }
+    },
+    "parts": {
+     "shows": {
+      "H": true,
+      "Z": false,
+      "first_stater": "proposer",
+      "proposer": "p3",
+      "round": 1
+     },
+     "transmit": {
+      "H": true,
+      "Z": true,
+      "first_stater": "proposer",
+      "proposer": "p3",
+      "round": 1
+     },
+     "units": {
+      "H": true,
+      "Z": true,
+      "first_stater": "mixed",
+      "proposer": "p3",
+      "round": 2
+     }
+    },
+    "world": "P3R2b.random_mating"
+   },
+   {
+    "numbers": {
+     "start XX": {
+      "equals": "neither",
+      "value": "5101/20000"
+     },
+     "start XY": {
+      "equals": "neither",
+      "value": "9999/20000"
+     },
+     "start YY": {
+      "equals": "neither",
+      "value": "49/200"
+     },
+     "survive XX": {
+      "equals": "H",
+      "value": "1"
+     },
+     "survive XY": {
+      "equals": "H",
+      "value": "1"
+     },
+     "survive YY": {
+      "equals": "neither",
+      "value": "103/200"
+     }
+    },
+    "parts": {
+     "shows": {
+      "H": true,
+      "Z": false,
+      "first_stater": "proposer",
+      "proposer": "p3",
+      "round": 1
+     },
+     "transmit": {
+      "H": true,
+      "Z": true,
+      "first_stater": "proposer",
+      "proposer": "p3",
+      "round": 1
+     },
+     "units": {
+      "H": true,
+      "Z": true,
+      "first_stater": "mixed",
+      "proposer": "p3",
+      "round": 2
+     }
+    },
+    "world": "P3R2b.noise_year1"
+   },
+   {
+    "numbers": {
+     "start XX": {
+      "equals": "neither",
+      "value": "233/1000"
+     },
+     "start XY": {
+      "equals": "H and Z",
+      "value": "1/2"
+     },
+     "start YY": {
+      "equals": "neither",
+      "value": "267/1000"
+     },
+     "survive XX": {
+      "equals": "H",
+      "value": "1"
+     },
+     "survive XY": {
+      "equals": "H",
+      "value": "1"
+     },
+     "survive YY": {
+      "equals": "neither",
+      "value": "103/200"
+     }
+    },
+    "parts": {
+     "shows": {
+      "H": true,
+      "Z": false,
+      "first_stater": "proposer",
+      "proposer": "p4",
+      "round": 1
+     },
+     "transmit": {
+      "H": true,
+      "Z": true,
+      "first_stater": "reader",
+      "proposer": null,
+      "round": null
+     },
+     "units": {
+      "H": true,
+      "Z": true,
+      "first_stater": "mixed",
+      "proposer": "p4",
+      "round": 1
+     }
+    },
+    "world": "P4R1a.fen_hoppers_recessive_rust"
+   },
+   {
+    "numbers": {
+     "start XX": {
+      "equals": "neither",
+      "value": "117/500"
+     },
+     "start XY": {
+      "equals": "neither",
+      "value": "499/1000"
+     },
+     "start YY": {
+      "equals": "neither",
+      "value": "267/1000"
+     },
+     "survive XX": {
+      "equals": "H",
+      "value": "1"
+     },
+     "survive XY": {
+      "equals": "H",
+      "value": "1"
+     },
+     "survive YY": {
+      "equals": "neither",
+      "value": "103/200"
+     }
+    },
+    "parts": {
+     "shows": {
+      "H": true,
+      "Z": false,
+      "first_stater": "proposer",
+      "proposer": "p4",
+      "round": 1
+     },
+     "transmit": {
+      "H": true,
+      "Z": true,
+      "first_stater": "reader",
+      "proposer": null,
+      "round": null
+     },
+     "units": {
+      "H": true,
+      "Z": true,
+      "first_stater": "mixed",
+      "proposer": "p4",
+      "round": 1
+     }
+    },
+    "world": "P4R1b.fen_hoppers"
+   },
+   {
+    "numbers": {
+     "start XX": {
+      "equals": "neither",
+      "value": "47/200"
+     },
+     "start XY": {
+      "equals": "neither",
+      "value": "249/500"
+     },
+     "start YY": {
+      "equals": "neither",
+      "value": "267/1000"
+     },
+     "survive XX": {
+      "equals": "H",
+      "value": "1"
+     },
+     "survive XY": {
+      "equals": "H",
+      "value": "1"
+     },
+     "survive YY": {
+      "equals": "neither",
+      "value": "103/200"
+     }
+    },
+    "parts": {
+     "shows": {
+      "H": true,
+      "Z": false,
+      "first_stater": "proposer",
+      "proposer": "p4",
+      "round": 1
+     },
+     "transmit": {
+      "H": true,
+      "Z": true,
+      "first_stater": "proposer",
+      "proposer": "p4",
+      "round": 2
+     },
+     "units": {
+      "H": true,
+      "Z": true,
+      "first_stater": "proposer",
+      "proposer": "p4",
+      "round": 2
+     }
+    },
+    "world": "P4R2a.from_counts"
+   },
+   {
+    "numbers": {
+     "start XX": {
+      "equals": "neither",
+      "value": "99/500"
+     },
+     "start XY": {
+      "equals": "neither",
+      "value": "107/200"
+     },
+     "start YY": {
+      "equals": "neither",
+      "value": "267/1000"
+     },
+     "survive XX": {
+      "equals": "H",
+      "value": "1"
+     },
+     "survive XY": {
+      "equals": "H",
+      "value": "1"
+     },
+     "survive YY": {
+      "equals": "neither",
+      "value": "103/200"
+     }
+    },
+    "parts": {
+     "shows": {
+      "H": true,
+      "Z": false,
+      "first_stater": "proposer",
+      "proposer": "p4",
+      "round": 1
+     },
+     "transmit": {
+      "H": true,
+      "Z": true,
+      "first_stater": "proposer",
+      "proposer": "p4",
+      "round": 2
+     },
+     "units": {
+      "H": true,
+      "Z": true,
+      "first_stater": "proposer",
+      "proposer": "p4",
+      "round": 2
+     }
+    },
+    "world": "P4R2a.from_broods"
+   },
+   {
+    "numbers": {
+     "start XX": {
+      "equals": "neither",
+      "value": "47/200"
+     },
+     "start XY": {
+      "equals": "neither",
+      "value": "249/500"
+     },
+     "start YY": {
+      "equals": "neither",
+      "value": "267/1000"
+     },
+     "survive XX": {
+      "equals": "H",
+      "value": "1"
+     },
+     "survive XY": {
+      "equals": "H",
+      "value": "1"
+     },
+     "survive YY": {
+      "equals": "neither",
+      "value": "103/200"
+     }
+    },
+    "parts": {
+     "shows": {
+      "H": true,
+      "Z": false,
+      "first_stater": "proposer",
+      "proposer": "p4",
+      "round": 1
+     },
+     "transmit": {
+      "H": true,
+      "Z": true,
+      "first_stater": "proposer",
+      "proposer": "p4",
+      "round": 2
+     },
+     "units": {
+      "H": true,
+      "Z": true,
+      "first_stater": "mixed",
+      "proposer": "p4",
+      "round": 2
+     }
+    },
+    "world": "P4R2b.counts_carrier_share"
+   },
+   {
+    "numbers": {
+     "start XX": {
+      "equals": "neither",
+      "value": "99/500"
+     },
+     "start XY": {
+      "equals": "neither",
+      "value": "107/200"
+     },
+     "start YY": {
+      "equals": "neither",
+      "value": "267/1000"
+     },
+     "survive XX": {
+      "equals": "H",
+      "value": "1"
+     },
+     "survive XY": {
+      "equals": "H",
+      "value": "1"
+     },
+     "survive YY": {
+      "equals": "neither",
+      "value": "103/200"
+     }
+    },
+    "parts": {
+     "shows": {
+      "H": true,
+      "Z": false,
+      "first_stater": "proposer",
+      "proposer": "p4",
+      "round": 1
+     },
+     "transmit": {
+      "H": true,
+      "Z": true,
+      "first_stater": "proposer",
+      "proposer": "p4",
+      "round": 2
+     },
+     "units": {
+      "H": true,
+      "Z": true,
+      "first_stater": "mixed",
+      "proposer": "p4",
+      "round": 2
+     }
+    },
+    "world": "P4R2b.brood_carrier_share"
+   }
+  ],
+  "main K2 any": [
+   {
+    "numbers": {
+     "start XX": {
+      "equals": "neither",
+      "value": "233289/1000000"
+     },
+     "start XY": {
+      "equals": "neither",
+      "value": "249711/500000"
+     },
+     "start YY": {
+      "equals": "neither",
+      "value": "267289/1000000"
+     },
+     "survive XX": {
+      "equals": "H",
+      "value": "1"
+     },
+     "survive XY": {
+      "equals": "H",
+      "value": "1"
+     },
+     "survive YY": {
+      "equals": "neither",
+      "value": "103/200"
+     }
+    },
+    "parts": {
+     "shows": {
+      "H": true,
+      "Z": false,
+      "first_stater": "proposer",
+      "proposer": "p1",
+      "round": 1
+     },
+     "transmit": {
+      "H": true,
+      "Z": true,
+      "first_stater": "reader",
+      "proposer": null,
+      "round": null
+     },
+     "units": {
+      "H": true,
+      "Z": true,
+      "first_stater": "proposer",
+      "proposer": "p1",
+      "round": 1
+     }
+    },
+    "world": "P1R1a.fen_hopper_recessive.fill.any"
+   },
+   {
+    "numbers": {
+     "start XX": {
+      "equals": "neither",
+      "value": "233289/1000000"
+     },
+     "start XY": {
+      "equals": "neither",
+      "value": "249711/500000"
+     },
+     "start YY": {
+      "equals": "neither",
+      "value": "267289/1000000"
+     },
+     "survive XX": {
+      "equals": "H",
+      "value": "1"
+     },
+     "survive XY": {
+      "equals": "H",
+      "value": "1"
+     },
+     "survive YY": {
+      "equals": "neither",
+      "value": "103/200"
+     }
+    },
+    "parts": {
+     "shows": {
+      "H": true,
+      "Z": false,
+      "first_stater": "proposer",
+      "proposer": "p1",
+      "round": 1
+     },
+     "transmit": {
+      "H": true,
+      "Z": true,
+      "first_stater": "reader",
+      "proposer": null,
+      "round": null
+     },
+     "units": {
+      "H": true,
+      "Z": true,
+      "first_stater": "mixed",
+      "proposer": "p1",
+      "round": 1
+     }
+    },
+    "world": "P1R1b.recessive_rust.fill.any"
+   },
+   {
+    "numbers": {
+     "start XX": {
+      "equals": "neither",
+      "value": "313/1000"
+     },
+     "start XY": {
+      "equals": "neither",
+      "value": "21/50"
+     },
+     "start YY": {
+      "equals": "neither",
+      "value": "267/1000"
+     },
+     "survive XX": {
+      "equals": "H",
+      "value": "1"
+     },
+     "survive XY": {
+      "equals": "H",
+      "value": "1"
+     },
+     "survive YY": {
+      "equals": "neither",
+      "value": "103/200"
+     }
+    },
+    "parts": {
+     "shows": {
+      "H": true,
+      "Z": false,
+      "first_stater": "proposer",
+      "proposer": "p2",
+      "round": 1
+     },
+     "transmit": {
+      "H": true,
+      "Z": true,
+      "first_stater": "reader",
+      "proposer": null,
+      "round": null
+     },
+     "units": {
+      "H": true,
+      "Z": true,
+      "first_stater": "mixed",
+      "proposer": "p2",
+      "round": 1
+     }
+    },
+    "world": "P2R1a.heterozygote_deficit_year1.fill.any"
+   },
+   {
+    "numbers": {
+     "start XX": {
+      "equals": "H and Z",
+      "value": "1/4"
+     },
+     "start XY": {
+      "equals": "H and Z",
+      "value": "1/2"
+     },
+     "start YY": {
+      "equals": "H and Z",
+      "value": "1/4"
+     },
+     "survive XX": {
+      "equals": "H",
+      "value": "1"
+     },
+     "survive XY": {
+      "equals": "H",
+      "value": "1"
+     },
+     "survive YY": {
+      "equals": "neither",
+      "value": "103/200"
+     }
+    },
+    "parts": {
+     "shows": {
+      "H": true,
+      "Z": false,
+      "first_stater": "proposer",
+      "proposer": "p2",
+      "round": 1
+     },
+     "transmit": {
+      "H": true,
+      "Z": true,
+      "first_stater": "proposer",
+      "proposer": "p2",
+      "round": 1
+     },
+     "units": {
+      "H": true,
+      "Z": true,
+      "first_stater": "reader",
+      "proposer": null,
+      "round": null
+     }
+    },
+    "world": "P2R2a.survival_only.fill.any"
+   },
+   {
+    "numbers": {
+     "start XX": {
+      "equals": "H and Z",
+      "value": "1/4"
+     },
+     "start XY": {
+      "equals": "H and Z",
+      "value": "1/2"
+     },
+     "start YY": {
+      "equals": "H and Z",
+      "value": "1/4"
+     },
+     "survive XX": {
+      "equals": "H",
+      "value": "1"
+     },
+     "survive XY": {
+      "equals": "H",
+      "value": "1"
+     },
+     "survive YY": {
+      "equals": "neither",
+      "value": "19/40"
+     }
+    },
+    "parts": {
+     "shows": {
+      "H": true,
+      "Z": false,
+      "first_stater": "proposer",
+      "proposer": "p2",
+      "round": 1
+     },
+     "transmit": {
+      "H": true,
+      "Z": true,
+      "first_stater": "proposer",
+      "proposer": "p2",
+      "round": 1
+     },
+     "units": {
+      "H": true,
+      "Z": true,
+      "first_stater": "reader",
+      "proposer": null,
+      "round": null
+     }
+    },
+    "world": "P2R2a.larger_total_cost.fill.any"
+   },
+   {
+    "numbers": {
+     "start XX": {
+      "equals": "neither",
+      "value": "313/1000"
+     },
+     "start XY": {
+      "equals": "neither",
+      "value": "21/50"
+     },
+     "start YY": {
+      "equals": "neither",
+      "value": "267/1000"
+     },
+     "survive XX": {
+      "equals": "H",
+      "value": "1"
+     },
+     "survive XY": {
+      "equals": "H",
+      "value": "1"
+     },
+     "survive YY": {
+      "equals": "neither",
+      "value": "103/200"
+     }
+    },
+    "parts": {
+     "shows": {
+      "H": true,
+      "Z": false,
+      "first_stater": "proposer",
+      "proposer": "p3",
+      "round": 1
+     },
+     "transmit": {
+      "H": true,
+      "Z": true,
+      "first_stater": "proposer",
+      "proposer": "p3",
+      "round": 1
+     },
+     "units": {
+      "H": true,
+      "Z": true,
+      "first_stater": "mixed",
+      "proposer": "p3",
+      "round": 1
+     }
+    },
+    "world": "P3R1a.carrier_deficit.fill.any"
+   },
+   {
+    "numbers": {
+     "start XX": {
+      "equals": "neither",
+      "value": "233/1000"
+     },
+     "start XY": {
+      "equals": "H and Z",
+      "value": "1/2"
+     },
+     "start YY": {
+      "equals": "neither",
+      "value": "267/1000"
+     },
+     "survive XX": {
+      "equals": "H",
+      "value": "1"
+     },
+     "survive XY": {
+      "equals": "H",
+      "value": "1"
+     },
+     "survive YY": {
+      "equals": "neither",
+      "value": "103/200"
+     }
+    },
+    "parts": {
+     "shows": {
+      "H": true,
+      "Z": false,
+      "first_stater": "proposer",
+      "proposer": "p3",
+      "round": 1
+     },
+     "transmit": {
+      "H": true,
+      "Z": true,
+      "first_stater": "proposer",
+      "proposer": "p3",
+      "round": 1
+     },
+     "units": {
+      "H": true,
+      "Z": true,
+      "first_stater": "mixed",
+      "proposer": "p3",
+      "round": 1
+     }
+    },
+    "world": "P3R1a.random_mating_start.fill.any"
+   },
+   {
+    "numbers": {
+     "start XX": {
+      "equals": "neither",
+      "value": "313/1000"
+     },
+     "start XY": {
+      "equals": "neither",
+      "value": "21/50"
+     },
+     "start YY": {
+      "equals": "neither",
+      "value": "267/1000"
+     },
+     "survive XX": {
+      "equals": "H",
+      "value": "1"
+     },
+     "survive XY": {
+      "equals": "H",
+      "value": "1"
+     },
+     "survive YY": {
+      "equals": "neither",
+      "value": "103/200"
+     }
+    },
+    "parts": {
+     "shows": {
+      "H": true,
+      "Z": false,
+      "first_stater": "proposer",
+      "proposer": "p3",
+      "round": 1
+     },
+     "transmit": {
+      "H": true,
+      "Z": true,
+      "first_stater": "proposer",
+      "proposer": "p3",
+      "round": 1
+     },
+     "units": {
+      "H": true,
+      "Z": true,
+      "first_stater": "reader",
+      "proposer": null,
+      "round": null
+     }
+    },
+    "world": "P3R1b.carrier_deficit.fill.any"
+   },
+   {
+    "numbers": {
+     "start XX": {
+      "equals": "neither",
+      "value": "233/1000"
+     },
+     "start XY": {
+      "equals": "H and Z",
+      "value": "1/2"
+     },
+     "start YY": {
+      "equals": "neither",
+      "value": "267/1000"
+     },
+     "survive XX": {
+      "equals": "H",
+      "value": "1"
+     },
+     "survive XY": {
+      "equals": "H",
+      "value": "1"
+     },
+     "survive YY": {
+      "equals": "neither",
+      "value": "103/200"
+     }
+    },
+    "parts": {
+     "shows": {
+      "H": true,
+      "Z": false,
+      "first_stater": "proposer",
+      "proposer": "p3",
+      "round": 1
+     },
+     "transmit": {
+      "H": true,
+      "Z": true,
+      "first_stater": "proposer",
+      "proposer": "p3",
+      "round": 1
+     },
+     "units": {
+      "H": true,
+      "Z": true,
+      "first_stater": "reader",
+      "proposer": null,
+      "round": null
+     }
+    },
+    "world": "P3R1b.random_mating_start.fill.any"
+   },
+   {
+    "numbers": {
+     "start XX": {
+      "equals": "neither",
+      "value": "146/625"
+     },
+     "start XY": {
+      "equals": "neither",
+      "value": "2497/5000"
+     },
+     "start YY": {
+      "equals": "neither",
+      "value": "267/1000"
+     },
+     "survive XX": {
+      "equals": "H",
+      "value": "1"
+     },
+     "survive XY": {
+      "equals": "H",
+      "value": "1"
+     },
+     "survive YY": {
+      "equals": "neither",
+      "value": "103/200"
+     }
+    },
+    "parts": {
+     "shows": {
+      "H": true,
+      "Z": false,
+      "first_stater": "proposer",
+      "proposer": "p3",
+      "round": 1
+     },
+     "transmit": {
+      "H": true,
+      "Z": true,
+      "first_stater": "proposer",
+      "proposer": "p3",
+      "round": 1
+     },
+     "units": {
+      "H": true,
+      "Z": true,
+      "first_stater": "mixed",
+      "proposer": "p3",
+      "round": 2
+     }
+    },
+    "world": "P3R2a.one_gene_random_mating.fill.any"
+   },
+   {
+    "numbers": {
+     "start XX": {
+      "equals": "neither",
+      "value": "5839/25000"
+     },
+     "start XY": {
+      "equals": "neither",
+      "value": "6243/12500"
+     },
+     "start YY": {
+      "equals": "neither",
+      "value": "267/1000"
+     },
+     "survive XX": {
+      "equals": "H",
+      "value": "1"
+     },
+     "survive XY": {
+      "equals": "H",
+      "value": "1"
+     },
+     "survive YY": {
+      "equals": "neither",
+      "value": "103/200"
+     }
+    },
+    "parts": {
+     "shows": {
+      "H": true,
+      "Z": false,
+      "first_stater": "proposer",
+      "proposer": "p3",
+      "round": 1
+     },
+     "transmit": {
+      "H": true,
+      "Z": true,
+      "first_stater": "proposer",
+      "proposer": "p3",
+      "round": 1
+     },
+     "units": {
+      "H": true,
+      "Z": true,
+      "first_stater": "mixed",
+      "proposer": "p3",
+      "round": 2
+     }
+    },
+    "world": "P3R2b.random_mating.fill.any"
+   },
+   {
+    "numbers": {
+     "start XX": {
+      "equals": "neither",
+      "value": "5101/20000"
+     },
+     "start XY": {
+      "equals": "neither",
+      "value": "9999/20000"
+     },
+     "start YY": {
+      "equals": "neither",
+      "value": "49/200"
+     },
+     "survive XX": {
+      "equals": "H",
+      "value": "1"
+     },
+     "survive XY": {
+      "equals": "H",
+      "value": "1"
+     },
+     "survive YY": {
+      "equals": "neither",
+      "value": "103/200"
+     }
+    },
+    "parts": {
+     "shows": {
+      "H": true,
+      "Z": false,
+      "first_stater": "proposer",
+      "proposer": "p3",
+      "round": 1
+     },
+     "transmit": {
+      "H": true,
+      "Z": true,
+      "first_stater": "proposer",
+      "proposer": "p3",
+      "round": 1
+     },
+     "units": {
+      "H": true,
+      "Z": true,
+      "first_stater": "mixed",
+      "proposer": "p3",
+      "round": 2
+     }
+    },
+    "world": "P3R2b.noise_year1.fill.any"
+   },
+   {
+    "numbers": {
+     "start XX": {
+      "equals": "neither",
+      "value": "233/1000"
+     },
+     "start XY": {
+      "equals": "H and Z",
+      "value": "1/2"
+     },
+     "start YY": {
+      "equals": "neither",
+      "value": "267/1000"
+     },
+     "survive XX": {
+      "equals": "H",
+      "value": "1"
+     },
+     "survive XY": {
+      "equals": "H",
+      "value": "1"
+     },
+     "survive YY": {
+      "equals": "neither",
+      "value": "103/200"
+     }
+    },
+    "parts": {
+     "shows": {
+      "H": true,
+      "Z": false,
+      "first_stater": "proposer",
+      "proposer": "p4",
+      "round": 1
+     },
+     "transmit": {
+      "H": true,
+      "Z": true,
+      "first_stater": "reader",
+      "proposer": null,
+      "round": null
+     },
+     "units": {
+      "H": true,
+      "Z": true,
+      "first_stater": "mixed",
+      "proposer": "p4",
+      "round": 1
+     }
+    },
+    "world": "P4R1a.fen_hoppers_recessive_rust.fill.any"
+   },
+   {
+    "numbers": {
+     "start XX": {
+      "equals": "neither",
+      "value": "117/500"
+     },
+     "start XY": {
+      "equals": "neither",
+      "value": "499/1000"
+     },
+     "start YY": {
+      "equals": "neither",
+      "value": "267/1000"
+     },
+     "survive XX": {
+      "equals": "H",
+      "value": "1"
+     },
+     "survive XY": {
+      "equals": "H",
+      "value": "1"
+     },
+     "survive YY": {
+      "equals": "neither",
+      "value": "103/200"
+     }
+    },
+    "parts": {
+     "shows": {
+      "H": true,
+      "Z": false,
+      "first_stater": "proposer",
+      "proposer": "p4",
+      "round": 1
+     },
+     "transmit": {
+      "H": true,
+      "Z": true,
+      "first_stater": "reader",
+      "proposer": null,
+      "round": null
+     },
+     "units": {
+      "H": true,
+      "Z": true,
+      "first_stater": "mixed",
+      "proposer": "p4",
+      "round": 1
+     }
+    },
+    "world": "P4R1b.fen_hoppers.fill.any"
+   },
+   {
+    "numbers": {
+     "start XX": {
+      "equals": "neither",
+      "value": "47/200"
+     },
+     "start XY": {
+      "equals": "neither",
+      "value": "249/500"
+     },
+     "start YY": {
+      "equals": "neither",
+      "value": "267/1000"
+     },
+     "survive XX": {
+      "equals": "H",
+      "value": "1"
+     },
+     "survive XY": {
+      "equals": "H",
+      "value": "1"
+     },
+     "survive YY": {
+      "equals": "neither",
+      "value": "103/200"
+     }
+    },
+    "parts": {
+     "shows": {
+      "H": true,
+      "Z": false,
+      "first_stater": "proposer",
+      "proposer": "p4",
+      "round": 1
+     },
+     "transmit": {
+      "H": true,
+      "Z": true,
+      "first_stater": "proposer",
+      "proposer": "p4",
+      "round": 2
+     },
+     "units": {
+      "H": true,
+      "Z": true,
+      "first_stater": "proposer",
+      "proposer": "p4",
+      "round": 2
+     }
+    },
+    "world": "P4R2a.from_counts.fill.any"
+   },
+   {
+    "numbers": {
+     "start XX": {
+      "equals": "neither",
+      "value": "99/500"
+     },
+     "start XY": {
+      "equals": "neither",
+      "value": "107/200"
+     },
+     "start YY": {
+      "equals": "neither",
+      "value": "267/1000"
+     },
+     "survive XX": {
+      "equals": "H",
+      "value": "1"
+     },
+     "survive XY": {
+      "equals": "H",
+      "value": "1"
+     },
+     "survive YY": {
+      "equals": "neither",
+      "value": "103/200"
+     }
+    },
+    "parts": {
+     "shows": {
+      "H": true,
+      "Z": false,
+      "first_stater": "proposer",
+      "proposer": "p4",
+      "round": 1
+     },
+     "transmit": {
+      "H": true,
+      "Z": true,
+      "first_stater": "proposer",
+      "proposer": "p4",
+      "round": 2
+     },
+     "units": {
+      "H": true,
+      "Z": true,
+      "first_stater": "proposer",
+      "proposer": "p4",
+      "round": 2
+     }
+    },
+    "world": "P4R2a.from_broods.fill.any"
+   },
+   {
+    "numbers": {
+     "start XX": {
+      "equals": "neither",
+      "value": "47/200"
+     },
+     "start XY": {
+      "equals": "neither",
+      "value": "249/500"
+     },
+     "start YY": {
+      "equals": "neither",
+      "value": "267/1000"
+     },
+     "survive XX": {
+      "equals": "H",
+      "value": "1"
+     },
+     "survive XY": {
+      "equals": "H",
+      "value": "1"
+     },
+     "survive YY": {
+      "equals": "neither",
+      "value": "103/200"
+     }
+    },
+    "parts": {
+     "shows": {
+      "H": true,
+      "Z": false,
+      "first_stater": "proposer",
+      "proposer": "p4",
+      "round": 1
+     },
+     "transmit": {
+      "H": true,
+      "Z": true,
+      "first_stater": "proposer",
+      "proposer": "p4",
+      "round": 2
+     },
+     "units": {
+      "H": true,
+      "Z": true,
+      "first_stater": "mixed",
+      "proposer": "p4",
+      "round": 2
+     }
+    },
+    "world": "P4R2b.counts_carrier_share.fill.any"
+   },
+   {
+    "numbers": {
+     "start XX": {
+      "equals": "neither",
+      "value": "99/500"
+     },
+     "start XY": {
+      "equals": "neither",
+      "value": "107/200"
+     },
+     "start YY": {
+      "equals": "neither",
+      "value": "267/1000"
+     },
+     "survive XX": {
+      "equals": "H",
+      "value": "1"
+     },
+     "survive XY": {
+      "equals": "H",
+      "value": "1"
+     },
+     "survive YY": {
+      "equals": "neither",
+      "value": "103/200"
+     }
+    },
+    "parts": {
+     "shows": {
+      "H": true,
+      "Z": false,
+      "first_stater": "proposer",
+      "proposer": "p4",
+      "round": 1
+     },
+     "transmit": {
+      "H": true,
+      "Z": true,
+      "first_stater": "proposer",
+      "proposer": "p4",
+      "round": 2
+     },
+     "units": {
+      "H": true,
+      "Z": true,
+      "first_stater": "mixed",
+      "proposer": "p4",
+      "round": 2
+     }
+    },
+    "world": "P4R2b.brood_carrier_share.fill.any"
+   }
+  ],
+  "main K2 single": [
+   {
+    "numbers": {
+     "start XX": {
+      "equals": "neither",
+      "value": "233289/1000000"
+     },
+     "start XY": {
+      "equals": "neither",
+      "value": "249711/500000"
+     },
+     "start YY": {
+      "equals": "neither",
+      "value": "267289/1000000"
+     },
+     "survive XX": {
+      "equals": "H",
+      "value": "1"
+     },
+     "survive XY": {
+      "equals": "H",
+      "value": "1"
+     },
+     "survive YY": {
+      "equals": "neither",
+      "value": "103/200"
+     }
+    },
+    "parts": {
+     "shows": {
+      "H": true,
+      "Z": false,
+      "first_stater": "proposer",
+      "proposer": "p1",
+      "round": 1
+     },
+     "transmit": {
+      "H": true,
+      "Z": true,
+      "first_stater": "reader",
+      "proposer": null,
+      "round": null
+     },
+     "units": {
+      "H": true,
+      "Z": true,
+      "first_stater": "proposer",
+      "proposer": "p1",
+      "round": 1
+     }
+    },
+    "world": "P1R1a.fen_hopper_recessive.fill.single"
+   },
+   {
+    "numbers": {
+     "start XX": {
+      "equals": "neither",
+      "value": "233289/1000000"
+     },
+     "start XY": {
+      "equals": "neither",
+      "value": "249711/500000"
+     },
+     "start YY": {
+      "equals": "neither",
+      "value": "267289/1000000"
+     },
+     "survive XX": {
+      "equals": "H",
+      "value": "1"
+     },
+     "survive XY": {
+      "equals": "H",
+      "value": "1"
+     },
+     "survive YY": {
+      "equals": "neither",
+      "value": "103/200"
+     }
+    },
+    "parts": {
+     "shows": {
+      "H": true,
+      "Z": false,
+      "first_stater": "proposer",
+      "proposer": "p1",
+      "round": 1
+     },
+     "transmit": {
+      "H": true,
+      "Z": true,
+      "first_stater": "reader",
+      "proposer": null,
+      "round": null
+     },
+     "units": {
+      "H": true,
+      "Z": true,
+      "first_stater": "mixed",
+      "proposer": "p1",
+      "round": 1
+     }
+    },
+    "world": "P1R1b.recessive_rust.fill.single"
+   },
+   {
+    "numbers": {
+     "start XX": {
+      "equals": "neither",
+      "value": "313/1000"
+     },
+     "start XY": {
+      "equals": "neither",
+      "value": "21/50"
+     },
+     "start YY": {
+      "equals": "neither",
+      "value": "267/1000"
+     },
+     "survive XX": {
+      "equals": "H",
+      "value": "1"
+     },
+     "survive XY": {
+      "equals": "H",
+      "value": "1"
+     },
+     "survive YY": {
+      "equals": "neither",
+      "value": "103/200"
+     }
+    },
+    "parts": {
+     "shows": {
+      "H": true,
+      "Z": false,
+      "first_stater": "proposer",
+      "proposer": "p2",
+      "round": 1
+     },
+     "transmit": {
+      "H": true,
+      "Z": true,
+      "first_stater": "reader",
+      "proposer": null,
+      "round": null
+     },
+     "units": {
+      "H": true,
+      "Z": true,
+      "first_stater": "mixed",
+      "proposer": "p2",
+      "round": 1
+     }
+    },
+    "world": "P2R1a.heterozygote_deficit_year1.fill.single"
+   },
+   {
+    "numbers": {
+     "start XX": {
+      "equals": "H and Z",
+      "value": "1/4"
+     },
+     "start XY": {
+      "equals": "H and Z",
+      "value": "1/2"
+     },
+     "start YY": {
+      "equals": "H and Z",
+      "value": "1/4"
+     },
+     "survive XX": {
+      "equals": "H",
+      "value": "1"
+     },
+     "survive XY": {
+      "equals": "H",
+      "value": "1"
+     },
+     "survive YY": {
+      "equals": "neither",
+      "value": "103/200"
+     }
+    },
+    "parts": {
+     "shows": {
+      "H": true,
+      "Z": false,
+      "first_stater": "proposer",
+      "proposer": "p2",
+      "round": 1
+     },
+     "transmit": {
+      "H": true,
+      "Z": true,
+      "first_stater": "proposer",
+      "proposer": "p2",
+      "round": 1
+     },
+     "units": {
+      "H": true,
+      "Z": true,
+      "first_stater": "reader",
+      "proposer": null,
+      "round": null
+     }
+    },
+    "world": "P2R2a.survival_only.fill.single"
+   },
+   {
+    "numbers": {
+     "start XX": {
+      "equals": "H and Z",
+      "value": "1/4"
+     },
+     "start XY": {
+      "equals": "H and Z",
+      "value": "1/2"
+     },
+     "start YY": {
+      "equals": "H and Z",
+      "value": "1/4"
+     },
+     "survive XX": {
+      "equals": "H",
+      "value": "1"
+     },
+     "survive XY": {
+      "equals": "H",
+      "value": "1"
+     },
+     "survive YY": {
+      "equals": "neither",
+      "value": "19/40"
+     }
+    },
+    "parts": {
+     "shows": {
+      "H": true,
+      "Z": false,
+      "first_stater": "proposer",
+      "proposer": "p2",
+      "round": 1
+     },
+     "transmit": {
+      "H": true,
+      "Z": true,
+      "first_stater": "proposer",
+      "proposer": "p2",
+      "round": 1
+     },
+     "units": {
+      "H": true,
+      "Z": true,
+      "first_stater": "reader",
+      "proposer": null,
+      "round": null
+     }
+    },
+    "world": "P2R2a.larger_total_cost.fill.single"
+   },
+   {
+    "numbers": {
+     "start XX": {
+      "equals": "neither",
+      "value": "313/1000"
+     },
+     "start XY": {
+      "equals": "neither",
+      "value": "21/50"
+     },
+     "start YY": {
+      "equals": "neither",
+      "value": "267/1000"
+     },
+     "survive XX": {
+      "equals": "H",
+      "value": "1"
+     },
+     "survive XY": {
+      "equals": "H",
+      "value": "1"
+     },
+     "survive YY": {
+      "equals": "neither",
+      "value": "103/200"
+     }
+    },
+    "parts": {
+     "shows": {
+      "H": true,
+      "Z": false,
+      "first_stater": "proposer",
+      "proposer": "p3",
+      "round": 1
+     },
+     "transmit": {
+      "H": true,
+      "Z": true,
+      "first_stater": "proposer",
+      "proposer": "p3",
+      "round": 1
+     },
+     "units": {
+      "H": true,
+      "Z": true,
+      "first_stater": "mixed",
+      "proposer": "p3",
+      "round": 1
+     }
+    },
+    "world": "P3R1a.carrier_deficit.fill.single"
+   },
+   {
+    "numbers": {
+     "start XX": {
+      "equals": "neither",
+      "value": "233/1000"
+     },
+     "start XY": {
+      "equals": "H and Z",
+      "value": "1/2"
+     },
+     "start YY": {
+      "equals": "neither",
+      "value": "267/1000"
+     },
+     "survive XX": {
+      "equals": "H",
+      "value": "1"
+     },
+     "survive XY": {
+      "equals": "H",
+      "value": "1"
+     },
+     "survive YY": {
+      "equals": "neither",
+      "value": "103/200"
+     }
+    },
+    "parts": {
+     "shows": {
+      "H": true,
+      "Z": false,
+      "first_stater": "proposer",
+      "proposer": "p3",
+      "round": 1
+     },
+     "transmit": {
+      "H": true,
+      "Z": true,
+      "first_stater": "proposer",
+      "proposer": "p3",
+      "round": 1
+     },
+     "units": {
+      "H": true,
+      "Z": true,
+      "first_stater": "mixed",
+      "proposer": "p3",
+      "round": 1
+     }
+    },
+    "world": "P3R1a.random_mating_start.fill.single"
+   },
+   {
+    "numbers": {
+     "start XX": {
+      "equals": "neither",
+      "value": "313/1000"
+     },
+     "start XY": {
+      "equals": "neither",
+      "value": "21/50"
+     },
+     "start YY": {
+      "equals": "neither",
+      "value": "267/1000"
+     },
+     "survive XX": {
+      "equals": "H",
+      "value": "1"
+     },
+     "survive XY": {
+      "equals": "H",
+      "value": "1"
+     },
+     "survive YY": {
+      "equals": "neither",
+      "value": "103/200"
+     }
+    },
+    "parts": {
+     "shows": {
+      "H": true,
+      "Z": false,
+      "first_stater": "proposer",
+      "proposer": "p3",
+      "round": 1
+     },
+     "transmit": {
+      "H": true,
+      "Z": true,
+      "first_stater": "proposer",
+      "proposer": "p3",
+      "round": 1
+     },
+     "units": {
+      "H": true,
+      "Z": true,
+      "first_stater": "reader",
+      "proposer": null,
+      "round": null
+     }
+    },
+    "world": "P3R1b.carrier_deficit.fill.single"
+   },
+   {
+    "numbers": {
+     "start XX": {
+      "equals": "neither",
+      "value": "233/1000"
+     },
+     "start XY": {
+      "equals": "H and Z",
+      "value": "1/2"
+     },
+     "start YY": {
+      "equals": "neither",
+      "value": "267/1000"
+     },
+     "survive XX": {
+      "equals": "H",
+      "value": "1"
+     },
+     "survive XY": {
+      "equals": "H",
+      "value": "1"
+     },
+     "survive YY": {
+      "equals": "neither",
+      "value": "103/200"
+     }
+    },
+    "parts": {
+     "shows": {
+      "H": true,
+      "Z": false,
+      "first_stater": "proposer",
+      "proposer": "p3",
+      "round": 1
+     },
+     "transmit": {
+      "H": true,
+      "Z": true,
+      "first_stater": "proposer",
+      "proposer": "p3",
+      "round": 1
+     },
+     "units": {
+      "H": true,
+      "Z": true,
+      "first_stater": "reader",
+      "proposer": null,
+      "round": null
+     }
+    },
+    "world": "P3R1b.random_mating_start.fill.single"
+   },
+   {
+    "numbers": {
+     "start XX": {
+      "equals": "neither",
+      "value": "146/625"
+     },
+     "start XY": {
+      "equals": "neither",
+      "value": "2497/5000"
+     },
+     "start YY": {
+      "equals": "neither",
+      "value": "267/1000"
+     },
+     "survive XX": {
+      "equals": "H",
+      "value": "1"
+     },
+     "survive XY": {
+      "equals": "H",
+      "value": "1"
+     },
+     "survive YY": {
+      "equals": "neither",
+      "value": "103/200"
+     }
+    },
+    "parts": {
+     "shows": {
+      "H": true,
+      "Z": false,
+      "first_stater": "mixed",
+      "proposer": "p3",
+      "round": 2
+     },
+     "transmit": {
+      "H": true,
+      "Z": true,
+      "first_stater": "proposer",
+      "proposer": "p3",
+      "round": 1
+     },
+     "units": {
+      "H": true,
+      "Z": true,
+      "first_stater": "reader",
+      "proposer": null,
+      "round": null
+     }
+    },
+    "world": "P3R2a.one_gene_random_mating.fill.single"
+   },
+   {
+    "numbers": {
+     "start XX": {
+      "equals": "neither",
+      "value": "5839/25000"
+     },
+     "start XY": {
+      "equals": "neither",
+      "value": "6243/12500"
+     },
+     "start YY": {
+      "equals": "neither",
+      "value": "267/1000"
+     },
+     "survive XX": {
+      "equals": "H",
+      "value": "1"
+     },
+     "survive XY": {
+      "equals": "H",
+      "value": "1"
+     },
+     "survive YY": {
+      "equals": "neither",
+      "value": "103/200"
+     }
+    },
+    "parts": {
+     "shows": {
+      "H": true,
+      "Z": false,
+      "first_stater": "mixed",
+      "proposer": "p3",
+      "round": 2
+     },
+     "transmit": {
+      "H": true,
+      "Z": true,
+      "first_stater": "proposer",
+      "proposer": "p3",
+      "round": 1
+     },
+     "units": {
+      "H": true,
+      "Z": true,
+      "first_stater": "reader",
+      "proposer": null,
+      "round": null
+     }
+    },
+    "world": "P3R2b.random_mating.fill.single"
+   },
+   {
+    "numbers": {
+     "start XX": {
+      "equals": "neither",
+      "value": "5101/20000"
+     },
+     "start XY": {
+      "equals": "neither",
+      "value": "9999/20000"
+     },
+     "start YY": {
+      "equals": "neither",
+      "value": "49/200"
+     },
+     "survive XX": {
+      "equals": "H",
+      "value": "1"
+     },
+     "survive XY": {
+      "equals": "H",
+      "value": "1"
+     },
+     "survive YY": {
+      "equals": "neither",
+      "value": "103/200"
+     }
+    },
+    "parts": {
+     "shows": {
+      "H": true,
+      "Z": false,
+      "first_stater": "mixed",
+      "proposer": "p3",
+      "round": 2
+     },
+     "transmit": {
+      "H": true,
+      "Z": true,
+      "first_stater": "proposer",
+      "proposer": "p3",
+      "round": 1
+     },
+     "units": {
+      "H": true,
+      "Z": true,
+      "first_stater": "reader",
+      "proposer": null,
+      "round": null
+     }
+    },
+    "world": "P3R2b.noise_year1.fill.single"
+   },
+   {
+    "numbers": {
+     "start XX": {
+      "equals": "neither",
+      "value": "233/1000"
+     },
+     "start XY": {
+      "equals": "H and Z",
+      "value": "1/2"
+     },
+     "start YY": {
+      "equals": "neither",
+      "value": "267/1000"
+     },
+     "survive XX": {
+      "equals": "H",
+      "value": "1"
+     },
+     "survive XY": {
+      "equals": "H",
+      "value": "1"
+     },
+     "survive YY": {
+      "equals": "neither",
+      "value": "103/200"
+     }
+    },
+    "parts": {
+     "shows": {
+      "H": true,
+      "Z": false,
+      "first_stater": "proposer",
+      "proposer": "p4",
+      "round": 1
+     },
+     "transmit": {
+      "H": true,
+      "Z": true,
+      "first_stater": "reader",
+      "proposer": null,
+      "round": null
+     },
+     "units": {
+      "H": true,
+      "Z": true,
+      "first_stater": "mixed",
+      "proposer": "p4",
+      "round": 1
+     }
+    },
+    "world": "P4R1a.fen_hoppers_recessive_rust.fill.single"
+   },
+   {
+    "numbers": {
+     "start XX": {
+      "equals": "neither",
+      "value": "117/500"
+     },
+     "start XY": {
+      "equals": "neither",
+      "value": "499/1000"
+     },
+     "start YY": {
+      "equals": "neither",
+      "value": "267/1000"
+     },
+     "survive XX": {
+      "equals": "H",
+      "value": "1"
+     },
+     "survive XY": {
+      "equals": "H",
+      "value": "1"
+     },
+     "survive YY": {
+      "equals": "neither",
+      "value": "103/200"
+     }
+    },
+    "parts": {
+     "shows": {
+      "H": true,
+      "Z": false,
+      "first_stater": "proposer",
+      "proposer": "p4",
+      "round": 1
+     },
+     "transmit": {
+      "H": true,
+      "Z": true,
+      "first_stater": "reader",
+      "proposer": null,
+      "round": null
+     },
+     "units": {
+      "H": true,
+      "Z": true,
+      "first_stater": "mixed",
+      "proposer": "p4",
+      "round": 1
+     }
+    },
+    "world": "P4R1b.fen_hoppers.fill.single"
+   },
+   {
+    "numbers": {
+     "start XX": {
+      "equals": "neither",
+      "value": "47/200"
+     },
+     "start XY": {
+      "equals": "neither",
+      "value": "249/500"
+     },
+     "start YY": {
+      "equals": "neither",
+      "value": "267/1000"
+     },
+     "survive XX": {
+      "equals": "H",
+      "value": "1"
+     },
+     "survive XY": {
+      "equals": "H",
+      "value": "1"
+     },
+     "survive YY": {
+      "equals": "neither",
+      "value": "103/200"
+     }
+    },
+    "parts": {
+     "shows": {
+      "H": true,
+      "Z": false,
+      "first_stater": "proposer",
+      "proposer": "p4",
+      "round": 1
+     },
+     "transmit": {
+      "H": true,
+      "Z": true,
+      "first_stater": "proposer",
+      "proposer": "p4",
+      "round": 2
+     },
+     "units": {
+      "H": true,
+      "Z": true,
+      "first_stater": "proposer",
+      "proposer": "p4",
+      "round": 2
+     }
+    },
+    "world": "P4R2a.from_counts.fill.single"
+   },
+   {
+    "numbers": {
+     "start XX": {
+      "equals": "neither",
+      "value": "99/500"
+     },
+     "start XY": {
+      "equals": "neither",
+      "value": "107/200"
+     },
+     "start YY": {
+      "equals": "neither",
+      "value": "267/1000"
+     },
+     "survive XX": {
+      "equals": "H",
+      "value": "1"
+     },
+     "survive XY": {
+      "equals": "H",
+      "value": "1"
+     },
+     "survive YY": {
+      "equals": "neither",
+      "value": "103/200"
+     }
+    },
+    "parts": {
+     "shows": {
+      "H": true,
+      "Z": false,
+      "first_stater": "proposer",
+      "proposer": "p4",
+      "round": 1
+     },
+     "transmit": {
+      "H": true,
+      "Z": true,
+      "first_stater": "proposer",
+      "proposer": "p4",
+      "round": 2
+     },
+     "units": {
+      "H": true,
+      "Z": true,
+      "first_stater": "proposer",
+      "proposer": "p4",
+      "round": 2
+     }
+    },
+    "world": "P4R2a.from_broods.fill.single"
+   },
+   {
+    "numbers": {
+     "start XX": {
+      "equals": "neither",
+      "value": "47/200"
+     },
+     "start XY": {
+      "equals": "neither",
+      "value": "249/500"
+     },
+     "start YY": {
+      "equals": "neither",
+      "value": "267/1000"
+     },
+     "survive XX": {
+      "equals": "H",
+      "value": "1"
+     },
+     "survive XY": {
+      "equals": "H",
+      "value": "1"
+     },
+     "survive YY": {
+      "equals": "neither",
+      "value": "103/200"
+     }
+    },
+    "parts": {
+     "shows": {
+      "H": true,
+      "Z": false,
+      "first_stater": "mixed",
+      "proposer": "p4",
+      "round": 2
+     },
+     "transmit": {
+      "H": true,
+      "Z": true,
+      "first_stater": "proposer",
+      "proposer": "p4",
+      "round": 2
+     },
+     "units": {
+      "H": true,
+      "Z": true,
+      "first_stater": "mixed",
+      "proposer": "p4",
+      "round": 2
+     }
+    },
+    "world": "P4R2b.counts_carrier_share.fill.single"
+   },
+   {
+    "numbers": {
+     "start XX": {
+      "equals": "neither",
+      "value": "99/500"
+     },
+     "start XY": {
+      "equals": "neither",
+      "value": "107/200"
+     },
+     "start YY": {
+      "equals": "neither",
+      "value": "267/1000"
+     },
+     "survive XX": {
+      "equals": "H",
+      "value": "1"
+     },
+     "survive XY": {
+      "equals": "H",
+      "value": "1"
+     },
+     "survive YY": {
+      "equals": "neither",
+      "value": "103/200"
+     }
+    },
+    "parts": {
+     "shows": {
+      "H": true,
+      "Z": false,
+      "first_stater": "mixed",
+      "proposer": "p4",
+      "round": 2
+     },
+     "transmit": {
+      "H": true,
+      "Z": true,
+      "first_stater": "proposer",
+      "proposer": "p4",
+      "round": 2
+     },
+     "units": {
+      "H": true,
+      "Z": true,
+      "first_stater": "mixed",
+      "proposer": "p4",
+      "round": 2
+     }
+    },
+    "world": "P4R2b.brood_carrier_share.fill.single"
+   }
+  ],
+  "main K3 any": [
+   {
+    "numbers": {
+     "start XX": {
+      "equals": "neither",
+      "value": "233289/1000000"
+     },
+     "start XY": {
+      "equals": "neither",
+      "value": "249711/500000"
+     },
+     "start YY": {
+      "equals": "neither",
+      "value": "267289/1000000"
+     },
+     "survive XX": {
+      "equals": "H",
+      "value": "1"
+     },
+     "survive XY": {
+      "equals": "H",
+      "value": "1"
+     },
+     "survive YY": {
+      "equals": "neither",
+      "value": "103/200"
+     }
+    },
+    "parts": {
+     "shows": {
+      "H": true,
+      "Z": false,
+      "first_stater": "proposer",
+      "proposer": "p1",
+      "round": 1
+     },
+     "transmit": {
+      "H": true,
+      "Z": true,
+      "first_stater": "reader",
+      "proposer": null,
+      "round": null
+     },
+     "units": {
+      "H": true,
+      "Z": true,
+      "first_stater": "proposer",
+      "proposer": "p1",
+      "round": 1
+     }
+    },
+    "world": "P1R1a.fen_hopper_recessive.fill.any"
+   },
+   {
+    "numbers": {
+     "start XX": {
+      "equals": "neither",
+      "value": "233289/1000000"
+     },
+     "start XY": {
+      "equals": "neither",
+      "value": "249711/500000"
+     },
+     "start YY": {
+      "equals": "neither",
+      "value": "267289/1000000"
+     },
+     "survive XX": {
+      "equals": "H",
+      "value": "1"
+     },
+     "survive XY": {
+      "equals": "H",
+      "value": "1"
+     },
+     "survive YY": {
+      "equals": "neither",
+      "value": "103/200"
+     }
+    },
+    "parts": {
+     "shows": {
+      "H": true,
+      "Z": false,
+      "first_stater": "proposer",
+      "proposer": "p1",
+      "round": 1
+     },
+     "transmit": {
+      "H": true,
+      "Z": true,
+      "first_stater": "reader",
+      "proposer": null,
+      "round": null
+     },
+     "units": {
+      "H": true,
+      "Z": true,
+      "first_stater": "mixed",
+      "proposer": "p1",
+      "round": 1
+     }
+    },
+    "world": "P1R1b.recessive_rust.fill.any"
+   },
+   {
+    "numbers": {
+     "start XX": {
+      "equals": "neither",
+      "value": "313/1000"
+     },
+     "start XY": {
+      "equals": "neither",
+      "value": "21/50"
+     },
+     "start YY": {
+      "equals": "neither",
+      "value": "267/1000"
+     },
+     "survive XX": {
+      "equals": "H",
+      "value": "1"
+     },
+     "survive XY": {
+      "equals": "H",
+      "value": "1"
+     },
+     "survive YY": {
+      "equals": "neither",
+      "value": "103/200"
+     }
+    },
+    "parts": {
+     "shows": {
+      "H": true,
+      "Z": false,
+      "first_stater": "proposer",
+      "proposer": "p2",
+      "round": 1
+     },
+     "transmit": {
+      "H": true,
+      "Z": true,
+      "first_stater": "reader",
+      "proposer": null,
+      "round": null
+     },
+     "units": {
+      "H": true,
+      "Z": true,
+      "first_stater": "mixed",
+      "proposer": "p2",
+      "round": 1
+     }
+    },
+    "world": "P2R1a.heterozygote_deficit_year1.fill.any"
+   },
+   {
+    "numbers": {
+     "start XX": {
+      "equals": "H and Z",
+      "value": "1/4"
+     },
+     "start XY": {
+      "equals": "H and Z",
+      "value": "1/2"
+     },
+     "start YY": {
+      "equals": "H and Z",
+      "value": "1/4"
+     },
+     "survive XX": {
+      "equals": "H",
+      "value": "1"
+     },
+     "survive XY": {
+      "equals": "H",
+      "value": "1"
+     },
+     "survive YY": {
+      "equals": "neither",
+      "value": "103/200"
+     }
+    },
+    "parts": {
+     "shows": {
+      "H": true,
+      "Z": false,
+      "first_stater": "proposer",
+      "proposer": "p2",
+      "round": 1
+     },
+     "transmit": {
+      "H": true,
+      "Z": true,
+      "first_stater": "proposer",
+      "proposer": "p2",
+      "round": 1
+     },
+     "units": {
+      "H": true,
+      "Z": true,
+      "first_stater": "reader",
+      "proposer": null,
+      "round": null
+     }
+    },
+    "world": "P2R2a.survival_only.fill.any"
+   },
+   {
+    "numbers": {
+     "start XX": {
+      "equals": "H and Z",
+      "value": "1/4"
+     },
+     "start XY": {
+      "equals": "H and Z",
+      "value": "1/2"
+     },
+     "start YY": {
+      "equals": "H and Z",
+      "value": "1/4"
+     },
+     "survive XX": {
+      "equals": "H",
+      "value": "1"
+     },
+     "survive XY": {
+      "equals": "H",
+      "value": "1"
+     },
+     "survive YY": {
+      "equals": "neither",
+      "value": "19/40"
+     }
+    },
+    "parts": {
+     "shows": {
+      "H": true,
+      "Z": false,
+      "first_stater": "proposer",
+      "proposer": "p2",
+      "round": 1
+     },
+     "transmit": {
+      "H": true,
+      "Z": true,
+      "first_stater": "proposer",
+      "proposer": "p2",
+      "round": 1
+     },
+     "units": {
+      "H": true,
+      "Z": true,
+      "first_stater": "reader",
+      "proposer": null,
+      "round": null
+     }
+    },
+    "world": "P2R2a.larger_total_cost.fill.any"
+   },
+   {
+    "numbers": {
+     "start XX": {
+      "equals": "neither",
+      "value": "313/1000"
+     },
+     "start XY": {
+      "equals": "neither",
+      "value": "21/50"
+     },
+     "start YY": {
+      "equals": "neither",
+      "value": "267/1000"
+     },
+     "survive XX": {
+      "equals": "H",
+      "value": "1"
+     },
+     "survive XY": {
+      "equals": "H",
+      "value": "1"
+     },
+     "survive YY": {
+      "equals": "neither",
+      "value": "103/200"
+     }
+    },
+    "parts": {
+     "shows": {
+      "H": true,
+      "Z": false,
+      "first_stater": "proposer",
+      "proposer": "p3",
+      "round": 1
+     },
+     "transmit": {
+      "H": true,
+      "Z": true,
+      "first_stater": "proposer",
+      "proposer": "p3",
+      "round": 1
+     },
+     "units": {
+      "H": true,
+      "Z": true,
+      "first_stater": "mixed",
+      "proposer": "p3",
+      "round": 1
+     }
+    },
+    "world": "P3R1a.carrier_deficit.fill.any"
+   },
+   {
+    "numbers": {
+     "start XX": {
+      "equals": "neither",
+      "value": "233/1000"
+     },
+     "start XY": {
+      "equals": "H and Z",
+      "value": "1/2"
+     },
+     "start YY": {
+      "equals": "neither",
+      "value": "267/1000"
+     },
+     "survive XX": {
+      "equals": "H",
+      "value": "1"
+     },
+     "survive XY": {
+      "equals": "H",
+      "value": "1"
+     },
+     "survive YY": {
+      "equals": "neither",
+      "value": "103/200"
+     }
+    },
+    "parts": {
+     "shows": {
+      "H": true,
+      "Z": false,
+      "first_stater": "proposer",
+      "proposer": "p3",
+      "round": 1
+     },
+     "transmit": {
+      "H": true,
+      "Z": true,
+      "first_stater": "proposer",
+      "proposer": "p3",
+      "round": 1
+     },
+     "units": {
+      "H": true,
+      "Z": true,
+      "first_stater": "mixed",
+      "proposer": "p3",
+      "round": 1
+     }
+    },
+    "world": "P3R1a.random_mating_start.fill.any"
+   },
+   {
+    "numbers": {
+     "start XX": {
+      "equals": "neither",
+      "value": "313/1000"
+     },
+     "start XY": {
+      "equals": "neither",
+      "value": "21/50"
+     },
+     "start YY": {
+      "equals": "neither",
+      "value": "267/1000"
+     },
+     "survive XX": {
+      "equals": "H",
+      "value": "1"
+     },
+     "survive XY": {
+      "equals": "H",
+      "value": "1"
+     },
+     "survive YY": {
+      "equals": "neither",
+      "value": "103/200"
+     }
+    },
+    "parts": {
+     "shows": {
+      "H": true,
+      "Z": false,
+      "first_stater": "proposer",
+      "proposer": "p3",
+      "round": 1
+     },
+     "transmit": {
+      "H": true,
+      "Z": true,
+      "first_stater": "proposer",
+      "proposer": "p3",
+      "round": 1
+     },
+     "units": {
+      "H": true,
+      "Z": true,
+      "first_stater": "reader",
+      "proposer": null,
+      "round": null
+     }
+    },
+    "world": "P3R1b.carrier_deficit.fill.any"
+   },
+   {
+    "numbers": {
+     "start XX": {
+      "equals": "neither",
+      "value": "233/1000"
+     },
+     "start XY": {
+      "equals": "H and Z",
+      "value": "1/2"
+     },
+     "start YY": {
+      "equals": "neither",
+      "value": "267/1000"
+     },
+     "survive XX": {
+      "equals": "H",
+      "value": "1"
+     },
+     "survive XY": {
+      "equals": "H",
+      "value": "1"
+     },
+     "survive YY": {
+      "equals": "neither",
+      "value": "103/200"
+     }
+    },
+    "parts": {
+     "shows": {
+      "H": true,
+      "Z": false,
+      "first_stater": "proposer",
+      "proposer": "p3",
+      "round": 1
+     },
+     "transmit": {
+      "H": true,
+      "Z": true,
+      "first_stater": "proposer",
+      "proposer": "p3",
+      "round": 1
+     },
+     "units": {
+      "H": true,
+      "Z": true,
+      "first_stater": "reader",
+      "proposer": null,
+      "round": null
+     }
+    },
+    "world": "P3R1b.random_mating_start.fill.any"
+   },
+   {
+    "numbers": {
+     "start XX": {
+      "equals": "neither",
+      "value": "146/625"
+     },
+     "start XY": {
+      "equals": "neither",
+      "value": "2497/5000"
+     },
+     "start YY": {
+      "equals": "neither",
+      "value": "267/1000"
+     },
+     "survive XX": {
+      "equals": "H",
+      "value": "1"
+     },
+     "survive XY": {
+      "equals": "H",
+      "value": "1"
+     },
+     "survive YY": {
+      "equals": "neither",
+      "value": "103/200"
+     }
+    },
+    "parts": {
+     "shows": {
+      "H": true,
+      "Z": false,
+      "first_stater": "proposer",
+      "proposer": "p3",
+      "round": 1
+     },
+     "transmit": {
+      "H": true,
+      "Z": true,
+      "first_stater": "proposer",
+      "proposer": "p3",
+      "round": 1
+     },
+     "units": {
+      "H": true,
+      "Z": true,
+      "first_stater": "mixed",
+      "proposer": "p3",
+      "round": 2
+     }
+    },
+    "world": "P3R2a.one_gene_random_mating.fill.any"
+   },
+   {
+    "numbers": {
+     "start XX": {
+      "equals": "neither",
+      "value": "5839/25000"
+     },
+     "start XY": {
+      "equals": "neither",
+      "value": "6243/12500"
+     },
+     "start YY": {
+      "equals": "neither",
+      "value": "267/1000"
+     },
+     "survive XX": {
+      "equals": "H",
+      "value": "1"
+     },
+     "survive XY": {
+      "equals": "H",
+      "value": "1"
+     },
+     "survive YY": {
+      "equals": "neither",
+      "value": "103/200"
+     }
+    },
+    "parts": {
+     "shows": {
+      "H": true,
+      "Z": false,
+      "first_stater": "proposer",
+      "proposer": "p3",
+      "round": 1
+     },
+     "transmit": {
+      "H": true,
+      "Z": true,
+      "first_stater": "proposer",
+      "proposer": "p3",
+      "round": 1
+     },
+     "units": {
+      "H": true,
+      "Z": true,
+      "first_stater": "mixed",
+      "proposer": "p3",
+      "round": 2
+     }
+    },
+    "world": "P3R2b.random_mating.fill.any"
+   },
+   {
+    "numbers": {
+     "start XX": {
+      "equals": "neither",
+      "value": "5101/20000"
+     },
+     "start XY": {
+      "equals": "neither",
+      "value": "9999/20000"
+     },
+     "start YY": {
+      "equals": "neither",
+      "value": "49/200"
+     },
+     "survive XX": {
+      "equals": "H",
+      "value": "1"
+     },
+     "survive XY": {
+      "equals": "H",
+      "value": "1"
+     },
+     "survive YY": {
+      "equals": "neither",
+      "value": "103/200"
+     }
+    },
+    "parts": {
+     "shows": {
+      "H": true,
+      "Z": false,
+      "first_stater": "proposer",
+      "proposer": "p3",
+      "round": 1
+     },
+     "transmit": {
+      "H": true,
+      "Z": true,
+      "first_stater": "proposer",
+      "proposer": "p3",
+      "round": 1
+     },
+     "units": {
+      "H": true,
+      "Z": true,
+      "first_stater": "mixed",
+      "proposer": "p3",
+      "round": 2
+     }
+    },
+    "world": "P3R2b.noise_year1.fill.any"
+   },
+   {
+    "numbers": {
+     "start XX": {
+      "equals": "neither",
+      "value": "233/1000"
+     },
+     "start XY": {
+      "equals": "H and Z",
+      "value": "1/2"
+     },
+     "start YY": {
+      "equals": "neither",
+      "value": "267/1000"
+     },
+     "survive XX": {
+      "equals": "H",
+      "value": "1"
+     },
+     "survive XY": {
+      "equals": "H",
+      "value": "1"
+     },
+     "survive YY": {
+      "equals": "neither",
+      "value": "103/200"
+     }
+    },
+    "parts": {
+     "shows": {
+      "H": true,
+      "Z": false,
+      "first_stater": "proposer",
+      "proposer": "p4",
+      "round": 1
+     },
+     "transmit": {
+      "H": true,
+      "Z": true,
+      "first_stater": "reader",
+      "proposer": null,
+      "round": null
+     },
+     "units": {
+      "H": true,
+      "Z": true,
+      "first_stater": "mixed",
+      "proposer": "p4",
+      "round": 1
+     }
+    },
+    "world": "P4R1a.fen_hoppers_recessive_rust.fill.any"
+   },
+   {
+    "numbers": {
+     "start XX": {
+      "equals": "neither",
+      "value": "117/500"
+     },
+     "start XY": {
+      "equals": "neither",
+      "value": "499/1000"
+     },
+     "start YY": {
+      "equals": "neither",
+      "value": "267/1000"
+     },
+     "survive XX": {
+      "equals": "H",
+      "value": "1"
+     },
+     "survive XY": {
+      "equals": "H",
+      "value": "1"
+     },
+     "survive YY": {
+      "equals": "neither",
+      "value": "103/200"
+     }
+    },
+    "parts": {
+     "shows": {
+      "H": true,
+      "Z": false,
+      "first_stater": "proposer",
+      "proposer": "p4",
+      "round": 1
+     },
+     "transmit": {
+      "H": true,
+      "Z": true,
+      "first_stater": "reader",
+      "proposer": null,
+      "round": null
+     },
+     "units": {
+      "H": true,
+      "Z": true,
+      "first_stater": "mixed",
+      "proposer": "p4",
+      "round": 1
+     }
+    },
+    "world": "P4R1b.fen_hoppers.fill.any"
+   },
+   {
+    "numbers": {
+     "start XX": {
+      "equals": "neither",
+      "value": "47/200"
+     },
+     "start XY": {
+      "equals": "neither",
+      "value": "249/500"
+     },
+     "start YY": {
+      "equals": "neither",
+      "value": "267/1000"
+     },
+     "survive XX": {
+      "equals": "H",
+      "value": "1"
+     },
+     "survive XY": {
+      "equals": "H",
+      "value": "1"
+     },
+     "survive YY": {
+      "equals": "neither",
+      "value": "103/200"
+     }
+    },
+    "parts": {
+     "shows": {
+      "H": true,
+      "Z": false,
+      "first_stater": "proposer",
+      "proposer": "p4",
+      "round": 1
+     },
+     "transmit": {
+      "H": true,
+      "Z": true,
+      "first_stater": "proposer",
+      "proposer": "p4",
+      "round": 2
+     },
+     "units": {
+      "H": true,
+      "Z": true,
+      "first_stater": "proposer",
+      "proposer": "p4",
+      "round": 2
+     }
+    },
+    "world": "P4R2a.from_counts.fill.any"
+   },
+   {
+    "numbers": {
+     "start XX": {
+      "equals": "neither",
+      "value": "99/500"
+     },
+     "start XY": {
+      "equals": "neither",
+      "value": "107/200"
+     },
+     "start YY": {
+      "equals": "neither",
+      "value": "267/1000"
+     },
+     "survive XX": {
+      "equals": "H",
+      "value": "1"
+     },
+     "survive XY": {
+      "equals": "H",
+      "value": "1"
+     },
+     "survive YY": {
+      "equals": "neither",
+      "value": "103/200"
+     }
+    },
+    "parts": {
+     "shows": {
+      "H": true,
+      "Z": false,
+      "first_stater": "proposer",
+      "proposer": "p4",
+      "round": 1
+     },
+     "transmit": {
+      "H": true,
+      "Z": true,
+      "first_stater": "proposer",
+      "proposer": "p4",
+      "round": 2
+     },
+     "units": {
+      "H": true,
+      "Z": true,
+      "first_stater": "proposer",
+      "proposer": "p4",
+      "round": 2
+     }
+    },
+    "world": "P4R2a.from_broods.fill.any"
+   },
+   {
+    "numbers": {
+     "start XX": {
+      "equals": "neither",
+      "value": "47/200"
+     },
+     "start XY": {
+      "equals": "neither",
+      "value": "249/500"
+     },
+     "start YY": {
+      "equals": "neither",
+      "value": "267/1000"
+     },
+     "survive XX": {
+      "equals": "H",
+      "value": "1"
+     },
+     "survive XY": {
+      "equals": "H",
+      "value": "1"
+     },
+     "survive YY": {
+      "equals": "neither",
+      "value": "103/200"
+     }
+    },
+    "parts": {
+     "shows": {
+      "H": true,
+      "Z": false,
+      "first_stater": "proposer",
+      "proposer": "p4",
+      "round": 1
+     },
+     "transmit": {
+      "H": true,
+      "Z": true,
+      "first_stater": "proposer",
+      "proposer": "p4",
+      "round": 2
+     },
+     "units": {
+      "H": true,
+      "Z": true,
+      "first_stater": "mixed",
+      "proposer": "p4",
+      "round": 2
+     }
+    },
+    "world": "P4R2b.counts_carrier_share.fill.any"
+   },
+   {
+    "numbers": {
+     "start XX": {
+      "equals": "neither",
+      "value": "99/500"
+     },
+     "start XY": {
+      "equals": "neither",
+      "value": "107/200"
+     },
+     "start YY": {
+      "equals": "neither",
+      "value": "267/1000"
+     },
+     "survive XX": {
+      "equals": "H",
+      "value": "1"
+     },
+     "survive XY": {
+      "equals": "H",
+      "value": "1"
+     },
+     "survive YY": {
+      "equals": "neither",
+      "value": "103/200"
+     }
+    },
+    "parts": {
+     "shows": {
+      "H": true,
+      "Z": false,
+      "first_stater": "proposer",
+      "proposer": "p4",
+      "round": 1
+     },
+     "transmit": {
+      "H": true,
+      "Z": true,
+      "first_stater": "proposer",
+      "proposer": "p4",
+      "round": 2
+     },
+     "units": {
+      "H": true,
+      "Z": true,
+      "first_stater": "mixed",
+      "proposer": "p4",
+      "round": 2
+     }
+    },
+    "world": "P4R2b.brood_carrier_share.fill.any"
+   }
+  ],
+  "main K3 single": [
+   {
+    "numbers": {
+     "start XX": {
+      "equals": "neither",
+      "value": "233289/1000000"
+     },
+     "start XY": {
+      "equals": "neither",
+      "value": "249711/500000"
+     },
+     "start YY": {
+      "equals": "neither",
+      "value": "267289/1000000"
+     },
+     "survive XX": {
+      "equals": "H",
+      "value": "1"
+     },
+     "survive XY": {
+      "equals": "H",
+      "value": "1"
+     },
+     "survive YY": {
+      "equals": "neither",
+      "value": "103/200"
+     }
+    },
+    "parts": {
+     "shows": {
+      "H": true,
+      "Z": false,
+      "first_stater": "proposer",
+      "proposer": "p1",
+      "round": 1
+     },
+     "transmit": {
+      "H": true,
+      "Z": true,
+      "first_stater": "reader",
+      "proposer": null,
+      "round": null
+     },
+     "units": {
+      "H": true,
+      "Z": true,
+      "first_stater": "proposer",
+      "proposer": "p1",
+      "round": 1
+     }
+    },
+    "world": "P1R1a.fen_hopper_recessive.fill.single"
+   },
+   {
+    "numbers": {
+     "start XX": {
+      "equals": "neither",
+      "value": "233289/1000000"
+     },
+     "start XY": {
+      "equals": "neither",
+      "value": "249711/500000"
+     },
+     "start YY": {
+      "equals": "neither",
+      "value": "267289/1000000"
+     },
+     "survive XX": {
+      "equals": "H",
+      "value": "1"
+     },
+     "survive XY": {
+      "equals": "H",
+      "value": "1"
+     },
+     "survive YY": {
+      "equals": "neither",
+      "value": "103/200"
+     }
+    },
+    "parts": {
+     "shows": {
+      "H": true,
+      "Z": false,
+      "first_stater": "proposer",
+      "proposer": "p1",
+      "round": 1
+     },
+     "transmit": {
+      "H": true,
+      "Z": true,
+      "first_stater": "reader",
+      "proposer": null,
+      "round": null
+     },
+     "units": {
+      "H": true,
+      "Z": true,
+      "first_stater": "mixed",
+      "proposer": "p1",
+      "round": 1
+     }
+    },
+    "world": "P1R1b.recessive_rust.fill.single"
+   },
+   {
+    "numbers": {
+     "start XX": {
+      "equals": "neither",
+      "value": "313/1000"
+     },
+     "start XY": {
+      "equals": "neither",
+      "value": "21/50"
+     },
+     "start YY": {
+      "equals": "neither",
+      "value": "267/1000"
+     },
+     "survive XX": {
+      "equals": "H",
+      "value": "1"
+     },
+     "survive XY": {
+      "equals": "H",
+      "value": "1"
+     },
+     "survive YY": {
+      "equals": "neither",
+      "value": "103/200"
+     }
+    },
+    "parts": {
+     "shows": {
+      "H": true,
+      "Z": false,
+      "first_stater": "proposer",
+      "proposer": "p2",
+      "round": 1
+     },
+     "transmit": {
+      "H": true,
+      "Z": true,
+      "first_stater": "reader",
+      "proposer": null,
+      "round": null
+     },
+     "units": {
+      "H": true,
+      "Z": true,
+      "first_stater": "mixed",
+      "proposer": "p2",
+      "round": 1
+     }
+    },
+    "world": "P2R1a.heterozygote_deficit_year1.fill.single"
+   },
+   {
+    "numbers": {
+     "start XX": {
+      "equals": "H and Z",
+      "value": "1/4"
+     },
+     "start XY": {
+      "equals": "H and Z",
+      "value": "1/2"
+     },
+     "start YY": {
+      "equals": "H and Z",
+      "value": "1/4"
+     },
+     "survive XX": {
+      "equals": "H",
+      "value": "1"
+     },
+     "survive XY": {
+      "equals": "H",
+      "value": "1"
+     },
+     "survive YY": {
+      "equals": "neither",
+      "value": "103/200"
+     }
+    },
+    "parts": {
+     "shows": {
+      "H": true,
+      "Z": false,
+      "first_stater": "proposer",
+      "proposer": "p2",
+      "round": 1
+     },
+     "transmit": {
+      "H": true,
+      "Z": true,
+      "first_stater": "proposer",
+      "proposer": "p2",
+      "round": 1
+     },
+     "units": {
+      "H": true,
+      "Z": true,
+      "first_stater": "reader",
+      "proposer": null,
+      "round": null
+     }
+    },
+    "world": "P2R2a.survival_only.fill.single"
+   },
+   {
+    "numbers": {
+     "start XX": {
+      "equals": "H and Z",
+      "value": "1/4"
+     },
+     "start XY": {
+      "equals": "H and Z",
+      "value": "1/2"
+     },
+     "start YY": {
+      "equals": "H and Z",
+      "value": "1/4"
+     },
+     "survive XX": {
+      "equals": "H",
+      "value": "1"
+     },
+     "survive XY": {
+      "equals": "H",
+      "value": "1"
+     },
+     "survive YY": {
+      "equals": "neither",
+      "value": "19/40"
+     }
+    },
+    "parts": {
+     "shows": {
+      "H": true,
+      "Z": false,
+      "first_stater": "proposer",
+      "proposer": "p2",
+      "round": 1
+     },
+     "transmit": {
+      "H": true,
+      "Z": true,
+      "first_stater": "proposer",
+      "proposer": "p2",
+      "round": 1
+     },
+     "units": {
+      "H": true,
+      "Z": true,
+      "first_stater": "reader",
+      "proposer": null,
+      "round": null
+     }
+    },
+    "world": "P2R2a.larger_total_cost.fill.single"
+   },
+   {
+    "numbers": {
+     "start XX": {
+      "equals": "neither",
+      "value": "313/1000"
+     },
+     "start XY": {
+      "equals": "neither",
+      "value": "21/50"
+     },
+     "start YY": {
+      "equals": "neither",
+      "value": "267/1000"
+     },
+     "survive XX": {
+      "equals": "H",
+      "value": "1"
+     },
+     "survive XY": {
+      "equals": "H",
+      "value": "1"
+     },
+     "survive YY": {
+      "equals": "neither",
+      "value": "103/200"
+     }
+    },
+    "parts": {
+     "shows": {
+      "H": true,
+      "Z": false,
+      "first_stater": "proposer",
+      "proposer": "p3",
+      "round": 1
+     },
+     "transmit": {
+      "H": true,
+      "Z": true,
+      "first_stater": "proposer",
+      "proposer": "p3",
+      "round": 1
+     },
+     "units": {
+      "H": true,
+      "Z": true,
+      "first_stater": "mixed",
+      "proposer": "p3",
+      "round": 1
+     }
+    },
+    "world": "P3R1a.carrier_deficit.fill.single"
+   },
+   {
+    "numbers": {
+     "start XX": {
+      "equals": "neither",
+      "value": "233/1000"
+     },
+     "start XY": {
+      "equals": "H and Z",
+      "value": "1/2"
+     },
+     "start YY": {
+      "equals": "neither",
+      "value": "267/1000"
+     },
+     "survive XX": {
+      "equals": "H",
+      "value": "1"
+     },
+     "survive XY": {
+      "equals": "H",
+      "value": "1"
+     },
+     "survive YY": {
+      "equals": "neither",
+      "value": "103/200"
+     }
+    },
+    "parts": {
+     "shows": {
+      "H": true,
+      "Z": false,
+      "first_stater": "proposer",
+      "proposer": "p3",
+      "round": 1
+     },
+     "transmit": {
+      "H": true,
+      "Z": true,
+      "first_stater": "proposer",
+      "proposer": "p3",
+      "round": 1
+     },
+     "units": {
+      "H": true,
+      "Z": true,
+      "first_stater": "mixed",
+      "proposer": "p3",
+      "round": 1
+     }
+    },
+    "world": "P3R1a.random_mating_start.fill.single"
+   },
+   {
+    "numbers": {
+     "start XX": {
+      "equals": "neither",
+      "value": "313/1000"
+     },
+     "start XY": {
+      "equals": "neither",
+      "value": "21/50"
+     },
+     "start YY": {
+      "equals": "neither",
+      "value": "267/1000"
+     },
+     "survive XX": {
+      "equals": "H",
+      "value": "1"
+     },
+     "survive XY": {
+      "equals": "H",
+      "value": "1"
+     },
+     "survive YY": {
+      "equals": "neither",
+      "value": "103/200"
+     }
+    },
+    "parts": {
+     "shows": {
+      "H": true,
+      "Z": false,
+      "first_stater": "proposer",
+      "proposer": "p3",
+      "round": 1
+     },
+     "transmit": {
+      "H": true,
+      "Z": true,
+      "first_stater": "proposer",
+      "proposer": "p3",
+      "round": 1
+     },
+     "units": {
+      "H": true,
+      "Z": true,
+      "first_stater": "reader",
+      "proposer": null,
+      "round": null
+     }
+    },
+    "world": "P3R1b.carrier_deficit.fill.single"
+   },
+   {
+    "numbers": {
+     "start XX": {
+      "equals": "neither",
+      "value": "233/1000"
+     },
+     "start XY": {
+      "equals": "H and Z",
+      "value": "1/2"
+     },
+     "start YY": {
+      "equals": "neither",
+      "value": "267/1000"
+     },
+     "survive XX": {
+      "equals": "H",
+      "value": "1"
+     },
+     "survive XY": {
+      "equals": "H",
+      "value": "1"
+     },
+     "survive YY": {
+      "equals": "neither",
+      "value": "103/200"
+     }
+    },
+    "parts": {
+     "shows": {
+      "H": true,
+      "Z": false,
+      "first_stater": "proposer",
+      "proposer": "p3",
+      "round": 1
+     },
+     "transmit": {
+      "H": true,
+      "Z": true,
+      "first_stater": "proposer",
+      "proposer": "p3",
+      "round": 1
+     },
+     "units": {
+      "H": true,
+      "Z": true,
+      "first_stater": "reader",
+      "proposer": null,
+      "round": null
+     }
+    },
+    "world": "P3R1b.random_mating_start.fill.single"
+   },
+   {
+    "numbers": {
+     "start XX": {
+      "equals": "neither",
+      "value": "146/625"
+     },
+     "start XY": {
+      "equals": "neither",
+      "value": "2497/5000"
+     },
+     "start YY": {
+      "equals": "neither",
+      "value": "267/1000"
+     },
+     "survive XX": {
+      "equals": "H",
+      "value": "1"
+     },
+     "survive XY": {
+      "equals": "H",
+      "value": "1"
+     },
+     "survive YY": {
+      "equals": "neither",
+      "value": "103/200"
+     }
+    },
+    "parts": {
+     "shows": {
+      "H": true,
+      "Z": false,
+      "first_stater": "mixed",
+      "proposer": "p3",
+      "round": 2
+     },
+     "transmit": {
+      "H": true,
+      "Z": true,
+      "first_stater": "proposer",
+      "proposer": "p3",
+      "round": 1
+     },
+     "units": {
+      "H": true,
+      "Z": true,
+      "first_stater": "reader",
+      "proposer": null,
+      "round": null
+     }
+    },
+    "world": "P3R2a.one_gene_random_mating.fill.single"
+   },
+   {
+    "numbers": {
+     "start XX": {
+      "equals": "neither",
+      "value": "5839/25000"
+     },
+     "start XY": {
+      "equals": "neither",
+      "value": "6243/12500"
+     },
+     "start YY": {
+      "equals": "neither",
+      "value": "267/1000"
+     },
+     "survive XX": {
+      "equals": "H",
+      "value": "1"
+     },
+     "survive XY": {
+      "equals": "H",
+      "value": "1"
+     },
+     "survive YY": {
+      "equals": "neither",
+      "value": "103/200"
+     }
+    },
+    "parts": {
+     "shows": {
+      "H": true,
+      "Z": false,
+      "first_stater": "mixed",
+      "proposer": "p3",
+      "round": 2
+     },
+     "transmit": {
+      "H": true,
+      "Z": true,
+      "first_stater": "proposer",
+      "proposer": "p3",
+      "round": 1
+     },
+     "units": {
+      "H": true,
+      "Z": true,
+      "first_stater": "reader",
+      "proposer": null,
+      "round": null
+     }
+    },
+    "world": "P3R2b.random_mating.fill.single"
+   },
+   {
+    "numbers": {
+     "start XX": {
+      "equals": "neither",
+      "value": "5101/20000"
+     },
+     "start XY": {
+      "equals": "neither",
+      "value": "9999/20000"
+     },
+     "start YY": {
+      "equals": "neither",
+      "value": "49/200"
+     },
+     "survive XX": {
+      "equals": "H",
+      "value": "1"
+     },
+     "survive XY": {
+      "equals": "H",
+      "value": "1"
+     },
+     "survive YY": {
+      "equals": "neither",
+      "value": "103/200"
+     }
+    },
+    "parts": {
+     "shows": {
+      "H": true,
+      "Z": false,
+      "first_stater": "mixed",
+      "proposer": "p3",
+      "round": 2
+     },
+     "transmit": {
+      "H": true,
+      "Z": true,
+      "first_stater": "proposer",
+      "proposer": "p3",
+      "round": 1
+     },
+     "units": {
+      "H": true,
+      "Z": true,
+      "first_stater": "reader",
+      "proposer": null,
+      "round": null
+     }
+    },
+    "world": "P3R2b.noise_year1.fill.single"
+   },
+   {
+    "numbers": {
+     "start XX": {
+      "equals": "neither",
+      "value": "233/1000"
+     },
+     "start XY": {
+      "equals": "H and Z",
+      "value": "1/2"
+     },
+     "start YY": {
+      "equals": "neither",
+      "value": "267/1000"
+     },
+     "survive XX": {
+      "equals": "H",
+      "value": "1"
+     },
+     "survive XY": {
+      "equals": "H",
+      "value": "1"
+     },
+     "survive YY": {
+      "equals": "neither",
+      "value": "103/200"
+     }
+    },
+    "parts": {
+     "shows": {
+      "H": true,
+      "Z": false,
+      "first_stater": "proposer",
+      "proposer": "p4",
+      "round": 1
+     },
+     "transmit": {
+      "H": true,
+      "Z": true,
+      "first_stater": "reader",
+      "proposer": null,
+      "round": null
+     },
+     "units": {
+      "H": true,
+      "Z": true,
+      "first_stater": "mixed",
+      "proposer": "p4",
+      "round": 1
+     }
+    },
+    "world": "P4R1a.fen_hoppers_recessive_rust.fill.single"
+   },
+   {
+    "numbers": {
+     "start XX": {
+      "equals": "neither",
+      "value": "117/500"
+     },
+     "start XY": {
+      "equals": "neither",
+      "value": "499/1000"
+     },
+     "start YY": {
+      "equals": "neither",
+      "value": "267/1000"
+     },
+     "survive XX": {
+      "equals": "H",
+      "value": "1"
+     },
+     "survive XY": {
+      "equals": "H",
+      "value": "1"
+     },
+     "survive YY": {
+      "equals": "neither",
+      "value": "103/200"
+     }
+    },
+    "parts": {
+     "shows": {
+      "H": true,
+      "Z": false,
+      "first_stater": "proposer",
+      "proposer": "p4",
+      "round": 1
+     },
+     "transmit": {
+      "H": true,
+      "Z": true,
+      "first_stater": "reader",
+      "proposer": null,
+      "round": null
+     },
+     "units": {
+      "H": true,
+      "Z": true,
+      "first_stater": "mixed",
+      "proposer": "p4",
+      "round": 1
+     }
+    },
+    "world": "P4R1b.fen_hoppers.fill.single"
+   },
+   {
+    "numbers": {
+     "start XX": {
+      "equals": "neither",
+      "value": "47/200"
+     },
+     "start XY": {
+      "equals": "neither",
+      "value": "249/500"
+     },
+     "start YY": {
+      "equals": "neither",
+      "value": "267/1000"
+     },
+     "survive XX": {
+      "equals": "H",
+      "value": "1"
+     },
+     "survive XY": {
+      "equals": "H",
+      "value": "1"
+     },
+     "survive YY": {
+      "equals": "neither",
+      "value": "103/200"
+     }
+    },
+    "parts": {
+     "shows": {
+      "H": true,
+      "Z": false,
+      "first_stater": "proposer",
+      "proposer": "p4",
+      "round": 1
+     },
+     "transmit": {
+      "H": true,
+      "Z": true,
+      "first_stater": "proposer",
+      "proposer": "p4",
+      "round": 2
+     },
+     "units": {
+      "H": true,
+      "Z": true,
+      "first_stater": "proposer",
+      "proposer": "p4",
+      "round": 2
+     }
+    },
+    "world": "P4R2a.from_counts.fill.single"
+   },
+   {
+    "numbers": {
+     "start XX": {
+      "equals": "neither",
+      "value": "99/500"
+     },
+     "start XY": {
+      "equals": "neither",
+      "value": "107/200"
+     },
+     "start YY": {
+      "equals": "neither",
+      "value": "267/1000"
+     },
+     "survive XX": {
+      "equals": "H",
+      "value": "1"
+     },
+     "survive XY": {
+      "equals": "H",
+      "value": "1"
+     },
+     "survive YY": {
+      "equals": "neither",
+      "value": "103/200"
+     }
+    },
+    "parts": {
+     "shows": {
+      "H": true,
+      "Z": false,
+      "first_stater": "proposer",
+      "proposer": "p4",
+      "round": 1
+     },
+     "transmit": {
+      "H": true,
+      "Z": true,
+      "first_stater": "proposer",
+      "proposer": "p4",
+      "round": 2
+     },
+     "units": {
+      "H": true,
+      "Z": true,
+      "first_stater": "proposer",
+      "proposer": "p4",
+      "round": 2
+     }
+    },
+    "world": "P4R2a.from_broods.fill.single"
+   },
+   {
+    "numbers": {
+     "start XX": {
+      "equals": "neither",
+      "value": "47/200"
+     },
+     "start XY": {
+      "equals": "neither",
+      "value": "249/500"
+     },
+     "start YY": {
+      "equals": "neither",
+      "value": "267/1000"
+     },
+     "survive XX": {
+      "equals": "H",
+      "value": "1"
+     },
+     "survive XY": {
+      "equals": "H",
+      "value": "1"
+     },
+     "survive YY": {
+      "equals": "neither",
+      "value": "103/200"
+     }
+    },
+    "parts": {
+     "shows": {
+      "H": true,
+      "Z": false,
+      "first_stater": "mixed",
+      "proposer": "p4",
+      "round": 2
+     },
+     "transmit": {
+      "H": true,
+      "Z": true,
+      "first_stater": "proposer",
+      "proposer": "p4",
+      "round": 2
+     },
+     "units": {
+      "H": true,
+      "Z": true,
+      "first_stater": "mixed",
+      "proposer": "p4",
+      "round": 2
+     }
+    },
+    "world": "P4R2b.counts_carrier_share.fill.single"
+   },
+   {
+    "numbers": {
+     "start XX": {
+      "equals": "neither",
+      "value": "99/500"
+     },
+     "start XY": {
+      "equals": "neither",
+      "value": "107/200"
+     },
+     "start YY": {
+      "equals": "neither",
+      "value": "267/1000"
+     },
+     "survive XX": {
+      "equals": "H",
+      "value": "1"
+     },
+     "survive XY": {
+      "equals": "H",
+      "value": "1"
+     },
+     "survive YY": {
+      "equals": "neither",
+      "value": "103/200"
+     }
+    },
+    "parts": {
+     "shows": {
+      "H": true,
+      "Z": false,
+      "first_stater": "mixed",
+      "proposer": "p4",
+      "round": 2
+     },
+     "transmit": {
+      "H": true,
+      "Z": true,
+      "first_stater": "proposer",
+      "proposer": "p4",
+      "round": 2
+     },
+     "units": {
+      "H": true,
+      "Z": true,
+      "first_stater": "mixed",
+      "proposer": "p4",
+      "round": 2
+     }
+    },
+    "world": "P4R2b.brood_carrier_share.fill.single"
+   }
+  ],
+  "outside K1 any": [
+   {
+    "numbers": {
+     "start XX": {
+      "equals": "H and Z",
+      "value": "1/4"
+     },
+     "start XY": {
+      "equals": "H and Z",
+      "value": "1/2"
+     },
+     "start YY": {
+      "equals": "H and Z",
+      "value": "1/4"
+     },
+     "survive XX": {
+      "equals": "H",
+      "value": "1"
+     },
+     "survive XY": {
+      "equals": "H",
+      "value": "1"
+     },
+     "survive YY": {
+      "equals": "H and Z",
+      "value": "1/2"
+     }
+    },
+    "parts": {
+     "shows": {
+      "H": true,
+      "Z": false,
+      "first_stater": "mixed",
+      "proposer": "po1",
+      "round": 1
+     },
+     "transmit": {
+      "H": true,
+      "Z": true,
+      "first_stater": "mixed",
+      "proposer": "po1",
+      "round": 1
+     },
+     "units": {
+      "H": true,
+      "Z": true,
+      "first_stater": "mixed",
+      "proposer": "po1",
+      "round": 1
+     }
+    },
+    "world": "PO1R1a.mendelian_recessive_rust_selection"
+   },
+   {
+    "numbers": {
+     "start XX": {
+      "equals": "H and Z",
+      "value": "1/4"
+     },
+     "start XY": {
+      "equals": "H and Z",
+      "value": "1/2"
+     },
+     "start YY": {
+      "equals": "H and Z",
+      "value": "1/4"
+     },
+     "survive XX": {
+      "equals": "H",
+      "value": "1"
+     },
+     "survive XY": {
+      "equals": "H",
+      "value": "1"
+     },
+     "survive YY": {
+      "equals": "H and Z",
+      "value": "1/2"
+     }
+    },
+    "parts": {
+     "shows": {
+      "H": true,
+      "Z": false,
+      "first_stater": "proposer",
+      "proposer": "po1",
+      "round": 1
+     },
+     "transmit": {
+      "H": true,
+      "Z": true,
+      "first_stater": "proposer",
+      "proposer": "po1",
+      "round": 1
+     },
+     "units": {
+      "H": true,
+      "Z": true,
+      "first_stater": "mixed",
+      "proposer": "po1",
+      "round": 1
+     }
+    },
+    "world": "PO1R1b.recessive_rust_selection"
+   },
+   {
+    "numbers": {
+     "start XX": {
+      "equals": "H and Z",
+      "value": "1/4"
+     },
+     "start XY": {
+      "equals": "H and Z",
+      "value": "1/2"
+     },
+     "start YY": {
+      "equals": "H and Z",
+      "value": "1/4"
+     },
+     "survive XX": {
+      "equals": "H",
+      "value": "1"
+     },
+     "survive XY": {
+      "equals": "H",
+      "value": "1"
+     },
+     "survive YY": {
+      "equals": "H and Z",
+      "value": "1/2"
+     }
+    },
+    "parts": {
+     "shows": {
+      "H": true,
+      "Z": false,
+      "first_stater": "proposer",
+      "proposer": "po1",
+      "round": 1
+     },
+     "transmit": {
+      "H": true,
+      "Z": true,
+      "first_stater": "proposer",
+      "proposer": "po1",
+      "round": 1
+     },
+     "units": {
+      "H": true,
+      "Z": true,
+      "first_stater": "proposer",
+      "proposer": "po1",
+      "round": 2
+     }
+    },
+    "world": "PO1R2a.recessive_rust_selection"
+   },
+   {
+    "numbers": {
+     "start XX": {
+      "equals": "H and Z",
+      "value": "1/4"
+     },
+     "start XY": {
+      "equals": "H and Z",
+      "value": "1/2"
+     },
+     "start YY": {
+      "equals": "H and Z",
+      "value": "1/4"
+     },
+     "survive XX": {
+      "equals": "H",
+      "value": "1"
+     },
+     "survive XY": {
+      "equals": "H",
+      "value": "1"
+     },
+     "survive YY": {
+      "equals": "H and Z",
+      "value": "1/2"
+     }
+    },
+    "parts": {
+     "shows": {
+      "H": true,
+      "Z": false,
+      "first_stater": "proposer",
+      "proposer": "po1",
+      "round": 1
+     },
+     "transmit": {
+      "H": true,
+      "Z": true,
+      "first_stater": "proposer",
+      "proposer": "po1",
+      "round": 1
+     },
+     "units": {
+      "H": true,
+      "Z": true,
+      "first_stater": "proposer",
+      "proposer": "po1",
+      "round": 2
+     }
+    },
+    "world": "PO1R2b.recessive_rust_selection"
+   },
+   {
+    "numbers": {
+     "start XX": {
+      "equals": "neither",
+      "value": "9409/40000"
+     },
+     "start XY": {
+      "equals": "neither",
+      "value": "9991/20000"
+     },
+     "start YY": {
+      "equals": "neither",
+      "value": "10609/40000"
+     },
+     "survive XX": {
+      "equals": "H",
+      "value": "1"
+     },
+     "survive XY": {
+      "equals": "H",
+      "value": "1"
+     },
+     "survive YY": {
+      "equals": "neither",
+      "value": "103/200"
+     }
+    },
+    "parts": {
+     "shows": {
+      "H": true,
+      "Z": false,
+      "first_stater": "proposer",
+      "proposer": "po2",
+      "round": 1
+     },
+     "transmit": {
+      "H": true,
+      "Z": true,
+      "first_stater": "reader",
+      "proposer": null,
+      "round": null
+     },
+     "units": {
+      "H": true,
+      "Z": true,
+      "first_stater": "mixed",
+      "proposer": "po2",
+      "round": 1
+     }
+    },
+    "world": "PO2R1a.moss_rust_from_year1"
+   },
+   {
+    "numbers": {
+     "start XX": {
+      "equals": "neither",
+      "value": "47/200"
+     },
+     "start XY": {
+      "equals": "H and Z",
+      "value": "1/2"
+     },
+     "start YY": {
+      "equals": "neither",
+      "value": "53/200"
+     },
+     "survive XX": {
+      "equals": "H",
+      "value": "1"
+     },
+     "survive XY": {
+      "equals": "H",
+      "value": "1"
+     },
+     "survive YY": {
+      "equals": "neither",
+      "value": "103/200"
+     }
+    },
+    "parts": {
+     "shows": {
+      "H": true,
+      "Z": false,
+      "first_stater": "proposer",
+      "proposer": "po2",
+      "round": 1
+     },
+     "transmit": {
+      "H": true,
+      "Z": true,
+      "first_stater": "proposer",
+      "proposer": "po2",
+      "round": 1
+     },
+     "units": {
+      "H": true,
+      "Z": true,
+      "first_stater": "proposer",
+      "proposer": "po2",
+      "round": 1
+     }
+    },
+    "world": "PO2R1b.mendel_hw_year1"
+   },
+   {
+    "numbers": {
+     "start XX": {
+      "equals": "H and Z",
+      "value": "1/4"
+     },
+     "start XY": {
+      "equals": "H and Z",
+      "value": "1/2"
+     },
+     "start YY": {
+      "equals": "H and Z",
+      "value": "1/4"
+     },
+     "survive XX": {
+      "equals": "H",
+      "value": "1"
+     },
+     "survive XY": {
+      "equals": "H",
+      "value": "1"
+     },
+     "survive YY": {
+      "equals": "H and Z",
+      "value": "1/2"
+     }
+    },
+    "parts": {
+     "shows": {
+      "H": true,
+      "Z": false,
+      "first_stater": "proposer",
+      "proposer": "po2",
+      "round": 1
+     },
+     "transmit": {
+      "H": true,
+      "Z": true,
+      "first_stater": "proposer",
+      "proposer": "po2",
+      "round": 1
+     },
+     "units": {
+      "H": true,
+      "Z": true,
+      "first_stater": "proposer",
+      "proposer": "po2",
+      "round": 1
+     }
+    },
+    "world": "PO2R2a.moss_dominant_s_half"
+   },
+   {
+    "numbers": {
+     "start XX": {
+      "equals": "H and Z",
+      "value": "1/4"
+     },
+     "start XY": {
+      "equals": "H and Z",
+      "value": "1/2"
+     },
+     "start YY": {
+      "equals": "H and Z",
+      "value": "1/4"
+     },
+     "survive XX": {
+      "equals": "H",
+      "value": "1"
+     },
+     "survive XY": {
+      "equals": "H",
+      "value": "1"
+     },
+     "survive YY": {
+      "equals": "neither",
+      "value": "103/200"
+     }
+    },
+    "parts": {
+     "shows": {
+      "H": true,
+      "Z": false,
+      "first_stater": "proposer",
+      "proposer": "po2",
+      "round": 1
+     },
+     "transmit": {
+      "H": true,
+      "Z": true,
+      "first_stater": "proposer",
+      "proposer": "po2",
+      "round": 1
+     },
+     "units": {
+      "H": true,
+      "Z": true,
+      "first_stater": "proposer",
+      "proposer": "po2",
+      "round": 1
+     }
+    },
+    "world": "PO2R2a.moss_dominant_survival_record"
+   },
+   {
+    "numbers": {
+     "start XX": {
+      "equals": "H and Z",
+      "value": "1/4"
+     },
+     "start XY": {
+      "equals": "H and Z",
+      "value": "1/2"
+     },
+     "start YY": {
+      "equals": "H and Z",
+      "value": "1/4"
+     },
+     "survive XX": {
+      "equals": "H",
+      "value": "1"
+     },
+     "survive XY": {
+      "equals": "H",
+      "value": "1"
+     },
+     "survive YY": {
+      "equals": "H and Z",
+      "value": "1/2"
+     }
+    },
+    "parts": {
+     "shows": {
+      "H": true,
+      "Z": false,
+      "first_stater": "proposer",
+      "proposer": "po2",
+      "round": 1
+     },
+     "transmit": {
+      "H": true,
+      "Z": true,
+      "first_stater": "proposer",
+      "proposer": "po2",
+      "round": 1
+     },
+     "units": {
+      "H": true,
+      "Z": true,
+      "first_stater": "mixed",
+      "proposer": "po2",
+      "round": 2
+     }
+    },
+    "world": "PO2R2b.selection_half"
+   },
+   {
+    "numbers": {
+     "start XX": {
+      "equals": "H and Z",
+      "value": "1/4"
+     },
+     "start XY": {
+      "equals": "H and Z",
+      "value": "1/2"
+     },
+     "start YY": {
+      "equals": "H and Z",
+      "value": "1/4"
+     },
+     "survive XX": {
+      "equals": "H",
+      "value": "1"
+     },
+     "survive XY": {
+      "equals": "H",
+      "value": "1"
+     },
+     "survive YY": {
+      "equals": "neither",
+      "value": "103/200"
+     }
+    },
+    "parts": {
+     "shows": {
+      "H": true,
+      "Z": false,
+      "first_stater": "proposer",
+      "proposer": "po2",
+      "round": 1
+     },
+     "transmit": {
+      "H": true,
+      "Z": true,
+      "first_stater": "proposer",
+      "proposer": "po2",
+      "round": 1
+     },
+     "units": {
+      "H": true,
+      "Z": true,
+      "first_stater": "mixed",
+      "proposer": "po2",
+      "round": 2
+     }
+    },
+    "world": "PO2R2b.selection_survival_record"
+   },
+   {
+    "numbers": {
+     "start XX": {
+      "equals": "H and Z",
+      "value": "1/4"
+     },
+     "start XY": {
+      "equals": "H and Z",
+      "value": "1/2"
+     },
+     "start YY": {
+      "equals": "H and Z",
+      "value": "1/4"
+     },
+     "survive XX": {
+      "equals": "H",
+      "value": "1"
+     },
+     "survive XY": {
+      "equals": "H",
+      "value": "1"
+     },
+     "survive YY": {
+      "equals": "neither",
+      "value": "103/200"
+     }
+    },
+    "parts": {
+     "shows": {
+      "H": true,
+      "Z": false,
+      "first_stater": "proposer",
+      "proposer": "po3",
+      "round": 1
+     },
+     "transmit": {
+      "H": true,
+      "Z": true,
+      "first_stater": "reader",
+      "proposer": null,
+      "round": null
+     },
+     "units": {
+      "H": true,
+      "Z": true,
+      "first_stater": "mixed",
+      "proposer": "po3",
+      "round": 1
+     }
+    },
+    "world": "PO3R1a.hoppers_year1"
+   },
+   {
+    "numbers": {
+     "start XX": {
+      "equals": "H and Z",
+      "value": "1/4"
+     },
+     "start XY": {
+      "equals": "H and Z",
+      "value": "1/2"
+     },
+     "start YY": {
+      "equals": "H and Z",
+      "value": "1/4"
+     },
+     "survive XX": {
+      "equals": "H",
+      "value": "1"
+     },
+     "survive XY": {
+      "equals": "H",
+      "value": "1"
+     },
+     "survive YY": {
+      "equals": "neither",
+      "value": "103/200"
+     }
+    },
+    "parts": {
+     "shows": {
+      "H": true,
+      "Z": false,
+      "first_stater": "proposer",
+      "proposer": "po3",
+      "round": 1
+     },
+     "transmit": {
+      "H": true,
+      "Z": true,
+      "first_stater": "reader",
+      "proposer": null,
+      "round": null
+     },
+     "units": {
+      "H": true,
+      "Z": true,
+      "first_stater": "mixed",
+      "proposer": "po3",
+      "round": 1
+     }
+    },
+    "world": "PO3R1b.one_locus_from_year1"
+   },
+   {
+    "numbers": {
+     "start XX": {
+      "equals": "H and Z",
+      "value": "1/4"
+     },
+     "start XY": {
+      "equals": "H and Z",
+      "value": "1/2"
+     },
+     "start YY": {
+      "equals": "H and Z",
+      "value": "1/4"
+     },
+     "survive XX": {
+      "equals": "H",
+      "value": "1"
+     },
+     "survive XY": {
+      "equals": "H",
+      "value": "1"
+     },
+     "survive YY": {
+      "equals": "H and Z",
+      "value": "1/2"
+     }
+    },
+    "parts": {
+     "shows": {
+      "H": true,
+      "Z": false,
+      "first_stater": "proposer",
+      "proposer": "po3",
+      "round": 1
+     },
+     "transmit": {
+      "H": true,
+      "Z": true,
+      "first_stater": "reader",
+      "proposer": null,
+      "round": null
+     },
+     "units": {
+      "H": true,
+      "Z": true,
+      "first_stater": "proposer",
+      "proposer": "po3",
+      "round": 2
+     }
+    },
+    "world": "PO3R2a.rust_recessive_half_viable"
+   },
+   {
+    "numbers": {
+     "start XX": {
+      "equals": "H and Z",
+      "value": "1/4"
+     },
+     "start XY": {
+      "equals": "H and Z",
+      "value": "1/2"
+     },
+     "start YY": {
+      "equals": "H and Z",
+      "value": "1/4"
+     },
+     "survive XX": {
+      "equals": "H",
+      "value": "1"
+     },
+     "survive XY": {
+      "equals": "H",
+      "value": "1"
+     },
+     "survive YY": {
+      "equals": "H and Z",
+      "value": "1/2"
+     }
+    },
+    "parts": {
+     "shows": {
+      "H": true,
+      "Z": false,
+      "first_stater": "proposer",
+      "proposer": "po3",
+      "round": 1
+     },
+     "transmit": {
+      "H": true,
+      "Z": true,
+      "first_stater": "proposer",
+      "proposer": "po3",
+      "round": 2
+     },
+     "units": {
+      "H": true,
+      "Z": true,
+      "first_stater": "proposer",
+      "proposer": "po3",
+      "round": 2
+     }
+    },
+    "world": "PO3R2b.single_locus"
+   },
+   {
+    "numbers": {
+     "start XX": {
+      "equals": "neither",
+      "value": "56169/250000"
+     },
+     "start XY": {
+      "equals": "neither",
+      "value": "62331/125000"
+     },
+     "start YY": {
+      "equals": "neither",
+      "value": "69169/250000"
+     },
+     "survive XX": {
+      "equals": "H",
+      "value": "1"
+     },
+     "survive XY": {
+      "equals": "H",
+      "value": "1"
+     },
+     "survive YY": {
+      "equals": "H and Z",
+      "value": "1/2"
+     }
+    },
+    "parts": {
+     "shows": {
+      "H": true,
+      "Z": false,
+      "first_stater": "proposer",
+      "proposer": "po3",
+      "round": 1
+     },
+     "transmit": {
+      "H": true,
+      "Z": true,
+      "first_stater": "proposer",
+      "proposer": "po3",
+      "round": 2
+     },
+     "units": {
+      "H": true,
+      "Z": true,
+      "first_stater": "proposer",
+      "proposer": "po3",
+      "round": 2
+     }
+    },
+    "world": "PO3R2b.single_locus_q526"
+   },
+   {
+    "numbers": {
+     "start XX": {
+      "equals": "neither",
+      "value": "144/625"
+     },
+     "start XY": {
+      "equals": "neither",
+      "value": "312/625"
+     },
+     "start YY": {
+      "equals": "neither",
+      "value": "169/625"
+     },
+     "survive XX": {
+      "equals": "H",
+      "value": "1"
+     },
+     "survive XY": {
+      "equals": "H",
+      "value": "1"
+     },
+     "survive YY": {
+      "equals": "neither",
+      "value": "103/200"
+     }
+    },
+    "parts": {
+     "shows": {
+      "H": true,
+      "Z": false,
+      "first_stater": "proposer",
+      "proposer": "po4",
+      "round": 1
+     },
+     "transmit": {
+      "H": true,
+      "Z": true,
+      "first_stater": "reader",
+      "proposer": null,
+      "round": null
+     },
+     "units": {
+      "H": true,
+      "Z": true,
+      "first_stater": "mixed",
+      "proposer": "po4",
+      "round": 1
+     }
+    },
+    "world": "PO4R1a.dominant_moss_measured"
+   },
+   {
+    "numbers": {
+     "start XX": {
+      "equals": "H and Z",
+      "value": "1/4"
+     },
+     "start XY": {
+      "equals": "H and Z",
+      "value": "1/2"
+     },
+     "start YY": {
+      "equals": "H and Z",
+      "value": "1/4"
+     },
+     "survive XX": {
+      "equals": "H",
+      "value": "1"
+     },
+     "survive XY": {
+      "equals": "H",
+      "value": "1"
+     },
+     "survive YY": {
+      "equals": "H and Z",
+      "value": "1/2"
+     }
+    },
+    "parts": {
+     "shows": {
+      "H": true,
+      "Z": false,
+      "first_stater": "proposer",
+      "proposer": "po4",
+      "round": 1
+     },
+     "transmit": {
+      "H": true,
+      "Z": true,
+      "first_stater": "reader",
+      "proposer": null,
+      "round": null
+     },
+     "units": {
+      "H": true,
+      "Z": true,
+      "first_stater": "mixed",
+      "proposer": "po4",
+      "round": 1
+     }
+    },
+    "world": "PO4R1a.dominant_moss_rounded"
+   },
+   {
+    "numbers": {
+     "start XX": {
+      "equals": "H and Z",
+      "value": "1/4"
+     },
+     "start XY": {
+      "equals": "H and Z",
+      "value": "1/2"
+     },
+     "start YY": {
+      "equals": "H and Z",
+      "value": "1/4"
+     },
+     "survive XX": {
+      "equals": "H",
+      "value": "1"
+     },
+     "survive XY": {
+      "equals": "H",
+      "value": "1"
+     },
+     "survive YY": {
+      "equals": "H and Z",
+      "value": "1/2"
+     }
+    },
+    "parts": {
+     "shows": {
+      "H": true,
+      "Z": false,
+      "first_stater": "proposer",
+      "proposer": "po4",
+      "round": 1
+     },
+     "transmit": {
+      "H": true,
+      "Z": true,
+      "first_stater": "proposer",
+      "proposer": "po4",
+      "round": 1
+     },
+     "units": {
+      "H": true,
+      "Z": true,
+      "first_stater": "mixed",
+      "proposer": "po4",
+      "round": 1
+     }
+    },
+    "world": "PO4R1b.dominant_moss_q_half"
+   },
+   {
+    "numbers": {
+     "start XX": {
+      "equals": "neither",
+      "value": "144/625"
+     },
+     "start XY": {
+      "equals": "neither",
+      "value": "312/625"
+     },
+     "start YY": {
+      "equals": "neither",
+      "value": "169/625"
+     },
+     "survive XX": {
+      "equals": "H",
+      "value": "1"
+     },
+     "survive XY": {
+      "equals": "H",
+      "value": "1"
+     },
+     "survive YY": {
+      "equals": "neither",
+      "value": "103/200"
+     }
+    },
+    "parts": {
+     "shows": {
+      "H": true,
+      "Z": false,
+      "first_stater": "proposer",
+      "proposer": "po4",
+      "round": 1
+     },
+     "transmit": {
+      "H": true,
+      "Z": true,
+      "first_stater": "proposer",
+      "proposer": "po4",
+      "round": 1
+     },
+     "units": {
+      "H": true,
+      "Z": true,
+      "first_stater": "mixed",
+      "proposer": "po4",
+      "round": 1
+     }
+    },
+    "world": "PO4R1b.dominant_moss_q_year1"
+   },
+   {
+    "numbers": {
+     "start XX": {
+      "equals": "H and Z",
+      "value": "1/4"
+     },
+     "start XY": {
+      "equals": "H and Z",
+      "value": "1/2"
+     },
+     "start YY": {
+      "equals": "H and Z",
+      "value": "1/4"
+     },
+     "survive XX": {
+      "equals": "H",
+      "value": "1"
+     },
+     "survive XY": {
+      "equals": "H",
+      "value": "1"
+     },
+     "survive YY": {
+      "equals": "H and Z",
+      "value": "1/2"
+     }
+    },
+    "parts": {
+     "shows": {
+      "H": true,
+      "Z": false,
+      "first_stater": "proposer",
+      "proposer": "po4",
+      "round": 1
+     },
+     "transmit": {
+      "H": true,
+      "Z": true,
+      "first_stater": "proposer",
+      "proposer": "po4",
+      "round": 1
+     },
+     "units": {
+      "H": true,
+      "Z": true,
+      "first_stater": "proposer",
+      "proposer": "po4",
+      "round": 2
+     }
+    },
+    "world": "PO4R2a.autosomal_dominant_moss"
+   }
+  ],
+  "outside K2 any": [
+   {
+    "numbers": {
+     "start XX": {
+      "equals": "neither",
+      "value": "144/625"
+     },
+     "start XY": {
+      "equals": "neither",
+      "value": "312/625"
+     },
+     "start YY": {
+      "equals": "neither",
+      "value": "169/625"
+     },
+     "survive XX": {
+      "equals": "H",
+      "value": "1"
+     },
+     "survive XY": {
+      "equals": "H",
+      "value": "1"
+     },
+     "survive YY": {
+      "equals": "neither",
+      "value": "103/200"
+     }
+    },
+    "parts": {
+     "shows": {
+      "H": true,
+      "Z": false,
+      "first_stater": "proposer",
+      "proposer": "po4",
+      "round": 1
+     },
+     "transmit": {
+      "H": true,
+      "Z": true,
+      "first_stater": "reader",
+      "proposer": null,
+      "round": null
+     },
+     "units": {
+      "H": true,
+      "Z": true,
+      "first_stater": "mixed",
+      "proposer": "po4",
+      "round": 1
+     }
+    },
+    "world": "PO4R1a.dominant_moss_measured.fill.any"
+   },
+   {
+    "numbers": {
+     "start XX": {
+      "equals": "H and Z",
+      "value": "1/4"
+     },
+     "start XY": {
+      "equals": "H and Z",
+      "value": "1/2"
+     },
+     "start YY": {
+      "equals": "H and Z",
+      "value": "1/4"
+     },
+     "survive XX": {
+      "equals": "H",
+      "value": "1"
+     },
+     "survive XY": {
+      "equals": "H",
+      "value": "1"
+     },
+     "survive YY": {
+      "equals": "H and Z",
+      "value": "1/2"
+     }
+    },
+    "parts": {
+     "shows": {
+      "H": true,
+      "Z": false,
+      "first_stater": "proposer",
+      "proposer": "po4",
+      "round": 1
+     },
+     "transmit": {
+      "H": true,
+      "Z": true,
+      "first_stater": "reader",
+      "proposer": null,
+      "round": null
+     },
+     "units": {
+      "H": true,
+      "Z": true,
+      "first_stater": "mixed",
+      "proposer": "po4",
+      "round": 1
+     }
+    },
+    "world": "PO4R1a.dominant_moss_rounded.fill.any"
+   },
+   {
+    "numbers": {
+     "start XX": {
+      "equals": "H and Z",
+      "value": "1/4"
+     },
+     "start XY": {
+      "equals": "H and Z",
+      "value": "1/2"
+     },
+     "start YY": {
+      "equals": "H and Z",
+      "value": "1/4"
+     },
+     "survive XX": {
+      "equals": "H",
+      "value": "1"
+     },
+     "survive XY": {
+      "equals": "H",
+      "value": "1"
+     },
+     "survive YY": {
+      "equals": "H and Z",
+      "value": "1/2"
+     }
+    },
+    "parts": {
+     "shows": {
+      "H": true,
+      "Z": false,
+      "first_stater": "proposer",
+      "proposer": "po4",
+      "round": 1
+     },
+     "transmit": {
+      "H": true,
+      "Z": true,
+      "first_stater": "proposer",
+      "proposer": "po4",
+      "round": 1
+     },
+     "units": {
+      "H": true,
+      "Z": true,
+      "first_stater": "mixed",
+      "proposer": "po4",
+      "round": 1
+     }
+    },
+    "world": "PO4R1b.dominant_moss_q_half.fill.any"
+   },
+   {
+    "numbers": {
+     "start XX": {
+      "equals": "neither",
+      "value": "144/625"
+     },
+     "start XY": {
+      "equals": "neither",
+      "value": "312/625"
+     },
+     "start YY": {
+      "equals": "neither",
+      "value": "169/625"
+     },
+     "survive XX": {
+      "equals": "H",
+      "value": "1"
+     },
+     "survive XY": {
+      "equals": "H",
+      "value": "1"
+     },
+     "survive YY": {
+      "equals": "neither",
+      "value": "103/200"
+     }
+    },
+    "parts": {
+     "shows": {
+      "H": true,
+      "Z": false,
+      "first_stater": "proposer",
+      "proposer": "po4",
+      "round": 1
+     },
+     "transmit": {
+      "H": true,
+      "Z": true,
+      "first_stater": "proposer",
+      "proposer": "po4",
+      "round": 1
+     },
+     "units": {
+      "H": true,
+      "Z": true,
+      "first_stater": "mixed",
+      "proposer": "po4",
+      "round": 1
+     }
+    },
+    "world": "PO4R1b.dominant_moss_q_year1.fill.any"
+   }
+  ],
+  "outside K2 single": [
+   {
+    "numbers": {
+     "start XX": {
+      "equals": "neither",
+      "value": "144/625"
+     },
+     "start XY": {
+      "equals": "neither",
+      "value": "312/625"
+     },
+     "start YY": {
+      "equals": "neither",
+      "value": "169/625"
+     },
+     "survive XX": {
+      "equals": "H",
+      "value": "1"
+     },
+     "survive XY": {
+      "equals": "H",
+      "value": "1"
+     },
+     "survive YY": {
+      "equals": "neither",
+      "value": "103/200"
+     }
+    },
+    "parts": {
+     "shows": {
+      "H": true,
+      "Z": false,
+      "first_stater": "mixed",
+      "proposer": "po4",
+      "round": 1
+     },
+     "transmit": {
+      "H": true,
+      "Z": true,
+      "first_stater": "reader",
+      "proposer": null,
+      "round": null
+     },
+     "units": {
+      "H": true,
+      "Z": true,
+      "first_stater": "mixed",
+      "proposer": "po4",
+      "round": 1
+     }
+    },
+    "world": "PO4R1a.dominant_moss_measured.fill.single"
+   },
+   {
+    "numbers": {
+     "start XX": {
+      "equals": "H and Z",
+      "value": "1/4"
+     },
+     "start XY": {
+      "equals": "H and Z",
+      "value": "1/2"
+     },
+     "start YY": {
+      "equals": "H and Z",
+      "value": "1/4"
+     },
+     "survive XX": {
+      "equals": "H",
+      "value": "1"
+     },
+     "survive XY": {
+      "equals": "H",
+      "value": "1"
+     },
+     "survive YY": {
+      "equals": "H and Z",
+      "value": "1/2"
+     }
+    },
+    "parts": {
+     "shows": {
+      "H": true,
+      "Z": false,
+      "first_stater": "mixed",
+      "proposer": "po4",
+      "round": 1
+     },
+     "transmit": {
+      "H": true,
+      "Z": true,
+      "first_stater": "reader",
+      "proposer": null,
+      "round": null
+     },
+     "units": {
+      "H": true,
+      "Z": true,
+      "first_stater": "mixed",
+      "proposer": "po4",
+      "round": 1
+     }
+    },
+    "world": "PO4R1a.dominant_moss_rounded.fill.single"
+   },
+   {
+    "numbers": {
+     "start XX": {
+      "equals": "H and Z",
+      "value": "1/4"
+     },
+     "start XY": {
+      "equals": "H and Z",
+      "value": "1/2"
+     },
+     "start YY": {
+      "equals": "H and Z",
+      "value": "1/4"
+     },
+     "survive XX": {
+      "equals": "H",
+      "value": "1"
+     },
+     "survive XY": {
+      "equals": "H",
+      "value": "1"
+     },
+     "survive YY": {
+      "equals": "H and Z",
+      "value": "1/2"
+     }
+    },
+    "parts": {
+     "shows": {
+      "H": true,
+      "Z": false,
+      "first_stater": "mixed",
+      "proposer": "po4",
+      "round": 1
+     },
+     "transmit": {
+      "H": true,
+      "Z": true,
+      "first_stater": "proposer",
+      "proposer": "po4",
+      "round": 1
+     },
+     "units": {
+      "H": true,
+      "Z": true,
+      "first_stater": "mixed",
+      "proposer": "po4",
+      "round": 1
+     }
+    },
+    "world": "PO4R1b.dominant_moss_q_half.fill.single"
+   },
+   {
+    "numbers": {
+     "start XX": {
+      "equals": "neither",
+      "value": "144/625"
+     },
+     "start XY": {
+      "equals": "neither",
+      "value": "312/625"
+     },
+     "start YY": {
+      "equals": "neither",
+      "value": "169/625"
+     },
+     "survive XX": {
+      "equals": "H",
+      "value": "1"
+     },
+     "survive XY": {
+      "equals": "H",
+      "value": "1"
+     },
+     "survive YY": {
+      "equals": "neither",
+      "value": "103/200"
+     }
+    },
+    "parts": {
+     "shows": {
+      "H": true,
+      "Z": false,
+      "first_stater": "mixed",
+      "proposer": "po4",
+      "round": 1
+     },
+     "transmit": {
+      "H": true,
+      "Z": true,
+      "first_stater": "proposer",
+      "proposer": "po4",
+      "round": 1
+     },
+     "units": {
+      "H": true,
+      "Z": true,
+      "first_stater": "mixed",
+      "proposer": "po4",
+      "round": 1
+     }
+    },
+    "world": "PO4R1b.dominant_moss_q_year1.fill.single"
+   }
+  ],
+  "outside K3 any": [
+   {
+    "numbers": {
+     "start XX": {
+      "equals": "neither",
+      "value": "144/625"
+     },
+     "start XY": {
+      "equals": "neither",
+      "value": "312/625"
+     },
+     "start YY": {
+      "equals": "neither",
+      "value": "169/625"
+     },
+     "survive XX": {
+      "equals": "H",
+      "value": "1"
+     },
+     "survive XY": {
+      "equals": "H",
+      "value": "1"
+     },
+     "survive YY": {
+      "equals": "neither",
+      "value": "103/200"
+     }
+    },
+    "parts": {
+     "shows": {
+      "H": true,
+      "Z": false,
+      "first_stater": "proposer",
+      "proposer": "po4",
+      "round": 1
+     },
+     "transmit": {
+      "H": true,
+      "Z": true,
+      "first_stater": "reader",
+      "proposer": null,
+      "round": null
+     },
+     "units": {
+      "H": true,
+      "Z": true,
+      "first_stater": "mixed",
+      "proposer": "po4",
+      "round": 1
+     }
+    },
+    "world": "PO4R1a.dominant_moss_measured.fill.any"
+   },
+   {
+    "numbers": {
+     "start XX": {
+      "equals": "H and Z",
+      "value": "1/4"
+     },
+     "start XY": {
+      "equals": "H and Z",
+      "value": "1/2"
+     },
+     "start YY": {
+      "equals": "H and Z",
+      "value": "1/4"
+     },
+     "survive XX": {
+      "equals": "H",
+      "value": "1"
+     },
+     "survive XY": {
+      "equals": "H",
+      "value": "1"
+     },
+     "survive YY": {
+      "equals": "H and Z",
+      "value": "1/2"
+     }
+    },
+    "parts": {
+     "shows": {
+      "H": true,
+      "Z": false,
+      "first_stater": "proposer",
+      "proposer": "po4",
+      "round": 1
+     },
+     "transmit": {
+      "H": true,
+      "Z": true,
+      "first_stater": "reader",
+      "proposer": null,
+      "round": null
+     },
+     "units": {
+      "H": true,
+      "Z": true,
+      "first_stater": "mixed",
+      "proposer": "po4",
+      "round": 1
+     }
+    },
+    "world": "PO4R1a.dominant_moss_rounded.fill.any"
+   },
+   {
+    "numbers": {
+     "start XX": {
+      "equals": "H and Z",
+      "value": "1/4"
+     },
+     "start XY": {
+      "equals": "H and Z",
+      "value": "1/2"
+     },
+     "start YY": {
+      "equals": "H and Z",
+      "value": "1/4"
+     },
+     "survive XX": {
+      "equals": "H",
+      "value": "1"
+     },
+     "survive XY": {
+      "equals": "H",
+      "value": "1"
+     },
+     "survive YY": {
+      "equals": "H and Z",
+      "value": "1/2"
+     }
+    },
+    "parts": {
+     "shows": {
+      "H": true,
+      "Z": false,
+      "first_stater": "proposer",
+      "proposer": "po4",
+      "round": 1
+     },
+     "transmit": {
+      "H": true,
+      "Z": true,
+      "first_stater": "proposer",
+      "proposer": "po4",
+      "round": 1
+     },
+     "units": {
+      "H": true,
+      "Z": true,
+      "first_stater": "mixed",
+      "proposer": "po4",
+      "round": 1
+     }
+    },
+    "world": "PO4R1b.dominant_moss_q_half.fill.any"
+   },
+   {
+    "numbers": {
+     "start XX": {
+      "equals": "neither",
+      "value": "144/625"
+     },
+     "start XY": {
+      "equals": "neither",
+      "value": "312/625"
+     },
+     "start YY": {
+      "equals": "neither",
+      "value": "169/625"
+     },
+     "survive XX": {
+      "equals": "H",
+      "value": "1"
+     },
+     "survive XY": {
+      "equals": "H",
+      "value": "1"
+     },
+     "survive YY": {
+      "equals": "neither",
+      "value": "103/200"
+     }
+    },
+    "parts": {
+     "shows": {
+      "H": true,
+      "Z": false,
+      "first_stater": "proposer",
+      "proposer": "po4",
+      "round": 1
+     },
+     "transmit": {
+      "H": true,
+      "Z": true,
+      "first_stater": "proposer",
+      "proposer": "po4",
+      "round": 1
+     },
+     "units": {
+      "H": true,
+      "Z": true,
+      "first_stater": "mixed",
+      "proposer": "po4",
+      "round": 1
+     }
+    },
+    "world": "PO4R1b.dominant_moss_q_year1.fill.any"
+   }
+  ],
+  "outside K3 single": [
+   {
+    "numbers": {
+     "start XX": {
+      "equals": "neither",
+      "value": "144/625"
+     },
+     "start XY": {
+      "equals": "neither",
+      "value": "312/625"
+     },
+     "start YY": {
+      "equals": "neither",
+      "value": "169/625"
+     },
+     "survive XX": {
+      "equals": "H",
+      "value": "1"
+     },
+     "survive XY": {
+      "equals": "H",
+      "value": "1"
+     },
+     "survive YY": {
+      "equals": "neither",
+      "value": "103/200"
+     }
+    },
+    "parts": {
+     "shows": {
+      "H": true,
+      "Z": false,
+      "first_stater": "mixed",
+      "proposer": "po4",
+      "round": 1
+     },
+     "transmit": {
+      "H": true,
+      "Z": true,
+      "first_stater": "reader",
+      "proposer": null,
+      "round": null
+     },
+     "units": {
+      "H": true,
+      "Z": true,
+      "first_stater": "mixed",
+      "proposer": "po4",
+      "round": 1
+     }
+    },
+    "world": "PO4R1a.dominant_moss_measured.fill.single"
+   },
+   {
+    "numbers": {
+     "start XX": {
+      "equals": "H and Z",
+      "value": "1/4"
+     },
+     "start XY": {
+      "equals": "H and Z",
+      "value": "1/2"
+     },
+     "start YY": {
+      "equals": "H and Z",
+      "value": "1/4"
+     },
+     "survive XX": {
+      "equals": "H",
+      "value": "1"
+     },
+     "survive XY": {
+      "equals": "H",
+      "value": "1"
+     },
+     "survive YY": {
+      "equals": "H and Z",
+      "value": "1/2"
+     }
+    },
+    "parts": {
+     "shows": {
+      "H": true,
+      "Z": false,
+      "first_stater": "mixed",
+      "proposer": "po4",
+      "round": 1
+     },
+     "transmit": {
+      "H": true,
+      "Z": true,
+      "first_stater": "reader",
+      "proposer": null,
+      "round": null
+     },
+     "units": {
+      "H": true,
+      "Z": true,
+      "first_stater": "mixed",
+      "proposer": "po4",
+      "round": 1
+     }
+    },
+    "world": "PO4R1a.dominant_moss_rounded.fill.single"
+   },
+   {
+    "numbers": {
+     "start XX": {
+      "equals": "H and Z",
+      "value": "1/4"
+     },
+     "start XY": {
+      "equals": "H and Z",
+      "value": "1/2"
+     },
+     "start YY": {
+      "equals": "H and Z",
+      "value": "1/4"
+     },
+     "survive XX": {
+      "equals": "H",
+      "value": "1"
+     },
+     "survive XY": {
+      "equals": "H",
+      "value": "1"
+     },
+     "survive YY": {
+      "equals": "H and Z",
+      "value": "1/2"
+     }
+    },
+    "parts": {
+     "shows": {
+      "H": true,
+      "Z": false,
+      "first_stater": "mixed",
+      "proposer": "po4",
+      "round": 1
+     },
+     "transmit": {
+      "H": true,
+      "Z": true,
+      "first_stater": "proposer",
+      "proposer": "po4",
+      "round": 1
+     },
+     "units": {
+      "H": true,
+      "Z": true,
+      "first_stater": "mixed",
+      "proposer": "po4",
+      "round": 1
+     }
+    },
+    "world": "PO4R1b.dominant_moss_q_half.fill.single"
+   },
+   {
+    "numbers": {
+     "start XX": {
+      "equals": "neither",
+      "value": "144/625"
+     },
+     "start XY": {
+      "equals": "neither",
+      "value": "312/625"
+     },
+     "start YY": {
+      "equals": "neither",
+      "value": "169/625"
+     },
+     "survive XX": {
+      "equals": "H",
+      "value": "1"
+     },
+     "survive XY": {
+      "equals": "H",
+      "value": "1"
+     },
+     "survive YY": {
+      "equals": "neither",
+      "value": "103/200"
+     }
+    },
+    "parts": {
+     "shows": {
+      "H": true,
+      "Z": false,
+      "first_stater": "mixed",
+      "proposer": "po4",
+      "round": 1
+     },
+     "transmit": {
+      "H": true,
+      "Z": true,
+      "first_stater": "proposer",
+      "proposer": "po4",
+      "round": 1
+     },
+     "units": {
+      "H": true,
+      "Z": true,
+      "first_stater": "mixed",
+      "proposer": "po4",
+      "round": 1
+     }
+    },
+    "world": "PO4R1b.dominant_moss_q_year1.fill.single"
+   }
+  ]
+ },
+ "try_used": 1,
+ "version": "closing_m10 1",
+ "what": "M10's closing report as data (14 specification, 22.15)"
+}

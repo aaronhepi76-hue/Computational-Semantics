@@ -50,8 +50,9 @@ Nothing M6b computes is evidence about the gene-level account, the organism-leve
 selection. Every world searched, every value set, every account and every expectation below was written by
 holders of the gene-level answer (milestones, "The first case"); every world on file is a conjecture and
 unadmitted (M2 spec, decisions 12 and 12a), and every world the search finds is filed as one. The owner's
-statements recorded in the M2 specification's opening sections apply: a world a search or a model writes "is
-itself a conjecture"; nothing in the machine observes, and admission is a person's field ("If that functionality
+statements recorded in the M2 specification's opening sections apply: the owner's "Which is false because the world in this situation is like a conjecture? If so, that's fine." (ledger, section 8),
+which the orchestrating session reads as "a world a search or a model writes is itself a conjecture" *(corrected
+2026-12-18, M9 fix round 1, ruling 16: that reading stood here in quotation marks as the owner's)*; nothing in the machine observes, and admission is a person's field ("If that functionality
 is missing, don't add it. Just leave as is"); of the two readings of the condition on a verdict steering
 variation, (B) "sounds closer", with two marks (a verdict tells two accounts apart if it "adds detail currently
 missing", and if it "can be used to criticize"); no reading is fixed by an event. The search reads only whether

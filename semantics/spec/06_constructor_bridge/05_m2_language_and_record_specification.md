@@ -39,9 +39,11 @@ these (the owner: "Continue without revising"); this specification follows them 
 - The theory has a world admitted "by a person or by an observation on file". Nothing in the machine observes, and
   the owner said: "If that functionality is missing, don't add it. Just leave as is." The record keeps a world's
   admission as a field a person fills; no step admits a world from a filed measurement (section 3.4).
-- "A world that a search or a model writes is itself a conjecture." Section 3.4 records such a world so. Every
-  world on file was written by a model session, so every world on file is a conjecture; asked about this, the
-  owner said "If so, that's fine."
+- A world that a search or a model writes is itself a conjecture: this is the orchestrating session's reading of the
+  owner's answer, not the owner's words. Told that a verdict on a made-up world can show where two accounts disagree
+  but cannot say which is false, the owner said: "Which is false because the world in this situation is like a conjecture? If so, that's fine." (ledger, section 8). Section 3.4 records such a world so. Every
+  world on file was written by a model session, so every world on file is a conjecture. *(Corrected 2026-12-18, M9
+  fix round 1, ruling 16: this sentence stood here in quotation marks as the owner's.)*
 
 Each decision says what is decided and why. A decision on a point theory section 9 leaves to the owner says so,
 states the choice this specification is written under, and is marked **(the specification's own)**. Section 9
@@ -387,8 +389,10 @@ into an observation, and its writer is not changed. Writers are filed under the 
 session 6) and the rounds' evidence readers are `model`, so **every world on file is a conjecture**, and
 unadmitted. A `search` event records the search, the two accounts it aimed at (statements by event digest), the
 set searched (an `input` filed before the search), whether that set was swept or sampled, and the found world as a
-world statement with the search as writer and no admission (M2 (b); M6b). *Why:* the owner: "A world that a search
-or a model writes is itself a conjecture." It can be criticized and varied like an account.
+world statement with the search as writer and no admission (M2 (b); M6b). *Why:* the owner, told that a verdict
+on a made-up world cannot say which of two accounts is false: "Which is false because the world in this situation is like a conjecture? If so, that's fine." (ledger, section 8), which the orchestrating session reads as: a
+world that a search or a model writes is itself a conjecture *(corrected 2026-12-18, M9 fix round 1, ruling 16: that
+reading stood here as the owner's words)*. It can be criticized and varied like an account.
 
 A checker cell reads the states of the worlds its contract contrasts (the base at `id`, the job's world at `e_W`)
 on a target that holds every world of its job family as an edit. Its derived status lists each world of its

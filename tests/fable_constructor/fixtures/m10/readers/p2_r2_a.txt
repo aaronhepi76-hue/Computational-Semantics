@@ -1,0 +1,48 @@
+Both worlds take the following from the second message:
+
+- **One gene, moss dominant:** colour is one gene, and moss is dominant over rust.
+- **No sex difference:** the reciprocal crosses agree, so there is no sex-linkage or maternal effect. Each young gets one unit from each parent, with no weights and no egg factor.
+- **Survival:** carriers survive as well as moss, and rust survives at 515/1000.
+- **Year 1:** the young are in random-mating proportions with q about 0.50 (752 rust out of 3000).
+
+```
+world survival_only
+  sexes female male
+  heredity copying
+  locus C: M R
+  per-organism 2
+  transmit mother 1   # "So there's no sign of sex-linkage or a maternal effect."
+  transmit father 1   # "So there's no sign of sex-linkage or a maternal effect."
+  shows moss: MM MR   # "Colour is one gene, with moss dominant over rust."
+  shows rust: RR      # "Colour is one gene, with moss dominant over rust."
+  survive MM 1
+  survive MR 1        # "This also suggests that carriers survive as well as moss."
+  survive RR 515/1000 # "Applying only the measured survival cost (s ≈ 0.485, rust surviving at 515/1000)"
+  start MM 1/4        # "so the rust allele frequency q is about 0.50"
+  start MR 1/2        # "so the rust allele frequency q is about 0.50"
+  years 17
+end
+
+world larger_total_cost
+  sexes female male
+  heredity copying
+  locus C: M R
+  per-organism 2
+  transmit mother 1   # "So there's no sign of sex-linkage or a maternal effect."
+  transmit father 1   # "So there's no sign of sex-linkage or a maternal effect."
+  shows moss: MM MR   # "Colour is one gene, with moss dominant over rust."
+  shows rust: RR      # "Colour is one gene, with moss dominant over rust."
+  survive MM 1
+  survive MR 1        # "This also suggests that carriers survive as well as moss."
+  survive RR 19/40    # "with s around 0.5 to 0.55 instead of 0.485"
+  start MM 1/4        # "so the rust allele frequency q is about 0.50"
+  start MR 1/2        # "so the rust allele frequency q is about 0.50"
+  years 17
+end
+```
+
+Notes:
+- **Moss survival:** the second message does not change moss survival, so it stays at 1, as in the first message (1000/1000). That line has no quotation because the second message never states it directly.
+- **Start shares:** these use q = 1/2 in random-mating proportions, which gives rust a share of 1/4. That is close to the observed 752/3000, or 25.1%.
+- **Second world:** the message gives two readings of the low middle years. One is sampling noise, which is the first world. The other is a slightly larger total cost to rust, for example lower fertility, with s around 0.5 to 0.55. The language has no separate way to write a fertility cost, so the second world folds it into rust's chance of surviving to breed. It uses the middle of that range, s = 21/40, so rust survives at 19/40. The ends of the range would be survival of 1/2 and 9/20.
+- **Dropped idea:** the heterozygote-deficit explanation from the first message is rejected in the second, so it has no world of its own.

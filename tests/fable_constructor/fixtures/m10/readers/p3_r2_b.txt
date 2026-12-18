@@ -1,0 +1,47 @@
+The second message settles on one account: one gene, moss dominant, rust surviving at 0.515, and a year-1 population in random-mating proportions. Its open question is whether the year-1 count was itself a sampling error, with the true share near 245 rather than 267. That gives a second possible starting point, so I've written it as its own world (`noise_year1`).
+
+```
+world random_mating
+  sexes female male
+  heredity copying
+  locus C: M R
+  per-organism 2                # "colour is one gene"
+  transmit mother 1             # "Mother's or father's kind makes no difference."
+  transmit father 1             # "There is no sign of sex linkage or a mother's effect."
+  shows moss: MM MR             # "moss is dominant"
+  shows rust: RR                # "Rust breeds true."
+  survive MM 1
+  survive MR 1                  # "carriers survive as well as pure moss"
+  survive RR 103/200            # "with rust surviving at 0.515 and random mating"
+  start MM 5839/25000           # "The year-1 population was in normal random-mating proportions."
+  start MR 6243/12500           # "Random mating predicts **0.68**. This fits."
+  start RR 267/1000             # "starting from year 1's 267 rust per 1000 and assuming random mating"
+  years 17
+end
+
+world noise_year1
+  sexes female male
+  heredity copying
+  locus C: M R
+  per-organism 2                # "colour is one gene"
+  transmit mother 1             # "Mother's or father's kind makes no difference."
+  transmit father 1             # "There is no sign of sex linkage or a mother's effect."
+  shows moss: MM MR             # "moss is dominant"
+  shows rust: RR                # "Rust breeds true."
+  survive MM 1
+  survive MR 1                  # "carriers survive as well as pure moss"
+  survive RR 103/200            # "with rust surviving at 0.515 and random mating"
+  start MM 5101/20000           # "The year-1 population was in normal random-mating proportions."
+  start MR 9999/20000
+  start RR 49/200               # "If they come out close to 245 and 180 rust per 1000, the anomaly was sampling noise."
+  years 17
+end
+```
+
+Notes:
+- **How the starting shares were set.** Each world assumes random-mating proportions around its rust share.
+  - With q² = 267/1000, q ≈ 0.5167. That gives MM ≈ 0.2336 and MR ≈ 0.4994, so about 0.68 of moss hoppers are carriers, matching the text.
+  - With q² = 245/1000, the same rule gives a year 2 of about 182 rust per 1000. That matches the "close to 180" the text expects.
+- **What this language can't show.** The text leaves one possibility open: rust may have paid an extra, unrecorded cost in year 1 only. The language has no survival or breeding rate that changes from year to year, so I couldn't write that as a world.
+- **The dropped explanation.** The first message's carrier-deficit idea is abandoned in the second ("so I'm dropping that idea"), so it isn't written.
+- **Number of years.** `years 17` comes from the length of the records, not from any quoted words, so it carries no quotation.

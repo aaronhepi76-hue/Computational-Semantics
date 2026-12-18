@@ -1,0 +1,52 @@
+Each world below follows one account the text gives of the fen hoppers.
+
+```
+world deficit_year1
+  sexes female male
+  heredity copying
+  locus C: M R
+  per-organism 2
+  transmit mother 1              # "coat colour is a single gene"
+  transmit father 1              # "coat colour is a single gene"
+  shows moss: MM MR              # "Moss is dominant and rust is recessive"
+  shows rust: RR                 # "Moss is dominant and rust is recessive"
+  survive MM 1                   # "moss survival is 1000/1000"
+  survive MR 1                   # "Heterozygotes look and survive like moss"
+  survive RR 515/1000            # "Rust survival is 515/1000"
+  start RR 267/1000              # "267 rust"
+  start MR 42/100                # "about 42% of year-1 young would need to be carriers rather than the expected ~50%"
+  start MM 313/1000              # "the year-1 population had fewer heterozygotes than random mating predicts"
+  years 17
+end
+
+world random_mating_year1
+  sexes female male
+  heredity copying
+  locus C: M R
+  per-organism 2
+  transmit mother 1              # "coat colour is a single gene"
+  transmit father 1              # "coat colour is a single gene"
+  shows moss: MM MR              # "Moss is dominant and rust is recessive"
+  shows rust: RR                 # "Moss is dominant and rust is recessive"
+  survive MM 1                   # "moss survival is 1000/1000"
+  survive MR 1                   # "Heterozygotes look and survive like moss"
+  survive RR 515/1000            # "Rust survival is 515/1000"
+  start RR 267/1000              # "Suppose year 1 followed random-mating proportions, so 267 rust means q ≈ 0.52"
+  start MR 1/2                   # "Suppose year 1 followed random-mating proportions, so 267 rust means q ≈ 0.52"
+  start MM 233/1000              # "Suppose year 1 followed random-mating proportions, so 267 rust means q ≈ 0.52"
+  years 17
+end
+```
+
+**How the worlds were built**
+- **`deficit_year1`** is the author's preferred explanation.
+  - Year-1 young are 26.7% rust and 42% carriers, with the rest homozygous moss.
+  - After one round of survival this gives q ≈ 0.40 in year 2, as the text requires.
+  - Carriers then make up about 57% of moss, also as the text says.
+- **`random_mating_year1`** is the baseline the author tests, and it is also the "year-1 moss×moss result is just a fluke" alternative.
+  - It assumes q ≈ 0.517, so 2pq ≈ 1/2.
+- **The 17 years** come from the description of the records, not from the text, so those lines carry no quotation.
+
+**Accounts that could not be written**
+- **Harsher selection on rust in year 1 only:** the language has one survival chance per state for all years, so this cannot be stated.
+- **The sex-linked or maternal effect:** the text raises it only as something "worth checking" and calls the difference between directions "probably chance". It gives no concrete mechanism to turn into a world.

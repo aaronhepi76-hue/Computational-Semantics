@@ -1,0 +1,46 @@
+Two worlds follow. The first is the author's explanation: year 1 is short of carriers, and selection against rust is constant from then on. The second is the "fluke" alternative: year 1 had ordinary random-mating proportions, and the missing rust broods among moss×moss and the steep first drop are chance.
+
+```
+world heterozygote_deficit_year1
+  sexes female male
+  heredity copying
+  locus C: M r
+  per-organism 2               # "coat colour is a single gene"
+  transmit mother 1
+  transmit father 1
+  shows moss: MM Mr            # "Moss is dominant and rust is recessive"
+  shows rust: rr               # "Moss is dominant and rust is recessive"
+  survive MM 1                 # "moss survival is 1000/1000"
+  survive Mr 1                 # "Heterozygotes look and survive like moss"
+  survive rr 515/1000          # "Rust survival is 515/1000"
+  start Mr 21/50               # "about 42% of year-1 young would need to be carriers rather than the expected ~50%"
+  start rr 267/1000            # "267 rust"
+  start MM 313/1000
+  years 17                     
+end
+
+world random_mating_year1_fluke
+  sexes female male
+  heredity copying
+  locus C: M r
+  per-organism 2               # "coat colour is a single gene"
+  transmit mother 1
+  transmit father 1
+  shows moss: MM Mr            # "Moss is dominant and rust is recessive"
+  shows rust: rr               # "Moss is dominant and rust is recessive"
+  survive MM 1                 # "moss survival is 1000/1000"
+  survive Mr 1                 # "Heterozygotes look and survive like moss"
+  survive rr 515/1000          # "Rust survival is 515/1000"
+  start MM 233/1000            # "Suppose year 1 followed random-mating proportions, so 267 rust means q ≈ 0.52"
+  start Mr 1/2                 # "Suppose year 1 followed random-mating proportions, so 267 rust means q ≈ 0.52"
+  start rr 267/1000            # "Suppose year 1 followed random-mating proportions, so 267 rust means q ≈ 0.52"
+  years 17
+end
+```
+
+Notes:
+- **Checking the first world:** with 42% carriers and 26.7% rust in year 1, the rust allele frequency q is about 0.477. After selection it is about 0.399, which gives about 160 rust per 1000 in year 2, as the text says.
+- **Checking the second world:** with q = √0.267 ≈ 0.517, carriers are about 0.499 of young. That is about 68% of moss, matching the text.
+- **The line `years 17`:** it comes from the task's note that records were kept for 17 years, not from words in the text, so it has no quotation.
+- **"Harsher selection on rust in year 1 alone" cannot be written in this language.** It has no year-specific survival or fertility, so it has no world of its own.
+- **The sex-direction oddity is left out:** carriers were 7 of 8 broods with moss mothers but 3 of 8 with moss fathers. The text calls this "probably chance" and does not offer a sex-linked or maternal model.

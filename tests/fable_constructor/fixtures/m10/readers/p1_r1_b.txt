@@ -1,0 +1,25 @@
+The text gives one model for what is going on: a single gene with two forms, rust recessive, and selection against rust young. I've written it as one world. Unit `M` is the moss form and `R` is the rust form.
+
+```
+world recessive_rust
+  sexes female male
+  heredity copying
+  locus C: M R   # "Colour looks like a single gene with two forms."
+  per-organism 2
+  transmit mother 1
+  transmit father 1
+  shows moss: MM MR   # "Rust is recessive and moss is dominant."
+  shows rust: RR   # "Rust adults carry only the rust form."
+  survive MM 1   # "All moss young lived to breed"
+  survive MR 1   # "So carriers appear to suffer no cost, consistent with full dominance."
+  survive RR 103/200   # "rust fitness 0.515"
+  start MM 233289/1000000   # "starting rust gene frequency 0.517"
+  start MR 499422/1000000   # "starting rust gene frequency 0.517"
+  years 17   # "1.4% in year 17"
+end
+```
+
+Notes:
+- **Starting shares.** I took the rust gene frequency q = 517/1000 and assumed random mating, as the text's model does ("random mating"). That gives MM = (483/1000)², MR = 2·(483/1000)·(517/1000), and RR takes the rest, 267289/1000000. This matches the "rust frequency of 26.7%" given for year 1.
+- **Rust survival.** I used 103/200 (51.5%) because that is the figure the text's own model uses. The text also rounds it to "about 0.5", but I read that as the same account, not a second one.
+- **Other explanations not written as worlds.** The "Things that don't fit neatly" section raises other possible causes. These include mate choice, extra costs such as fewer matings or eggs, and selection that was stronger in the early years. It also mentions sex linkage and an effect passed through the mother. The text gives no numbers or workable details for any of them, and most can't be written in this language at all: it has no way to express non-random pairing, costs that change by year, or fertility effects. So I've left them as unexpressed doubts rather than separate worlds.

@@ -1,0 +1,27 @@
+The text gives one account of what is going on, so there is a single world. Colour is one gene with two forms, moss dominant and rust recessive. Rust young survive to breed 51.5% of the time and moss young 100%. Year 1 starts at Hardy–Weinberg proportions for a rust gene frequency of 517/1000, and the population is followed for 17 years.
+
+```
+world fen_hopper_recessive
+  sexes female male
+  heredity copying
+  locus C: M R    # "Colour looks like a single gene with two forms."
+  per-organism 2    # "so the moss parent carried two moss copies"
+  transmit mother 1
+  transmit father 1
+  shows moss: MM MR    # "Rust is recessive and moss is dominant."
+  shows rust: RR    # "Rust is recessive and moss is dominant."
+  survive MM 1    # "All moss young lived to breed"
+  survive MR 1    # "So carriers appear to suffer no cost, consistent with full dominance."
+  survive RR 103/200    # "compared with only 51.5% of rust young"
+  start MM 233289/1000000    # "starting rust gene frequency 0.517"
+  start MR 499422/1000000    # "starting rust gene frequency 0.517"
+  years 17    # "predicts rust young at about 20% in year 2, 9% in year 5, 3% in year 11 and 1.4% in year 17"
+end
+```
+
+Notes:
+- **Starting shares.** The year 1 young are given as random-mating proportions for q = 0.517: MM = 0.483² and MR = 2 × 0.517 × 0.483. RR takes the rest, 267289/1000000, which is about 26.7%. That matches the text's "year 1's rust frequency of 26.7%".
+- **Survival figure.** The text also rounds rust fitness to "about 0.5". I kept 103/200 because the text's own model uses exactly that value ("rust fitness 0.515") and the record gives 51.5%. I did not treat the rounding as a separate account.
+- **Possibilities left out.** The "Things that don't fit neatly" section raises several ideas: non-random mating, extra or early-stronger selection on rust, carrier advantage, mutation, immigration, sex linkage and a maternal effect. I did not write these as worlds, for two reasons:
+  - The text puts them forward only as possibilities to test, not as accounts of what is going on.
+  - Most cannot be stated in this language, or the text gives no numbers for them. Examples are non-random mating, immigration, mutation and time-varying selection.

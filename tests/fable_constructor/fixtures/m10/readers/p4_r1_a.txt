@@ -1,0 +1,26 @@
+The text gives one account: a single gene with two forms, rust recessive, and selection against rust hoppers at survival. It considers a sex-linked gene and a dominant rust form but rejects both, so they are not written as worlds. It also floats non-random choice of parents and a stronger selection pulse in year 1, but the language cannot express either.
+
+```
+world fen_hoppers_recessive_rust
+  sexes female male
+  heredity copying
+  locus C: M R   # "Colour is most likely set by a single gene with two forms"
+  per-organism 2
+  transmit mother 1
+  transmit father 1
+  shows moss: MM MR   # "moss is **dominant**"
+  shows rust: RR   # "The **rust** form is **recessive**"
+  survive MM 1
+  survive MR 1   # "Most rust copies are now in healthy moss carriers, where selection cannot reach them"
+  survive RR 103/200   # "Rust survival of 0.515 means about 0.49 selection against rust, acting only on rust hoppers"
+  start MM 233/1000
+  start MR 500/1000   # "Under random mating, the year-1 counts predict about 68%"
+  start RR 267/1000   # "rust at hatching is 0.267, so the rust form's share is about 0.52"
+  years 17   # "The records the text speaks of were kept for 17 years"
+end
+```
+
+Notes:
+- **Moss survival.** Moss survival is set to 1 so that rust survives at about half the moss rate. This matches the text's "about 0.49 selection against rust".
+- **Starting shares.** The year-1 young are 0.233 MM, 0.500 MR and 0.267 RR. This gives a rust form share of about 0.517, which the text rounds to 0.52. It also gives about 68% carriers among moss hoppers (0.500 / 0.733).
+- **Last quoted words.** "kept for 17 years" comes from the task description, not from the hopper text itself.

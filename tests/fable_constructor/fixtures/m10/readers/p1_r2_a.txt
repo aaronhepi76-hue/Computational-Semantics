@@ -1,0 +1,35 @@
+The second message keeps the first message's model: one gene with two forms, moss fully dominant, inheritance the same through either parent, and rust survival 0.515 against 1 for moss. One world covers it.
+
+```
+world fen_hopper_recessive_rust
+  sexes female male
+  heredity copying
+  locus C: M R   # "one gene with two forms"
+  per-organism 2
+  transmit mother 1   # "It is inherited normally, and it makes no difference which parent carries which colour"
+  transmit father 1   # "It is inherited normally, and it makes no difference which parent carries which colour"
+  shows moss: MM MR   # "Moss is fully dominant and rust is recessive"
+  shows rust: RR   # "Moss is fully dominant and rust is recessive"
+  survive MM 1   # "All moss young lived to breed"
+  survive MR 1   # "Carriers look moss, and moss survival was 1000 of 1000"
+  survive RR 515/1000   # "rust survival of 0.515"
+  start MM 233289/1000000   # "starting rust gene frequency 0.517"
+  start MR 499422/1000000   # "In year 1 the wild population had as many carriers as random mating predicts"
+  start RR 267289/1000000   # "With the year-1 rust frequency of 26.7%"
+  years 17
+end
+```
+
+**How the start shares were set:** I used the first message's starting rust gene frequency, q = 0.517, with random mating. That gives these year-1 young:
+- RR: q² = 0.267289, which matches the observed 26.7% rust.
+- MR: 2pq = 0.499422.
+- MM: p² = 0.233289.
+
+The second message confirms this split: carriers were present at the random-mating level, and the rust gene frequency was "about 0.52".
+
+**Why there is only one world:** The second message gives three possible reasons why rust fell faster in the early years. None of them is a competing account of inheritance, and the language cannot express any of them:
+1. **Stronger selection while rust was common.** This needs survival to depend on frequency, and the language has no way to write that.
+2. **Hidden costs to rust in mating or clutch size.** The text gives no figure for these costs.
+3. **Harsh early years.** This needs survival to change from year to year, which the language also cannot write.
+
+The text also mentions a rust fitness of about 0.27. I left this out because it is only what would be needed to match the year 1–2 drop. The text does not put it forward as what is going on, and it says the later counts fit 0.515.

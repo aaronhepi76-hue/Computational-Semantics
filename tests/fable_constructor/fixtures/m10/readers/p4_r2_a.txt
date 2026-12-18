@@ -1,0 +1,44 @@
+The second message keeps the first message's model and settles both of its puzzles as chance. It describes one autosomal gene with two forms, moss dominant and rust recessive. There is no sex-linkage and no effect from the mother. Rust survives to breed at 515 per 1000 and moss, including carriers, at 1000 per 1000.
+
+The year-1 makeup is the one detail with two readings. The share of rust young at hatching, 0.267, comes from the first message. The second message gives two figures for the share of carriers among year-1 moss: about 68% from the year-1 counts and about 73% from the broods (91 of 124). It says they agree, but they give different starting shares, so each is written as its own world.
+
+- **World `from_counts`:** carriers are 68% of the moss share of 733/1000, which is about 498/1000. Pure moss is then 235/1000.
+- **World `from_broods`:** carriers are 73% of 733/1000, which is about 535/1000. Pure moss is then 198/1000.
+
+```
+world from_counts
+  sexes female male
+  heredity copying
+  locus C: M R   # "Colour is set by **one gene with two forms**"
+  per-organism 2   # "Colour is set by **one gene with two forms**"
+  transmit mother 1   # "It is not sex-linked and shows no parent-of-origin effect."
+  transmit father 1   # "It is not sex-linked and shows no parent-of-origin effect."
+  shows moss: MM MR   # "**moss is dominant** and **rust is recessive**"
+  shows rust: RR   # "**moss is dominant** and **rust is recessive**"
+  survive MM 1   # "Rust survives to breed at about half the moss rate (515 vs 1000 per 1000)"
+  survive MR 1   # "Carriers survive as well as pure moss hoppers."
+  survive RR 103/200   # "Rust survives to breed at about half the moss rate (515 vs 1000 per 1000)"
+  start MM 235/1000
+  start MR 498/1000   # "The year-1 counts predicted about 68%."
+  start RR 267/1000   # "rust at hatching is 0.267"
+  years 17   # "from 27% to about 1–2% at hatching over 17 years"
+end
+
+world from_broods
+  sexes female male
+  heredity copying
+  locus C: M R   # "Colour is set by **one gene with two forms**"
+  per-organism 2   # "Colour is set by **one gene with two forms**"
+  transmit mother 1   # "It is not sex-linked and shows no parent-of-origin effect."
+  transmit father 1   # "It is not sex-linked and shows no parent-of-origin effect."
+  shows moss: MM MR   # "**moss is dominant** and **rust is recessive**"
+  shows rust: RR   # "**moss is dominant** and **rust is recessive**"
+  survive MM 1   # "Rust survives to breed at about half the moss rate (515 vs 1000 per 1000)"
+  survive MR 1   # "Carriers survive as well as pure moss hoppers."
+  survive RR 103/200   # "Rust survives to breed at about half the moss rate (515 vs 1000 per 1000)"
+  start MM 198/1000
+  start MR 535/1000   # "About 73% of year-1 moss parents were carriers (91 split broods out of 124)."
+  start RR 267/1000   # "rust at hatching is 0.267"
+  years 17   # "from 27% to about 1–2% at hatching over 17 years"
+end
+```

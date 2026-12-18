@@ -1,0 +1,25 @@
+The text gives one account: a single gene with two forms, rust recessive, and selection acting only on rust hoppers. It does test a sex-linked gene and dominant rust, but rejects both, so they are not written as worlds of their own. The other possible causes it lists, such as chance or non-random choice of parents, can't be expressed in this language.
+
+```
+world fen_hoppers
+  sexes female male
+  heredity copying
+  locus C: M R                 # "a single gene with two forms"
+  per-organism 2
+  transmit mother 1
+  transmit father 1
+  shows moss: MM MR            # "These are what a hidden-carrier moss parent crossed with a rust parent should give."
+  shows rust: RR               # "Two recessives can only produce recessives"
+  survive MM 1                 # "acting only on rust hoppers"
+  survive MR 1                 # "acting only on rust hoppers"
+  survive RR 103/200           # "Rust survival of 0.515"
+  start MM 234/1000            # "rust at hatching is 0.267, so the rust form's share is about 0.52"
+  start MR 499/1000            # "the year-1 counts predict about 68%"
+  years 17                     # "the 17-year counts"
+end
+```
+
+How the numbers were set:
+- **Starting shares:** I took rust at hatching as 267/1000, as the text gives it. The rust form's share is about 0.517, and the other two shares follow from random mating. That gives moss carriers (MR) as 499/733 ≈ 68% of the moss hoppers, matching the text. RR is the last state, so it takes the remaining 267/1000.
+- **Moss survival:** I set moss hoppers' survival to 1, because the text says selection acts "only on rust hoppers."
+- **Rust survival:** I used 0.515 rather than "about 0.49 selection against rust." The two figures differ only by rounding.

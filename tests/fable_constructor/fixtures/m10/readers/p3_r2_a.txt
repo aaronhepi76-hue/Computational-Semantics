@@ -1,0 +1,26 @@
+```
+world one_gene_random_mating
+  sexes female male
+  heredity copying
+  locus C: M R                # "colour is one gene"
+  per-organism 2
+  transmit mother 1           # "There is no sign of sex linkage or a mother's effect."
+  transmit father 1           # "Mother's or father's kind makes no difference."
+  shows moss: MM MR           # "moss is dominant"
+  shows rust: RR              # "Rust breeds true."
+  survive MM 1
+  survive MR 1                # "carriers survive as well as pure moss"
+  survive RR 103/200          # "with rust surviving at 0.515"
+  start MM 146/625            # "The year-1 population was in normal random-mating proportions."
+  start MR 2497/5000          # "Year-1 moss hoppers carry hidden rust at exactly the rate random mating predicts."
+  start RR 267/1000
+  years 17
+end
+```
+
+The second message gives one account, so there is one world.
+
+- **Rust survival:** 0.515 is written as 103/200.
+- **Year-1 proportions:** The rust share of 267 per 1000 comes from the first message, which the second leaves unchanged. The second message says year 1 was in random-mating proportions. So the moss and carrier shares are worked out from that: q = √0.267 ≈ 0.5167, giving MM ≈ 0.2336 and MR ≈ 0.4994.
+- **Carrier-shortage world dropped:** The first message's idea of fewer carriers in year 1 is explicitly abandoned, so it gets no world.
+- **Year-1 extra cost not written:** The second message leaves one thing open: an extra, unrecorded cost to rust in year 1 only. This language allows only one survival chance per state for all years, so a cost limited to year 1 can't be written. The text also rules out the same cost continuing in later years. The drop from year 1 to year 2 is put down mainly to sampling noise in the counts, which a world doesn't model.

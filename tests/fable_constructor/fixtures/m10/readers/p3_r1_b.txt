@@ -1,0 +1,46 @@
+The text gives two accounts of the starting population, so there are two worlds:
+
+1. **`carrier_deficit`** is the one the text favours. In year 1 there are 267 rust per 1000, 42% carriers and 313 per 1000 pure moss. Of moss hoppers, 0.42/0.733 ≈ 57% are carriers and 0.313/0.733 ≈ 43% are pure moss. Both figures match those the text quotes.
+2. **`random_mating_start`** is the standard prediction that the text computes and then rejects. It has the same 267 rust per 1000 at random-mating proportions: 50% carriers and the remaining 233 per 1000 pure moss.
+
+Both worlds share the same gene, dominance, survival figures and 17 years.
+
+```
+world carrier_deficit
+  sexes female male
+  heredity copying
+  locus C: M R
+  per-organism 2
+  transmit mother 1   # "Colour is controlled by a single gene with two forms"
+  transmit father 1   # "The sex of each parent made no difference."
+  shows moss: MM MR   # "Moss is dominant and rust is recessive."
+  shows rust: RR      # "Rust hoppers therefore carry two rust copies, and rust is recessive."
+  survive MM 1        # "Moss survived 1000 of 1000."
+  survive MR 1        # "carriers survive as well as pure moss"
+  survive RR 103/200  # "In year 1, rust young survived at 0.515 of the moss rate."
+  start MM 313/1000
+  start MR 21/50      # "about 42% of hoppers being carriers instead of the 50% random mating would give"
+  start RR 267/1000   # "starting from year 1's 267 rust per 1000"
+  years 17            # "This fits within sampling noise all the way to year 17."
+end
+
+world random_mating_start
+  sexes female male
+  heredity copying
+  locus C: M R
+  per-organism 2
+  transmit mother 1   # "Colour is controlled by a single gene with two forms"
+  transmit father 1   # "The sex of each parent made no difference."
+  shows moss: MM MR   # "Moss is dominant and rust is recessive."
+  shows rust: RR      # "Rust hoppers therefore carry two rust copies, and rust is recessive."
+  survive MM 1        # "Moss survived 1000 of 1000."
+  survive MR 1        # "carriers survive as well as pure moss"
+  survive RR 103/200  # "In year 1, rust young survived at 0.515 of the moss rate."
+  start MM 233/1000
+  start MR 1/2        # "instead of the 50% random mating would give"
+  start RR 267/1000   # "starting from year 1's 267 rust per 1000 and assuming random mating"
+  years 17
+end
+```
+
+The text's "main alternative" cannot be written as a world. It proposes stronger selection against rust in the early years, or a fertility cost to rust. The language allows only one fixed survival chance per state and has nothing for fertility. The text also gives no number for either effect.

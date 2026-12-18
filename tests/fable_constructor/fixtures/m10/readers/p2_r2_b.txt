@@ -1,0 +1,60 @@
+```
+world selection_survival_only
+  sexes female male
+  heredity copying
+  locus C: M R   # "Colour is one gene, with moss dominant over rust."
+  per-organism 2
+  transmit mother 1   # "So there's no sign of sex-linkage or a maternal effect."
+  transmit father 1   # "close to the 3:1 (25%) expected when two carriers mate"
+  shows moss: MM MR   # "Colour is one gene, with moss dominant over rust."
+  shows rust: RR   # "Rust × rust:** all 24 broods were all rust, so rust still breeds true."
+  survive MM 1   # "Rust survival is 515/1000 and moss survival is 1000/1000"
+  survive MR 1   # "This also suggests that carriers survive as well as moss."
+  survive RR 515/1000   # "s ≈ 0.485, rust surviving at 515/1000"
+  start MM 1/4   # "If year 1 were a randomly mating population with rust at about 25%"
+  start MR 1/2   # "Year 1 now shows 752 rust out of 3000 (25.1%), so the rust allele frequency q is about 0.50."
+  start RR 1/4   # "Year 1 now shows 752 rust out of 3000 (25.1%), so the rust allele frequency q is about 0.50."
+  years 17
+end
+
+world selection_total_cost_s_1_2
+  sexes female male
+  heredity copying
+  locus C: M R   # "Colour is one gene, with moss dominant over rust."
+  per-organism 2
+  transmit mother 1   # "So there's no sign of sex-linkage or a maternal effect."
+  transmit father 1   # "close to the 3:1 (25%) expected when two carriers mate"
+  shows moss: MM MR   # "Colour is one gene, with moss dominant over rust."
+  shows rust: RR   # "Rust × rust:** all 24 broods were all rust, so rust still breeds true."
+  survive MM 1   # "Rust survival is 515/1000 and moss survival is 1000/1000"
+  survive MR 1   # "This also suggests that carriers survive as well as moss."
+  survive RR 1/2   # "with s around 0.5 to 0.55 instead of 0.485"
+  start MM 1/4   # "If year 1 were a randomly mating population with rust at about 25%"
+  start MR 1/2   # "Year 1 now shows 752 rust out of 3000 (25.1%), so the rust allele frequency q is about 0.50."
+  start RR 1/4   # "Year 1 now shows 752 rust out of 3000 (25.1%), so the rust allele frequency q is about 0.50."
+  years 17
+end
+
+world selection_total_cost_s_11_20
+  sexes female male
+  heredity copying
+  locus C: M R   # "Colour is one gene, with moss dominant over rust."
+  per-organism 2
+  transmit mother 1   # "So there's no sign of sex-linkage or a maternal effect."
+  transmit father 1   # "close to the 3:1 (25%) expected when two carriers mate"
+  shows moss: MM MR   # "Colour is one gene, with moss dominant over rust."
+  shows rust: RR   # "Rust × rust:** all 24 broods were all rust, so rust still breeds true."
+  survive MM 1   # "Rust survival is 515/1000 and moss survival is 1000/1000"
+  survive MR 1   # "This also suggests that carriers survive as well as moss."
+  survive RR 9/20   # "with s around 0.5 to 0.55 instead of 0.485"
+  start MM 1/4   # "If year 1 were a randomly mating population with rust at about 25%"
+  start MR 1/2   # "Year 1 now shows 752 rust out of 3000 (25.1%), so the rust allele frequency q is about 0.50."
+  start RR 1/4   # "Year 1 now shows 752 rust out of 3000 (25.1%), so the rust allele frequency q is about 0.50."
+  years 17
+end
+```
+
+Notes:
+- **Main account.** The second message's main account is one gene, with moss dominant and rust recessive. Moss and carriers survive fully, and rust survives at 515/1000. Year 1 is in random-mating proportions with q ≈ 1/2. The message drops the earlier heterozygote-deficit idea, so no world uses a carrier shortage.
+- **Alternative.** The message offers a second possibility for the low middle years: a somewhat larger total cost to rust, with s around 0.5 to 0.55, perhaps from lower fertility. The language has no fertility term, so I wrote this as an overall cost through `survive`. I gave the two ends of the stated range as separate worlds, with rust survival 1/2 and 9/20. The message says this cost could also just be sampling noise; that reading is the first world.
+- **Starting shares.** The starting shares use q = 1/2, which gives 1/4 : 1/2 : 1/4. That is the text's "about 0.50", and 752/3000 rust sits close to 1/4.

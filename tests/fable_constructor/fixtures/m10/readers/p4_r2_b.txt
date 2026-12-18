@@ -1,0 +1,46 @@
+The second message settles on one gene with two forms. Moss is dominant and rust is recessive, the gene is not sex-linked, and there is no mother's effect. Rust survives to breed at 515 per 1000, and both kinds of moss survive at 1000 per 1000. The only point the text gives two accounts of is how many year-1 moss hoppers were carriers. The year-1 counts give about 68%, and the broods give about 73%. The second message counts these as agreeing but never chooses between them, so each is written as its own world.
+
+The year-1 rust share of 267/1000 comes from the first message ("0.267"), because the second leaves it unchanged. The moss share of 733/1000 is split into MM and MR using each carrier share: 68% gives 498 carriers and 235 pure moss, and 73% gives 535 carriers and 198 pure moss.
+
+```
+world counts_carrier_share
+  sexes female male
+  heredity copying
+  locus U: M R    # "one gene with two forms"
+  per-organism 2
+  transmit mother 1    # "It is not sex-linked and shows no parent-of-origin effect."
+  transmit father 1    # "It is not sex-linked and shows no parent-of-origin effect."
+  shows moss: MM MR    # "moss is dominant"
+  shows rust: RR    # "rust is recessive"
+  survive MM 1    # "Rust survives to breed at about half the moss rate (515 vs 1000 per 1000)."
+  survive MR 1    # "Carriers survive as well as pure moss hoppers."
+  survive RR 103/200    # "Rust survives to breed at about half the moss rate (515 vs 1000 per 1000)."
+  start MM 235/1000
+  start MR 498/1000    # "The year-1 counts predicted about 68%."
+  start RR 267/1000    # "rust at hatching is 0.267"
+  years 17    # "over 17 years"
+end
+
+world brood_carrier_share
+  sexes female male
+  heredity copying
+  locus U: M R    # "one gene with two forms"
+  per-organism 2
+  transmit mother 1    # "It is not sex-linked and shows no parent-of-origin effect."
+  transmit father 1    # "It is not sex-linked and shows no parent-of-origin effect."
+  shows moss: MM MR    # "moss is dominant"
+  shows rust: RR    # "rust is recessive"
+  survive MM 1    # "Rust survives to breed at about half the moss rate (515 vs 1000 per 1000)."
+  survive MR 1    # "Carriers survive as well as pure moss hoppers."
+  survive RR 103/200    # "Rust survives to breed at about half the moss rate (515 vs 1000 per 1000)."
+  start MM 198/1000
+  start MR 535/1000    # "About 73% of year-1 moss parents were carriers (91 split broods out of 124)."
+  start RR 267/1000    # "rust at hatching is 0.267"
+  years 17    # "over 17 years"
+end
+```
+
+Some lines rest on numbers rather than wording:
+- **Survival:** 515/1000 is written as the fraction 103/200.
+- **Start lines without quotes:** the MM lines carry no quotation because they are the share left once rust and carriers are counted.
+- **Starting point:** "Year 1" here means the year-1 hatchlings, which is where the text's counts start.

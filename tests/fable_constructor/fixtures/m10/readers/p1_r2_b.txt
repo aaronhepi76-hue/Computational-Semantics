@@ -1,0 +1,29 @@
+The second message keeps the first message's single-gene, rust-recessive account and confirms it. The one cost it puts a number on is year-1 rust survival of 0.515. The year-1 start is taken from the 26.7% rust frequency, with carriers at the random-mating level the second message confirms.
+
+```
+world fen_hopper_recessive
+  sexes female male
+  heredity copying
+  locus C: M R   # "one gene with two forms"
+  per-organism 2
+  transmit mother 1   # "It is inherited normally, and it makes no difference which parent carries which colour."
+  transmit father 1   # "It is inherited normally, and it makes no difference which parent carries which colour."
+  shows moss: MM MR   # "Moss is fully dominant and rust is recessive."
+  shows rust: RR   # "Moss is fully dominant and rust is recessive."
+  survive MM 1   # "All moss young lived to breed"
+  survive MR 1   # "Carriers look moss, and moss survival was 1000 of 1000. So carriers appear to suffer no cost, consistent with full dominance."
+  survive RR 103/200   # "If the only difference between the kinds is rust survival of 0.515"
+  start MM 233/1000   # "In year 1 the wild population had as many carriers as random mating predicts, and the rust gene frequency really was about 0.52."
+  start MR 1/2   # "In year 1 the wild population had as many carriers as random mating predicts, and the rust gene frequency really was about 0.52."
+  start RR 267/1000   # "With the year-1 rust frequency of 26.7%"
+  years 17   # "Years 15–17 average about 1.2% rust"
+end
+```
+
+Notes:
+- **Start shares:** these use random-mating proportions from a rust gene frequency of about 0.517 (√0.267). That gives MM ≈ 0.233, MR ≈ 0.50 and RR = 0.267.
+- **One world only:** the second message offers three possible reasons why the early decline was faster than expected. None of them can be written in this language:
+  - Selection that is stronger when rust is common would need frequency-dependent survival.
+  - Hidden costs in mating or clutch size are not modelled.
+  - Selection that varies from year to year would need survival rates that change by year.
+- **Rust fitness of about 0.27:** the message mentions this only as what would be needed to match the year 1–2 drop. It does not claim this is what is going on, since the later years fit 0.515. So it is not written as a world of its own.

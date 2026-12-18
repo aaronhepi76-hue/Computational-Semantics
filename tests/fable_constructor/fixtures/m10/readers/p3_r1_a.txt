@@ -1,0 +1,45 @@
+The text gives two accounts of year 1. The one it favours has fewer carriers than random mating would give. The other is the random-mating model it first computed and found to fall too slowly. Both accounts share the same inheritance and survival, so each is written as its own world.
+
+```
+world carrier_deficit
+  sexes female male
+  heredity copying
+  locus C: M R   # "Colour is controlled by a single gene with two forms."
+  per-organism 2
+  transmit mother 1   # "The sex of each parent made no difference."
+  transmit father 1   # "The sex of each parent made no difference."
+  shows moss: MM MR   # "Moss is dominant and rust is recessive."
+  shows rust: RR   # "Rust hoppers therefore carry two rust copies, and rust is recessive."
+  survive MM 1   # "Moss survived 1000 of 1000."
+  survive MR 1   # "carriers survive as well as pure moss"
+  survive RR 103/200   # "In year 1, rust young survived at 0.515 of the moss rate."
+  start RR 267/1000   # "starting from year 1's 267 rust per 1000"
+  start MR 21/50   # "about 42% of hoppers being carriers instead of the 50% random mating would give"
+  start MM 313/1000
+  years 17   # "This fits within sampling noise all the way to year 17."
+end
+
+world random_mating_start
+  sexes female male
+  heredity copying
+  locus C: M R   # "Colour is controlled by a single gene with two forms."
+  per-organism 2
+  transmit mother 1   # "The sex of each parent made no difference."
+  transmit father 1   # "The sex of each parent made no difference."
+  shows moss: MM MR   # "Moss is dominant and rust is recessive."
+  shows rust: RR   # "Rust hoppers therefore carry two rust copies, and rust is recessive."
+  survive MM 1   # "Moss survived 1000 of 1000."
+  survive MR 1   # "carriers survive as well as pure moss"
+  survive RR 103/200   # "In year 1, rust young survived at 0.515 of the moss rate."
+  start RR 267/1000   # "starting from year 1's 267 rust per 1000 and assuming random mating"
+  start MR 1/2   # "the 50% random mating would give"
+  start MM 233/1000
+  years 17
+end
+```
+
+Notes:
+- In the first world, carriers make up 420 of the 733 moss hoppers in year 1, about 57%. This matches the text's figure for moss × moss broods. In the second world the share is about 68%.
+- The text's other alternatives are not written as worlds:
+  - **Stronger early selection:** the language allows only one fixed survival chance per state, and the text gives no figure for the stronger rate.
+  - **A fertility cost to rust:** the language has no way to state it.

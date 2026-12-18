@@ -1026,3 +1026,121 @@ run.~~ [Corrected in fix round 1: such worlds are now run, E3, U3 and U4 of `sha
 tests running in order.~~ [Corrected in fix round 1: it also failed when run alone, and showed that a key was read, not
 that it was compared; it is replaced by a table from each key to the tests that assert it (section 16).] The report's opening paragraph is read from this file when the report is written, so it says what this file
 says at that time.
+
+## 16. Fix round 1: the review's findings and what changed
+
+A second agent re-ran the build at f689445 and read it (`.superpowers/bridge/m9_build/review.md`): its own reader,
+law, series, tolerances and draws agree with the build everywhere, and seven of its twenty changes to copies of the
+code passed the tests unnoticed. The orchestrating session ruled on each finding (`fix_round_1.md`). This section
+answers each finding by its number and says what changed; section 15 is corrected in place, with each correction
+marked. The round's expectations (16.1, 16.2, the instances and the independent law's worlds) were filed in 38cc3bb
+before the round's tests ran; before filing, the build agent had run the new worlds once through the runner and the
+independent law to see that they parse and run, and had printed S1's year-1 adults.
+
+### 16.1 A record worked by hand, for the summary routine (ruling 2)
+
+Kinds a, b; design 2 broods of 3 young per cross, 10 marked; two records with the same broods and survival
+{a 7, b 4} and {a 9, b 4}; years [{a 1/4, b 3/4}]. The broods, as counts of (a, b) in each of the two broods of a
+cross: a × a (3, 0), (1, 2); a × b (2, 1), (2, 1); b × a (0, 3), (3, 0); b × b (1, 2), (0, 3).
+
+- **B** (a cross's young of the kind over 2 · 3 = 6): a × a: a 4/6 = 2/3, b 2/6 = 1/3; a × b: a 2/3, b 1/3; b × a: a
+  3/6 = 1/2, b 1/2; b × b: a 1/6, b 5/6.
+- **V** (sample variance of the two counts, divisor 1): a × a: a's counts 3, 1, mean 2, (1 + 1)/1 = 2; b's 0, 2, also
+  2. a × b: 2, 2 and 1, 1: 0. b × a: 0, 3, mean 3/2, (9/4 + 9/4)/1 = 9/2, and likewise for b. b × b: 1, 0, mean 1/2,
+  (1/4 + 1/4)/1 = 1/2, and likewise for b.
+- **S** of the first record: a 7/10, b 4/10 = 2/5. Over the two records: a's mean (7/10 + 9/10)/2 = 4/5, its sample
+  standard deviation √(((−1/10)² + (1/10)²)/1) = √(1/50); b's mean 2/5, deviation 0. Every B and V deviation is 0.
+- **Y**: `1|a` 0.25, `1|b` 0.75, the same in both records.
+
+### 16.2 The weighting of parents by survival, by hand (ruling 4)
+
+The ruling asked for a cross of N1. N1's survival is equal within each of its kinds (dark: AA/off and Aa/off 1;
+pale: all three 3/5; grey one state), so in N1, as in the generator's family, drawing parents by x(s)·surv(s) within a
+kind is the same as drawing by x(s), and no cross of N1 can show it. The review's premise that N1's survival differs
+within a kind is mistaken. The world **S1** (`shapes_m9.l5`) is added for this: units X Y, n 2, one unit from each
+parent, no weight; kinds dk (XX, XY) and lt (YY); survival XX 1/5, XY 1, YY 1; start XX 1/2, XY 1/4 (YY 1/4).
+
+Cross dk × lt. Year-1 adult weights x·surv: XX 1/2 · 1/5 = 1/10, XY 1/4 · 1 = 1/4, YY 1/4. A mother of kind dk is XX
+with chance (1/10)/(1/10 + 1/4) = 2/7 and XY with 5/7; the father is YY. Y(XX, YY) = {XY 1}; Y(XY, YY) = {XY 1/2,
+YY 1/2}. So a young of the cross is dk with chance 2/7 · 1 + 5/7 · 1/2 = 9/14. Drawn by x alone the mother would be
+XX with 2/3 and the chance 2/3 + 1/3 · 1/2 = 5/6. For the tolerance, with p the chance given the mother (1 or 1/2):
+E[p(1 − p)] = 5/7 · 1/4 = 5/28; Var(p) = 2/7 · (5/14)² + 5/7 · (1/7)² = 50/1372 + 20/1372 = 5/98; one brood's count
+has variance 10 · 5/28 + 100 · 5/98 = 1175/98, and the per-draw share (8 broods of 10) variance 1175/(98 · 800) =
+47/3136, so σ_g = √47/56 ≈ 0.1224. A mean over N = 60 draws compared with the exact chance (one sample, 6.3's form):
+t = 4 · σ_g/√60 ≈ 0.0632. The test asserts the runner's law exactly (2/7, 5/7, the two Y and 9/14), the mean of the
+dk × lt B share of dk over the world-side draws at seeds 1 to 60 within t of 9/14, and that 5/6 lies beyond t
+(0.190 ≈ 3.0 t). In the generator's family survival is by kind, so no comparison with the generator tests this
+weighting; S1 is what does.
+
+### 16.3 Each finding
+
+| Finding | What changed |
+|---|---|
+| 1.1 No test holds the comparison rule | `test_compare_rule_on_constructed_summaries`: a difference just inside and just outside t in each of B, V and S, at t = 0, and in Y about 1e-12; section 15's counts filed after the run (`section15_table`, marked) and asserted against change by `test_section_15_table` |
+| 1.2 The shared summary routine | `test_summary_routine_worked_by_hand`, on the record of 16.1 |
+| 1.3 One parse for both sides | `test_G1_G2_are_the_generators_instances` runs `draw_instance` at 9101 and 9102 in the generator's process (`generator_m9.instance`) and finds `parameters(G1)` and `parameters(G2)`, start rounded as 4.1 says, and the tries 13 and 9. The opening paragraph says both sides read one parse. `_about` says `generator_parameters` was filed with the reader, from its output |
+| 1.4 Survival weighting not testable | S1 (16.2), `test_survival_weighting_by_S1` |
+| 1.5 Shapes M10 calls, not run | The second agent's law brought in as `fixtures/m9/indep_law_m9.py` (unchanged but for a comment header; it names no model or service); U3 (three units, weights in both sexes), U4 (four units, n 3), E3 (whole-state egg-pass keys, three egg states), E4 (a = 0, state-keyed egg factor) and S1 in `shapes_m9.l5`; `test_runner_against_the_independent_law` on all fourteen worlds on file: every Y(m, f) exactly, every series bit for bit, a draw made |
+| 1.6 Replay cannot fail | `test_replay_notices_a_changed_draw`: a small record whose first world-side draw has one survival count changed after drawing, and whose generator-side draw has one young moved between kinds, replayed through the driver's runners: `different` for both (fields `record`, `record.broods`), `same` for an unchanged draw. `run_replay` now takes a record and nothing else: tolerances recomputed from the record's `generator_parameters`, `draw_design`, `seeds` and `summaries` inputs, comparisons from the replayed draws and the record's inputs; the test's replay loads the log from disk. The replay's outcome stays in the report, as M3 has it; it is not filed |
+| 1.7 Record rules too loose | 7.2's dated addition, then `record.py` (ae9afb9); `test_record_refuses_draws_and_comparisons_that_contradict_their_reads` on a copy of the record: six of the second agent's seven probes refused; the seventh (a comparison with `match` flipped) accepted, since whether `match` is right is replay's to show |
+| 1.8 The folder check ran too early | A module-scope finaliser checks the brought-in folder's listing and digests after every test of the module |
+| 1.9 `test_every_expectation_is_read` | Replaced by `KEY_TESTS`, a table from each key to the tests that assert it, checked against the file's text (each named test exists and names its key); `reported_not_asserted` is named as a list no test asserts; it passes run alone |
+| 2.1 A2's 65.7 | Section 14: 65.7 = 4 × 16.43, in units of t/4; nothing rests on it |
+| 2.2 "Filed first" and the history | Section 15, corrections paragraph; `_about` of `expected_m9.json` |
+| 2.3 "From the generator's code alone" | 6.3, section 15 and `_tolerances_about` reworded: the generator's law for B and S, its draws for V summarised by the comparison's routine, at parameters the M9 reader derives |
+| 2.4 The opening paragraph | Rewritten: all four controls differ from G1's series; C1 against C2 equal exactly; one parse; what ties G1 and G2 to the generator; what the egg factor and the three- and four-unit worlds are compared with; what holds the rule and replay. 5.3's 4.4e-16 is reconciled with the table's 3.3e-16 |
+| 2.5 The three-decimal rule counted, not applied | `compare` applies it: a three-decimal value that differs is outside unless the second side's value lies within `years_abs` of a rounding boundary (`near_boundary`); `test_three_decimal_rule_each_branch`. As written, with the boundary's tolerance equal to the series' 1e-12, the rule can make no value outside that the 1e-12 rule leaves inside (two values within 1e-12 that round differently have a boundary between them, so the second lies within 1e-12 of it); the test shows each branch, the outside one with a tolerance of 1e-4. No outcome at the filed seeds changed |
+| 2.6 Other Python versions | The second agent's draws under 3.11.18, 3.12.3 and 3.13.18 are that agent's check (world side identical; generator side's broods, survival and text identical, years within 3.3e-16 under 3.11); no test holds them; replay under another version was not run |
+| 2.7 The generator's runner input | `GEN_RUNNER` lists `lang_m6.py`, `lang_m4.py` and `lang_m2.py`; a generator-side draw carries `parameters`, the content digest of the generator parameters it was made at; on replay `gen_runner` derives them again from the statement, and a difference replays `different`. The run of record was made again |
+| 2.8 Tests after the record change | Section 15 says only M2 to M6b ran after a0e9373; after ae9afb9 see 16.4 |
+| 2.9 | As 1.9 |
+| 2.10 | As 1.7; 7.2 says what the record does not check |
+| 3.1 2.51 | 2.50, marked in section 15 |
+| 3.2 "(at t = 0)" for V | Given in section 15's table |
+| 3.3 669 | 660 draws and 9 statements; the 28 refusals are not replayed (section 15) |
+| 3.4, 3.5 Table 2.2 | "two to four, different, one ASCII letter, case-sensitive" |
+| Ruling 16 | The sentence "A world that a search or a model writes is itself a conjecture" no longer stands as the owner's words in specifications 05 (two places), 10 and this one; each gives the owner's answer from the ledger and the sentence as the session's reading |
+
+### 16.4 What the round's runs showed
+
+The run of record was made again (`FABLE_SLA_SCALE=2.0`): `test_m9.py` 36 passed. Every comparison's counts are as
+in section 15's table, now filed (`section15_table`, marked as taken from the run) and asserted; the three-decimal
+rule, now applied, changed no outcome. The independent law and the runner agree on all fourteen worlds (Y exactly,
+series bit for bit). `draw_instance` at 9101 and 9102, in the generator's process, gives G1's and G2's parameters.
+S1's drawn dk × lt share lies within t of 9/14. Replay of the small record gives `different` for the two changed
+draws and `same` for the unchanged one; the full replay, from the record file, gives 669 `same`, and every tolerance
+and comparison recomputed from the record's inputs equals the recorded one. After the record change of ae9afb9,
+`test_m2.py` to `test_m6b.py`, `test_m8.py` and `test_manifest.py` together gave 327 passed (20 min); `test_m7.py`
+was not run (the orchestrating session runs the whole folder after this round).
+
+**The second agent's twenty changes, run again** on a copy of the repository at b88b0ff with its own `mutate.py`
+(only the folder it writes to changed): all twenty are noticed.
+
+| Change | Noticed by |
+|---|---|
+| reader drops `weight father` lines | `test_generator_parameters_and_folder`, `test_inputs_as_filed`, `test_comparisons_done_when`, `test_section_15_table` |
+| an ill-formed block's line (R4 78 → 79) | `test_ill_formed_blocks_refused_with_their_pairs` |
+| reader without `weight_not_used` | `test_ill_formed_blocks_refused_with_their_pairs` |
+| an exact transmission value | `test_transmission` |
+| runner ignoring whole-state egg keys | `test_runner_against_the_independent_law` |
+| one filed t × 1.5 | `test_inputs_as_filed` |
+| comparison rule `d > 10 t` | `test_compare_rule_on_constructed_summaries`, `test_section_15_table` |
+| comparison ignoring V and S | `test_compare_rule_on_constructed_summaries`, `test_section_15_table` |
+| summary routine's B divisor + 1 | `test_summary_routine_worked_by_hand`, `test_section_15_table` |
+| parents not weighted by survival | `test_survival_weighting_by_S1`, `test_draw_refused_on_both_sides` |
+| G2's expected match flipped | `test_comparisons_done_when` |
+| C4 made G1 in law with another digest | `test_comparisons_done_when`, `test_section_15_table` |
+| a pinned value's last digit | `test_pinned_binary64_values` |
+| the series' inner loop reversed | `test_pinned_binary64_values`, `test_runner_against_the_independent_law`, `test_section_15_table` |
+| the adults' sum reversed | the same three |
+| replay comparing nothing for draws | `test_replay_notices_a_changed_draw` |
+| replay's world runner returning the recorded payload | `test_replay_notices_a_changed_draw` |
+| the manifest's sha256 of gen.py | `test_manifest.py` (`test_copy_digest`) |
+| one byte of gen.py | `test_manifest.py`, `test_generator_parameters_and_folder`, the folder finaliser |
+| a file written beside the generator after the folder check | the folder finaliser (an error at the module's teardown) |
+
+**What the round does not show.** The tests are held against these twenty changes, not against every change. The
+record still does not recompute a comparison's `match` on append, and two world-side sets may read any world's
+tolerance. The three-decimal rule, as written, cannot by itself put a value outside (2.5 in 16.3). The draws of other
+Python versions are the second agent's check and held by no test; no replay was run under another version, and no
+second machine was tried. S1 shows the weighting by survival in one cross of one world.

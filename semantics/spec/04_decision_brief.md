@@ -1992,3 +1992,96 @@ audit cycles "until the revisions become pedantic". The proposal is `semantics/s
   fixed. Two findings against the M2 specification are recorded in the as-built file. The index
   of the proposal, section 2c, keeps the state of each later milestone; from here the ledger
   gets one entry when the build is finished, with the questions for the owner.
+
+### The constructor's first build is finished: what is missing, and the questions for the owner (2026-12-18)
+
+The milestones M1 to M10 of `semantics/spec/06_constructor_bridge/` are built, each re-run and read by a
+second agent and fixed; the index's section 2c has a paragraph on each with what stands against it. This
+entry is the one the owner asked for at the end of the build ("Finish build first, look at what's missing,
+ask good questions, then start again"). Nothing built is approved by being built, and the proposal's files
+01, 02 and 03 are as the owner left them ("Continue without revising").
+
+- **What exists.** A language for stating accounts, worlds, families of variants and claims; a record of
+  every source, statement, check and result that can be replayed; two critics on one statement (the runner
+  and the checker); retention relations over a family of worlds; six operators that vary filed accounts
+  without reading how they fare; a search for a world that separates two accounts; a route from a model's
+  prose to statements; world lines for a sexed organism; and one measured run on a world that was sealed
+  until the accounts were filed.
+- **What the build showed about conjecturing.** The operators recombine parts already in the pool. On the
+  first case they gave 110 outputs of which 46 fall in nine groups that no world on file tells apart, and
+  in the measured run none of their 80 outputs was kept. Every account that was kept came from a model
+  session writing in its own words and a second model session turning the words into statements. No part
+  of the machine forms a question, and nothing reads a refutation back to shape the next proposal or the
+  next test. So the conjecturing, as built, is done by the model, and the machine is a record and two
+  critics around it.
+- **What it showed about criticism.** In the first case the outcome of every search for a separating world
+  was fixed beforehand by how the sets were built. In the measured run the three retention criteria did
+  not decide among the survivors, which state one mechanism with different numbers, and in the main arm
+  the rule for further records refused every request for a later year. The checker's "certified" for the gene-level
+  account is a comparison with a target line that is that account's own update; for a coarse part that
+  answers for several fine parts it does not settle, and the earlier bench's "certified" there was a
+  relation compared with its copy. The mark for a pass that only repeats the world's own lines is decided
+  by the text of the claim and changes with its spelling.
+- **What it showed about the language and the worlds.** The language's words carry the gene-level form: a
+  reader handed the sheet wrote the runner's own quantity character for character, and every gene-level
+  account a reader wrote was the runner's step. The line for unfair passing was written by agents who knew
+  the answer. Every world is a model's or a specification writer's; none is admitted, and nothing observes
+  (as the owner decided). The measured run's hidden world turned out to be the example world printed on
+  the sealing sheet and on every reader's sheet with two things added; only one of its three mechanism
+  parts was on no sheet, and proposers stated that part first in every survivor. Every session in that run
+  is of one model family except the proposers of the outside arm.
+- **What it showed about the build itself.** The record enforces less than its specifications say (audit
+  17: 69 of 97 leads stand, none changing a reported figure); guards that keep an operator or a search from
+  reading a verdict were got past twice inside one process; some checker cells move between a timeout and a
+  settled outcome with the machine's load, and one test of M7 failed for that reason in a whole-folder run
+  and is being run again alone. The canonical text has three weighty leads from audit 16 waiting for the
+  owner's reading of the text.
+- **Question 1: where the conjecturing should live in the second pass.** Three ways are open: (a) operators
+  that read a refutation (the failed condition, the pair, the witness) and build the next variant from it,
+  which the owner's answer of 2026-12-17 allows where the verdict adds missing detail and can be used to
+  criticise; (b) the model as the standing proposer, with the machine as record and critics, as the
+  measured run was; (c) a way for an account to introduce a term of its own, so that a new part can be made
+  and not only recombined. If not told otherwise the second pass builds (a) and (c) on the first case and
+  keeps (b) beside them as the comparison. A job on (a) was given to two outside agents at the owner's
+  request; what they return is judged here and enters the repository only as a checked lead.
+- **Question 2: what the language's words may carry.** With `share` and the passing line in the language,
+  the gene-level account is one line that an enumeration reaches, so the first case cannot show a new kind
+  of account being made. If not told otherwise the second pass states the first case again in a language
+  without those words, in which the gene-level quantity has to be defined by the account that uses it, and
+  takes whatever further detail on the case the owner gives ("although I will add more detail soon").
+- **Question 3: when a pass counts.** The owner's marks are that a verdict adds detail that was missing and
+  can be used to criticise. Three tests are possible for a pass that adds nothing: by the claim's text (as
+  built), by its structure, or by whether some stated world or stated rival exists on which the same check
+  fails. If not told otherwise the second pass uses the third and reports a pass with no such world or
+  rival as a repetition of the world.
+- **Question 4: who writes the hidden world.** A measured run can only fail if the hidden world is written
+  apart from every sheet and by something other than the proposers' kind. If not told otherwise the next
+  run has no example world on any sheet, several hidden worlds, and neighbours of the same mechanism with
+  other numbers in the table; a writer of another model family needs the owner's word on spending, which
+  is asked in conversation and not here.
+- **Question 5: numbers fitted from the first records.** An account whose words give no numbers has them
+  fitted from the first record set. If not told otherwise the second pass judges retention on the
+  mechanism, reports fitted numbers with their spread and not as kept or refused, and counts a number as
+  part of the account only where the account's words or parts give it.
+- **Decided by the orchestrating session for the second pass, and reversible.** Operators and searches
+  written by a model run in a process of their own that is handed statements only; the record's rules
+  become a schema with a checker in place of tests by example, with audit 17's list fixed; the corrections
+  collected against the proposal's text are made when the owner lifts "continue without revising", and
+  not before.
+- **Words of the owner that the proposal quotes and the ledger had not recorded.** On blindness: "Can you
+  explain why the selection has to be blind? We already know there are mechanical constraints that apply
+  to any variation given the hard to vary property. Blind just means random variation.." On the model's
+  role: "That requires human input. And exploration of multiple different semantic interpretations. This
+  is exactly the role I envisioned an LLM to have. A semantic parser." On a tie between two accounts:
+  "You've already stated the language can distinguish, so it's either the contents that are missing, or
+  the search that wasn't exhaustive enough. Which is it?" The M8 and M10 specifications also rest on five
+  remarks of the owner's on writing for a model reader: authoritative wording tends to bring early
+  agreement; filling a form can use up a model's reasoning; asking a model to generalise can bring
+  confabulation and loops; asking for ten ranked answers can bring divergence; and the mention of a
+  checker, a grader or an answer sheet can set a model searching for it. Three specifications had put in
+  quotation marks, as the owner's, a sentence that was this session's reading of the owner's answer of
+  2026-12-17; they were corrected in M9's fix round. The proposal's phrase "a testing rule the owner
+  accepts" has no acceptance on record: the tolerance and retention rules in the milestones are the
+  specifications' own.
+- **Cost, on the harness measure.** The sub-agents of the proposal, its rounds and the build together:
+  about 22.9 million tokens, a floor, not counting the orchestrating session.

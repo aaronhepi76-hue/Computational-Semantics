@@ -403,7 +403,11 @@ staters uses the driver's own code. No model or service is named in the reposito
 ## 3. What waits for the owner
 
 The twelve decisions of `01_bridge_theory.md`, section 9, of which the owner has answered items 1 and 3 and item 8 in part, and
-the candidates S-1, S-2, S-3, S-5 and S-6 of its section 6. They are recorded in the ledger, `semantics/spec/04_decision_brief.md`, in the last subsection of
-its section 8. Under the repository's rule that formal specs are audited before production code is written, no
+the candidates S-1, S-2, S-3, S-5 and S-6 of its section 6. They are recorded in the ledger, `semantics/spec/04_decision_brief.md`, in the subsection of
+its section 8 headed "Proposal for a constructor above the checker". Under the repository's rule that formal specs are audited before production code is written, no
 milestone that adds production code starts before its own specification has been written and audited (M2 is
 the first).
+
+The build of M1 to M10 is finished. What it left missing, five questions for the owner with what the second
+pass does if not told otherwise, and the words of the owner that this proposal quotes are in the ledger's entry
+"The constructor's first build is finished" (2026-12-18), after the entry for this proposal.

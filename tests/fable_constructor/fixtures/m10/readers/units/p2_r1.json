@@ -1,0 +1,239 @@
+{
+ "reply": [
+  {
+   "id": "U1",
+   "text": "What's going on with the fen hoppers",
+   "kind": "heading"
+  },
+  {
+   "id": "U2",
+   "text": "In short: coat colour is a single gene.",
+   "kind": "sentence"
+  },
+  {
+   "id": "U3",
+   "text": "Moss is dominant and rust is recessive.",
+   "kind": "sentence"
+  },
+  {
+   "id": "U4",
+   "text": "Rust young survive to breed only about half as often as moss young, so the rust allele is being weeded out, as expected for selection against a recessive.",
+   "kind": "sentence"
+  },
+  {
+   "id": "U5",
+   "text": "One feature doesn't fit cleanly: the first year's drop is too steep, and too few moss×moss broods produced rust young.",
+   "kind": "sentence"
+  },
+  {
+   "id": "U6",
+   "text": "Both point to something unusual about the year-1 population, most likely a shortage of heterozygous moss (carriers).",
+   "kind": "sentence"
+  },
+  {
+   "id": "U7",
+   "text": "1. The broods: moss dominant, rust recessive",
+   "kind": "heading"
+  },
+  {
+   "id": "U8",
+   "text": "Rust × rust always gives 10 rust in 8 of 8 broods, so rust breeds true and rust animals carry only the rust allele.",
+   "kind": "list item"
+  },
+  {
+   "id": "U9",
+   "text": "Moss × rust, taking both directions together, splits about 1:1 in 10 of 16 broods. Those moss parents were carriers (M/r). The other 6 broods were all moss, so those moss parents carried two moss alleles (M/M). A carrier parent would produce 10 moss out of 10 only about once in 1,000 broods.",
+   "kind": "list item"
+  },
+  {
+   "id": "U10",
+   "text": "Moss × moss gives all moss in 8 of 8 broods. Rust young can appear here only when both parents are carriers, in roughly a 3:1 ratio.",
+   "kind": "list item"
+  },
+  {
+   "id": "U11",
+   "text": "2. Selection",
+   "kind": "heading"
+  },
+  {
+   "id": "U12",
+   "text": "Rust survival is 515/1000 and moss survival is 1000/1000, so rust has a selection coefficient s ≈ 0.485 against it.",
+   "kind": "sentence"
+  },
+  {
+   "id": "U13",
+   "text": "Heterozygotes look and survive like moss, so the rust allele hides in carriers and declines ever more slowly as it becomes rare.",
+   "kind": "sentence"
+  },
+  {
+   "id": "U14",
+   "text": "Starting from year 2's count (160 rust, allele frequency q ≈ 0.40) and applying only that survival difference, the model matches the counts closely:",
+   "kind": "sentence"
+  },
+  {
+   "id": "U15",
+   "text": "| year | predicted rust per 1000 | observed |",
+   "kind": "table"
+  },
+  {
+   "id": "U16",
+   "text": "|---|---|---|",
+   "kind": "table"
+  },
+  {
+   "id": "U17",
+   "text": "| 3 | 122 | 127 |",
+   "kind": "table"
+  },
+  {
+   "id": "U18",
+   "text": "| 5 | 76 | 66 |",
+   "kind": "table"
+  },
+  {
+   "id": "U19",
+   "text": "| 8 | 42 | 37 |",
+   "kind": "table"
+  },
+  {
+   "id": "U20",
+   "text": "| 11 | 26 | 26 |",
+   "kind": "table"
+  },
+  {
+   "id": "U21",
+   "text": "| 14 | 18 | 22 |",
+   "kind": "table"
+  },
+  {
+   "id": "U22",
+   "text": "| 17 | 13 | 16 |",
+   "kind": "table"
+  },
+  {
+   "id": "U23",
+   "text": "Every year from 2 onward is consistent with this one cause.",
+   "kind": "sentence"
+  },
+  {
+   "id": "U24",
+   "text": "Year 15's count of 8 is a little low but within chance.",
+   "kind": "sentence"
+  },
+  {
+   "id": "U25",
+   "text": "3. What doesn't fit: year 1",
+   "kind": "heading"
+  },
+  {
+   "id": "U26",
+   "text": "The first drop is too large. Suppose year 1 followed random-mating proportions, so 267 rust means q ≈ 0.52. The survival difference would then predict about 198 rust in year 2, but only 160 were seen. That gap is about 3 sampling errors, and making year 1 fit would need it to be roughly 4 sampling errors off. Chance is unlikely to explain it.",
+   "kind": "list item"
+  },
+  {
+   "id": "U27",
+   "text": "Too few carrier × carrier pairings. Under random-mating proportions, about 68% of year-1 moss would be carriers. That would make roughly 3 to 4 of the 8 moss×moss pairs carrier × carrier, and they would show some rust young. None did, which has a probability of about 1%.",
+   "kind": "list item"
+  },
+  {
+   "id": "U28",
+   "text": "My explanation: the year-1 population had fewer heterozygotes than random mating predicts.",
+   "kind": "sentence"
+  },
+  {
+   "id": "U29",
+   "text": "That could happen if it was a recent mixture of two groups with different rust frequencies, or if there was inbreeding or assortative mating.",
+   "kind": "sentence"
+  },
+  {
+   "id": "U30",
+   "text": "For year 2 to come out at q = 0.40, about 42% of year-1 young would need to be carriers rather than the expected ~50%.",
+   "kind": "sentence"
+  },
+  {
+   "id": "U31",
+   "text": "That is about 57% of moss rather than 68%.",
+   "kind": "sentence"
+  },
+  {
+   "id": "U32",
+   "text": "This fits both oddities better: no segregating moss×moss broods becomes about a 5% event.",
+   "kind": "sentence"
+  },
+  {
+   "id": "U33",
+   "text": "It also still agrees with the 10 of 16 carriers seen in the moss × rust crosses.",
+   "kind": "sentence"
+  },
+  {
+   "id": "U34",
+   "text": "One generation of random mating would remove the deficit, which matches the clean fit from year 2 on.",
+   "kind": "sentence"
+  },
+  {
+   "id": "U35",
+   "text": "Alternatives I can't rule out:",
+   "kind": "sentence"
+  },
+  {
+   "id": "U36",
+   "text": "Selection on rust was harsher in year 1 alone, for example lower fertility in rust survivors that the survival count doesn't capture.",
+   "kind": "list item"
+  },
+  {
+   "id": "U37",
+   "text": "The year-1 moss×moss result is just a fluke.",
+   "kind": "list item"
+  },
+  {
+   "id": "U38",
+   "text": "A minor oddity: moss mothers mated to rust fathers were carriers in 7 of 8 broods, but moss fathers mated to rust mothers were carriers in only 3 of 8.",
+   "kind": "sentence"
+  },
+  {
+   "id": "U39",
+   "text": "That difference isn't statistically convincing (p ≈ 0.1) and is probably chance.",
+   "kind": "sentence"
+  },
+  {
+   "id": "U40",
+   "text": "Still, it is worth checking for a sex-linked or maternal effect.",
+   "kind": "sentence"
+  },
+  {
+   "id": "U41",
+   "text": "Records that would help",
+   "kind": "heading"
+  },
+  {
+   "id": "U42",
+   "text": "More broods with parents taken in year 1:",
+   "kind": "list item"
+  },
+  {
+   "id": "U43",
+   "text": "Moss × rust in both directions, to measure the carrier fraction among moss precisely. Is it nearer 57% (deficit) or 68% (random mating)? Is the difference between directions real?",
+   "kind": "list item"
+  },
+  {
+   "id": "U44",
+   "text": "Moss × moss, to see whether 3:1 broods ever appear.",
+   "kind": "list item"
+  },
+  {
+   "id": "U45",
+   "text": "The same crosses with parents taken in a later year (e.g. year 5 or 10). If the carrier fraction there matches random-mating expectations (2pq/(p²+2pq)), the deficit was confined to year 1.",
+   "kind": "list item"
+  },
+  {
+   "id": "U46",
+   "text": "Survival of young hatched in later years (e.g. years 2, 8, 15). If rust survival stays around 51%, a single constant viability difference explains the decline. If year 1 was unusual, these records would show it.",
+   "kind": "list item"
+  },
+  {
+   "id": "U47",
+   "text": "Counts of young in more years, or larger samples, if available. These would tighten the estimate of the year 1→2 drop and of the slow late-stage decline.",
+   "kind": "list item"
+  }
+ ]
+}

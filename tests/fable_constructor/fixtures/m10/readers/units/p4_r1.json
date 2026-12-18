@@ -1,0 +1,274 @@
+{
+ "reply": [
+  {
+   "id": "U1",
+   "text": "What I think is going on with the fen hoppers",
+   "kind": "heading"
+  },
+  {
+   "id": "U2",
+   "text": "Short answer",
+   "kind": "heading"
+  },
+  {
+   "id": "U3",
+   "text": "Colour is most likely set by a single gene with two forms.",
+   "kind": "sentence"
+  },
+  {
+   "id": "U4",
+   "text": "The rust form is recessive and moss is dominant.",
+   "kind": "sentence"
+  },
+  {
+   "id": "U5",
+   "text": "Rust hoppers survive to breed only about half as often as moss hoppers, so selection is steadily removing rust from the east pools.",
+   "kind": "sentence"
+  },
+  {
+   "id": "U6",
+   "text": "The decline slows as rust becomes rare, because most rust copies then sit hidden in moss carriers.",
+   "kind": "sentence"
+  },
+  {
+   "id": "U7",
+   "text": "The survival figures and the 17-year counts agree well.",
+   "kind": "sentence"
+  },
+  {
+   "id": "U8",
+   "text": "One part of the brood records does not fit, though: no moss × moss brood produced a rust young, and I expected several to.",
+   "kind": "sentence"
+  },
+  {
+   "id": "U9",
+   "text": "What fits",
+   "kind": "heading"
+  },
+  {
+   "id": "U10",
+   "text": "Rust × rust broods (8 of 8 all rust).",
+   "kind": "sentence"
+  },
+  {
+   "id": "U11",
+   "text": "Two recessives can only produce recessives, so this fits.",
+   "kind": "sentence"
+  },
+  {
+   "id": "U12",
+   "text": "Moss × rust broods (16 broods).",
+   "kind": "sentence"
+  },
+  {
+   "id": "U13",
+   "text": "The broods split into two clear groups:",
+   "kind": "sentence"
+  },
+  {
+   "id": "U14",
+   "text": "10 of the 16 are roughly 50:50 (between 3:7 and 7:3). These are what a hidden-carrier moss parent crossed with a rust parent should give.",
+   "kind": "list item"
+  },
+  {
+   "id": "U15",
+   "text": "6 of the 16 are 10:0 moss. These are what a pure-moss parent should give.",
+   "kind": "list item"
+  },
+  {
+   "id": "U16",
+   "text": "That makes about 62% of the year-1 moss parents carriers.",
+   "kind": "sentence"
+  },
+  {
+   "id": "U17",
+   "text": "Under random mating, the year-1 counts predict about 68%: rust at hatching is 0.267, so the rust form's share is about 0.52.",
+   "kind": "sentence"
+  },
+  {
+   "id": "U18",
+   "text": "Those two figures agree well.",
+   "kind": "sentence"
+  },
+  {
+   "id": "U19",
+   "text": "Survival and the population trend.",
+   "kind": "sentence"
+  },
+  {
+   "id": "U20",
+   "text": "Rust survival of 0.515 means about 0.49 selection against rust, acting only on rust hoppers.",
+   "kind": "sentence"
+  },
+  {
+   "id": "U21",
+   "text": "Projecting forward from each year's count with that figure tracks the data closely:",
+   "kind": "sentence"
+  },
+  {
+   "id": "U22",
+   "text": "| year | predicted rust next year | observed |",
+   "kind": "table"
+  },
+  {
+   "id": "U23",
+   "text": "|---|---|---|",
+   "kind": "table"
+  },
+  {
+   "id": "U24",
+   "text": "| 2→3 | 0.122 | 0.127 |",
+   "kind": "table"
+  },
+  {
+   "id": "U25",
+   "text": "| 3→4 | 0.099 | 0.098 |",
+   "kind": "table"
+  },
+  {
+   "id": "U26",
+   "text": "| 5→6 | 0.054 | 0.060 |",
+   "kind": "table"
+  },
+  {
+   "id": "U27",
+   "text": "| 9→10 | 0.032 | 0.031 |",
+   "kind": "table"
+  },
+  {
+   "id": "U28",
+   "text": "| 10→11 | 0.027 | 0.026 |",
+   "kind": "table"
+  },
+  {
+   "id": "U29",
+   "text": "After about year 12 the observed counts (22, 22, 8, 13, 16) bounce around a slowly falling trend.",
+   "kind": "sentence"
+  },
+  {
+   "id": "U30",
+   "text": "With only 1000 sampled per year, that is ordinary sampling noise.",
+   "kind": "sentence"
+  },
+  {
+   "id": "U31",
+   "text": "The one weak spot is year 1→2: I predicted about 0.20 and the count was 0.16, which is about 3 standard errors off.",
+   "kind": "sentence"
+  },
+  {
+   "id": "U32",
+   "text": "It could be chance, a high year-1 sample, or slightly stronger selection that year.",
+   "kind": "sentence"
+  },
+  {
+   "id": "U33",
+   "text": "What happens next.",
+   "kind": "sentence"
+  },
+  {
+   "id": "U34",
+   "text": "Rust should keep falling, but only slowly, and it will linger for a long time.",
+   "kind": "sentence"
+  },
+  {
+   "id": "U35",
+   "text": "Most rust copies are now in healthy moss carriers, where selection cannot reach them.",
+   "kind": "sentence"
+  },
+  {
+   "id": "U36",
+   "text": "What doesn't fit",
+   "kind": "heading"
+  },
+  {
+   "id": "U37",
+   "text": "Moss × moss broods: 8 of 8 were all moss.",
+   "kind": "sentence"
+  },
+  {
+   "id": "U38",
+   "text": "From the carrier rate above, about 37–46% of random moss × moss pairs should be two carriers.",
+   "kind": "sentence"
+  },
+  {
+   "id": "U39",
+   "text": "Such a pair shows at least one rust young in a brood of ten 94% of the time, with rust at about a quarter.",
+   "kind": "sentence"
+  },
+  {
+   "id": "U40",
+   "text": "So I expected 3 or 4 of the 8 broods to contain rust.",
+   "kind": "sentence"
+  },
+  {
+   "id": "U41",
+   "text": "The chance of seeing none is roughly 1–3%.",
+   "kind": "sentence"
+  },
+  {
+   "id": "U42",
+   "text": "Possible explanations:",
+   "kind": "sentence"
+  },
+  {
+   "id": "U43",
+   "text": "Chance. It is unlikely but not impossible.",
+   "kind": "list item"
+  },
+  {
+   "id": "U44",
+   "text": "Non-random choice of parents for those pairings, such as established pairs or animals from one pool.",
+   "kind": "list item"
+  },
+  {
+   "id": "U45",
+   "text": "Something genetic I'm not seeing. I checked whether the gene could sit on a sex chromosome (in either sex system), or whether rust might be dominant instead. Each of those breaks other parts of the records, so neither works.",
+   "kind": "list item"
+  },
+  {
+   "id": "U46",
+   "text": "A weaker hint of a difference between reciprocal crosses.",
+   "kind": "sentence"
+  },
+  {
+   "id": "U47",
+   "text": "Moss mother × rust father gave 7 of 8 split broods.",
+   "kind": "sentence"
+  },
+  {
+   "id": "U48",
+   "text": "Rust mother × moss father gave only 3 of 8.",
+   "kind": "sentence"
+  },
+  {
+   "id": "U49",
+   "text": "A test for whether that difference is real gives p ≈ 0.12, so it is probably noise, but it would be worth a check.",
+   "kind": "sentence"
+  },
+  {
+   "id": "U50",
+   "text": "Records that would help",
+   "kind": "heading"
+  },
+  {
+   "id": "U51",
+   "text": "More moss × moss broods with parents from year 1 (say 30 or more). This is the key test. If my reading is right, about 40% should be split broods at roughly 3 moss to 1 rust.",
+   "kind": "list item"
+  },
+  {
+   "id": "U52",
+   "text": "Moss × rust and moss × moss broods with parents from a late year (e.g. year 15–17). The model predicts the carrier share among moss should have fallen to about 20–25%. Far fewer split broods would show that rust is being purged even from carriers.",
+   "kind": "list item"
+  },
+  {
+   "id": "U53",
+   "text": "Reciprocal moss × rust crosses in larger numbers. These would settle whether the mother/father difference is real.",
+   "kind": "list item"
+  },
+  {
+   "id": "U54",
+   "text": "Survival of young hatched in a few later years (e.g. years 8 and 16). These would check whether selection against rust stays at about 0.5. They would also show whether the year 1→2 drop reflects a stronger selection pulse.",
+   "kind": "list item"
+  }
+ ]
+}

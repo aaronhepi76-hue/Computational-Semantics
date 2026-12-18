@@ -1,0 +1,686 @@
+{
+ "reply": [
+  {
+   "id": "U1",
+   "text": "<invoke name=\"Bash\">",
+   "kind": "sentence"
+  },
+  {
+   "id": "U2",
+   "text": "<parameter name=\"command\">mkdir -p /tmp/fen && cat > /tmp/fen/fit.py <<'EOF'",
+   "kind": "sentence"
+  },
+  {
+   "id": "U3",
+   "text": "import math",
+   "kind": "sentence"
+  },
+  {
+   "id": "U4",
+   "text": "obs=[752,519,403,326,277,172,167,118,98,68,76,82,52,53,43,52,39]",
+   "kind": "sentence"
+  },
+  {
+   "id": "U5",
+   "text": "old=[267,160,127,98,66,60,54,37,37,31,26,28,22,22,8,13,16]",
+   "kind": "sentence"
+  },
+  {
+   "id": "U6",
+   "text": "def traj(q,s,n=17):",
+   "kind": "sentence"
+  },
+  {
+   "id": "U7",
+   "text": "out=[]",
+   "kind": "sentence"
+  },
+  {
+   "id": "U8",
+   "text": "for _ in range(n):",
+   "kind": "sentence"
+  },
+  {
+   "id": "U9",
+   "text": "out.append(q*q)",
+   "kind": "sentence"
+  },
+  {
+   "id": "U10",
+   "text": "q=q(1-s*q)/(1-s*q*q)",
+   "kind": "sentence"
+  },
+  {
+   "id": "U11",
+   "text": "return out",
+   "kind": "sentence"
+  },
+  {
+   "id": "U12",
+   "text": "def nll(q,s,data,N):",
+   "kind": "sentence"
+  },
+  {
+   "id": "U13",
+   "text": "return -sum(k*math.log(p)+(N-k)math.log(1-p) for k,p in zip(data,traj(q,s)))",
+   "kind": "sentence"
+  },
+  {
+   "id": "U14",
+   "text": "def best(data,N,sfix=None):",
+   "kind": "sentence"
+  },
+  {
+   "id": "U15",
+   "text": "b=None",
+   "kind": "sentence"
+  },
+  {
+   "id": "U16",
+   "text": "for qi in range(400,600):",
+   "kind": "sentence"
+  },
+  {
+   "id": "U17",
+   "text": "q=qi/1000",
+   "kind": "sentence"
+  },
+  {
+   "id": "U18",
+   "text": "for si in ([int(sfix*1000)] if sfix else range(300,800,2)):",
+   "kind": "sentence"
+  },
+  {
+   "id": "U19",
+   "text": "s=si/1000;v=nll(q,s,data,N)",
+   "kind": "sentence"
+  },
+  {
+   "id": "U20",
+   "text": "if b is None or v<b[0]: b=(v,q,s)",
+   "kind": "sentence"
+  },
+  {
+   "id": "U21",
+   "text": "return b",
+   "kind": "sentence"
+  },
+  {
+   "id": "U22",
+   "text": "for name,d,N in [(\"new\",obs,3000),(\"old\",old,1000)]:",
+   "kind": "sentence"
+  },
+  {
+   "id": "U23",
+   "text": "f=best(d,N)",
+   "kind": "sentence"
+  },
+  {
+   "id": "U24",
+   "text": "g=best(d,N,0.485)",
+   "kind": "sentence"
+  },
+  {
+   "id": "U25",
+   "text": "print(name,\"free\",f,\"s=.485\",g,\"LR\",2(g[0]-f[0]))",
+   "kind": "sentence"
+  },
+  {
+   "id": "U26",
+   "text": "_,q,s=f",
+   "kind": "sentence"
+  },
+  {
+   "id": "U27",
+   "text": "print([round(N*x) for x in traj(q,s)])",
+   "kind": "sentence"
+  },
+  {
+   "id": "U28",
+   "text": "joint with survival data 515/1000",
+   "kind": "heading"
+  },
+  {
+   "id": "U29",
+   "text": "b=None",
+   "kind": "sentence"
+  },
+  {
+   "id": "U30",
+   "text": "for qi in range(450,560):",
+   "kind": "sentence"
+  },
+  {
+   "id": "U31",
+   "text": "for si in range(400,700,2):",
+   "kind": "sentence"
+  },
+  {
+   "id": "U32",
+   "text": "q=qi/1000;s=si/1000",
+   "kind": "sentence"
+  },
+  {
+   "id": "U33",
+   "text": "v=nll(q,s,obs,3000)+nll(q,s,old,1000)-(515*math.log(1-s)+485*math.log(s))",
+   "kind": "sentence"
+  },
+  {
+   "id": "U34",
+   "text": "if b is None or v<b[0]: b=(v,q,s)",
+   "kind": "sentence"
+  },
+  {
+   "id": "U35",
+   "text": "print(\"joint\",b)",
+   "kind": "sentence"
+  },
+  {
+   "id": "U36",
+   "text": "EOF",
+   "kind": "sentence"
+  },
+  {
+   "id": "U37",
+   "text": "python3 -I /tmp/fen/fit.py</parameter>",
+   "kind": "sentence"
+  },
+  {
+   "id": "U38",
+   "text": "</invoke>",
+   "kind": "sentence"
+  },
+  {
+   "id": "U39",
+   "text": "<invoke name=\"Bash\">",
+   "kind": "sentence"
+  },
+  {
+   "id": "U40",
+   "text": "<parameter name=\"command\">python3 -I /tmp/fen/fit.py 2>&1 | head -20</parameter>",
+   "kind": "sentence"
+  },
+  {
+   "id": "U41",
+   "text": "</invoke>",
+   "kind": "sentence"
+  },
+  {
+   "id": "U42",
+   "text": "<invoke name=\"Bash\">",
+   "kind": "sentence"
+  },
+  {
+   "id": "U43",
+   "text": "<parameter name=\"command\">cd /tmp/fen && python3 -I fit.py",
+   "kind": "sentence"
+  },
+  {
+   "id": "U44",
+   "text": "echo EXIT $?</parameter>",
+   "kind": "sentence"
+  },
+  {
+   "id": "U45",
+   "text": "</invoke>",
+   "kind": "sentence"
+  },
+  {
+   "id": "U46",
+   "text": "What the new records show",
+   "kind": "heading"
+  },
+  {
+   "id": "U47",
+   "text": "In short: the new records support the simple picture and do not support the extra explanation I offered last time.",
+   "kind": "sentence"
+  },
+  {
+   "id": "U48",
+   "text": "Colour is one gene, with moss dominant over rust.",
+   "kind": "sentence"
+  },
+  {
+   "id": "U49",
+   "text": "Rust young survive to breed about half as often as moss young, and that alone accounts for the steady decline of rust.",
+   "kind": "sentence"
+  },
+  {
+   "id": "U50",
+   "text": "The year-1 oddities I flagged earlier (too few moss carriers, the difference between reciprocal crosses) now look like chance in small samples.",
+   "kind": "sentence"
+  },
+  {
+   "id": "U51",
+   "text": "1. The broods confirm simple dominance",
+   "kind": "heading"
+  },
+  {
+   "id": "U52",
+   "text": "Rust × rust: all 24 broods were all rust, so rust still breeds true.",
+   "kind": "list item"
+  },
+  {
+   "id": "U53",
+   "text": "Moss × rust: 17 of 24 broods produced both kinds. Pooled across those broods, 49% of young were moss, which fits the 1:1 expected when a carrier mates with rust.",
+   "kind": "list item"
+  },
+  {
+   "id": "U54",
+   "text": "Rust × moss: 19 of 24 broods produced both kinds, with 47% moss. Again 1:1.",
+   "kind": "list item"
+  },
+  {
+   "id": "U55",
+   "text": "Moss × moss: 10 of 24 broods now produce rust young, and those broods are 30% rust overall, close to the 3:1 (25%) expected when two carriers mate. Last time 0 of 8 did, which was the main oddity.",
+   "kind": "list item"
+  },
+  {
+   "id": "U56",
+   "text": "2. My heterozygote-deficit idea doesn't hold up",
+   "kind": "heading"
+  },
+  {
+   "id": "U57",
+   "text": "How common carriers are among year-1 moss. In the crosses with rust, 46 of 64 moss parents were carriers (72%), counting the earlier broods. If year 1 were a randomly mating population with rust at about 25%, about 67% of moss should be carriers. The deficit idea needed about 57%, and the data don't support that.",
+   "kind": "list item"
+  },
+  {
+   "id": "U58",
+   "text": "Moss × moss. Under random mating, about 42% of these broods should produce rust young. The new 10 of 24 matches that. Even pooling in the earlier 0 of 8 gives 10 of 32, only about 1 standard deviation low.",
+   "kind": "list item"
+  },
+  {
+   "id": "U59",
+   "text": "Reciprocal crosses. The earlier mother/father difference (7 of 8 against 3 of 8 carriers) is now 17 against 19 of 24. So there's no sign of sex-linkage or a maternal effect.",
+   "kind": "list item"
+  },
+  {
+   "id": "U60",
+   "text": "This also suggests that carriers survive as well as moss.",
+   "kind": "sentence"
+  },
+  {
+   "id": "U61",
+   "text": "If carriers did worse, they would be scarcer than random mating predicts, and they aren't.",
+   "kind": "sentence"
+  },
+  {
+   "id": "U62",
+   "text": "3. The counts fit selection against the recessive",
+   "kind": "heading"
+  },
+  {
+   "id": "U63",
+   "text": "Year 1 now shows 752 rust out of 3000 (25.1%), so the rust allele frequency q is about 0.50.",
+   "kind": "sentence"
+  },
+  {
+   "id": "U64",
+   "text": "Applying only the measured survival cost (s ≈ 0.485, rust surviving at 515/1000) gives these predictions.",
+   "kind": "sentence"
+  },
+  {
+   "id": "U65",
+   "text": "I worked them out by hand, because my quick script's output didn't display.",
+   "kind": "sentence"
+  },
+  {
+   "id": "U66",
+   "text": "| year | predicted rust per 3000 | observed |",
+   "kind": "table"
+  },
+  {
+   "id": "U67",
+   "text": "|---|---|---|",
+   "kind": "table"
+  },
+  {
+   "id": "U68",
+   "text": "| 2 | 559 | 519 |",
+   "kind": "table"
+  },
+  {
+   "id": "U69",
+   "text": "| 3 | 422 | 403 |",
+   "kind": "table"
+  },
+  {
+   "id": "U70",
+   "text": "| 4 | 326 | 326 |",
+   "kind": "table"
+  },
+  {
+   "id": "U71",
+   "text": "| 6 | 205 | 172 |",
+   "kind": "table"
+  },
+  {
+   "id": "U72",
+   "text": "| 7 | 167 | 167 |",
+   "kind": "table"
+  },
+  {
+   "id": "U73",
+   "text": "| 10 | 99 | 68 |",
+   "kind": "table"
+  },
+  {
+   "id": "U74",
+   "text": "| 13 | 64 | 52 |",
+   "kind": "table"
+  },
+  {
+   "id": "U75",
+   "text": "| 15 | 50 | 43 |",
+   "kind": "table"
+  },
+  {
+   "id": "U76",
+   "text": "| 17 | 40 | 39 |",
+   "kind": "table"
+  },
+  {
+   "id": "U77",
+   "text": "The model matches the start and the end, from 25% down to 1.3%, using only the year-1 survival figure.",
+   "kind": "sentence"
+  },
+  {
+   "id": "U78",
+   "text": "The middle years run a little below prediction, and years 6 and 10 are noticeably low.",
+   "kind": "sentence"
+  },
+  {
+   "id": "U79",
+   "text": "That could be sampling noise.",
+   "kind": "sentence"
+  },
+  {
+   "id": "U80",
+   "text": "It could also be a slightly larger total cost to rust than survival alone measures, for example somewhat lower fertility in rust adults, with s around 0.5 to 0.55 instead of 0.485.",
+   "kind": "sentence"
+  },
+  {
+   "id": "U81",
+   "text": "The earlier count of 267 per 1000 in year 1 was probably high by chance, which made the first-year drop look too steep.",
+   "kind": "sentence"
+  },
+  {
+   "id": "U82",
+   "text": "With the larger sample, the year 1→2 drop is within about 2 sampling errors of prediction.",
+   "kind": "sentence"
+  },
+  {
+   "id": "U83",
+   "text": "Overall",
+   "kind": "heading"
+  },
+  {
+   "id": "U84",
+   "text": "This is classic selection against a recessive trait.",
+   "kind": "sentence"
+  },
+  {
+   "id": "U85",
+   "text": "Rust hides in moss carriers, so it declines more and more slowly as it becomes rare and will not disappear soon.",
+   "kind": "sentence"
+  },
+  {
+   "id": "U86",
+   "text": "If the selection stays the same, I'd expect rust at roughly 0.4 to 0.5% of hatchlings by around year 30.",
+   "kind": "sentence"
+  },
+  {
+   "id": "U87",
+   "text": "What remains uncertain, and what would settle it",
+   "kind": "heading"
+  },
+  {
+   "id": "U88",
+   "text": "Is the survival cost constant over time? I've assumed it is, but it was measured only in year 1. Survival records from later years would test this; they couldn't be kept this time.",
+   "kind": "list item"
+  },
+  {
+   "id": "U89",
+   "text": "Does rust pay a fertility cost as well? Brood sizes from rust and moss parents, or the number of broods each produces, would show whether the cost is a bit more than survival alone. That would explain the slight shortfall in the middle years.",
+   "kind": "list item"
+  }
+ ],
+ "earlier": [
+  {
+   "id": "E1",
+   "text": "What's going on with the fen hoppers",
+   "kind": "heading"
+  },
+  {
+   "id": "E2",
+   "text": "In short: coat colour is a single gene.",
+   "kind": "sentence"
+  },
+  {
+   "id": "E3",
+   "text": "Moss is dominant and rust is recessive.",
+   "kind": "sentence"
+  },
+  {
+   "id": "E4",
+   "text": "Rust young survive to breed only about half as often as moss young, so the rust allele is being weeded out, as expected for selection against a recessive.",
+   "kind": "sentence"
+  },
+  {
+   "id": "E5",
+   "text": "One feature doesn't fit cleanly: the first year's drop is too steep, and too few moss×moss broods produced rust young.",
+   "kind": "sentence"
+  },
+  {
+   "id": "E6",
+   "text": "Both point to something unusual about the year-1 population, most likely a shortage of heterozygous moss (carriers).",
+   "kind": "sentence"
+  },
+  {
+   "id": "E7",
+   "text": "1. The broods: moss dominant, rust recessive",
+   "kind": "heading"
+  },
+  {
+   "id": "E8",
+   "text": "Rust × rust always gives 10 rust in 8 of 8 broods, so rust breeds true and rust animals carry only the rust allele.",
+   "kind": "list item"
+  },
+  {
+   "id": "E9",
+   "text": "Moss × rust, taking both directions together, splits about 1:1 in 10 of 16 broods. Those moss parents were carriers (M/r). The other 6 broods were all moss, so those moss parents carried two moss alleles (M/M). A carrier parent would produce 10 moss out of 10 only about once in 1,000 broods.",
+   "kind": "list item"
+  },
+  {
+   "id": "E10",
+   "text": "Moss × moss gives all moss in 8 of 8 broods. Rust young can appear here only when both parents are carriers, in roughly a 3:1 ratio.",
+   "kind": "list item"
+  },
+  {
+   "id": "E11",
+   "text": "2. Selection",
+   "kind": "heading"
+  },
+  {
+   "id": "E12",
+   "text": "Rust survival is 515/1000 and moss survival is 1000/1000, so rust has a selection coefficient s ≈ 0.485 against it.",
+   "kind": "sentence"
+  },
+  {
+   "id": "E13",
+   "text": "Heterozygotes look and survive like moss, so the rust allele hides in carriers and declines ever more slowly as it becomes rare.",
+   "kind": "sentence"
+  },
+  {
+   "id": "E14",
+   "text": "Starting from year 2's count (160 rust, allele frequency q ≈ 0.40) and applying only that survival difference, the model matches the counts closely:",
+   "kind": "sentence"
+  },
+  {
+   "id": "E15",
+   "text": "| year | predicted rust per 1000 | observed |",
+   "kind": "table"
+  },
+  {
+   "id": "E16",
+   "text": "|---|---|---|",
+   "kind": "table"
+  },
+  {
+   "id": "E17",
+   "text": "| 3 | 122 | 127 |",
+   "kind": "table"
+  },
+  {
+   "id": "E18",
+   "text": "| 5 | 76 | 66 |",
+   "kind": "table"
+  },
+  {
+   "id": "E19",
+   "text": "| 8 | 42 | 37 |",
+   "kind": "table"
+  },
+  {
+   "id": "E20",
+   "text": "| 11 | 26 | 26 |",
+   "kind": "table"
+  },
+  {
+   "id": "E21",
+   "text": "| 14 | 18 | 22 |",
+   "kind": "table"
+  },
+  {
+   "id": "E22",
+   "text": "| 17 | 13 | 16 |",
+   "kind": "table"
+  },
+  {
+   "id": "E23",
+   "text": "Every year from 2 onward is consistent with this one cause.",
+   "kind": "sentence"
+  },
+  {
+   "id": "E24",
+   "text": "Year 15's count of 8 is a little low but within chance.",
+   "kind": "sentence"
+  },
+  {
+   "id": "E25",
+   "text": "3. What doesn't fit: year 1",
+   "kind": "heading"
+  },
+  {
+   "id": "E26",
+   "text": "The first drop is too large. Suppose year 1 followed random-mating proportions, so 267 rust means q ≈ 0.52. The survival difference would then predict about 198 rust in year 2, but only 160 were seen. That gap is about 3 sampling errors, and making year 1 fit would need it to be roughly 4 sampling errors off. Chance is unlikely to explain it.",
+   "kind": "list item"
+  },
+  {
+   "id": "E27",
+   "text": "Too few carrier × carrier pairings. Under random-mating proportions, about 68% of year-1 moss would be carriers. That would make roughly 3 to 4 of the 8 moss×moss pairs carrier × carrier, and they would show some rust young. None did, which has a probability of about 1%.",
+   "kind": "list item"
+  },
+  {
+   "id": "E28",
+   "text": "My explanation: the year-1 population had fewer heterozygotes than random mating predicts.",
+   "kind": "sentence"
+  },
+  {
+   "id": "E29",
+   "text": "That could happen if it was a recent mixture of two groups with different rust frequencies, or if there was inbreeding or assortative mating.",
+   "kind": "sentence"
+  },
+  {
+   "id": "E30",
+   "text": "For year 2 to come out at q = 0.40, about 42% of year-1 young would need to be carriers rather than the expected ~50%.",
+   "kind": "sentence"
+  },
+  {
+   "id": "E31",
+   "text": "That is about 57% of moss rather than 68%.",
+   "kind": "sentence"
+  },
+  {
+   "id": "E32",
+   "text": "This fits both oddities better: no segregating moss×moss broods becomes about a 5% event.",
+   "kind": "sentence"
+  },
+  {
+   "id": "E33",
+   "text": "It also still agrees with the 10 of 16 carriers seen in the moss × rust crosses.",
+   "kind": "sentence"
+  },
+  {
+   "id": "E34",
+   "text": "One generation of random mating would remove the deficit, which matches the clean fit from year 2 on.",
+   "kind": "sentence"
+  },
+  {
+   "id": "E35",
+   "text": "Alternatives I can't rule out:",
+   "kind": "sentence"
+  },
+  {
+   "id": "E36",
+   "text": "Selection on rust was harsher in year 1 alone, for example lower fertility in rust survivors that the survival count doesn't capture.",
+   "kind": "list item"
+  },
+  {
+   "id": "E37",
+   "text": "The year-1 moss×moss result is just a fluke.",
+   "kind": "list item"
+  },
+  {
+   "id": "E38",
+   "text": "A minor oddity: moss mothers mated to rust fathers were carriers in 7 of 8 broods, but moss fathers mated to rust mothers were carriers in only 3 of 8.",
+   "kind": "sentence"
+  },
+  {
+   "id": "E39",
+   "text": "That difference isn't statistically convincing (p ≈ 0.1) and is probably chance.",
+   "kind": "sentence"
+  },
+  {
+   "id": "E40",
+   "text": "Still, it is worth checking for a sex-linked or maternal effect.",
+   "kind": "sentence"
+  },
+  {
+   "id": "E41",
+   "text": "Records that would help",
+   "kind": "heading"
+  },
+  {
+   "id": "E42",
+   "text": "More broods with parents taken in year 1:",
+   "kind": "list item"
+  },
+  {
+   "id": "E43",
+   "text": "Moss × rust in both directions, to measure the carrier fraction among moss precisely. Is it nearer 57% (deficit) or 68% (random mating)? Is the difference between directions real?",
+   "kind": "list item"
+  },
+  {
+   "id": "E44",
+   "text": "Moss × moss, to see whether 3:1 broods ever appear.",
+   "kind": "list item"
+  },
+  {
+   "id": "E45",
+   "text": "The same crosses with parents taken in a later year (e.g. year 5 or 10). If the carrier fraction there matches random-mating expectations (2pq/(p²+2pq)), the deficit was confined to year 1.",
+   "kind": "list item"
+  },
+  {
+   "id": "E46",
+   "text": "Survival of young hatched in later years (e.g. years 2, 8, 15). If rust survival stays around 51%, a single constant viability difference explains the decline. If year 1 was unusual, these records would show it.",
+   "kind": "list item"
+  },
+  {
+   "id": "E47",
+   "text": "Counts of young in more years, or larger samples, if available. These would tighten the estimate of the year 1→2 drop and of the slow late-stage decline.",
+   "kind": "list item"
+  }
+ ]
+}

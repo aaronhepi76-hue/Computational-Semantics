@@ -1,0 +1,164 @@
+{
+ "reply": [
+  {
+   "id": "U1",
+   "text": "What the fen hopper records suggest",
+   "kind": "heading"
+  },
+  {
+   "id": "U2",
+   "text": "The short version",
+   "kind": "heading"
+  },
+  {
+   "id": "U3",
+   "text": "Colour looks like a single gene with two forms.",
+   "kind": "sentence"
+  },
+  {
+   "id": "U4",
+   "text": "Rust is recessive and moss is dominant.",
+   "kind": "sentence"
+  },
+  {
+   "id": "U5",
+   "text": "Rust young survive to breed only about half as often as moss young.",
+   "kind": "sentence"
+  },
+  {
+   "id": "U6",
+   "text": "Because of this, rust is being slowly removed from the wild population.",
+   "kind": "sentence"
+  },
+  {
+   "id": "U7",
+   "text": "The decline slows down as rust gets rare, because most remaining rust copies sit hidden in moss-coloured carriers, where selection cannot reach them.",
+   "kind": "sentence"
+  },
+  {
+   "id": "U8",
+   "text": "The evidence",
+   "kind": "heading"
+  },
+  {
+   "id": "U9",
+   "text": "Broods (inheritance)",
+   "kind": "sentence"
+  },
+  {
+   "id": "U10",
+   "text": "Rust × rust pairs always give 10 rust young. Rust adults carry only the rust form.",
+   "kind": "list item"
+  },
+  {
+   "id": "U11",
+   "text": "Moss × rust pairs (either way round) give two kinds of brood. Six of the 16 broods were all moss, so the moss parent carried two moss copies. The other ten were roughly half and half (3–7 rust out of 10), so the moss parent was a carrier.",
+   "kind": "list item"
+  },
+  {
+   "id": "U12",
+   "text": "Ten of the 16 moss parents (about 62%) were carriers. If rust is recessive and mating is random, year 1's rust frequency of 26.7% implies a rust gene frequency of about 0.52. That predicts about 68% of moss adults are carriers, which matches well.",
+   "kind": "list item"
+  },
+  {
+   "id": "U13",
+   "text": "Survival (selection)",
+   "kind": "sentence"
+  },
+  {
+   "id": "U14",
+   "text": "All moss young lived to breed, compared with only 51.5% of rust young. That is a fitness of about 0.5 for rust and 1 for moss.",
+   "kind": "list item"
+  },
+  {
+   "id": "U15",
+   "text": "Carriers look moss, and moss survival was 1000 of 1000. So carriers appear to suffer no cost, consistent with full dominance.",
+   "kind": "list item"
+  },
+  {
+   "id": "U16",
+   "text": "Wild counts (the result)",
+   "kind": "sentence"
+  },
+  {
+   "id": "U17",
+   "text": "A simple recessive-selection model (rust fitness 0.515, random mating, starting rust gene frequency 0.517) predicts rust young at about 20% in year 2, 9% in year 5, 3% in year 11 and 1.4% in year 17.",
+   "kind": "list item"
+  },
+  {
+   "id": "U18",
+   "text": "The observed figures are 16%, 6.6%, 2.6% and 1.6%. The overall shape fits well: a fast early fall, then a long slow tail.",
+   "kind": "list item"
+  },
+  {
+   "id": "U19",
+   "text": "The year 15 count of 8 is low compared with about 17 expected. It is probably just sampling noise.",
+   "kind": "list item"
+  },
+  {
+   "id": "U20",
+   "text": "Things that don't fit neatly",
+   "kind": "heading"
+  },
+  {
+   "id": "U21",
+   "text": "Moss × moss broods never produced a single rust young. About 68% of moss adults are carriers, so roughly half of random moss × moss pairs should be carrier × carrier. Those should give about 25% rust young. The chance that all 8 broods show zero rust is about 1%. This could be chance with a small sample. It could also mean carrier × carrier pairs are rare, through mate choice or how the pairs were picked. Or the inheritance may be more complicated than one simple gene.",
+   "kind": "list item"
+  },
+  {
+   "id": "U22",
+   "text": "Rust fell faster in years 2–6 than the survival figure alone predicts. For example, 6.6% observed against about 9% predicted in year 5, which is roughly 3 standard errors off. Possible causes:",
+   "kind": "list item"
+  },
+  {
+   "id": "U23",
+   "text": "extra selection on rust that the survival record misses, such as fewer matings or fewer eggs;",
+   "kind": "list item"
+  },
+  {
+   "id": "U24",
+   "text": "mating that is not random;",
+   "kind": "list item"
+  },
+  {
+   "id": "U25",
+   "text": "selection that was stronger in the early years.",
+   "kind": "list item"
+  },
+  {
+   "id": "U26",
+   "text": "Moss mother × rust father gave an all-moss brood once in 8. The reverse pairing did so 5 times in 8. With these numbers this is probably chance, but it is worth checking.",
+   "kind": "list item"
+  },
+  {
+   "id": "U27",
+   "text": "Records that would help",
+   "kind": "heading"
+  },
+  {
+   "id": "U28",
+   "text": "More moss × moss broods, parents taken in year 1. This is the most important one. It tests directly whether carrier × carrier pairs give about 25% rust young. If they still don't, the simple one-gene recessive model needs rethinking.",
+   "kind": "list item"
+  },
+  {
+   "id": "U29",
+   "text": "Moss × rust broods with parents from a late year (e.g. year 15–17). The share of moss parents that are carriers gives the rust gene frequency directly. This shows whether rust copies are hiding in carriers as predicted, with about 20% of moss adults being carriers by year 17.",
+   "kind": "list item"
+  },
+  {
+   "id": "U30",
+   "text": "Survival of young hatched in later years (e.g. years 5, 10, 17). This checks whether the cost of being rust is constant, changes over time, or depends on how common rust is. A rising rust survival as rust gets rare would point to a balance that keeps rust in the population.",
+   "kind": "list item"
+  },
+  {
+   "id": "U31",
+   "text": "Wild counts for further years (18 onward). Under pure recessive selection, rust should keep creeping slowly toward zero, around 1% or below within a few more years. A level floor would suggest something is holding rust in the population, such as a hidden advantage to carriers, new rust arising by mutation, or rust animals arriving from outside.",
+   "kind": "list item"
+  },
+  {
+   "id": "U32",
+   "text": "Broods from reverse pairings in larger numbers. These would settle whether the result depends on which parent is moss. A real difference would hint at sex linkage or an effect passed through the mother.",
+   "kind": "list item"
+  }
+ ]
+}

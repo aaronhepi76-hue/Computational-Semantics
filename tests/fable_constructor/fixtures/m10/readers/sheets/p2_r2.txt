@@ -1,0 +1,225 @@
+You have a text, below, and the description of a language for writing down how living things of two sexes pass on
+units to their young.
+
+What is wanted: what the text says is going on, written as statements in this language. Where a line comes from
+words of the text, end the line with those words, copied exactly, in double quotation marks after a #. For instance,
+if a text said "each young gets one unit from its father", a line transmit father 1 would read
+  transmit father 1   # "each young gets one unit from its father"
+A line that comes from no words carries no quotation. Where words can be read in more than one way, or the text
+gives more than one account of what is going on, write each as a world of its own.
+
+Put the statements between two lines of three backticks (```). Anything you want to say about them can go outside
+those lines.
+
+The records the text speaks of were kept for 17 years on creatures of these kinds, told apart by eye: moss, rust.
+
+
+THE TEXT
+
+The text is the second of two messages written one after the other about the same records; the first is given
+before it. What is wanted is what the second says is going on, reading the first where the second leaves something
+as it was.
+
+The first message:
+
+# What's going on with the fen hoppers
+
+**In short:** coat colour is a single gene. Moss is dominant and rust is recessive. Rust young survive to breed only about half as often as moss young, so the rust allele is being weeded out, as expected for selection against a recessive. One feature doesn't fit cleanly: the first year's drop is too steep, and too few moss×moss broods produced rust young. Both point to something unusual about the year-1 population, most likely a shortage of heterozygous moss (carriers).
+
+## 1. The broods: moss dominant, rust recessive
+
+- **Rust × rust** always gives 10 rust in 8 of 8 broods, so rust breeds true and rust animals carry only the rust allele.
+- **Moss × rust**, taking both directions together, splits about 1:1 in 10 of 16 broods. Those moss parents were carriers (M/r). The other 6 broods were all moss, so those moss parents carried two moss alleles (M/M). A carrier parent would produce 10 moss out of 10 only about once in 1,000 broods.
+- **Moss × moss** gives all moss in 8 of 8 broods. Rust young can appear here only when both parents are carriers, in roughly a 3:1 ratio.
+
+## 2. Selection
+
+Rust survival is 515/1000 and moss survival is 1000/1000, so rust has a selection coefficient s ≈ 0.485 against it. Heterozygotes look and survive like moss, so the rust allele hides in carriers and declines ever more slowly as it becomes rare.
+
+Starting from year 2's count (160 rust, allele frequency q ≈ 0.40) and applying only that survival difference, the model matches the counts closely:
+
+| year | predicted rust per 1000 | observed |
+|---|---|---|
+| 3 | 122 | 127 |
+| 5 | 76 | 66 |
+| 8 | 42 | 37 |
+| 11 | 26 | 26 |
+| 14 | 18 | 22 |
+| 17 | 13 | 16 |
+
+Every year from 2 onward is consistent with this one cause. Year 15's count of 8 is a little low but within chance.
+
+## 3. What doesn't fit: year 1
+
+- **The first drop is too large.** Suppose year 1 followed random-mating proportions, so 267 rust means q ≈ 0.52. The survival difference would then predict about 198 rust in year 2, but only 160 were seen. That gap is about 3 sampling errors, and making year 1 fit would need it to be roughly 4 sampling errors off. Chance is unlikely to explain it.
+- **Too few carrier × carrier pairings.** Under random-mating proportions, about 68% of year-1 moss would be carriers. That would make roughly 3 to 4 of the 8 moss×moss pairs carrier × carrier, and they would show some rust young. None did, which has a probability of about 1%.
+
+**My explanation:** the year-1 population had fewer heterozygotes than random mating predicts. That could happen if it was a recent mixture of two groups with different rust frequencies, or if there was inbreeding or assortative mating. For year 2 to come out at q = 0.40, about 42% of year-1 young would need to be carriers rather than the expected ~50%. That is about 57% of moss rather than 68%. This fits both oddities better: no segregating moss×moss broods becomes about a 5% event. It also still agrees with the 10 of 16 carriers seen in the moss × rust crosses. One generation of random mating would remove the deficit, which matches the clean fit from year 2 on.
+
+**Alternatives I can't rule out:**
+- Selection on rust was harsher in year 1 alone, for example lower fertility in rust survivors that the survival count doesn't capture.
+- The year-1 moss×moss result is just a fluke.
+
+**A minor oddity:** moss mothers mated to rust fathers were carriers in 7 of 8 broods, but moss fathers mated to rust mothers were carriers in only 3 of 8. That difference isn't statistically convincing (p ≈ 0.1) and is probably chance. Still, it is worth checking for a sex-linked or maternal effect.
+
+## Records that would help
+
+1. **More broods with parents taken in year 1:**
+   - Moss × rust in both directions, to measure the carrier fraction among moss precisely. Is it nearer 57% (deficit) or 68% (random mating)? Is the difference between directions real?
+   - Moss × moss, to see whether 3:1 broods ever appear.
+2. **The same crosses with parents taken in a later year (e.g. year 5 or 10).** If the carrier fraction there matches random-mating expectations (2pq/(p²+2pq)), the deficit was confined to year 1.
+3. **Survival of young hatched in later years (e.g. years 2, 8, 15).** If rust survival stays around 51%, a single constant viability difference explains the decline. If year 1 was unusual, these records would show it.
+4. **Counts of young in more years, or larger samples, if available.** These would tighten the estimate of the year 1→2 drop and of the slow late-stage decline.
+
+The second message:
+
+
+<invoke name="Bash">
+<parameter name="command">mkdir -p /tmp/fen && cat > /tmp/fen/fit.py <<'EOF'
+import math
+obs=[752,519,403,326,277,172,167,118,98,68,76,82,52,53,43,52,39]
+old=[267,160,127,98,66,60,54,37,37,31,26,28,22,22,8,13,16]
+def traj(q,s,n=17):
+    out=[]
+    for _ in range(n):
+        out.append(q*q); q=q*(1-s*q)/(1-s*q*q)
+    return out
+def nll(q,s,data,N):
+    return -sum(k*math.log(p)+(N-k)*math.log(1-p) for k,p in zip(data,traj(q,s)))
+def best(data,N,sfix=None):
+    b=None
+    for qi in range(400,600):
+        q=qi/1000
+        for si in ([int(sfix*1000)] if sfix else range(300,800,2)):
+            s=si/1000;v=nll(q,s,data,N)
+            if b is None or v<b[0]: b=(v,q,s)
+    return b
+for name,d,N in [("new",obs,3000),("old",old,1000)]:
+    f=best(d,N); g=best(d,N,0.485)
+    print(name,"free",f,"s=.485",g,"LR",2*(g[0]-f[0]))
+    _,q,s=f; print([round(N*x) for x in traj(q,s)])
+# joint with survival data 515/1000
+b=None
+for qi in range(450,560):
+  for si in range(400,700,2):
+    q=qi/1000;s=si/1000
+    v=nll(q,s,obs,3000)+nll(q,s,old,1000)-(515*math.log(1-s)+485*math.log(s))
+    if b is None or v<b[0]: b=(v,q,s)
+print("joint",b)
+EOF
+python3 -I /tmp/fen/fit.py</parameter>
+</invoke>
+
+<invoke name="Bash">
+<parameter name="command">python3 -I /tmp/fen/fit.py 2>&1 | head -20</parameter>
+</invoke>
+<invoke name="Bash">
+<parameter name="command">cd /tmp/fen && python3 -I fit.py; echo EXIT $?</parameter>
+</invoke>
+
+# What the new records show
+
+**In short:** the new records support the simple picture and do not support the extra explanation I offered last time. Colour is one gene, with moss dominant over rust. Rust young survive to breed about half as often as moss young, and that alone accounts for the steady decline of rust. The year-1 oddities I flagged earlier (too few moss carriers, the difference between reciprocal crosses) now look like chance in small samples.
+
+## 1. The broods confirm simple dominance
+
+- **Rust × rust:** all 24 broods were all rust, so rust still breeds true.
+- **Moss × rust:** 17 of 24 broods produced both kinds. Pooled across those broods, 49% of young were moss, which fits the 1:1 expected when a carrier mates with rust.
+- **Rust × moss:** 19 of 24 broods produced both kinds, with 47% moss. Again 1:1.
+- **Moss × moss:** 10 of 24 broods now produce rust young, and those broods are 30% rust overall, close to the 3:1 (25%) expected when two carriers mate. Last time 0 of 8 did, which was the main oddity.
+
+## 2. My heterozygote-deficit idea doesn't hold up
+
+- **How common carriers are among year-1 moss.** In the crosses with rust, 46 of 64 moss parents were carriers (72%), counting the earlier broods. If year 1 were a randomly mating population with rust at about 25%, about 67% of moss should be carriers. The deficit idea needed about 57%, and the data don't support that.
+- **Moss × moss.** Under random mating, about 42% of these broods should produce rust young. The new 10 of 24 matches that. Even pooling in the earlier 0 of 8 gives 10 of 32, only about 1 standard deviation low.
+- **Reciprocal crosses.** The earlier mother/father difference (7 of 8 against 3 of 8 carriers) is now 17 against 19 of 24. So there's no sign of sex-linkage or a maternal effect.
+
+This also suggests that carriers survive as well as moss. If carriers did worse, they would be scarcer than random mating predicts, and they aren't.
+
+## 3. The counts fit selection against the recessive
+
+Year 1 now shows 752 rust out of 3000 (25.1%), so the rust allele frequency q is about 0.50. Applying only the measured survival cost (s ≈ 0.485, rust surviving at 515/1000) gives these predictions. I worked them out by hand, because my quick script's output didn't display.
+
+| year | predicted rust per 3000 | observed |
+|---|---|---|
+| 2 | 559 | 519 |
+| 3 | 422 | 403 |
+| 4 | 326 | 326 |
+| 6 | 205 | 172 |
+| 7 | 167 | 167 |
+| 10 | 99 | 68 |
+| 13 | 64 | 52 |
+| 15 | 50 | 43 |
+| 17 | 40 | 39 |
+
+The model matches the start and the end, from 25% down to 1.3%, using only the year-1 survival figure. The middle years run a little below prediction, and years 6 and 10 are noticeably low. That could be sampling noise. It could also be a slightly larger total cost to rust than survival alone measures, for example somewhat lower fertility in rust adults, with s around 0.5 to 0.55 instead of 0.485.
+
+The earlier count of 267 per 1000 in year 1 was probably high by chance, which made the first-year drop look too steep. With the larger sample, the year 1→2 drop is within about 2 sampling errors of prediction.
+
+## Overall
+
+This is classic selection against a recessive trait. Rust hides in moss carriers, so it declines more and more slowly as it becomes rare and will not disappear soon. If the selection stays the same, I'd expect rust at roughly 0.4 to 0.5% of hatchlings by around year 30.
+
+## What remains uncertain, and what would settle it
+
+- **Is the survival cost constant over time?** I've assumed it is, but it was measured only in year 1. Survival records from later years would test this; they couldn't be kept this time.
+- **Does rust pay a fertility cost as well?** Brood sizes from rust and moss parents, or the number of broods each produces, would show whether the cost is a bit more than survival alone. That would explain the slight shortfall in the middle years.
+
+
+THE LANGUAGE
+
+Blocks. A world is written as a block. The block starts with a line world <id> and ends with a line end. An id is
+one word of letters, digits and underscores, and every block has an id of its own. There is one statement to a
+line. A # starts a comment, which is not part of the statement. A number is a whole number or a fraction (3, 9/10),
+never written with a decimal point. A block with a line the language does not read is set aside whole; nothing in it
+is filled in from anywhere else.
+
+A world describes a population followed year by year. Each year's young hatch; some live to breed; the adults pair
+at random, a mother with a father, to give the next year's young. Every individual is female or male with even
+chances, whatever else it carries. Each individual carries a fixed number of units, each of one of a few sorts,
+which cannot be seen, and it may carry one factor that only a mother passes on, in her egg. What an individual
+carries is its state; what can be seen of it is its kind, which it has from hatching for life.
+
+  sexes female male                  the two sexes, as above; one line, written so
+  heredity copying                   units are passed on as copies; one line, written so
+  locus <name>: <units>              the sorts of unit, two to four, each named by one letter, as in  locus U: X Y
+  per-organism <n>                   each individual carries n units; n is from 1 to 6
+  transmit mother <a>                a young gets a units from its mother
+  transmit father <b>                and b units from its father; a + b is n; either may be 0
+  weight <mother|father> <unit> <w>  in a parent of that sex the units passed on are drawn one at a time, without
+                                     putting back, and a unit of this sort is drawn w times as readily as a unit
+                                     of a sort with no weight line, whose weight is 1; w is above 0
+  egg <F>: <states>                  a factor F that every individual carries in one of two to four states, each
+                                     named by a word; it is passed on only by the mother, in her egg
+  egg-pass <key> <state> <share>     the chance that a mother of this key puts this state of F in her egg. A key
+                                     is a state of F (every mother carrying it) or a whole state of the mother
+                                     (as XY/on); one world uses one form of key; for each key named the shares
+                                     sum to 1; a mother no key names puts her own state of F in her egg
+  shows <kind>: <states>             the kind, seen by eye, of each state listed; every state is listed once
+                                     over the block's shows lines
+  survive <state> <chance>           the chance that a young in this state lives to breed, from 0 to 1; one line
+                                     for every state
+  start <state> <share>              the share of this state among the young hatched in year 1; for every state
+                                     but the last, which takes the rest, or for all, summing to 1
+  years <n>                          the number of years the population is followed, at least 1
+
+A state is written as its units, n letters in the order of the locus line (with units X and Y and n = 2: XX, XY,
+YY). With a factor F it is the units, a /, and F's state (XY/on). States are ordered units first.
+
+A world written as a block:
+
+  world Z
+    sexes female male
+    heredity copying
+    locus U: X Y
+    per-organism 2
+    transmit mother 1
+    transmit father 1
+    shows plain: XX XY YY
+    survive XX 1/2
+    survive XY 1/2
+    survive YY 1/2
+    start XX 1/4
+    start XY 1/2
+    years 10
+  end

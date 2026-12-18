@@ -1,0 +1,526 @@
+{
+ "reply": [
+  {
+   "id": "U1",
+   "text": "What's behind the fen hopper records now",
+   "kind": "heading"
+  },
+  {
+   "id": "U2",
+   "text": "Short answer",
+   "kind": "heading"
+  },
+  {
+   "id": "U3",
+   "text": "The new broods do not support the idea I favoured last time.",
+   "kind": "sentence"
+  },
+  {
+   "id": "U4",
+   "text": "Year-1 moss hoppers carry hidden rust at exactly the rate random mating predicts.",
+   "kind": "sentence"
+  },
+  {
+   "id": "U5",
+   "text": "The core explanation stands: colour is one gene, moss is dominant, and rust young survive about half as well, so rust is declining.",
+   "kind": "sentence"
+  },
+  {
+   "id": "U6",
+   "text": "The all-moss result in the first 8 moss × moss broods was a run of bad luck.",
+   "kind": "sentence"
+  },
+  {
+   "id": "U7",
+   "text": "The faster-than-expected drop from year 1 to year 2 is most likely sampling noise as well.",
+   "kind": "sentence"
+  },
+  {
+   "id": "U8",
+   "text": "1. Inheritance is confirmed",
+   "kind": "heading"
+  },
+  {
+   "id": "U9",
+   "text": "Rust × rust: all 48 new broods were entirely rust (480 of 480 young). Rust breeds true.",
+   "kind": "list item"
+  },
+  {
+   "id": "U10",
+   "text": "Moss × moss: 22 of 48 broods produced rust young. Within those broods, 64 of 220 young were rust (0.29). That is close to the 3 moss to 1 rust expected when both parents are carriers. It runs slightly above ¼ because broods that happened to show no rust are left out.",
+   "kind": "list item"
+  },
+  {
+   "id": "U11",
+   "text": "Moss × rust, either direction: broods were either all moss or close to half and half. In the half-and-half broods with a moss mother, 90 of 170 young were rust (0.53), which is about 1:1.",
+   "kind": "list item"
+  },
+  {
+   "id": "U12",
+   "text": "Mother's or father's kind makes no difference. Exactly 14 of 48 broods were all moss in each direction. There is no sign of sex linkage or a mother's effect.",
+   "kind": "list item"
+  },
+  {
+   "id": "U13",
+   "text": "2. How many moss hoppers carry rust",
+   "kind": "heading"
+  },
+  {
+   "id": "U14",
+   "text": "From the moss × rust broods.",
+   "kind": "sentence"
+  },
+  {
+   "id": "U15",
+   "text": "An all-moss brood means the moss parent carries no rust.",
+   "kind": "sentence"
+  },
+  {
+   "id": "U16",
+   "text": "A carrier would almost never give 10 moss and 0 rust by chance (about 1 in 1000).",
+   "kind": "sentence"
+  },
+  {
+   "id": "U17",
+   "text": "| | all-moss broods | moss parents that are carriers |",
+   "kind": "table"
+  },
+  {
+   "id": "U18",
+   "text": "|---|---|---|",
+   "kind": "table"
+  },
+  {
+   "id": "U19",
+   "text": "| new broods | 28 of 96 | 0.71 |",
+   "kind": "table"
+  },
+  {
+   "id": "U20",
+   "text": "| new and first broods together | 34 of 112 | 0.70 ± 0.04 |",
+   "kind": "table"
+  },
+  {
+   "id": "U21",
+   "text": "From the moss × moss broods.",
+   "kind": "sentence"
+  },
+  {
+   "id": "U22",
+   "text": "A pair shows rust young only if both parents carry rust. 22 of 48 new broods showed rust, which implies a carrier share of about 0.70.",
+   "kind": "sentence"
+  },
+  {
+   "id": "U23",
+   "text": "Including the first 8 broods (22 of 56) gives about 0.65.",
+   "kind": "sentence"
+  },
+  {
+   "id": "U24",
+   "text": "Comparison with the two explanations:",
+   "kind": "sentence"
+  },
+  {
+   "id": "U25",
+   "text": "Random mating predicts 0.68. This fits.",
+   "kind": "list item"
+  },
+  {
+   "id": "U26",
+   "text": "My carrier-shortage idea predicted 0.57. This is about 3 standard errors below the data, so I'm dropping that idea.",
+   "kind": "list item"
+  },
+  {
+   "id": "U27",
+   "text": "With random mating, 24.4 of the 56 moss × moss broods are expected to show rust, and 22 did.",
+   "kind": "sentence"
+  },
+  {
+   "id": "U28",
+   "text": "The first set's 0 of 8 was a chance run, with roughly a 1% probability.",
+   "kind": "sentence"
+  },
+  {
+   "id": "U29",
+   "text": "3. The population counts, revisited",
+   "kind": "heading"
+  },
+  {
+   "id": "U30",
+   "text": "Starting from year 1, with rust surviving at 0.515 and random mating:",
+   "kind": "sentence"
+  },
+  {
+   "id": "U31",
+   "text": "| year | 2 | 3 | 4 | 5 | 6 | 7 | 8 | … | 17 |",
+   "kind": "table"
+  },
+  {
+   "id": "U32",
+   "text": "|---|---|---|---|---|---|---|---|---|---|",
+   "kind": "table"
+  },
+  {
+   "id": "U33",
+   "text": "| predicted rust per 1000 | 198 | 149 | 114 | 90 | 72 | 58 | 48 | … | 14 |",
+   "kind": "table"
+  },
+  {
+   "id": "U34",
+   "text": "| observed | 160 | 127 | 98 | 66 | 60 | 54 | 37 | … | 16 |",
+   "kind": "table"
+  },
+  {
+   "id": "U35",
+   "text": "Rust falls faster than predicted early on, then the two converge.",
+   "kind": "sentence"
+  },
+  {
+   "id": "U36",
+   "text": "Most of the gap comes from the single step between year 1 and year 2.",
+   "kind": "sentence"
+  },
+  {
+   "id": "U37",
+   "text": "Starting the same model from the observed year-2 count, it matches every later year within sampling noise.",
+   "kind": "sentence"
+  },
+  {
+   "id": "U38",
+   "text": "I think that step is mostly sampling error in the counts themselves.",
+   "kind": "sentence"
+  },
+  {
+   "id": "U39",
+   "text": "Each count is a sample of 1000, with a standard error of about 14 at year 1 and about 12 at year 2.",
+   "kind": "list item"
+  },
+  {
+   "id": "U40",
+   "text": "If the year-1 count were 1 to 2 standard errors too high and the year-2 count 1 to 2 too low, the gap disappears.",
+   "kind": "list item"
+  },
+  {
+   "id": "U41",
+   "text": "That combination is unlikely, but not wildly so.",
+   "kind": "list item"
+  },
+  {
+   "id": "U42",
+   "text": "The other possibility is that rust paid an extra cost in year 1 that the survival record misses, such as lower breeding success.",
+   "kind": "sentence"
+  },
+  {
+   "id": "U43",
+   "text": "This cannot have operated in later years, though: an ongoing extra cost would make the later counts fall faster than observed, and they don't.",
+   "kind": "sentence"
+  },
+  {
+   "id": "U44",
+   "text": "4. Conclusion",
+   "kind": "heading"
+  },
+  {
+   "id": "U45",
+   "text": "Well supported:",
+   "kind": "list item"
+  },
+  {
+   "id": "U46",
+   "text": "Colour is one gene with no sex linkage, and moss is dominant.",
+   "kind": "list item"
+  },
+  {
+   "id": "U47",
+   "text": "The year-1 population was in normal random-mating proportions.",
+   "kind": "list item"
+  },
+  {
+   "id": "U48",
+   "text": "Rust is being selected out because rust young survive about half as well, while carriers survive as well as pure moss.",
+   "kind": "list item"
+  },
+  {
+   "id": "U49",
+   "text": "Explained by chance:",
+   "kind": "list item"
+  },
+  {
+   "id": "U50",
+   "text": "the all-moss first moss × moss broods",
+   "kind": "list item"
+  },
+  {
+   "id": "U51",
+   "text": "most of the year-1 to year-2 drop",
+   "kind": "list item"
+  },
+  {
+   "id": "U52",
+   "text": "Still open: whether year 1 also carried an extra, unrecorded cost to rust. Since survival in later years can't be recorded, the one remaining check is fresh, larger counts of young hatched in years 1 and 2. If they come out close to 245 and 180 rust per 1000, the anomaly was sampling noise.",
+   "kind": "list item"
+  }
+ ],
+ "earlier": [
+  {
+   "id": "E1",
+   "text": "What's behind the fen hopper records",
+   "kind": "heading"
+  },
+  {
+   "id": "E2",
+   "text": "Short answer",
+   "kind": "heading"
+  },
+  {
+   "id": "E3",
+   "text": "Colour is controlled by a single gene with two forms.",
+   "kind": "sentence"
+  },
+  {
+   "id": "E4",
+   "text": "Moss is dominant and rust is recessive.",
+   "kind": "sentence"
+  },
+  {
+   "id": "E5",
+   "text": "Rust hoppers survive about half as well as moss, so rust is being steadily selected out of the population.",
+   "kind": "sentence"
+  },
+  {
+   "id": "E6",
+   "text": "The counts after year 2 follow that model closely.",
+   "kind": "sentence"
+  },
+  {
+   "id": "E7",
+   "text": "Year 1 is the exception: moss hoppers that secretly carried rust were scarcer than random mating would give.",
+   "kind": "sentence"
+  },
+  {
+   "id": "E8",
+   "text": "That one-off shortage explains the sharp drop from year 1 to year 2, and it also explains why the moss × moss broods never produced rust young.",
+   "kind": "sentence"
+  },
+  {
+   "id": "E9",
+   "text": "1. Inheritance: one gene, moss dominant",
+   "kind": "heading"
+  },
+  {
+   "id": "E10",
+   "text": "Rust × rust broods gave only rust young (80 of 80). Rust hoppers therefore carry two rust copies, and rust is recessive.",
+   "kind": "list item"
+  },
+  {
+   "id": "E11",
+   "text": "Moss × rust broods, in either direction, came in two types:",
+   "kind": "list item"
+  },
+  {
+   "id": "E12",
+   "text": "All-moss broods (6 of 16): the moss parent carried two moss copies.",
+   "kind": "list item"
+  },
+  {
+   "id": "E13",
+   "text": "Roughly 1:1 broods (10 of 16): the moss parent was a hidden carrier. These broods totalled 47 moss to 53 rust, which is 1:1 with no sign of bias.",
+   "kind": "list item"
+  },
+  {
+   "id": "E14",
+   "text": "The sex of each parent made no difference. Both cross directions gave the same two patterns, so the gene is not sex-linked.",
+   "kind": "list item"
+  },
+  {
+   "id": "E15",
+   "text": "2. Selection: rust survives about half as well",
+   "kind": "heading"
+  },
+  {
+   "id": "E16",
+   "text": "In year 1, rust young survived at 0.515 of the moss rate.",
+   "kind": "list item"
+  },
+  {
+   "id": "E17",
+   "text": "Moss survived 1000 of 1000. That group includes carriers, so carriers survive as well as pure moss. Selection acts only on rust hoppers.",
+   "kind": "list item"
+  },
+  {
+   "id": "E18",
+   "text": "3. The population counts",
+   "kind": "heading"
+  },
+  {
+   "id": "E19",
+   "text": "I computed the standard prediction for a recessive selected against at this strength, starting from year 1's 267 rust per 1000 and assuming random mating.",
+   "kind": "sentence"
+  },
+  {
+   "id": "E20",
+   "text": "The prediction falls too slowly:",
+   "kind": "sentence"
+  },
+  {
+   "id": "E21",
+   "text": "| year | predicted rust | observed rust |",
+   "kind": "table"
+  },
+  {
+   "id": "E22",
+   "text": "|---|---|---|",
+   "kind": "table"
+  },
+  {
+   "id": "E23",
+   "text": "| 2 | 198 | 160 |",
+   "kind": "table"
+  },
+  {
+   "id": "E24",
+   "text": "| 4 | 114 | 98 |",
+   "kind": "table"
+  },
+  {
+   "id": "E25",
+   "text": "| 6 | 72 | 60 |",
+   "kind": "table"
+  },
+  {
+   "id": "E26",
+   "text": "The year-2 shortfall is about 3 standard errors, so it is unlikely to be sampling noise.",
+   "kind": "sentence"
+  },
+  {
+   "id": "E27",
+   "text": "The prediction works if year 1 had a deficit of carriers, with about 42% of hoppers being carriers instead of the 50% random mating would give.",
+   "kind": "sentence"
+  },
+  {
+   "id": "E28",
+   "text": "Random mating would then restore normal proportions in one generation.",
+   "kind": "sentence"
+  },
+  {
+   "id": "E29",
+   "text": "Starting from the observed year-2 count and keeping the measured survival of 0.515, the model predicts:",
+   "kind": "sentence"
+  },
+  {
+   "id": "E30",
+   "text": "| year | 3 | 4 | 5 | 6 | 7 | 8 | … | 17 |",
+   "kind": "table"
+  },
+  {
+   "id": "E31",
+   "text": "|---|---|---|---|---|---|---|---|---|",
+   "kind": "table"
+  },
+  {
+   "id": "E32",
+   "text": "| predicted | 122 | 95 | 76 | 61 | 50 | 42 | … | ~14 |",
+   "kind": "table"
+  },
+  {
+   "id": "E33",
+   "text": "| observed | 127 | 98 | 66 | 60 | 54 | 37 | … | 16 |",
+   "kind": "table"
+  },
+  {
+   "id": "E34",
+   "text": "This fits within sampling noise all the way to year 17.",
+   "kind": "sentence"
+  },
+  {
+   "id": "E35",
+   "text": "4. The moss × moss broods",
+   "kind": "heading"
+  },
+  {
+   "id": "E36",
+   "text": "All 8 moss × moss broods were 10 moss and 0 rust.",
+   "kind": "sentence"
+  },
+  {
+   "id": "E37",
+   "text": "Under normal random-mating proportions, about 68% of moss hoppers would be carriers. About 46% of moss × moss pairs would then both be carriers and should give roughly 3 moss to 1 rust. Seeing no rust in any of the 8 broods would have only about a 1% chance.",
+   "kind": "list item"
+  },
+  {
+   "id": "E38",
+   "text": "With the year-1 carrier deficit, about 57% of moss hoppers are carriers, and the chance rises to about 5%. That is unusual but plausible.",
+   "kind": "list item"
+  },
+  {
+   "id": "E39",
+   "text": "The moss × rust broods also fit the deficit. It predicts about 43% all-moss broods, or 6.9 of 16, and 6 were observed.",
+   "kind": "list item"
+  },
+  {
+   "id": "E40",
+   "text": "5. Interpretation",
+   "kind": "heading"
+  },
+  {
+   "id": "E41",
+   "text": "Firmly supported: a single gene, moss dominant over rust, with strong selection against rust through survival.",
+   "kind": "list item"
+  },
+  {
+   "id": "E42",
+   "text": "Tentative: the year-1 population probably had fewer carriers than random mating produces. Likely causes are:",
+   "kind": "list item"
+  },
+  {
+   "id": "E43",
+   "text": "a recent merging of separate groups with different rust frequencies, or",
+   "kind": "list item"
+  },
+  {
+   "id": "E44",
+   "text": "inbreeding or like-with-like mating in the generation before records began.",
+   "kind": "list item"
+  },
+  {
+   "id": "E45",
+   "text": "Either way, it appears to be a one-off rather than a lasting feature.",
+   "kind": "sentence"
+  },
+  {
+   "id": "E46",
+   "text": "Main alternative: selection against rust was stronger than 0.515 in the early years, or rust also suffers a fertility cost that survival records can't see. The deficit explanation is favoured because it also accounts for the moss × moss broods, and the constant 0.515 rate fits well after year 2. Chance can't be fully ruled out, though.",
+   "kind": "list item"
+  },
+  {
+   "id": "E47",
+   "text": "Records that would help",
+   "kind": "heading"
+  },
+  {
+   "id": "E48",
+   "text": "More moss × rust broods with year-1 parents. These reveal directly what share of moss hoppers are carriers. The deficit idea predicts about 57%; random mating predicts about 68%.",
+   "kind": "list item"
+  },
+  {
+   "id": "E49",
+   "text": "The same moss × rust broods with parents from a later year, such as year 5 or 10. The carrier share among moss hoppers should then match random-mating expectations. For year 5 that is about 41%.",
+   "kind": "list item"
+  },
+  {
+   "id": "E50",
+   "text": "More moss × moss broods with year-1 parents. If the true rate is about 1 in 3 pairs showing rust young, more broods would distinguish the explanations.",
+   "kind": "list item"
+  },
+  {
+   "id": "E51",
+   "text": "Survival records for several later years, such as years 5, 10 and 15. These test whether rust survival stays near 0.515 or was lower early on.",
+   "kind": "list item"
+  },
+  {
+   "id": "E52",
+   "text": "Hatching counts from the years before year 1, if any exist. These would show whether year 1 was already out of line with random mating.",
+   "kind": "list item"
+  }
+ ]
+}

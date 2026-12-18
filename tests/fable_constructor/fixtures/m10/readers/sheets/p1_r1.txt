@@ -1,0 +1,115 @@
+You have a text, below, and the description of a language for writing down how living things of two sexes pass on
+units to their young.
+
+What is wanted: what the text says is going on, written as statements in this language. Where a line comes from
+words of the text, end the line with those words, copied exactly, in double quotation marks after a #. For instance,
+if a text said "each young gets one unit from its father", a line transmit father 1 would read
+  transmit father 1   # "each young gets one unit from its father"
+A line that comes from no words carries no quotation. Where words can be read in more than one way, or the text
+gives more than one account of what is going on, write each as a world of its own.
+
+Put the statements between two lines of three backticks (```). Anything you want to say about them can go outside
+those lines.
+
+The records the text speaks of were kept for 17 years on creatures of these kinds, told apart by eye: moss, rust.
+
+
+THE TEXT
+
+# What the fen hopper records suggest
+
+## The short version
+
+Colour looks like a single gene with two forms. **Rust is recessive and moss is dominant.** Rust young survive to breed only about half as often as moss young. Because of this, rust is being slowly removed from the wild population. The decline slows down as rust gets rare, because most remaining rust copies sit hidden in moss-coloured carriers, where selection cannot reach them.
+
+## The evidence
+
+**Broods (inheritance)**
+- **Rust × rust** pairs always give 10 rust young. Rust adults carry only the rust form.
+- **Moss × rust** pairs (either way round) give two kinds of brood. Six of the 16 broods were all moss, so the moss parent carried two moss copies. The other ten were roughly half and half (3–7 rust out of 10), so the moss parent was a carrier.
+- Ten of the 16 moss parents (about 62%) were carriers. If rust is recessive and mating is random, year 1's rust frequency of 26.7% implies a rust gene frequency of about 0.52. That predicts about 68% of moss adults are carriers, which matches well.
+
+**Survival (selection)**
+- All moss young lived to breed, compared with only 51.5% of rust young. That is a fitness of about 0.5 for rust and 1 for moss.
+- Carriers look moss, and moss survival was 1000 of 1000. So carriers appear to suffer no cost, consistent with full dominance.
+
+**Wild counts (the result)**
+- A simple recessive-selection model (rust fitness 0.515, random mating, starting rust gene frequency 0.517) predicts rust young at about 20% in year 2, 9% in year 5, 3% in year 11 and 1.4% in year 17.
+- The observed figures are 16%, 6.6%, 2.6% and 1.6%. The overall shape fits well: a fast early fall, then a long slow tail.
+- The year 15 count of 8 is low compared with about 17 expected. It is probably just sampling noise.
+
+## Things that don't fit neatly
+
+1. **Moss × moss broods never produced a single rust young.** About 68% of moss adults are carriers, so roughly half of random moss × moss pairs should be carrier × carrier. Those should give about 25% rust young. The chance that all 8 broods show zero rust is about 1%. This could be chance with a small sample. It could also mean carrier × carrier pairs are rare, through mate choice or how the pairs were picked. Or the inheritance may be more complicated than one simple gene.
+2. **Rust fell faster in years 2–6 than the survival figure alone predicts.** For example, 6.6% observed against about 9% predicted in year 5, which is roughly 3 standard errors off. Possible causes:
+   - extra selection on rust that the survival record misses, such as fewer matings or fewer eggs;
+   - mating that is not random;
+   - selection that was stronger in the early years.
+3. **Moss mother × rust father** gave an all-moss brood once in 8. The reverse pairing did so 5 times in 8. With these numbers this is probably chance, but it is worth checking.
+
+## Records that would help
+
+- **More moss × moss broods, parents taken in year 1.** This is the most important one. It tests directly whether carrier × carrier pairs give about 25% rust young. If they still don't, the simple one-gene recessive model needs rethinking.
+- **Moss × rust broods with parents from a late year (e.g. year 15–17).** The share of moss parents that are carriers gives the rust gene frequency directly. This shows whether rust copies are hiding in carriers as predicted, with about 20% of moss adults being carriers by year 17.
+- **Survival of young hatched in later years (e.g. years 5, 10, 17).** This checks whether the cost of being rust is constant, changes over time, or depends on how common rust is. A rising rust survival as rust gets rare would point to a balance that keeps rust in the population.
+- **Wild counts for further years (18 onward).** Under pure recessive selection, rust should keep creeping slowly toward zero, around 1% or below within a few more years. A level floor would suggest something is holding rust in the population, such as a hidden advantage to carriers, new rust arising by mutation, or rust animals arriving from outside.
+- **Broods from reverse pairings in larger numbers.** These would settle whether the result depends on which parent is moss. A real difference would hint at sex linkage or an effect passed through the mother.
+
+
+THE LANGUAGE
+
+Blocks. A world is written as a block. The block starts with a line world <id> and ends with a line end. An id is
+one word of letters, digits and underscores, and every block has an id of its own. There is one statement to a
+line. A # starts a comment, which is not part of the statement. A number is a whole number or a fraction (3, 9/10),
+never written with a decimal point. A block with a line the language does not read is set aside whole; nothing in it
+is filled in from anywhere else.
+
+A world describes a population followed year by year. Each year's young hatch; some live to breed; the adults pair
+at random, a mother with a father, to give the next year's young. Every individual is female or male with even
+chances, whatever else it carries. Each individual carries a fixed number of units, each of one of a few sorts,
+which cannot be seen, and it may carry one factor that only a mother passes on, in her egg. What an individual
+carries is its state; what can be seen of it is its kind, which it has from hatching for life.
+
+  sexes female male                  the two sexes, as above; one line, written so
+  heredity copying                   units are passed on as copies; one line, written so
+  locus <name>: <units>              the sorts of unit, two to four, each named by one letter, as in  locus U: X Y
+  per-organism <n>                   each individual carries n units; n is from 1 to 6
+  transmit mother <a>                a young gets a units from its mother
+  transmit father <b>                and b units from its father; a + b is n; either may be 0
+  weight <mother|father> <unit> <w>  in a parent of that sex the units passed on are drawn one at a time, without
+                                     putting back, and a unit of this sort is drawn w times as readily as a unit
+                                     of a sort with no weight line, whose weight is 1; w is above 0
+  egg <F>: <states>                  a factor F that every individual carries in one of two to four states, each
+                                     named by a word; it is passed on only by the mother, in her egg
+  egg-pass <key> <state> <share>     the chance that a mother of this key puts this state of F in her egg. A key
+                                     is a state of F (every mother carrying it) or a whole state of the mother
+                                     (as XY/on); one world uses one form of key; for each key named the shares
+                                     sum to 1; a mother no key names puts her own state of F in her egg
+  shows <kind>: <states>             the kind, seen by eye, of each state listed; every state is listed once
+                                     over the block's shows lines
+  survive <state> <chance>           the chance that a young in this state lives to breed, from 0 to 1; one line
+                                     for every state
+  start <state> <share>              the share of this state among the young hatched in year 1; for every state
+                                     but the last, which takes the rest, or for all, summing to 1
+  years <n>                          the number of years the population is followed, at least 1
+
+A state is written as its units, n letters in the order of the locus line (with units X and Y and n = 2: XX, XY,
+YY). With a factor F it is the units, a /, and F's state (XY/on). States are ordered units first.
+
+A world written as a block:
+
+  world Z
+    sexes female male
+    heredity copying
+    locus U: X Y
+    per-organism 2
+    transmit mother 1
+    transmit father 1
+    shows plain: XX XY YY
+    survive XX 1/2
+    survive XY 1/2
+    survive YY 1/2
+    start XX 1/4
+    start XY 1/2
+    years 10
+  end

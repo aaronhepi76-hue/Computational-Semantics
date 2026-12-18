@@ -1,0 +1,59 @@
+{
+ "what": "The sha256, size in events and head of every log on file (the 15 specification, section 7.2 and ruling C of its reading): an edit of any event, the chain and head rewritten, changes the sha256. A test asserts them.",
+ "logs": {
+  "tests/fable_constructor/fixtures/m7/report/m7_record.jsonl.xz": {
+   "sha256": "fe40e67f2ec41e16ce6738cd54c8eff68620c66ef77cb4e8f5f3d59bfa45f908",
+   "events": 1517,
+   "head": {
+    "seq": 1516,
+    "digest": "ev_sha256:d574ef980423a418f2e67528b56374478e2c062bdf06a38d240f1abe44695025"
+   },
+   "head_from": "tests/fable_constructor/fixtures/m7/report/m7_cells.json"
+  },
+  "tests/fable_constructor/fixtures/m7/report/m7_longcap_record.jsonl.xz": {
+   "sha256": "af1e84d38d322b9c8206f794b715fc136a2193762d3c9544a906a5f254db8767",
+   "events": 193,
+   "head": {
+    "seq": 192,
+    "digest": "ev_sha256:6948e4c3e7ba1f1ecf71b9d61b194fad5a414d302f48b5b30424a7e30197f2fe"
+   },
+   "head_from": "tests/fable_constructor/fixtures/m7/report/m7_longcap.json"
+  },
+  "tests/fable_constructor/fixtures/m7/report_run3/m7_record.jsonl.xz": {
+   "sha256": "0dd0e7f565bc183138836af76374dcdcff1d38af7a0ebe72f14ad9e1e86bd59b",
+   "events": 1557,
+   "head": {
+    "seq": 1556,
+    "digest": "ev_sha256:3426da385939a8d9250492f9a369addf2d7556440f72a92d84529e95e53a8e61"
+   },
+   "head_from": "tests/fable_constructor/fixtures/m7/report_run3/m7_cells.json"
+  },
+  "tests/fable_constructor/fixtures/m8/report/m8_record.jsonl.xz": {
+   "sha256": "5e022125e298325eabf20155503eb935efb93b9f87e47aa7b3cc89ac98a8da67",
+   "events": 1314,
+   "head": {
+    "seq": 1313,
+    "digest": "ev_sha256:c4dd33003e86c767cff480d184a440277e329c3b76461608c25822def83944be"
+   },
+   "head_from": "tests/fable_constructor/fixtures/m8/report/m8_record.jsonl.head"
+  },
+  "tests/fable_constructor/fixtures/m10/record/phase_a.log": {
+   "sha256": "8f4da16dba50d8d7dd18ac8f4687c8e7aa70897146ebf8b1394b9ce0760d6702",
+   "events": 4410,
+   "head": {
+    "seq": 4409,
+    "digest": "ev_sha256:4d8b1ed1276b7f10c2f796a02c2998e4872483f883c8e0e4801914ee43386da5"
+   },
+   "head_from": "tests/fable_constructor/fixtures/m10/record/phase_a.log.head"
+  },
+  "tests/fable_constructor/fixtures/m10/record/phase_c.log": {
+   "sha256": "7ad266eb7f48842cc5f373ece95623f67891492625b6c14a6471a9a8d381af0a",
+   "events": 7,
+   "head": {
+    "seq": 6,
+    "digest": "ev_sha256:4fad542a9200e53829e150ea77079b243cc04cb23f6228ccc32a8e743f06be5f"
+   },
+   "head_from": "tests/fable_constructor/fixtures/m10/record/phase_c.log.head"
+  }
+ }
+}

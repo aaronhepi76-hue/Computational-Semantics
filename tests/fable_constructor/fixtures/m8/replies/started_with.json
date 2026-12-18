@@ -3,6 +3,9 @@
   "writer": "the orchestrating session (LLM-assisted)",
   "sheet": "tests/fable_constructor/fixtures/m8/sheet.txt",
   "sheet_sha256": "1beca93a7bd146dc1b7634a5ab8f92a376b5304ec8b5de1d07559ae987f27d7d",
+  "sent_sha256": "a20fe5994dbbc1842dfda446f5d0bd4a6ace7d371f6d14307e4dd41dfd762bdc",
+  "sent_bytes": 9799,
+  "sent_note": "what was sent is the sheet's bytes without its last byte (the final line break); sheet_sha256 is the file's digest, sent_sha256 the digest of the bytes sent",
   "how_started": [
     "from the command line, one start per reader, each in an empty folder of its own outside this repository",
     "no tools of any kind, no connected servers, no settings or instruction files, no slash commands, an empty system prompt",
@@ -10,7 +13,7 @@
     "the two were started at the same time and apart: neither was shown the other's reply",
     "the reply filed is the last message exactly as received"
   ],
-  "context_sent_by_the_client_before_the_message": "not shown by the client; tokens_in below counts everything the reader was sent, the sheet included, so what the client added is tokens_in less the sheet's own tokens (the sheet is 9,800 bytes)",
+  "context_sent_by_the_client_before_the_message": "not shown by the client and not recorded here: decision 24 asks for it as far as it can be seen, and it cannot be seen. The system prompt was set to the empty string on the command line. tokens_in below counts everything each reader was sent, the sheet included (9,799 bytes sent), so each reader had, beside the sheet, whatever the client adds; its size is tokens_in less the sheet's own tokens, which were not counted separately. A reader therefore did not have the sheet alone in the strict sense.",
   "readers_own_knowledge": "each reader brings its own knowledge of the case; nothing was done to withhold it",
   "model_name": "not recorded in the repository; the raw output of each start, which carries one, is local working material",
   "readers": {
@@ -38,5 +41,6 @@
       "started_more_than_once": false,
       "why_started_again": null
     }
-  }
+  },
+  "changed": "2026-12-18, after M8's second agent read the build (its finding 2.5): sent_sha256, sent_bytes and sent_note added; the entry on the client's context reworded. Nothing about the readers or their replies changed."
 }

@@ -1,0 +1,21 @@
+One world: the second message keeps the first's single model (recessive rust, survival of about one-half) and adds no rival account. I wrote the rust allele *r* as the letter `R`, so the heterozygote is `MR`. Year 1 starts in Hardy–Weinberg proportions with q = 1/2, and `years 17` comes from the length of the records rather than from any quoted words.
+
+```
+world recessive_rust_selection
+  sexes female male
+  heredity copying
+  locus U: M R   # "one autosomal locus with two alleles"
+  per-organism 2   # "one autosomal locus with two alleles"
+  transmit mother 1   # "there is no reason to invoke sex linkage or maternal inheritance"
+  transmit father 1   # "there is no reason to invoke sex linkage or maternal inheritance"
+  shows moss: MM MR   # "\(MM\) and \(Mr\): moss"
+  shows rust: RR   # "\(rr\): rust"
+  survive MM 1   # "\text{survival of }MM=\text{survival of }Mr\approx1"
+  survive MR 1   # "\text{survival of }MM=\text{survival of }Mr\approx1"
+  survive RR 1/2   # "\text{survival of }rr\approx\tfrac12"
+  start MM 1/4   # "MM:\;Mr:\;rr=\frac14:\frac12:\frac14"
+  start MR 1/2   # "MM:\;Mr:\;rr=\frac14:\frac12:\frac14"
+  start RR 1/4   # "MM:\;Mr:\;rr=\frac14:\frac12:\frac14"
+  years 17
+end
+```

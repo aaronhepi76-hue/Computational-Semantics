@@ -1,0 +1,36 @@
+```
+world rust_recessive_half_viable
+  sexes female male
+  heredity copying
+  locus M: M m                # "a single autosomal locus, with moss dominant and rust recessive"
+  per-organism 2              # "a single autosomal locus"
+  transmit mother 1
+  transmit father 1
+  shows moss: MM Mm           # "\(MM\) and \(Mm\): moss, with survival to breeding effectively 1."
+  shows rust: mm              # "\(mm\): rust, with survival to breeding about \(0.5\)."
+  survive MM 1                # "\(MM\) and \(Mm\): moss, with survival to breeding effectively 1."
+  survive Mm 1                # "\(MM\) and \(Mm\): moss, with survival to breeding effectively 1."
+  survive mm 1/2              # "\(mm\): rust, with survival to breeding about \(0.5\)."
+  start MM 1/4                # "Starting simply with \(q=0.5\) and \(w=0.5\)"
+  start Mm 1/2                # "Starting simply with \(q=0.5\) and \(w=0.5\)"
+  start mm 1/4                # "The rust allele initially had a frequency near \(1/2\)."
+  years 17
+end
+```
+
+**What the world encodes**
+
+- **Model source.** The second message sets out one model, so there is one world. That model replaces the first message's rust survival of 0.515 with about 1/2, and the world uses 1/2.
+- **Starting shares.** The year-1 shares of 1/4 : 1/2 : 1/4 come from the stated starting rust-allele frequency of 1/2 with random mating, which gives q² rust.
+- **Inheritance.** "Autosomal" with copying inheritance means each young gets one unit from each parent.
+- **Fertility and mating.** "Equal fertility" and "random mating" are already how the language works, so they need no lines of their own.
+
+**What is not a separate world**
+
+- **Starting frequency of about 0.526.** The message mentions this as a possibility ("no reason to insist that the true starting value was exactly 0.5"). It is a caveat about fit, not a different account of what is going on. Also, √0.277 cannot be written as an exact fraction, so I did not give it its own world.
+- **Nonrandom choice of experimental pairs.** The message raises this only about how the experimental crosses were chosen, not about the population itself, so it is not encoded either.
+
+**Unquoted lines**
+
+- **`years 17`.** This comes from the description of the records, not from the message's own words.
+- **The transmit lines.** No words in the message state the one-from-each-parent split directly.

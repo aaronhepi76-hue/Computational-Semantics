@@ -1,0 +1,44 @@
+Both worlds below follow the second message's model: one autosomal locus, moss dominant, rust surviving to breed at about one half, and random mating among survivors.
+
+- **`world single_locus`** is the main account, with the rust allele starting at 1/2 under Hardy–Weinberg proportions (1/4 MM, 1/2 Mm, 1/4 mm).
+- **`world single_locus_q526`** is the alternative the message allows: it says there is "no reason to insist" on exactly 0.5 and points to about 0.526 from the year-1 sample. I used q = 263/500, which gives 56169/250000 MM, 62331/125000 Mm and the rest mm. Everything else is unchanged.
+
+Two lines carry no quotation. The `sexes` and `heredity` lines are fixed form. `years 17` comes from the length of the records given in the task, not from the message's own words.
+
+```
+world single_locus
+  sexes female male
+  heredity copying
+  locus U: M m   # "a single autosomal locus, with moss dominant and rust recessive"
+  per-organism 2   # "a single autosomal locus"
+  transmit mother 1   # "a single autosomal locus"
+  transmit father 1   # "a single autosomal locus"
+  shows moss: MM Mm   # "\(MM\) and \(Mm\): moss, with survival to breeding effectively 1."
+  shows rust: mm   # "\(mm\): rust, with survival to breeding about \(0.5\)."
+  survive MM 1   # "\(MM\) and \(Mm\): moss, with survival to breeding effectively 1."
+  survive Mm 1   # "\(MM\) and \(Mm\): moss, with survival to breeding effectively 1."
+  survive mm 1/2   # "\(mm\): rust, with survival to breeding about \(0.5\)."
+  start MM 1/4   # "The rust allele initially had a frequency near \(1/2\)."
+  start Mm 1/2   # "The rust allele initially had a frequency near \(1/2\)."
+  start mm 1/4   # "Starting simply with \(q=0.5\) and \(w=0.5\)"
+  years 17
+end
+
+world single_locus_q526
+  sexes female male
+  heredity copying
+  locus U: M m   # "a single autosomal locus, with moss dominant and rust recessive"
+  per-organism 2   # "a single autosomal locus"
+  transmit mother 1   # "a single autosomal locus"
+  transmit father 1   # "a single autosomal locus"
+  shows moss: MM Mm   # "\(MM\) and \(Mm\): moss, with survival to breeding effectively 1."
+  shows rust: mm   # "\(mm\): rust, with survival to breeding about \(0.5\)."
+  survive MM 1   # "\(MM\) and \(Mm\): moss, with survival to breeding effectively 1."
+  survive Mm 1   # "\(MM\) and \(Mm\): moss, with survival to breeding effectively 1."
+  survive mm 1/2   # "\(mm\): rust, with survival to breeding about \(0.5\)."
+  start MM 56169/250000   # "The year-1 sample alone would suggest \(q=\sqrt{0.277}\approx0.526\)"
+  start Mm 62331/125000   # "The year-1 sample alone would suggest \(q=\sqrt{0.277}\approx0.526\)"
+  start mm 69169/250000   # "The year-1 sample alone would suggest \(q=\sqrt{0.277}\approx0.526\)"
+  years 17
+end
+```

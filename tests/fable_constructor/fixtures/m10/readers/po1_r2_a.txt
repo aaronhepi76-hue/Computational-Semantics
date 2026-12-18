@@ -1,0 +1,25 @@
+The second message keeps the first message's model unchanged and confirms it with the new records. Inheritance is one autosomal locus, with moss dominant and rust recessive. The year-1 hatchlings are in Hardy–Weinberg proportions with q = 1/2. Survival to breeding is full for moss and about one half for rust, and the survivors mate at random. Because the text gives only one account, there is a single world.
+
+```
+world recessive_rust_selection
+  sexes female male
+  heredity copying
+  locus A: M r                # "one autosomal locus with two alleles"
+  per-organism 2              # "one autosomal locus with two alleles"
+  transmit mother 1           # "there is no reason to invoke sex linkage or maternal inheritance"
+  transmit father 1           # "there is no reason to invoke sex linkage or maternal inheritance"
+  shows moss: MM Mr           # "\(MM\) and \(Mr\): moss"
+  shows rust: rr              # "\(rr\): rust"
+  survive MM 1                # "\text{survival of }MM=\text{survival of }Mr\approx1"
+  survive Mr 1                # "\text{survival of }MM=\text{survival of }Mr\approx1"
+  survive rr 1/2              # "\text{survival of }rr\approx\tfrac12"
+  start MM 1/4                # "MM:\;Mr:\;rr=\frac14:\frac12:\frac14"
+  start Mr 1/2                # "MM:\;Mr:\;rr=\frac14:\frac12:\frac14"
+  start rr 1/4                # "MM:\;Mr:\;rr=\frac14:\frac12:\frac14"
+  years 17
+end
+```
+
+Notes:
+- Survival of rust is set at 1/2, the value the message itself chooses ("The natural round-value model"). The pooled figure of 1020/2000 = 0.51 is treated as an estimate of that value, not as a separate account.
+- The `years 17` line has no quotation because it comes from the length of the records, not from any words in the message.

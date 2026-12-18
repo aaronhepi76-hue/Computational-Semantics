@@ -1,0 +1,26 @@
+The text gives a single account: one autosomal locus, rust recessive, a start in Hardy–Weinberg proportions with rust-allele frequency one half, and rust young surviving to breed at half the rate of moss young. It doubts nothing in the inheritance itself. It only raises the missing rust among moss × moss broods as something to look into, not as a second model. So I have written one world.
+
+```
+world recessive_rust_selection
+  sexes female male
+  heredity copying
+  locus A: M r
+  per-organism 2   # "Mendelian inheritance at one autosomal locus"
+  transmit mother 1   # "Sex linkage or a maternal effect is not needed."
+  transmit father 1   # "Sex linkage or a maternal effect is not needed."
+  shows moss: MM Mr   # "Thus moss is dominant and rust recessive."
+  shows rust: rr   # "Thus moss is dominant and rust recessive."
+  survive MM 1   # "while moss young survive essentially normally"
+  survive Mr 1   # "while moss young survive essentially normally"
+  survive rr 1/2   # "with approximately 50% survival of rust relative to moss"
+  start MM 1/4   # "consistent with starting approximately in Hardy–Weinberg proportions"
+  start Mr 1/2   # "consistent with starting approximately in Hardy–Weinberg proportions"
+  start rr 1/4   # "consistent with starting approximately in Hardy–Weinberg proportions"
+  years 17
+end
+```
+
+Notes:
+- The text names the alleles \(M\) and \(r\), so I used those letters.
+- Its start shares \(\tfrac14, \tfrac12, \tfrac14\) and its survival \(s\approx\tfrac12\) are written in LaTeX. For those lines I quoted the plain-word sentences that state the same thing.
+- `years 17` comes from the length of the records described in the task, not from the text's own words, so it has no quotation.

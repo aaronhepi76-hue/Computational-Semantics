@@ -1,0 +1,45 @@
+The text gives one mechanism: one autosomal locus with two alleles, moss dominant, and rust homozygotes surviving at about 0.515. It also gives two starting points for the population. The main account starts year 1 at about 1:2:1 Hardy–Weinberg proportions. The worked trajectory instead starts from year 2, with q = 0.4. I have written each start as a separate world.
+
+```
+world one_locus_from_year1
+  sexes female male
+  heredity copying
+  locus A: M m                # "one autosomal locus with two alleles"
+  per-organism 2
+  transmit mother 1
+  transmit father 1
+  shows moss: MM Mm           # "\(MM\) and \(Mm\): **moss**, with essentially normal survival."
+  shows rust: mm              # "\(mm\): **rust**"
+  survive MM 1                # "with essentially normal survival"
+  survive Mm 1                # "with essentially normal survival"
+  survive mm 103/200          # "with survival to breeding of about \(0.515\)"
+  start MM 1/4                # "MM:Mm:mm \approx 1:2:1"
+  start Mm 1/2                # "MM:Mm:mm \approx 1:2:1"
+  start mm 1/4                # "MM:Mm:mm \approx 1:2:1"
+  years 17
+end
+
+world one_locus_from_year2
+  sexes female male
+  heredity copying
+  locus A: M m                # "one autosomal locus with two alleles"
+  per-organism 2
+  transmit mother 1
+  transmit father 1
+  shows moss: MM Mm           # "\(MM\) and \(Mm\): **moss**, with essentially normal survival."
+  shows rust: mm              # "\(mm\): **rust**"
+  survive MM 1                # "with essentially normal survival"
+  survive Mm 1                # "with essentially normal survival"
+  survive mm 103/200          # "with survival to breeding of about \(0.515\)"
+  start MM 9/25               # "where rust \(=0.160\) and hence \(q=0.4\)"
+  start Mm 12/25              # "where rust \(=0.160\) and hence \(q=0.4\)"
+  start mm 4/25               # "where rust \(=0.160\) and hence \(q=0.4\)"
+  years 16
+end
+```
+
+Notes:
+- **Survival:** I wrote the survival of 0.515 as the fraction 103/200, because the language does not allow decimal points.
+- **Units and sexes:** Each young gets one unit from each parent. The text calls the locus "autosomal," so neither sex is treated differently.
+- **Starting shares:** In the second world, the year-2 shares come from q = 0.4 under Hardy–Weinberg: 0.36, 0.48 and 0.16. That world runs for 16 years, covering years 2 to 17 of the records.
+- **Lines without quotations:** The `sexes`, `heredity`, `transmit` and `years` lines come from no specific words in the text, so they carry no quotation.

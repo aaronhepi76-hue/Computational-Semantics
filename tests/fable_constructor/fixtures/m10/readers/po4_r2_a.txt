@@ -1,0 +1,26 @@
+The second message keeps the first message's account and makes it firmer. There is one autosomal locus, moss is fully dominant over rust, mating is random, and rust survives to breed at half the rate of moss. A single world covers it, because the second message no longer offers a competing account (it drops sex linkage and maternal effects).
+
+```
+world autosomal_dominant_moss
+  sexes female male
+  heredity copying
+  locus U: M m   # "Let \(M\) be the moss allele and \(m\) the rust allele:"
+  per-organism 2   # "one autosomal locus with complete dominance, approximately random mating, and constant viability selection against rust"
+  transmit mother 1   # "one autosomal locus with complete dominance, approximately random mating, and constant viability selection against rust"
+  transmit father 1   # "The reciprocal mixed crosses now behave essentially alike, so there is no need for sex linkage, maternal inheritance, or a parental-sex effect."
+  shows moss: MM Mm   # "\(MM\): moss"
+  shows rust: mm   # "\(mm\): rust"
+  survive MM 1   # "while all 2000 marked moss hoppers survived"
+  survive Mm 1   # "while all 2000 marked moss hoppers survived"
+  survive mm 1/2   # "a round-value model with rust fitness \(w=0.5\) works well"
+  start MM 1/4   # "Starting with \(q=0.5\) in year 1 and \(w=0.5\)"
+  start Mm 1/2   # "Starting with \(q=0.5\) in year 1 and \(w=0.5\)"
+  start mm 1/4   # "Under random mating, rust would then constitute \(q^2\approx0.25\) of hatchlings"
+  years 17
+end
+```
+
+Notes:
+- **Rust survival:** I used 1/2, the round value the message says it adopts. Its pooled estimate is 1025/2000 = 41/80. Writing `survive mm 41/80` would be a close variant, but the message presents the two as the same model.
+- **Start shares:** These come from q = 1/2 under random mating, which gives 1/4, 1/2 and 1/4.
+- **Years:** The 17 comes from the stated length of the records, not from any words in the message, so that line has no quotation.

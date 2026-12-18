@@ -1,0 +1,52 @@
+The second message settles most of the questions the first left open. It proposes one autosomal locus, with moss dominant and rust recessive. The two alleles start at about equal frequency, so the year-1 young are about 1/4 : 1/2 : 1/4. Selection acts through rust survival and lasts the full 17 years. The reciprocal crosses now agree, so sex linkage and a maternal effect are dropped, and no `egg` factor or `weight` lines are used.
+
+The second message gives two figures for how strongly selection acts against rust, so I've written each as its own world:
+
+- **`moss_dominant_s_half`:** the trajectory model uses s ≈ 0.5, so rust survives half as well.
+- **`moss_dominant_survival_record`:** the earlier survival record gives rust survival of 515/1000, written here as 103/200, since the language allows no decimals.
+
+I wrote the moss allele as `M` and the rust allele as `R`, not the text's `A` and `a`, in case upper and lower case are not read as different letters. So `MM` and `MR` show moss and `RR` shows rust.
+
+```
+world moss_dominant_s_half
+  sexes female male
+  heredity copying
+  locus U: M R                # "One autosomal locus with moss dominant and rust recessive"
+  per-organism 2              # "One autosomal locus"
+  transmit mother 1           # "Thus there is no longer any reason to invoke sex linkage or a maternal effect."
+  transmit father 1           # "Thus there is no longer any reason to invoke sex linkage or a maternal effect."
+  shows moss: MM MR           # "moss dominant and rust recessive"
+  shows rust: RR              # "moss dominant and rust recessive"
+  survive MM 1                # "have equal fitness"
+  survive MR 1                # "have equal fitness"
+  survive RR 1/2              # "followed by selection of roughly 50% against the rust homozygote"
+  start MM 1/4                # "starting with the two alleles at approximately equal frequency"
+  start MR 1/2                # "starting with the two alleles at approximately equal frequency"
+  start RR 1/4                # "starting with the two alleles at approximately equal frequency"
+  years 17                    # "By year 17"
+end
+
+world moss_dominant_survival_record
+  sexes female male
+  heredity copying
+  locus U: M R                # "One autosomal locus with moss dominant and rust recessive"
+  per-organism 2              # "One autosomal locus"
+  transmit mother 1           # "Thus there is no longer any reason to invoke sex linkage or a maternal effect."
+  transmit father 1           # "Thus there is no longer any reason to invoke sex linkage or a maternal effect."
+  shows moss: MM MR           # "moss dominant and rust recessive"
+  shows rust: RR              # "moss dominant and rust recessive"
+  survive MM 1                # "have equal fitness"
+  survive MR 1                # "have equal fitness"
+  survive RR 103/200          # "If the earlier survival record belongs to the same evidence, it independently gives almost exactly this selection strength"
+  start MM 1/4                # "starting with the two alleles at approximately equal frequency"
+  start MR 1/2                # "starting with the two alleles at approximately equal frequency"
+  start RR 1/4                # "starting with the two alleles at approximately equal frequency"
+  years 17                    # "By year 17"
+end
+```
+
+A few choices behind these lines:
+
+- **Moss survival of 1:** The text gives only relative fitness. Moss is set to 1 and rust survival is set relative to it.
+- **Starting shares:** The text names the q = 1/2 starting point only in a formula. I quoted the plain-words description of it instead, rather than copying the formula.
+- **Things left out:** I did not model the other effects the text mentions, such as sampling, drift, possible fertility selection, mutation and immigration. The second message says it does not need them, and the language has no way to write them.

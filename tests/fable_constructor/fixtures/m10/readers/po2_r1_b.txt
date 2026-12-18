@@ -1,0 +1,46 @@
+The text gives one model: an autosomal Mendelian locus where moss (A) is dominant over rust (a), with selection against the rust homozygote (w ≈ 0.515). It gives two starting points for that model, so I have written it as two worlds:
+
+- **`mendel_hw_year1`** starts from Hardy–Weinberg proportions in year 1. The text's figure that about 68% of moss parents were Aa in year 1 gives 2q/(1+q) = 0.68, so q ≈ 0.515. That means about 0.235 AA, 0.50 Aa and 0.265 aa. This agrees with the text's prediction of about 19.8% rust in year 2.
+- **`mendel_from_year2`** starts the same recursion at year 2 with q = 0.4. This is the version the text fits to the counts for years 3 to 17. The text notes that year 1 may not have been in Hardy–Weinberg proportions.
+
+I use the letter M for the allele the text calls A and R for its a, so the unit names cannot be confused by letter case. Survival is only given relative to moss, so I set moss survival to 1 and rust to 103/200 (0.515). The text raises sex linkage and a parent-of-origin effect only as things to investigate if the difference between reciprocal crosses persists. It does not propose either as an account, so I have not written worlds for them.
+
+```
+world mendel_hw_year1
+  sexes female male
+  heredity copying
+  locus U: M R                # "Let \(A\) be the moss allele and \(a\) the rust allele:"
+  per-organism 2              # "a Mendelian colour polymorphism with strong selection against a recessive homozygote"
+  transmit mother 1           # "a Mendelian colour polymorphism"
+  transmit father 1           # "a Mendelian colour polymorphism"
+  shows moss: MM MR           # "\(AA\) and \(Aa\): moss"
+  shows rust: RR              # "\(aa\): rust"
+  survive MM 1                # "w_{AA}\approx w_{Aa}\approx 1"
+  survive MR 1                # "w_{AA}\approx w_{Aa}\approx 1"
+  survive RR 103/200          # "w_{aa}\approx 0.515"
+  start MM 47/200             # "if year 1 is assumed to be exactly Hardy–Weinberg"
+  start MR 1/2                # "the proportion of moss parents that are \(Aa\) should have fallen from roughly \(68\%\) in year 1"
+  start RR 53/200             # "the measured survival rates predict about 19.8% rust in year 2"
+  years 17                    # "year 17"
+end
+
+world mendel_from_year2
+  sexes female male
+  heredity copying
+  locus U: M R                # "Let \(A\) be the moss allele and \(a\) the rust allele:"
+  per-organism 2              # "a Mendelian colour polymorphism with strong selection against a recessive homozygote"
+  transmit mother 1           # "a Mendelian colour polymorphism"
+  transmit father 1           # "a Mendelian colour polymorphism"
+  shows moss: MM MR           # "\(AA\) and \(Aa\): moss"
+  shows rust: RR              # "\(aa\): rust"
+  survive MM 1                # "w_{AA}\approx w_{Aa}\approx 1"
+  survive MR 1                # "w_{AA}\approx w_{Aa}\approx 1"
+  survive RR 103/200          # "w_{aa}\approx 0.515"
+  start MM 9/25               # "Under approximate random mating and Hardy–Weinberg proportions"
+  start MR 12/25              # "Under approximate random mating and Hardy–Weinberg proportions"
+  start RR 4/25               # "year 2 has \(q=\sqrt{0.160}=0.4\)"
+  years 16                    # "Starting there, this simple recursion predicts rust frequencies"
+end
+```
+
+In the second world, year 1 of the language stands for year 2 of the records. That is why it runs for 16 years, ending at record year 17.

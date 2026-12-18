@@ -1,0 +1,25 @@
+```
+world simple_dominance
+  sexes female male
+  heredity copying
+  locus A: M m   # "Let \(M\) be the moss allele and \(m\) the rust allele"
+  per-organism 2   # "one autosomal locus with complete dominance"
+  transmit mother 1   # "one autosomal locus with complete dominance"
+  transmit father 1   # "one autosomal locus with complete dominance"
+  shows moss: MM   # "\(MM\): moss"
+  shows moss: Mm   # "\(Mm\): moss"
+  shows rust: mm   # "\(mm\): rust"
+  survive MM 1   # "all 2000 marked moss hoppers survived"
+  survive Mm 1   # "all 2000 marked moss hoppers survived"
+  survive mm 1/2   # "a round-value model with rust fitness \(w=0.5\) works well"
+  start MM 1/4   # "Starting with \(q=0.5\) in year 1"
+  start Mm 1/2   # "Starting with \(q=0.5\) in year 1"
+  start mm 1/4   # "Under random mating, rust would then constitute \(q^2\approx0.25\) of hatchlings"
+  years 17
+end
+```
+
+Notes:
+- The second message gives a single account: one autosomal locus, with moss dominant over rust. Mating is random, with no egg factor and no sex linkage. It rules those out directly: "there is no need for sex linkage, maternal inheritance, or a parental-sex effect". So I wrote one world only. No weight lines are needed, because each parent passes on one of its two units with equal chance. That gives the Mendelian ratios the message reports within broods.
+- The message also gives the pooled measured rust survival as 1025/2000. However, it chooses w = 0.5 explicitly as its model, so I used 1/2.
+- The 17 years come from the description of the records, not from the second message's own words. For that reason, the `years` line carries no quotation.

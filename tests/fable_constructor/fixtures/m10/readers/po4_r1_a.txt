@@ -1,0 +1,42 @@
+The text gives one account: a single autosomal locus, with moss dominant and rust recessive, and selection against rust at about half the moss survival. It quotes two sets of numbers for that account. One is the measured values: q ≈ 0.52 from the year 1 rust share of 0.267, and rust survival of 515/1000. The other is the rounded values used for the projection: q ≈ 0.5 and rust fitness of about 0.5. I have written each as its own world. Sex linkage and maternal effects are only raised as things further records might show, and the text rejects them as needed now, so neither gets a world.
+
+```
+world dominant_moss_measured
+  sexes female male
+  heredity copying
+  locus U: M m                # "Let \(M\) be the dominant moss allele and \(m\) the recessive rust allele"
+  per-organism 2
+  transmit mother 1
+  transmit father 1
+  shows moss: MM Mm           # "\(MM\) | moss"
+  shows rust: mm              # "\(mm\) | rust"
+  survive MM 1                # "against \(1000/1000\) for moss"
+  survive Mm 1                # "against \(1000/1000\) for moss"
+  survive mm 103/200          # "Rust survival was \(515/1000\)"
+  start MM 144/625            # "q \approx \sqrt{0.267}=0.52,"
+  start Mm 312/625            # "q \approx \sqrt{0.267}=0.52,"
+  years 17                    # "At year 17"
+end
+
+world dominant_moss_rounded
+  sexes female male
+  heredity copying
+  locus U: M m                # "Let \(M\) be the dominant moss allele and \(m\) the recessive rust allele"
+  per-organism 2
+  transmit mother 1
+  transmit father 1
+  shows moss: MM Mm           # "\(MM\) | moss"
+  shows rust: mm              # "\(mm\) | rust"
+  survive MM 1
+  survive Mm 1
+  survive mm 1/2              # "rust viability was about **0.5 relative to moss**"
+  start MM 1/4                # "Starting with \(q\approx0.5\)"
+  start Mm 1/2                # "Starting with \(q\approx0.5\)"
+  years 17                    # "At year 17"
+end
+```
+
+**Notes**
+- **Starting shares:** these assume random mating, so the year 1 young are in Hardy–Weinberg proportions. In the measured world, q = 13/25 (0.52) gives MM 144/625, Mm 312/625 and mm 169/625, which is about 0.27 rust. In the rounded world, q = 1/2 gives 1/4, 1/2 and 1/4.
+- **Units:** each young gets one unit from each parent. The text never says this outright; it follows from the genotype notation and the Mendelian cross ratios it uses.
+- **Moss-by-moss broods:** the text calls the 80 moss and 0 rust from these broods "the least satisfactory part of the fit". It treats this as possible luck or nonrandom choice of parents, not as a separate account, so it gets no world of its own.

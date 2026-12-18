@@ -1,0 +1,42 @@
+The text gives one account: a single gene in which moss is dominant and rust is recessive, with rust young about half as likely to survive. It rejects sex linkage as probably sampling noise, so I have not written that as a world. The only real variation is the year-1 starting point. The text works its projection from \(q \approx 0.5\), but its own estimate from the year-1 count is \(q \approx 0.52\). So I give two worlds that differ only there.
+
+```
+world dominant_moss_q_half
+  sexes female male
+  heredity copying
+  locus U: M m   # "Let \(M\) be the dominant moss allele and \(m\) the recessive rust allele:"
+  per-organism 2
+  transmit mother 1   # "\(Mm\times Mm\): should give approximately \(3/4\) moss and \(1/4\) rust."
+  transmit father 1   # "\(Mm\times mm\): approximately half moss and half rust."
+  shows moss: MM Mm   # "| \(Mm\) | moss |"
+  shows rust: mm   # "| \(mm\) | rust |"
+  survive MM 1   # "against \(1000/1000\) for moss"
+  survive Mm 1   # "against \(1000/1000\) for moss"
+  survive mm 1/2   # "Thus rust viability was about **0.5 relative to moss**."
+  start MM 1/4   # "Starting with \(q\approx0.5\) and rust fitness about \(0.5\)"
+  start Mm 1/2   # "Starting with \(q\approx0.5\) and rust fitness about \(0.5\)"
+  years 17
+end
+
+world dominant_moss_q_year1
+  sexes female male
+  heredity copying
+  locus U: M m   # "Let \(M\) be the dominant moss allele and \(m\) the recessive rust allele:"
+  per-organism 2
+  transmit mother 1   # "\(Mm\times Mm\): should give approximately \(3/4\) moss and \(1/4\) rust."
+  transmit father 1   # "\(Mm\times mm\): approximately half moss and half rust."
+  shows moss: MM Mm   # "| \(Mm\) | moss |"
+  shows rust: mm   # "| \(mm\) | rust |"
+  survive MM 1   # "against \(1000/1000\) for moss"
+  survive Mm 1   # "against \(1000/1000\) for moss"
+  survive mm 103/200   # "Rust survival was \(515/1000\)"
+  start MM 144/625   # "q \approx \sqrt{0.267}=0.52,"
+  start Mm 312/625   # "q \approx \sqrt{0.267}=0.52,"
+  years 17
+end
+```
+
+Notes:
+- The start shares assume random mating at year 1, which the text states ("If mating is approximately random"). With \(q = 1/2\) they are 1/4, 1/2, 1/4. With \(q = 13/25\) they are 144/625, 312/625 and 169/625, the last being the rest.
+- The 17 years come from the description of the records, not from the text, so that line has no quotation.
+- The language cannot express the text's doubts. These are the missing 3:1 moss-by-moss broods and the reciprocal-cross difference, which might point to sex linkage or a maternal effect. The text puts these down to chance or nonrandom choice of parents, not to a different mechanism, so I added no world for them.

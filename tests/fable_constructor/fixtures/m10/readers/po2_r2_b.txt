@@ -1,0 +1,48 @@
+The second message settles on a single explanation: one autosomal locus, moss dominant over rust, the two alleles starting at equal frequency, and about 50% selection against the rust homozygote. It gives that selection strength two ways: s ≈ 1/2 in its model, and 515/1000 from the survival record "if the earlier survival record belongs to the same evidence". The two worlds below differ only in that survival figure.
+
+I named the units M (the moss allele, the text's A) and R (the rust allele, the text's a). Survival is written relative to moss, which is taken to survive fully.
+
+```
+world selection_half
+  sexes female male
+  heredity copying
+  locus G: M R          # "One autosomal locus with moss dominant and rust recessive"
+  per-organism 2
+  transmit mother 1     # "there is no longer any reason to invoke sex linkage or a maternal effect"
+  transmit father 1     # "there is no longer any reason to invoke sex linkage or a maternal effect"
+  shows moss: MM MR     # "AA,\ Aa=\text{moss}"
+  shows rust: RR        # "aa=\text{rust}"
+  survive MM 1          # "Suppose \(AA\) and \(Aa\) have equal fitness"
+  survive MR 1          # "Suppose \(AA\) and \(Aa\) have equal fitness"
+  survive RR 1/2        # "selection of roughly 50% against the rust homozygote"
+  start MM 1/4          # "starting with the two alleles at approximately equal frequency"
+  start MR 1/2          # "starting with the two alleles at approximately equal frequency"
+  start RR 1/4          # "starting with the two alleles at approximately equal frequency"
+  years 17              # "By year 17"
+end
+
+world selection_survival_record
+  sexes female male
+  heredity copying
+  locus G: M R          # "One autosomal locus with moss dominant and rust recessive"
+  per-organism 2
+  transmit mother 1     # "there is no longer any reason to invoke sex linkage or a maternal effect"
+  transmit father 1     # "there is no longer any reason to invoke sex linkage or a maternal effect"
+  shows moss: MM MR     # "AA,\ Aa=\text{moss}"
+  shows rust: RR        # "aa=\text{rust}"
+  survive MM 1          # "Suppose \(AA\) and \(Aa\) have equal fitness"
+  survive MR 1          # "Suppose \(AA\) and \(Aa\) have equal fitness"
+  survive RR 103/200    # "w_{aa}\approx\frac{515}{1000}=0.515"
+  start MM 1/4          # "starting with the two alleles at approximately equal frequency"
+  start MR 1/2          # "starting with the two alleles at approximately equal frequency"
+  start RR 1/4          # "starting with the two alleles at approximately equal frequency"
+  years 17              # "By year 17"
+end
+```
+
+Notes:
+- **Not modelled:** I left out the first message's possibilities of sex linkage or a parent-of-origin effect, because the second message explicitly rules them out.
+- **Not modelled:** I also left out fertility selection, which the text says is "not needed", and mutation or immigration, which it mentions only as hypothetical.
+- **Survival as a fraction:** 515/1000 is written in lowest terms as 103/200.
+- **Equal sex shares:** the language assumes this already, so no line is needed.
+- **Random pairing:** the language assumes this already, so no line is needed.

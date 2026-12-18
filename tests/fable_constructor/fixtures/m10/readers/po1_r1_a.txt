@@ -1,0 +1,28 @@
+The text gives one account: a single autosomal locus with rust recessive, a starting rust allele frequency of one half, and rust young surviving to breed at half the rate of moss young. So I wrote a single world.
+
+The units are named `M` (the moss allele) and `R` (the text's `r`, the rust allele).
+
+```
+world mendelian_recessive_rust_selection
+  sexes female male
+  heredity copying
+  locus G: M R   # "Mendelian inheritance at one autosomal locus"
+  per-organism 2
+  transmit mother 1   # "Sex linkage or a maternal effect is not needed."
+  transmit father 1
+  shows moss: MM MR   # "Thus moss is dominant and rust recessive."
+  shows rust: RR
+  survive MM 1   # "while moss young survive essentially normally"
+  survive MR 1   # "while moss young survive essentially normally"
+  survive RR 1/2   # "with approximately 50% survival of rust relative to moss"
+  start MM 1/4   # "starting approximately in Hardy–Weinberg proportions with \(q=f(r)=\tfrac12\)"
+  start MR 1/2   # "starting approximately in Hardy–Weinberg proportions with \(q=f(r)=\tfrac12\)"
+  start RR 1/4   # "That gives 75% moss and 25% rust at hatching"
+  years 17
+end
+```
+
+Notes:
+- `years 17` carries no quotation. It comes from the 17-year span of the records, not from a claim in the text.
+- The `sexes` and `heredity` lines are fixed parts of the language and carry no quotation. The `transmit father 1` line follows from `per-organism 2` and `transmit mother 1`, so it also carries none.
+- The text suggests that parents in the year-1 broods may not have been chosen at random. That concerns how the experimental broods were sampled, not how the population itself is inherited or selected. The language cannot express it, so I did not write it as a separate world.

@@ -1,0 +1,47 @@
+The text's account is an ordinary two-unit inheritance. Moss (A) is dominant over rust (a), and selection acts against the rust homozygote.
+
+It gives two concrete starting points, so I've written each as a world of its own:
+1. **`moss_rust_from_year1`** starts in year 1 in Hardy–Weinberg proportions. The text doesn't give the year-1 frequency directly. I worked it out from "roughly 68%" of moss parents being Aa in year 1: under Hardy–Weinberg that share is 2q/(1+q) = 0.68, which gives q ≈ 0.515 (≈ 103/200). Year 1 is then roughly 23.5% AA, 50% Aa and 26.5% aa. This matches the text's own check that a Hardy–Weinberg year 1 predicts "about 19.8% rust in year 2".
+2. **`moss_rust_from_year2`** is the recursion the text actually fits to the data. It starts at year 2 with q = 0.4 (AA 9/25, Aa 12/25, aa 4/25) and runs to year 17, which is 16 years.
+
+```
+world moss_rust_from_year1
+  sexes female male
+  heredity copying
+  locus U: A a                 # "Let \(A\) be the moss allele and \(a\) the rust allele"
+  per-organism 2
+  transmit mother 1
+  transmit father 1
+  shows moss: AA Aa            # "\(AA\) and \(Aa\): moss"
+  shows rust: aa               # "\(aa\): rust"
+  survive AA 1                 # "w_{AA}\approx w_{Aa}\approx 1"
+  survive Aa 1                 # "w_{AA}\approx w_{Aa}\approx 1"
+  survive aa 103/200           # "w_{aa}\approx 0.515"
+  start AA 9409/40000          # "roughly \(68\%\) in year 1"
+  start Aa 9991/20000          # "roughly \(68\%\) in year 1"
+  start aa 10609/40000         # "if year 1 is assumed to be exactly Hardy–Weinberg"
+  years 17                     # "The records the text speaks of were kept for 17 years"
+end
+
+world moss_rust_from_year2
+  sexes female male
+  heredity copying
+  locus U: A a                 # "Let \(A\) be the moss allele and \(a\) the rust allele"
+  per-organism 2
+  transmit mother 1
+  transmit father 1
+  shows moss: AA Aa            # "\(AA\) and \(Aa\): moss"
+  shows rust: aa               # "\(aa\): rust"
+  survive AA 1                 # "w_{AA}\approx w_{Aa}\approx 1"
+  survive Aa 1                 # "w_{AA}\approx w_{Aa}\approx 1"
+  survive aa 103/200           # "w_{aa}\approx 0.515"
+  start AA 9/25                # "year 2 has \(q=\sqrt{0.160}=0.4\). Starting there"
+  start Aa 12/25               # "year 2 has \(q=\sqrt{0.160}=0.4\). Starting there"
+  start aa 4/25                # "year 2 has \(q=\sqrt{0.160}=0.4\). Starting there"
+  years 16
+end
+```
+
+Things I left out:
+- **Sex linkage and parent-of-origin effects.** The text only says these "would need investigation" if the difference between the reciprocal crosses lasted in a larger experiment. It doesn't put them forward as what is going on, so I wrote no world for them.
+- **Drift, mutation, immigration and balancing selection.** The text mentions these only as possibilities to test, and most can't be expressed in the language anyway.

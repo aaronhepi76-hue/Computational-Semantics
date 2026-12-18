@@ -1,0 +1,49 @@
+The text gives one mechanism: a single autosomal locus with moss dominant and rust (mm) surviving at about 0.515. It starts this population in two different ways, so there are two worlds.
+
+- **`hoppers_year1`** follows the conditional account. Year 1 starts in Hardy–Weinberg proportions with q = 1/2, which gives MM:Mm:mm = 1:2:1.
+- **`hoppers_from_year2`** follows the worked prediction. That projection starts from year 2 with q = 0.4, which gives 9/25, 12/25 and 4/25. It covers years 2 to 17, so 16 years.
+
+Moss survival is set to 1, from the text's "essentially normal survival".
+
+```
+world hoppers_year1
+  sexes female male
+  heredity copying
+  locus U: M m                # "one autosomal locus with two alleles"
+  per-organism 2
+  transmit mother 1
+  transmit father 1
+  shows moss: MM Mm           # "\(MM\) and \(Mm\): **moss**"
+  shows rust: mm              # "\(mm\): **rust**"
+  survive MM 1                # "essentially normal survival"
+  survive Mm 1                # "essentially normal survival"
+  survive mm 103/200          # "survival to breeding of about \(0.515\)"
+  start MM 1/4                # "MM:Mm:mm \approx 1:2:1."
+  start Mm 1/2                # "MM:Mm:mm \approx 1:2:1."
+  start mm 1/4                # "MM:Mm:mm \approx 1:2:1."
+  years 17
+end
+
+world hoppers_from_year2
+  sexes female male
+  heredity copying
+  locus U: M m                # "one autosomal locus with two alleles"
+  per-organism 2
+  transmit mother 1
+  transmit father 1
+  shows moss: MM Mm           # "\(MM\) and \(Mm\): **moss**"
+  shows rust: mm              # "\(mm\): **rust**"
+  survive MM 1                # "essentially normal survival"
+  survive Mm 1                # "essentially normal survival"
+  survive mm 103/200          # "survival to breeding of about \(0.515\)"
+  start MM 9/25               # "where rust \(=0.160\) and hence \(q=0.4\)"
+  start Mm 12/25              # "where rust \(=0.160\) and hence \(q=0.4\)"
+  start mm 4/25               # "where rust \(=0.160\) and hence \(q=0.4\)"
+  years 16
+end
+```
+
+Things to know about these worlds:
+- The text's "roughly equal fertility" is assumed by the language, so it has no line of its own.
+- "random mating among the survivors" is also already part of the language.
+- In the first world, the observed year-1 split of 733:267 is not used as the start. The text treats it only as "close to" the 1:2:1 proportions.

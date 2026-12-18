@@ -570,7 +570,8 @@ hierarchical account, found no difference between sentences that differed in str
 one affix. Its authors describe the result as contradicting the hierarchical account and
 consistent with the lexical one, and conclude that the peaks "may stem from non-syntactic
 factors" [@kalenkovich2022frequency]. Because it was preregistered, this null result is the most
-important negative finding, and no rebuttal of its design was found. Third, prosody
+important negative finding; no published critique of its design is recorded in the notes or
+was found among the titles of the 26 works that cite it (OpenAlex, 18 December 2026) [corrected by verifier]. Third, prosody
 contributes: prosody aligned with the phrases boosted the peaks, and misaligned prosody
 reduced them [@glushko2022overt]. Fourth, phrase-rate entrainment needed two-word phrases
 that could actually be built, but it was reduced without repetition of grammatical
@@ -1509,3 +1510,9 @@ Independent check of the editorial fix to group C (item E11; LLM-assisted).
 - Tensions, language models: McCoy et al. no longer called child scale; Lan et al. and Mueller and Linzen added; spec 02 §3.4's sources tied to Audit 05 L9-05.
 - Tensions: added the checked candidate External versus Internal Merge against Part XV, Attack C.
 - Follow-ups: added the L9-05 erratum. Checked without change: all keys are cited in the evidential part; the diff outside the section is only the Review log; one section, placed after Open questions.
+
+### Claim check against notes and sources (2026-12-18)
+
+Check of leads from a bulk reading pass against the notes, the verification records and, where needed, the sources (LLM-assisted; records in `bibliography/verification/review_claim_check_p1.json`).
+
+- 2026-12-18, `kalenkovich2022frequency`: lead 16, could not be confirmed: "no rebuttal of its design was found" rested on no recorded search; now states what was checked (notes; titles of the 26 citing works in OpenAlex, none a critique of the design).

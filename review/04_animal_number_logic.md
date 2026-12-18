@@ -237,7 +237,8 @@ parietal-to-prefrontal transformation implements treating absence as the minimum
 ordered variable. That is a property of the magnitude format: a limiting magnitude, not
 a symbol for the empty set that enters exact arithmetic. The trained labels show that an
 arbitrary sign can be attached to the empty set, but Ai's zero transferred incompletely
-across tasks [@biro2001use], and no animal has been shown to use zero as an exact operand.
+across tasks [@biro2001use], and none of the studies reviewed here shows an animal using
+zero as an operand in exact arithmetic [corrected by verifier].
 [Marr:A] The bee result is unreplicated (section 2).
 
 ### 3.4 Labels, reversal and the successor question
@@ -1337,3 +1338,9 @@ Independent check of the editorial fix to group C (item E12; LLM-assisted).
 - Tensions: added non-surgical interventions (Part II "sets v alone"; derive_roles takes declared edits unchecked; Section 7 response competition).
 - Tensions: the Derivation 10 point now cites Section 3.2's finding of no independent replication of the semi-free-ranging rhesus paradigms; the magnitude-slot item trimmed.
 - Follow-ups: the value-tolerance item no longer implies spec 02 §2.7.5 offers one; the research 03 §2.5 item merged into the research follow-up; section kept at 1,000 words.
+
+### Claim check against notes and sources (2026-12-18)
+
+Check of leads from a bulk reading pass against the notes, the verification records and, where needed, the sources (LLM-assisted; records in `bibliography/verification/review_claim_check_p1.json`).
+
+- 2026-12-18, `biro2001use`: lead 27, could not be confirmed: the universal 'no animal has been shown to use zero as an exact operand' had no source behind it; narrowed to the studies the chapter reviews.

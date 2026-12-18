@@ -539,7 +539,8 @@ observes that these errors are not systematic and that the argument concerns the
 the constraint rather than its existence; the reply on the source, the argument from the
 poverty of the stimulus, is taken up in Section 6. The main complication is internal: Tettamanti et al. (2009), with Moro as co-author, find the BA44 signature for
 visuo-spatial sequences [@tettamanti2009syntax], which weakens the claim that the boundary
-is specific to language; no work reconciling it with Musso et al. (2003) was found. The
+is specific to language; no published response from the Moro group to this point was
+found [corrected by verifier]. The
 result fits the suggestion that the core recursive computation may be domain-general in use
 while still human-specific [@hauser2002faculty], and the domain-general hierarchical
 learning bias reported above [@harrigan2026preferential] (preprint); the cross-domain
@@ -1632,3 +1633,9 @@ Independent check of the editorial fix to group C (items E11 carry-over and E14;
 - 2026-12-08, symmetry: added "Translation into IR" as the strongest constraint on the harness (Section 8.4: `kim2022uncontrolled`, `li2023slog`, `wu2023recogs`, with `bruns2025exploring` as counter-evidence); folded the `ExprDAG` item into it and the follow-ups.
 - 2026-12-08, tensions: interpretability item now states the bearing (a model meeting (E) would count without a separately stated theory), drops the speculative Part X placement and "the baseline is silent", and keeps Attack A's requirement; C5 item labels CFS-S10 a candidate awaiting approval; form-and-meaning item cites Part IV's "only through its inputs"; "Models use hierarchy" moved under "Checked, not found" because spec 00 §1.1 does not rely on the rationale it cuts against; the (RC) check dropped for length.
 - 2026-12-08, checked without change: all CFS quotations against the baseline (Parts 0, III, IV, V, VIII, XV; Part XVI, Derivations 2, 3, 8, 9); `rawski2023modern` is Rawski and Baumont in `bibliography/references.bib`; every key in the section is cited in the evidential part; L7-01 code paths still present (`f2_a_nc_nv.py` lines 3491 and 3791); nothing outside the section and Review log changed.
+
+### Claim check against notes and sources (2026-12-18)
+
+Check of leads from a bulk reading pass against the notes, the verification records and, where needed, the sources (LLM-assisted; records in `bibliography/verification/review_claim_check_p1.json`).
+
+- 2026-12-18, `tettamanti2009syntax`: lead 66, corrected: 'no work reconciling it with Musso et al. (2003) was found' widened the recorded search; now the search outcome note 10 records (no published response from the Moro group to this point).

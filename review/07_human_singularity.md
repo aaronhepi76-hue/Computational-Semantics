@@ -89,9 +89,9 @@ primitives include set operations, logical operators and "next word in the list"
 recovers the subset-knower stages [@piantadosi2012bootstrapping]. [Marr:A] Its inference
 engine is probabilistic and outside this review's scope (charter §4.1); only its
 representational claim, that cardinal-principle knowledge is a recursive program over
-symbolic primitives, is used here. Rips and Hespos object that the model recombines a
+symbolic primitives, is used here. Rips, Asmuth and Bloomfield object that the model recombines a
 preselected set of primitives, so that what it learns is not discontinuous with its inputs
-and accords better with Fodor than with Carey [@rips2013statistical]; Carey's reply is
+and accords better with Fodor than with Carey [@rips2013statistical] [corrected by verifier]; Carey's reply is
 given in section 2.6. [Marr:C]
 
 ### 2.4 The successor function comes late
@@ -136,7 +136,12 @@ acquired in adulthood [@flaherty2011numerosity].
 Adult processing evidence separates three things (note 15). (i) A *store* of rote exact
 facts is verbal and language-specific: bilinguals taught exact sums in one language retrieve
 them better in that language, whereas approximate sums transfer freely [@dehaene1999sources;
-@spelke2001language; @venkatraman2006effect; @grabner2012language], and acalculic patients
+@spelke2001language; @grabner2012language]; in bilinguals, switching language affected exact
+base-7 addition in left inferior frontal and left parietal-to-angular regions and
+approximate estimation predominantly in bilateral posterior intraparietal sulcus, with some
+left inferior frontal involvement, so approximation is not wholly free of language-related
+activity, although the authors read the result as strengthening the exact–approximate
+dissociation [@venkatraman2006effect] [corrected by verifier]; and acalculic patients
 doubly dissociate rote arithmetic from quantity manipulation [@dehaene1997cerebral;
 @lemer2003approximate]. [Marr:A] (ii) *Exact large cardinalities* are encoded online through
 a numeral list, as the Tsimane', interference and homesign data show. (iii) *Structured
@@ -263,8 +268,9 @@ temperature "were one": their concept of heat combined substance, quality and fo
 
 Rational number is the case on which the camp's own primitives disagree. A presupposition of
 discreteness carried over from the natural numbers blocks understanding that infinitely many
-numbers lie between any two rationals [@vamvakoussi2004understanding;
-@stafylidou2004development]; children who accepted numbers between 0 and 1 also read
+numbers lie between any two rationals [@vamvakoussi2004understanding], and students'
+explanations of a fraction's value start from treating it as two independent natural
+numbers [@stafylidou2004development] [corrected by verifier]; children who accepted numbers between 0 and 1 also read
 fraction notation as division and treated matter as infinitely divisible [@smith2005never].
 [Marr:A] Siegler and colleagues centre an integrated theory of whole numbers and fractions
 on numerical magnitude [@siegler2011integrated; @siegler2013fractions], and the
@@ -978,9 +984,11 @@ complement effect vanished once general language comprehension was controlled
 [@cheung2004relative]; and in the meta-analysis, measures of memory for complements gave the
 largest effect but not a significantly larger one than other language measures, so it
 neither singles out complements nor counts against them [@milligan2007language]. [Marr:A]
-What links complements to attitudes is also open: truth contrast between clauses, rather
-than recursion as such, may be the trigger [@devilliers2014recursive;
-@hollebrandse2014children]; in 89 Turkish children, complex working memory was the main
+What links complements to attitudes is also open: de Villiers asks whether recursion or
+truth contrast between clauses is crucial and proposes that truth contrasts trigger
+recursive complements [@devilliers2014recursive]; 7-year-olds passed a verbal second-order
+false-belief task but failed an equally complex low-verbal one [@hollebrandse2014children]
+[corrected by verifier]; in 89 Turkish children, complex working memory was the main
 predictor of second-order false belief [@arslan2017syntactic]; and in 414 adults,
 higher-order intentionality predicted recursive-syntax performance, a relation reported to
 reverse above fifth order [@oesch2017emergence]. Corballis's thesis that recursion, not
@@ -1728,3 +1736,12 @@ Adversarial check of the relation section, 2026-12-08 (LLM-assisted).
 - Follow-ups: added a Part IV classification study of learners over preselected primitives; spec 03 path spelled out.
 - Checked without change: every quotation against the baseline; every key against the evidential part; M1/M2 versus M3/M4 status; Audit 05 L5-01, L6-02 and L4-08. Section is 1,000 words; nothing outside the section and this log changed.
 - Editorial alignment (2026-12-08): after the editorial pass (item E07) settled that adults meet four of the five counterfactual diagnostics, with multi-step propagation not shown without an explicit procedure and the diamond-structure evidence mixed, the Part II item, which likens section 8.1's operation to a CFS edit, now states that status beside Sol_D's joint solution (`gerstenberg2013back`, `chen2025counterbench`, both cited in §8.3); the backtracking clause keeps `rips2010two` and `rips2013inference`. The "Checked, no tension" bullet on language and thought was dropped to stay within 1,000 words; the section still lists genuine tensions (LLM-assisted).
+
+### Claim check against notes and sources (2026-12-18)
+
+Check of leads from a bulk reading pass against the notes, the verification records and, where needed, the sources (LLM-assisted; records in `bibliography/verification/review_claim_check_p1.json`).
+
+- 2026-12-18, `stafylidou2004development`: lead 39, corrected (wrong key): the density claim kept on vamvakoussi2004understanding alone; stafylidou2004development now cited for what its record supports (fraction value first read as two independent natural numbers).
+- 2026-12-18, `hollebrandse2014children`: lead 40, corrected (wrong key): the truth-contrast proposal attributed to devilliers2014recursive alone, in its record's form; hollebrandse2014children now cited for its own result (7-year-olds pass verbal but fail low-verbal second-order false belief).
+- 2026-12-18, `rips2013statistical`: lead 41, corrected: the objection's authors are Rips, Asmuth and Bloomfield (bibliography entry), not Rips and Hespos, who wrote rips2011rebooting.
+- 2026-12-18, `venkatraman2006effect`: lead 42, corrected: venkatraman2006effect removed from the "approximate sums transfer freely" citation; its own result (switching effects in both tasks, approximate mainly parietal; authors read it as strengthening the dissociation) stated beside it, per its record.

@@ -379,7 +379,8 @@ accept incompleteness in exchange for flexibility and expressiveness beyond PDDL
 [@kambhampati2024position]. The two positions agree on where the guarantee must live and
 disagree on how much search the LLM should drive, and on whether completeness is worth
 that flexibility. [Marr:A] (ii) *The evidence is thin.* The travel and scheduling studies
-are preprints or workshop papers, unreplicated by other groups, and most travel queries
+are preprints or workshop papers, with no peer-reviewed replication by another group
+using the same critic bank found [corrected by verifier], and most travel queries
 still fail; formalise-and-solve does far better on the same benchmark (Section 6).
 [Marr:C]
 
@@ -1218,3 +1219,9 @@ Independent check of the group B fix to items E10 and E09 (a) (LLM-assisted; `va
 - Item 9: corrected "`random_relabelling_trials` ... only": M1 also has `CheckAccountInput.run_metamorphic_relabelling_trials`; neither runs relabelling.
 - Tensions: the olympiad, learned-self-verification and AoT+ results are now named as the strongest counter-evidence, against the premise that spec 02 §3.4, item 3, leans on; the separate "dominant error" bullet folded into items 4 and 7 and the sound-checker bullet.
 - Follow-ups: erratum items aligned with spec 02 §3.4 item numbers; section trimmed to 999 words.
+
+### Claim check against notes and sources (2026-12-18)
+
+Check of leads from a bulk reading pass against the notes, the verification records and, where needed, the sources (LLM-assisted; records in `bibliography/verification/review_claim_check_p1.json`).
+
+- 2026-12-18, `gundawar2024robusta`: lead 77, corrected: 'unreplicated by other groups' stated more than the search note 11 records; now 'no peer-reviewed replication by another group using the same critic bank found'.

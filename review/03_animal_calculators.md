@@ -683,7 +683,8 @@ Recruits took novel shortcuts in both directions between danced and learned site
 and panorama excluded, so both vectors share a frame; whether that frame is vector integration or
 a geocentric map was left open [@menzel2011common] [Marr:A]. Bees whose sun compass was shifted
 by anaesthesia homed with unchanged accuracy after discovering their error, which the authors say
-excludes snapshots paired with sun-referenced vectors [@cheeseman2014wayfinding] [Marr:A].
+excludes the hypothesis that all bees have in memory is snapshots, each paired with a
+sun-referenced home vector [@cheeseman2014wayfinding] [corrected by verifier] [Marr:A].
 Gallistel reads such shortcuts as productivity: machinery that computes one range and bearing
 computes arbitrarily many [@gallistel2017learning] [Marr:C] (Chapter 01). Thirteen researchers
 replied that the argument assumes terrain information sufficient to localise but not to guide
@@ -1445,3 +1446,9 @@ Applied the outcomes of `workflows/residuals2_verify_outcomes_2026-12-07.json` f
 - Item 8: corrected the conflation of target error with fidelity failure: under Part IV systematic error within normal conditions is designed error, not lost content; (FS) counts exact pairs, so closeness needs Part V's value tolerance or (T2), which the IR lacks; bearing changed to "Constrains".
 - Tensions: first bullet now says "no directed history" (the chapter reports early use and learning walks, not retention by tracking); added a harness-gaps bullet naming item 7 as the sharpest harness tension; the access bullet moved under "Checked, not found" (outputs passed between calculators are not a represented target).
 - Follow-ups: added CFS-S11 wording for non-order-isomorphic polynomial encodings and a value-tolerance standard; merged the research items. Section length 999 words.
+
+### Claim check against notes and sources (2026-12-18)
+
+Check of leads from a bulk reading pass against the notes, the verification records and, where needed, the sources (LLM-assisted; records in `bibliography/verification/review_claim_check_p1.json`).
+
+- 2026-12-18, `cheeseman2014wayfinding`: lead 24, corrected: the excluded hypothesis restored to the abstract's form ('all the bees have in memory' is snapshots with sun-referenced home vectors); the chapter had dropped the 'only', which overstated what is ruled out (PubMed 24889633).

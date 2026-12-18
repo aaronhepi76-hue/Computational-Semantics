@@ -493,9 +493,16 @@ can learn abstract repetition rules; learning was most likely from meaningful st
 such as speech, and the authors call the findings "messy, and occasionally
 contradictory" [@rabagliati2019profile]. A close four-laboratory replication with the
 original stimuli, run as a registered report (N = 96), found no difference in looking
-time between consistent and inconsistent test patterns [@geambasu2023robustness]. No
-published response from Marcus was located (Chapter 05); the failure weakens a
-developmental claim, not the architectural one. Marcus has since applied the same
+time between consistent and inconsistent test patterns [@geambasu2023robustness].
+ManyBabies 3, a registered-report conceptual replication in 30 laboratories (650 infants
+analysed, 5 to 12 months), also found no rule-learning effect, with Bayes factors favouring
+the null (BF01 = 29.72 for the rule-learning term) and no rule learning in the subset that
+matched the original design; its authors concede that "some unidentified property of our
+stimuli or design" cannot be ruled out [@visser2026manybabies]. A preregistered retest of
+one participating laboratory's infants about six months later again found no rule
+learning, and its authors leave open that the task is not a sensitive or reliable assay
+[@wagner2026stability] [corrected by verifier]. No published response from Marcus was
+located (Chapter 05); the failures weaken a developmental claim, not the architectural one. Marcus has since applied the same
 criteria to argue for hybrid neurosymbolic artificial systems in a non-peer-reviewed
 preprint [@marcus2020next] (Chapter 11).
 
@@ -833,7 +840,11 @@ disjunctive-syllogism inference, with adult-like oculomotor signatures
 [@cesanaarlotti2018precursors] [Marr:A]. Baboons have been reported to reason by
 disjunctive syllogism in a food-choice task, although only four of nine trained animals
 reached testing and one condition was not above chance [@ferrigno2021reasoning]
-[Marr:A]. Implicit biases respond to logical interventions and argument, which
+[Marr:A]. On the decisive converse test, baboons inferred B when A was false but failed to
+infer that B was false when A was true, the pattern of 2.5- to 4-year-olds and of an
+inclusive "or" rather than the full syllogism [@gautam2021monkeys]; great apes likewise did
+worse on the converse, and their performance broke down once reversed control trials were
+added [@jones2025contrasting] (Chapter 04) [corrected by verifier]. Implicit biases respond to logical interventions and argument, which
 Mandelbaum takes to show propositionally structured beliefs [@mandelbaum2016attitude]
 [Marr:A]. Concept-learning curves are best fit by representational languages with the
 full Boolean connectives plus first-order but not second-order quantification
@@ -1123,7 +1134,8 @@ without this exception.
   distribution. Aizawa argues that the argument's explanatory standard is so high that
   classicism fails it too, and Hadley that it is a standard many accepted scientific
   explanations could not meet. Marcus's training-space argument stands apart from the
-  infant rule-learning effect, which failed a close multi-laboratory replication.
+  infant rule-learning effect, which failed a close four-laboratory replication and a
+  30-laboratory registered replication (ManyBabies 3) [corrected by verifier].
 - [Marr:A/I] The default rule over a variable at the core of words and rules has
   outlasted its associative half (contested inside the rule camp), its procedural-memory
   mapping and the developmental and genetic case for a grammar module; single-mechanism
@@ -1467,3 +1479,10 @@ Adversarial check of the relation section, 2026-12-08 (LLM-assisted).
 - Tensions, description length: the claim about "a model of human explanation" overreached (Section 8 concerns sequence and shape encoding); restated as a constraint on uses CFS does not claim, anchored to Part VIII, "Recoding".
 - Tensions, clean edits: "(K) presupposes declared edits" replaced by Part II's replaced-component sets and stated consequence; tag for `ullman2005neural` aligned with the evidential part ([Marr:A/I]).
 - Follow-ups: the Derivation 3 item dropped for length; the closing sentence dropped. The section stays within 1,000 words; nothing outside the section and this log changed.
+
+### Claim check against notes and sources (2026-12-18)
+
+Check of leads from a bulk reading pass against the notes, the verification records and, where needed, the sources (LLM-assisted; records in `bibliography/verification/review_claim_check_p1.json`).
+
+- 2026-12-18, `geambasu2023robustness`: lead 10, corrected: added ManyBabies 3 (visser2026manybabies) and Wagner follow-up (wagner2026stability) to Section rule-learning and to summary bullet; chapter had only the four-lab replication, while note 05 records the 30-lab registered null (honesty clause).
+- 2026-12-18, `ferrigno2021reasoning`: lead 11, corrected: added the converse-test failure (gautam2021monkeys) and great apes' reversed-control breakdown (jones2025contrasting) after the baboon disjunctive-syllogism claim; note 04 records them as the decisive challenge.

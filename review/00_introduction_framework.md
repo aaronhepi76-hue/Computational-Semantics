@@ -244,7 +244,13 @@ bound to an index may be graded, and no D3 claim is made. [Marr:A]
 D2, infants discriminate 1 from 2, 2 from 3 and 1 from 3 hidden objects but not 1 from 4,
 a ratio-independent failure [@feigenson2005limits]; semi-free-ranging rhesus monkeys chose
 the larger hidden set at 3 versus 4 but not at 4 versus 8, in a paradigm without
-independent replication [@hauser2000spontaneous]. Visual memories can "terminate suddenly
+independent replication [@hauser2000spontaneous]. Outside that paradigm the signature is
+task-dependent: trained rhesus monkeys [@cantlon2006shared], great apes
+[@hanus2007discrete; @cacchione2014phylogenetic] and naive baboons
+[@barnard2013inherently] show ratio-dependence through the small range, and the two-system
+reply is that tasks select systems, the set-size limit appearing when items are introduced
+one at a time and tracked as individuals [@feigenson2004core] [corrected by verifier].
+Visual memories can "terminate suddenly
 and completely" [@zhang2009sudden], change-detection receiver-operating characteristics
 (hits against false alarms) are straight lines of slope 1 [@rouder2008assessment],
 self-reported guesses track estimated guess rates [@adam2017clear], and with a stimulus
@@ -1101,3 +1107,9 @@ Independent check of the editorial fix to group A (E01; LLM-assisted), against t
 - 2026-12-08, tensions: the olympiad-proof item relabelled from "genuine tension" to "constrains the rationale" and marked as not peer reviewed, as the chapter reports it.
 - 2026-12-08, tensions, NC++ item: added audit 05 L4-01 (`strict_baseline` certifies "p because p" and bell beside tide).
 - 2026-12-08, follow-ups: the first item points to the two pitfall-5 questions; the Attack A clause moved to the tensions.
+
+### Claim check against notes and sources (2026-12-18)
+
+Check of leads from a bulk reading pass against the notes, the verification records and, where needed, the sources (LLM-assisted; records in `bibliography/verification/review_claim_check_p1.json`).
+
+- 2026-12-18, `hauser2000spontaneous`: lead 8, corrected: the rhesus set-size result was given with only its missing replication; note 16's ratio-dependent results in trained rhesus, great apes and naive baboons added, with the two-system reply (tasks select systems).

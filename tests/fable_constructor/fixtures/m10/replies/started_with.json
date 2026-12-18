@@ -1,0 +1,81 @@
+{
+  "what": "How the four main proposers of M10 were started in each round, and what each was sent (specification 14, section 2, steps 5 and 8).",
+  "writer": "the orchestrating session (LLM-assisted)",
+  "how_started": [
+    "from the command line, one start per session, each in an empty folder of its own outside this repository",
+    "no tools of any kind, no connected servers, no settings or instruction files, no slash commands, an empty system prompt",
+    "the one message of a start is the whole of its message file with its final line break left off; nothing added before or after; one turn",
+    "a second message, where there is one, continues that session's own conversation: the session then has its first message, its first reply and the second message",
+    "sessions of one step were started apart: none was shown another's reply",
+    "the reply filed is the last message exactly as received"
+  ],
+  "context_sent_by_the_client_before_the_message": "not shown by the client and not recorded here. The system prompt was set to the empty string on the command line. tokens_in counts everything a session was sent, so a session had, beside its message, whatever the client adds.",
+  "sessions_own_knowledge": "each session brings its own knowledge; nothing was done to withhold it",
+  "model_name": "not recorded in the repository; the raw output of each start, which carries one, is local working material",
+  "sessions": {
+    "p1_r1": {
+      "file": "p1_r1.txt",
+      "message_file": "tests/fable_constructor/fixtures/m10/messages/round1.txt",
+      "message_sha256": "fc1eb8bfc23c4c4ca4bc2e6643f4e3b4b16a092611a32dea22a69ffd54d9f074",
+      "sent_sha256": "8c92745e288f95324ed5c13b8d1530c5e3a1e74bcdd82969b5e4f1597916cc25",
+      "sent_bytes": 2957,
+      "reply_sha256": "3b32aa8bfa2c1c2077e3d43901192843b230f9ffc1bab8aef2a9d528ebd63faf",
+      "reply_chars": 4281,
+      "time_started_utc": "2026-12-18T06:30:37Z",
+      "time_ended_utc": "2026-12-18T06:31:27Z",
+      "turns": 1,
+      "tokens_in": 2105,
+      "tokens_out": 4795,
+      "started_more_than_once": false,
+      "why_started_again": null
+    },
+    "p2_r1": {
+      "file": "p2_r1.txt",
+      "message_file": "tests/fable_constructor/fixtures/m10/messages/round1.txt",
+      "message_sha256": "fc1eb8bfc23c4c4ca4bc2e6643f4e3b4b16a092611a32dea22a69ffd54d9f074",
+      "sent_sha256": "8c92745e288f95324ed5c13b8d1530c5e3a1e74bcdd82969b5e4f1597916cc25",
+      "sent_bytes": 2957,
+      "reply_sha256": "9edf31e033a29c3a711ef4f37297007467841840ccfc83a735d8a62b1c18f8b1",
+      "reply_chars": 4570,
+      "time_started_utc": "2026-12-18T06:30:37Z",
+      "time_ended_utc": "2026-12-18T06:31:38Z",
+      "turns": 1,
+      "tokens_in": 2105,
+      "tokens_out": 6128,
+      "started_more_than_once": false,
+      "why_started_again": null
+    },
+    "p3_r1": {
+      "file": "p3_r1.txt",
+      "message_file": "tests/fable_constructor/fixtures/m10/messages/round1.txt",
+      "message_sha256": "fc1eb8bfc23c4c4ca4bc2e6643f4e3b4b16a092611a32dea22a69ffd54d9f074",
+      "sent_sha256": "8c92745e288f95324ed5c13b8d1530c5e3a1e74bcdd82969b5e4f1597916cc25",
+      "sent_bytes": 2957,
+      "reply_sha256": "f3fc27d8c49c3b0d5d47a10022041827c229a5b8813aea173f0e7d59029b3035",
+      "reply_chars": 4701,
+      "time_started_utc": "2026-12-18T06:30:37Z",
+      "time_ended_utc": "2026-12-18T06:31:45Z",
+      "turns": 1,
+      "tokens_in": 2105,
+      "tokens_out": 6791,
+      "started_more_than_once": false,
+      "why_started_again": null
+    },
+    "p4_r1": {
+      "file": "p4_r1.txt",
+      "message_file": "tests/fable_constructor/fixtures/m10/messages/round1.txt",
+      "message_sha256": "fc1eb8bfc23c4c4ca4bc2e6643f4e3b4b16a092611a32dea22a69ffd54d9f074",
+      "sent_sha256": "8c92745e288f95324ed5c13b8d1530c5e3a1e74bcdd82969b5e4f1597916cc25",
+      "sent_bytes": 2957,
+      "reply_sha256": "98a43dfe04bd2e414eb625ed35895f724bafa5484aa8c944a1c25f8e6572dd34",
+      "reply_chars": 4045,
+      "time_started_utc": "2026-12-18T06:30:37Z",
+      "time_ended_utc": "2026-12-18T06:31:31Z",
+      "turns": 1,
+      "tokens_in": 2105,
+      "tokens_out": 5246,
+      "started_more_than_once": false,
+      "why_started_again": null
+    }
+  }
+}

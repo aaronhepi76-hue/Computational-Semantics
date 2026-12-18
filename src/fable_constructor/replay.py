@@ -38,6 +38,26 @@ def runner_result(payload: dict) -> dict:
     return {k: v for k, v in payload.items() if k not in RUNNER_CELL_META and k not in RUNNER_LEFT_OUT}
 
 
+def draw_fields_differing(a: dict, b: dict) -> list[str]:
+    """M9 (13 specification, 7.3; stage 2 ruling 3): a draw's fields compared exactly, except that where the recorded
+    draw names `years_abs` (the generator side, whose series depends on the Python version through the builtin
+    `sum`) the years are compared share by share within it."""
+    tol = a.get("years_abs")
+    if tol is None:
+        return diff_fields(a, b)
+    out = diff_fields({k: v for k, v in a.items() if k not in ("record", "python")},
+                      {k: v for k, v in b.items() if k not in ("record", "python")})
+    ra, rb = a.get("record") or {}, b.get("record") or {}
+    out += [f"record.{k}" for k in sorted(set(ra) | set(rb)) if k != "years" and ra.get(k) != rb.get(k)]
+    ya, yb = ra.get("years"), rb.get("years")
+    if ya is not None or yb is not None:
+        same = (isinstance(ya, list) and isinstance(yb, list) and len(ya) == len(yb) and all(
+            set(x) == set(y) and all(abs(x[k] - y[k]) <= float(tol) for k in x) for x, y in zip(ya, yb)))
+        if not same:
+            out.append("record.years")
+    return sorted(out)
+
+
 def compare_check(rec_first: dict, rec_rerun: dict | None, new_first: dict, new_rerun: dict | None) -> dict:
     """S2: compared through the effective result; the same is a match with timeouts reported beside it; a
     recorded timeout that replay decides is `timeout resolved`; the reverse `timeout on replay`."""
@@ -93,7 +113,7 @@ def replay(rec: Record, repo: str, parsers: dict[str, Callable[[str], str]] | No
     checker_now = checker_now if checker_now is not None else checker_provenance(repo)
     gate(rec, checker_now)
     sel = [e for e in list(rec.events) if (only is None or only(e))]
-    out: dict[str, list] = {"statements": [], "compiles": [], "checks": [], "runner_cells": [], "derived": []}
+    out: dict[str, list] = {"statements": [], "compiles": [], "checks": [], "runner_cells": [], "draws": [], "derived": []}
     results: dict[str, dict] = {}
     for e in sel:
         p = e["payload"]
@@ -139,20 +159,22 @@ def replay(rec: Record, repo: str, parsers: dict[str, Callable[[str], str]] | No
             first, rerun = run_recorded(rec, p["call"], src)
             results[e["digest"]] = {"result": first, "rerun": rerun}
             out["checks"].append({"event": e["digest"], **compare_check(p["result"], p["rerun"], first, rerun)})
-        elif e["kind"] == "runner_cell":
+        elif e["kind"] in ("runner_cell", "draw"):
+            # M9 (13 specification, decision 2): a draw is replayed as a runner cell is, listed under `draws`
+            key = "runner_cells" if e["kind"] == "runner_cell" else "draws"
             ref = p["runner"]
             bad = files_differing(repo, ref)
             if bad:
-                out["runner_cells"].append({"event": e["digest"], "outcome": "other version", "files": bad})
+                out[key].append({"event": e["digest"], "outcome": "other version", "files": bad})
             elif ref["name"] not in runners:
-                out["runner_cells"].append({"event": e["digest"], "outcome": "not recompiled"})
+                out[key].append({"event": e["digest"], "outcome": "not recompiled"})
             else:
                 got = runners[ref["name"]](p["args"], rec, e)
                 a, b = runner_result(p), runner_result(got)
-                f = diff_fields(a, b)
+                f = diff_fields(a, b) if e["kind"] == "runner_cell" else draw_fields_differing(a, b)
                 results[e["digest"]] = got
-                out["runner_cells"].append({"event": e["digest"], "outcome": "same" if not f else "different",
-                                            "fields": f, "replayed_sha256": sha256(b)})
+                out[key].append({"event": e["digest"], "outcome": "same" if not f else "different",
+                                 "fields": f, "replayed_sha256": sha256(b)})
     if derive is not None:
         old = {d: effective(rec.get(d)["payload"]["result"], rec.get(d)["payload"]["rerun"]) for d in results
                if rec.get(d)["kind"] == "check"}
@@ -168,7 +190,7 @@ def replay(rec: Record, repo: str, parsers: dict[str, Callable[[str], str]] | No
     payload = {"checker": checker_now, "context": context(), "summary": summary,
                "left_out": {"checks": CHECK_LEFT_OUT, "runner_cells": RUNNER_LEFT_OUT},
                "is_replay": not any(r["outcome"] == "other version" for r in rows), **out}
-    reads = sorted({e["digest"] for e in sel if e["kind"] in ("statement", "compile", "check", "runner_cell")},
+    reads = sorted({e["digest"] for e in sel if e["kind"] in ("statement", "compile", "check", "runner_cell", "draw")},
                    key=lambda d: rec.get(d)["seq"])
     ev = rec.append("replay", REPLAY_WRITER, payload, reads=reads)
     return ev, results

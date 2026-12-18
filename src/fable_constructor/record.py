@@ -12,7 +12,8 @@ import os
 from typing import Any, Callable, Iterable
 
 KINDS = ("source", "statement", "refusal", "input", "acceptance", "admission", "job_set", "compile", "check",
-         "runner_cell", "search", "replay", "vary")
+         "runner_cell", "search", "replay", "vary",
+         "draw", "comparison")   # M9 (13 specification, decision 2): records drawn from a world; two sets compared
 WRITER_AS = ("person", "model", "script", "search", "operator", "checker", "runner")
 MACHINE_AS = ("script", "search", "operator", "checker", "runner")      # inside_beta by definition (decision 13)
 BOUNDARIES = ("inside_beta", "outside_beta")
@@ -23,12 +24,14 @@ INPUT_ROLES = ("base_world", "job_family", "family", "variant", "target_update",
                "tolerance",       # M4 (07 specification, 5.3): what counts as passing a runner check
                "operator_family", "contrary", "state_family", "steering_reading",   # M6 (09 specification, decision 2)
                "stated_worlds", "separation_bits",   # M6b (10 specification, decision 2)
-               "account_block")   # M6b fix round 1, ruling 2: one account's block of a source
+               "account_block",   # M6b fix round 1, ruling 2: one account's block of a source
+               "draw_design", "seeds", "summaries", "generator_parameters")   # M9 (13 specification, decision 2)
 JOB_SET_FORMS = ("one_target", "at_state", "compile_down")
 # Who may file a kind of event (fix round 1, ruling 3): a cell is filed by what ran it; the record's own steps by a
 # machine. Kinds not listed may be filed by any writer.
 WRITERS_OF_KIND = {"check": ("checker",), "runner_cell": ("runner",), "compile": MACHINE_AS, "job_set": MACHINE_AS,
-                   "replay": MACHINE_AS, "vary": MACHINE_AS, "search": ("search",)}
+                   "replay": MACHINE_AS, "vary": MACHINE_AS, "search": ("search",),
+                   "draw": ("runner",), "comparison": MACHINE_AS}
 
 
 class RecordError(Exception):
@@ -272,6 +275,9 @@ def _validate_kind(ev: dict, by: dict[str, dict], seq: int) -> None:
             _separation_bits(ev, by, seq)
         if p["role"] == "account_block":
             _account_block(ev, by, seq)
+        if p["role"] == "generator_parameters":
+            _need(len(rs) == 1 and rs[0]["kind"] == "statement", "reads",
+                  "generator parameters read exactly one statement, the world they are derived from (M9)", seq)
         if p["role"] == "family" and isinstance(v, dict):
             for m in v.get("members", []):
                 e = _ref(by, m.get("event"), ("statement", "input"), seq, "the family")
@@ -282,6 +288,10 @@ def _validate_kind(ev: dict, by: dict[str, dict], seq: int) -> None:
         check_stored_digests(ev, seq)
     elif k == "search":
         _search(ev, by, seq)
+    elif k == "draw":
+        _draw(ev, by, seq)
+    elif k == "comparison":
+        _comparison(ev, by, seq)
     elif k == "statement":
         for f in ("text", "language", "parser", "block_kind", "content", "content_digest"):
             _need(f in p, "payload", f"a statement names its {f}", seq)
@@ -457,3 +467,43 @@ def _found_statement(ev: dict, by: dict[str, dict], seq: int) -> None:
           "reads", "the statement a search writes is a world that search found", seq)
     _need(p.get("content_digest") == other["payload"].get("content_digest"), "content_digest",
           "a found world's statement has the content digest of the set's statement", seq)
+
+
+# ------------------------------------------------------------------------------------------------ M9: draws
+
+def _role_of(e: dict) -> str | None:
+    return e["payload"].get("role") if e["kind"] == "input" else None
+
+
+def _draw(ev: dict, by: dict[str, dict], seq: int) -> None:
+    """M9 (13 specification, 7.2): a draw reads one runner input, one draw design, one seeds input and either one
+    world statement or one generator_parameters input, nothing else; it names its side and seed, its runner, and a
+    record or a refusal; its seed is one of the seeds input's for its side."""
+    rs, p = _read_kinds(ev, by), ev["payload"]
+    roles = [_role_of(r) for r in rs]
+    for role in ("runner", "draw_design", "seeds"):
+        _need(roles.count(role) == 1, "reads", f"a draw reads exactly one {role} input", seq)
+    src = [r for r in rs if _role_of(r) not in ("runner", "draw_design", "seeds")]
+    _need(len(src) == 1 and (src[0]["kind"] == "statement" or _role_of(src[0]) == "generator_parameters"), "reads",
+          "a draw reads one world statement or one generator_parameters input, and nothing else", seq)
+    for f in ("side", "seed", "runner", "runner_part"):
+        _need(f in p, "payload", f"a draw names its {f}", seq)
+    _need(("record" in p) != ("refused" in p), "payload", "a draw holds a record or a refusal, not both", seq)
+    _need(p["side"] in ("world", "generator"), "payload", f"{p['side']!r} is not a side", seq)
+    seeds = next(r for r in rs if _role_of(r) == "seeds")["payload"]["value"]
+    _need(isinstance(seeds, dict) and p["seed"] in seeds.get(p["side"], []), "payload",
+          f"seed {p['seed']!r} is not among the seeds input's for the {p['side']} side", seq)
+    design = next(r for r in rs if _role_of(r) == "draw_design")
+    _need(p.get("design") == design["digest"], "payload_ref", "the draw names a design other than the one it reads", seq)
+
+
+def _comparison(ev: dict, by: dict[str, dict], seq: int) -> None:
+    """M9 (13 specification, 7.2): a comparison reads draws, exactly one summaries input and one tolerance input,
+    nothing else; every draw it reads has the same design."""
+    rs = _read_kinds(ev, by)
+    roles = [_role_of(r) for r in rs]
+    _need(roles.count("summaries") == 1, "reads", "a comparison reads exactly one summaries input", seq)
+    _need(roles.count("tolerance") == 1, "reads", "a comparison reads exactly one tolerance input", seq)
+    draws = [r for r in rs if r["kind"] == "draw"]
+    _need(len(draws) + 2 == len(rs) and draws, "reads", "a comparison reads draws, its summaries and its tolerance, nothing else", seq)
+    _need(len({d["payload"]["design"] for d in draws}) == 1, "reads", "the draws a comparison reads have one design", seq)

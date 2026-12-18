@@ -72,6 +72,13 @@ def sample_sd(values: list[float]) -> float:
     return math.sqrt(_add((x - mean) * (x - mean) for x in values) / (n - 1))
 
 
+def near_boundary(v: float, digits: int, eps: float) -> bool:
+    """Whether v lies within eps of a boundary between two values rounded to `digits` decimals."""
+    scale = 10 ** digits
+    b = (math.floor(v * scale) + 0.5) / scale
+    return abs(v - b) <= eps
+
+
 def compare(a: dict, b: dict, tolerance: dict, years_abs: float, digits: int = 3) -> dict[str, Any]:
     """Section 6.4: every B, V and S statistic within its t (|mean_a - mean_b| <= t; t = 0 asks equal means) and
     every Y value within years_abs. Returns per statistic the means, t, difference and outcome; per family the number
@@ -102,9 +109,15 @@ def compare(a: dict, b: dict, tolerance: dict, years_abs: float, digits: int = 3
     ydiff = {k: (abs(ya[k] - yb[k]) if k in ya and k in yb else None) for k in keys}
     y_out = [k for k, d in ydiff.items() if d is None or d > years_abs]
     rounded = [k for k in keys if k in ya and k in yb and round(ya[k], digits) != round(yb[k], digits)]
+    # 6.3 (fix round 1, ruling 12): a three-decimal value that differs is outside, unless the second side's (the
+    # generator's) value lies within years_abs of a rounding boundary
+    rounded_out = [k for k in rounded if not near_boundary(yb[k], digits, years_abs)]
+    for k in rounded_out:
+        if k not in y_out:
+            y_out.append(k)
     largest_y = max((d for d in ydiff.values() if d is not None), default=0.0)
     fams["Y"] = {"n": len(keys), "outside": len(y_out), "largest_diff": largest_y, "rounded_differ": len(rounded),
-                 "abs": years_abs}
-    stats["Y"] = {"outside": y_out, "rounded_differ": rounded}
+                 "rounded_outside": len(rounded_out), "abs": years_abs}
+    stats["Y"] = {"outside": y_out, "rounded_differ": rounded, "rounded_outside": rounded_out}
     match = all(fams[f]["outside"] == 0 for f in ("B", "V", "S", "Y"))
     return {"families": fams, "statistics": stats, "match": match}

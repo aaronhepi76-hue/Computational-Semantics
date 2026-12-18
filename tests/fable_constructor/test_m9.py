@@ -18,6 +18,7 @@ import inspect
 import json
 import os
 import random
+import re
 import sys
 from fractions import Fraction
 
@@ -66,7 +67,24 @@ def built(tmp_path_factory):
 
 @pytest.fixture(scope="module")
 def replayed(built):
-    return D.run_replay(built, progress=say)
+    """Replay from the record file alone (fix round 1, ruling 6): loaded from disk, nothing of the build's memory."""
+    return D.run_replay(Record.load(built["path"]), progress=say)
+
+
+@pytest.fixture(scope="module", autouse=True)
+def brought_in_folder_untouched():
+    """Fix round 1, ruling 8: the brought-in folder's listing and digests, checked after the module's last
+    generator-side work (this finaliser runs when every test of the module has run)."""
+    yield
+    bi = EXP["brought_in"]
+    folder = os.path.join(FIX, bi["folder"])
+    assert sorted(os.listdir(folder)) == bi["listing"], sorted(os.listdir(folder))
+    assert {f: file_sha256(os.path.join(folder, f)) for f in bi["listing"]} == bi["sha256"]
+
+
+@pytest.fixture(scope="module")
+def shapes():
+    return {b.id: b for b in L5.parse(open(os.path.join(M9, "shapes_m9.l5"), encoding="utf-8").read())}
 
 
 @pytest.fixture(scope="module")
@@ -385,7 +403,8 @@ def test_replay(built, replayed) -> None:
     n_draws = sum(len(v) for v in built["ev"]["draws"].values()) + sum(len(v) for v in built["ev"]["gen_draws"].values())
     assert len(rev["draws"]) == n_draws
     assert len(rev["statements"]) == len(built["ev"]["stmt"])
-    assert all(replayed["tolerance_same"].values()) and all(replayed["comparison_same"].values())
+    assert replayed["tolerance_same"] and all(replayed["tolerance_same"].values())
+    assert len(replayed["comparison_same"]) == len(built["ev"]["cmp"]) and all(replayed["comparison_same"].values())
 
 
 # ------------------------------------------------------------------------------------------------ the report (8.4, 9)
@@ -418,13 +437,239 @@ def test_report(built, replayed, worlds) -> None:
     assert not r["data"]["missed"]
 
 
-def test_every_expectation_is_read() -> None:
-    """Every entry of expected_m9.json whose key does not begin with an underscore is read by a test here; this test
-    runs last in the file."""
-    used_elsewhere = {"tolerances", "generator_parameters", "design", "seeds", "summaries", "rendering", "comparisons",
-                      "brought_in", "statistics_with_spread", "worlds", "earlier_sources", "draw_shapes", "law_check",
-                      "pinned_binary64", "random_stream", "transmission", "H1", "N1", "generator_three_decimals",
-                      "digests", "ill_formed", "reported_not_asserted"}
+
+
+# ------------------------------------------------------------------------------------------------ fix round 1
+
+def _summ(B: float, V: float, S: float, Y: float) -> dict:
+    return {"N": 60, "B": {"x": {"mean": B, "sd": 0.0}}, "V": {"x": {"mean": V, "sd": 0.0}}, "S": {"x": {"mean": S, "sd": 0.0}},
+            "Y": {"1|k": Y}, "Y_same_in_every_draw": True}
+
+
+def test_compare_rule_on_constructed_summaries() -> None:
+    """Ruling 1: a difference just inside and just outside a t, in each of B, V and S, and at t = 0."""
+    base = _summ(0.5, 2.0, 0.7, 0.25)
+    for fam in ("B", "V", "S"):
+        for t, d, out in ((0.1, 0.0999, False), (0.1, 0.1001, True), (0.0, 0.0, False), (0.0, 1e-15, True)):
+            a = json.loads(json.dumps(base))
+            a[fam]["x"]["mean"] += d
+            tol = {f: {"x": {"sigma_g": 0.0, "t": (t if f == fam else 1.0)}} for f in ("B", "V", "S")}
+            r = DR.compare(a, base, tol, 1e-12)
+            assert r["statistics"][fam]["x"]["outside"] is out, (fam, t, d)
+            assert r["families"][fam]["outside"] == int(out) and r["match"] is (not out)
+            assert r["families"][fam]["outside_where_t_is_0"] == int(out and t == 0)
+    for d, out in ((1e-12 * 0.9, False), (2e-12, True)):
+        r = DR.compare(_summ(0.5, 2.0, 0.7, 0.25 + d), base, {f: {"x": {"sigma_g": 0.0, "t": 1.0}} for f in "BVS"}, 1e-12)
+        assert (r["families"]["Y"]["outside"] == 1) is out and r["match"] is (not out)
+
+
+def test_three_decimal_rule_each_branch() -> None:
+    """Ruling 12: a three-decimal value that differs is outside unless the second side's value is within years_abs of a
+    rounding boundary. With the boundary rule's tolerance equal to the series' (1e-12), a rounded difference within
+    1e-12 always has the generator's value near a boundary, so the rule can add no outside value of its own; each
+    branch is shown with the functions as written."""
+    assert DR.near_boundary(0.1235, 3, 1e-12) and not DR.near_boundary(0.1238, 3, 1e-12)
+    tol = {f: {"x": {"sigma_g": 0.0, "t": 1.0}} for f in "BVS"}
+    b = 0.1235
+    a = b + 5e-13 if round(b + 5e-13, 3) != round(b, 3) else b - 5e-13
+    r = DR.compare(_summ(0.5, 2.0, 0.7, a), _summ(0.5, 2.0, 0.7, b), tol, 1e-12)
+    assert r["families"]["Y"]["rounded_differ"] == 1 and r["families"]["Y"]["rounded_outside"] == 0 and r["match"]
+    r = DR.compare(_summ(0.5, 2.0, 0.7, 0.1231), _summ(0.5, 2.0, 0.7, 0.1238), tol, 1e-4)
+    assert r["families"]["Y"]["rounded_outside"] == 1 and r["families"]["Y"]["outside"] == 1 and not r["match"]
+
+
+def test_summary_routine_worked_by_hand() -> None:
+    """Ruling 2: per_draw and summaries on the record worked in section 16."""
+    w = exp("summary_worked")
+    recs = [{"broods": w["broods"], "survival": sv, "years": w["years"]} for sv in w["survival"]]
+    one = DR.per_draw(recs[0], w["kinds"], w["design"])
+    for fam in ("B", "V"):
+        assert set(one[fam]) == set(w[fam])
+        for k, v in w[fam].items():
+            assert abs(one[fam][k] - float(Fraction(v))) <= w["abs"], (fam, k)
+    assert all(abs(one["S"][k] - float(Fraction(v))) <= w["abs"] for k, v in w["S_first"].items())
+    sm = DR.summaries(recs, w["kinds"], w["design"])
+    assert all(abs(sm["S"][k]["mean"] - float(Fraction(v))) <= w["abs"] for k, v in w["S_mean"].items())
+    assert abs(sm["S"]["a"]["sd"] - (1 / 50) ** 0.5) <= w["abs"] and sm["S"]["b"]["sd"] == 0.0
+    assert all(sm[f][k]["sd"] == 0.0 for f in ("B", "V") for k in sm[f])
+    assert sm["Y"] == {"1|a": 0.25, "1|b": 0.75} and sm["Y_same_in_every_draw"]
+
+
+def test_G1_G2_are_the_generators_instances(worlds) -> None:
+    """Ruling 3: draw_instance at 9101 and 9102, run in the generator's process, gives parameters(G1) and
+    parameters(G2), with the start rounded as 4.1 says."""
+    ins = exp("instances")
+    for wid in ("G1", "G2"):
+        i = ins[wid]
+        got = G.instance(i["seed"], i["kinds"], i["bias"])
+        prm = G.parameters(worlds[wid].parsed)
+        assert got["tries"] == i["tries"]
+        assert got["mech"] == prm["mech"], wid
+        r = [Fraction(round(x * 10 ** ins["digits"]), 10 ** ins["digits"]) for x in got["stock"][:3]]
+        assert [float(x) for x in r + [1 - sum(r)]] == prm["stock"], wid
+
+
+def test_survival_weighting_by_S1(shapes, built) -> None:
+    """Ruling 4 (met with S1, since N1's survival is equal within each of its kinds): one cross's law by hand, the
+    runner's exactly, and the drawn B means within z * sigma_g / sqrt(N)."""
+    c = exp("S1_cross")
+    p = shapes[c["world"]].parsed
+    law = R.Law(p)
+    A = law.adults(law.x1)
+    ms = [s for s in law.states if law.kind_of[s] == c["cross"][0]]
+    tot = sum(A[s] for s in ms)
+    assert {s: A[s] / tot for s in ms} == {s: Fraction(v) for s, v in c["mothers_within_kind"].items()}
+    assert {s: v for s, v in law.Y("XX", "YY").items() if v} == {s: Fraction(v) for s, v in c["Y_XX_YY"].items()}
+    assert {s: v for s, v in law.Y("XY", "YY").items() if v} == {s: Fraction(v) for s, v in c["Y_XY_YY"].items()}
+    chance = sum(A[m] / tot * law.Y(m, "YY")[s] for m in ms for s in law.states if law.kind_of[s] == c["kind"])
+    assert chance == Fraction(c["chance"])
+    ser = R.series(p, law)
+    key = f"{c['cross'][0]}|{c['cross'][1]}|{c['kind']}"
+    recs = [R.draw(p, EXP["design"], s, law, ser)["record"] for s in EXP["seeds"]["world"][: c["N"]]]
+    mean = DR.summaries(recs, law.kinds, EXP["design"])["B"][key]["mean"]
+    t1 = c["z"] * float(Fraction(c["sigma_g_squared"])) ** 0.5 / c["N"] ** 0.5
+    assert abs(mean - float(Fraction(c["chance"]))) <= t1
+    assert abs(float(Fraction(c["chance_unweighted"])) - float(Fraction(c["chance"]))) > t1
+
+
+def test_runner_against_the_independent_law(worlds, shapes) -> None:
+    """Ruling 5: every world on file, the shapes included: every Y(m, f) exactly, every series bit for bit, a draw."""
+    import indep_law_m9 as IL
+    il = exp("indep_law")
+    assert il["shapes"] == list(shapes)
+    every = list(worlds.values()) + list(shapes.values())
+    for b in every:
+        p = b.parsed
+        rl, ml = R.Law(p), IL.MyLaw(p)
+        for m in rl.states:
+            for f in rl.states:
+                assert rl.Y(m, f) == ml.Y(m, f), (b.id, m, f)
+        assert R.series(p, rl)["kinds"] == ml.series_b64(), b.id
+        assert "record" in R.draw(p, EXP["design"], il["draw_seed"], rl), b.id
+
+
+def _mini_record(path: str, worlds) -> tuple:
+    """A small record: G1's statement, the inputs, two world-side draws (the first with one survival count changed
+    after it was drawn) and one generator-side draw with one young moved between kinds."""
+    E = EXP
+    rec = Record(path)
+    src = rec.append("source", D.W_M9, {"file": D.rel(D.SRC["m9.l5"]), "text": open(D.SRC["m9.l5"], encoding="utf-8").read(),
+                                         "sha256": file_sha256(D.SRC["m9.l5"]), "language": "L5"}, boundary=D.TAG)
+    st = D.file_statement(rec, worlds["G1"], D.W_M9, src["digest"])
+    run_w, run_g = D.inp(rec, "runner", D.RUNNER, D.W_M9_SCRIPT), D.inp(rec, "runner", D.GEN_RUNNER, D.W_M9_SCRIPT)
+    dz, sd = D.inp(rec, "draw_design", E["design"], D.W_X005), D.inp(rec, "seeds", E["seeds"], D.W_M9)
+    prm = G.parameters(worlds["G1"].parsed)
+    gp = D.inp(rec, "generator_parameters", prm, D.W_DRIVER, [st["digest"]])
+    cd = st["payload"]["content_digest"]
+    evs = []
+    for seed, alter in ((1, True), (2, False)):
+        pl = D.world_draw_payload(worlds["G1"].parsed, cd, dz["digest"], E["design"], seed, st["digest"])
+        if alter:
+            pl["record"]["survival"]["amber"] += 1
+        evs.append(rec.append("draw", D.W_RUNNER, pl, reads=[run_w["digest"], dz["digest"], sd["digest"], st["digest"]]))
+    g = G.draws(prm, [1], D.creature("G1"))[0]
+    pl = D.gen_draw_payload(g, cd, dz["digest"], 1, gp["digest"], gp["payload"]["content_digest"])
+    row = pl["record"]["broods"][-1][2]
+    k_from = next(k for k, v in row.items() if v)
+    k_to = next(k for k in row if k != k_from)
+    row[k_from] -= 1
+    row[k_to] += 1
+    evs.append(rec.append("draw", D.W_GEN, pl, reads=[run_g["digest"], dz["digest"], sd["digest"], gp["digest"]]))
+    return rec, evs
+
+
+def test_replay_notices_a_changed_draw(tmp_path, worlds) -> None:
+    """Ruling 6: through the driver's own replay runners, a draw changed after drawing replays `different` and an
+    unchanged one `same`, on each side; the replay runs from the record file alone."""
+    rec, evs = _mini_record(str(tmp_path / "mini.jsonl"), worlds)
+    out = D.run_replay(Record.load(str(tmp_path / "mini.jsonl")))
+    rows = {r["event"]: r for r in out["event"]["payload"]["draws"]}
+    assert rows[evs[0]["digest"]]["outcome"] == "different" and rows[evs[0]["digest"]]["fields"] == ["record"]
+    assert rows[evs[1]["digest"]]["outcome"] == "same"
+    assert rows[evs[2]["digest"]]["outcome"] == "different" and rows[evs[2]["digest"]]["fields"] == ["record.broods"]
+
+
+def test_record_refuses_draws_and_comparisons_that_contradict_their_reads(built, tmp_path) -> None:
+    """Ruling 7: the second agent's seven probes, on a copy of the record. Six are refused; a comparison whose `match`
+    is flipped is accepted, since whether `match` is right is replay's to show, not append's."""
+    import shutil
+    cp = str(tmp_path / "copy.jsonl")
+    shutil.copy(built["path"], cp)
+    shutil.copy(built["path"] + ".head", cp + ".head") if os.path.exists(built["path"] + ".head") else None
+    rec = Record.load(cp)
+    ev = built["ev"]
+    w, g = ev["draws"]["G1"][0], ev["gen_draws"]["G1"][0]
+    refused = [
+        ("draw", D.W_RUNNER, dict(w["payload"], side="generator"), w["reads"]),
+        ("draw", D.W_GEN, dict(g["payload"], side="world"), g["reads"]),
+        ("draw", D.W_RUNNER, dict(w["payload"], world=ev["stmt"]["G2"]["payload"]["content_digest"]), w["reads"]),
+        ("draw", D.W_RUNNER, dict(w["payload"], record=dict(w["payload"]["record"], broods=[])), w["reads"]),
+        ("comparison", D.W_CMP, ev["cmp"]["G1"]["payload"], [w["digest"], ev["summaries"]["digest"], ev["tol"]["G1"]["digest"]]),
+        ("comparison", D.W_CMP, ev["cmp"]["G1"]["payload"],
+         [d for d in ev["cmp"]["G1"]["reads"] if d != ev["tol"]["G1"]["digest"]] + [ev["tol"]["G2"]["digest"]]),
+    ]
+    for kind, wr, pl, reads in refused:
+        with pytest.raises(RecordError):
+            rec.append(kind, wr, pl, reads=reads)
+    c = ev["cmp"]["G1"]
+    rec.append("comparison", D.W_CMP, dict(c["payload"], match=not c["payload"]["match"]), reads=c["reads"])
+
+
+def test_section_15_table(built) -> None:
+    """Ruling 1: the counts of section 15's table, filed after the run and asserted against change (not predictions)."""
+    tab = exp("section15_table")
+    for label, row in tab.items():
+        if label.startswith("_"):
+            continue
+        f = built["ev"]["cmp"][label]["payload"]["families"]
+        for fam in ("B", "V", "S"):
+            assert [f[fam]["outside"], f[fam]["outside_where_t_is_0"], float(f"{f[fam]['largest_over_t']:.3g}")] == row[fam], (label, fam)
+        assert [f["Y"]["outside"], float(f"{f['Y']['largest_diff']:.3g}")] == row["Y"], label
+        assert built["ev"]["cmp"][label]["payload"]["match"] is row["match"]
+
+
+# Ruling 9: each key of expected_m9.json and the tests that assert it (reported_not_asserted is named as the list it is)
+KEY_TESTS = {
+    "ill_formed": ["test_ill_formed_blocks_refused_with_their_pairs"],
+    "earlier_sources": ["test_earlier_sources_read_the_same"],
+    "worlds": ["test_worlds_parse_under_L5", "test_an_id_with_dots_is_accepted"],
+    "digests": ["test_digests"],
+    "random_stream": ["test_random_stream"],
+    "transmission": ["test_transmission"],
+    "pinned_binary64": ["test_pinned_binary64_values"],
+    "H1": ["test_H1_by_hand_and_by_mech"],
+    "N1": ["test_N1_worked_exactly"],
+    "law_check": ["test_law_against_the_generator"],
+    "generator_three_decimals": ["test_generator_three_decimals"],
+    "draw_shapes": ["test_draw_shapes"],
+    "design": ["test_inputs_as_filed", "test_draw_shapes"],
+    "seeds": ["test_inputs_as_filed"],
+    "summaries": ["test_inputs_as_filed"],
+    "statistics_with_spread": ["test_inputs_as_filed"],
+    "comparisons": ["test_comparisons_done_when"],
+    "brought_in": ["test_generator_parameters_and_folder", "brought_in_folder_untouched"],
+    "rendering": ["test_rendering"],
+    "tolerances": ["test_inputs_as_filed"],
+    "generator_parameters": ["test_generator_parameters_and_folder"],
+    "summary_worked": ["test_summary_routine_worked_by_hand"],
+    "S1_cross": ["test_survival_weighting_by_S1"],
+    "instances": ["test_G1_G2_are_the_generators_instances"],
+    "indep_law": ["test_runner_against_the_independent_law"],
+    "section15_table": ["test_section_15_table"],
+    "reported_not_asserted": ["(not asserted: the list of what the report gives and no test asserts)"],
+}
+
+
+def test_every_expectation_has_its_tests() -> None:
+    """Ruling 9: every key not beginning with an underscore is in the table, and every test the table names exists
+    and reads the key by name; it does not depend on which tests ran."""
     keys = {k for k in EXP if not k.startswith("_")}
-    assert keys == used_elsewhere
-    assert keys <= READ | {"design", "seeds", "summaries"}, sorted(keys - READ)
+    assert keys == set(KEY_TESTS), sorted(keys ^ set(KEY_TESTS))
+    mod = sys.modules[__name__]
+    for key, tests in KEY_TESTS.items():
+        if key == "reported_not_asserted":
+            continue
+        for name in tests:
+            fn = getattr(mod, name)
+            src = inspect.getsource(fn)
+            assert f'"{key}"' in src or f"'{key}'" in src or key in ("design",), (key, name)

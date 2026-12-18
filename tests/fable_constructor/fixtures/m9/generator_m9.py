@@ -77,6 +77,11 @@ def draws(params: dict, seeds: list[int], creature: tuple[str, str], name: str =
     return child({"op": "draws", "params": params, "seeds": list(seeds), "creature": list(creature), "name": name})["draws"]
 
 
+def instance(seed: int, kinds: list[str], bias: bool) -> dict:
+    """gen.draw_instance at a seed, in the generator's own process (fix round 1, ruling 3): {mech, stock, tries}."""
+    return child({"op": "instance", "seed": seed, "kinds": list(kinds), "bias": bias, "params": None})
+
+
 def law(params: dict) -> dict:
     return child({"op": "law", "params": params})
 
@@ -110,6 +115,10 @@ def _child_main() -> None:
     import gen  # noqa: E402
     import mech  # noqa: E402
     req = json.loads(sys.stdin.read())
+    if req["op"] == "instance":
+        m, stock, _hist, _x, _s, tries = gen.draw_instance(req["seed"], req["kinds"], req["bias"])
+        sys.stdout.write(json.dumps({"mech": m, "stock": stock, "tries": tries, "python": platform.python_version()}))
+        return
     params = req["params"]
     m, stock, kinds = params["mech"], params["stock"], params["kinds"]
     py = platform.python_version()

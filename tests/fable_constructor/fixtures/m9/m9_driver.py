@@ -27,7 +27,7 @@ import lang_m9 as L5  # noqa: E402
 import runner_m9 as R  # noqa: E402
 
 from fable_constructor import draws as DR  # noqa: E402
-from fable_constructor.record import Record, file_sha256, input_payload  # noqa: E402
+from fable_constructor.record import Record, content_digest, file_sha256, input_payload  # noqa: E402
 from fable_constructor.replay import replay  # noqa: E402
 
 TAG = "inside_beta"   # stated by the M9 build agent for every model event; not a judgment
@@ -71,7 +71,8 @@ PARSER = ref("lang_m9", os.path.join(HERE, "lang_m9.py"), data=LANG_FILES, versi
 RUNNER = ref("runner_m9", os.path.join(HERE, "runner_m9.py"), data=(os.path.join(HERE, "lang_m9.py"),) + LANG_FILES,
              arithmetic="exact draws, binary64 series")
 GEN_RUNNER = ref(GEN_NAME, os.path.join(HERE, "generator_m9.py"),
-                 data=(os.path.join(X005, "gen.py"), os.path.join(X005, "mech.py"), os.path.join(HERE, "lang_m9.py")),
+                 data=(os.path.join(X005, "gen.py"), os.path.join(X005, "mech.py"), os.path.join(HERE, "lang_m9.py"))
+                 + LANG_FILES,
                  python=platform.python_version())
 
 
@@ -119,8 +120,11 @@ def world_draw_payload(p: dict, content_digest: str, design_digest: str, design:
     return out
 
 
-def gen_draw_payload(g: dict, content_digest: str, design_digest: str, seed: int, src_digest: str) -> dict:
-    out = {"side": "generator", "world": content_digest, "seed": seed, "design": design_digest,
+def gen_draw_payload(g: dict, content_digest: str, design_digest: str, seed: int, src_digest: str, params_digest: str) -> dict:
+    """`parameters` is the content digest of the generator parameters the draw was made at (fix round 1, ruling 13):
+    on replay, the parameters derived again from the statement, so a reader that now derives others replays
+    `different`."""
+    out = {"side": "generator", "world": content_digest, "seed": seed, "design": design_digest, "parameters": params_digest,
            "runner": GEN_RUNNER, "runner_part": "draw", "args": {"source": src_digest, "seed": seed, "side": "generator"},
            "python": g["python"], "years_abs": "1e-12"}
     out.update({"record": g["record"]} if "record" in g else {"refused": g["refused"]})
@@ -198,7 +202,7 @@ def build_record(path: str, progress=None) -> dict:
         gp = ev["gp"][w]
         ev["gen_text"][w] = {g["seed"]: g.get("text") for g in got}
         ev["gen_draws"][w] = [rec.append("draw", W_GEN, gen_draw_payload(g, ev["stmt"][w]["payload"]["content_digest"], dd,
-                                                                         g["seed"], gp["digest"]),
+                                                                         g["seed"], gp["digest"], gp["payload"]["content_digest"]),
                                          reads=[ev["gen_runner"]["digest"], *base_reads, gp["digest"]])
                               for g in got]
 
@@ -233,41 +237,57 @@ def world_runner(args: dict, rec: Record, e: dict) -> dict:
 
 
 def gen_runner(args: dict, rec: Record, e: dict) -> dict:
+    """Replay of a generator-side draw: the parameters derived again from the statement the filed parameters read
+    (their digest is compared, ruling 13), the generator run again in its own process at them."""
     gp = rec.get(args["source"])
     st = rec.get(gp["reads"][0])
     design = next(r for r in (rec.get(d) for d in e["reads"]) if r["kind"] == "input" and r["payload"]["role"] == "draw_design")
     bs = L5.parse(st["payload"]["text"])
     params = G.parameters(bs[0].parsed)
     g = G.draws(params, [args["seed"]], creature(bs[0].id))[0]
-    return gen_draw_payload(g, L5.identity(bs[0]), design["digest"], args["seed"], args["source"])
+    return gen_draw_payload(g, L5.identity(bs[0]), design["digest"], args["seed"], args["source"],
+                            content_digest("input", {"role": "generator_parameters", "value": params}))
 
 
-def run_replay(built: dict, progress=None) -> dict:
-    """Replay (7.3), then the comparisons recomputed from the replayed draws and the tolerances from the generator,
-    each compared with the recorded one."""
+def _role(e: dict) -> str | None:
+    return e["payload"].get("role") if e["kind"] == "input" else None
+
+
+def _read(rec: Record, e: dict, role: str) -> dict:
+    return next(r for r in (rec.get(d) for d in e["reads"]) if _role(r) == role)
+
+
+def run_replay(rec: Record, progress=None) -> dict:
+    """Replay (7.3), then every tolerance recomputed from the record's own inputs (its generator parameters, design,
+    seeds and summaries) and every comparison recomputed from the replayed draws and the record's inputs, each
+    compared with the recorded one (fix round 1, ruling 6). Reads nothing but the record and the code it names."""
     say = progress or (lambda *_: None)
-    rec, ev = built["rec"], built["ev"]
     say("replay")
     rev, results = replay(rec, REPO, parsers={"lang_m9": L5.parse_identity},
                           runners={"runner_m9": world_runner, GEN_NAME: gen_runner}, checker_now={})
-    E = expected()
-    design, summ = E["design"], E["summaries"]
     tol_rows = {}
-    for w in GEN_WORLDS:
-        t = G.tolerance_table(G.parameters(built["blocks"]["m9.l5"][w].parsed), design, E["seeds"]["spread"], summ["N"],
-                              summ["z"], summ["years_abs"])
-        tol_rows[w] = t == ev["tol"][w]["payload"]["value"]
+    for t in rec.inputs("tolerance"):
+        gp, dz, sd, sm = (_read(rec, t, r) for r in ("generator_parameters", "draw_design", "seeds", "summaries"))
+        sv = sm["payload"]["value"]
+        got = G.tolerance_table(gp["payload"]["value"], dz["payload"]["value"], sd["payload"]["value"]["spread"], sv["N"],
+                                sv["z"], sv["years_abs"])
+        tol_rows[rec.get(gp["reads"][0])["payload"]["id"]] = got == t["payload"]["value"]
     cmp_rows = {}
-    for label, ce in ev["cmp"].items():
-        da = [results[d] for d in ce["reads"] if rec.get(d)["kind"] == "draw" and d in results]
-        a_label, b_label = ce["payload"]["a"], ce["payload"]["b"]
-        n = ce["payload"]["N"][0]
-        ra, rb = da[:n], da[n:]
-        kinds = built["blocks"]["m9.l5"][a_label.split()[0]].parsed["kinds"]
-        sa, sb = DR.summaries([x["record"] for x in ra], kinds, design), DR.summaries([x["record"] for x in rb], kinds, design)
-        tol = rec.get([d for d in ce["reads"] if rec.get(d)["kind"] == "input" and rec.get(d)["payload"]["role"] == "tolerance"][0])
-        pl = comparison_payload(a_label, b_label, ce["payload"]["tolerance_of"], sa, sb, tol["payload"]["value"], summ["years_abs"])
-        cmp_rows[label] = pl == ce["payload"]
+    for ce in rec.of_kind("comparison"):
+        draws = [rec.get(d) for d in ce["reads"] if rec.get(d)["kind"] == "draw"]
+        sets: dict = {}
+        for d in draws:
+            sets.setdefault((d["payload"]["side"], d["payload"]["world"]), []).append(d)
+        tol, sm = _read(rec, ce, "tolerance"), _read(rec, ce, "summaries")
+        design = _read(rec, draws[0], "draw_design")["payload"]["value"]
+        summ = []
+        for (side, _w), ds in sets.items():
+            src = next(r for r in (rec.get(x) for x in ds[0]["reads"]) if r["kind"] == "statement" or _role(r) == "generator_parameters")
+            kinds = src["payload"]["content"]["kinds"] if side == "world" else src["payload"]["value"]["kinds"]
+            summ.append(DR.summaries([results[d["digest"]]["record"] for d in ds], kinds, design))
+        pl = comparison_payload(ce["payload"]["a"], ce["payload"]["b"], ce["payload"]["tolerance_of"], summ[0], summ[1],
+                                tol["payload"]["value"], sm["payload"]["value"]["years_abs"])
+        cmp_rows[ce["payload"]["a"] + " / " + ce["payload"]["b"]] = pl == ce["payload"]
     return {"event": rev, "tolerance_same": tol_rows, "comparison_same": cmp_rows}
 
 

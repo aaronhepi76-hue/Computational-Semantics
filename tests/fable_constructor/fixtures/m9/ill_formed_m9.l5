@@ -1,0 +1,663 @@
+# M9's ill-formed blocks (13 specification, section 2.5), each written out in full. Every block is G1 (section 4.2)
+# with the change named in its comment, unless the comment says otherwise. Their exact (line, code) pairs are in
+# expected_m9.json under ill_formed, filed and committed before lang_m9 first ran.
+# Writer: the M9 build agent (LLM-assisted), 2026-12-18.
+
+world R1  # G1 with `run 16` in place of `years 17`
+  sexes female male
+  heredity copying
+  locus U: X Y
+  per-organism 3
+  transmit mother 2
+  transmit father 1
+  weight mother X 5
+  shows amber: YYY
+  shows slate: XXY XXX
+  shows rose: XYY
+  survive XXX 62/100
+  survive XXY 62/100
+  survive XYY 82/100
+  survive YYY 79/100
+  start XXX 216/1000
+  start XXY 321/1000
+  start XYY 244/1000
+  start YYY 219/1000
+  run 16
+end
+
+world R2  # G1 with transmit mother 2 and transmit father 2 (per-organism 3)
+  sexes female male
+  heredity copying
+  locus U: X Y
+  per-organism 3
+  transmit mother 2
+  transmit father 2
+  weight mother X 5
+  shows amber: YYY
+  shows slate: XXY XXX
+  shows rose: XYY
+  survive XXX 62/100
+  survive XXY 62/100
+  survive XYY 82/100
+  survive YYY 79/100
+  start XXX 216/1000
+  start XXY 321/1000
+  start XYY 244/1000
+  start YYY 219/1000
+  years 17
+end
+
+world R3  # G1 without its `transmit father` line
+  sexes female male
+  heredity copying
+  locus U: X Y
+  per-organism 3
+  transmit mother 2
+  weight mother X 5
+  shows amber: YYY
+  shows slate: XXY XXX
+  shows rose: XYY
+  survive XXX 62/100
+  survive XXY 62/100
+  survive XYY 82/100
+  survive YYY 79/100
+  start XXX 216/1000
+  start XXY 321/1000
+  start XYY 244/1000
+  start YYY 219/1000
+  years 17
+end
+
+world R4  # G1 with `weight mother Z 3` in place of `weight mother X 5`
+  sexes female male
+  heredity copying
+  locus U: X Y
+  per-organism 3
+  transmit mother 2
+  transmit father 1
+  weight mother Z 3
+  shows amber: YYY
+  shows slate: XXY XXX
+  shows rose: XYY
+  survive XXX 62/100
+  survive XXY 62/100
+  survive XYY 82/100
+  survive YYY 79/100
+  start XXX 216/1000
+  start XXY 321/1000
+  start XYY 244/1000
+  start YYY 219/1000
+  years 17
+end
+
+world R5  # G1 with a line `weight father X 0` added
+  sexes female male
+  heredity copying
+  locus U: X Y
+  per-organism 3
+  transmit mother 2
+  transmit father 1
+  weight mother X 5
+  weight father X 0
+  shows amber: YYY
+  shows slate: XXY XXX
+  shows rose: XYY
+  survive XXX 62/100
+  survive XXY 62/100
+  survive XYY 82/100
+  survive YYY 79/100
+  start XXX 216/1000
+  start XXY 321/1000
+  start XYY 244/1000
+  start YYY 219/1000
+  years 17
+end
+
+world R6  # G1 with transmit mother 3, transmit father 0 (so that the sum holds) and a line `weight father X 2`
+  sexes female male
+  heredity copying
+  locus U: X Y
+  per-organism 3
+  transmit mother 3
+  transmit father 0
+  weight mother X 5
+  weight father X 2
+  shows amber: YYY
+  shows slate: XXY XXX
+  shows rose: XYY
+  survive XXX 62/100
+  survive XXY 62/100
+  survive XYY 82/100
+  survive YYY 79/100
+  start XXX 216/1000
+  start XXY 321/1000
+  start XYY 244/1000
+  start YYY 219/1000
+  years 17
+end
+
+world R7  # G1 with XXX in no `shows` line
+  sexes female male
+  heredity copying
+  locus U: X Y
+  per-organism 3
+  transmit mother 2
+  transmit father 1
+  weight mother X 5
+  shows amber: YYY
+  shows slate: XXY
+  shows rose: XYY
+  survive XXX 62/100
+  survive XXY 62/100
+  survive XYY 82/100
+  survive YYY 79/100
+  start XXX 216/1000
+  start XXY 321/1000
+  start XYY 244/1000
+  start YYY 219/1000
+  years 17
+end
+
+world R8  # G1 with `shows rose: XYY XXY` (XXY is already listed by the slate line)
+  sexes female male
+  heredity copying
+  locus U: X Y
+  per-organism 3
+  transmit mother 2
+  transmit father 1
+  weight mother X 5
+  shows amber: YYY
+  shows slate: XXY XXX
+  shows rose: XYY XXY
+  survive XXX 62/100
+  survive XXY 62/100
+  survive XYY 82/100
+  survive YYY 79/100
+  start XXX 216/1000
+  start XXY 321/1000
+  start XYY 244/1000
+  start YYY 219/1000
+  years 17
+end
+
+world R9  # G1 with a line `shows teal: XXZ` added
+  sexes female male
+  heredity copying
+  locus U: X Y
+  per-organism 3
+  transmit mother 2
+  transmit father 1
+  weight mother X 5
+  shows amber: YYY
+  shows slate: XXY XXX
+  shows rose: XYY
+  shows teal: XXZ
+  survive XXX 62/100
+  survive XXY 62/100
+  survive XYY 82/100
+  survive YYY 79/100
+  start XXX 216/1000
+  start XXY 321/1000
+  start XYY 244/1000
+  start YYY 219/1000
+  years 17
+end
+
+world R10  # G1 with `survive XXY 6/5`
+  sexes female male
+  heredity copying
+  locus U: X Y
+  per-organism 3
+  transmit mother 2
+  transmit father 1
+  weight mother X 5
+  shows amber: YYY
+  shows slate: XXY XXX
+  shows rose: XYY
+  survive XXX 62/100
+  survive XXY 6/5
+  survive XYY 82/100
+  survive YYY 79/100
+  start XXX 216/1000
+  start XXY 321/1000
+  start XYY 244/1000
+  start YYY 219/1000
+  years 17
+end
+
+world R11  # G1 with a second `locus` line
+  sexes female male
+  heredity copying
+  locus U: X Y
+  locus V: X Y
+  per-organism 3
+  transmit mother 2
+  transmit father 1
+  weight mother X 5
+  shows amber: YYY
+  shows slate: XXY XXX
+  shows rose: XYY
+  survive XXX 62/100
+  survive XXY 62/100
+  survive XYY 82/100
+  survive YYY 79/100
+  start XXX 216/1000
+  start XXY 321/1000
+  start XYY 244/1000
+  start YYY 219/1000
+  years 17
+end
+
+world R12  # G1 with an egg factor (states genotype/egg state) and `egg-pass on on 9/10` with no other line for `on`
+  sexes female male
+  heredity copying
+  locus U: X Y
+  per-organism 3
+  transmit mother 2
+  transmit father 1
+  weight mother X 5
+  egg F: on off
+  egg-pass on on 9/10
+  shows amber: YYY/on YYY/off
+  shows slate: XXY/on XXY/off XXX/on XXX/off
+  shows rose: XYY/on XYY/off
+  survive XXX/on 62/100
+  survive XXX/off 62/100
+  survive XXY/on 62/100
+  survive XXY/off 62/100
+  survive XYY/on 82/100
+  survive XYY/off 82/100
+  survive YYY/on 79/100
+  survive YYY/off 79/100
+  start XXX/on 108/1000
+  start XXX/off 108/1000
+  start XXY/on 160/1000
+  start XXY/off 161/1000
+  start XYY/on 122/1000
+  start XYY/off 122/1000
+  start YYY/on 110/1000
+  years 17
+end
+
+world R13  # G1 (no egg line) with a line `egg-pass on on 1`
+  sexes female male
+  heredity copying
+  locus U: X Y
+  per-organism 3
+  transmit mother 2
+  transmit father 1
+  weight mother X 5
+  egg-pass on on 1
+  shows amber: YYY
+  shows slate: XXY XXX
+  shows rose: XYY
+  survive XXX 62/100
+  survive XXY 62/100
+  survive XYY 82/100
+  survive YYY 79/100
+  start XXX 216/1000
+  start XXY 321/1000
+  start XYY 244/1000
+  start YYY 219/1000
+  years 17
+end
+
+world R14  # G1 with `per-organism 7`
+  sexes female male
+  heredity copying
+  locus U: X Y
+  per-organism 7
+  transmit mother 2
+  transmit father 1
+  weight mother X 5
+  shows amber: YYY
+  shows slate: XXY XXX
+  shows rose: XYY
+  survive XXX 62/100
+  survive XXY 62/100
+  survive XYY 82/100
+  survive YYY 79/100
+  start XXX 216/1000
+  start XXY 321/1000
+  start XYY 244/1000
+  start YYY 219/1000
+  years 17
+end
+
+world R15  # G1 with `locus U: XX YY`
+  sexes female male
+  heredity copying
+  locus U: XX YY
+  per-organism 3
+  transmit mother 2
+  transmit father 1
+  weight mother X 5
+  shows amber: YYY
+  shows slate: XXY XXX
+  shows rose: XYY
+  survive XXX 62/100
+  survive XXY 62/100
+  survive XYY 82/100
+  survive YYY 79/100
+  start XXX 216/1000
+  start XXY 321/1000
+  start XYY 244/1000
+  start YYY 219/1000
+  years 17
+end
+
+world R16  # G1 with `heredity blending`
+  sexes female male
+  heredity blending
+  locus U: X Y
+  per-organism 3
+  transmit mother 2
+  transmit father 1
+  weight mother X 5
+  shows amber: YYY
+  shows slate: XXY XXX
+  shows rose: XYY
+  survive XXX 62/100
+  survive XXY 62/100
+  survive XYY 82/100
+  survive YYY 79/100
+  start XXX 216/1000
+  start XXY 321/1000
+  start XYY 244/1000
+  start YYY 219/1000
+  years 17
+end
+
+world R17  # G1 with a line `pass XXY X 3/5` added
+  sexes female male
+  heredity copying
+  locus U: X Y
+  per-organism 3
+  transmit mother 2
+  transmit father 1
+  weight mother X 5
+  pass XXY X 3/5
+  shows amber: YYY
+  shows slate: XXY XXX
+  shows rose: XYY
+  survive XXX 62/100
+  survive XXY 62/100
+  survive XYY 82/100
+  survive YYY 79/100
+  start XXX 216/1000
+  start XXY 321/1000
+  start XYY 244/1000
+  start YYY 219/1000
+  years 17
+end
+
+world R18  # G1 with `sexes female`
+  sexes female
+  heredity copying
+  locus U: X Y
+  per-organism 3
+  transmit mother 2
+  transmit father 1
+  weight mother X 5
+  shows amber: YYY
+  shows slate: XXY XXX
+  shows rose: XYY
+  survive XXX 62/100
+  survive XXY 62/100
+  survive XYY 82/100
+  survive YYY 79/100
+  start XXX 216/1000
+  start XXY 321/1000
+  start XYY 244/1000
+  start YYY 219/1000
+  years 17
+end
+
+world R19  # G1 with `start XXX 316/1000`: all four start shares stated, summing to 11/10
+  sexes female male
+  heredity copying
+  locus U: X Y
+  per-organism 3
+  transmit mother 2
+  transmit father 1
+  weight mother X 5
+  shows amber: YYY
+  shows slate: XXY XXX
+  shows rose: XYY
+  survive XXX 62/100
+  survive XXY 62/100
+  survive XYY 82/100
+  survive YYY 79/100
+  start XXX 316/1000
+  start XXY 321/1000
+  start XYY 244/1000
+  start YYY 219/1000
+  years 17
+end
+
+world R20  # G1 with `years 0`
+  sexes female male
+  heredity copying
+  locus U: X Y
+  per-organism 3
+  transmit mother 2
+  transmit father 1
+  weight mother X 5
+  shows amber: YYY
+  shows slate: XXY XXX
+  shows rose: XYY
+  survive XXX 62/100
+  survive XXY 62/100
+  survive XYY 82/100
+  survive YYY 79/100
+  start XXX 216/1000
+  start XXY 321/1000
+  start XYY 244/1000
+  start YYY 219/1000
+  years 0
+end
+
+world R21  # G1 with `egg F: on` (one state); states written as bare genotypes
+  sexes female male
+  heredity copying
+  locus U: X Y
+  per-organism 3
+  transmit mother 2
+  transmit father 1
+  weight mother X 5
+  egg F: on
+  shows amber: YYY
+  shows slate: XXY XXX
+  shows rose: XYY
+  survive XXX 62/100
+  survive XXY 62/100
+  survive XYY 82/100
+  survive YYY 79/100
+  start XXX 216/1000
+  start XXY 321/1000
+  start XYY 244/1000
+  start YYY 219/1000
+  years 17
+end
+
+world R22  # G1 with an egg factor, and `survive XXY 1/2` (no egg state) in place of `survive XXY/on 62/100`
+  sexes female male
+  heredity copying
+  locus U: X Y
+  per-organism 3
+  transmit mother 2
+  transmit father 1
+  weight mother X 5
+  egg F: on off
+  shows amber: YYY/on YYY/off
+  shows slate: XXY/on XXY/off XXX/on XXX/off
+  shows rose: XYY/on XYY/off
+  survive XXX/on 62/100
+  survive XXX/off 62/100
+  survive XXY 1/2
+  survive XXY/off 62/100
+  survive XYY/on 82/100
+  survive XYY/off 82/100
+  survive YYY/on 79/100
+  survive YYY/off 79/100
+  start XXX/on 108/1000
+  start XXX/off 108/1000
+  start XXY/on 160/1000
+  start XXY/off 161/1000
+  start XYY/on 122/1000
+  start XYY/off 122/1000
+  start YYY/on 110/1000
+  years 17
+end
+
+world R23  # G1 with an egg factor, `egg-pass on on 1` and then `egg-pass XXY/off on 1`
+  sexes female male
+  heredity copying
+  locus U: X Y
+  per-organism 3
+  transmit mother 2
+  transmit father 1
+  weight mother X 5
+  egg F: on off
+  egg-pass on on 1
+  egg-pass XXY/off on 1
+  shows amber: YYY/on YYY/off
+  shows slate: XXY/on XXY/off XXX/on XXX/off
+  shows rose: XYY/on XYY/off
+  survive XXX/on 62/100
+  survive XXX/off 62/100
+  survive XXY/on 62/100
+  survive XXY/off 62/100
+  survive XYY/on 82/100
+  survive XYY/off 82/100
+  survive YYY/on 79/100
+  survive YYY/off 79/100
+  start XXX/on 108/1000
+  start XXX/off 108/1000
+  start XXY/on 160/1000
+  start XXY/off 161/1000
+  start XYY/on 122/1000
+  start XYY/off 122/1000
+  start YYY/on 110/1000
+  years 17
+end
+
+world R24  # G1 with an egg factor and `egg-pass XXY on 1` (a bare genotype as key)
+  sexes female male
+  heredity copying
+  locus U: X Y
+  per-organism 3
+  transmit mother 2
+  transmit father 1
+  weight mother X 5
+  egg F: on off
+  egg-pass XXY on 1
+  shows amber: YYY/on YYY/off
+  shows slate: XXY/on XXY/off XXX/on XXX/off
+  shows rose: XYY/on XYY/off
+  survive XXX/on 62/100
+  survive XXX/off 62/100
+  survive XXY/on 62/100
+  survive XXY/off 62/100
+  survive XYY/on 82/100
+  survive XYY/off 82/100
+  survive YYY/on 79/100
+  survive YYY/off 79/100
+  start XXX/on 108/1000
+  start XXX/off 108/1000
+  start XXY/on 160/1000
+  start XXY/off 161/1000
+  start XYY/on 122/1000
+  start XYY/off 122/1000
+  start YYY/on 110/1000
+  years 17
+end
+
+world R25  # G1 with `egg F on off` (no colon); states written as bare genotypes
+  sexes female male
+  heredity copying
+  locus U: X Y
+  per-organism 3
+  transmit mother 2
+  transmit father 1
+  weight mother X 5
+  egg F on off
+  shows amber: YYY
+  shows slate: XXY XXX
+  shows rose: XYY
+  survive XXX 62/100
+  survive XXY 62/100
+  survive XYY 82/100
+  survive YYY 79/100
+  start XXX 216/1000
+  start XXY 321/1000
+  start XYY 244/1000
+  start YYY 219/1000
+  years 17
+end
+
+world R26  # G1 with `per-organism 3/2`
+  sexes female male
+  heredity copying
+  locus U: X Y
+  per-organism 3/2
+  transmit mother 2
+  transmit father 1
+  weight mother X 5
+  shows amber: YYY
+  shows slate: XXY XXX
+  shows rose: XYY
+  survive XXX 62/100
+  survive XXY 62/100
+  survive XYY 82/100
+  survive YYY 79/100
+  start XXX 216/1000
+  start XXY 321/1000
+  start XYY 244/1000
+  start YYY 219/1000
+  years 17
+end
+
+world R27  # G1 with `transmit father 1/2`
+  sexes female male
+  heredity copying
+  locus U: X Y
+  per-organism 3
+  transmit mother 2
+  transmit father 1/2
+  weight mother X 5
+  shows amber: YYY
+  shows slate: XXY XXX
+  shows rose: XYY
+  survive XXX 62/100
+  survive XXY 62/100
+  survive XYY 82/100
+  survive YYY 79/100
+  start XXX 216/1000
+  start XXY 321/1000
+  start XYY 244/1000
+  start YYY 219/1000
+  years 17
+end
+
+world R28  # G1 with `transmit sister 1` in place of `transmit father 1`
+  sexes female male
+  heredity copying
+  locus U: X Y
+  per-organism 3
+  transmit mother 2
+  transmit sister 1
+  weight mother X 5
+  shows amber: YYY
+  shows slate: XXY XXX
+  shows rose: XYY
+  survive XXX 62/100
+  survive XXY 62/100
+  survive XYY 82/100
+  survive YYY 79/100
+  start XXX 216/1000
+  start XXY 321/1000
+  start XYY 244/1000
+  start YYY 219/1000
+  years 17
+end

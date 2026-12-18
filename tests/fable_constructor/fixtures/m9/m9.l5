@@ -1,0 +1,200 @@
+# M9's worlds (13 specification, sections 4.2, 4.3, 5.2 and 5.3): G1 and G2 are X005's generator at draw_instance
+# seeds 9101 and 9102 with the start rounded to 1/1000; N1, N2 and H1 are worlds the generator did not draw; C1 to C4
+# are G1 with one part changed. Every world here was written by an agent that had read the generator and its README:
+# conjectures, unadmitted.
+# Writer: the M9 build agent (LLM-assisted), 2026-12-18.
+
+world G1  # X005's generator, draw_instance(9101, [amber, slate, rose], bias), start rounded to 1/1000
+  sexes female male
+  heredity copying
+  locus U: X Y
+  per-organism 3
+  transmit mother 2
+  transmit father 1
+  weight mother X 5
+  shows amber: YYY
+  shows slate: XXY XXX
+  shows rose: XYY
+  survive XXX 62/100
+  survive XXY 62/100
+  survive XYY 82/100
+  survive YYY 79/100
+  start XXX 216/1000
+  start XXY 321/1000
+  start XYY 244/1000
+  start YYY 219/1000
+  years 17
+end
+
+world G2  # X005's generator, draw_instance(9102, [dun, jade, plum], no bias), start rounded to 1/1000
+  sexes female male
+  heredity copying
+  locus U: X Y
+  per-organism 3
+  transmit mother 1
+  transmit father 2
+  shows dun: XXY XYY
+  shows jade: XXX
+  shows plum: YYY
+  survive XXX 87/100
+  survive XXY 72/100
+  survive XYY 72/100
+  survive YYY 92/100
+  start XXX 413/1000
+  start XXY 64/1000
+  start XYY 400/1000
+  start YYY 123/1000
+  years 17
+end
+
+world N1  # an egg-borne factor that masks the kind and costs survival; Mendelian units
+  sexes female male
+  heredity copying
+  locus A: A a
+  per-organism 2
+  transmit mother 1
+  transmit father 1
+  egg F: on off
+  egg-pass on on 9/10
+  egg-pass on off 1/10
+  shows dark: AA/off Aa/off
+  shows grey: aa/off
+  shows pale: AA/on Aa/on aa/on
+  survive AA/on 3/5
+  survive AA/off 1
+  survive Aa/on 3/5
+  survive Aa/off 1
+  survive aa/on 3/5
+  survive aa/off 4/5
+  start AA/on 1/20
+  start AA/off 1/5
+  start Aa/on 1/10
+  start Aa/off 2/5
+  start aa/on 1/20
+  years 17
+end
+
+world N2  # in mech.py's family, outside draw_instance's: four units, one from the mother and three from the father, bias in fathers
+  sexes female male
+  heredity copying
+  locus V: X Y
+  per-organism 4
+  transmit mother 1
+  transmit father 3
+  weight father X 2
+  shows ash: YYYY XYYY
+  shows fawn: XXYY
+  shows sable: XXXY XXXX
+  survive XXXX 1/2
+  survive XXXY 1/2
+  survive XXYY 9/10
+  survive XYYY 3/4
+  survive YYYY 3/4
+  start XXXX 1/5
+  start XXXY 1/5
+  start XXYY 1/5
+  start XYYY 1/5
+  years 17
+end
+
+world H1  # worked by hand: one unit, from the mother only
+  sexes female male
+  heredity copying
+  locus U: X Y
+  per-organism 1
+  transmit mother 1
+  transmit father 0
+  shows kx: X
+  shows ky: Y
+  survive X 1/2
+  survive Y 1
+  start X 1/2
+  years 3
+end
+
+world C1  # control: G1 with the transmit lines swapped (mother 1, father 2)
+  sexes female male
+  heredity copying
+  locus U: X Y
+  per-organism 3
+  transmit mother 1
+  transmit father 2
+  weight mother X 5
+  shows amber: YYY
+  shows slate: XXY XXX
+  shows rose: XYY
+  survive XXX 62/100
+  survive XXY 62/100
+  survive XYY 82/100
+  survive YYY 79/100
+  start XXX 216/1000
+  start XXY 321/1000
+  start XYY 244/1000
+  start YYY 219/1000
+  years 17
+end
+
+world C2  # control: G1 with `weight father X 5` in place of `weight mother X 5`
+  sexes female male
+  heredity copying
+  locus U: X Y
+  per-organism 3
+  transmit mother 2
+  transmit father 1
+  weight father X 5
+  shows amber: YYY
+  shows slate: XXY XXX
+  shows rose: XYY
+  survive XXX 62/100
+  survive XXY 62/100
+  survive XYY 82/100
+  survive YYY 79/100
+  start XXX 216/1000
+  start XXY 321/1000
+  start XYY 244/1000
+  start YYY 219/1000
+  years 17
+end
+
+world C3  # control: G1 with no weight line
+  sexes female male
+  heredity copying
+  locus U: X Y
+  per-organism 3
+  transmit mother 2
+  transmit father 1
+  shows amber: YYY
+  shows slate: XXY XXX
+  shows rose: XYY
+  survive XXX 62/100
+  survive XXY 62/100
+  survive XYY 82/100
+  survive YYY 79/100
+  start XXX 216/1000
+  start XXY 321/1000
+  start XYY 244/1000
+  start YYY 219/1000
+  years 17
+end
+
+world C4  # control: G1 with `weight mother X 4`
+  sexes female male
+  heredity copying
+  locus U: X Y
+  per-organism 3
+  transmit mother 2
+  transmit father 1
+  weight mother X 4
+  shows amber: YYY
+  shows slate: XXY XXX
+  shows rose: XYY
+  survive XXX 62/100
+  survive XXY 62/100
+  survive XYY 82/100
+  survive YYY 79/100
+  start XXX 216/1000
+  start XXY 321/1000
+  start XYY 244/1000
+  start YYY 219/1000
+  years 17
+end

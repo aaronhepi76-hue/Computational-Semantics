@@ -1,0 +1,376 @@
+{
+ "design": {
+  "broods": {
+   "parents_year": 1,
+   "per_cross": 8,
+   "young": 10
+  },
+  "survival": {
+   "marked": 1000,
+   "year": 1
+  },
+  "years": {
+   "counted": 1000,
+   "form": "census"
+  }
+ },
+ "record": {
+  "broods": [
+   [
+    "moss",
+    "moss",
+    {
+     "moss": 6,
+     "rust": 4
+    }
+   ],
+   [
+    "moss",
+    "moss",
+    {
+     "moss": 10,
+     "rust": 0
+    }
+   ],
+   [
+    "moss",
+    "moss",
+    {
+     "moss": 10,
+     "rust": 0
+    }
+   ],
+   [
+    "moss",
+    "moss",
+    {
+     "moss": 10,
+     "rust": 0
+    }
+   ],
+   [
+    "moss",
+    "moss",
+    {
+     "moss": 10,
+     "rust": 0
+    }
+   ],
+   [
+    "moss",
+    "moss",
+    {
+     "moss": 9,
+     "rust": 1
+    }
+   ],
+   [
+    "moss",
+    "moss",
+    {
+     "moss": 6,
+     "rust": 4
+    }
+   ],
+   [
+    "moss",
+    "moss",
+    {
+     "moss": 9,
+     "rust": 1
+    }
+   ],
+   [
+    "moss",
+    "rust",
+    {
+     "moss": 10,
+     "rust": 0
+    }
+   ],
+   [
+    "moss",
+    "rust",
+    {
+     "moss": 6,
+     "rust": 4
+    }
+   ],
+   [
+    "moss",
+    "rust",
+    {
+     "moss": 5,
+     "rust": 5
+    }
+   ],
+   [
+    "moss",
+    "rust",
+    {
+     "moss": 3,
+     "rust": 7
+    }
+   ],
+   [
+    "moss",
+    "rust",
+    {
+     "moss": 4,
+     "rust": 6
+    }
+   ],
+   [
+    "moss",
+    "rust",
+    {
+     "moss": 8,
+     "rust": 2
+    }
+   ],
+   [
+    "moss",
+    "rust",
+    {
+     "moss": 4,
+     "rust": 6
+    }
+   ],
+   [
+    "moss",
+    "rust",
+    {
+     "moss": 6,
+     "rust": 4
+    }
+   ],
+   [
+    "rust",
+    "moss",
+    {
+     "moss": 3,
+     "rust": 7
+    }
+   ],
+   [
+    "rust",
+    "moss",
+    {
+     "moss": 5,
+     "rust": 5
+    }
+   ],
+   [
+    "rust",
+    "moss",
+    {
+     "moss": 8,
+     "rust": 2
+    }
+   ],
+   [
+    "rust",
+    "moss",
+    {
+     "moss": 5,
+     "rust": 5
+    }
+   ],
+   [
+    "rust",
+    "moss",
+    {
+     "moss": 10,
+     "rust": 0
+    }
+   ],
+   [
+    "rust",
+    "moss",
+    {
+     "moss": 7,
+     "rust": 3
+    }
+   ],
+   [
+    "rust",
+    "moss",
+    {
+     "moss": 10,
+     "rust": 0
+    }
+   ],
+   [
+    "rust",
+    "moss",
+    {
+     "moss": 4,
+     "rust": 6
+    }
+   ],
+   [
+    "rust",
+    "rust",
+    {
+     "moss": 0,
+     "rust": 10
+    }
+   ],
+   [
+    "rust",
+    "rust",
+    {
+     "moss": 0,
+     "rust": 10
+    }
+   ],
+   [
+    "rust",
+    "rust",
+    {
+     "moss": 0,
+     "rust": 10
+    }
+   ],
+   [
+    "rust",
+    "rust",
+    {
+     "moss": 0,
+     "rust": 10
+    }
+   ],
+   [
+    "rust",
+    "rust",
+    {
+     "moss": 0,
+     "rust": 10
+    }
+   ],
+   [
+    "rust",
+    "rust",
+    {
+     "moss": 0,
+     "rust": 10
+    }
+   ],
+   [
+    "rust",
+    "rust",
+    {
+     "moss": 0,
+     "rust": 10
+    }
+   ],
+   [
+    "rust",
+    "rust",
+    {
+     "moss": 0,
+     "rust": 10
+    }
+   ]
+  ],
+  "extinct_after": null,
+  "survival": {
+   "moss": 1000,
+   "rust": 501
+  },
+  "which": [
+   1,
+   2,
+   3,
+   4,
+   5,
+   6,
+   7,
+   8,
+   9,
+   10,
+   11,
+   12,
+   13,
+   14,
+   15,
+   16,
+   17
+  ],
+  "years": [
+   {
+    "moss": 761,
+    "rust": 239
+   },
+   {
+    "moss": 806,
+    "rust": 194
+   },
+   {
+    "moss": 853,
+    "rust": 147
+   },
+   {
+    "moss": 907,
+    "rust": 93
+   },
+   {
+    "moss": 911,
+    "rust": 89
+   },
+   {
+    "moss": 929,
+    "rust": 71
+   },
+   {
+    "moss": 939,
+    "rust": 61
+   },
+   {
+    "moss": 967,
+    "rust": 33
+   },
+   {
+    "moss": 970,
+    "rust": 30
+   },
+   {
+    "moss": 966,
+    "rust": 34
+   },
+   {
+    "moss": 981,
+    "rust": 19
+   },
+   {
+    "moss": 972,
+    "rust": 28
+   },
+   {
+    "moss": 975,
+    "rust": 25
+   },
+   {
+    "moss": 974,
+    "rust": 26
+   },
+   {
+    "moss": 990,
+    "rust": 10
+   },
+   {
+    "moss": 985,
+    "rust": 15
+   },
+   {
+    "moss": 986,
+    "rust": 14
+   }
+  ]
+ },
+ "runner": "draws_m10 1",
+ "sealed": "5560e2d81ec36ed1996aa9038dd4f64d831b75ea9c81ccc2cac74ba03284d50e",
+ "seed": 3003,
+ "set": "T3",
+ "side": "world"
+}

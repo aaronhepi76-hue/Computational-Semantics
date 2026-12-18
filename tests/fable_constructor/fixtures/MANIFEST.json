@@ -217,6 +217,14 @@
    "sha256": "f0d30ab92c935b77caea37cfa76b8b8ec2a02342ca10c9e6fcf8c79b7557ef27",
    "table_prefix": "f0d30ab92c935b77",
    "_writer": "M7 build agent (LLM-assisted), 2026-12-17"
+  },
+  {
+   "path": "brought_in/m8_audit/my_reply.txt",
+   "source": ".superpowers/bridge/m8_build/audit_scratch/my_reply.txt",
+   "for": "M8, the trial reply (ruling 8)",
+   "sha256": "8ba3f8ffe97ae3da3e3e268b6a26f562b3d31d17833bd1e5d0654450ac51bc71",
+   "table_prefix": "8ba3f8ffe97ae3da",
+   "_writer": "M8 build agent (LLM-assisted), 2026-12-18; the file's own writer is the reader of the M8 specification, who had read its sections 1 and 2 and is no clean reader"
   }
  ]
 }

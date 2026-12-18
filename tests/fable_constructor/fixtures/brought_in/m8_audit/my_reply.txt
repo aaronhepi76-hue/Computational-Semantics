@@ -1,0 +1,59 @@
+Here is my reading of the four texts.
+
+```
+problem P1
+  text: some heritable variants spread while the organisms that carry them survive less often than others   # "some heritable variants spread while the organisms that carry them survive less often than others"
+  text: and some variants that help their carriers survive do not spread   # "and some variants that help their carriers survive do not spread"
+  family F1: W1 W2
+  rivals: G O   # "an account named G" 
+end
+
+world W1
+  heredity copying   # "heritable variants"
+  locus A: D d
+  per-organism 2
+  survive DD 1/2   # "the organisms that carry them survive less often than others"
+  survive Dd 3/4   # "the organisms that carry them survive less often than others"
+  survive dd 1
+  pass Dd D 9/10
+  start D 1/10
+  run 20   # "spread"
+end
+
+world W2
+  heredity copying
+  locus B: H h
+  per-organism 2
+  survive HH 11/10   # "variants that help their carriers survive"
+  survive Hh 11/10   # "variants that help their carriers survive"
+  survive hh 1
+  pass Hh H 1/10   # "do not spread"
+  start H 1/10
+  run 20
+end
+
+account G gene-level
+  kind replicator: something of which copies are made, each copy made from an earlier copy, whose make-up can affect how many copies are made   # "something of which copies are made, each copy made from an earlier copy, whose make-up can affect how many copies are made"
+  kind vehicle: something a replicator is carried in, which lives or dies with the replicators in it   # "something a replicator is carried in, which lives or dies with the replicators in it"
+  quantity copied(R) = sum(freq(g)*survive(g)*share(g,R)) / (p(R)*sum(freq(g)*survive(g)))   # "what spreads is what gets copied more"
+  claim follows change copied over F1   # "what spreads is what gets copied more"
+  unchecked: an adaptation is for the replicators whose copying it raises, which need not be the vehicle's survival   # "an adaptation is for the replicators whose copying it raises, which need not be the vehicle's survival"
+  words: what spreads is what gets copied more; the organism is how copies are made and carried, not what is counted   # "what spreads is what gets copied more; the organism is how copies are made and carried, not what is counted"
+end
+
+account O organism-level
+  kind organism: something that lives or dies and leaves young that resemble it   # "something that lives or dies and leaves young that resemble it"
+  quantity helped(R) = sum(freq(g)*survive(g)*count(g,R)) / (2*p(R)*sum(freq(g)*survive(g)))   # "what helps the organisms that carry it to survive and leave young"
+  claim follows change helped over F1   # "what spreads is what helps the organisms that carry it to survive and leave young"
+  unchecked: an adaptation is for the organism that carries it   # "an adaptation is for the organism that carries it"
+  words: what spreads is what helps the organisms that carry it to survive and leave young   # "what spreads is what helps the organisms that carry it to survive and leave young"
+end
+
+account T4 gene-spread
+  quantity spread(R) = sum(freq(g)*survive(g)*share(g,R)) / (p(R)*sum(freq(g)*survive(g)))   # "a gene's ability to spread against rivals"
+  claim follows change spread over F1   # "Evolution optimizes neither species nor individual function but a gene's ability to spread against rivals"
+  unchecked: an optimal nesting date can be displaced, and the peacock's tail is believed harmful   # "an optimal nesting date can be displaced, and the peacock's tail is believed harmful"
+end
+```
+
+The rivals line names only G and O; Text 4's view is written as a third account (T4) that reads like G.

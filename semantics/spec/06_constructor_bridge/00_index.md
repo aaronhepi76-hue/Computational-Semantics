@@ -161,6 +161,22 @@ told the answers and the specification says which it followed.
   M1's runs are made again with the record on and that record replayed; M3 cites `ReplayLogEntry` at the wrong
   file; M3's clause (e) covers the witnesses' `check_account` calls only; M2's "lines for G and O" against the
   refusal of their menu forms; the theory's "or an observation on file".
+- **A fault found later and fixed (2026-12-18).** An outside model, working on a search job built on this
+  folder's code, reported that the compile accepted an update whose divisor itself divides by a primitive
+  (`/(1/share(g,R))`). The code negated the power on the right operand of a division, so the nested division
+  compiled as a product, and the checker certified an account that the runner reports as undefined at the same
+  worlds. The orchestrating session reproduced the lead on the code as it stood (certified under two of three
+  settings of the restatement judgment) before routing it. Specification section 2.5 already said the compile
+  divides by integer subexpressions only; the code now refuses any division whose right operand holds a call,
+  at any depth (`update_not_compiled`), with tests that failed before the change (eight of the 33 now in
+  `test_m2.py`), and section 9.3 of the specification records it. No filed update has a primitive in a
+  divisor, so no expected value, report or figure changes. The compile file's digest is on the 406 compile
+  events of M8's filed record; a replay of that record on the current tree already read `other version`
+  throughout, because its driver changed after the run, and section 9.3 says what the byte change alone does
+  at the commit where the record was made. The orchestrating session ran the tests of M2, M3, M6, M6b, M8 and
+  the record schema at the fix (33, 29, 25, 86, 40 and 41 passed). Two further leads from the same return are
+  kept and not yet checked: survival is capped at 1 in the compile and not in the world language, and the
+  answer port has no bound. [Marr:A]
 
 ## 2c. Milestones from M3 on (2026-12-17 onward)
 

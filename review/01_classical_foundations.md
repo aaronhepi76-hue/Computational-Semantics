@@ -1486,3 +1486,5 @@ Check of leads from a bulk reading pass against the notes, the verification reco
 
 - 2026-12-18, `geambasu2023robustness`: lead 10, corrected: added ManyBabies 3 (visser2026manybabies) and Wagner follow-up (wagner2026stability) to Section rule-learning and to summary bullet; chapter had only the four-lab replication, while note 05 records the 30-lab registered null (honesty clause).
 - 2026-12-18, `ferrigno2021reasoning`: lead 11, corrected: added the converse-test failure (gautam2021monkeys) and great apes' reversed-control breakdown (jones2025contrasting) after the baboon disjunctive-syllogism claim; note 04 records them as the decisive challenge.
+- 2026-12-18, `geambasu2023robustness`: follow-on, digest 01 item 13 and its rule-learning challenge brought level with lead 10's correction (visser2026manybabies, wagner2026stability, the authors' concessions).
+- 2026-12-18, `ferrigno2021reasoning`: follow-on, digest 01's criteria verdict now adds the baboons' converse-test failure (gautam2021monkeys), as in lead 11's correction.

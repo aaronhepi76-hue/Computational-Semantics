@@ -76,7 +76,11 @@ of the tradition's weakest inferences cross levels without a stated link [Marr:C
     in-principle argument with simulations.
 13. Infants learn ABA/ABB rules over novel syllables [@marcus1999rule] [Marr:A].
     *Contested*: meta-analytic g = 0.25 [@rabagliati2019profile], failed four-laboratory
-    registered replication [@geambasu2023robustness].
+    registered replication [@geambasu2023robustness], no effect in ManyBabies 3, a
+    30-laboratory registered replication (BF01 = 29.72 for the rule-learning term), whose
+    authors concede that "some unidentified property of our stimuli or design" cannot be
+    ruled out [@visser2026manybabies], and none in a six-month follow-up of one
+    participating laboratory's infants [@wagner2026stability] [corrected by verifier].
 14. Open-ended computation requires addressable read/write memory; weight-only
     architectures function as finite-state machines [@gallistel2009memory] [Marr:C/I;
     the link: the computation's need for addressable read/write memory is imposed on the
@@ -188,8 +192,12 @@ of the tradition's weakest inferences cross levels without a stated link [Marr:C
   target's no-*kep* result challenges affixation of irregulars [@ullman2005neural]
   [Marr:A/I], which the draft reads as predicted. These hit the associative half and
   neural mapping.
-- **Rule-learning replication failure** [@geambasu2023robustness]: no Marcus response
-  located; weakens only the developmental claim.
+- **Rule-learning replication failure** [@geambasu2023robustness; @visser2026manybabies;
+  @wagner2026stability]: a four-lab close replication, the 30-lab ManyBabies 3 and a
+  six-month follow-up all found no effect; the ManyBabies 3 authors concede an
+  unidentified stimulus or design property cannot be excluded, and the follow-up's authors
+  that the task may not be a sensitive or reliable assay; no Marcus response located;
+  weakens only the developmental claim [corrected by verifier].
 - **Read/write memory**: Dayan's review (only its opening paragraph verified; a doubt
   about clean processor–memory separation known only via [@rescorla2015computational])
   [@dayan2009neurocomputational] [Marr:A/I]; *sui generis* neural computation
@@ -324,8 +332,9 @@ of the tradition's weakest inferences cross levels without a stated link [Marr:C
   adults [@coetzee2022dissociating] [Marr:I]; in severe aphasia
   only rule induction and matrix reasoning tested, in two patients [@kean2026evidence]
   [Marr:I]; logically sensitive implicit attitudes [@mandelbaum2016attitude] [Marr:A];
-  infants contested [Marr:A]; baboons reported, weakly [@ferrigno2021reasoning]
-  [Marr:A]; logical operators least secure in non-linguistic minds; consistency checking
+  infants contested [Marr:A]; baboons reported, weakly [@ferrigno2021reasoning], and
+  they fail the converse test, the inclusive-"or" pattern [@gautam2021monkeys]
+  [corrected by verifier] [Marr:A]; logical operators least secure in non-linguistic minds; consistency checking
   intractable [Marr:C].
 - **Addressable memory**: required by the computational argument, which imposes it on the
   hardware [Marr:C/I]; scrub-jay

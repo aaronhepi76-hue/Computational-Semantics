@@ -207,6 +207,10 @@ not evidence against representation; it identifies the algorithm.
 Gaps. Ziegler & Wehner's decay constants come from the abstract as retrieved through a
 search engine; the full paper was not accessible. The landmark-memory time course in the
 same paper could not be confirmed.
+*Verifier, 2026-12-18:* since resolved. The abstract in the Zurich Open Repository (record
+`03_animal_navigation_calculators_p7.json`) gives landmark memory intact after 10 days (64%
+precise after 20 days) and said to last the forager's lifetime, against a "short
+time-course" for vector memory [corrected by verifier].
 
 ### KQ2. Circuit implementations in the insect central complex
 

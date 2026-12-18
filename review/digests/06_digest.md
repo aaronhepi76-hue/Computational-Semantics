@@ -195,7 +195,8 @@ the core claim survives partly because it is defined where sequence data cannot 
 - **Core-Merge in tits**: biolinguists require hierarchy [@bolhuis2018meaningful]; replies
   [@suzuki2018call; @townsend2018compositionality] and rejoinder [@bolhuis2018slings];
   concatenation suffices [@beckers2024evidence], countered [@suzuki2024commentary] and
-  rejected [@huybregts2024response] [Marr:C]. Minimal Compositionality versus Bird
+  rejected [@huybregts2024response], with no reply to that rejection found [corrected by
+  verifier] [Marr:C]. Minimal Compositionality versus Bird
   Implicatures [@schlenker2024minimal]; no systematicity [@klinedinst2025compositionality]
   [Marr:C]. Contested.
 - **Bonobo pipeline**: 34.5–84.3% false positives on randomised data; p = 0.26 with a

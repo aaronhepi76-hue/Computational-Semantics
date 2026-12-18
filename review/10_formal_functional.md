@@ -1639,3 +1639,4 @@ Independent check of the editorial fix to group C (items E11 carry-over and E14;
 Check of leads from a bulk reading pass against the notes, the verification records and, where needed, the sources (LLM-assisted; records in `bibliography/verification/review_claim_check_p1.json`).
 
 - 2026-12-18, `tettamanti2009syntax`: lead 66, corrected: 'no work reconciling it with Musso et al. (2003) was found' widened the recorded search; now the search outcome note 10 records (no published response from the Moro group to this point).
+- 2026-12-18, `tettamanti2009syntax`: follow-on, digest 10's 'no reconciliation with Musso et al. found' narrowed to the recorded search, as in lead 66.

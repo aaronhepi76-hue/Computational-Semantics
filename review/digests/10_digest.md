@@ -225,7 +225,8 @@ are untested or unmet [Marr:C/A].
   unsystematic and bear on the constraint's source, not existence; BA44 fits a
   domain-general, human-specific computation [@hauser2002faculty]; adults learn unattested
   patterns with faculties outside language [@smith1993learning; @hunter2025kallini].
-  Status: unreplicated; no reconciliation with [@musso2003broca] found; no matched-offset
+  Status: unreplicated; no published response from the Moro group to the visuo-spatial
+  result found [corrected by verifier]; no matched-offset
   human study.
 - **Kallini et al. against the argument.** Responses: adjacency confound
   [@hunter2025kallini]; no cross-language separation [@ziv2026biasless]; random languages

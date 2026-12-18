@@ -1297,3 +1297,4 @@ Check of leads from a bulk reading pass against the notes, the verification reco
 - 2026-12-18, `huybregts2024response`: lead 36, corrected: the chapter ended the core-Merge exchange on Huybregts and colleagues' charge without note 07's record that no reply by Suzuki and Matsumoto was found; that record added.
 - 2026-12-18, `dedhe2026flexibility`: lead 37, could not be confirmed: "the pooled studies did not test beyond the trained depth" goes beyond the abstract (full text closed); narrowed to no reported test of generalisation far beyond it, as the notes record.
 - 2026-12-18, `nitschke2026supraregular`: lead 38, corrected: "No published reply ... exists" now "was found", the search outcome the notes record.
+- 2026-12-18, `huybregts2024response`: follow-on, digest 06's core-Merge challenge now records that no reply to the rejection was found, as in lead 36.

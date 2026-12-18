@@ -73,8 +73,8 @@ qualified, not withdrawn. [Marr:C/A]
    completeness depends on the generator [@kambhampati2024position]; VAL back-prompting
    solved 82%, 70% and 10% of 50 instances per domain that GPT-4 had failed one-shot,
    every plan correct [@valmeekam2023planning]. [Marr:C]; [Marr:A] Guarantee established by construction;
-   other case studies are unreplicated preprints [@gundawar2024robusta;
-   @gundawar2024robustb].
+   other case studies are preprints with no peer-reviewed replication by another group
+   found [@gundawar2024robusta; @gundawar2024robustb] [corrected by verifier].
 8. **Relocating the LLM buys completeness where the solver is complete.** As translator
    or code-writer feeding a complete solver: LLM+P 85–100% in five of seven domains
    (preprint) [@liu2023llmp]; SMT travel planning 93.9% against 10% for o1-preview

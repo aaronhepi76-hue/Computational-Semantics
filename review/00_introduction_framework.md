@@ -1113,3 +1113,4 @@ Independent check of the editorial fix to group A (E01; LLM-assisted), against t
 Check of leads from a bulk reading pass against the notes, the verification records and, where needed, the sources (LLM-assisted; records in `bibliography/verification/review_claim_check_p1.json`).
 
 - 2026-12-18, `hauser2000spontaneous`: lead 8, corrected: the rhesus set-size result was given with only its missing replication; note 16's ratio-dependent results in trained rhesus, great apes and naive baboons added, with the two-system reply (tasks select systems).
+- 2026-12-18, `hauser2000spontaneous`: follow-on, digest 00 item 10 brought level with lead 8's correction (ratio-dependent primate results and the two-system reply added).

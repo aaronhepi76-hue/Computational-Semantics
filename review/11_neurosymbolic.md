@@ -1225,3 +1225,4 @@ Independent check of the group B fix to items E10 and E09 (a) (LLM-assisted; `va
 Check of leads from a bulk reading pass against the notes, the verification records and, where needed, the sources (LLM-assisted; records in `bibliography/verification/review_claim_check_p1.json`).
 
 - 2026-12-18, `gundawar2024robusta`: lead 77, corrected: 'unreplicated by other groups' stated more than the search note 11 records; now 'no peer-reviewed replication by another group using the same critic bank found'.
+- 2026-12-18, `gundawar2024robusta`: follow-on, digest 11 item 7 and evidence matrix E10 (strongest-in-domain note) narrowed as in lead 77 (no peer-reviewed replication by another group found).

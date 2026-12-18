@@ -102,7 +102,8 @@ Rows that record counter-evidence say so in the "What it shows" cell.
   Blocksworld rose only to 10% [@valmeekam2023planning]: a sound verifier prevents error
   but cannot create success when the generator has no useful prior. The travel-planning
   gains leave most queries unsolved (20.6%) [@gundawar2024robusta], the travel and
-  scheduling results are preprints without independent replication, and a
+  scheduling results are preprints, with no peer-reviewed replication by another group
+  using the same critic bank found [corrected by verifier], and a
   formalise-and-solve SMT pipeline reports 93.9% on the same benchmark [@hao2025large].
   Response inside the camp: LLM-Modulo deliberately trades completeness for flexibility
   beyond PDDL [@kambhampati2024position], whereas Thought of Search insists on soundness,
@@ -246,3 +247,4 @@ Rows that record counter-evidence say so in the "What it shows" cell.
   human correction of the model, only the SMT pipeline is a peer-reviewed end-to-end
   comparison, and success collapses where translation fails. Status unchanged.
 - 2026-12-08, editorial sync (E10 and E09 (a), LLM-assisted): E10-06's Result cell no longer says Fast Downward "solved every instance": it solved all 600 instances in each of the Blocksworld, Mystery and randomised-Mystery sets with a guarantee, in about 0.27 s on average, and the paper reports no planner run on the 110 larger or the unsolvable instances; o1-preview's time is now 40 to 111 s per instance, not "tens of seconds" (valmeekam2024llms, arXiv 2409.13373 v1, Table 2; Chapter 11 §4). E10-17's Result cell now gives Wu's method alone as 15 of the 26 problems that could be translated into JGEX (footnote 1 of arXiv 2404.06405 v2, read for this sync), Wu + DD + AR as 21/30 and AlphaGeometry + Wu as 27/30, with a five-minute limit per problem; the E10-17 contested entry says the same of the 15. Strengths and Statuses unchanged; rows copied to the assembled matrix.
+- 2026-12-18, claim check of chapters 00-11 (LLM-assisted): the strongest-in-domain note on LLM-Modulo no longer says the travel and scheduling results lack "independent replication"; it gives the recorded search (no peer-reviewed replication by another group using the same critic bank found), matching chapter 11 [corrected by verifier].

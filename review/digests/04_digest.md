@@ -52,7 +52,8 @@ in dolphins, but not across domains, so the relational reinterpretation hypothes
 5. Monkeys and bees order the empty set below one [@merritt2009empty; @howard2018numerical],
    and monkey prefrontal and crow neurons treat zero as next to one, with distance effects
    [@ramirezcardenas2016neuronal; @kirschhock2021behavioral] [Marr:A/I]: a limiting
-   magnitude; no animal uses zero as an exact operand [Marr:A]. *Replicated* in primates and
+   magnitude; none of the studies reviewed shows zero used as an operand in exact
+   arithmetic [corrected by verifier] [Marr:A]. *Replicated* in primates and
    crows; bees unreplicated.
 6. Trained tokens serve as operands [@livingstone2014symbol; @boysen1989numerical]; the parrot
    Alex inferred labels for seven and eight from count-list position [@pepperberg2012grey]
@@ -234,7 +235,8 @@ in dolphins, but not across domains, so the relational reinterpretation hypothes
 - **Operations over variables**: met for ordering and arithmetic on untrained values in
   monkeys, pigeons and chicks [Marr:A]; operation apart from operands in monkey and crow rule
   neurons [Marr:A/I]; nutcracker halfway rule interpolation only [@kamil1999how]
-  [Marr:C/A]; zero no exact operand [Marr:A].
+  [Marr:C/A]; zero not shown as an exact operand in the studies reviewed [corrected by
+  verifier] [Marr:A].
 - **Role–filler binding**: met within the social domain (baboons, chimpanzees, ravens)
   [Marr:A]; dolphins and a sea lion bind arbitrary symbols to a fixed-arity template
   [@herman1984comprehension; @gisiner1992sequence] (for the sea lion, sign order assigned

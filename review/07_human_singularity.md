@@ -990,8 +990,12 @@ recursive complements [@devilliers2014recursive]; 7-year-olds passed a verbal se
 false-belief task but failed an equally complex low-verbal one [@hollebrandse2014children]
 [corrected by verifier]; in 89 Turkish children, complex working memory was the main
 predictor of second-order false belief [@arslan2017syntactic]; and in 414 adults,
-higher-order intentionality predicted recursive-syntax performance, a relation reported to
-reverse above fifth order [@oesch2017emergence]. Corballis's thesis that recursion, not
+higher-order intentionality predicted recursive-syntax performance [@oesch2017emergence];
+that the direction of the relation reverses above fifth order (mentalising supporting
+recursive syntax up to that order and supported by it beyond) is known here only from a
+publisher listing seen through search summaries and a citing paper's description of it as
+the authors' hypothesis, since the paper and its abstract could not be read
+[corrected by verifier]. Corballis's thesis that recursion, not
 language, is the key to the human mind, with mentalising as recursive embedding of
 perspective [@corballis2011recursive; @suddendorf2007evolution], is weakened at high depths
 but not at levels two and three. [Marr:C]
@@ -1745,3 +1749,4 @@ Check of leads from a bulk reading pass against the notes, the verification reco
 - 2026-12-18, `hollebrandse2014children`: lead 40, corrected (wrong key): the truth-contrast proposal attributed to devilliers2014recursive alone, in its record's form; hollebrandse2014children now cited for its own result (7-year-olds pass verbal but fail low-verbal second-order false belief).
 - 2026-12-18, `rips2013statistical`: lead 41, corrected: the objection's authors are Rips, Asmuth and Bloomfield (bibliography entry), not Rips and Hespos, who wrote rips2011rebooting.
 - 2026-12-18, `venkatraman2006effect`: lead 42, corrected: venkatraman2006effect removed from the "approximate sums transfer freely" citation; its own result (switching effects in both tasks, approximate mainly parietal; authors read it as strengthening the dissociation) stated beside it, per its record.
+- 2026-12-18, `oesch2017emergence`: lead 48 rechecked: publisher page, Oxford listing and Crossref/OpenAlex/Semantic Scholar abstracts unreachable or elided; a citing paper (Frontiers in Human Neuroscience 2025, doi:10.3389/fnhum.2025.1633272) describes the fifth-order reversal as the authors' hypothesis. The reversal clause is now marked as known only from those secondary routes [corrected by verifier]. Digests and evidence matrix rows for chapter 07 checked: E06 rows 5, 8 and 23 and E12.12 already match the corrected sentences; no change.

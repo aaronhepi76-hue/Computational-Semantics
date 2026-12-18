@@ -1344,3 +1344,4 @@ Independent check of the editorial fix to group C (item E12; LLM-assisted).
 Check of leads from a bulk reading pass against the notes, the verification records and, where needed, the sources (LLM-assisted; records in `bibliography/verification/review_claim_check_p1.json`).
 
 - 2026-12-18, `biro2001use`: lead 27, could not be confirmed: the universal 'no animal has been shown to use zero as an exact operand' had no source behind it; narrowed to the studies the chapter reviews.
+- 2026-12-18, `biro2001use`: follow-on, digest 04 item 5 and the operations verdict narrowed as in lead 27 (no animal shown using zero as an exact operand in the studies reviewed).

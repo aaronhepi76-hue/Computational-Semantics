@@ -88,7 +88,10 @@ worry, now partly formal, binds every architecture [Marr:C/A].
     @ngiam2023distinguishing] [Marr:A]; load signals count individuals
     [@thyer2022storage; @xu2006dissociable] [Marr:A/I]. Features may be graded; no D3 claim.
     *Replicated with caveats; the D2 reading is contested*; the rhesus result
-    [@hauser2000spontaneous] lacks independent replication.
+    [@hauser2000spontaneous] lacks independent replication, and trained rhesus, great apes
+    and naive baboons are ratio-dependent through the small range [@cantlon2006shared;
+    @hanus2007discrete; @barnard2013inherently], which the two-system view answers by task
+    selecting system [@feigenson2004core] [corrected by verifier].
 11. Programs compile exactly into transformer weights [@weiss2021thinking; @lindner2023tracr],
     modular addition has distinct trained realisations [@zhong2023clock], and some medial
     temporal neurons respond across pictures and names [@quiroga2005invariant] [Marr:A/I].

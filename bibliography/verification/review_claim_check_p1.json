@@ -462,5 +462,27 @@
   "claim_fidelity": "supported",
   "evidence_url": "https://arxiv.org/html/2506.21621v1",
   "note": "Claim check of chapters 00-11 (2026-12-18), on leads from a bulk reading pass; LLM-assisted. Leads 61, 62, 82 (chapters 09 and 11) and 84. Full text, section on proof generation and final answers: 'o3 performs notably worse, with only 59.5% of its answers containing a correct proof'; the models compared (o3, o4-mini, Gemini-2.5-Pro and others) are released models. Chapter sentences stand."
+ },
+ {
+  "key": "oesch2017emergence",
+  "entry_type": "article",
+  "authors": [
+   "Oesch, Nathan",
+   "Dunbar, Robin I. M."
+  ],
+  "year": 2017,
+  "title": "The emergence of recursion in human language: Mentalising predicts recursive syntax task performance",
+  "venue": "Journal of Neurolinguistics",
+  "volume": "43",
+  "issue": "",
+  "pages": "95-106",
+  "publisher": "Elsevier",
+  "doi": "10.1016/j.jneuroling.2016.09.008",
+  "url": "https://doi.org/10.1016/j.jneuroling.2016.09.008",
+  "peer_reviewed": true,
+  "status": "verified",
+  "claim_fidelity": "partially",
+  "evidence_url": "https://www.frontiersin.org/articles/10.3389/fnhum.2025.1633272/full",
+  "note": "Claim check of chapters 00-11 (2026-12-18), on leads from a bulk reading pass; LLM-assisted. Lead 48, chapter 07 section 7.3: 'a relation reported to reverse above fifth order'. Second attempt at the primary source failed: ScienceDirect and the Oxford publication listing return HTTP 403; Crossref has no abstract; OpenAlex marks it closed with no repository copy; Semantic Scholar elides the abstract. The 414-adult Imposing Memory Task design and the predictive relation stand on record 06_p4. The reversal is known only from search summaries of the Oxford listing and from a citing paper (Frontiers in Human Neuroscience 19, 1633272, 2025), which describes 'Oesch and Dunbar's (2017) hypothesis that ToM ability supports human mastery of recursive syntax up to order 5, but is supported by it after order 5'. Chapter sentence narrowed to say so [corrected by verifier]; claim_fidelity partially because the reversal could not be read in the source."
  }
 ]

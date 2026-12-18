@@ -1,0 +1,62 @@
+{
+ "what": "For each right world of the criterion table (10.2), kinds renamed by the rule, and each state: 1/100 added to that state's survival (capped at 1); the census shares of each kind over the 17 years are computed exactly (runner_m9's series), and the largest change of a share is given in standard deviations of a count of 1000, |delta| / sqrt(q (1 - q) / 1000) with q the unchanged share. Writes sensitivity.json beside this file and prints one line a world. K1's stand-in rounds R1's estimates to 1/100 (calibrate_m10, round_to=100), so a world whose census moves several standard deviations for a 1/100 change in one survival is one K1 often fails although it is right.",
+ "worlds": {
+  "G1": {
+   "by_state": {
+    "XXX": 0.66,
+    "XXY": 0.43,
+    "XYY": 0.34,
+    "YYY": 0.51
+   },
+   "largest": 0.66
+  },
+  "G2": {
+   "by_state": {
+    "XXX": 3.89,
+    "XXY": 0.17,
+    "XYY": 2.93,
+    "YYY": 1.52
+   },
+   "largest": 3.89
+  },
+  "N1": {
+   "by_state": {
+    "AA/on": 0.09,
+    "AA/off": 0.0,
+    "Aa/on": 0.16,
+    "Aa/off": 0.0,
+    "aa/on": 0.08,
+    "aa/off": 0.52
+   },
+   "largest": 0.52
+  },
+  "N2": {
+   "by_state": {
+    "XXXX": 0.39,
+    "XXXY": 0.78,
+    "XXYY": 0.21,
+    "XYYY": 0.54,
+    "YYYY": 0.36
+   },
+   "largest": 0.78
+  },
+  "fen": {
+   "by_state": {
+    "BBB": 0.98,
+    "BBG": 1.32,
+    "BGG": 0.32,
+    "GGG": 1.48
+   },
+   "largest": 1.48
+  },
+  "fen_bykind": {
+   "by_state": {
+    "BBB": 1.1,
+    "BBG": 1.14,
+    "BGG": 0.3,
+    "GGG": 1.42
+   },
+   "largest": 1.42
+  }
+ }
+}

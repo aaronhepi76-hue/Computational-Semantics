@@ -1,0 +1,39 @@
+{
+ "what": "fix round 1: the changed driver run once on copies of the filed run's files (replies, readers, requests, draws, records, messages, seal, rerun) in a scratch folder, phase-a-statements then phase-a-cells; its report/phase_a.json compared with the filed one",
+ "writer": "the M10 build agent (LLM-assisted), 2026-12-18",
+ "driver_sha256": "d990fa723ebfdf20f5adc9463068d0e659dacc8425f595596e9700b38d0fddc9",
+ "how": "every cell's verdict keyed by table, account and record set; each table's kept list on T1 to T3; the replay's summary; compared for equality (any difference would have stopped the comparison, which asserts it)",
+ "cells": {
+  "filed": 1728,
+  "changed_driver": 1728,
+  "differences": 0
+ },
+ "kept_lists": {
+  "compared": 5,
+  "equal": true
+ },
+ "replay": {
+  "filed": {
+   "same": 2826,
+   "sealed, not replayed": 12
+  },
+  "changed_driver": {
+   "same": 2826,
+   "sealed, not replayed": 12
+  }
+ },
+ "events": {
+  "changed_driver": 2927
+ },
+ "second_agent_rerun_in_the_changed_run": {
+  "cells_compared": 1728,
+  "differences": 0
+ },
+ "refills": {
+  "cells": 480,
+  "filed": 20,
+  "least": 20,
+  "most": 20,
+  "refused": 0
+ }
+}

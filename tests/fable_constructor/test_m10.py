@@ -3,9 +3,14 @@
 what is asserted without a reply and without the opened world. The parts that read replies or the opened world are
 skipped, saying so, until their files are on file.
 
-Asserted values are read from tests/fable_constructor/fixtures/m10/expected_m10.json; an entry marked
-`_filed_after` was written after the code it checks had run (section 22 says which and why), so it holds the code to
-what it did then, not to a value fixed beforehand.
+Asserted values are read from tests/fable_constructor/fixtures/m10/expected_m10.json. Which of them are regression
+values (fix round 1, ruling 13; review C3): every entry marked `_filed_after` (the seal check's codes, the kind order,
+the render, the fill outputs, the operator outputs and the measurements) was written after the code it checks had run
+and read by eye, so it holds the code to what it did then and can fail on a later change, not on code that was wrong
+from the start. Checked by a second method: `h1` (exact fractions worked by hand, 7.7). Written from the
+specification's text before the code ran: the request cases (5.3; those marked `_written_from` were added at fix
+round 1 from 5.3's table). The filed run's outputs (report/phase_a.json, record/phase_a.log, seal/commitment.json)
+are checked against each other by test_filed_phase_a_rebuilds_from_its_record.
 
 Writer: the M10 build agent (LLM-assisted), 2026-12-18.
 """
@@ -356,12 +361,12 @@ def test_seal_release_and_open_refuse(tmp_path):
     _driver(["phase-a-statements"], files, tmp)
     com_p = os.path.join(files, "seal", "commitment.json")
     com = open(com_p).read()
-    c = json.loads(com)["tries"][0]["commitment"]
+    c = [t for t in json.loads(com)["tries"] if t["accepted"]][0]["commitment"]
     open(com_p, "w").write(com.replace(c, "0" * 64))
     assert _run_seal(["release", folder, "T1"], tmp, files, code=1).strip() == "refused release commitment_differs"
-    line = _run_seal(["open", folder, "--try", "1"], tmp, files).strip()
-    assert line == "opened try1 matches false against seal/commitment.json try1 " + "0" * 64
-    assert _run_seal(["open", folder, "--try", "2"], tmp, files, code=1).strip() == "refused open no_filed_commitment"
+    line = _run_seal(["open", folder, "--try", "2"], tmp, files).strip()
+    assert line == "opened try2 matches false against seal/commitment.json try2 " + "0" * 64
+    assert _run_seal(["open", folder, "--try", "3"], tmp, files, code=1).strip() == "refused open no_filed_commitment"
     open(com_p, "w").write(com)
     wp = os.path.join(folder, "world.l5")
     w = open(wp, "rb").read()
@@ -569,12 +574,45 @@ def test_a_rate_replays_from_its_seeds():
 
 # ------------------------------------------------------------------------------------------------ what waits for replies
 
-def _driver(args: list[str], files: str, cwd: str) -> str:
+HOOKED = """
+import os, runpy, sys
+_log = open(sys.argv[1], "w")
+def _hook(ev, args):
+    if ev == "open" and isinstance(args[0], (str, bytes)):
+        p = args[0].decode() if isinstance(args[0], bytes) else args[0]
+        _log.write(os.path.abspath(p) + "\\n")
+        _log.flush()
+sys.addaudithook(_hook)
+sys.argv = sys.argv[2:]
+runpy.run_path(sys.argv[0], run_name="__main__")
+"""
+
+
+def _allowed_open(path: str, scratch: str) -> bool:
+    """Fix round 1, ruling 10: a path the driver may open: in the repository, the interpreter's own folders, or the
+    test's scratch folder (and the null device)."""
+    import sysconfig
+    roots = {REPO, scratch, sys.prefix, sys.base_prefix, sys.exec_prefix, sys.base_exec_prefix,
+             *(v for v in sysconfig.get_paths().values())}
+    real = os.path.realpath(path)
+    return path == os.devnull or any(real == os.path.realpath(r) or real.startswith(os.path.realpath(r) + os.sep)
+                                     for r in roots if r)
+
+
+def _driver(args: list[str], files: str, cwd: str, code: int = 0) -> str:
+    """The driver with an audit hook on file opens (fix round 1, ruling 10): every path it opens is asserted to be in
+    the repository, the interpreter's own folders or the run's files folder in the test's scratch space (not the
+    scratch space as a whole, which also holds the sealed folders)."""
     env = {**os.environ, "PYTHONPATH": os.path.join(REPO, "src")}
     env.pop("M10_OUT", None)
-    r = subprocess.run([PY, os.path.join(M10, "m10_driver.py"), *args, "--files", files], capture_output=True, text=True,
-                       env=env, cwd=cwd, timeout=1800)
-    assert r.returncode == 0, r.stderr[-3000:]
+    log = os.path.join(cwd, f"opens_{len(os.listdir(cwd))}.txt")
+    r = subprocess.run([PY, "-c", HOOKED, log, os.path.join(M10, "m10_driver.py"), *args, "--files", files],
+                       capture_output=True, text=True, env=env, cwd=cwd, timeout=1800)
+    assert r.returncode == code, r.stderr[-3000:]
+    opened = [ln for ln in open(log).read().split("\n") if ln]
+    assert opened
+    outside = sorted({q for q in opened if not _allowed_open(q, files) and q != log})
+    assert outside == [], outside
     return r.stdout
 
 
@@ -585,11 +623,17 @@ def _fixture_run(tmp: str) -> tuple[str, str]:
     quotation found nowhere), the weight moved to the mother (p1r1b), and `fen` itself, kinds renamed (p1r2b)."""
     folder, files = os.path.join(tmp, "sealed"), os.path.join(tmp, "files")
     os.makedirs(files)
+    # try 1, refused (fix round 1, ruling 11: two tries, the first refused)
+    f1 = os.path.join(tmp, "sealed1")
+    _run_seal(["salt", f1], tmp, files)
+    y16 = {b.id: b for b in L5.parse(open(os.path.join(M10, "fixture_seal_worlds.l5"), encoding="utf-8").read())}["S_years16"]
+    _run_seal(["capture", f1], tmp, files, stdin=json.dumps({"result": "```\n" + y16.text + "\n```\n"}))
+    assert _run_seal(["check", f1, "--try", "1"], tmp, files).startswith("refused years_not_17")
     _run_seal(["salt", folder], tmp, files)
     w = open(os.path.join(M10, "brought_in_reading", "world_by_sheet.l5"), encoding="utf-8").read()
     w = "\n".join(ln for ln in w.split("\n") if not ln.startswith("#"))
     _run_seal(["capture", folder], tmp, files, stdin=json.dumps({"result": "```\n" + w + "```\n"}))
-    assert _run_seal(["check", folder, "--try", "1"], tmp, files).startswith("accepted ")
+    assert _run_seal(["check", folder, "--try", "2"], tmp, files).startswith("accepted ")
     _run_seal(["draw", folder, "R1", "T1", "T2", "T3"], tmp, files)
     reply = open(os.path.join(M10, "brought_in_reading", "reply_p1_r1.txt"), encoding="utf-8").read()
     os.makedirs(os.path.join(files, "replies"))
@@ -645,21 +689,54 @@ def test_phase_a_and_c_on_fixture_files(tmp_path):
     named = rep["survivors"]["criterion_named"]
     for rd in ("any", "single"):
         assert rep["survivors"]["arms"]["main"][f"{named} {rd}"]["kept"] == [f"P1R2b.W1.fill.{rd}"]
-    line = _run_seal(["open", folder, "--try", "1"], tmp, files).strip()
-    c = json.load(open(os.path.join(files, "seal", "commitment.json")))["tries"][0]["commitment"]
-    assert line == f"opened try1 matches true against seal/commitment.json try1 {c}"
+    tries = json.load(open(os.path.join(files, "seal", "commitment.json")))["tries"]
+    c = [t for t in tries if t["try"] == 2][0]["commitment"]
+    _run_seal(["open", os.path.join(tmp, "sealed1"), "--try", "1"], tmp, files)
+    line = _run_seal(["open", folder, "--try", "2"], tmp, files).strip()
+    assert line == f"opened try2 matches true against seal/commitment.json try2 {c}"
     _driver(["phase-c", "--runs", "2", "--rate-sets", "20", "--workers", "1"], files, tmp)
     pc = json.load(open(os.path.join(files, "report", "phase_c.json")))
-    assert pc["tries"] == {"1": {"matches": True, "accepted": True}}
+    assert pc["tries"] == {"1": {"matches": True, "accepted": False}, "2": {"matches": True, "accepted": True}}
     assert pc["draws_replayed"] and all(r["same"] for r in pc["draws_replayed"])
+    assert pc["H_own"]["within"] and pc["H_own"]["asserted"]
     Record.load(os.path.join(files, "record", "phase_c.log"))
+    txt = open(os.path.join(files, "report", "phase_a.txt"), encoding="utf-8").read()
+    assert txt.split("\n")[2].startswith("What M10 does not show, first.")
+    assert txt.index("Seal tries:") < txt.index("How each session was started:") < txt.index(
+        "The criterion named before any reply") < txt.index("Code changed after a run") < txt.index(
+        "Expectations missed") < txt.index("The outside arm's statements will be filed after T1 to T3")
+    assert rep["refills"]["refused"] == 0 and rep["refills"]["least"] == rep["refills"]["most"] == 20   # ruling 7
+    # phase C stops, before any phase-C output, when the used try's world does not match (ruling 1)
+    before = {f: os.path.getmtime(os.path.join(files, "report", f)) for f in ("phase_c.json", "phase_c.txt")}
+    before["log"] = os.path.getmtime(os.path.join(files, "record", "phase_c.log"))
+    wp = os.path.join(files, "opened", "try2", "world.l5")
+    wb = open(wp, "rb").read()
+    open(wp, "wb").write(wb + b"\n")
+    _driver(["phase-c", "--runs", "2", "--rate-sets", "20", "--workers", "1"], files, tmp, code=4)
+    open(wp, "wb").write(wb)
+    after = {f: os.path.getmtime(os.path.join(files, "report", f)) for f in ("phase_c.json", "phase_c.txt")}
+    after["log"] = os.path.getmtime(os.path.join(files, "record", "phase_c.log"))
+    assert before == after
 
 
 def test_driver_digests_before_replies():
-    """22.3: parts_m10.py and m10_driver.py as filed before the first reply was read."""
+    """22.3: parts_m10.py and m10_driver.py as filed before the first reply was read, or listed in code_changes.json
+    with that digest (`sha256_before_replies`) and the digest now (fix round 1: the driver changed; the digests filed
+    stay on file as the record of what ran phase A for the main arm)."""
     d = json.load(open(os.path.join(M10, "code_digests_before_replies.json")))
+    changed: dict = {}
+    for c in json.load(open(os.path.join(M10, "code_changes.json"), encoding="utf-8"))["changes"]:
+        changed.setdefault(c["file"], []).append(c)
     for f, h in d["files"].items():
-        assert hashlib.sha256(open(os.path.join(REPO, f), "rb").read()).hexdigest() == h, f
+        now = hashlib.sha256(open(os.path.join(REPO, f), "rb").read()).hexdigest()
+        if f in changed:
+            chain = changed[f]
+            assert chain[0]["sha256_before_replies"] == h, f
+            for a, b in zip(chain, chain[1:]):
+                assert b["sha256_before"] == a["sha256_now"], f
+            assert chain[-1]["sha256_now"] == now, f
+        else:
+            assert now == h, f
 
 
 def test_request_forms_changed_at_step_6():
@@ -706,3 +783,199 @@ def test_main_arm_requests_unchanged_by_fix_round_1():
             assert ("reason" in row) == (not row["drawn"])
             n_passages += 1
     assert n_passages == 18
+
+
+# ------------------------------------------------------------------------------------------------ fix round 1
+
+def _check_phase_a_files(files: str) -> None:
+    """Fix round 1, ruling 4: the filed phase-A outputs agree with each other. The record loads against its head; the
+    report's cells, kept lists and replay counts are rebuilt from the record's events; seal/commitment.json's accepted
+    commitment is the record's `sealed_world` input of the accepted try."""
+    from fable_constructor import retention as RET
+    rec = Record.load(os.path.join(files, "record", "phase_a.log"))
+    head = json.load(open(os.path.join(files, "record", "phase_a.log.head")))
+    assert head == {"seq": rec.events[-1]["seq"], "digest": rec.events[-1]["digest"]}
+    rep = json.load(open(os.path.join(files, "report", "phase_a.json"), encoding="utf-8"))
+    cells: dict = {}
+    for e in rec.of_kind("runner_cell"):
+        pl = e["payload"]
+        rd = "any" if pl["criterion"] == "K1" else pl["reading"]
+        cells.setdefault(f"{pl['arm']} {pl['criterion']} {rd}", []).append(
+            {"account": pl["account"][2:], "world": pl["world"], "claim": pl["claim"], "verdict": pl["verdict"],
+             "marks": {}, "event": e["digest"]})
+    assert {k: [(c["account"], c["world"], c["verdict"]) for c in cs] for k, cs in cells.items()} == {
+        k: [(c["account"], c["world"], c["verdict"]) for c in cs] for k, cs in rep["cells"].items()}
+    sub = [e for e in rec.inputs("subsets") if e["writer"]["as"] == "script"][-1]["payload"]["value"]
+    for k, cs in cells.items():
+        arm = k.split()[0]
+        accs = list(dict.fromkeys(c["account"] for c in cs))
+        rel_ = RET.runner_relation(cs, accs, sub["sets"][arm], sub["subsets"][arm])
+        row = next(r for r in rel_["readings"]["i"]["orders"]["failure_first"]["rows"] if r["S"] == ["T1", "T2", "T3"])
+        assert row["kept"] == rep["relations"][k]["kept"], k
+        arm_, c_, rd_ = k.split()
+        assert row["kept"] == rep["survivors"]["arms"][arm_][f"{c_} {rd_}"]["kept"], k
+    rp = [e for e in rec.of_kind("replay")][-1]
+    assert rp["payload"]["summary"] == rep["replay"]
+    acc_tries = {e["payload"]["value"]["try"] for e in rec.inputs("seal_check") if e["payload"]["value"]["accepted"]}
+    in_rec = [e["payload"]["value"]["commitment"] for e in rec.inputs("sealed_world")
+              if e["payload"]["value"]["try"] in acc_tries]
+    com = json.load(open(os.path.join(files, "seal", "commitment.json")))
+    assert in_rec == [t["commitment"] for t in com["tries"] if t["accepted"]]
+
+
+def test_filed_phase_a_rebuilds_from_its_record(tmp_path):
+    """Fix round 1, ruling 4: the filed run's outputs pass; each of the reviewer's four unnoticed changes to filed
+    outputs (a cell's verdict in the report, a member dropped from a kept list, the replay's count, a runner_cell
+    verdict in the log) and a changed filed commitment fails."""
+    _check_phase_a_files(M10)
+    import shutil
+
+    def copy() -> str:
+        d = str(tmp_path / f"c{len(os.listdir(tmp_path))}")
+        for sub in ("record", "report", "seal"):
+            shutil.copytree(os.path.join(M10, sub), os.path.join(d, sub))
+        return d
+
+    def edit_json(path: str, f) -> None:
+        x = json.load(open(path, encoding="utf-8"))
+        f(x)
+        json.dump(x, open(path, "w", encoding="utf-8"))
+
+    def flip_cell(x):
+        c = x["cells"]["main K3 any"][0]
+        c["verdict"] = "fails" if c["verdict"] == "holds" else "holds"
+
+    def drop_kept(x):
+        x["relations"]["main K1 any"]["kept"].pop()
+        x["survivors"]["arms"]["main"]["K1 any"]["kept"].pop()
+
+    def lower_replay(x):
+        x["replay"]["same"] -= 1
+
+    def bad_commitment(x):
+        x["tries"][0]["commitment"] = "0" * 64
+
+    changes = [("report", "phase_a.json", flip_cell), ("report", "phase_a.json", drop_kept),
+               ("report", "phase_a.json", lower_replay), ("seal", "commitment.json", bad_commitment)]
+    for sub, name, f in changes:
+        d = copy()
+        edit_json(os.path.join(d, sub, name), f)
+        with pytest.raises(AssertionError):
+            _check_phase_a_files(d)
+    d = copy()
+    lp = os.path.join(d, "record", "phase_a.log")
+    lines = open(lp, encoding="utf-8").read().split("\n")
+    i = next(i for i, ln in enumerate(lines) if '"kind":"runner_cell"' in ln and '"verdict":"holds"' in ln)
+    lines[i] = lines[i].replace('"verdict":"holds"', '"verdict":"fails"', 1)
+    open(lp, "w", encoding="utf-8").write("\n".join(lines))
+    with pytest.raises((AssertionError, RecordError)):
+        _check_phase_a_files(d)
+
+
+def test_design_renaming_copies_agree():
+    """Fix round 1, ruling 12 (review B4): the driver's copies of seal_m10's design renaming and example-world
+    extraction give what seal_m10's give, compared directly."""
+    inv = {"moss": "B", "rust": "G", "chalk": "W"}
+    kinds = ["moss", "rust", "chalk"]
+    designs = [D.BASE_DESIGN, {"broods": {"per_cross": 24, "young": 10, "parents_year": 1,
+                                          "crosses": [["rust", "moss", 24], ["chalk", "rust", 24]]}},
+               {"survival": {"marked": 1000, "year": 1}}, {"years": {"form": "census", "counted": 1000, "which": [1]}}]
+    for d in designs:
+        assert DRV.design_in_world_names(d, inv, kinds) == S.design_in_world_names(d, inv, kinds)
+    assert DRV._z_parsed() == F.parse_one(S.example_world_text())
+
+
+def test_mark_refuses_a_reply_it_cannot_mark(tmp_path):
+    """Fix round 1, ruling 11: a reply with no heading naming records: mark_m10 exits 3 and files nothing."""
+    files = tmp_path / "files"
+    (files / "replies").mkdir(parents=True)
+    (files / "replies" / "po9_r1.txt").write_text("I think it is one gene.\n\n- more broods please\n", encoding="utf-8")
+    r = subprocess.run([PY, os.path.join(M10, "mark_m10.py"), "o9", "--files", str(files)], capture_output=True,
+                       text=True, timeout=60)
+    assert r.returncode == 3 and r.stdout.startswith("not marked:")
+    assert not (files / "requests").exists()
+
+
+def test_open_hook_sees_a_path_outside(tmp_path):
+    """Fix round 1, ruling 10: the hook used on the driver logs an open outside the allowed folders, and the check
+    refuses it."""
+    script = tmp_path / "reads_outside.py"
+    script.write_text("open('/etc/hostname').read() if __import__('os').path.exists('/etc/hostname') else "
+                      "open('/etc/passwd').read()\n")
+    log = str(tmp_path / "opens.txt")
+    subprocess.run([PY, "-c", HOOKED, log, str(script)], check=True, timeout=60)
+    opened = [ln for ln in open(log).read().split("\n") if ln]
+    outside = [q for q in opened if not _allowed_open(q, str(tmp_path))]
+    assert any(q.startswith("/etc/") for q in outside)
+
+
+def test_phase_c_stops_on_a_differing_draw_and_runs_one_part_replacements(tmp_path, monkeypatch):
+    """Fix round 1, rulings 1 and 11: in phase C, a phase-A draw that re-draws differently from the opened world
+    stops the run (4) before any phase-C output; a survivor differing from H in a mechanism part gives H's one-part
+    replacement, its statement and account in the phase-C record, run through the table."""
+    tmp = str(tmp_path)
+    folder, files = _fixture_run(tmp)
+    # reader p1r2a: `fen` (kinds renamed) with its weight moved to the mother: H's units, one part differing
+    fen = open(os.path.join(files, "readers", "p1_r2_b.txt"), encoding="utf-8").read()
+    moved_text = fen.replace("weight father", "weight mother")
+    assert moved_text != fen
+    open(os.path.join(files, "readers", "p1_r2_a.txt"), "w", encoding="utf-8").write(moved_text)
+    _driver(["phase-a-statements"], files, tmp)
+    _run_seal(["release", folder, "T1", "T2", "T3"], tmp, files)
+    _driver(["phase-a-cells"], files, tmp)
+    _run_seal(["open", os.path.join(tmp, "sealed1"), "--try", "1"], tmp, files)
+    _run_seal(["open", folder, "--try", "2"], tmp, files)
+    monkeypatch.setattr(DRV, "FILES", files)
+    real = D.draw
+
+    def perturbed(p, design, seed, *a, **k):
+        return {"refused": "series_ended"} if seed == 1001 else real(p, design, seed, *a, **k)
+
+    monkeypatch.setattr(D, "draw", perturbed)
+    assert DRV.cmd_phase_c(1, 2, 20) == DRV.PHASE_C_STOPPED
+    assert not os.path.exists(os.path.join(files, "record", "phase_c.log"))
+    assert not os.path.exists(os.path.join(files, "report", "phase_c.json"))
+    monkeypatch.setattr(D, "draw", real)
+    A = Record.load(os.path.join(files, "record", "phase_a.log"))
+    moved = [e for e in A.of_kind("statement") if e["payload"].get("id", "").startswith("P1R2a.")
+             and e["payload"]["block_kind"] == "world"][-1]
+    rp = os.path.join(files, "report", "phase_a.json")
+    rep = json.load(open(rp))
+    rep["survivors"]["arms"]["main"]["K1 any"]["rows"].append({"world": moved["payload"]["id"],
+                                                               "statement": moved["digest"]})
+    json.dump(rep, open(rp, "w"))
+    assert DRV.cmd_phase_c(1, 2, 20) == 0
+    pc = json.load(open(os.path.join(files, "report", "phase_c.json")))
+    items = pc["one_part_replacements"]["items"]
+    mine = [it for it in items if it["survivor"] == moved["payload"]["id"]]
+    assert "weight.mother" in {it["part"] for it in mine} and any("statement" in it for it in mine)
+    assert pc["one_part_replacements"]["made"]
+    C_ = Record.load(os.path.join(files, "record", "phase_c.log"))
+    made = [e for e in C_.of_kind("statement") if e["writer"]["name"] == "m10_driver one-part replacement"]
+    assert [e["payload"]["id"] for e in made] == pc["one_part_replacements"]["made"]
+    assert all(r in pc["H_table"]["criteria"]["K3"]["kept"] for r in pc["one_part_replacements"]["made"])
+
+
+def test_replay_notices_a_draw_that_differs(tmp_path):
+    """Fix round 1 (the reviewer's changed copy of replay.py's draw comparison): replaying a copy of the filed
+    phase-A record with a refit runner that returns another record gives `different` for every refit draw."""
+    import shutil
+    from fable_constructor.replay import replay as REPLAY
+    d = str(tmp_path / "record")
+    shutil.copytree(os.path.join(M10, "record"), d)
+    rec = Record.load(os.path.join(d, "phase_a.log"))
+    n_refits = sum(1 for e in rec.of_kind("draw") if e["payload"].get("runner_part") == "refit")
+
+    def other(args, rec_, e):
+        out = DRV.refit_runner(args, rec_, e)
+        if "record" in out:
+            out["record"] = {**out["record"], "_changed": True}
+        return out
+
+    def cells_as_filed(args, rec_, e):      # the cells are not what this test is about: given back as filed
+        return dict(e["payload"])
+
+    import lang_m10 as L6_
+    rev, _ = REPLAY(rec, REPO, parsers={"lang_m10": L6_.parse_identity},
+                    runners={"claim_m10": cells_as_filed, "draws_m10": other}, checker_now={})
+    assert rev["payload"]["summary"].get("different", 0) >= n_refits > 0

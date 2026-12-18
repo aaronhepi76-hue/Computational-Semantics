@@ -2,9 +2,11 @@
 written down as a rule after it marked the four main proposers' replies, so that the outside arm's replies are marked
 the same way without the build agent's hand where the rule applies.
 
-    mark_m10.py <arm><n>       reads replies/p<arm><n>_r1.txt; writes requests/marked_p<arm><n>.json; prints
-                               `marked <k> passages`, or `not marked: <why>` and exits 3, in which case the build
-                               agent marks that reply by hand
+    mark_m10.py <arm><n> [--files D]
+                               reads D/replies/p<arm><n>_r1.txt; writes D/requests/marked_p<arm><n>.json; prints
+                               `marked <k> passages`, or `not marked: <why>` and exits 3 writing nothing, in which
+                               case the build agent marks that reply by hand. D is this folder unless `--files`
+                               names another (a test's scratch folder; fix round 1, ruling 11)
 
 The rule: the reply's section of requested records is the first heading (a line beginning with `#`, or a line that
 is all bold) whose words include "records" (any case) and under which, before the next heading, a list item stands. Its passages are the request
@@ -70,13 +72,19 @@ def mark(reply: str) -> list[str] | None:
 
 
 def main(argv: list[str]) -> int:
+    argv = list(argv)
+    files = HERE
+    if "--files" in argv:
+        i = argv.index("--files")
+        files = os.path.abspath(argv[i + 1])
+        del argv[i:i + 2]
     tag = argv[1]
-    reply = open(os.path.join(HERE, "replies", f"p{tag}_r1.txt"), encoding="utf-8").read()
+    reply = open(os.path.join(files, "replies", f"p{tag}_r1.txt"), encoding="utf-8").read()
     ps = mark(reply)
     if ps is None:
         print("not marked: no heading naming records with list items under it; the M10 build agent marks this reply")
         return 3
-    path = os.path.join(HERE, "requests", f"marked_p{tag}.json")
+    path = os.path.join(files, "requests", f"marked_p{tag}.json")
     old = json.load(open(path, encoding="utf-8")) if os.path.exists(path) else {}
     out = {"what": f"the passages of p{tag}'s round-1 reply marked as asking for records (14 specification, 5.3, "
                    f"decision 11)",

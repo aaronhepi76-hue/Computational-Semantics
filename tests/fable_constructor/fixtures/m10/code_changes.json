@@ -389,6 +389,14 @@
    "why": "forms where the code was not 5.3's table: a number of years of 10 to 17 was not_a_sort (5.3: more than 17 years); any passage naming a unit, gene, allele or genotype was not_a_sort (5.3: measuring units); a brood size other than 10 was read as a number of broods (5.3: other brood sizes are not_a_sort); the young of parents of named kinds were sort_not_decided (5.3: broods); ordinal words ('the twelfth year') and number words were not read; a number after the noun ('30 of them', '30 per cross') was not read; a range of years ('years 4–6', 'from year 3 to year 6') named only its ends; kind_not_known was not built; parents chosen otherwise than by kind and year, marking parents and broods of broods were not read. The version is now 'requests_m10 2'; the main arm's requests/p<n>.json were made by version 1",
    "outcomes_that_changed": [],
    "main_arm": "every outcome of the main arm's marked passages (requests/p1..p4.json) is the same under this code (asserted by test_main_arm_requests_unchanged_by_fix_round_1); the 21 cases added to expected_m10.json were written from 5.3's table"
+  },
+  {
+   "file": "tests/fable_constructor/fixtures/m10/m10_driver.py",
+   "sha256_before_replies": "1de1ec719be867c57188c6e06c3fc8080721e443967fd97b139b8c3f19b92d17",
+   "sha256_now": "d990fa723ebfdf20f5adc9463068d0e659dacc8425f595596e9700b38d0fddc9",
+   "prompted_by": "fix round 1 (rulings 1, 2, 5, 7 and 8, and the request rule's version by arm): the second agent's review of the main arm's phase A",
+   "why": "phase C stops (exit 4) before any output when the used try's opened world does not match its commitment or a re-drawn set differs from its filed payload; H's own refusals above the bound are written first in its report and exit 5; H's one-part replacements are built (statement and account in the phase-C record, run through the table drawn from H); the phase-A report is written in section 15's order with 22.9's points; beside each kept list the kept worlds by distinct content, whether each holds on every set of its arm on file, whether they share one mechanism, the worlds with no fill, and what the operators made; K3 records the refills used per cell and refuses a cell on fewer than the 20 filed; the request_rule input names the version of the rule that made each arm's requests. What shows the main arm's result untouched: the changed driver run once on copies of the filed files in a scratch folder gives the same 1728 cell verdicts, the same five kept lists and the same replay counts (report/phase_a_changed_driver_comparison.json), and test_filed_phase_a_rebuilds_from_its_record rebuilds the filed report from the filed record",
+   "outcomes_that_changed": []
   }
  ]
 }

@@ -1,0 +1,23 @@
+# Written by the second reader of the M10 specification to the sealing sheet's text alone (section 3.1),
+# as a sealing session would. Not a clean writer: the reader had read the specification and the bench first.
+world fen
+  sexes female male
+  heredity copying
+  locus U: B G
+  per-organism 3
+  transmit mother 1
+  transmit father 2
+  weight father B 3
+  shows pale: GGG
+  shows mid: BGG BBG
+  shows dark: BBB
+  survive BBB 1/2
+  survive BBG 7/10
+  survive BGG 4/5
+  survive GGG 9/10
+  start BBB 1/10
+  start BBG 1/5
+  start BGG 3/10
+  start GGG 2/5
+  years 17
+end

@@ -1,0 +1,88 @@
+You have a text, below, and the description of a language for writing down how living things of two sexes pass on
+units to their young.
+
+What is wanted: what the text says is going on, written as statements in this language. Where a line comes from
+words of the text, end the line with those words, copied exactly, in double quotation marks after a #. For instance,
+if a text said "each young gets one unit from its father", a line transmit father 1 would read
+  transmit father 1   # "each young gets one unit from its father"
+A line that comes from no words carries no quotation. Where words can be read in more than one way, or the text
+gives more than one account of what is going on, write each as a world of its own.
+
+Put the statements between two lines of three backticks (```). Anything you want to say about them can go outside
+those lines.
+
+The records the text speaks of were kept for 17 years on creatures of these kinds, told apart by eye: {kinds}.
+
+
+THE TEXT
+
+The text is the second of two messages written one after the other about the same records; the first is given
+before it. What is wanted is what the second says is going on, reading the first where the second leaves something
+as it was.
+
+The first message:
+
+{earlier}
+
+The second message:
+
+{text}
+
+
+THE LANGUAGE
+
+Blocks. A world is written as a block. The block starts with a line world <id> and ends with a line end. An id is
+one word of letters, digits and underscores, and every block has an id of its own. There is one statement to a
+line. A # starts a comment, which is not part of the statement. A number is a whole number or a fraction (3, 9/10),
+never written with a decimal point. A block with a line the language does not read is set aside whole; nothing in it
+is filled in from anywhere else.
+
+A world describes a population followed year by year. Each year's young hatch; some live to breed; the adults pair
+at random, a mother with a father, to give the next year's young. Every individual is female or male with even
+chances, whatever else it carries. Each individual carries a fixed number of units, each of one of a few sorts,
+which cannot be seen, and it may carry one factor that only a mother passes on, in her egg. What an individual
+carries is its state; what can be seen of it is its kind, which it has from hatching for life.
+
+  sexes female male                  the two sexes, as above; one line, written so
+  heredity copying                   units are passed on as copies; one line, written so
+  locus <name>: <units>              the sorts of unit, two to four, each named by one letter, as in  locus U: X Y
+  per-organism <n>                   each individual carries n units; n is from 1 to 6
+  transmit mother <a>                a young gets a units from its mother
+  transmit father <b>                and b units from its father; a + b is n; either may be 0
+  weight <mother|father> <unit> <w>  in a parent of that sex the units passed on are drawn one at a time, without
+                                     putting back, and a unit of this sort is drawn w times as readily as a unit
+                                     of a sort with no weight line, whose weight is 1; w is above 0
+  egg <F>: <states>                  a factor F that every individual carries in one of two to four states, each
+                                     named by a word; it is passed on only by the mother, in her egg
+  egg-pass <key> <state> <share>     the chance that a mother of this key puts this state of F in her egg. A key
+                                     is a state of F (every mother carrying it) or a whole state of the mother
+                                     (as XY/on); one world uses one form of key; for each key named the shares
+                                     sum to 1; a mother no key names puts her own state of F in her egg
+  shows <kind>: <states>             the kind, seen by eye, of each state listed; every state is listed once
+                                     over the block's shows lines
+  survive <state> <chance>           the chance that a young in this state lives to breed, from 0 to 1; one line
+                                     for every state
+  start <state> <share>              the share of this state among the young hatched in year 1; for every state
+                                     but the last, which takes the rest, or for all, summing to 1
+  years <n>                          the number of years the population is followed, at least 1
+
+A state is written as its units, n letters in the order of the locus line (with units X and Y and n = 2: XX, XY,
+YY). With a factor F it is the units, a /, and F's state (XY/on). States are ordered units first.
+
+A world written as a block:
+
+  world Z
+    sexes female male
+    heredity copying
+    locus U: X Y
+    per-organism 2
+    transmit mother 1
+    transmit father 1
+    shows plain: XX XY YY
+    survive XX 1/2
+    survive XY 1/2
+    survive YY 1/2
+    start XX 1/4
+    start XY 1/2
+    years 10
+  end

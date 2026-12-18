@@ -1,0 +1,156 @@
+# Accounts set against records drawn from `fen` (world_by_sheet.l5), for the trials of the claim and the fill.
+# Written by the second reader. Each differs from fen in one part named in its first comment.
+world other_numbers   # transmit 2 from the mother, 1 from the father; bias kept in fathers
+  sexes female male
+  heredity copying
+  locus U: B G
+  per-organism 3
+  transmit mother 2
+  transmit father 1
+  weight father B 3
+  shows pale: GGG
+  shows mid: BGG BBG
+  shows dark: BBB
+  survive BBB 1/2
+  survive BBG 7/10
+  survive BGG 4/5
+  survive GGG 9/10
+  start BBB 1/10
+  start BBG 1/5
+  start BGG 3/10
+  start GGG 2/5
+  years 17
+end
+world bias_mother   # the bias moved to the other parent
+  sexes female male
+  heredity copying
+  locus U: B G
+  per-organism 3
+  transmit mother 1
+  transmit father 2
+  weight mother B 3
+  shows pale: GGG
+  shows mid: BGG BBG
+  shows dark: BBB
+  survive BBB 1/2
+  survive BBG 7/10
+  survive BGG 4/5
+  survive GGG 9/10
+  start BBB 1/10
+  start BBG 1/5
+  start BGG 3/10
+  start GGG 2/5
+  years 17
+end
+world mirror_both   # the sex mirror of fen: 2 from the mother with the bias in mothers
+  sexes female male
+  heredity copying
+  locus U: B G
+  per-organism 3
+  transmit mother 2
+  transmit father 1
+  weight mother B 3
+  shows pale: GGG
+  shows mid: BGG BBG
+  shows dark: BBB
+  survive BBB 1/2
+  survive BBG 7/10
+  survive BGG 4/5
+  survive GGG 9/10
+  start BBB 1/10
+  start BBG 1/5
+  start BGG 3/10
+  start GGG 2/5
+  years 17
+end
+world no_bias
+  sexes female male
+  heredity copying
+  locus U: B G
+  per-organism 3
+  transmit mother 1
+  transmit father 2
+  shows pale: GGG
+  shows mid: BGG BBG
+  shows dark: BBB
+  survive BBB 1/2
+  survive BBG 7/10
+  survive BGG 4/5
+  survive GGG 9/10
+  start BBB 1/10
+  start BBG 1/5
+  start BGG 3/10
+  start GGG 2/5
+  years 17
+end
+world weight2   # a smaller bias in fathers (2 for 3)
+  sexes female male
+  heredity copying
+  locus U: B G
+  per-organism 3
+  transmit mother 1
+  transmit father 2
+  weight father B 2
+  shows pale: GGG
+  shows mid: BGG BBG
+  shows dark: BBB
+  survive BBB 1/2
+  survive BBG 7/10
+  survive BGG 4/5
+  survive GGG 9/10
+  start BBB 1/10
+  start BBG 1/5
+  start BGG 3/10
+  start GGG 2/5
+  years 17
+end
+world egg_in_place   # no bias; a factor in the egg, passed on by mothers that carry it, that helps B-rich young live
+  sexes female male
+  heredity copying
+  locus U: B G
+  per-organism 3
+  transmit mother 1
+  transmit father 2
+  egg F: on off
+  egg-pass on on 1
+  egg-pass off on 1/5
+  egg-pass off off 4/5
+  shows pale: GGG/on GGG/off
+  shows mid: BGG/on BGG/off BBG/on BBG/off
+  shows dark: BBB/on BBB/off
+  survive BBB/on 7/10
+  survive BBB/off 1/2
+  survive BBG/on 9/10
+  survive BBG/off 7/10
+  survive BGG/on 4/5
+  survive BGG/off 4/5
+  survive GGG/on 9/10
+  survive GGG/off 9/10
+  start BBB/on 1/20
+  start BBB/off 1/20
+  start BBG/on 1/10
+  start BBG/off 1/10
+  start BGG/on 3/20
+  start BGG/off 3/20
+  start GGG/on 1/5
+  start GGG/off 1/5
+  years 17
+end
+world two_units   # the commonest reading of three kinds: two units, one from each parent, no bias (a Mendelian world)
+  sexes female male
+  heredity copying
+  locus U: B G
+  per-organism 2
+  transmit mother 1
+  transmit father 1
+  shows pale: GG
+  shows mid: BG
+  shows dark: BB
+  survive BB 1/2
+  survive BG 3/4
+  survive GG 9/10
+  start BB 1/10
+  start BG 1/2
+  start GG 2/5
+  years 17
+end

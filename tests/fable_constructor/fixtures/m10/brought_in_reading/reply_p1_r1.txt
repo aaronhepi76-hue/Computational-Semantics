@@ -1,0 +1,20 @@
+## What the records suggest
+
+**Colour looks like a single gene with two alleles and no dominance.** Moss × moss broods give only moss, chalk × chalk give only chalk, and moss × chalk crosses (either way round) give only rust. That is the classic pattern for an intermediate heterozygote: call the alleles *M* and *C*, so moss = MM, rust = MC, chalk = CC.
+
+**But the crosses involving rust are lopsided by sex.** If rust were simply MC and both parents passed on one of their two alleles fairly, rust × moss should give about half moss and half rust whichever parent is rust. Instead:
+
+- rust mother × moss father: 42 moss, 38 rust (close to 1:1, as expected)
+- moss mother × rust father: 3 moss, 77 rust
+
+The same asymmetry shows up with chalk: chalk mother × rust father gives mostly rust, while rust mother × chalk father gives roughly half chalk. So a rust *mother* passes her two alleles fairly, but a rust *father* passes the C allele to far more than half of his young — something like 90%. Rust × rust broods fit this too: very few moss young.
+
+**The C allele is spreading even though it is costly.** Survival to breeding is 90% for moss, 75% for rust and only 53% for chalk, yet the share of chalk at hatching climbs from about 8% to 33% over the 17 years while moss falls from 39% to 3%. Ordinary selection would push C down. What pushes it up is the transmission advantage in males: a driving allele (segregation distortion, as with t-haplotypes in mice or *Segregation Distorter* in fruit flies) that cheats in fathers' sperm.
+
+So my explanation: one locus, two alleles, intermediate heterozygote; C is a selfish allele that is over-transmitted by heterozygous fathers (around 90% instead of 50%), and not by mothers; C lowers survival in a dose-dependent way. The population is being taken over by a harmful driver. If the drive is strong enough it may eventually fix C despite the cost; chalk should keep rising.
+
+## Records that would help
+
+- Broods with rust fathers counted in larger numbers, to pin down the drive strength.
+- The sex of each young in the broods, in case the drive also skews sex ratio.
+- Survival of chalk young in later years, to see if the cost changes as chalk becomes common.

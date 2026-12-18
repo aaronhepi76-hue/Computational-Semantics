@@ -1,0 +1,21 @@
+world fen_bykind
+  sexes female male
+  heredity copying
+  locus U: B G
+  per-organism 3
+  transmit mother 1
+  transmit father 2
+  weight father B 3
+  shows pale: GGG
+  shows mid: BGG BBG
+  shows dark: BBB
+  survive BBB 1/2
+  survive BBG 3/4
+  survive BGG 3/4
+  survive GGG 9/10
+  start BBB 1/10
+  start BBG 1/5
+  start BGG 3/10
+  start GGG 2/5
+  years 17
+end

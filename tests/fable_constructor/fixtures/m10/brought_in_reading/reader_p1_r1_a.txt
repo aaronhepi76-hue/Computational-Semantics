@@ -1,0 +1,23 @@
+```
+world W1
+  sexes female male
+  heredity copying
+  locus U: M C                 # "call the alleles M and C"
+  per-organism 2               # "a single gene with two alleles"
+  transmit mother 1            # "a rust mother passes her two alleles fairly"
+  transmit father 1
+  weight father C 9            # "a rust father passes the C allele to far more than half of his young — something like 90%"
+  shows moss: MM               # "moss = MM"
+  shows rust: MC               # "rust = MC"
+  shows chalk: CC              # "chalk = CC"
+  survive MM 9/10              # "Survival to breeding is 90% for moss"
+  survive MC 3/4               # "75% for rust"
+  survive CC 53/100            # "only 53% for chalk"
+  start MM 39/100              # "moss falls from 39% to 3%"
+  start MC 53/100
+  start CC 2/25                # "the share of chalk at hatching climbs from about 8% to 33%"
+  years 17                     # "over the 17 years"
+end
+```
+
+The weight 9 is worked out from "something like 90%": a rust father carries one M and one C and passes one unit, so C is passed with chance w/(w + 1) = 9/10.

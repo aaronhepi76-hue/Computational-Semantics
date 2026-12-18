@@ -1,0 +1,917 @@
+# M10's fixture worlds for the measurements of 7.5 and 10.2 (14 specification; section 22).
+# The right mechanisms are M9's G1, G2, N1, N2 (m9.l5) and the reading's fen and fen_bykind
+# (brought_in_reading/), each with its kinds renamed by the rule of 4.1; each is followed by its wrong
+# neighbours by the rules of 10.2, made by calibrate_m10.py worlds. Conjectures, unadmitted.
+# Writer: the M10 build agent (LLM-assisted), 2026-12-18.
+
+# right mechanism G1 (from m9)
+world G1
+  sexes female male
+  heredity copying
+  locus U: X Y
+  per-organism 3
+  transmit mother 2
+  transmit father 1
+  weight mother X 5
+  shows chalk: YYY
+  shows moss: XXY XXX
+  shows rust: XYY
+  survive XXX 62/100
+  survive XXY 62/100
+  survive XYY 82/100
+  survive YYY 79/100
+  start XXX 216/1000
+  start XXY 321/1000
+  start XYY 244/1000
+  start YYY 219/1000
+  years 17
+end
+
+# neighbour of G1: other numbers from the parents
+world G1.shift_mother
+  sexes female male
+  heredity copying
+  locus U: X Y
+  per-organism 3
+  transmit mother 3
+  transmit father 0
+  weight mother X 5
+  shows chalk: YYY
+  shows moss: XXY XXX
+  shows rust: XYY
+  survive XXX 62/100
+  survive XXY 62/100
+  survive XYY 82/100
+  survive YYY 79/100
+  start XXX 216/1000
+  start XXY 321/1000
+  start XYY 244/1000
+  start YYY 219/1000
+  years 17
+end
+
+# neighbour of G1: other numbers from the parents
+world G1.shift_father
+  sexes female male
+  heredity copying
+  locus U: X Y
+  per-organism 3
+  transmit mother 1
+  transmit father 2
+  weight mother X 5
+  shows chalk: YYY
+  shows moss: XXY XXX
+  shows rust: XYY
+  survive XXX 62/100
+  survive XXY 62/100
+  survive XYY 82/100
+  survive YYY 79/100
+  start XXX 216/1000
+  start XXY 321/1000
+  start XYY 244/1000
+  start YYY 219/1000
+  years 17
+end
+
+# neighbour of G1: the bias moved to the other parent
+world G1.bias_moved
+  sexes female male
+  heredity copying
+  locus U: X Y
+  per-organism 3
+  transmit mother 2
+  transmit father 1
+  weight father X 5
+  shows chalk: YYY
+  shows moss: XXY XXX
+  shows rust: XYY
+  survive XXX 62/100
+  survive XXY 62/100
+  survive XYY 82/100
+  survive YYY 79/100
+  start XXX 216/1000
+  start XXY 321/1000
+  start XYY 244/1000
+  start YYY 219/1000
+  years 17
+end
+
+# neighbour of G1: no bias
+world G1.no_bias
+  sexes female male
+  heredity copying
+  locus U: X Y
+  per-organism 3
+  transmit mother 2
+  transmit father 1
+  shows chalk: YYY
+  shows moss: XXY XXX
+  shows rust: XYY
+  survive XXX 62/100
+  survive XXY 62/100
+  survive XYY 82/100
+  survive YYY 79/100
+  start XXX 216/1000
+  start XXY 321/1000
+  start XYY 244/1000
+  start YYY 219/1000
+  years 17
+end
+
+# neighbour of G1: an egg factor in its place
+world G1.egg_in_place
+  sexes female male
+  heredity copying
+  locus U: X Y
+  per-organism 3
+  transmit mother 2
+  transmit father 1
+  egg F: on off
+  egg-pass on on 1
+  egg-pass off on 1/5
+  egg-pass off off 4/5
+  shows chalk: YYY/on YYY/off
+  shows moss: XXX/on XXX/off XXY/on XXY/off
+  shows rust: XYY/on XYY/off
+  survive XXX/on 23/25
+  survive XXX/off 31/50
+  survive XXY/on 41/50
+  survive XXY/off 31/50
+  survive XYY/on 23/25
+  survive XYY/off 41/50
+  survive YYY/on 79/100
+  survive YYY/off 79/100
+  start XXX/on 27/250
+  start XXX/off 27/250
+  start XXY/on 321/2000
+  start XXY/off 321/2000
+  start XYY/on 61/500
+  start XYY/off 61/500
+  start YYY/on 219/2000
+  start YYY/off 219/2000
+  years 17
+end
+
+# neighbour of G1: the sex mirror
+world G1.mirror_sex
+  sexes female male
+  heredity copying
+  locus U: X Y
+  per-organism 3
+  transmit father 2
+  transmit mother 1
+  weight father X 5
+  shows chalk: YYY
+  shows moss: XXY XXX
+  shows rust: XYY
+  survive XXX 62/100
+  survive XXY 62/100
+  survive XYY 82/100
+  survive YYY 79/100
+  start XXX 216/1000
+  start XXY 321/1000
+  start XYY 244/1000
+  start YYY 219/1000
+  years 17
+end
+
+# right mechanism G2 (from m9)
+world G2
+  sexes female male
+  heredity copying
+  locus U: X Y
+  per-organism 3
+  transmit mother 1
+  transmit father 2
+  shows moss: XXY XYY
+  shows rust: XXX
+  shows chalk: YYY
+  survive XXX 87/100
+  survive XXY 72/100
+  survive XYY 72/100
+  survive YYY 92/100
+  start XXX 413/1000
+  start XXY 64/1000
+  start XYY 400/1000
+  start YYY 123/1000
+  years 17
+end
+
+# neighbour of G2: other numbers from the parents
+world G2.shift_mother
+  sexes female male
+  heredity copying
+  locus U: X Y
+  per-organism 3
+  transmit mother 2
+  transmit father 1
+  shows moss: XXY XYY
+  shows rust: XXX
+  shows chalk: YYY
+  survive XXX 87/100
+  survive XXY 72/100
+  survive XYY 72/100
+  survive YYY 92/100
+  start XXX 413/1000
+  start XXY 64/1000
+  start XYY 400/1000
+  start YYY 123/1000
+  years 17
+end
+
+# neighbour of G2: other numbers from the parents
+world G2.shift_father
+  sexes female male
+  heredity copying
+  locus U: X Y
+  per-organism 3
+  transmit mother 0
+  transmit father 3
+  shows moss: XXY XYY
+  shows rust: XXX
+  shows chalk: YYY
+  survive XXX 87/100
+  survive XXY 72/100
+  survive XYY 72/100
+  survive YYY 92/100
+  start XXX 413/1000
+  start XXY 64/1000
+  start XYY 400/1000
+  start YYY 123/1000
+  years 17
+end
+
+# neighbour of G2: a bias added
+world G2.bias_added
+  sexes female male
+  heredity copying
+  locus U: X Y
+  per-organism 3
+  transmit mother 1
+  transmit father 2
+  weight mother X 3
+  shows moss: XXY XYY
+  shows rust: XXX
+  shows chalk: YYY
+  survive XXX 87/100
+  survive XXY 72/100
+  survive XYY 72/100
+  survive YYY 92/100
+  start XXX 413/1000
+  start XXY 64/1000
+  start XYY 400/1000
+  start YYY 123/1000
+  years 17
+end
+
+# right mechanism N1 (from m9)
+world N1
+  sexes female male
+  heredity copying
+  locus A: A a
+  per-organism 2
+  transmit mother 1
+  transmit father 1
+  egg F: on off
+  egg-pass on on 9/10
+  egg-pass on off 1/10
+  shows moss: AA/off Aa/off
+  shows rust: aa/off
+  shows chalk: AA/on Aa/on aa/on
+  survive AA/on 3/5
+  survive AA/off 1
+  survive Aa/on 3/5
+  survive Aa/off 1
+  survive aa/on 3/5
+  survive aa/off 4/5
+  start AA/on 1/20
+  start AA/off 1/5
+  start Aa/on 1/10
+  start Aa/off 2/5
+  start aa/on 1/20
+  years 17
+end
+
+# neighbour of N1: other numbers from the parents
+world N1.shift_mother
+  sexes female male
+  heredity copying
+  locus A: A a
+  per-organism 2
+  transmit mother 2
+  transmit father 0
+  egg F: on off
+  egg-pass on on 9/10
+  egg-pass on off 1/10
+  shows moss: AA/off Aa/off
+  shows rust: aa/off
+  shows chalk: AA/on Aa/on aa/on
+  survive AA/on 3/5
+  survive AA/off 1
+  survive Aa/on 3/5
+  survive Aa/off 1
+  survive aa/on 3/5
+  survive aa/off 4/5
+  start AA/on 1/20
+  start AA/off 1/5
+  start Aa/on 1/10
+  start Aa/off 2/5
+  start aa/on 1/20
+  years 17
+end
+
+# neighbour of N1: other numbers from the parents
+world N1.shift_father
+  sexes female male
+  heredity copying
+  locus A: A a
+  per-organism 2
+  transmit mother 0
+  transmit father 2
+  egg F: on off
+  egg-pass on on 9/10
+  egg-pass on off 1/10
+  shows moss: AA/off Aa/off
+  shows rust: aa/off
+  shows chalk: AA/on Aa/on aa/on
+  survive AA/on 3/5
+  survive AA/off 1
+  survive Aa/on 3/5
+  survive Aa/off 1
+  survive aa/on 3/5
+  survive aa/off 4/5
+  start AA/on 1/20
+  start AA/off 1/5
+  start Aa/on 1/10
+  start Aa/off 2/5
+  start aa/on 1/20
+  years 17
+end
+
+# neighbour of N1: a bias added
+world N1.bias_added
+  sexes female male
+  heredity copying
+  locus A: A a
+  per-organism 2
+  transmit mother 1
+  transmit father 1
+  weight mother A 3
+  egg F: on off
+  egg-pass on on 9/10
+  egg-pass on off 1/10
+  shows moss: AA/off Aa/off
+  shows rust: aa/off
+  shows chalk: AA/on Aa/on aa/on
+  survive AA/on 3/5
+  survive AA/off 1
+  survive Aa/on 3/5
+  survive Aa/off 1
+  survive aa/on 3/5
+  survive aa/off 4/5
+  start AA/on 1/20
+  start AA/off 1/5
+  start Aa/on 1/10
+  start Aa/off 2/5
+  start aa/on 1/20
+  years 17
+end
+
+# right mechanism N2 (from m9)
+world N2
+  sexes female male
+  heredity copying
+  locus V: X Y
+  per-organism 4
+  transmit mother 1
+  transmit father 3
+  weight father X 2
+  shows moss: YYYY XYYY
+  shows chalk: XXYY
+  shows rust: XXXY XXXX
+  survive XXXX 1/2
+  survive XXXY 1/2
+  survive XXYY 9/10
+  survive XYYY 3/4
+  survive YYYY 3/4
+  start XXXX 1/5
+  start XXXY 1/5
+  start XXYY 1/5
+  start XYYY 1/5
+  years 17
+end
+
+# neighbour of N2: other numbers from the parents
+world N2.shift_mother
+  sexes female male
+  heredity copying
+  locus V: X Y
+  per-organism 4
+  transmit mother 2
+  transmit father 2
+  weight father X 2
+  shows moss: YYYY XYYY
+  shows chalk: XXYY
+  shows rust: XXXY XXXX
+  survive XXXX 1/2
+  survive XXXY 1/2
+  survive XXYY 9/10
+  survive XYYY 3/4
+  survive YYYY 3/4
+  start XXXX 1/5
+  start XXXY 1/5
+  start XXYY 1/5
+  start XYYY 1/5
+  years 17
+end
+
+# neighbour of N2: other numbers from the parents
+world N2.shift_father
+  sexes female male
+  heredity copying
+  locus V: X Y
+  per-organism 4
+  transmit mother 0
+  transmit father 4
+  weight father X 2
+  shows moss: YYYY XYYY
+  shows chalk: XXYY
+  shows rust: XXXY XXXX
+  survive XXXX 1/2
+  survive XXXY 1/2
+  survive XXYY 9/10
+  survive XYYY 3/4
+  survive YYYY 3/4
+  start XXXX 1/5
+  start XXXY 1/5
+  start XXYY 1/5
+  start XYYY 1/5
+  years 17
+end
+
+# neighbour of N2: the bias moved to the other parent
+world N2.bias_moved
+  sexes female male
+  heredity copying
+  locus V: X Y
+  per-organism 4
+  transmit mother 1
+  transmit father 3
+  weight mother X 2
+  shows moss: YYYY XYYY
+  shows chalk: XXYY
+  shows rust: XXXY XXXX
+  survive XXXX 1/2
+  survive XXXY 1/2
+  survive XXYY 9/10
+  survive XYYY 3/4
+  survive YYYY 3/4
+  start XXXX 1/5
+  start XXXY 1/5
+  start XXYY 1/5
+  start XYYY 1/5
+  years 17
+end
+
+# neighbour of N2: no bias
+world N2.no_bias
+  sexes female male
+  heredity copying
+  locus V: X Y
+  per-organism 4
+  transmit mother 1
+  transmit father 3
+  shows moss: YYYY XYYY
+  shows chalk: XXYY
+  shows rust: XXXY XXXX
+  survive XXXX 1/2
+  survive XXXY 1/2
+  survive XXYY 9/10
+  survive XYYY 3/4
+  survive YYYY 3/4
+  start XXXX 1/5
+  start XXXY 1/5
+  start XXYY 1/5
+  start XYYY 1/5
+  years 17
+end
+
+# neighbour of N2: an egg factor in its place
+world N2.egg_in_place
+  sexes female male
+  heredity copying
+  locus V: X Y
+  per-organism 4
+  transmit mother 1
+  transmit father 3
+  egg F: on off
+  egg-pass on on 1
+  egg-pass off on 1/5
+  egg-pass off off 4/5
+  shows moss: XYYY/on XYYY/off YYYY/on YYYY/off
+  shows chalk: XXYY/on XXYY/off
+  shows rust: XXXX/on XXXX/off XXXY/on XXXY/off
+  survive XXXX/on 9/10
+  survive XXXX/off 1/2
+  survive XXXY/on 4/5
+  survive XXXY/off 1/2
+  survive XXYY/on 1
+  survive XXYY/off 9/10
+  survive XYYY/on 17/20
+  survive XYYY/off 3/4
+  survive YYYY/on 3/4
+  survive YYYY/off 3/4
+  start XXXX/on 1/10
+  start XXXX/off 1/10
+  start XXXY/on 1/10
+  start XXXY/off 1/10
+  start XXYY/on 1/10
+  start XXYY/off 1/10
+  start XYYY/on 1/10
+  start XYYY/off 1/10
+  start YYYY/on 1/10
+  start YYYY/off 1/10
+  years 17
+end
+
+# neighbour of N2: the sex mirror
+world N2.mirror_sex
+  sexes female male
+  heredity copying
+  locus V: X Y
+  per-organism 4
+  transmit father 1
+  transmit mother 3
+  weight mother X 2
+  shows moss: YYYY XYYY
+  shows chalk: XXYY
+  shows rust: XXXY XXXX
+  survive XXXX 1/2
+  survive XXXY 1/2
+  survive XXYY 9/10
+  survive XYYY 3/4
+  survive YYYY 3/4
+  start XXXX 1/5
+  start XXXY 1/5
+  start XXYY 1/5
+  start XYYY 1/5
+  years 17
+end
+
+# right mechanism H1 (from m9)
+world H1
+  sexes female male
+  heredity copying
+  locus U: X Y
+  per-organism 1
+  transmit mother 1
+  transmit father 0
+  shows moss: X
+  shows rust: Y
+  survive X 1/2
+  survive Y 1
+  start X 1/2
+  years 3
+end
+
+# right mechanism fen (from reading)
+world fen
+  sexes female male
+  heredity copying
+  locus U: B G
+  per-organism 3
+  transmit mother 1
+  transmit father 2
+  weight father B 3
+  shows rust: GGG
+  shows moss: BGG BBG
+  shows chalk: BBB
+  survive BBB 1/2
+  survive BBG 7/10
+  survive BGG 4/5
+  survive GGG 9/10
+  start BBB 1/10
+  start BBG 1/5
+  start BGG 3/10
+  start GGG 2/5
+  years 17
+end
+
+# neighbour of fen: other numbers from the parents
+world fen.shift_mother
+  sexes female male
+  heredity copying
+  locus U: B G
+  per-organism 3
+  transmit mother 2
+  transmit father 1
+  weight father B 3
+  shows rust: GGG
+  shows moss: BGG BBG
+  shows chalk: BBB
+  survive BBB 1/2
+  survive BBG 7/10
+  survive BGG 4/5
+  survive GGG 9/10
+  start BBB 1/10
+  start BBG 1/5
+  start BGG 3/10
+  start GGG 2/5
+  years 17
+end
+
+# neighbour of fen: other numbers from the parents
+world fen.shift_father
+  sexes female male
+  heredity copying
+  locus U: B G
+  per-organism 3
+  transmit mother 0
+  transmit father 3
+  weight father B 3
+  shows rust: GGG
+  shows moss: BGG BBG
+  shows chalk: BBB
+  survive BBB 1/2
+  survive BBG 7/10
+  survive BGG 4/5
+  survive GGG 9/10
+  start BBB 1/10
+  start BBG 1/5
+  start BGG 3/10
+  start GGG 2/5
+  years 17
+end
+
+# neighbour of fen: the bias moved to the other parent
+world fen.bias_moved
+  sexes female male
+  heredity copying
+  locus U: B G
+  per-organism 3
+  transmit mother 1
+  transmit father 2
+  weight mother B 3
+  shows rust: GGG
+  shows moss: BGG BBG
+  shows chalk: BBB
+  survive BBB 1/2
+  survive BBG 7/10
+  survive BGG 4/5
+  survive GGG 9/10
+  start BBB 1/10
+  start BBG 1/5
+  start BGG 3/10
+  start GGG 2/5
+  years 17
+end
+
+# neighbour of fen: no bias
+world fen.no_bias
+  sexes female male
+  heredity copying
+  locus U: B G
+  per-organism 3
+  transmit mother 1
+  transmit father 2
+  shows rust: GGG
+  shows moss: BGG BBG
+  shows chalk: BBB
+  survive BBB 1/2
+  survive BBG 7/10
+  survive BGG 4/5
+  survive GGG 9/10
+  start BBB 1/10
+  start BBG 1/5
+  start BGG 3/10
+  start GGG 2/5
+  years 17
+end
+
+# neighbour of fen: an egg factor in its place
+world fen.egg_in_place
+  sexes female male
+  heredity copying
+  locus U: B G
+  per-organism 3
+  transmit mother 1
+  transmit father 2
+  egg F: on off
+  egg-pass on on 1
+  egg-pass off on 1/5
+  egg-pass off off 4/5
+  shows rust: GGG/on GGG/off
+  shows moss: BBG/on BBG/off BGG/on BGG/off
+  shows chalk: BBB/on BBB/off
+  survive BBB/on 4/5
+  survive BBB/off 1/2
+  survive BBG/on 9/10
+  survive BBG/off 7/10
+  survive BGG/on 9/10
+  survive BGG/off 4/5
+  survive GGG/on 9/10
+  survive GGG/off 9/10
+  start BBB/on 1/20
+  start BBB/off 1/20
+  start BBG/on 1/10
+  start BBG/off 1/10
+  start BGG/on 3/20
+  start BGG/off 3/20
+  start GGG/on 1/5
+  start GGG/off 1/5
+  years 17
+end
+
+# neighbour of fen: the sex mirror
+world fen.mirror_sex
+  sexes female male
+  heredity copying
+  locus U: B G
+  per-organism 3
+  transmit father 1
+  transmit mother 2
+  weight mother B 3
+  shows rust: GGG
+  shows moss: BGG BBG
+  shows chalk: BBB
+  survive BBB 1/2
+  survive BBG 7/10
+  survive BGG 4/5
+  survive GGG 9/10
+  start BBB 1/10
+  start BBG 1/5
+  start BGG 3/10
+  start GGG 2/5
+  years 17
+end
+
+# right mechanism fen_bykind (from reading)
+world fen_bykind
+  sexes female male
+  heredity copying
+  locus U: B G
+  per-organism 3
+  transmit mother 1
+  transmit father 2
+  weight father B 3
+  shows rust: GGG
+  shows moss: BGG BBG
+  shows chalk: BBB
+  survive BBB 1/2
+  survive BBG 3/4
+  survive BGG 3/4
+  survive GGG 9/10
+  start BBB 1/10
+  start BBG 1/5
+  start BGG 3/10
+  start GGG 2/5
+  years 17
+end
+
+# neighbour of fen_bykind: other numbers from the parents
+world fen_bykind.shift_mother
+  sexes female male
+  heredity copying
+  locus U: B G
+  per-organism 3
+  transmit mother 2
+  transmit father 1
+  weight father B 3
+  shows rust: GGG
+  shows moss: BGG BBG
+  shows chalk: BBB
+  survive BBB 1/2
+  survive BBG 3/4
+  survive BGG 3/4
+  survive GGG 9/10
+  start BBB 1/10
+  start BBG 1/5
+  start BGG 3/10
+  start GGG 2/5
+  years 17
+end
+
+# neighbour of fen_bykind: other numbers from the parents
+world fen_bykind.shift_father
+  sexes female male
+  heredity copying
+  locus U: B G
+  per-organism 3
+  transmit mother 0
+  transmit father 3
+  weight father B 3
+  shows rust: GGG
+  shows moss: BGG BBG
+  shows chalk: BBB
+  survive BBB 1/2
+  survive BBG 3/4
+  survive BGG 3/4
+  survive GGG 9/10
+  start BBB 1/10
+  start BBG 1/5
+  start BGG 3/10
+  start GGG 2/5
+  years 17
+end
+
+# neighbour of fen_bykind: the bias moved to the other parent
+world fen_bykind.bias_moved
+  sexes female male
+  heredity copying
+  locus U: B G
+  per-organism 3
+  transmit mother 1
+  transmit father 2
+  weight mother B 3
+  shows rust: GGG
+  shows moss: BGG BBG
+  shows chalk: BBB
+  survive BBB 1/2
+  survive BBG 3/4
+  survive BGG 3/4
+  survive GGG 9/10
+  start BBB 1/10
+  start BBG 1/5
+  start BGG 3/10
+  start GGG 2/5
+  years 17
+end
+
+# neighbour of fen_bykind: no bias
+world fen_bykind.no_bias
+  sexes female male
+  heredity copying
+  locus U: B G
+  per-organism 3
+  transmit mother 1
+  transmit father 2
+  shows rust: GGG
+  shows moss: BGG BBG
+  shows chalk: BBB
+  survive BBB 1/2
+  survive BBG 3/4
+  survive BGG 3/4
+  survive GGG 9/10
+  start BBB 1/10
+  start BBG 1/5
+  start BGG 3/10
+  start GGG 2/5
+  years 17
+end
+
+# neighbour of fen_bykind: an egg factor in its place
+world fen_bykind.egg_in_place
+  sexes female male
+  heredity copying
+  locus U: B G
+  per-organism 3
+  transmit mother 1
+  transmit father 2
+  egg F: on off
+  egg-pass on on 1
+  egg-pass off on 1/5
+  egg-pass off off 4/5
+  shows rust: GGG/on GGG/off
+  shows moss: BBG/on BBG/off BGG/on BGG/off
+  shows chalk: BBB/on BBB/off
+  survive BBB/on 4/5
+  survive BBB/off 1/2
+  survive BBG/on 19/20
+  survive BBG/off 3/4
+  survive BGG/on 17/20
+  survive BGG/off 3/4
+  survive GGG/on 9/10
+  survive GGG/off 9/10
+  start BBB/on 1/20
+  start BBB/off 1/20
+  start BBG/on 1/10
+  start BBG/off 1/10
+  start BGG/on 3/20
+  start BGG/off 3/20
+  start GGG/on 1/5
+  start GGG/off 1/5
+  years 17
+end
+
+# neighbour of fen_bykind: the sex mirror
+world fen_bykind.mirror_sex
+  sexes female male
+  heredity copying
+  locus U: B G
+  per-organism 3
+  transmit father 1
+  transmit mother 2
+  weight mother B 3
+  shows rust: GGG
+  shows moss: BGG BBG
+  shows chalk: BBB
+  survive BBB 1/2
+  survive BBG 3/4
+  survive BGG 3/4
+  survive GGG 9/10
+  start BBB 1/10
+  start BBG 1/5
+  start BGG 3/10
+  start GGG 2/5
+  years 17
+end

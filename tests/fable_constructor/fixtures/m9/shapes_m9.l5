@@ -1,0 +1,190 @@
+# M9 fix round 1 (rulings 4 and 5): worlds of shapes that M10 calls and that m9.l5 has none of. U3, U4, E3 and E4
+# are the second agent's four (its unrun.py, written by its helper), with U4 made smaller (n 3) so that it runs in
+# seconds; S1 has survival that differs within a kind. They are compared with an independent law
+# (indep_law_m9.py) and S1's broods with its law worked by hand; none has a generator side.
+# Writer: the M9 build agent (LLM-assisted), 2026-12-18.
+
+world U3  # three kinds of unit, n 4 (3 from the mother, 1 from the father), weights in both sexes
+  sexes female male
+  heredity copying
+  locus U: X Y Z
+  per-organism 4
+  transmit mother 3
+  transmit father 1
+  weight mother X 3
+  weight father Z 1/2
+  weight mother Y 7/3
+  shows k2: XXXX XXXY XXXZ XXYY XXYZ XXZZ
+  shows k1: XYYY XYYZ XYZZ XZZZ
+  shows k0: YYYY YYYZ YYZZ YZZZ ZZZZ
+  survive XXXX 3/10
+  survive XXXY 4/10
+  survive XXXZ 5/10
+  survive XXYY 6/10
+  survive XXYZ 7/10
+  survive XXZZ 8/10
+  survive XYYY 9/10
+  survive XYYZ 3/10
+  survive XYZZ 4/10
+  survive XZZZ 5/10
+  survive YYYY 6/10
+  survive YYYZ 7/10
+  survive YYZZ 8/10
+  survive YZZZ 9/10
+  survive ZZZZ 3/10
+  start XXXX 1/15
+  start XXXY 1/15
+  start XXXZ 1/15
+  start XXYY 1/15
+  start XXYZ 1/15
+  start XXZZ 1/15
+  start XYYY 1/15
+  start XYYZ 1/15
+  start XYZZ 1/15
+  start XZZZ 1/15
+  start YYYY 1/15
+  start YYYZ 1/15
+  start YYZZ 1/15
+  start YZZZ 1/15
+  years 6
+end
+
+world U4  # four kinds of unit, n 3 (1 from the mother, 2 from the father), weights in both sexes
+  sexes female male
+  heredity copying
+  locus U: A B C D
+  per-organism 3
+  transmit mother 1
+  transmit father 2
+  weight father A 5
+  weight mother D 2
+  shows k2: AAA AAB AAC AAD
+  shows k1: ABB ABC ABD ACC ACD ADD
+  shows k0: BBB BBC BBD BCC BCD BDD CCC CCD CDD DDD
+  survive AAA 3/10
+  survive AAB 4/10
+  survive AAC 5/10
+  survive AAD 6/10
+  survive ABB 7/10
+  survive ABC 8/10
+  survive ABD 9/10
+  survive ACC 3/10
+  survive ACD 4/10
+  survive ADD 5/10
+  survive BBB 6/10
+  survive BBC 7/10
+  survive BBD 8/10
+  survive BCC 9/10
+  survive BCD 3/10
+  survive BDD 4/10
+  survive CCC 5/10
+  survive CCD 6/10
+  survive CDD 7/10
+  survive DDD 8/10
+  start AAA 1/20
+  start AAB 1/20
+  start AAC 1/20
+  start AAD 1/20
+  start ABB 1/20
+  start ABC 1/20
+  start ABD 1/20
+  start ACC 1/20
+  start ACD 1/20
+  start ADD 1/20
+  start BBB 1/20
+  start BBC 1/20
+  start BBD 1/20
+  start BCC 1/20
+  start BCD 1/20
+  start BDD 1/20
+  start CCC 1/20
+  start CCD 1/20
+  start CDD 1/20
+  years 4
+end
+
+world E3  # an egg factor of three states, egg-pass keyed by whole states
+  sexes female male
+  heredity copying
+  locus U: X Y
+  per-organism 2
+  transmit mother 1
+  transmit father 1
+  weight mother X 2
+  egg F: r g b
+  egg-pass XX/r g 1
+  egg-pass XY/g r 1/2
+  egg-pass XY/g b 1/2
+  egg-pass YY/b b 1/3
+  egg-pass YY/b r 2/3
+  shows k2: XX/r XX/g XX/b
+  shows k1: XY/r XY/g XY/b
+  shows k0: YY/r YY/g YY/b
+  survive XX/r 3/10
+  survive XX/g 4/10
+  survive XX/b 5/10
+  survive XY/r 6/10
+  survive XY/g 7/10
+  survive XY/b 8/10
+  survive YY/r 9/10
+  survive YY/g 3/10
+  survive YY/b 4/10
+  start XX/r 1/9
+  start XX/g 1/9
+  start XX/b 1/9
+  start XY/r 1/9
+  start XY/g 1/9
+  start XY/b 1/9
+  start YY/r 1/9
+  start YY/g 1/9
+  years 6
+end
+
+world E4  # no unit from the mother (a = 0), egg-pass keyed by states of the egg factor
+  sexes female male
+  heredity copying
+  locus U: X Y
+  per-organism 3
+  transmit mother 0
+  transmit father 3
+  weight father Y 4
+  egg F: p q
+  egg-pass p q 1/5
+  egg-pass p p 4/5
+  shows k2: XXX/p XXX/q XXY/p XXY/q
+  shows k1: XYY/p XYY/q
+  shows k0: YYY/p YYY/q
+  survive XXX/p 3/10
+  survive XXX/q 4/10
+  survive XXY/p 5/10
+  survive XXY/q 6/10
+  survive XYY/p 7/10
+  survive XYY/q 8/10
+  survive YYY/p 9/10
+  survive YYY/q 3/10
+  start XXX/p 1/8
+  start XXX/q 1/8
+  start XXY/p 1/8
+  start XXY/q 1/8
+  start XYY/p 1/8
+  start XYY/q 1/8
+  start YYY/p 1/8
+  years 6
+end
+
+world S1  # survival differing within a kind (dk: XX 1/5, XY 1), so that drawing parents by survival matters
+  sexes female male
+  heredity copying
+  locus U: X Y
+  per-organism 2
+  transmit mother 1
+  transmit father 1
+  shows dk: XX XY
+  shows lt: YY
+  survive XX 1/5
+  survive XY 1
+  survive YY 1
+  start XX 1/2
+  start XY 1/4
+  years 17
+end

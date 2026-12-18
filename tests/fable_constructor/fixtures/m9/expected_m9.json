@@ -1,5 +1,5 @@
 {
- "_about": "M9's expectations (13 specification, section 8), with their sources. Filed in two commits: everything here but `tolerances` before lang_m9 or runner_m9 first ran; `tolerances` (computed by generator_m9.py from the generator's code alone) before runner_m9 first ran. An entry marked `_filed_after` was filed after the specification's reader ran its own implementation, and says so. Writer: the M9 build agent (LLM-assisted), 2026-12-18.",
+ "_about": "M9's expectations (13 specification, section 8), with their sources. Filed in two commits at the build: everything here but `tolerances` and `generator_parameters` in 98fe20d, before the reader's code was committed; `tolerances` and `generator_parameters` in 96cdf16, with the reader and before the runner's code was committed. `generator_parameters` is the reader's output (generator_m9.parameters reads lang_m9's parse), filed after the reader ran (fix round 1, ruling 3). That the reader and runner did not run before those commits rests on the builder's word. Entries added in fix round 1 say so. An entry marked `_filed_after` was filed after the specification's reader ran its own implementation, and says so. Writer: the M9 build agent (LLM-assisted), 2026-12-18.",
  "ill_formed": {
   "R1": [
    [
@@ -5520,5 +5520,208 @@
    "years": 17
   }
  },
- "_tolerances_about": "13 spec 6.3: computed by generator_m9.tolerance_table from the generator's code alone (sigma for B and S from mech.py's young_dist in binary64; V from 4000 gen.families draws at the spread seeds), before runner_m9 first ran; the test asserts the filed tolerance input equals these. Counts of statistics with sigma_g > 0: G1 39, G2 25, N2 45, as 6.3 said."
+ "_tolerances_about": "13 spec 6.3: computed by generator_m9.tolerance_table, from the generator's law for B and S (mech.py's young_dist in binary64, in the generator's process) and from its draws for V (4000 gen.families draws at the spread seeds), the draws summarised by draws.per_draw, the routine the comparison uses, at parameters the M9 reader derives from the world (wording of fix round 1, ruling 11). Filed in 96cdf16, before the runner's code was committed; the test asserts the filed tolerance input equals these. Counts of statistics with sigma_g > 0: G1 39, G2 25, N2 45, as 6.3 said.",
+ "summary_worked": {
+  "_filed": "filed in fix round 1 before the code of the round ran; worked by hand in the specification's section 16",
+  "kinds": [
+   "a",
+   "b"
+  ],
+  "design": {
+   "broods": {
+    "per_cross": 2,
+    "young": 3,
+    "parents_year": 1
+   },
+   "survival": {
+    "marked": 10,
+    "year": 1
+   },
+   "years": {
+    "form": "expected",
+    "digits": 3
+   }
+  },
+  "broods": [
+   [
+    "a",
+    "a",
+    {
+     "a": 3,
+     "b": 0
+    }
+   ],
+   [
+    "a",
+    "a",
+    {
+     "a": 1,
+     "b": 2
+    }
+   ],
+   [
+    "a",
+    "b",
+    {
+     "a": 2,
+     "b": 1
+    }
+   ],
+   [
+    "a",
+    "b",
+    {
+     "a": 2,
+     "b": 1
+    }
+   ],
+   [
+    "b",
+    "a",
+    {
+     "a": 0,
+     "b": 3
+    }
+   ],
+   [
+    "b",
+    "a",
+    {
+     "a": 3,
+     "b": 0
+    }
+   ],
+   [
+    "b",
+    "b",
+    {
+     "a": 1,
+     "b": 2
+    }
+   ],
+   [
+    "b",
+    "b",
+    {
+     "a": 0,
+     "b": 3
+    }
+   ]
+  ],
+  "survival": [
+   {
+    "a": 7,
+    "b": 4
+   },
+   {
+    "a": 9,
+    "b": 4
+   }
+  ],
+  "years": [
+   {
+    "a": 0.25,
+    "b": 0.75
+   }
+  ],
+  "B": {
+   "a|a|a": "2/3",
+   "a|a|b": "1/3",
+   "a|b|a": "2/3",
+   "a|b|b": "1/3",
+   "b|a|a": "1/2",
+   "b|a|b": "1/2",
+   "b|b|a": "1/6",
+   "b|b|b": "5/6"
+  },
+  "V": {
+   "a|a|a": "2",
+   "a|a|b": "2",
+   "a|b|a": "0",
+   "a|b|b": "0",
+   "b|a|a": "9/2",
+   "b|a|b": "9/2",
+   "b|b|a": "1/2",
+   "b|b|b": "1/2"
+  },
+  "S_first": {
+   "a": "7/10",
+   "b": "2/5"
+  },
+  "S_mean": {
+   "a": "4/5",
+   "b": "2/5"
+  },
+  "S_sd": {
+   "a": "sqrt(1/50)",
+   "b": "0"
+  },
+  "abs": 1e-15
+ },
+ "S1_cross": {
+  "_filed": "filed in fix round 1 before the code of the round ran; worked by hand in the specification's section 16",
+  "world": "S1",
+  "source": "shapes_m9.l5",
+  "cross": [
+   "dk",
+   "lt"
+  ],
+  "kind": "dk",
+  "mothers_within_kind": {
+   "XX": "2/7",
+   "XY": "5/7"
+  },
+  "Y_XX_YY": {
+   "XY": "1"
+  },
+  "Y_XY_YY": {
+   "XY": "1/2",
+   "YY": "1/2"
+  },
+  "chance": "9/14",
+  "chance_unweighted": "5/6",
+  "sigma_g_squared": "47/3136",
+  "z": 4,
+  "N": 60,
+  "rule": "|mean over the 60 world draws of the cross's B share of the kind - chance| <= z * sigma_g / sqrt(N)"
+ },
+ "instances": {
+  "_filed": "fix round 1, ruling 3; the instances of 13 spec 4.1, drawn again in the generator's process",
+  "G1": {
+   "seed": 9101,
+   "kinds": [
+    "amber",
+    "slate",
+    "rose"
+   ],
+   "bias": true,
+   "tries": 13
+  },
+  "G2": {
+   "seed": 9102,
+   "kinds": [
+    "dun",
+    "jade",
+    "plum"
+   ],
+   "bias": false,
+   "tries": 9
+  },
+  "digits": 3
+ },
+ "indep_law": {
+  "_filed": "fix round 1, ruling 5",
+  "sources": [
+   "m9.l5",
+   "shapes_m9.l5"
+  ],
+  "shapes": [
+   "U3",
+   "U4",
+   "E3",
+   "E4",
+   "S1"
+  ],
+  "draw_seed": 3
+ }
 }

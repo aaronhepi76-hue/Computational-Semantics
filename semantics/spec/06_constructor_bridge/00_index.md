@@ -178,7 +178,7 @@ table says which.
 | M5, retention | built; re-run and reviewed by a second agent; fixes made; tests run by the orchestrating session | `08_m5_retention_specification.md`, `src/fable_constructor/retention.py`, `tests/fable_constructor/fixtures/m5/`, `test_m5.py` |
 | M6, operators | built; re-run and reviewed by a second agent; fixes made; test run by the orchestrating session | `09_m6_operators_specification.md`, `src/fable_constructor/variation.py`, `applier.py`, `tests/fable_constructor/fixtures/m6/`, `test_m6.py` |
 | M6b, the search for a separating world | built; re-run and reviewed by a second agent; fixes made; test run by the orchestrating session | `10_m6b_separating_world_search_specification.md`, `src/fable_constructor/search.py`, `separation.py`, `tests/fable_constructor/fixtures/m6b/`, `test_m6b.py` |
-| M7, how much of a claim the checker can settle | specification written and read (11 points that change the build); being built | `11_m7_checker_share_specification.md` |
+| M7, how much of a claim the checker can settle | built; re-run and reviewed by a second agent; fixes made; test run by the orchestrating session | `11_m7_checker_share_specification.md`, `src/fable_constructor/footprint.py`, `tests/fable_constructor/fixtures/m7/`, `fixtures/brought_in/x010/`, `test_m7.py` |
 | M8, the parser sheet | specification written and read (12 points that change the build); not built | `12_m8_parser_sheet_specification.md` |
 | M9, world lines for the sealed problem | specification written and read (7 points that change the build); not built | `13_m9_world_lines_specification.md` |
 | M10, a measured run on a sealed problem | specification written, read (19 points that change the build or the run) and revised; not built | `14_m10_measured_run_specification.md` |
@@ -259,6 +259,38 @@ generator. The second agent did not re-run after the fixes; the orchestrating se
 passed). What stands: a guard inside the same Python process is not a boundary; and a checker call's first
 result is not stable between runs on this machine (one cell timed out on its first call in one run and settled
 on the re-run), so cells are read through the re-run and the report lists the cells that were.
+
+**M7.** The thirty checks of the earlier two-locus trial (three accounts in ten worlds) are written again in
+the constructor's form and run through the present checker under four alternatives (the main form under two
+bounds, the contract's pairs in the other order, a base that is a world's own state, and the trial's own form
+of the gene-level mean), with the anchor lists a model stated and the lists
+the footprint rule gives under two readings: 270 cells, 120 further calls at a state, and the trial's own
+thirty as a control. Each cell reports its verdict, the pair it was decided at and what it turned on. The
+first result is a negative one. Where the coarse part of the gene-level mean has to answer for several fine
+parts at once, the checker returns no verdict at these caps: 38 cells of 38 time out in every run on hand,
+and all twenty of the first alternative's again at three times the cap. The second agent's re-run failed one
+test (a control cell timed out on both calls where only one outcome was allowed) and its reading changed what
+the milestone can be said to show. The trial's own "certified" for that account is a check of a relation
+against a copy of itself that the trial added to its target, which is another question; the same encoding
+with the anchors on the step itself is refuted at a point the model's own organization excludes in six worlds
+and times out in the other four. Ten refutations of one variant are at points off the simplex and say nothing
+about the account; they are reported apart and every count is given with and without them. No test had fixed
+the compiled rows: ten changes to the compile passed unnoticed. After the fix round each cell files the one
+outcome it must have if it settles, and a cell that times out passes and is listed first in the report (five
+cells have moved between a timeout and a settled outcome across the runs on hand, so widening an expectation
+after each run did not converge); what the run of record showed is asserted over its stored cells; every
+compiled relation is compared with the trial's text by code that does not share the compile; the record of
+each run is kept and the stored cells are derived from it again; and the 24 changes the reviewer made are all
+noticed. The second agent did not re-run after the fixes; the orchestrating session ran the test in a clean
+checkout (34 passed in fifty-five minutes; 50 of 270 cells timed out, the same 50 as in the builder's last
+run; every main and at-state outcome equalled that run's, two control cells that had timed out there settled,
+and one cell differed from the pinned run). What stands: the timeouts are this machine's at these caps,
+and nothing shows that a longer cap would not settle them; no cell of the many-to-one form has ever settled,
+so the outcome filed for it has never been tested; a live run in which every cell timed out would pass; 52 of
+the counts filed before the first run did not hold and were regenerated; no person stated a transport, and
+for two of the three accounts the stated lists equal the rule's; the one-to-one claims that do settle are
+refuted at a pair off the world's own state, so in most cells only one of the first milestone's three
+readings carries information. [Marr:A]
 
 ## 3. What waits for the owner
 

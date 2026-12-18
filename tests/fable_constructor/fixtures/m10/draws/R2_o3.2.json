@@ -1,0 +1,20 @@
+{
+ "design": {
+  "survival": {
+   "marked": 1000,
+   "year": 1
+  }
+ },
+ "record": {
+  "extinct_after": null,
+  "survival": {
+   "moss": 1000,
+   "rust": 502
+  }
+ },
+ "runner": "draws_m10 1",
+ "sealed": "5560e2d81ec36ed1996aa9038dd4f64d831b75ea9c81ccc2cac74ba03284d50e",
+ "seed": 2532,
+ "set": "R2_o3.2",
+ "side": "world"
+}

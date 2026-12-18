@@ -1,0 +1,146 @@
+Of the records you asked for, these were kept: broods from the pairing of a moss mother with a moss father (24 broods), the parents taken in year 1; broods from the pairing of a moss mother with a rust father (24 broods), the parents taken in year 1; broods from the pairing of a rust mother with a moss father (24 broods), the parents taken in year 1; broods from the pairing of a rust mother with a rust father (24 broods), the parents taken in year 1; survival of young hatched in year 1 (1000 of each kind marked); counts of 1000 young at hatching in years 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17.
+
+RECORDS KEPT ON THE FEN HOPPERS OF THE EAST POOLS (1 OF 3)
+
+Every fen hopper is one of two kinds, told apart by eye: moss, rust.
+Each young has one mother and one father. Young are counted at hatching.
+
+1. Broods. For each brood: the mother's kind, the father's kind, and how many of the ten
+   young in the brood were of each kind. Parents were taken from the wild population
+   in year 1 of the records.
+
+   mother   father   |    moss     rust
+   moss     moss     |      10        0
+   moss     moss     |       9        1
+   moss     moss     |       9        1
+   moss     moss     |       9        1
+   moss     moss     |       8        2
+   moss     moss     |      10        0
+   moss     moss     |       6        4
+   moss     moss     |      10        0
+   moss     moss     |      10        0
+   moss     moss     |       6        4
+   moss     moss     |      10        0
+   moss     moss     |       7        3
+   moss     moss     |       7        3
+   moss     moss     |       9        1
+   moss     moss     |       8        2
+   moss     moss     |      10        0
+   moss     moss     |       7        3
+   moss     moss     |       6        4
+   moss     moss     |      10        0
+   moss     moss     |       7        3
+   moss     moss     |       6        4
+   moss     moss     |       9        1
+   moss     moss     |      10        0
+   moss     moss     |       7        3
+   moss     rust     |       7        3
+   moss     rust     |       4        6
+   moss     rust     |       5        5
+   moss     rust     |       3        7
+   moss     rust     |      10        0
+   moss     rust     |      10        0
+   moss     rust     |      10        0
+   moss     rust     |      10        0
+   moss     rust     |       3        7
+   moss     rust     |      10        0
+   moss     rust     |       6        4
+   moss     rust     |      10        0
+   moss     rust     |       6        4
+   moss     rust     |      10        0
+   moss     rust     |       7        3
+   moss     rust     |       4        6
+   moss     rust     |      10        0
+   moss     rust     |       4        6
+   moss     rust     |       3        7
+   moss     rust     |       5        5
+   moss     rust     |      10        0
+   moss     rust     |      10        0
+   moss     rust     |       5        5
+   moss     rust     |       6        4
+   rust     moss     |       6        4
+   rust     moss     |      10        0
+   rust     moss     |       4        6
+   rust     moss     |       6        4
+   rust     moss     |       4        6
+   rust     moss     |      10        0
+   rust     moss     |       5        5
+   rust     moss     |       3        7
+   rust     moss     |       4        6
+   rust     moss     |      10        0
+   rust     moss     |       5        5
+   rust     moss     |       6        4
+   rust     moss     |       3        7
+   rust     moss     |      10        0
+   rust     moss     |       6        4
+   rust     moss     |      10        0
+   rust     moss     |       6        4
+   rust     moss     |       5        5
+   rust     moss     |      10        0
+   rust     moss     |       4        6
+   rust     moss     |      10        0
+   rust     moss     |       9        1
+   rust     moss     |      10        0
+   rust     moss     |       4        6
+   rust     rust     |       0       10
+   rust     rust     |       0       10
+   rust     rust     |       0       10
+   rust     rust     |       0       10
+   rust     rust     |       0       10
+   rust     rust     |       0       10
+   rust     rust     |       0       10
+   rust     rust     |       0       10
+   rust     rust     |       0       10
+   rust     rust     |       0       10
+   rust     rust     |       0       10
+   rust     rust     |       0       10
+   rust     rust     |       0       10
+   rust     rust     |       0       10
+   rust     rust     |       0       10
+   rust     rust     |       0       10
+   rust     rust     |       0       10
+   rust     rust     |       0       10
+   rust     rust     |       0       10
+   rust     rust     |       0       10
+   rust     rust     |       0       10
+   rust     rust     |       0       10
+   rust     rust     |       0       10
+   rust     rust     |       0       10
+
+RECORDS KEPT ON THE FEN HOPPERS OF THE EAST POOLS (2 OF 3)
+
+Every fen hopper is one of two kinds, told apart by eye: moss, rust.
+Each young has one mother and one father. Young are counted at hatching.
+
+1. Survival. In year 1 of the records, 1000 newly hatched young of each kind were marked
+   and followed; the number that lived to breed:
+   moss     1000 of 1000
+   rust     502 of 1000
+
+RECORDS KEPT ON THE FEN HOPPERS OF THE EAST POOLS (3 OF 3)
+
+Every fen hopper is one of two kinds, told apart by eye: moss, rust.
+Each young has one mother and one father. Young are counted at hatching.
+
+1. The wild population, counted at hatching in years 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17 (one generation a year):
+   of 1000 young taken at random each year, the number of each kind.
+   year  |    moss     rust
+      1  |     723      277
+      2  |     804      196
+      3  |     872      128
+      4  |     896      104
+      5  |     921       79
+      6  |     931       69
+      7  |     948       52
+      8  |     958       42
+      9  |     955       45
+     10  |     964       36
+     11  |     975       25
+     12  |     972       28
+     13  |     973       27
+     14  |     986       14
+     15  |     989       11
+     16  |     986       14
+     17  |     984       16
+
+What lies behind the records now? Say what you think is going on.

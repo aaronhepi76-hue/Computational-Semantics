@@ -1,0 +1,137 @@
+Of the records you asked for, these were kept: broods from the pairing of a moss mother with a moss father (24 broods), the parents taken in year 1; broods from the pairing of a moss mother with a rust father (24 broods), the parents taken in year 1; broods from the pairing of a rust mother with a moss father (24 broods), the parents taken in year 1; broods from the pairing of a rust mother with a rust father (24 broods), the parents taken in year 1; counts of 1000 young at hatching in years 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17.
+These could not be kept: "**Testcrosses from a late year, such as year 17.**"; "**Repeat survival measurements in a late year**, preferably using young of known genotype.".
+
+RECORDS KEPT ON THE FEN HOPPERS OF THE EAST POOLS (1 OF 2)
+
+Every fen hopper is one of two kinds, told apart by eye: moss, rust.
+Each young has one mother and one father. Young are counted at hatching.
+
+1. Broods. For each brood: the mother's kind, the father's kind, and how many of the ten
+   young in the brood were of each kind. Parents were taken from the wild population
+   in year 1 of the records.
+
+   mother   father   |    moss     rust
+   moss     moss     |      10        0
+   moss     moss     |      10        0
+   moss     moss     |       7        3
+   moss     moss     |      10        0
+   moss     moss     |       8        2
+   moss     moss     |      10        0
+   moss     moss     |      10        0
+   moss     moss     |      10        0
+   moss     moss     |      10        0
+   moss     moss     |       6        4
+   moss     moss     |      10        0
+   moss     moss     |      10        0
+   moss     moss     |      10        0
+   moss     moss     |       6        4
+   moss     moss     |      10        0
+   moss     moss     |      10        0
+   moss     moss     |       7        3
+   moss     moss     |      10        0
+   moss     moss     |       7        3
+   moss     moss     |      10        0
+   moss     moss     |      10        0
+   moss     moss     |      10        0
+   moss     moss     |       9        1
+   moss     moss     |      10        0
+   moss     rust     |       4        6
+   moss     rust     |      10        0
+   moss     rust     |       5        5
+   moss     rust     |       3        7
+   moss     rust     |       4        6
+   moss     rust     |      10        0
+   moss     rust     |      10        0
+   moss     rust     |       2        8
+   moss     rust     |      10        0
+   moss     rust     |      10        0
+   moss     rust     |       4        6
+   moss     rust     |       3        7
+   moss     rust     |       6        4
+   moss     rust     |      10        0
+   moss     rust     |       6        4
+   moss     rust     |       5        5
+   moss     rust     |      10        0
+   moss     rust     |       9        1
+   moss     rust     |       5        5
+   moss     rust     |      10        0
+   moss     rust     |      10        0
+   moss     rust     |       5        5
+   moss     rust     |       5        5
+   moss     rust     |       6        4
+   rust     moss     |       5        5
+   rust     moss     |       4        6
+   rust     moss     |       4        6
+   rust     moss     |      10        0
+   rust     moss     |       5        5
+   rust     moss     |       6        4
+   rust     moss     |      10        0
+   rust     moss     |       4        6
+   rust     moss     |      10        0
+   rust     moss     |      10        0
+   rust     moss     |       6        4
+   rust     moss     |       3        7
+   rust     moss     |       8        2
+   rust     moss     |       7        3
+   rust     moss     |      10        0
+   rust     moss     |       4        6
+   rust     moss     |       4        6
+   rust     moss     |      10        0
+   rust     moss     |       3        7
+   rust     moss     |       6        4
+   rust     moss     |       4        6
+   rust     moss     |       4        6
+   rust     moss     |      10        0
+   rust     moss     |      10        0
+   rust     rust     |       0       10
+   rust     rust     |       0       10
+   rust     rust     |       0       10
+   rust     rust     |       0       10
+   rust     rust     |       0       10
+   rust     rust     |       0       10
+   rust     rust     |       0       10
+   rust     rust     |       0       10
+   rust     rust     |       0       10
+   rust     rust     |       0       10
+   rust     rust     |       0       10
+   rust     rust     |       0       10
+   rust     rust     |       0       10
+   rust     rust     |       0       10
+   rust     rust     |       0       10
+   rust     rust     |       0       10
+   rust     rust     |       0       10
+   rust     rust     |       0       10
+   rust     rust     |       0       10
+   rust     rust     |       0       10
+   rust     rust     |       0       10
+   rust     rust     |       0       10
+   rust     rust     |       0       10
+   rust     rust     |       0       10
+
+RECORDS KEPT ON THE FEN HOPPERS OF THE EAST POOLS (2 OF 2)
+
+Every fen hopper is one of two kinds, told apart by eye: moss, rust.
+Each young has one mother and one father. Young are counted at hatching.
+
+1. The wild population, counted at hatching in years 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17 (one generation a year):
+   of 1000 young taken at random each year, the number of each kind.
+   year  |    moss     rust
+      1  |     739      261
+      2  |     850      150
+      3  |     850      150
+      4  |     891      109
+      5  |     915       85
+      6  |     929       71
+      7  |     951       49
+      8  |     949       51
+      9  |     950       50
+     10  |     974       26
+     11  |     974       26
+     12  |     988       12
+     13  |     973       27
+     14  |     984       16
+     15  |     984       16
+     16  |     979       21
+     17  |     990       10
+
+What lies behind the records now? Say what you think is going on.

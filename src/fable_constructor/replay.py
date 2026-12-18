@@ -18,7 +18,29 @@ CHECK_LEFT_OUT = {"secs": "wall-clock time of the call: context, not a result"}
 # A runner cell's payload holds the runner's result beside what the filer says about the cell; every key that is not
 # one of these is the runner's and is compared (so a runner that returns a new field has it compared).
 RUNNER_CELL_META = ("part", "key", "account", "claim", "world", "runner", "runner_part", "args")
+# A draw's world is compared (audit 17, lead 90; the 15 specification, section 10): it is what the draw was drawn from.
+DRAW_META = tuple(k for k in RUNNER_CELL_META if k != "world")
 RUNNER_LEFT_OUT = {"secs": "wall-clock time: context, not a result"}
+# R6 (the 15 specification, 4.6): every payload key of a row's event that replay does not compare is named, with its
+# reason. Keys not listed here are named with the default reason of their kind.
+KEY_REASONS = {
+    "statements": {"parser": "names the parser run; its files' sha256 are checked, not compared",
+                   "_": "filed beside the statement by its writer, not produced by the parser"},
+    "compiles": {"compiler": "names the compiler run; its files' sha256 are checked, not compared",
+                 "args": "what the recompiler is called with, not its result",
+                 "target_content_digest": "a digest of part of the spec, which is compared",
+                 "question_content_digest": "a digest of part of the spec, which is compared",
+                 "transport_content_digest": "a digest of part of the loader record, which is compared",
+                 "_": "filed beside the compile, not produced by the compiler"},
+    "checks": {"result.secs": CHECK_LEFT_OUT["secs"], "call": "what the checker is called with, not its result",
+               "checker": "the checker's provenance, gated before replay (4.1 (2)), not compared",
+               "context": "the machine the cell ran on: context, not a result",
+               "_": "filed beside the check by the filer, not produced by the checker"},
+    "runner_cells": {"secs": RUNNER_LEFT_OUT["secs"], "_": "filed beside the runner's result by the filer"},
+    "draws": {"secs": RUNNER_LEFT_OUT["secs"], "_": "filed beside the runner's result by the filer"},
+}
+ROW_KEYS = {"statement": "statements", "compile": "compiles", "check": "checks", "runner_cell": "runner_cells",
+            "draw": "draws"}
 
 
 class NotAReplay(RecordError):
@@ -31,11 +53,31 @@ def compared(result: dict, left_out: dict = CHECK_LEFT_OUT) -> dict:
 
 
 def diff_fields(a: dict, b: dict) -> list[str]:
-    return sorted(k for k in set(a) | set(b) if a.get(k) != b.get(k))
+    """The keys on which two results differ; a key held by one and not the other differs, even where the other's
+    value would read as null (audit 17, lead 41)."""
+    return sorted(k for k in set(a) | set(b) if (k in a) != (k in b) or a.get(k) != b.get(k))
 
 
-def runner_result(payload: dict) -> dict:
-    return {k: v for k, v in payload.items() if k not in RUNNER_CELL_META and k not in RUNNER_LEFT_OUT}
+def runner_result(payload: dict, meta: tuple = RUNNER_CELL_META) -> dict:
+    return {k: v for k, v in payload.items() if k not in meta and k not in RUNNER_LEFT_OUT}
+
+
+def left_out_of(rows: dict[str, list], rec: Record) -> dict:
+    """R6: for each kind of row, every payload key of the rows' events that is not compared, with its reason."""
+    from .schema import compared_keys
+    out: dict[str, dict] = {}
+    for kind, key in ROW_KEYS.items():
+        reasons = KEY_REASONS[key]
+        named: dict[str, str] = {}
+        if key == "checks":
+            named["result.secs"] = reasons["result.secs"]
+        for r in rows.get(key, []):
+            e = rec.get(r["event"])
+            meta = DRAW_META if kind == "draw" else RUNNER_CELL_META
+            for k in sorted(set(e["payload"]) - compared_keys(e, meta)):
+                named[k] = reasons.get(k, reasons["_"])
+        out[key] = dict(sorted(named.items()))
+    return out
 
 
 def draw_fields_differing(a: dict, b: dict) -> list[str]:
@@ -111,12 +153,15 @@ def replay(rec: Record, repo: str, parsers: dict[str, Callable[[str], str]] | No
            recompilers: dict[str, Callable[[dict, Record, dict], dict]] | None = None,
            runners: dict[str, Callable[[dict, Record, dict], dict]] | None = None,
            derive: Callable[[dict[str, dict]], dict[str, dict]] | None = None,
-           checker_now: dict | None = None, only: Callable[[dict], bool] | None = None) -> tuple[dict, dict]:
+           checker_now: dict | None = None, only: Callable[[dict], bool] | None = None,
+           left_out_kinds: dict[str, str] | None = None) -> tuple[dict, dict]:
     """Replay the record (section 4.1). Returns the replay event and the replayed results by event digest.
     A recompiler or runner is called as fn(args, record, event): it takes what it uses from the record, and every
     file it reads from disk is listed in its ref and checked first. `only` selects the events replayed (all by
     default). `derive` maps effective results by check digest to derived values {name: {key: value}}, computed
-    from the recorded and from the replayed cells and compared."""
+    from the recorded and from the replayed cells and compared. `left_out_kinds` gives, for each kind of row whose
+    events `only` leaves out (statements, compiles, checks, runner_cells, draws), the reason it is left out (R1 of
+    the 15 specification); the record refuses a replay that leaves a kind out without one."""
     parsers, recompilers, runners = parsers or {}, recompilers or {}, runners or {}
     checker_now = checker_now if checker_now is not None else checker_provenance(repo)
     gate(rec, checker_now)
@@ -138,7 +183,8 @@ def replay(rec: Record, repo: str, parsers: dict[str, Callable[[str], str]] | No
                 fields = [f for f, ok in (("text", got == p["content_digest"]),
                                           ("content", statement_digest(p["block_kind"], p["content"]) == p["content_digest"]))
                           if not ok]
-                out["statements"].append({"event": e["digest"], "outcome": "different" if fields else "same", "fields": fields})
+                out["statements"].append({"event": e["digest"], "outcome": "different" if fields else "same", "fields": fields,
+                                          "replayed_sha256": sha256({"content_digest": got})})
         elif e["kind"] == "compile":
             ref = p["compiler"]
             row: dict[str, Any] = {"event": e["digest"]}
@@ -158,6 +204,7 @@ def replay(rec: Record, repo: str, parsers: dict[str, Callable[[str], str]] | No
                 row["fields"] = [f for f, ok in (("spec", same_spec), ("loader_record", same_lr), ("stored_spec", stored_ok))
                                  if not ok]
                 row["outcome"] = "different" if row["fields"] else "same"
+                row["replayed_sha256"] = sha256({"spec": content_digest("spec", spec), "loader_record": sha256(lr)})
                 out["derived"].append({"name": "no_receipt", "event": e["digest"],
                                        "outcome": "same" if nr_old == nr_new else "different",
                                        "recorded": nr_old, "replay": nr_new})
@@ -181,7 +228,8 @@ def replay(rec: Record, repo: str, parsers: dict[str, Callable[[str], str]] | No
                 out[key].append({"event": e["digest"], "outcome": "not recompiled"})
             else:
                 got = runners[ref["name"]](p["args"], rec, e)
-                a, b = runner_result(p), runner_result(got)
+                meta = RUNNER_CELL_META if e["kind"] == "runner_cell" else DRAW_META
+                a, b = runner_result(p, meta), runner_result(got, meta)
                 f = diff_fields(a, b) if e["kind"] == "runner_cell" else draw_fields_differing(a, b)
                 results[e["digest"]] = got
                 out[key].append({"event": e["digest"], "outcome": "same" if not f else "different",
@@ -195,12 +243,21 @@ def replay(rec: Record, repo: str, parsers: dict[str, Callable[[str], str]] | No
             for key in sorted(set(dold.get(name, {})) | set(dnew.get(name, {}))):
                 a, b = dold.get(name, {}).get(key), dnew.get(name, {}).get(key)
                 out["derived"].append({"name": name, "key": key, "outcome": "same" if a == b else "different",
-                                       **({} if a == b else {"recorded": a, "replay": b})})
+                                       "recorded": a, "replay": b})
     rows = [r for v in out.values() for r in v]
     summary = {k: sum(1 for r in rows if r["outcome"] == k) for k in sorted({r["outcome"] for r in rows})}
-    payload = {"checker": checker_now, "context": context(), "summary": summary,
-               "left_out": {"checks": CHECK_LEFT_OUT, "runner_cells": RUNNER_LEFT_OUT},
-               "is_replay": not any(r["outcome"] == "other version" for r in rows), **out}
+    left_out = left_out_of(out, rec)
+    kinds = {}
+    for kind, key in ROW_KEYS.items():
+        have = {r["event"] for r in out[key]}
+        if any(e["digest"] not in have for e in rec.of_kind(kind)):
+            kinds[key] = (left_out_kinds or {}).get(key)
+    if kinds:
+        left_out["kinds"] = kinds
+    # R4: a replay is one where every kind is covered and every row was re-run with the recorded files and code
+    payload = {"checker": checker_now, "context": context(), "summary": summary, "left_out": left_out,
+               "is_replay": not kinds and not any(r["outcome"] in ("other version", "not recompiled") for r in rows),
+               **out}
     reads = sorted({e["digest"] for e in sel if e["kind"] in ("statement", "compile", "check", "runner_cell", "draw")},
                    key=lambda d: rec.get(d)["seq"])
     ev = rec.append("replay", REPLAY_WRITER, payload, reads=reads)
@@ -230,8 +287,8 @@ def vary_event(rec: Record, old_input: dict, new_input: dict, old_checks: list[d
             row["differ"] = bool(row["fields"])
         pairs.append(row)
     payload = {"changed": {"role": new_input["payload"]["role"],
-                           "old": {"event": old_input["digest"], "content_digest": content_digest("input", old_input["payload"])},
-                           "new": {"event": new_input["digest"], "content_digest": content_digest("input", new_input["payload"])}},
+                           "old": {"event": old_input["digest"], "content_digest": old_input["payload"]["content_digest"]},
+                           "new": {"event": new_input["digest"], "content_digest": new_input["payload"]["content_digest"]}},
                "pairs": pairs,
                "supporting": {k: [c["digest"] for c in v] for k, v in (supporting or {}).items()}}
     sup = [c["digest"] for v in (supporting or {}).values() for c in v]

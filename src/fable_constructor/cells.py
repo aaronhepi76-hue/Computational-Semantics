@@ -203,10 +203,19 @@ def run_recorded(rec: Record, check_payload_call: dict, source: dict) -> tuple[d
     """Run a check from what the record stores: the spec of a compile event, or a built_ir input. The stored
     object is digested again before it is used and refused if it no longer has its recorded digest (ruling 1)."""
     p = source["payload"]
+    # audit 17, leads 34 and 35: a call that cannot be repeated from the record is refused here, before the timed
+    # call, so that it is never filed (or replayed) as an error cell
+    _call_kwargs(check_payload_call)
     if source["kind"] == "compile":
         if content_digest("spec", p["spec"]) != p["spec_content_digest"]:
             raise RecordError("content_digest", "the stored spec no longer has its recorded digest", source["seq"])
+        if check_payload_call["indices_passed"]:
+            if load_compact_spec(json.loads(json.dumps(p["spec"]))).indices.model_dump(mode="json") != \
+                    check_payload_call["indices"]:
+                raise RecordError("indices_differ", "the loader's indices for the stored spec are not the recorded ones")
         return with_rerun(lambda: _run_spec(p["spec"], check_payload_call))
+    if check_payload_call["indices_passed"]:
+        raise RecordError("call_not_replayable", "indices passed with built IR are not stored")
     if content_digest("input", {"role": p["role"], "value": p["value"]}) != p.get("content_digest"):
         raise RecordError("content_digest", "the stored built IR no longer has its recorded digest", source["seq"])
     return with_rerun(lambda: _run_built_ir(p["value"], check_payload_call))

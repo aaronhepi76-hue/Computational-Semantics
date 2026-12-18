@@ -96,6 +96,7 @@ class Record:
         self.path, self.head_path, self.clock = path, path + ".head", clock
         self.events: list[dict] = _events if _events is not None else []
         self.by_digest: dict[str, dict] = {e["digest"]: e for e in self.events}
+        self._schema_state = None   # the 15 specification's state, built on the first append
         if _events is None:
             if os.path.exists(path):
                 raise RecordError("log_exists", f"{path} already holds a log; load it instead")
@@ -121,11 +122,20 @@ class Record:
             ev.pop("boundary")
         validate(ev, self.events, self.by_digest)
         ev["digest"] = event_digest(ev)
+        # record schema 1 (the 15 specification, 6.4): the rules above keep their codes; every break of the schema's
+        # properties is then refused, the property as the code
+        from . import schema
+        if self._schema_state is None:
+            self._schema_state = schema.State()
+            for e in self.events:
+                self._schema_state.add(e)
+        schema.refuse(ev, self._schema_state)
         line = canonical(ev).decode("ascii")
         with open(self.path, "a", encoding="ascii") as f:
             f.write(line + "\n")
         self.events.append(ev)
         self.by_digest[ev["digest"]] = ev
+        self._schema_state.add(ev)
         with open(self.head_path, "w") as f:
             json.dump({"seq": ev["seq"], "digest": ev["digest"]}, f)
         return ev
@@ -133,9 +143,11 @@ class Record:
     # ------------------------------------------------------------------ load
 
     @classmethod
-    def load(cls, path: str, clock: Callable[[], str] = utc_now) -> "Record":
+    def load(cls, path: str, clock: Callable[[], str] = utc_now, schema: int = 0) -> "Record":
         """Read a log: every field present, every event digest and `prev` recomputed, every event re-validated,
-        then the last event compared with the head file (decision 13b). Refused at the first mismatch."""
+        then the last event compared with the head file (decision 13b). Refused at the first mismatch. The rules
+        are those the logs on file were written under (schema 0); with `schema=1`, every event is also checked
+        against the 15 specification's properties and the log refused at the first break (6.4)."""
         events: list[dict] = []
         by: dict[str, dict] = {}
         with open(path, encoding="ascii") as f:
@@ -152,6 +164,12 @@ class Record:
                 if ev["digest"] != event_digest(ev):
                     raise RecordError("digest_mismatch", "the event's digest is not the digest of its fields", ev["seq"])
                 validate(ev, events, by)
+                if schema == 1:
+                    from . import schema as S
+                    if not events:
+                        st = S.State()
+                    S.refuse_line(ev, st, line.rstrip("\n"))
+                    st.add(ev)
                 events.append(ev)
                 by[ev["digest"]] = ev
         if not os.path.exists(path + ".head"):

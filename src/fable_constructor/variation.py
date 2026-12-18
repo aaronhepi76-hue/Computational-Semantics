@@ -14,6 +14,7 @@ from fable_constructor.applier import apply_family  # noqa: F401  (the applier, 
 from fable_constructor.derive import acceptance
 from fable_constructor.record import Record
 
+# Kept for readers of M6's code; the rule is now the schema's (fable_constructor.schema: CELL_KINDS, VERDICT_KINDS).
 CELL_KINDS = ("compile", "job_set", "check", "runner_cell")
 NOT_BEFORE = ("check", "runner_cell", "replay", "vary", "search")
 
@@ -74,24 +75,20 @@ def operator_outputs(rec: Record) -> list[dict]:
 
 def record_check(rec: Record, family_digest: str) -> list[str]:
     """B4: every operator output is marked blind, reads only its sources and the family of operators, is filed
-    before the first compile, job set, check and runner cell, and reads nothing derived from a cell."""
-    outs = operator_outputs(rec)
-    first = min([e["seq"] for e in rec.events if e["kind"] in CELL_KINDS], default=None)
+    before the first compile, job set, check and runner cell, and reads nothing derived from a cell. Since record
+    schema 1 (the 15 specification, ruling A4 of its reading) this is a call into the schema's O1 to O3, with the
+    schema's list of verdict-bearing events; the family read is also checked to be the one named here."""
+    from fable_constructor import schema as S
+    st = S.State()
     bad = []
-    for e in outs:
-        p = e["payload"]
-        op = p.get("operator")
-        meta = op if isinstance(op, dict) else p
-        if meta.get("kind") != "blind":
-            bad.append(f"seq {e['seq']}: not marked blind")
-        srcs = set(meta.get("sources") or [])
-        if set(e["reads"]) != srcs | {family_digest}:
-            bad.append(f"seq {e['seq']}: reads {len(e['reads'])} events, not its sources and the family alone")
-        if first is not None and e["seq"] > first:
-            bad.append(f"seq {e['seq']}: filed after the first cell (seq {first})")
-        kinds = {rec.get(d)["kind"] for d in _closure(rec, e["reads"])}
-        if kinds & set(NOT_BEFORE):
-            bad.append(f"seq {e['seq']}: its reads reach {sorted(kinds & set(NOT_BEFORE))}")
+    for e in rec.events:
+        if S.blind_subject(e) and e["kind"] in ("statement", "refusal"):
+            out: list[dict] = []
+            S._operator(e, st, out.append)
+            bad += [f"seq {e['seq']}: {b['property']}: {b['required']}" for b in out]
+            if e["writer"]["as"] == "operator" and family_digest not in e["reads"]:
+                bad.append(f"seq {e['seq']}: reads a family of operators other than {family_digest}")
+        st.add(e)
     return bad
 
 

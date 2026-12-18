@@ -1,0 +1,24 @@
+M10 phase A (14 specification, 12.1). Written by m10_driver.py.
+
+Record sets of the main arm's tables: R1, R2_1.1, R2_1.2, R2_2.1, R2_2.2, R2_3.1, R2_3.2, R2_4.1, R2_4.2, T1, T2, T3
+Record sets of the outside arm's tables: R1, T1, T2, T3
+Proposers: p1, p2, p3, p4
+Reader worlds 26, fills 36, operator outputs 42 (144 duplicates), accounts 104
+
+Notes:
+- P1R2a.fen_hopper_recessive_rust: no fill under `any` (every survive and start line from words, or the world's kinds are not the records')
+- P1R2a.fen_hopper_recessive_rust: no fill under `single` (every survive and start line from words, or the world's kinds are not the records')
+- P1R2b.fen_hopper_recessive: no fill under `any` (every survive and start line from words, or the world's kinds are not the records')
+- P1R2b.fen_hopper_recessive: no fill under `single` (every survive and start line from words, or the world's kinds are not the records')
+- P2R1a.random_mating_year1_fluke: no fill under `any` (every survive and start line from words, or the world's kinds are not the records')
+- P2R1a.random_mating_year1_fluke: no fill under `single` (every survive and start line from words, or the world's kinds are not the records')
+- P2R1b.deficit_year1: no fill under `any` (every survive and start line from words, or the world's kinds are not the records')
+- P2R1b.deficit_year1: no fill under `single` (every survive and start line from words, or the world's kinds are not the records')
+- P2R1b.random_mating_year1: no fill under `any` (every survive and start line from words, or the world's kinds are not the records')
+- P2R1b.random_mating_year1: no fill under `single` (every survive and start line from words, or the world's kinds are not the records')
+- P2R2b.selection_survival_only: no fill under `any` (every survive and start line from words, or the world's kinds are not the records')
+- P2R2b.selection_survival_only: no fill under `single` (every survive and start line from words, or the world's kinds are not the records')
+- P2R2b.selection_total_cost_s_1_2: no fill under `any` (every survive and start line from words, or the world's kinds are not the records')
+- P2R2b.selection_total_cost_s_1_2: no fill under `single` (every survive and start line from words, or the world's kinds are not the records')
+- P2R2b.selection_total_cost_s_11_20: no fill under `any` (every survive and start line from words, or the world's kinds are not the records')
+- P2R2b.selection_total_cost_s_11_20: no fill under `single` (every survive and start line from words, or the world's kinds are not the records')

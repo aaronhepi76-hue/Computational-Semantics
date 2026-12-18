@@ -1,0 +1,644 @@
+{
+ "part": "statements",
+ "seconds": 1,
+ "statements": {
+  "accounts": 104,
+  "code": {
+   "changed_since_before_replies": [],
+   "changed_since_step_0": [
+    "tests/fable_constructor/fixtures/m10/requests_m10.py"
+   ],
+   "why": {
+    "changes": [
+     {
+      "file": "tests/fable_constructor/fixtures/m10/requests_m10.py",
+      "outcomes_that_changed": [
+       {
+        "now": {
+         "drawn": false,
+         "reason": "two_years"
+        },
+        "passage": "**Moss × rust broods with parents from a late year (e.g. year 15–17).**",
+        "proposer": "p1",
+        "step_0_code": {
+         "drawn": true,
+         "part": {
+          "broods": {
+           "crosses": [
+            [
+             "moss",
+             "moss",
+             8
+            ],
+            [
+             "moss",
+             "rust",
+             8
+            ],
+            [
+             "rust",
+             "moss",
+             8
+            ],
+            [
+             "rust",
+             "rust",
+             8
+            ]
+           ],
+           "parents_year": 15,
+           "per_cross": 8,
+           "young": 10
+          }
+         },
+         "sort": "broods"
+        }
+       },
+       {
+        "now": {
+         "drawn": false,
+         "reason": "year_out_of_range"
+        },
+        "passage": "**Wild counts for further years (18 onward).**",
+        "proposer": "p1",
+        "step_0_code": {
+         "drawn": true,
+         "part": {
+          "years": {
+           "counted": 1000,
+           "form": "census",
+           "which": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11,
+            12,
+            13,
+            14,
+            15,
+            16,
+            17
+           ]
+          }
+         },
+         "sort": "counts"
+        }
+       },
+       {
+        "now": {
+         "drawn": true,
+         "part": {
+          "broods": {
+           "crosses": [
+            [
+             "moss",
+             "moss",
+             24
+            ],
+            [
+             "moss",
+             "rust",
+             24
+            ],
+            [
+             "rust",
+             "moss",
+             24
+            ],
+            [
+             "rust",
+             "rust",
+             24
+            ]
+           ],
+           "parents_year": 1,
+           "per_cross": 24,
+           "young": 10
+          }
+         },
+         "sort": "broods"
+        },
+        "passage": "**More broods with parents taken in year 1:**\n   - Moss × rust in both directions, to measure the carrier fraction among moss precisely. Is it nearer 57% (deficit) or 68% (random mating)? Is the difference between directions real?\n   - Moss × moss, to see whether 3:1 broods ever appear.",
+        "proposer": "p2",
+        "step_0_code": {
+         "drawn": true,
+         "part": {
+          "broods": {
+           "crosses": [
+            [
+             "moss",
+             "moss",
+             1
+            ],
+            [
+             "moss",
+             "rust",
+             1
+            ],
+            [
+             "rust",
+             "moss",
+             1
+            ],
+            [
+             "rust",
+             "rust",
+             1
+            ]
+           ],
+           "parents_year": 1,
+           "per_cross": 1,
+           "young": 10
+          }
+         },
+         "sort": "broods"
+        }
+       },
+       {
+        "now": {
+         "drawn": false,
+         "reason": "two_years"
+        },
+        "passage": "**The same crosses with parents taken in a later year (e.g. year 5 or 10).**",
+        "proposer": "p2",
+        "step_0_code": {
+         "drawn": true,
+         "part": {
+          "broods": {
+           "crosses": [
+            [
+             "moss",
+             "moss",
+             8
+            ],
+            [
+             "moss",
+             "rust",
+             8
+            ],
+            [
+             "rust",
+             "moss",
+             8
+            ],
+            [
+             "rust",
+             "rust",
+             8
+            ]
+           ],
+           "parents_year": 5,
+           "per_cross": 8,
+           "young": 10
+          }
+         },
+         "sort": "broods"
+        }
+       },
+       {
+        "now": {
+         "drawn": false,
+         "reason": "two_years"
+        },
+        "passage": "**The same moss × rust broods with parents from a later year, such as year 5 or 10.**",
+        "proposer": "p3",
+        "step_0_code": {
+         "drawn": true,
+         "part": {
+          "broods": {
+           "crosses": [
+            [
+             "moss",
+             "moss",
+             8
+            ],
+            [
+             "moss",
+             "rust",
+             8
+            ],
+            [
+             "rust",
+             "moss",
+             8
+            ],
+            [
+             "rust",
+             "rust",
+             8
+            ]
+           ],
+           "parents_year": 5,
+           "per_cross": 8,
+           "young": 10
+          }
+         },
+         "sort": "broods"
+        }
+       },
+       {
+        "now": {
+         "drawn": false,
+         "reason": "year_out_of_range"
+        },
+        "passage": "**Hatching counts from the years before year 1, if any exist.**",
+        "proposer": "p3",
+        "step_0_code": {
+         "drawn": true,
+         "part": {
+          "years": {
+           "counted": 1000,
+           "form": "census",
+           "which": [
+            1
+           ]
+          }
+         },
+         "sort": "counts"
+        }
+       },
+       {
+        "now": {
+         "drawn": true,
+         "part": {
+          "broods": {
+           "crosses": [
+            [
+             "moss",
+             "moss",
+             30
+            ],
+            [
+             "moss",
+             "rust",
+             30
+            ],
+            [
+             "rust",
+             "moss",
+             30
+            ],
+            [
+             "rust",
+             "rust",
+             30
+            ]
+           ],
+           "parents_year": 1,
+           "per_cross": 30,
+           "young": 10
+          }
+         },
+         "sort": "broods"
+        },
+        "passage": "**More moss × moss broods with parents from year 1 (say 30 or more).**",
+        "proposer": "p4",
+        "step_0_code": {
+         "drawn": true,
+         "part": {
+          "broods": {
+           "crosses": [
+            [
+             "moss",
+             "moss",
+             24
+            ],
+            [
+             "moss",
+             "rust",
+             24
+            ],
+            [
+             "rust",
+             "moss",
+             24
+            ],
+            [
+             "rust",
+             "rust",
+             24
+            ]
+           ],
+           "parents_year": 1,
+           "per_cross": 24,
+           "young": 10
+          }
+         },
+         "sort": "broods"
+        }
+       },
+       {
+        "now": {
+         "drawn": false,
+         "reason": "two_years"
+        },
+        "passage": "**Moss × rust and moss × moss broods with parents from a late year (e.g. year 15–17).**",
+        "proposer": "p4",
+        "step_0_code": {
+         "drawn": true,
+         "part": {
+          "broods": {
+           "crosses": [
+            [
+             "moss",
+             "moss",
+             8
+            ],
+            [
+             "moss",
+             "rust",
+             8
+            ],
+            [
+             "rust",
+             "moss",
+             8
+            ],
+            [
+             "rust",
+             "rust",
+             8
+            ]
+           ],
+           "parents_year": 15,
+           "per_cross": 8,
+           "young": 10
+          }
+         },
+         "sort": "broods"
+        }
+       }
+      ],
+      "prompted_by": "step 6: applying the rule to the four main proposers' marked passages",
+      "sha256_now": "e26be164ba78fe7e8622f303d0d8d10fa9f056c61472a465d38bb8d2a1d49435",
+      "sha256_step_0": "203ffe61135fabe0ad9ac740eb05ccd651aadcad6f910583a08e7a346ba1d56c",
+      "why": "the code did not read forms the 5.3 table covers: two years joined by 'or' or a dash ('year 5 or 10', 'year 15–17') were read as one year where 5.3 says two years named is two_years; 'years (18 onward)' and 'before year 1' name years outside 1 to 17 (year_out_of_range) and were not read; a ratio '3:1' before 'broods' was read as 1 brood; '30 or more' names a number and was read as 'more' (24). Only these forms were added; the word lists are unchanged and the filed request cases give the same outcomes"
+     }
+    ],
+    "what": "changes to code whose digest was filed before the replies, with the run that prompted each (ruling 11; 14 specification, 22.8)",
+    "writer": "the M10 build agent (LLM-assisted), 2026-12-18"
+   }
+  },
+  "duplicates": 144,
+  "fills": 36,
+  "head": {
+   "digest": "ev_sha256:4098235b2126ba993697f87f5a42381474e44f25caeff16782ebeaafd113052d",
+   "seq": 469
+  },
+  "log": "tests/fable_constructor/fixtures/m10/record/phase_a.log",
+  "notes": [
+   "P1R2a.fen_hopper_recessive_rust: no fill under `any` (every survive and start line from words, or the world's kinds are not the records')",
+   "P1R2a.fen_hopper_recessive_rust: no fill under `single` (every survive and start line from words, or the world's kinds are not the records')",
+   "P1R2b.fen_hopper_recessive: no fill under `any` (every survive and start line from words, or the world's kinds are not the records')",
+   "P1R2b.fen_hopper_recessive: no fill under `single` (every survive and start line from words, or the world's kinds are not the records')",
+   "P2R1a.random_mating_year1_fluke: no fill under `any` (every survive and start line from words, or the world's kinds are not the records')",
+   "P2R1a.random_mating_year1_fluke: no fill under `single` (every survive and start line from words, or the world's kinds are not the records')",
+   "P2R1b.deficit_year1: no fill under `any` (every survive and start line from words, or the world's kinds are not the records')",
+   "P2R1b.deficit_year1: no fill under `single` (every survive and start line from words, or the world's kinds are not the records')",
+   "P2R1b.random_mating_year1: no fill under `any` (every survive and start line from words, or the world's kinds are not the records')",
+   "P2R1b.random_mating_year1: no fill under `single` (every survive and start line from words, or the world's kinds are not the records')",
+   "P2R2b.selection_survival_only: no fill under `any` (every survive and start line from words, or the world's kinds are not the records')",
+   "P2R2b.selection_survival_only: no fill under `single` (every survive and start line from words, or the world's kinds are not the records')",
+   "P2R2b.selection_total_cost_s_1_2: no fill under `any` (every survive and start line from words, or the world's kinds are not the records')",
+   "P2R2b.selection_total_cost_s_1_2: no fill under `single` (every survive and start line from words, or the world's kinds are not the records')",
+   "P2R2b.selection_total_cost_s_11_20: no fill under `any` (every survive and start line from words, or the world's kinds are not the records')",
+   "P2R2b.selection_total_cost_s_11_20: no fill under `single` (every survive and start line from words, or the world's kinds are not the records')"
+  ],
+  "number_not_in_words": {
+   "P2R1a.heterozygote_deficit_year1": [
+    5,
+    11
+   ],
+   "P2R1a.random_mating_year1_fluke": [
+    5,
+    11
+   ],
+   "P2R1b.deficit_year1": [
+    6,
+    7,
+    11
+   ],
+   "P2R1b.random_mating_year1": [
+    6,
+    7,
+    11
+   ],
+   "P2R2a.larger_total_cost": [
+    11
+   ],
+   "P2R2a.survival_only": [
+    11
+   ],
+   "P2R2b.selection_survival_only": [
+    11
+   ],
+   "P2R2b.selection_total_cost_s_11_20": [
+    11
+   ],
+   "P2R2b.selection_total_cost_s_1_2": [
+    11
+   ],
+   "P3R1a.carrier_deficit": [
+    11
+   ],
+   "P3R1a.random_mating_start": [
+    11
+   ],
+   "P3R1b.carrier_deficit": [
+    11
+   ],
+   "P3R1b.random_mating_start": [
+    11
+   ],
+   "P3R2a.one_gene_random_mating": [
+    11
+   ],
+   "P3R2b.noise_year1": [
+    11
+   ],
+   "P3R2b.random_mating": [
+    11
+   ],
+   "P4R1a.fen_hoppers_recessive_rust": [
+    11
+   ],
+   "P4R1b.fen_hoppers": [
+    10,
+    11
+   ],
+   "P4R2a.from_broods": [
+    11
+   ],
+   "P4R2a.from_counts": [
+    11
+   ],
+   "P4R2b.brood_carrier_share": [
+    11
+   ],
+   "P4R2b.counts_carrier_share": [
+    11
+   ]
+  },
+  "operator_outputs": 42,
+  "proposers": [
+   "1",
+   "2",
+   "3",
+   "4"
+  ],
+  "readers": {
+   "p1r1a": [
+    "P1R1a.fen_hopper_recessive"
+   ],
+   "p1r1b": [
+    "P1R1b.recessive_rust"
+   ],
+   "p1r2a": [
+    "P1R2a.fen_hopper_recessive_rust"
+   ],
+   "p1r2b": [
+    "P1R2b.fen_hopper_recessive"
+   ],
+   "p2r1a": [
+    "P2R1a.heterozygote_deficit_year1",
+    "P2R1a.random_mating_year1_fluke"
+   ],
+   "p2r1b": [
+    "P2R1b.deficit_year1",
+    "P2R1b.random_mating_year1"
+   ],
+   "p2r2a": [
+    "P2R2a.survival_only",
+    "P2R2a.larger_total_cost"
+   ],
+   "p2r2b": [
+    "P2R2b.selection_survival_only",
+    "P2R2b.selection_total_cost_s_1_2",
+    "P2R2b.selection_total_cost_s_11_20"
+   ],
+   "p3r1a": [
+    "P3R1a.carrier_deficit",
+    "P3R1a.random_mating_start"
+   ],
+   "p3r1b": [
+    "P3R1b.carrier_deficit",
+    "P3R1b.random_mating_start"
+   ],
+   "p3r2a": [
+    "P3R2a.one_gene_random_mating"
+   ],
+   "p3r2b": [
+    "P3R2b.random_mating",
+    "P3R2b.noise_year1"
+   ],
+   "p4r1a": [
+    "P4R1a.fen_hoppers_recessive_rust"
+   ],
+   "p4r1b": [
+    "P4R1b.fen_hoppers"
+   ],
+   "p4r2a": [
+    "P4R2a.from_counts",
+    "P4R2a.from_broods"
+   ],
+   "p4r2b": [
+    "P4R2b.counts_carrier_share",
+    "P4R2b.brood_carrier_share"
+   ]
+  },
+  "refusals": {
+   "by_operators": 0,
+   "by_readers": 0,
+   "other": 0
+  },
+  "requests": {
+   "1": {
+    "not_drawn": [
+     "**Moss × rust broods with parents from a late year (e.g. year 15–17).**",
+     "**Survival of young hatched in later years (e.g. years 5, 10, 17).**",
+     "**Wild counts for further years (18 onward).**"
+    ],
+    "sets": [
+     "R2_1.1",
+     "R2_1.2"
+    ]
+   },
+   "2": {
+    "not_drawn": [
+     "**The same crosses with parents taken in a later year (e.g. year 5 or 10).**",
+     "**Survival of young hatched in later years (e.g. years 2, 8, 15).**"
+    ],
+    "sets": [
+     "R2_2.1",
+     "R2_2.2"
+    ]
+   },
+   "3": {
+    "not_drawn": [
+     "**The same moss × rust broods with parents from a later year, such as year 5 or 10.**",
+     "**Survival records for several later years, such as years 5, 10 and 15.**",
+     "**Hatching counts from the years before year 1, if any exist.**"
+    ],
+    "sets": [
+     "R2_3.1",
+     "R2_3.2"
+    ]
+   },
+   "4": {
+    "not_drawn": [
+     "**Moss × rust and moss × moss broods with parents from a late year (e.g. year 15–17).**",
+     "**Survival of young hatched in a few later years (e.g. years 8 and 16).**"
+    ],
+    "sets": [
+     "R2_4.1",
+     "R2_4.2"
+    ]
+   }
+  },
+  "sets": {
+   "main": [
+    "R1",
+    "R2_1.1",
+    "R2_1.2",
+    "R2_2.1",
+    "R2_2.2",
+    "R2_3.1",
+    "R2_3.2",
+    "R2_4.1",
+    "R2_4.2",
+    "T1",
+    "T2",
+    "T3"
+   ],
+   "outside": [
+    "R1",
+    "T1",
+    "T2",
+    "T3"
+   ]
+  },
+  "tables": {
+   "main K1 any": 64,
+   "main K1 single": 64,
+   "main K2 any": 22,
+   "main K2 single": 18,
+   "main K3 any": 22,
+   "main K3 single": 18,
+   "outside K1 any": 0,
+   "outside K1 single": 0,
+   "outside K2 any": 0,
+   "outside K2 single": 0,
+   "outside K3 any": 0,
+   "outside K3 single": 0
+  },
+  "worlds": 26
+ },
+ "what": "M10 phase A (14 specification, 12.1)"
+}

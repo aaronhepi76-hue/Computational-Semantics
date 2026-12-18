@@ -1,4 +1,4 @@
-Files brought in from the reading of the M10 specification (.superpowers/bridge/m10_build/audit_scratch/), copied
+Files brought in from the reading of the M10 specification (the reading's working files, which are not in the repository), copied
 unchanged on 2026-12-18 by the M10 build agent (LLM-assisted). Their writer is the second reader of the specification,
 as model; it had read the specification and the bench first, so it is not a clean writer (14 specification, decision 1).
 

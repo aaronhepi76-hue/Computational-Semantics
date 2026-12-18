@@ -1,0 +1,38 @@
+A case of the no_receipt mark (fix round 1, ruling 3; review finding 2.10): the runner's step written as its text, and the same quantity with its factors in another order.
+```
+problem P
+  text: words
+  family fa: Wa
+  rivals: E F I H
+end
+world Wa
+  heredity copying
+  locus A: D d
+  per-organism 2
+  survive DD 1/2
+  survive Dd 3/4
+  survive dd 1
+  start D 1/10
+  run 40
+end
+account E the next share as the runner's step
+  replicator: locus A
+  span: 1
+  quantity q(R) = sum(freq(g)*survive(g)*share(g,R)) / sum(freq(g)*survive(g))
+  claim predicts next q over fa
+end
+account F the next share, factors in another order
+  replicator: locus A
+  span: 1
+  quantity q(R) = sum(share(g,R)*survive(g)*freq(g)) / sum(freq(g)*survive(g))
+  claim predicts next q over fa
+end
+account I the ratio as the runner's step
+  quantity q(R) = sum(freq(g)*survive(g)*share(g,R)) / (p(R) * sum(freq(g)*survive(g)))
+  claim follows change q over fa
+end
+account H the ratio, factors in another order
+  quantity q(R) = sum(share(g,R)*survive(g)*freq(g)) / (p(R) * sum(survive(g)*freq(g)))
+  claim follows change q over fa
+end
+```

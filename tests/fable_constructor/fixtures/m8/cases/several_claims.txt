@@ -1,0 +1,50 @@
+A case of the comparisons (c1b) and (c2) (fix round 1, ruling 3): accounts that state one quantity over two families, or two quantities.
+```
+problem P
+  text: words
+  family fa: Wa
+  family fb: Wb
+  rivals: A B C D
+end
+world Wa
+  heredity copying
+  locus A: D d
+  per-organism 2
+  survive DD 1/2
+  survive Dd 3/4
+  survive dd 1
+  start D 1/10
+  run 40
+end
+world Wb
+  heredity copying
+  locus A: D d
+  per-organism 2
+  survive DD 1/2
+  survive Dd 3/4
+  survive dd 1
+  pass Dd D 9/10
+  start D 1/10
+  run 40
+end
+account A the ratio over two families
+  quantity copies(R) = sum(freq(g)*survive(g)*share(g,R)) / (p(R) * sum(freq(g)*survive(g)))
+  claim follows change copies over fa
+  claim follows change copies over fb
+end
+account B two quantities
+  quantity copies(R) = sum(freq(g)*survive(g)*share(g,R)) / (p(R) * sum(freq(g)*survive(g)))
+  quantity carriers(R) = sum(freq(g)*survive(g)*count(g,R)/2) / (p(R) * sum(freq(g)*survive(g)))
+  claim follows change copies over fa
+  claim follows change carriers over fb
+end
+account C the ratio once
+  quantity spread(R) = sum(freq(g)*survive(g)*share(g,R)) / (p(R) * sum(freq(g)*survive(g)))
+  claim follows change spread over fa
+end
+account D carriers over two families
+  quantity carriers(R) = sum(freq(g)*survive(g)*count(g,R)/2) / (p(R) * sum(freq(g)*survive(g)))
+  claim follows change carriers over fa
+  claim follows change carriers over fb
+end
+```

@@ -1,0 +1,24 @@
+A case of the quoting rule (fix round 1, ruling 3): a quotation that ends where the sheet's word goes on after an apostrophe.
+```
+problem P
+  text: the tail   # "the peacock's tail"
+  text: the bird   # "the peacock"
+  text: the rivals   # "a gene"
+  family F: W
+  rivals: A
+end
+world W
+  heredity copying
+  locus A: D d
+  per-organism 2
+  survive DD 1/2
+  survive Dd 3/4
+  survive dd 1
+  start D 1/10
+  run 40
+end
+account A a reading
+  quantity q(R) = sum(freq(g)*survive(g)*share(g,R)) / (p(R) * sum(freq(g)*survive(g)))
+  claim follows change q over F
+end
+```

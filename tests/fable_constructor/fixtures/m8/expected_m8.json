@@ -111,8 +111,47 @@
   },
   "checker_case": {
    "_run": "the driver's first run on checker_case.txt at strengthened_v1/pos (2026-12-18), seen before this entry",
-   "nine_marked_column": "pres_on_marked_cells_only differs from expected_m5.json's V9 in the rows W1, W5 and W1+W5 only, where M5 adds O_anch by its stated mark O_fair_passing (stated_marks.json), which M8 does not apply; the textual mark alone gives G there"
+   "nine_marked_column": "pres_on_marked_cells_only differs from expected_m5.json's V9 in the rows W1, W5 and W1+W5 only, where M5 adds O_anch by its stated mark O_fair_passing (stated_marks.json), which M8 does not apply; the textual mark alone gives G there",
+   "nine_marked_rows": [["W1"], ["W5"], ["W1", "W5"]],
+   "nine_marked_m5": ["G", "O_anch"],
+   "nine_marked_m8": ["G"]
   }
+ },
+ "filed_fix_round_1": {
+  "_when": "fix round 1 (2026-12-18), after the review of the build (.superpowers/bridge/m8_build/review.md) and after the run of record of stage 2 was seen; written with the cases under fixtures/m8/cases/ before the code of the round was written and before the driver first ran on those cases. The trial reply's entry and the checker case's marked rows restate what was filed after a run (filed_after_run) in the form the tests read.",
+  "started_with": {
+   "_note": "the orchestrating session's corrected started_with.json (review finding 2.5): what was sent is sheet.txt without its last byte",
+   "sheet_sha256_is_of": "fixtures/m8/sheet.txt",
+   "sent_sha256_is_of": "fixtures/m8/sheet.txt without its last byte",
+   "sent_bytes": 9799
+  },
+  "apostrophe": {
+   "file": "fixtures/m8/cases/apostrophe.txt",
+   "quoting": {"the peacock's tail": ["T4.2"]},
+   "quotations_not_found": ["the peacock", "a gene"],
+   "why": "an apostrophe is a word character (decision 9), so a quotation ending where the sheet's word goes on after an apostrophe quotes nothing"
+  },
+  "several_claims": {
+   "file": "fixtures/m8/cases/several_claims.txt",
+   "prefix": "CASES",
+   "against_X": {
+    "CASES.A": {"c1b expressions": ["X.Gb"], "c1b expressions, first rule": [], "c2 value": ["X.Gb"], "c2 value, first rule": [], "c2 sign": ["X.Gb"], "c2 sign, first rule": []},
+    "CASES.B": {"c1b expressions": [], "c1b expressions, first rule": [], "c2 value": [], "c2 value, first rule": [], "c2 sign": [], "c2 sign, first rule": []},
+    "CASES.C": {"c1b expressions": ["X.Gb"], "c1b expressions, first rule": ["X.Gb"], "c2 value": ["X.Gb"], "c2 value, first rule": ["X.Gb"], "c2 sign": ["X.Gb"], "c2 sign, first rule": ["X.Gb"]},
+    "CASES.D": {"c1b expressions": ["X.Ob"], "c1b expressions, first rule": [], "c2 value": ["X.Ob"], "c2 value, first rule": [], "c2 sign": ["X.Ob"], "c2 sign, first rule": []}
+   },
+   "within": {"c1b expressions": [["CASES.A", "CASES.C"]], "c1b expressions, first rule": []},
+   "why": "the rule as it now stands compares the set of an account's distinct quantities (c1b) or asks every claim of each account to agree with some claim of the other (c2); the first rule matched claims in number and order"
+  },
+  "marks": {
+   "file": "fixtures/m8/cases/marks.txt",
+   "prefix": "CASES",
+   "holds_in": "every pool world but X.B1 (not applicable there), for CASES.E, CASES.F, CASES.I and CASES.H",
+   "no_receipt_on_every_holding_cell_T1_and_T2": ["CASES.E", "CASES.I"],
+   "no_receipt_on_no_cell": ["CASES.F", "CASES.H"],
+   "why": "no_receipt is decided by the quantity's text (decision 16; review finding 2.10): E and I write the runner's step as its text, F and H the same quantity with its factors in another order"
+  },
+  "trial_reply_first_rule": "TRIAL's accounts have one claim each, so each against_X row under the first rule of (c1b) and (c2) equals its row under the rule as it now stands (filed_after_run.trial_reply.against_X)"
  },
  "changed": []
 }

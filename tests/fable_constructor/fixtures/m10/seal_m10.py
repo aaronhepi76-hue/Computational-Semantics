@@ -4,16 +4,31 @@
     seal_m10.py capture <folder>                  read the client's output on standard input; write it (raw.txt)
                                                   and the reply's text (reply.txt) into the folder; print only the
                                                   token counts
-    seal_m10.py check <folder> --try K            write world.l5 (the reply's statements text) and check.json into
-                                                  the folder; write seal/commitment.json (try K) in the repository;
-                                                  print one line: `accepted <commitment>` or
-                                                  `refused <codes> <commitment>`
-    seal_m10.py draw <folder> SET...              draw each set (R1, R2_<n>.<i>, T1, T2, T3); R sets are written to
-                                                  draws/ and records/ in the repository, T sets into the folder
-                                                  only; print `drawn <set>` or `refused <set> <code>` per set
-    seal_m10.py release <folder> T1 T2 T3         copy the T draws from the folder into draws/; print `released <set>`
-    seal_m10.py open <folder> --try K             copy world.l5, salt.txt and reply.txt into opened/try<K>/; print
-                                                  `opened try<K> matches true|false`
+    seal_m10.py check <folder> --try K --files D  write world.l5 (the reply's statements text) and check.json into
+                                                  the folder; write D/seal/commitment.json (try K); print one line:
+                                                  `accepted <commitment>` or `refused <codes> <commitment>`
+    seal_m10.py draw <folder> SET... --files D    draw each set (R1, R2_<n>.<i>, R2_o<n>.<i>, T1, T2, T3); R sets are
+                                                  written to D/draws/ and D/records/, T sets into the folder only;
+                                                  print `drawn <set>` or `refused <set> <code>` per set
+    seal_m10.py release <folder> T1 T2 T3 --files D
+                                                  copy the T draws from the folder into D/draws/, only if the checks
+                                                  below hold; print `released <set>`, or one line
+                                                  `refused release <code>` and copy nothing
+    seal_m10.py open <folder> --try K --files D   copy world.l5, salt.txt and reply.txt into D/opened/try<K>/; compare
+                                                  the folder's salt and world with try K's commitment as filed in
+                                                  D/seal/commitment.json; print
+                                                  `opened try<K> matches true|false against seal/commitment.json try<K> <commitment>`
+
+D is the folder of the run's files: the repository's fixture folder (tests/fable_constructor/fixtures/m10) or, for
+the tests, a scratch folder. It is named by `--files` and by nothing else: a command that writes outside the sealed
+folder refuses without it (prints `refused <command> no_files_folder`, exits 1, writes nothing). Before fix round 1
+this was the environment variable M10_OUT with the fixture folder as its default (review A3).
+
+`release` copies only if: D/report/phase_a_statements.json exists (`no_statements_report`); D/record/phase_a.log
+loads and holds the event that report names as its head (`statements_not_in_record`); the accepted try's
+commitment named by the record's `sealed_world` input at or before that head is the accepted try's in
+D/seal/commitment.json (`commitment_differs`); the folder's salt and world give that commitment
+(`world_differs`); and each T draw in the folder names it (`draw_names_other_commitment`).
 
 Nothing else of the folder is printed. The raw output of the client (raw.txt), which may carry a model name, never
 leaves the folder.
@@ -49,8 +64,8 @@ OTHER_SIX = ("years_not_17", "kinds_out_of_range", "kind_too_rare", "cannot_draw
 ON_FILE_SOURCES = (os.path.join(HERE, "..", "m9", "m9.l5"),)
 ON_FILE_IDS = ("G1", "G2", "N1", "N2", "H1", "C1", "C2", "C3", "C4")
 SHEET = os.path.join(HERE, "sheets", "sealing.txt")
-# where the step outputs are written: this folder, or (for the tests only) the folder M10_OUT names
-OUT = os.environ.get("M10_OUT", HERE)
+# where the step outputs are written: the folder `--files` names (fix round 1, ruling 3); set by main()
+OUT: str | None = None
 
 
 # ------------------------------------------------------------------------------------------------ helpers
@@ -337,33 +352,93 @@ def write_round1() -> None:
         f.write(t.replace("{records}", r))
 
 
-def cmd_release(folder: str, names: list[str]) -> int:
+def _accepted_filed() -> dict | None:
+    path = os.path.join(OUT, "seal", "commitment.json")
+    if not os.path.exists(path):
+        return None
+    acc = [t for t in json.load(open(path))["tries"] if t["accepted"]]
+    return acc[0] if len(acc) == 1 else None
+
+
+def release_refusal(folder: str, names: list[str]) -> str | None:
+    """The first code that stops a release (the module's docstring), or None."""
+    from fable_constructor.record import Record, RecordError
+    rp = os.path.join(OUT, "report", "phase_a_statements.json")
+    if not os.path.exists(rp):
+        return "no_statements_report"
+    head = json.load(open(rp, encoding="utf-8"))["statements"]["head"]
+    try:
+        rec = Record.load(os.path.join(OUT, "record", "phase_a.log"))
+    except (OSError, RecordError):
+        return "statements_not_in_record"
+    if not (0 <= head["seq"] < len(rec.events) and rec.events[head["seq"]]["digest"] == head["digest"]):
+        return "statements_not_in_record"
+    before = [e for e in rec.events[:head["seq"] + 1] if e["kind"] == "input"]
+    acc_tries = {e["payload"]["value"]["try"] for e in before
+                 if e["payload"].get("role") == "seal_check" and e["payload"]["value"]["accepted"]}
+    named = [e["payload"]["value"]["commitment"] for e in before
+             if e["payload"].get("role") == "sealed_world" and e["payload"]["value"]["try"] in acc_tries]
+    filed = _accepted_filed()
+    if len(named) != 1 or filed is None or named[0] != filed["commitment"]:
+        return "commitment_differs"
+    c = filed["commitment"]
+    if not seal.matches(_salt(folder), open(os.path.join(folder, "world.l5"), "rb").read(), c):
+        return "world_differs"
     for name in names:
-        if not name.startswith("T"):
-            raise SystemExit("only the held-out sets are released")
+        if json.load(open(os.path.join(folder, "draws", f"{name}.json")))["sealed"] != c:
+            return "draw_names_other_commitment"
+    return None
+
+
+def cmd_release(folder: str, names: list[str]) -> int:
+    if not names or any(not n.startswith("T") for n in names):
+        print("refused release not_held_out")
+        return 1
+    why = release_refusal(folder, names)
+    if why:
+        print(f"refused release {why}")
+        return 1
+    for name in names:
         shutil.copy(os.path.join(folder, "draws", f"{name}.json"), os.path.join(OUT, "draws", f"{name}.json"))
         print(f"released {name}")
     return 0
 
 
 def cmd_open(folder: str, try_no: int) -> int:
+    path = os.path.join(OUT, "seal", "commitment.json")
+    filed = [t for t in json.load(open(path))["tries"] if t["try"] == try_no] if os.path.exists(path) else []
+    if len(filed) != 1:
+        print("refused open no_filed_commitment")
+        return 1
+    c = filed[0]["commitment"]
     out = os.path.join(OUT, "opened", f"try{try_no}")
     os.makedirs(out, exist_ok=True)
     for f in ("world.l5", "salt.txt", "reply.txt"):
         if os.path.exists(os.path.join(folder, f)):
             shutil.copy(os.path.join(folder, f), os.path.join(out, f))
     wb = open(os.path.join(folder, "world.l5"), "rb").read()
-    c = json.load(open(os.path.join(folder, "check.json")))["commitment"]
     ok = seal.matches(_salt(folder), wb, c)
-    print(f"opened try{try_no} matches {'true' if ok else 'false'}")
+    print(f"opened try{try_no} matches {'true' if ok else 'false'} against seal/commitment.json try{try_no} {c}")
     return 0
 
 
 def main(argv: list[str]) -> int:
+    global OUT
     if len(argv) < 3:
         print(__doc__)
         return 2
-    cmd, folder, rest = argv[1], os.path.abspath(argv[2]), argv[3:]
+    args = list(argv[1:])
+    files = None
+    if "--files" in args:
+        i = args.index("--files")
+        files = os.path.abspath(args[i + 1]) if i + 1 < len(args) else None
+        del args[i:i + 2]
+    cmd, folder, rest = args[0], os.path.abspath(args[1]), args[2:]
+    if cmd in ("check", "draw", "release", "open"):
+        if files is None or not os.path.isdir(files):
+            print(f"refused {cmd} no_files_folder")
+            return 1
+        OUT = files
     if cmd == "salt":
         return cmd_salt(folder)
     if cmd == "capture":

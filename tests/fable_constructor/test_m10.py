@@ -113,11 +113,14 @@ def test_seal_check_codes():
     assert S.check_world("")[0] == ["no_reply"]
 
 
-def _run_seal(args: list[str], folder: str, out: str, stdin: str | None = None) -> str:
-    env = {**os.environ, "PYTHONPATH": os.path.join(REPO, "src"), "M10_OUT": out}
-    r = subprocess.run([PY, os.path.join(M10, "seal_m10.py"), *args], input=stdin, capture_output=True, text=True,
-                       env=env, cwd=folder, timeout=600)
-    assert r.returncode == 0, r.stderr
+def _run_seal(args: list[str], folder: str, out: str | None, stdin: str | None = None, code: int = 0) -> str:
+    """seal_m10.py with `--files out` (fix round 1, ruling 3); out None runs the default, which names no folder."""
+    env = {**os.environ, "PYTHONPATH": os.path.join(REPO, "src")}
+    env.pop("M10_OUT", None)
+    extra = ["--files", out] if out is not None and args[0] in ("check", "draw", "release", "open") else []
+    r = subprocess.run([PY, os.path.join(M10, "seal_m10.py"), *args, *extra], input=stdin, capture_output=True,
+                       text=True, env=env, cwd=folder, timeout=600)
+    assert r.returncode == code, r.stderr
     return r.stdout
 
 
@@ -142,9 +145,12 @@ def test_seal_pipeline_prints_only_codes(tmp_path):
     assert os.path.exists(os.path.join(folder, "draws", "T1.json"))
     msg = open(os.path.join(out, "messages", "round1.txt"), encoding="utf-8").read()
     assert "{records}" not in msg and "moss" in msg and "OF 1" not in msg
-    _run_seal(["release", folder, "T1", "T2", "T3"], str(tmp_path), out)
-    assert os.path.exists(os.path.join(out, "draws", "T3.json"))
-    assert _run_seal(["open", folder, "--try", "1"], str(tmp_path), out).strip() == "opened try1 matches true"
+    # no phase-A statements report here: the release refuses (fix round 1, ruling 3; the fixture run releases)
+    assert _run_seal(["release", folder, "T1", "T2", "T3"], str(tmp_path), out, code=1).strip() == (
+        "refused release no_statements_report")
+    assert not os.path.exists(os.path.join(out, "draws", "T3.json"))
+    assert _run_seal(["open", folder, "--try", "1"], str(tmp_path), out).strip() == (
+        f"opened try1 matches true against seal/commitment.json try1 {c}")
     com = json.load(open(os.path.join(out, "seal", "commitment.json")))
     assert com["tries"][0]["commitment"] == c and com["tries"][0]["sent_bytes"] == len(
         open(os.path.join(M10, "sheets", "sealing.txt"), "rb").read()) - 1
@@ -321,6 +327,57 @@ def test_units_and_the_readings_quotations():
     assert U.strip_md("snake_case and 2*3") == "snake_case and 2*3"
 
 
+def test_seal_commands_refuse_without_a_files_folder(tmp_path):
+    """Fix round 1, ruling 3: run as by default (no --files), no command that writes outside the sealed folder
+    writes anything; each prints `refused <command> no_files_folder` and exits 1. The repository's fixture folder is
+    unchanged."""
+    folder = str(tmp_path / "sealed")
+    before = {f: os.path.getmtime(os.path.join(dp, f)) for dp, _, fs in os.walk(M10) for f in fs
+              if "__pycache__" not in dp}
+    _run_seal(["salt", folder], str(tmp_path), None)
+    for args in (["check", folder, "--try", "1"], ["draw", folder, "R1"], ["release", folder, "T1"],
+                 ["open", folder, "--try", "1"]):
+        assert _run_seal(args, str(tmp_path), None, code=1).strip() == f"refused {args[0]} no_files_folder"
+    after = {f: os.path.getmtime(os.path.join(dp, f)) for dp, _, fs in os.walk(M10) for f in fs
+             if "__pycache__" not in dp}
+    assert before == after
+    assert sorted(os.listdir(folder)) == ["salt.txt"]
+
+
+def test_seal_release_and_open_refuse(tmp_path):
+    """Fix round 1, ruling 3: `release` refuses with no phase-A statements report, with a record that does not hold
+    the report's head, with a filed commitment other than the record's, and with a folder whose world was replaced;
+    `open` refuses a try with no filed commitment and compares with the filed commitment, not the folder's own
+    check.json."""
+    tmp = str(tmp_path)
+    folder, files = _fixture_run(tmp)
+    assert _run_seal(["release", folder, "T1"], tmp, files, code=1).strip() == "refused release no_statements_report"
+    assert _run_seal(["release", folder, "R1"], tmp, files, code=1).strip() == "refused release not_held_out"
+    _driver(["phase-a-statements"], files, tmp)
+    com_p = os.path.join(files, "seal", "commitment.json")
+    com = open(com_p).read()
+    c = json.loads(com)["tries"][0]["commitment"]
+    open(com_p, "w").write(com.replace(c, "0" * 64))
+    assert _run_seal(["release", folder, "T1"], tmp, files, code=1).strip() == "refused release commitment_differs"
+    line = _run_seal(["open", folder, "--try", "1"], tmp, files).strip()
+    assert line == "opened try1 matches false against seal/commitment.json try1 " + "0" * 64
+    assert _run_seal(["open", folder, "--try", "2"], tmp, files, code=1).strip() == "refused open no_filed_commitment"
+    open(com_p, "w").write(com)
+    wp = os.path.join(folder, "world.l5")
+    w = open(wp, "rb").read()
+    open(wp, "wb").write(w + b"\n")
+    assert _run_seal(["release", folder, "T1"], tmp, files, code=1).strip() == "refused release world_differs"
+    open(wp, "wb").write(w)
+    lp = os.path.join(files, "record", "phase_a.log")
+    log = open(lp, encoding="utf-8").read()
+    open(lp, "w", encoding="utf-8").write(log.split("\n", 1)[1])
+    assert _run_seal(["release", folder, "T1"], tmp, files, code=1).strip() == "refused release statements_not_in_record"
+    open(lp, "w", encoding="utf-8").write(log)
+    assert not os.path.exists(os.path.join(files, "draws", "T1.json"))
+    assert _run_seal(["release", folder, "T1", "T2", "T3"], tmp, files).split() == [
+        "released", "T1", "released", "T2", "released", "T3"]
+
+
 # ------------------------------------------------------------------------------------------------ requests
 
 def test_request_rule_cases():
@@ -468,14 +525,22 @@ def test_driver_names_no_sealed_folder():
 
 def test_code_digests_are_those_filed():
     """Every file of the step-0 digests is as filed, or is listed in code_changes.json with the digest filed and its
-    digest now (ruling 11: a change is listed with the run that prompted it)."""
+    digest now (ruling 11: a change is listed with the run that prompted it). A file changed more than once has one
+    entry a change, in order: the first names the step-0 digest, each later one names the digest before it
+    (`sha256_before`), and the last names the digest now."""
     inp = json.load(open(os.path.join(M10, "inputs_m10.json"), encoding="utf-8"))
     p = os.path.join(M10, "code_changes.json")
-    changed = {c["file"]: c for c in json.load(open(p, encoding="utf-8"))["changes"]} if os.path.exists(p) else {}
+    changed: dict[str, list] = {}
+    for c in (json.load(open(p, encoding="utf-8"))["changes"] if os.path.exists(p) else []):
+        changed.setdefault(c["file"], []).append(c)
     for f, d in inp["code_digests"]["step_0"].items():
         now = hashlib.sha256(open(os.path.join(REPO, f), "rb").read()).hexdigest()
         if f in changed:
-            assert changed[f]["sha256_step_0"] == d and changed[f]["sha256_now"] == now, f
+            chain = changed[f]
+            assert chain[0]["sha256_step_0"] == d, f
+            for a, b in zip(chain, chain[1:]):
+                assert b["sha256_before"] == a["sha256_now"], f
+            assert chain[-1]["sha256_now"] == now, f
         else:
             assert now == d, f
 
@@ -505,7 +570,8 @@ def test_a_rate_replays_from_its_seeds():
 # ------------------------------------------------------------------------------------------------ what waits for replies
 
 def _driver(args: list[str], files: str, cwd: str) -> str:
-    env = {**os.environ, "PYTHONPATH": os.path.join(REPO, "src"), "M10_OUT": files}
+    env = {**os.environ, "PYTHONPATH": os.path.join(REPO, "src")}
+    env.pop("M10_OUT", None)
     r = subprocess.run([PY, os.path.join(M10, "m10_driver.py"), *args, "--files", files], capture_output=True, text=True,
                        env=env, cwd=cwd, timeout=1800)
     assert r.returncode == 0, r.stderr[-3000:]
@@ -562,6 +628,7 @@ def test_phase_a_and_c_on_fixture_files(tmp_path):
     assert st["statements"]["sets"]["main"] == ["R1", "R2_1.1", "R2_1.2", "T1", "T2", "T3"]
     assert st["statements"]["sets"]["outside"] == ["R1", "R2_o1.1", "R2_o1.2", "T1", "T2", "T3"]
     assert not os.path.exists(os.path.join(files, "draws", "T1.json"))
+    assert _run_seal(["release", folder, "T1", "T2", "T3"], tmp, None, code=1).strip() == "refused release no_files_folder"
     _run_seal(["release", folder, "T1", "T2", "T3"], tmp, files)
     _driver(["phase-a-cells"], files, tmp)
     rec = Record.load(os.path.join(files, "record", "phase_a.log"))
@@ -578,7 +645,9 @@ def test_phase_a_and_c_on_fixture_files(tmp_path):
     named = rep["survivors"]["criterion_named"]
     for rd in ("any", "single"):
         assert rep["survivors"]["arms"]["main"][f"{named} {rd}"]["kept"] == [f"P1R2b.W1.fill.{rd}"]
-    _run_seal(["open", folder, "--try", "1"], tmp, files)
+    line = _run_seal(["open", folder, "--try", "1"], tmp, files).strip()
+    c = json.load(open(os.path.join(files, "seal", "commitment.json")))["tries"][0]["commitment"]
+    assert line == f"opened try1 matches true against seal/commitment.json try1 {c}"
     _driver(["phase-c", "--runs", "2", "--rate-sets", "20", "--workers", "1"], files, tmp)
     pc = json.load(open(os.path.join(files, "report", "phase_c.json")))
     assert pc["tries"] == {"1": {"matches": True, "accepted": True}}
@@ -616,5 +685,24 @@ def test_marking_rule_gives_the_marked_passages():
         marked = json.load(open(os.path.join(M10, "requests", f"marked_p{n}.json"), encoding="utf-8"))["passages"]
         assert MK.mark(reply) == marked
         got = json.load(open(os.path.join(M10, "requests", f"p{n}.json"), encoding="utf-8"))
-        assert got == RQ.apply("", n, reply, marked, kinds)
+        now = RQ.apply("", n, reply, marked, kinds)
+        assert got.pop("rule") == "requests_m10 1" and now.pop("rule") == RQ.REQUESTS_VERSION
+        assert got == now
     assert MK.mark("No section here.\n\n- broods\n") is None
+
+
+def test_main_arm_requests_unchanged_by_fix_round_1():
+    """Fix round 1, ruling 9: every outcome of the main arm's marked passages (sort, part, reason, set, seed) is the
+    same under the rule as corrected (version 2) as under the version that made requests/p<n>.json (version 1)."""
+    kinds = json.load(open(os.path.join(M10, "records", "kinds.json")))["kinds"]
+    assert RQ.REQUESTS_VERSION == "requests_m10 2"
+    n_passages = 0
+    for n in (1, 2, 3, 4):
+        filed = json.load(open(os.path.join(M10, "requests", f"p{n}.json"), encoding="utf-8"))
+        assert filed["rule"] == "requests_m10 1"
+        for row in filed["passages"]:
+            out = RQ.rule(row["passage"], kinds)
+            assert out == {k: row[k] for k in out}, row["passage"]
+            assert ("reason" in row) == (not row["drawn"])
+            n_passages += 1
+    assert n_passages == 18

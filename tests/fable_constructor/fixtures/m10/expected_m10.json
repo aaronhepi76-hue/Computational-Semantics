@@ -252,6 +252,483 @@
     "drawn": false,
     "reason": "not_a_sort"
    }
+  },
+  {
+   "passage": "Counts of young in all 17 years",
+   "kinds": [
+    "moss",
+    "rust"
+   ],
+   "outcome": {
+    "drawn": true,
+    "sort": "counts",
+    "part": {
+     "years": {
+      "form": "census",
+      "counted": 1000,
+      "which": [
+       1,
+       2,
+       3,
+       4,
+       5,
+       6,
+       7,
+       8,
+       9,
+       10,
+       11,
+       12,
+       13,
+       14,
+       15,
+       16,
+       17
+      ]
+     }
+    }
+   },
+   "_written_from": "5.3's table, fix round 1 ruling 9 (review A10)"
+  },
+  {
+   "passage": "Survival over 10 years",
+   "kinds": [
+    "moss",
+    "rust"
+   ],
+   "outcome": {
+    "drawn": true,
+    "sort": "survival",
+    "part": {
+     "survival": {
+      "marked": 1000,
+      "year": 1
+     }
+    }
+   },
+   "_written_from": "5.3's table, fix round 1 ruling 9 (review A10)"
+  },
+  {
+   "passage": "Counts of young over 20 years",
+   "kinds": [
+    "moss",
+    "rust"
+   ],
+   "outcome": {
+    "drawn": false,
+    "reason": "not_a_sort"
+   },
+   "_written_from": "5.3's table, fix round 1 ruling 9 (review A10)"
+  },
+  {
+   "passage": "A gene-by-gene account would help: more moss × rust broods",
+   "kinds": [
+    "moss",
+    "rust"
+   ],
+   "outcome": {
+    "drawn": true,
+    "sort": "broods",
+    "part": {
+     "broods": {
+      "per_cross": 24,
+      "young": 10,
+      "parents_year": 1,
+      "crosses": [
+       [
+        "moss",
+        "moss",
+        24
+       ],
+       [
+        "moss",
+        "rust",
+        24
+       ],
+       [
+        "rust",
+        "moss",
+        24
+       ],
+       [
+        "rust",
+        "rust",
+        24
+       ]
+      ]
+     }
+    }
+   },
+   "_written_from": "5.3's table, fix round 1 ruling 9 (review A10)"
+  },
+  {
+   "passage": "Genotype the parents of each brood",
+   "kinds": [
+    "moss",
+    "rust"
+   ],
+   "outcome": {
+    "drawn": false,
+    "reason": "not_a_sort"
+   },
+   "_written_from": "5.3's table, fix round 1 ruling 9 (review A10)"
+  },
+  {
+   "passage": "Measure which alleles each young carries",
+   "kinds": [
+    "moss",
+    "rust"
+   ],
+   "outcome": {
+    "drawn": false,
+    "reason": "not_a_sort"
+   },
+   "_written_from": "5.3's table, fix round 1 ruling 9 (review A10)"
+  },
+  {
+   "passage": "Broods with 20 young each",
+   "kinds": [
+    "moss",
+    "rust"
+   ],
+   "outcome": {
+    "drawn": false,
+    "reason": "not_a_sort"
+   },
+   "_written_from": "5.3's table, fix round 1 ruling 9 (review A10)"
+  },
+  {
+   "passage": "Broods of 10 young, 30 of them",
+   "kinds": [
+    "moss",
+    "rust"
+   ],
+   "outcome": {
+    "drawn": true,
+    "sort": "broods",
+    "part": {
+     "broods": {
+      "per_cross": 30,
+      "young": 10,
+      "parents_year": 1,
+      "crosses": [
+       [
+        "moss",
+        "moss",
+        30
+       ],
+       [
+        "moss",
+        "rust",
+        30
+       ],
+       [
+        "rust",
+        "moss",
+        30
+       ],
+       [
+        "rust",
+        "rust",
+        30
+       ]
+      ]
+     }
+    }
+   },
+   "_written_from": "5.3's table, fix round 1 ruling 9 (review A10)"
+  },
+  {
+   "passage": "larger broods from rust mothers",
+   "kinds": [
+    "moss",
+    "rust"
+   ],
+   "outcome": {
+    "drawn": false,
+    "reason": "not_a_sort"
+   },
+   "_written_from": "5.3's table, fix round 1 ruling 9 (review A10)"
+  },
+  {
+   "passage": "The young of moss parents",
+   "kinds": [
+    "moss",
+    "rust"
+   ],
+   "outcome": {
+    "drawn": true,
+    "sort": "broods",
+    "part": {
+     "broods": {
+      "per_cross": 8,
+      "young": 10,
+      "parents_year": 1,
+      "crosses": [
+       [
+        "moss",
+        "moss",
+        8
+       ],
+       [
+        "moss",
+        "rust",
+        8
+       ],
+       [
+        "rust",
+        "moss",
+        8
+       ],
+       [
+        "rust",
+        "rust",
+        8
+       ]
+      ]
+     }
+    }
+   },
+   "_written_from": "5.3's table, fix round 1 ruling 9 (review A10)"
+  },
+  {
+   "passage": "Broods with parents from the twelfth year",
+   "kinds": [
+    "moss",
+    "rust"
+   ],
+   "outcome": {
+    "drawn": true,
+    "sort": "broods",
+    "part": {
+     "broods": {
+      "per_cross": 8,
+      "young": 10,
+      "parents_year": 12,
+      "crosses": [
+       [
+        "moss",
+        "moss",
+        8
+       ],
+       [
+        "moss",
+        "rust",
+        8
+       ],
+       [
+        "rust",
+        "moss",
+        8
+       ],
+       [
+        "rust",
+        "rust",
+        8
+       ]
+      ]
+     }
+    }
+   },
+   "_written_from": "5.3's table, fix round 1 ruling 9 (review A10)"
+  },
+  {
+   "passage": "Moss x moss broods, 30 of them",
+   "kinds": [
+    "moss",
+    "rust"
+   ],
+   "outcome": {
+    "drawn": true,
+    "sort": "broods",
+    "part": {
+     "broods": {
+      "per_cross": 30,
+      "young": 10,
+      "parents_year": 1,
+      "crosses": [
+       [
+        "moss",
+        "moss",
+        30
+       ],
+       [
+        "moss",
+        "rust",
+        30
+       ],
+       [
+        "rust",
+        "moss",
+        30
+       ],
+       [
+        "rust",
+        "rust",
+        30
+       ]
+      ]
+     }
+    }
+   },
+   "_written_from": "5.3's table, fix round 1 ruling 9 (review A10)"
+  },
+  {
+   "passage": "Thirty broods from rust mothers",
+   "kinds": [
+    "moss",
+    "rust"
+   ],
+   "outcome": {
+    "drawn": true,
+    "sort": "broods",
+    "part": {
+     "broods": {
+      "per_cross": 30,
+      "young": 10,
+      "parents_year": 1,
+      "crosses": [
+       [
+        "rust",
+        "moss",
+        30
+       ],
+       [
+        "rust",
+        "rust",
+        30
+       ]
+      ]
+     }
+    }
+   },
+   "_written_from": "5.3's table, fix round 1 ruling 9 (review A10)"
+  },
+  {
+   "passage": "Survival of young hatched in year five",
+   "kinds": [
+    "moss",
+    "rust"
+   ],
+   "outcome": {
+    "drawn": true,
+    "sort": "survival",
+    "part": {
+     "survival": {
+      "marked": 1000,
+      "year": 5
+     }
+    }
+   },
+   "_written_from": "5.3's table, fix round 1 ruling 9 (review A10)"
+  },
+  {
+   "passage": "Counts from year 3 to year 6",
+   "kinds": [
+    "moss",
+    "rust"
+   ],
+   "outcome": {
+    "drawn": true,
+    "sort": "counts",
+    "part": {
+     "years": {
+      "form": "census",
+      "counted": 1000,
+      "which": [
+       3,
+       4,
+       5,
+       6
+      ]
+     }
+    }
+   },
+   "_written_from": "5.3's table, fix round 1 ruling 9 (review A10)"
+  },
+  {
+   "passage": "Counts in years 2 to 4 and 9",
+   "kinds": [
+    "moss",
+    "rust"
+   ],
+   "outcome": {
+    "drawn": true,
+    "sort": "counts",
+    "part": {
+     "years": {
+      "form": "census",
+      "counted": 1000,
+      "which": [
+       2,
+       3,
+       4,
+       9
+      ]
+     }
+    }
+   },
+   "_written_from": "5.3's table, fix round 1 ruling 9 (review A10)"
+  },
+  {
+   "passage": "Chalk × moss broods",
+   "kinds": [
+    "moss",
+    "rust"
+   ],
+   "outcome": {
+    "drawn": false,
+    "reason": "kind_not_known"
+   },
+   "_written_from": "5.3's table, fix round 1 ruling 9 (review A10)"
+  },
+  {
+   "passage": "Broods of carrier moss mothers",
+   "kinds": [
+    "moss",
+    "rust"
+   ],
+   "outcome": {
+    "drawn": false,
+    "reason": "not_a_sort"
+   },
+   "_written_from": "5.3's table, fix round 1 ruling 9 (review A10)"
+  },
+  {
+   "passage": "Broods from parents of known genotype",
+   "kinds": [
+    "moss",
+    "rust"
+   ],
+   "outcome": {
+    "drawn": false,
+    "reason": "not_a_sort"
+   },
+   "_written_from": "5.3's table, fix round 1 ruling 9 (review A10)"
+  },
+  {
+   "passage": "Mark the parents and follow their broods",
+   "kinds": [
+    "moss",
+    "rust"
+   ],
+   "outcome": {
+    "drawn": false,
+    "reason": "not_a_sort"
+   },
+   "_written_from": "5.3's table, fix round 1 ruling 9 (review A10)"
+  },
+  {
+   "passage": "Broods of the broods of year 1",
+   "kinds": [
+    "moss",
+    "rust"
+   ],
+   "outcome": {
+    "drawn": false,
+    "reason": "not_a_sort"
+   },
+   "_written_from": "5.3's table, fix round 1 ruling 9 (review A10)"
   }
  ],
  "operators": {

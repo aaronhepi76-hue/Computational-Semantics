@@ -25,7 +25,7 @@ Steps 1 to 3: the sealed world (one try; at most three)
    (`unknown` where the output was not JSON). If the client fails or ends with no message, start it again once and
    say so when you hand back.
 
-3. PY M10/seal_m10.py check "$F" --try 1
+3. PY M10/seal_m10.py check "$F" --try 1 --files M10
    Writes F/world.l5, F/check.json and M10/seal/commitment.json (the try's commitment, its codes, the sheet's sha256,
    the sha256 and length of the bytes sent, the token counts; no model name). Prints exactly one line:
        accepted <commitment>
@@ -38,7 +38,7 @@ Steps 1 to 3: the sealed world (one try; at most three)
 
 Step 4: the first records
 
-4. PY M10/seal_m10.py draw "$F" R1 T1 T2 T3        (F: the accepted try's folder)
+4. PY M10/seal_m10.py draw "$F" R1 T1 T2 T3 --files M10        (F: the accepted try's folder)
    Prints four lines: `drawn R1`, `drawn T1`, `drawn T2`, `drawn T3` (or `refused <set> <code>`).
    Writes M10/draws/R1.json, M10/records/R1.txt, M10/records/kinds.json and M10/messages/round1.txt in the
    repository; T1 to T3 stay in F/draws/ until step 11b. Commit the four files in the repository.
@@ -54,5 +54,9 @@ Step 5: round 1 (both arms)
    entries in M10/replies/started_with_outside.json ("an outside model service"; no model or service name anywhere).
    Keep each conversation able to continue (step 8). Commit, then hand back: the M10 build agent marks requests
    (step 6).
+
+Since fix round 1 (ruling 3) the commands check, draw, release and open write only into the folder `--files` names
+and refuse without it (`refused <command> no_files_folder`); steps 3 and 4 were run before that, with the fixture
+folder as the default. salt and capture write only into F.
 
 The steps from 6 on are written out in M10's hand-backs as each is reached.

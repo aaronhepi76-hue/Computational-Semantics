@@ -1,5 +1,5 @@
 {
- "what": "changes to code whose digest was filed before the replies, with the run that prompted each (ruling 11; 14 specification, 22.8)",
+ "what": "changes to code whose digest was filed before the replies, with the run that prompted each (ruling 11; 14 specification, 22.8); an entry with sha256_before follows an earlier entry for the same file, whose sha256_now it names (fix round 1)",
  "writer": "the M10 build agent (LLM-assisted), 2026-12-18",
  "changes": [
   {
@@ -372,6 +372,23 @@
      }
     }
    ]
+  },
+  {
+   "file": "tests/fable_constructor/fixtures/m10/seal_m10.py",
+   "sha256_step_0": "3f9d02d6e2116d3810c2cefde1dfd55278566d30ecc6c64053a4fb8743e80a34",
+   "sha256_now": "495aad90d2b202cfadd2f82875e1c70fb798b59e36ad36ab09b6b38b5a9fff3e",
+   "prompted_by": "fix round 1, ruling 3 (review A3): the outputs were written to the fixture folder by default, release checked nothing, and open compared the world with the sealed folder's own check.json",
+   "why": "check, draw, release and open now write only into the folder --files names and refuse without it (the M10_OUT variable is gone); release copies only after the phase-A statements report exists, the record holds its head, the record's accepted commitment is the one in seal/commitment.json, the folder's salt and world give it and each T draw names it; open compares with the commitment filed in seal/commitment.json and prints which. check's and draw's computations are unchanged: the main arm's T1 to T3 were released (27befd0) before this change, so the release checks did not stand behind that release",
+   "outcomes_that_changed": []
+  },
+  {
+   "file": "tests/fable_constructor/fixtures/m10/requests_m10.py",
+   "sha256_before": "e26be164ba78fe7e8622f303d0d8d10fa9f056c61472a465d38bb8d2a1d49435",
+   "sha256_now": "2b041a474bbce9e09eb52c6b47ebac61696050b88038e5eb2e144330ada623d8",
+   "prompted_by": "fix round 1, ruling 9 (review A10): the rule read against 5.3's table again before the outside arm's requests are drawn",
+   "why": "forms where the code was not 5.3's table: a number of years of 10 to 17 was not_a_sort (5.3: more than 17 years); any passage naming a unit, gene, allele or genotype was not_a_sort (5.3: measuring units); a brood size other than 10 was read as a number of broods (5.3: other brood sizes are not_a_sort); the young of parents of named kinds were sort_not_decided (5.3: broods); ordinal words ('the twelfth year') and number words were not read; a number after the noun ('30 of them', '30 per cross') was not read; a range of years ('years 4–6', 'from year 3 to year 6') named only its ends; kind_not_known was not built; parents chosen otherwise than by kind and year, marking parents and broods of broods were not read. The version is now 'requests_m10 2'; the main arm's requests/p<n>.json were made by version 1",
+   "outcomes_that_changed": [],
+   "main_arm": "every outcome of the main arm's marked passages (requests/p1..p4.json) is the same under this code (asserted by test_main_arm_requests_unchanged_by_fix_round_1); the 21 cases added to expected_m10.json were written from 5.3's table"
   }
  ]
 }

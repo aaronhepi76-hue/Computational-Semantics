@@ -1,0 +1,156 @@
+Text 1 is written as two worlds. In `w_drive` a variant lowers its carriers' survival but spreads. In `w_hindered` a variant raises its carriers' survival but does not spread. The language has no way to show why a variant would be passed on in more or less than half the copies, so the `pass` lines and all the numbers are my own construction (a drive-like bias). They are not words from the texts. I checked by hand that the shares move the stated way at every generation.
+
+Text 2 can be read two ways, so it gets two blocks:
+- **`G_change`:** "what spreads is what gets copied more" means a share rises when its copying ratio is above 1.
+- **`G_copy`:** replicators are what copies are made from, and the account forecasts their exact shares.
+
+Text 3 becomes `O`. Its measure is how well the carriers survive, and it ignores how copies are passed on. In `w_agree` all three accounts agree. In `w_drive` and `w_hindered`, `O`'s claims fail and `G`'s hold.
+
+Text 4 also gets two problem blocks. "The peacock's tail is believed harmful" might mean the tail harms its carrier yet spreads (`text4_spread`). It might also only report a belief that the tail is harmful, with nothing said about spreading; that reading is modelled as a tail that harms and declines (`text4_belief`). The language cannot express "species", mating, or an optimum nesting date, since blending survival is linear. So "optimal nesting date can be displaced" is shown only as a variant away from the best date that spreads anyway (`w_nest`).
+
+```
+problem text1
+  text: some heritable variants spread while the organisms that carry them survive less often than others   # "some heritable variants spread while the organisms that carry them survive less often than others"
+  text: and some variants that help their carriers survive do not spread   # "and some variants that help their carriers survive do not spread"
+  family f_drive: w_drive   # "some heritable variants spread while the organisms that carry them survive less often than others"
+  family f_hindered: w_hindered   # "some variants that help their carriers survive do not spread"
+  family f_agree: w_agree
+  rivals: G_change G_copy O
+end
+
+world w_drive
+  heredity copying
+  locus A: D d
+  per-organism 2
+  survive DD 9/10   # "the organisms that carry them survive less often than others"
+  survive Dd 9/10   # "the organisms that carry them survive less often than others"
+  survive dd 1
+  pass Dd D 9/10
+  start D 1/10
+  run 30
+end
+
+world w_hindered
+  heredity copying
+  locus A: H h
+  per-organism 2
+  survive HH 11/10   # "variants that help their carriers survive"
+  survive Hh 11/10   # "variants that help their carriers survive"
+  survive hh 1
+  pass Hh H 1/4
+  start H 1/2
+  run 30
+end
+
+world w_agree
+  heredity copying
+  locus A: H h
+  per-organism 2
+  survive HH 11/10
+  survive Hh 11/10
+  survive hh 1
+  start H 1/2
+  run 30
+end
+
+problem text4_spread
+  text: Evolution optimizes neither species nor individual function but a gene's ability to spread against rivals   # "Evolution optimizes neither species nor individual function but a gene's ability to spread against rivals"
+  text: an optimal nesting date can be displaced, and the peacock's tail is believed harmful   # "an optimal nesting date can be displaced, and the peacock's tail is believed harmful"
+  family f_nest: w_nest   # "an optimal nesting date can be displaced"
+  family f_tail: w_tail   # "the peacock's tail is believed harmful"
+  rivals: G_change G_copy O
+end
+
+world w_nest
+  heredity copying
+  locus A: E e
+  per-organism 2
+  survive EE 19/20   # "an optimal nesting date can be displaced"
+  survive Ee 19/20   # "an optimal nesting date can be displaced"
+  survive ee 1
+  pass Ee E 3/4
+  start E 1/10
+  run 30
+end
+
+world w_tail
+  heredity copying
+  locus A: T t
+  per-organism 2
+  survive TT 4/5   # "the peacock's tail is believed harmful"
+  survive Tt 4/5   # "the peacock's tail is believed harmful"
+  survive tt 1
+  pass Tt T 9/10
+  start T 1/10
+  run 30
+end
+
+problem text4_belief
+  text: the peacock's tail is believed harmful   # "the peacock's tail is believed harmful"
+  family f_tail_harm: w_tail_harm   # "the peacock's tail is believed harmful"
+  rivals: G_change G_copy O
+end
+
+world w_tail_harm
+  heredity copying
+  locus A: T t
+  per-organism 2
+  survive TT 4/5   # "the peacock's tail is believed harmful"
+  survive Tt 4/5   # "the peacock's tail is believed harmful"
+  survive tt 1
+  start T 1/2
+  run 30
+end
+
+account G_change G gene-level
+  kind replicator: something of which copies are made, each copy made from an earlier copy, whose make-up can affect how many copies are made   # "something of which copies are made, each copy made from an earlier copy, whose make-up can affect how many copies are made"
+  kind vehicle: something a replicator is carried in, which lives or dies with the replicators in it   # "something a replicator is carried in, which lives or dies with the replicators in it"
+  quantity copied(R) = sum(freq(g) * survive(g) * share(g,R)) / (p(R) * sum(freq(g) * survive(g)))   # "what spreads is what gets copied more"
+  claim follows change copied over f_drive
+  claim follows change copied over f_hindered
+  claim follows change copied over f_agree
+  claim follows change copied over f_nest
+  claim follows change copied over f_tail
+  claim follows change copied over f_tail_harm
+  unchecked: an adaptation is for the replicators whose copying it raises, which need not be the vehicle's survival   # "an adaptation is for the replicators whose copying it raises, which need not be the vehicle's survival"
+  words: what spreads is what gets copied more; the organism is how copies are made and carried, not what is counted   # "what spreads is what gets copied more; the organism is how copies are made and carried, not what is counted"
+end
+
+account G_copy G gene-level
+  kind replicator: something of which copies are made, each copy made from an earlier copy, whose make-up can affect how many copies are made   # "something of which copies are made, each copy made from an earlier copy, whose make-up can affect how many copies are made"
+  kind vehicle: something a replicator is carried in, which lives or dies with the replicators in it   # "something a replicator is carried in, which lives or dies with the replicators in it"
+  replicator: locus A
+  span: 1
+  quantity next_share(R) = sum(freq(g) * survive(g) * share(g,R)) / sum(freq(g) * survive(g))   # "each copy made from an earlier copy"
+  claim predicts next next_share over f_drive
+  claim predicts next next_share over f_hindered
+  claim predicts next next_share over f_agree
+  claim predicts next next_share over f_nest
+  claim predicts next next_share over f_tail
+  claim predicts next next_share over f_tail_harm
+  update: next(R) = sum(freq(g) * survive(g) * share(g,R)) / sum(freq(g) * survive(g))
+  transport: glossary
+  unchecked: an adaptation is for the replicators whose copying it raises, which need not be the vehicle's survival   # "an adaptation is for the replicators whose copying it raises, which need not be the vehicle's survival"
+  words: the organism is how copies are made and carried, not what is counted   # "the organism is how copies are made and carried, not what is counted"
+end
+
+account O O organism-level
+  kind organism: something that lives or dies and leaves young that resemble it   # "something that lives or dies and leaves young that resemble it"
+  quantity carrier_survival(R) = sum(freq(g) * survive(g) * count(g,R)) / (2 * p(R) * sum(freq(g) * survive(g)))   # "what helps the organisms that carry it to survive and leave young"
+  claim follows change carrier_survival over f_drive
+  claim follows change carrier_survival over f_hindered
+  claim follows change carrier_survival over f_agree
+  claim follows change carrier_survival over f_nest
+  claim follows change carrier_survival over f_tail
+  claim follows change carrier_survival over f_tail_harm
+  unchecked: an adaptation is for the organism that carries it   # "an adaptation is for the organism that carries it"
+  words: what spreads is what helps the organisms that carry it to survive and leave young   # "what spreads is what helps the organisms that carry it to survive and leave young"
+end
+```
+
+**Expected outcomes:**
+- **`G_change` and `G_copy`:** they hold in every family.
+- **`O`:**
+  - It holds in `f_agree` and `f_tail_harm`, where nothing biases the passing of copies, so its measure equals `G_change`'s.
+  - It fails in `f_drive`, `f_nest` and `f_tail`. There, its measure for the variant is below 1 but the share rises.
+  - It fails in `f_hindered`. There, its measure is above 1 but the share falls.

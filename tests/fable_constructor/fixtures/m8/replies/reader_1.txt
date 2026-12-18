@@ -1,0 +1,86 @@
+The problem is Text 1. G and O are the two named accounts it is tested against. Text 4 is written as a third account, T4, because it is unnamed and can be read as an account of its own.
+
+```
+problem P1
+  text: some heritable variants spread while the organisms that carry them survive less often than others   # "some heritable variants spread while the organisms that carry them survive less often than others"
+  text: and some variants that help their carriers survive do not spread   # "and some variants that help their carriers survive do not spread"
+  family drive: W_drive
+  family mendel: W_plain
+  rivals: G O T4
+end
+
+world W_drive
+  heredity copying
+  locus A: D d
+  per-organism 2
+  survive DD 1/2
+  survive Dd 3/4
+  survive dd 1
+  pass Dd D 9/10
+  start D 1/10
+  run 40
+end
+
+world W_plain
+  heredity copying
+  locus A: D d
+  per-organism 2
+  survive DD 1/2
+  survive Dd 3/4
+  survive dd 1
+  start D 1/10
+  run 40
+end
+
+account G gene-level
+  kind replicator: something of which copies are made, each copy made from an earlier copy, whose make-up can affect how many copies are made   # "something of which copies are made, each copy made from an earlier copy, whose make-up can affect how many copies are made"
+  kind vehicle: something a replicator is carried in, which lives or dies with the replicators in it   # "something a replicator is carried in, which lives or dies with the replicators in it"
+  replicator: locus A
+  span: 1
+  quantity copied(R) = sum(freq(g) * survive(g) * share(g,R)) / sum(freq(g) * survive(g))   # "what spreads is what gets copied more"
+  claim predicts next copied over drive   # "what spreads is what gets copied more"
+  claim predicts next copied over mendel   # "what spreads is what gets copied more"
+  unchecked: an adaptation is for the replicators whose copying it raises, which need not be the vehicle's survival   # "an adaptation is for the replicators whose copying it raises, which need not be the vehicle's survival"
+  words: what spreads is what gets copied more; the organism is how copies are made and carried, not what is counted   # "what spreads is what gets copied more; the organism is how copies are made and carried, not what is counted"
+end
+
+account O organism-level
+  kind organism: something that lives or dies and leaves young that resemble it   # "something that lives or dies and leaves young that resemble it"
+  quantity carriers(R) = sum(freq(g) * survive(g) * count(g,R)) / (2 * p(R) * sum(freq(g) * survive(g)))   # "what helps the organisms that carry it to survive and leave young"
+  claim follows change carriers over mendel   # "what spreads is what helps the organisms that carry it to survive and leave young"
+  claim follows change carriers over drive   # "what spreads is what helps the organisms that carry it to survive and leave young"
+  unchecked: an adaptation is for the organism that carries it   # "an adaptation is for the organism that carries it"
+  words: what spreads is what helps the organisms that carry it to survive and leave young   # "what spreads is what helps the organisms that carry it to survive and leave young"
+end
+
+account T4 gene ability to spread
+  kind gene: a gene whose ability to spread against rivals is what evolution optimizes   # "a gene's ability to spread against rivals"
+  replicator: locus A
+  span: 1
+  quantity spread(R) = sum(freq(g) * survive(g) * share(g,R)) / sum(freq(g) * survive(g))   # "a gene's ability to spread against rivals"
+  claim predicts next spread over drive   # "Evolution optimizes neither species nor individual function but a gene's ability to spread against rivals"
+  claim predicts next spread over mendel   # "Evolution optimizes neither species nor individual function but a gene's ability to spread against rivals"
+  unchecked: an optimal nesting date can be displaced, and the peacock's tail is believed harmful   # "an optimal nesting date can be displaced, and the peacock's tail is believed harmful"
+  words: Evolution optimizes neither species nor individual function but a gene's ability to spread against rivals; an optimal nesting date can be displaced, and the peacock's tail is believed harmful   # "Evolution optimizes neither species nor individual function but a gene's ability to spread against rivals; an optimal nesting date can be displaced, and the peacock's tail is believed harmful"
+end
+```
+
+**How the worlds fit Text 1**
+- **W_drive** shows both halves of Text 1 in one world:
+  - Carriers of D survive less (DD 1/2, Dd 3/4, dd 1).
+  - Dd parents pass D at 9/10, so D still spreads toward fixation.
+  - d helps its carriers survive, yet d is lost.
+- **W_plain** is the same world with fair passing. It is a control in which G and O should agree.
+
+**What should come out of the claims**
+- G's quantity is the exact next-share rule, so its claims should hold in both families.
+- O's claim should hold over `mendel` but fail over `drive`. There, D's carrier-survival quantity is below 1 while D's share rises.
+
+**Readings I did not write as blocks**
+- **Text 4 as part of G.** Text 4 could be a restatement of G rather than an account of its own. On that reading, T4 is redundant with G, and its words would be one more `words:` line in G.
+- **Text 4's examples.** The nesting date and the peacock's tail are not modelled as worlds. The language cannot express either one:
+  - A survival optimum on a trait is not possible, since `survive` is linear in the trait.
+  - Mate choice has no line.
+
+  So I put them in T4's `unchecked:` line rather than inventing worlds for them.
+- **"than others" in Text 1.** This could mean "than organisms without the variant" or "than carriers of rival variants." At this single locus both readings pick out the same comparison, so one family covers them.

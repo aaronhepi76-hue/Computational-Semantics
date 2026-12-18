@@ -1,0 +1,42 @@
+{
+  "what": "How the two readers of M8 were started, and what each was sent (decision 24 as stage 2's ruling 1 states it).",
+  "writer": "the orchestrating session (LLM-assisted)",
+  "sheet": "tests/fable_constructor/fixtures/m8/sheet.txt",
+  "sheet_sha256": "1beca93a7bd146dc1b7634a5ab8f92a376b5304ec8b5de1d07559ae987f27d7d",
+  "how_started": [
+    "from the command line, one start per reader, each in an empty folder of its own outside this repository",
+    "no tools of any kind, no connected servers, no settings or instruction files, no slash commands, an empty system prompt",
+    "the one message is the whole of the sheet with its final line break left off; nothing added before or after; one turn; no follow-up",
+    "the two were started at the same time and apart: neither was shown the other's reply",
+    "the reply filed is the last message exactly as received"
+  ],
+  "context_sent_by_the_client_before_the_message": "not shown by the client; tokens_in below counts everything the reader was sent, the sheet included, so what the client added is tokens_in less the sheet's own tokens (the sheet is 9,800 bytes)",
+  "readers_own_knowledge": "each reader brings its own knowledge of the case; nothing was done to withhold it",
+  "model_name": "not recorded in the repository; the raw output of each start, which carries one, is local working material",
+  "readers": {
+    "reader_1": {
+      "file": "reader_1.txt",
+      "reply_sha256": "cc1430b2f0c4ee175a84b74dce9534b012cf3baff0825192f679c61a13304373",
+      "reply_chars": 5762,
+      "time_started_utc": "2026-12-18T00:44:42Z",
+      "time_ended_utc": "2026-12-18T00:45:37Z",
+      "turns": 1,
+      "tokens_in": 4073,
+      "tokens_out": 5770,
+      "started_more_than_once": false,
+      "why_started_again": null
+    },
+    "reader_2": {
+      "file": "reader_2.txt",
+      "reply_sha256": "f4952fcb9fff6b16ff4f7059ca4de755cfd1d3395067d68a4741cec921a9735c",
+      "reply_chars": 8644,
+      "time_started_utc": "2026-12-18T00:44:42Z",
+      "time_ended_utc": "2026-12-18T00:45:49Z",
+      "turns": 1,
+      "tokens_in": 4073,
+      "tokens_out": 7425,
+      "started_more_than_once": false,
+      "why_started_again": null
+    }
+  }
+}

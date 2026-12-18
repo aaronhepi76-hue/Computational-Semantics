@@ -139,7 +139,8 @@ told the answers and the specification says which it followed.
 - **What it is.** `05_m2_language_and_record_specification.md`, and under `tests/fable_constructor/` a parse
   script, a compile of `update:` and `transport:` lines, fixtures and a test (`fixtures/m2/`, `test_m2.py`).
   The script parses the problems, worlds and accounts M2 lists, refuses the ones M2 says to refuse and
-  eighteen ill-formed blocks filed beforehand, and compiles the gene-level account and the eight variants of
+  eighteen ill-formed blocks, each filed before the script that reads it ran (the second file of them after
+  the audit), and compiles the gene-level account and the eight variants of
   the organism-level account to the specs M1's compile (b) builds: all 378 one-target specs and all 432
   at-state specs match whole, apart from the candidate's id and the boundary tag, which M2's compile states and
   M1 left to the loader. 16 tests; the folder's 67 pass.
@@ -180,7 +181,7 @@ table says which.
 | M6b, the search for a separating world | built; re-run and reviewed by a second agent; fixes made; test run by the orchestrating session | `10_m6b_separating_world_search_specification.md`, `src/fable_constructor/search.py`, `separation.py`, `tests/fable_constructor/fixtures/m6b/`, `test_m6b.py` |
 | M7, how much of a claim the checker can settle | built; re-run and reviewed by a second agent; fixes made; test run by the orchestrating session | `11_m7_checker_share_specification.md`, `src/fable_constructor/footprint.py`, `tests/fable_constructor/fixtures/m7/`, `fixtures/brought_in/x010/`, `test_m7.py` |
 | M8, the parser sheet | built; re-run and reviewed by a second agent; fixes made; test run by the orchestrating session | `12_m8_parser_sheet_specification.md`, `tests/fable_constructor/fixtures/m8/` (the sheet, the quoting script, the driver, the two replies, the run of record), `test_m8.py` |
-| M9, world lines for the sealed problem | specification written and read (7 points that change the build); not built | `13_m9_world_lines_specification.md` |
+| M9, world lines for the sealed problem | built; re-run and reviewed by a second agent; fixes made; test run by the orchestrating session | `13_m9_world_lines_specification.md`, `src/fable_constructor/draws.py`, `tests/fable_constructor/fixtures/m9/`, `fixtures/brought_in/x005/` (the generator and its mechanism file only), `test_m9.py` |
 | M10, a measured run on a sealed problem | specification written, read (19 points that change the build or the run) and revised; not built | `14_m10_measured_run_specification.md` |
 
 **M3.** M1's runs were made again with the record on (about 1,900 events: every source, statement, input,
@@ -194,15 +195,17 @@ refused; an edit to an earlier event is refused; the checker's seven Derivation 
 their verdicts. The second agent's re-run agreed, and it found eight points where the build was weaker than
 the specification says, chiefly that replay read its inputs from disk and compared digests where it should
 have re-checked the stored content, and that a check could be filed by any writer. They are fixed, and its own
-scripts now show each change it had made unnoticed being refused, with one exception that the as-built file
+scripts now show each change it had made unnoticed being refused or coming out `different` on replay, with one
+exception that the as-built file
 states: dropping the last events and rewriting the head file is not detected, because no record is committed.
 In a clean checkout the folder gives 73 passed and 21 skipped (the skipped ones compare the copied-in files
 with their sources, which are working material outside the repository); it takes about seventeen minutes.
 
 **M4.** The statement language gained lines for a second locus, for the stretch an account is about and for
 its span, and a claim that predicts the next state. From statements in that language the two-locus runner
-reproduces the table of the earlier trial it was specified against in all 30 cells (failure counts, first
-failures, and largest errors to three figures), and its populations equal that trial's bit for bit. Each
+reproduces the table of the earlier trial it was specified against in all 30 cells (failure counts and first
+failures in every cell; largest errors to three figures in the cells with a failure, and at most 1e-12 in the
+others), and its populations equal that trial's bit for bit. Each
 runner claim carries marks of where its quantity comes from (the run's own state; the unit the runner passes on
 whole). The second agent's re-run agreed on every figure the milestone asks for and found eight points where
 the tests were weaker than they looked; they are fixed, and the changes it had made unnoticed are now caught.
@@ -247,12 +250,14 @@ whether the two accounts' verdicts differ there; the worlds it finds are filed a
 unadmitted. On the first case it finds 89 worlds where the runner separates the gene-level and the
 organism-level account, and 165 where the checker separates their checker forms, in both configurations tried;
 it finds none for the organism-level account and its restatement. Every one of these outcomes was fixed before
-the run, because each tie was made by leaving out worlds the writer knew to separate the pair; only the lists
+the run, because each tie was made by leaving out worlds the writer knew to separate the pair, or (for the
+organism-level account and its restatement) holds by an identity of the runner in every copying world; only the lists
 of worlds were open. The second agent's own recomputation agreed with the filed figures, and it showed three
 weaknesses: a search of its own that read the caller's frames passed every check; the record's rule for a
 search accepted ten events it should refuse; and the test that the bits come from the cells did not recompute
 them. After the fix round every filed sweep runs in a guarded process that ends at the first event it does not
-allow (the reviewer's search and seven other routes are controls the test expects to be stopped), the record
+allow (the reviewer's search and seven other routes are controls the test expects to be stopped; on the bits of
+two of the filed searches the reviewer's search behaves, returns the filed result and is not stopped), the record
 refuses the ten events and ten further controls, the bits are recomputed from the cells the record says were
 read, and each world of the set is checked against the set's definition by code that does not share the
 generator. The second agent did not re-run after the fixes; the orchestrating session ran the test (84
@@ -265,7 +270,7 @@ the constructor's form and run through the present checker under four alternativ
 bounds, the contract's pairs in the other order, a base that is a world's own state, and the trial's own form
 of the gene-level mean), with the anchor lists a model stated and the lists
 the footprint rule gives under two readings: 270 cells, 120 further calls at a state, and the trial's own
-thirty as a control. Each cell reports its verdict, the pair it was decided at and what it turned on. The
+thirty as a control. Each cell that settles reports its verdict, the pair it was decided at and what it turned on. The
 first result is a negative one. Where the coarse part of the gene-level mean has to answer for several fine
 parts at once, the checker returns no verdict at these caps: 38 cells of 38 time out in every run on hand,
 and all twenty of the first alternative's again at three times the cap. The second agent's re-run failed one
@@ -279,8 +284,8 @@ the compiled rows: ten changes to the compile passed unnoticed. After the fix ro
 outcome it must have if it settles, and a cell that times out passes and is listed first in the report (five
 cells have moved between a timeout and a settled outcome across the runs on hand, so widening an expectation
 after each run did not converge); what the run of record showed is asserted over its stored cells; every
-compiled relation is compared with the trial's text by code that does not share the compile; the record of
-each run is kept and the stored cells are derived from it again; and the 24 changes the reviewer made are all
+compiled relation is compared with the trial's text by code that does not share the compile; the records of
+the second run, the long-cap run and the third run are kept and the stored cells are derived from them again; and the 24 changes the reviewer made are all
 noticed. The second agent did not re-run after the fixes; the orchestrating session ran the test in a clean
 checkout (34 passed in fifty-five minutes; 50 of 270 cells timed out, the same 50 as in the builder's last
 run; every main and at-state outcome equalled that run's, two control cells that had timed out there settled,
@@ -295,7 +300,7 @@ readings carries information. [Marr:A]
 **M8.** A sheet hands a reader four short texts and the description of the statement language and asks for
 what the texts say, as statements, each line quoting its words; a script lists the units of the texts that no
 line quotes. Two readers were started by the orchestrating session with no tools, an empty system prompt and
-the sheet as the one message, after the expectations had been committed. Both replies parse whole (6 and 12
+the sheet (less its final line break) as the one message, after the expectations had been committed. Both replies parse whole (6 and 12
 blocks, nothing refused), every unit is quoted under both readings of the quoting rule, and the runner, the
 checker route (for the one reader account that carries an update and a transport) and the retention step of
 M5 were run on each reader's accounts. What the replies show is narrow, and the report's opening says so:
@@ -304,14 +309,14 @@ sheet's terms lead to the earlier trial's quantity, and no one has judged whethe
 another's. Every gene-level account a reader wrote behaves as the trial's gene-level account does on the
 pool, and its holding cells carry the mark of a claim that repeats the world's own lines; one reader's
 gene-level quantity is the trial's own expression and the two readers' organism-level expressions are the
-same, character for character. Four of the five guesses filed before the readers ran did not hold. The
+same as the parser normalises them. Four of the five guesses filed before the readers ran did not hold. The
 second agent's re-run passed and its own recomputation of every runner cell, quotation and table agreed with
 the stored run; it found that one comparison still counted claims where it should compare quantities (so the
 report said no expression matched any other), that under one reading of the retention step every account of
 both replies is "not comparable" in every world for any reply written one claim to a one-world family, that
 fourteen changes to the report or the code passed the tests unnoticed, and that the write-up misreported a
 checker cell that had timed out once. After the fix round the two comparisons are reported under both rules
-(the second written after the replies had been read), the as-written tables under two rules for a claim
+(the second written after the replies had been read and the run of record on them seen), the as-written tables under two rules for a claim
 outside its family with neither asserted, the report is derived again from the stored record by a test, the
 run of record was made once more, and every change the reviewer had made is noticed. The second agent did
 not re-run after the fixes; the orchestrating session ran the test (39 passed, with M2's 17). What stands:
@@ -320,6 +325,38 @@ an as-written table should use is the owner's; the sheet's own example carries t
 worlds, and one reader wrote it; the client that starts a reader adds context the session cannot see; the
 description of what each reader wrote is a model's prose; and M8 changed two earlier parsers' behaviour or
 version (a family restated with other worlds is now refused). [Marr:A]
+
+**M9.** The statement language gains the lines a sexed world needs: two sexes, units passed on by each parent
+in unequal numbers and with unequal chances, a factor carried in the egg, and a yearly series. A reader, an
+exact law of the young of a pair, a yearly series in binary64 and a way of drawing records were built for it,
+and the generator of the earlier blind-proposer bench was brought in (its two code files only, by digest) to
+stand on the other side: for three worlds, sixty records drawn from the world as written here and sixty from
+the generator at the parameters the reader derives are summarised alike and compared within a tolerance filed
+first. All three match (the largest difference is about two thirds of a tolerance); four control worlds that
+differ in what is passed on do not, three of them by sixteen to twenty-one tolerances and one, made to sit near
+the line, by 1.4. The specification's opening says what this does not show: for any change of a world's values
+the match is decided by the yearly series, which has no noise, and the draws test the way of drawing and the
+one pair of worlds the series cannot tell apart; both sides read one parse; every world was written by an agent
+that had read the generator, so a match says nothing about anyone writing such a world without it; and the
+generator's instances are drawn at seeds chosen here, not the bench's own two, whose parameters are its answer
+key and stay outside the repository. The second agent's re-run passed, and its own reader, law, series,
+tolerances and draws, written from the specification's text, agreed with the build everywhere; but seven of
+the twenty changes it made to copies of the code passed the tests unnoticed (a comparison rule ten times
+looser, a replay that compared nothing, a runner that ignored part of the egg factor that M10 relies on), the
+only test tying two worlds to the generator's own instances was an expectation the reader itself had filed,
+no draw could show whether parents are weighted by their survival, and the record accepted a draw whose side
+contradicted what it read. After the fix round the comparison rule and the summary routine are held by cases
+worked by hand, the generator's own instance routine is run and compared, the second agent's law is kept as
+an independent implementation and compared with the runner on fourteen worlds (the shapes M10 calls among
+them), a world whose survival differs within a kind shows the weighting by a cross worked by hand, replay is
+shown to fail on a changed draw and runs from the record file alone, the record binds a draw's side to its
+source, and all twenty changes are noticed. The second agent did not re-run after the fixes; the orchestrating
+session ran the test in a clean checkout (36 passed). The same round corrected three specifications (M2's,
+M6b's and M9's) that had put a sentence in quotation marks as the owner's which is the orchestrating session's
+reading of the owner's answer; the mistake began in that session's brief. What stands: the tolerance rule is
+the specification's own and by theory section 9 the owner's; the draws under other interpreter versions are
+the second agent's check, held by no test; a comparison of two world-side sets may read any world's tolerance;
+and M9 gives no way to keep a world statement from a reader of the record, which is M10's to specify. [Marr:A]
 
 ## 3. What waits for the owner
 

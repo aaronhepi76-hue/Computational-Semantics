@@ -1,0 +1,767 @@
+{
+ "what": "a record drawn from G1 (kinds renamed) at seed 42, base design; fixture for the fill",
+ "record": {
+  "broods": [
+   [
+    "chalk",
+    "chalk",
+    {
+     "chalk": 10,
+     "moss": 0,
+     "rust": 0
+    }
+   ],
+   [
+    "chalk",
+    "chalk",
+    {
+     "chalk": 10,
+     "moss": 0,
+     "rust": 0
+    }
+   ],
+   [
+    "chalk",
+    "chalk",
+    {
+     "chalk": 10,
+     "moss": 0,
+     "rust": 0
+    }
+   ],
+   [
+    "chalk",
+    "chalk",
+    {
+     "chalk": 10,
+     "moss": 0,
+     "rust": 0
+    }
+   ],
+   [
+    "chalk",
+    "chalk",
+    {
+     "chalk": 10,
+     "moss": 0,
+     "rust": 0
+    }
+   ],
+   [
+    "chalk",
+    "chalk",
+    {
+     "chalk": 10,
+     "moss": 0,
+     "rust": 0
+    }
+   ],
+   [
+    "chalk",
+    "chalk",
+    {
+     "chalk": 10,
+     "moss": 0,
+     "rust": 0
+    }
+   ],
+   [
+    "chalk",
+    "chalk",
+    {
+     "chalk": 10,
+     "moss": 0,
+     "rust": 0
+    }
+   ],
+   [
+    "chalk",
+    "moss",
+    {
+     "chalk": 4,
+     "moss": 0,
+     "rust": 6
+    }
+   ],
+   [
+    "chalk",
+    "moss",
+    {
+     "chalk": 3,
+     "moss": 0,
+     "rust": 7
+    }
+   ],
+   [
+    "chalk",
+    "moss",
+    {
+     "chalk": 4,
+     "moss": 0,
+     "rust": 6
+    }
+   ],
+   [
+    "chalk",
+    "moss",
+    {
+     "chalk": 3,
+     "moss": 0,
+     "rust": 7
+    }
+   ],
+   [
+    "chalk",
+    "moss",
+    {
+     "chalk": 0,
+     "moss": 0,
+     "rust": 10
+    }
+   ],
+   [
+    "chalk",
+    "moss",
+    {
+     "chalk": 3,
+     "moss": 0,
+     "rust": 7
+    }
+   ],
+   [
+    "chalk",
+    "moss",
+    {
+     "chalk": 0,
+     "moss": 0,
+     "rust": 10
+    }
+   ],
+   [
+    "chalk",
+    "moss",
+    {
+     "chalk": 2,
+     "moss": 0,
+     "rust": 8
+    }
+   ],
+   [
+    "chalk",
+    "rust",
+    {
+     "chalk": 8,
+     "moss": 0,
+     "rust": 2
+    }
+   ],
+   [
+    "chalk",
+    "rust",
+    {
+     "chalk": 8,
+     "moss": 0,
+     "rust": 2
+    }
+   ],
+   [
+    "chalk",
+    "rust",
+    {
+     "chalk": 7,
+     "moss": 0,
+     "rust": 3
+    }
+   ],
+   [
+    "chalk",
+    "rust",
+    {
+     "chalk": 5,
+     "moss": 0,
+     "rust": 5
+    }
+   ],
+   [
+    "chalk",
+    "rust",
+    {
+     "chalk": 6,
+     "moss": 0,
+     "rust": 4
+    }
+   ],
+   [
+    "chalk",
+    "rust",
+    {
+     "chalk": 6,
+     "moss": 0,
+     "rust": 4
+    }
+   ],
+   [
+    "chalk",
+    "rust",
+    {
+     "chalk": 6,
+     "moss": 0,
+     "rust": 4
+    }
+   ],
+   [
+    "chalk",
+    "rust",
+    {
+     "chalk": 6,
+     "moss": 0,
+     "rust": 4
+    }
+   ],
+   [
+    "moss",
+    "chalk",
+    {
+     "chalk": 0,
+     "moss": 8,
+     "rust": 2
+    }
+   ],
+   [
+    "moss",
+    "chalk",
+    {
+     "chalk": 0,
+     "moss": 5,
+     "rust": 5
+    }
+   ],
+   [
+    "moss",
+    "chalk",
+    {
+     "chalk": 0,
+     "moss": 10,
+     "rust": 0
+    }
+   ],
+   [
+    "moss",
+    "chalk",
+    {
+     "chalk": 0,
+     "moss": 10,
+     "rust": 0
+    }
+   ],
+   [
+    "moss",
+    "chalk",
+    {
+     "chalk": 0,
+     "moss": 10,
+     "rust": 0
+    }
+   ],
+   [
+    "moss",
+    "chalk",
+    {
+     "chalk": 0,
+     "moss": 6,
+     "rust": 4
+    }
+   ],
+   [
+    "moss",
+    "chalk",
+    {
+     "chalk": 0,
+     "moss": 9,
+     "rust": 1
+    }
+   ],
+   [
+    "moss",
+    "chalk",
+    {
+     "chalk": 0,
+     "moss": 9,
+     "rust": 1
+    }
+   ],
+   [
+    "moss",
+    "moss",
+    {
+     "chalk": 0,
+     "moss": 10,
+     "rust": 0
+    }
+   ],
+   [
+    "moss",
+    "moss",
+    {
+     "chalk": 0,
+     "moss": 10,
+     "rust": 0
+    }
+   ],
+   [
+    "moss",
+    "moss",
+    {
+     "chalk": 0,
+     "moss": 10,
+     "rust": 0
+    }
+   ],
+   [
+    "moss",
+    "moss",
+    {
+     "chalk": 0,
+     "moss": 10,
+     "rust": 0
+    }
+   ],
+   [
+    "moss",
+    "moss",
+    {
+     "chalk": 0,
+     "moss": 10,
+     "rust": 0
+    }
+   ],
+   [
+    "moss",
+    "moss",
+    {
+     "chalk": 0,
+     "moss": 10,
+     "rust": 0
+    }
+   ],
+   [
+    "moss",
+    "moss",
+    {
+     "chalk": 0,
+     "moss": 10,
+     "rust": 0
+    }
+   ],
+   [
+    "moss",
+    "moss",
+    {
+     "chalk": 0,
+     "moss": 10,
+     "rust": 0
+    }
+   ],
+   [
+    "moss",
+    "rust",
+    {
+     "chalk": 0,
+     "moss": 10,
+     "rust": 0
+    }
+   ],
+   [
+    "moss",
+    "rust",
+    {
+     "chalk": 0,
+     "moss": 10,
+     "rust": 0
+    }
+   ],
+   [
+    "moss",
+    "rust",
+    {
+     "chalk": 0,
+     "moss": 10,
+     "rust": 0
+    }
+   ],
+   [
+    "moss",
+    "rust",
+    {
+     "chalk": 0,
+     "moss": 10,
+     "rust": 0
+    }
+   ],
+   [
+    "moss",
+    "rust",
+    {
+     "chalk": 0,
+     "moss": 10,
+     "rust": 0
+    }
+   ],
+   [
+    "moss",
+    "rust",
+    {
+     "chalk": 0,
+     "moss": 9,
+     "rust": 1
+    }
+   ],
+   [
+    "moss",
+    "rust",
+    {
+     "chalk": 0,
+     "moss": 10,
+     "rust": 0
+    }
+   ],
+   [
+    "moss",
+    "rust",
+    {
+     "chalk": 0,
+     "moss": 8,
+     "rust": 2
+    }
+   ],
+   [
+    "rust",
+    "chalk",
+    {
+     "chalk": 0,
+     "moss": 0,
+     "rust": 10
+    }
+   ],
+   [
+    "rust",
+    "chalk",
+    {
+     "chalk": 0,
+     "moss": 0,
+     "rust": 10
+    }
+   ],
+   [
+    "rust",
+    "chalk",
+    {
+     "chalk": 0,
+     "moss": 0,
+     "rust": 10
+    }
+   ],
+   [
+    "rust",
+    "chalk",
+    {
+     "chalk": 0,
+     "moss": 0,
+     "rust": 10
+    }
+   ],
+   [
+    "rust",
+    "chalk",
+    {
+     "chalk": 1,
+     "moss": 0,
+     "rust": 9
+    }
+   ],
+   [
+    "rust",
+    "chalk",
+    {
+     "chalk": 1,
+     "moss": 0,
+     "rust": 9
+    }
+   ],
+   [
+    "rust",
+    "chalk",
+    {
+     "chalk": 0,
+     "moss": 0,
+     "rust": 10
+    }
+   ],
+   [
+    "rust",
+    "chalk",
+    {
+     "chalk": 1,
+     "moss": 0,
+     "rust": 9
+    }
+   ],
+   [
+    "rust",
+    "moss",
+    {
+     "chalk": 0,
+     "moss": 10,
+     "rust": 0
+    }
+   ],
+   [
+    "rust",
+    "moss",
+    {
+     "chalk": 0,
+     "moss": 5,
+     "rust": 5
+    }
+   ],
+   [
+    "rust",
+    "moss",
+    {
+     "chalk": 0,
+     "moss": 6,
+     "rust": 4
+    }
+   ],
+   [
+    "rust",
+    "moss",
+    {
+     "chalk": 0,
+     "moss": 10,
+     "rust": 0
+    }
+   ],
+   [
+    "rust",
+    "moss",
+    {
+     "chalk": 1,
+     "moss": 4,
+     "rust": 5
+    }
+   ],
+   [
+    "rust",
+    "moss",
+    {
+     "chalk": 0,
+     "moss": 10,
+     "rust": 0
+    }
+   ],
+   [
+    "rust",
+    "moss",
+    {
+     "chalk": 1,
+     "moss": 6,
+     "rust": 3
+    }
+   ],
+   [
+    "rust",
+    "moss",
+    {
+     "chalk": 0,
+     "moss": 6,
+     "rust": 4
+    }
+   ],
+   [
+    "rust",
+    "rust",
+    {
+     "chalk": 1,
+     "moss": 4,
+     "rust": 5
+    }
+   ],
+   [
+    "rust",
+    "rust",
+    {
+     "chalk": 1,
+     "moss": 2,
+     "rust": 7
+    }
+   ],
+   [
+    "rust",
+    "rust",
+    {
+     "chalk": 1,
+     "moss": 3,
+     "rust": 6
+    }
+   ],
+   [
+    "rust",
+    "rust",
+    {
+     "chalk": 0,
+     "moss": 2,
+     "rust": 8
+    }
+   ],
+   [
+    "rust",
+    "rust",
+    {
+     "chalk": 1,
+     "moss": 1,
+     "rust": 8
+    }
+   ],
+   [
+    "rust",
+    "rust",
+    {
+     "chalk": 1,
+     "moss": 1,
+     "rust": 8
+    }
+   ],
+   [
+    "rust",
+    "rust",
+    {
+     "chalk": 0,
+     "moss": 2,
+     "rust": 8
+    }
+   ],
+   [
+    "rust",
+    "rust",
+    {
+     "chalk": 1,
+     "moss": 1,
+     "rust": 8
+    }
+   ]
+  ],
+  "survival": {
+   "chalk": 795,
+   "moss": 606,
+   "rust": 816
+  },
+  "years": [
+   {
+    "chalk": 207,
+    "moss": 548,
+    "rust": 245
+   },
+   {
+    "chalk": 143,
+    "moss": 543,
+    "rust": 314
+   },
+   {
+    "chalk": 83,
+    "moss": 629,
+    "rust": 288
+   },
+   {
+    "chalk": 37,
+    "moss": 694,
+    "rust": 269
+   },
+   {
+    "chalk": 30,
+    "moss": 783,
+    "rust": 187
+   },
+   {
+    "chalk": 20,
+    "moss": 811,
+    "rust": 169
+   },
+   {
+    "chalk": 3,
+    "moss": 903,
+    "rust": 94
+   },
+   {
+    "chalk": 2,
+    "moss": 935,
+    "rust": 63
+   },
+   {
+    "chalk": 0,
+    "moss": 976,
+    "rust": 24
+   },
+   {
+    "chalk": 0,
+    "moss": 987,
+    "rust": 13
+   },
+   {
+    "chalk": 0,
+    "moss": 996,
+    "rust": 4
+   },
+   {
+    "chalk": 0,
+    "moss": 1000,
+    "rust": 0
+   },
+   {
+    "chalk": 0,
+    "moss": 997,
+    "rust": 3
+   },
+   {
+    "chalk": 0,
+    "moss": 1000,
+    "rust": 0
+   },
+   {
+    "chalk": 0,
+    "moss": 1000,
+    "rust": 0
+   },
+   {
+    "chalk": 0,
+    "moss": 1000,
+    "rust": 0
+   },
+   {
+    "chalk": 0,
+    "moss": 1000,
+    "rust": 0
+   }
+  ],
+  "which": [
+   1,
+   2,
+   3,
+   4,
+   5,
+   6,
+   7,
+   8,
+   9,
+   10,
+   11,
+   12,
+   13,
+   14,
+   15,
+   16,
+   17
+  ],
+  "extinct_after": null
+ }
+}

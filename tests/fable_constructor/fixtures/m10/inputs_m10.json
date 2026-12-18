@@ -1,0 +1,486 @@
+{
+ "what": "M10's inputs (14 specification, section 13), each filed under its role by the M10 build agent",
+ "writer": {
+  "name": "the M10 build agent (LLM-assisted)",
+  "as": "model"
+ },
+ "sets": {
+  "R1": {
+   "design": {
+    "broods": {
+     "per_cross": 8,
+     "young": 10,
+     "parents_year": 1
+    },
+    "survival": {
+     "marked": 1000,
+     "year": 1
+    },
+    "years": {
+     "form": "census",
+     "counted": 1000
+    }
+   },
+   "seed": 1001
+  },
+  "T1": {
+   "design": {
+    "broods": {
+     "per_cross": 8,
+     "young": 10,
+     "parents_year": 1
+    },
+    "survival": {
+     "marked": 1000,
+     "year": 1
+    },
+    "years": {
+     "form": "census",
+     "counted": 1000
+    }
+   },
+   "seed": 3001
+  },
+  "T2": {
+   "design": {
+    "broods": {
+     "per_cross": 8,
+     "young": 10,
+     "parents_year": 1
+    },
+    "survival": {
+     "marked": 1000,
+     "year": 1
+    },
+    "years": {
+     "form": "census",
+     "counted": 1000
+    }
+   },
+   "seed": 3002
+  },
+  "T3": {
+   "design": {
+    "broods": {
+     "per_cross": 8,
+     "young": 10,
+     "parents_year": 1
+    },
+    "survival": {
+     "marked": 1000,
+     "year": 1
+    },
+    "years": {
+     "form": "census",
+     "counted": 1000
+    }
+   },
+   "seed": 3003
+  }
+ },
+ "inputs": [
+  {
+   "role": "draw_design",
+   "value": {
+    "name": "base",
+    "design": {
+     "broods": {
+      "per_cross": 8,
+      "young": 10,
+      "parents_year": 1
+     },
+     "survival": {
+      "marked": 1000,
+      "year": 1
+     },
+     "years": {
+      "form": "census",
+      "counted": 1000
+     }
+    }
+   }
+  },
+  {
+   "role": "seeds",
+   "value": {
+    "world": [
+     1001,
+     3001,
+     3002,
+     3003,
+     0,
+     2011,
+     2012,
+     2013,
+     2014,
+     2015,
+     2016,
+     2017,
+     2018,
+     2019,
+     2021,
+     2022,
+     2023,
+     2024,
+     2025,
+     2026,
+     2027,
+     2028,
+     2029,
+     2031,
+     2032,
+     2033,
+     2034,
+     2035,
+     2036,
+     2037,
+     2038,
+     2039,
+     2041,
+     2042,
+     2043,
+     2044,
+     2045,
+     2046,
+     2047,
+     2048,
+     2049,
+     2511,
+     2512,
+     2513,
+     2514,
+     2515,
+     2516,
+     2517,
+     2518,
+     2519,
+     2521,
+     2522,
+     2523,
+     2524,
+     2525,
+     2526,
+     2527,
+     2528,
+     2529,
+     2531,
+     2532,
+     2533,
+     2534,
+     2535,
+     2536,
+     2537,
+     2538,
+     2539,
+     2541,
+     2542,
+     2543,
+     2544,
+     2545,
+     2546,
+     2547,
+     2548,
+     2549
+    ],
+    "rule": {
+     "R1": 1001,
+     "T": [
+      3001,
+      3002,
+      3003
+     ],
+     "check": 0,
+     "R2": "2000 + 10n + i (main arm), 2500 + 10n + i (outside arm)",
+     "refits": "500001 to 500020",
+     "calibration_rates": "100001 to 102000",
+     "criterion_table": "600000 + 4j + 0..3, j = 0..199"
+    }
+   }
+  },
+  {
+   "role": "kind_names",
+   "value": {
+    "names": [
+     "moss",
+     "rust",
+     "chalk",
+     "flint"
+    ],
+    "order": "by share of the young hatched in year 1, largest first; ties by the order of the shows lines",
+    "creature": [
+     "the fen hoppers of the east pools",
+     "fen hopper"
+    ]
+   }
+  },
+  {
+   "role": "seal_conditions",
+   "value": {
+    "codes_first_four": [
+     "no_reply",
+     "not_one_world",
+     "not_sexed",
+     "not_parsed"
+    ],
+    "codes_other_six": [
+     "years_not_17",
+     "kinds_out_of_range",
+     "kind_too_rare",
+     "cannot_draw",
+     "no_change",
+     "same_as_on_file"
+    ],
+    "worlds_on_file": [
+     "G1",
+     "G2",
+     "N1",
+     "N2",
+     "H1",
+     "C1",
+     "C2",
+     "C3",
+     "C4",
+     "Z"
+    ],
+    "same_as_on_file_eps": "1e-12",
+    "check_seed": 0,
+    "tries": 3
+   }
+  },
+  {
+   "role": "participants",
+   "value": {
+    "main_arm": {
+     "proposers": 4,
+     "readers_per_reply": 2,
+     "started": "no tools, empty system prompt, one message, one turn (M8 ruling 1)"
+    },
+    "outside_arm": {
+     "proposers": 4,
+     "readers_per_reply": 2,
+     "started": "the orchestrating session's script on an outside model service; the readers of its replies as the main arm's"
+    }
+   }
+  },
+  {
+   "role": "units_rule",
+   "value": {
+    "module": "units_m10.py",
+    "markdown_layer": "**, __ and backticks removed; a single * or _ removed where a letter or digit is on one side and not the other; # and the next space at the start of a line removed",
+    "readings": [
+     "any",
+     "single"
+    ]
+   }
+  },
+  {
+   "role": "sheet_words",
+   "value": {
+    "words": [
+     "test",
+     "grade",
+     "score",
+     "correct",
+     "expected",
+     "answer",
+     "verdict",
+     "check",
+     "checker",
+     "parser",
+     "script",
+     "hidden",
+     "puzzle",
+     "solve",
+     "true",
+     "truth",
+     "model",
+     "generator",
+     "milestone",
+     "M10",
+     "fixtures",
+     ".py",
+     ".md",
+     ".json"
+    ],
+    "sheets": {
+     "sealing.txt": "61eaf0f2ea34e3e23b297f9cf50a0880dbd0bc20db370cfe1808cf34cdd8b2c7",
+     "round1.txt": "914400c82201715adacebb502f0fe5d35aaad401c013d35928e298f8f8873295",
+     "round2.txt": "d03fc6f3e1e5c4a18ee4f59512c06293cb7676038b4eea8725c62119972266f7",
+     "reader_r1.txt": "67794e10f9895e997f7cb7d4c8f00aedc8d68ccd8b434b2522ba4d250d9fb162",
+     "reader_r2.txt": "2af5b5143277d49e27738578e005d96191eeab6926c5d58ae3ec9d706122e21d"
+    }
+   }
+  },
+  {
+   "role": "request_rule",
+   "value": {
+    "module": "requests_m10.py",
+    "summary": "1. Anything else first: a passage naming the sex of young or parents, pedigrees or later generations, units or\n   genes, siblings, experiments on the population, other brood sizes or more than 17 years is `not_a_sort`.\n2. Sort: broods (brood, cross, pairing, mating, offspring), survival (survival, survive, survivor, marked,\n   marking, live/lived/living to breed), counts (census, count or counts as a noun, proportion, population, each\n   year, every year, over the years). None: `sort_not_decided`; more than one: `sort_not_decided`.\n3. Kinds (broods): \"<kind> mother(s)\" or \"mother(s) (of|that are|who are) (a|the) <kind>\" names the mother's\n   side, likewise the father's; both sides: that cross; one side: every cross with that side; neither: every cross.\n4. Year: \"year <n>\", \"years <n>, <n> and <n>\", \"<n>th year\", \"first year\" (1), \"last year\" or \"final year\" (17);\n   \"later\" with no number: 17; none: 1. Two or more years for broods or survival: `two_years`; a year outside 1 to\n   17: `year_out_of_range`.\n5. Number: a number before broods, young, individuals, hatchlings or marked, capped at 80 broods, 10000 marked,\n   10000 counted; \"more\", \"larger\" or \"many\" with no number: 24, 3000, 3000; none: 8, 1000, 1000.\n6. Counts' years: the years named, else all 17.\nEach passage drawn is one set R2_<arm><n>.<i>, in the order of the passages, with seed 2000 + 10n + i (main arm) or\n2500 + 10n + i (the outside arm). If no passage is drawn, R2_<arm><n>.1 is the base design.\n\nFixture code. Writer: the M10 build agent (LLM-assisted), 2026-12-18."
+   }
+  },
+  {
+   "role": "summaries",
+   "value": {
+    "B": "per cross and kind, the count of that kind over the cross's broods",
+    "S": "per kind, the marked young that lived to breed",
+    "Y": "per counted year and kind",
+    "V": "per cross and kind, the sample variance of per-brood counts; reported, not tested"
+   }
+  },
+  {
+   "role": "tolerance",
+   "value": {
+    "alpha": "1/10000",
+    "rule": "exact two-sided tails: holds when P(X<=o) > alpha/2 and P(X>=o) > alpha/2; a count of probability 0 fails, decisive",
+    "normal_under_K3": {
+     "z": 4,
+     "variance_floor": 1
+    }
+   }
+  },
+  {
+   "role": "fill_rule",
+   "value": {
+    "module": "fill_m10.py",
+    "from": "R1"
+   }
+  },
+  {
+   "role": "retention_criterion",
+   "value": {
+    "criteria": {
+     "K1": "as written; B, S, Y; exact laws",
+     "K2": "filled; B and S; exact laws",
+     "K3": "filled; B, S, Y; normal rule on refits (20) of the fill"
+    },
+    "kept": "holds on each of T1, T2, T3 (M5's runner relation, both readings, both orders)",
+    "readings_of_found": [
+     "any",
+     "single"
+    ],
+    "rule": "the largest s(c) = min over right mechanisms of (r - f) above 0.2; ties K2, K3, K1; none: no criterion names survivors"
+   }
+  },
+  {
+   "role": "criterion_table",
+   "value": {
+    "rates.json": {
+     "file": "tests/fable_constructor/fixtures/m10/calibration/rates.json",
+     "sha256": "efd47ffffbd3b4711c89e11d5ce53de6807ff031cbb000c687ab804b4b49a862"
+    },
+    "table.json": {
+     "file": "tests/fable_constructor/fixtures/m10/calibration/table.json",
+     "sha256": "c3bce201b442f79735af3503387007f43425855b514700f4c9c77df208249356"
+    },
+    "named.json": {
+     "file": "tests/fable_constructor/fixtures/m10/calibration/named.json",
+     "sha256": "67654fd279928a5198415e0b714ad399d7fbdd8064c73bca57b7ff8eb041f13c"
+    },
+    "named": {
+     "s": {
+      "K1": 0.19,
+      "K2": 0.185,
+      "K3": 0.925
+     },
+     "margin": 0.2,
+     "named": "K3",
+     "rule": "s(c) = least over the right mechanisms of r - f; the largest s(c) above 0.2 names the criterion; ties K2, K3, K1; none above 0.2: no criterion names survivors"
+    }
+   }
+  },
+  {
+   "role": "series_treatment",
+   "value": {
+    "form": "census",
+    "counted": 1000,
+    "each_year_and_kind_a_statistic": true,
+    "summed": false,
+    "left_out_under": "K2"
+   }
+  },
+  {
+   "role": "rounds",
+   "value": {
+    "rounds": 2,
+    "round2": "the second message of the proposer's conversation (5.4)"
+   }
+  },
+  {
+   "role": "operator_family",
+   "value": {
+    "name": "M10-ops",
+    "steps": [
+     {
+      "step": 0,
+      "kind": "blind",
+      "operator": "mirror_sex",
+      "sources": "S",
+      "args": []
+     },
+     {
+      "step": 1,
+      "kind": "blind",
+      "operator": "drop",
+      "sources": "S",
+      "args": []
+     },
+     {
+      "step": 2,
+      "kind": "blind",
+      "operator": "shift",
+      "sources": "S",
+      "args": []
+     }
+    ],
+    "sources_rule": {
+     "S": "every prefixed reader world that parses as a sexed world, and every fill output, in filing order"
+    },
+    "small_edits": [
+     "mirror_sex",
+     "drop",
+     "shift"
+    ],
+    "module": "operators_m10.py"
+   }
+  },
+  {
+   "role": "subsets",
+   "value": {
+    "rule": [
+     "each record set alone",
+     [
+      "T1",
+      "T2",
+      "T3"
+     ],
+     [
+      "R1",
+      "T1",
+      "T2",
+      "T3"
+     ],
+     "all"
+    ]
+   }
+  }
+ ],
+ "code_digests": {
+  "step_0": {
+   "tests/fable_constructor/fixtures/m10/draws_m10.py": "4f019404541664c0f52973936db43ddd1e37a71bf2fe6f5635b8b40f5a58b68f",
+   "tests/fable_constructor/fixtures/m10/claim_m10.py": "d7f304b2484a4d327bb6eb537409224dfaf939b2808eb0ea3479654504af602e",
+   "tests/fable_constructor/fixtures/m10/fill_m10.py": "4308143571168a70e4143887369d82a207c21ffd603c6e0a9d00f0a02a81433f",
+   "tests/fable_constructor/fixtures/m10/operators_m10.py": "fa8ee1898ee604e21a9358b069ab9cb041702776fd4f063cd6cdab578b48f57a",
+   "tests/fable_constructor/fixtures/m10/units_m10.py": "b00313abc5f1aded61f4a0ce4aaee44f302b7742c6bf67a8ae40d982247902c1",
+   "tests/fable_constructor/fixtures/m10/requests_m10.py": "203ffe61135fabe0ad9ac740eb05ccd651aadcad6f910583a08e7a346ba1d56c",
+   "tests/fable_constructor/fixtures/m10/lang_m10.py": "9a8e2ab60e791270d08e2e91ccb357a9cc7d0918b5879e186e45ce62f3ef7cee",
+   "tests/fable_constructor/fixtures/m10/seal_m10.py": "3f9d02d6e2116d3810c2cefde1dfd55278566d30ecc6c64053a4fb8743e80a34",
+   "tests/fable_constructor/fixtures/m10/calibrate_m10.py": "2eb02465c88fe0acc0bb6c920213766252907df3a989b60beced80f644126bd5",
+   "src/fable_constructor/fit.py": "34dba2a83f5fef1c55a3d23b1d56928df18558972de73aa86e03d7e7960c0be6",
+   "src/fable_constructor/seal.py": "c641084b5d109c009f6dc7b61d73b3c956f233143d11147f420ce63f937a2282",
+   "tests/fable_constructor/fixtures/m9/runner_m9.py": "b4ef24013cd58cd3fe7af1e91cdfb4a7ba3bc9abc73a9b59856eb67420b103e0",
+   "tests/fable_constructor/fixtures/m9/lang_m9.py": "f49dc1451b1ae8ef10712f1e8da663c94895b068524c9891d4a7c11348534a8b",
+   "tests/fable_constructor/fixtures/m8/quotes_m8.py": "a17c3c8d0b3daa5516becff96447d9f4efac61a1707c133f7eb8e4e1f843bf0f"
+  },
+  "before_replies": "filed before the first reply is read (section 22)"
+ }
+}

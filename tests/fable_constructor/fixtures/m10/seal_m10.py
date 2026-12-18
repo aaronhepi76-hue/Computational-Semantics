@@ -22,6 +22,7 @@ Fixture code. Writer: the M10 build agent (LLM-assisted), 2026-12-18.
 """
 from __future__ import annotations
 
+import hashlib
 import json
 import os
 import secrets
@@ -48,6 +49,8 @@ OTHER_SIX = ("years_not_17", "kinds_out_of_range", "kind_too_rare", "cannot_draw
 ON_FILE_SOURCES = (os.path.join(HERE, "..", "m9", "m9.l5"),)
 ON_FILE_IDS = ("G1", "G2", "N1", "N2", "H1", "C1", "C2", "C3", "C4")
 SHEET = os.path.join(HERE, "sheets", "sealing.txt")
+# where the step outputs are written: this folder, or (for the tests only) the folder M10_OUT names
+OUT = os.environ.get("M10_OUT", HERE)
 
 
 # ------------------------------------------------------------------------------------------------ helpers
@@ -225,13 +228,17 @@ def cmd_check(folder: str, try_no: int) -> int:
     c = seal.commitment(_salt(folder), world_bytes)
     with open(os.path.join(folder, "check.json"), "w") as f:
         json.dump({"codes": codes, "commitment": c}, f)
-    out = os.path.join(HERE, "seal", "commitment.json")
+    out = os.path.join(OUT, "seal", "commitment.json")
     os.makedirs(os.path.dirname(out), exist_ok=True)
     rows = json.load(open(out)) if os.path.exists(out) else {"tries": []}
     tokens = json.load(open(os.path.join(folder, "tokens.json"))) if os.path.exists(os.path.join(folder, "tokens.json")) else {}
     rows["tries"] = [r for r in rows["tries"] if r["try"] != try_no] + [{
         "try": try_no, "commitment": c, "codes": codes, "accepted": not codes,
-        "sheet_sha256": __import__("hashlib").sha256(open(SHEET, "rb").read()).hexdigest(),
+        "sheet_sha256": hashlib.sha256(open(SHEET, "rb").read()).hexdigest(),
+        "sent_sha256": hashlib.sha256(open(SHEET, "rb").read()[:-1]).hexdigest(),
+        "sent_bytes": len(open(SHEET, "rb").read()) - 1,
+        "sent_note": "what is sent is the sheet's bytes without its last byte (the final line break), as for M8's "
+                     "readers; the context the client adds before the message is not seen and not recorded",
         "started": "a fresh session with no tools, an empty system prompt and the sealing sheet as its one message "
                    "(start_sessions.txt, step 2); its output piped into seal_m10.py capture",
         **tokens}]
@@ -264,15 +271,19 @@ def set_plan(name: str) -> list[tuple[str, dict, int]]:
         arm = ""
         if n.startswith("o"):
             arm, n = "o", n[1:]
-        req = json.load(open(os.path.join(HERE, "requests", f"p{arm}{n}.json"), encoding="utf-8"))
+        req = json.load(open(os.path.join(OUT, "requests", f"p{arm}{n}.json"), encoding="utf-8"))
         return [(r["set"], r["design"], r["seed"]) for r in req["sets"]]
     raise SystemExit(f"unknown set {name}")
 
 
-def design_in_world_names(design: dict, inv: dict[str, str]) -> dict:
+def design_in_world_names(design: dict, inv: dict[str, str], kinds: list[str]) -> dict:
+    """The design with its crosses in the world's kind names. A broods section with no crosses list is given one in
+    the records' kind order (moss first), so that the order of the brood rows does not carry the order of the world's
+    shows lines (4.1, C6; section 22)."""
     d = json.loads(json.dumps(design))
-    if "broods" in d and d["broods"].get("crosses"):
-        d["broods"]["crosses"] = [[inv[a], inv[b], n] for a, b, n in d["broods"]["crosses"]]
+    if "broods" in d:
+        cs = d["broods"].get("crosses") or [[a, b, d["broods"]["per_cross"]] for a in kinds for b in kinds]
+        d["broods"]["crosses"] = [[inv[a], inv[b], n] for a, b, n in cs]
     return d
 
 
@@ -287,7 +298,7 @@ def cmd_draw(folder: str, names: list[str]) -> int:
     for name in names:
         texts = []
         for set_name, design, seed in set_plan(name):
-            got = D.draw(p, design_in_world_names(design, inv), seed, L, ser)
+            got = D.draw(p, design_in_world_names(design, inv, kinds), seed, L, ser)
             payload = {"set": set_name, "design": design, "seed": seed, "sealed": c, "side": "world",
                        "runner": D.DRAWS_VERSION}
             if "refused" in got:
@@ -298,30 +309,45 @@ def cmd_draw(folder: str, names: list[str]) -> int:
                 print(f"drawn {set_name}")
                 texts.append((payload["record"], design))
             hidden = set_name.startswith("T")
-            where = os.path.join(folder, "draws") if hidden else os.path.join(HERE, "draws")
+            where = os.path.join(folder, "draws") if hidden else os.path.join(OUT, "draws")
             os.makedirs(where, exist_ok=True)
             with open(os.path.join(where, f"{set_name}.json"), "w") as f:
                 json.dump(payload, f, indent=1, sort_keys=True)
         if not name.startswith("T") and texts:
-            os.makedirs(os.path.join(HERE, "records"), exist_ok=True)
-            with open(os.path.join(HERE, "records", f"{name}.txt"), "w", encoding="utf-8") as f:
+            os.makedirs(os.path.join(OUT, "records"), exist_ok=True)
+            with open(os.path.join(OUT, "records", f"{name}.txt"), "w", encoding="utf-8") as f:
                 f.write(D.render(texts, kinds))
-    with open(os.path.join(HERE, "records", "kinds.json") if os.path.isdir(os.path.join(HERE, "records")) else os.devnull, "w") as f:
+            if name == "R1":
+                write_round1()
+    os.makedirs(os.path.join(OUT, "records"), exist_ok=True)
+    with open(os.path.join(OUT, "records", "kinds.json"), "w") as f:
         json.dump({"kinds": kinds}, f)
     return 0
+
+
+def write_round1() -> None:
+    """The round-1 message (5.2): sheets/round1.txt with records/R1.txt, without its last newline, in place of
+    {records}; written to messages/round1.txt, the same for every proposer of either arm."""
+    t = open(os.path.join(HERE, "sheets", "round1.txt"), encoding="utf-8").read()
+    r = open(os.path.join(OUT, "records", "R1.txt"), encoding="utf-8").read()
+    if r.endswith("\n"):
+        r = r[:-1]
+    os.makedirs(os.path.join(OUT, "messages"), exist_ok=True)
+    with open(os.path.join(OUT, "messages", "round1.txt"), "w", encoding="utf-8") as f:
+        f.write(t.replace("{records}", r))
 
 
 def cmd_release(folder: str, names: list[str]) -> int:
     for name in names:
         if not name.startswith("T"):
             raise SystemExit("only the held-out sets are released")
-        shutil.copy(os.path.join(folder, "draws", f"{name}.json"), os.path.join(HERE, "draws", f"{name}.json"))
+        shutil.copy(os.path.join(folder, "draws", f"{name}.json"), os.path.join(OUT, "draws", f"{name}.json"))
         print(f"released {name}")
     return 0
 
 
 def cmd_open(folder: str, try_no: int) -> int:
-    out = os.path.join(HERE, "opened", f"try{try_no}")
+    out = os.path.join(OUT, "opened", f"try{try_no}")
     os.makedirs(out, exist_ok=True)
     for f in ("world.l5", "salt.txt", "reply.txt"):
         if os.path.exists(os.path.join(folder, f)):

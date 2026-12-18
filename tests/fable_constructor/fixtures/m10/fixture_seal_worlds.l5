@@ -1,0 +1,178 @@
+# M10's fixture worlds for the tests of the seal check (14 specification, 14.1; section 22), each written as a reply
+# in a folder of the test's scratch directory. Each meets every condition of 3.2 but the one its comment names; the
+# test asserts the codes filed in expected_m10.json. Written by the M10 build agent (LLM-assisted), 2026-12-18, before
+# seal_m10.py check first ran on them. Conjectures, unadmitted.
+
+world S_ok        # meets every condition (the reading's fen with other names)
+  sexes female male
+  heredity copying
+  locus U: B G
+  per-organism 3
+  transmit mother 1
+  transmit father 2
+  weight father B 3
+  shows pale: GGG
+  shows mid: BGG BBG
+  shows dark: BBB
+  survive BBB 1/2
+  survive BBG 7/10
+  survive BGG 4/5
+  survive GGG 9/10
+  start BBB 1/10
+  start BBG 1/5
+  start BGG 3/10
+  start GGG 2/5
+  years 17
+end
+
+world S_not_parsed   # transmit does not sum to per-organism
+  sexes female male
+  heredity copying
+  locus U: B G
+  per-organism 3
+  transmit mother 1
+  transmit father 1
+  shows pale: GGG
+  shows mid: BGG BBG
+  shows dark: BBB
+  survive BBB 1/2
+  survive BBG 7/10
+  survive BGG 4/5
+  survive GGG 9/10
+  start BBB 1/10
+  start BBG 1/5
+  start BGG 3/10
+  years 17
+end
+
+world S_years16      # years 16
+  sexes female male
+  heredity copying
+  locus U: B G
+  per-organism 3
+  transmit mother 1
+  transmit father 2
+  weight father B 3
+  shows pale: GGG
+  shows mid: BGG BBG
+  shows dark: BBB
+  survive BBB 1/2
+  survive BBG 7/10
+  survive BGG 4/5
+  survive GGG 9/10
+  start BBB 1/10
+  start BBG 1/5
+  start BGG 3/10
+  start GGG 2/5
+  years 16
+end
+
+world S_five_kinds   # five kinds
+  sexes female male
+  heredity copying
+  locus U: B G
+  per-organism 4
+  transmit mother 2
+  transmit father 2
+  weight father B 3
+  shows k1: BBBB
+  shows k2: BBBG
+  shows k3: BBGG
+  shows k4: BGGG
+  shows k5: GGGG
+  survive BBBB 1/2
+  survive BBBG 3/5
+  survive BBGG 7/10
+  survive BGGG 4/5
+  survive GGGG 9/10
+  start BBBB 1/10
+  start BBBG 1/5
+  start BBGG 1/5
+  start BGGG 1/5
+  years 17
+end
+
+world S_rare         # a kind at 1/40 in year 1
+  sexes female male
+  heredity copying
+  locus U: B G
+  per-organism 3
+  transmit mother 1
+  transmit father 2
+  weight father B 3
+  shows pale: GGG
+  shows mid: BGG BBG
+  shows dark: BBB
+  survive BBB 1/2
+  survive BBG 7/10
+  survive BGG 4/5
+  survive GGG 9/10
+  start BBB 1/40
+  start BBG 11/40
+  start BGG 3/10
+  start GGG 2/5
+  years 17
+end
+
+world S_still        # shares at hatching do not move: no weight, equal survival, the start at its balance
+  sexes female male
+  heredity copying
+  locus U: B G
+  per-organism 2
+  transmit mother 1
+  transmit father 1
+  shows pale: GG
+  shows mid: BG
+  shows dark: BB
+  survive BB 4/5
+  survive BG 4/5
+  survive GG 4/5
+  start BB 1/4
+  start BG 1/2
+  start GG 1/4
+  years 17
+end
+
+world S_dead_kind    # every state of one kind survives with chance 0
+  sexes female male
+  heredity copying
+  locus U: B G
+  per-organism 3
+  transmit mother 1
+  transmit father 2
+  weight father B 3
+  shows pale: GGG
+  shows mid: BGG BBG
+  shows dark: BBB
+  survive BBB 0
+  survive BBG 7/10
+  survive BGG 4/5
+  survive GGG 9/10
+  start BBB 1/10
+  start BBG 1/5
+  start BGG 3/10
+  start GGG 2/5
+  years 17
+end
+
+world S_g1_renamed   # M9's G1 with its units renamed (X to P, Y to Q), its kinds renamed and its lines reordered
+  sexes female male
+  heredity copying
+  locus V: P Q
+  per-organism 3
+  transmit father 1
+  transmit mother 2
+  weight mother P 5
+  shows blue: PPQ PPP
+  shows red: QQQ
+  shows green: PQQ
+  survive QQQ 79/100
+  survive PQQ 82/100
+  survive PPQ 62/100
+  survive PPP 62/100
+  start PPP 216/1000
+  start PPQ 321/1000
+  start PQQ 244/1000
+  start QQQ 219/1000
+  years 17
+end

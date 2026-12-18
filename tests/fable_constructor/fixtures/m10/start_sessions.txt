@@ -1,0 +1,58 @@
+What the orchestrating session does for M10 (semantics/spec/06_constructor_bridge/14_m10_measured_run_specification.md,
+section 2, with section 22's dated additions). Written by the M10 build agent (LLM-assisted), 2026-12-18, at step 0.
+
+Every command below is run from the repository's root. Write PY for `.venv/bin/python` with `PYTHONPATH=src`, and
+M10 for `tests/fable_constructor/fixtures/m10`. F is the sealed folder: a new folder outside the repository, named in
+no file of the repository and in no brief (for example under the orchestrating session's own scratch space). Each
+try has a folder of its own.
+
+Steps 1 to 3: the sealed world (one try; at most three)
+
+1. PY M10/seal_m10.py salt "$F"
+   Creates F if needed and writes F/salt.txt (32 random bytes, hex). Prints nothing.
+
+2. Start the sealing session as M8's readers were started (M8 ruling 1, M8's start_readers.txt): from the command
+   line, in an empty folder of its own outside the repository, no tools of any kind, no connected servers, no settings
+   or instruction files, no slash commands, an empty system prompt. The one message is the whole of
+   M10/sheets/sealing.txt with its final line break left off, nothing before or after it. One turn. Ask the client
+   for JSON output (so that the token counts can be read), and pipe its standard output straight into
+
+       PY M10/seal_m10.py capture "$F"
+
+   without reading it. capture writes F/raw.txt (the client's output, which carries a model name: it never leaves F),
+   F/reply.txt (the reply's text) and F/tokens.json, and prints one line:
+       captured tokens_in <n> tokens_out <n>
+   (`unknown` where the output was not JSON). If the client fails or ends with no message, start it again once and
+   say so when you hand back.
+
+3. PY M10/seal_m10.py check "$F" --try 1
+   Writes F/world.l5, F/check.json and M10/seal/commitment.json (the try's commitment, its codes, the sheet's sha256,
+   the sha256 and length of the bytes sent, the token counts; no model name). Prints exactly one line:
+       accepted <commitment>
+   or  refused <code>,<code>,... <commitment>
+   with codes from: no_reply, not_one_world, not_sexed, not_parsed (the first that applies, alone), or any of
+   years_not_17, kinds_out_of_range, kind_too_rare, cannot_draw, no_change, same_as_on_file.
+   On `refused`: a new folder F2, steps 1 to 3 again with `--try 2` and a new fresh session given the same sheet; tell
+   it nothing of the codes. At most three tries. After three refusals M10 stops; hand back.
+   Commit M10/seal/commitment.json.
+
+Step 4: the first records
+
+4. PY M10/seal_m10.py draw "$F" R1 T1 T2 T3        (F: the accepted try's folder)
+   Prints four lines: `drawn R1`, `drawn T1`, `drawn T2`, `drawn T3` (or `refused <set> <code>`).
+   Writes M10/draws/R1.json, M10/records/R1.txt, M10/records/kinds.json and M10/messages/round1.txt in the
+   repository; T1 to T3 stay in F/draws/ until step 11b. Commit the four files in the repository.
+
+Step 5: round 1 (both arms)
+
+5. The four main proposers, each started as the sealing session was, each with M10/messages/round1.txt (its final
+   line break left off) as the one message, one turn. Each reply, exactly as received, to M10/replies/p<n>_r1.txt
+   (n = 1 to 4), and M10/replies/started_with.json in the form of M8's (time started and ended, how started,
+   sent_sha256 and sent_bytes of what was sent, tokens in and out, started more than once and why; no model name).
+   The outside arm (ruling of stage 3): the same message, sent by the orchestrating session's own script to the outside
+   model service as the one message with no system prompt; replies to M10/replies/po<n>_r1.txt (n = 1 to 4) and its
+   entries in M10/replies/started_with_outside.json ("an outside model service"; no model or service name anywhere).
+   Keep each conversation able to continue (step 8). Commit, then hand back: the M10 build agent marks requests
+   (step 6).
+
+The steps from 6 on are written out in M10's hand-backs as each is reached.

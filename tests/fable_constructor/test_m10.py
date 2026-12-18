@@ -1,0 +1,506 @@
+"""M10 of the constructor bridge: a measured run on a sealed problem
+(semantics/spec/06_constructor_bridge/14_m10_measured_run_specification.md, "the M10 specification"), section 14.1:
+what is asserted without a reply and without the opened world. The parts that read replies or the opened world are
+skipped, saying so, until their files are on file.
+
+Asserted values are read from tests/fable_constructor/fixtures/m10/expected_m10.json; an entry marked
+`_filed_after` was written after the code it checks had run (section 22 says which and why), so it holds the code to
+what it did then, not to a value fixed beforehand.
+
+Writer: the M10 build agent (LLM-assisted), 2026-12-18.
+"""
+from __future__ import annotations
+
+import hashlib
+import json
+import os
+import re
+import subprocess
+import sys
+from fractions import Fraction
+
+import pytest
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+REPO = os.path.abspath(os.path.join(HERE, "..", ".."))
+FIX = os.path.join(HERE, "fixtures")
+M10 = os.path.join(FIX, "m10")
+for p in (M10, os.path.join(FIX, "m9"), os.path.join(FIX, "m8"), os.path.join(FIX, "m6"), os.path.join(FIX, "m4"),
+          os.path.join(FIX, "m2")):
+    if p not in sys.path:
+        sys.path.insert(0, p)
+
+import calibrate_m10 as K  # noqa: E402
+import claim_m10 as C  # noqa: E402
+import draws_m10 as D  # noqa: E402
+import fill_m10 as F  # noqa: E402
+import lang_m10 as L6  # noqa: E402
+import lang_m9 as L5  # noqa: E402
+import m10_driver as DRV  # noqa: E402
+import operators_m10 as O  # noqa: E402
+import quotes_m8 as Q  # noqa: E402
+import requests_m10 as RQ  # noqa: E402
+import runner_m9 as R  # noqa: E402
+import seal_m10 as S  # noqa: E402
+import units_m10 as U  # noqa: E402
+
+from fable_constructor import fit, seal, variation  # noqa: E402
+from fable_constructor.record import Record, RecordError, input_payload, statement_digest  # noqa: E402
+
+EXP = json.load(open(os.path.join(M10, "expected_m10.json"), encoding="utf-8"))
+SPEC = os.path.join(REPO, "semantics", "spec", "06_constructor_bridge", "14_m10_measured_run_specification.md")
+PY = sys.executable
+
+
+def m9_worlds() -> dict:
+    bs = L5.parse(open(os.path.join(FIX, "m9", "m9.l5"), encoding="utf-8").read())
+    return {b.id: b for b in bs}
+
+
+def renamed(wid: str) -> tuple[str, dict]:
+    t = K.renamed(m9_worlds()[wid].text)
+    return t, F.parse_one(t)
+
+
+# ------------------------------------------------------------------------------------------------ sheets
+
+def spec_parts() -> list[str]:
+    return open(SPEC, encoding="utf-8").read().split("\n=====\n")
+
+
+def test_sheets_are_the_specification_text():
+    parts = spec_parts()
+    seal_t = parts[1] + "\n"
+    lang = seal_t[seal_t.index("Blocks."):]
+    assert open(os.path.join(M10, "sheets", "sealing.txt"), encoding="utf-8").read() == seal_t
+    assert open(os.path.join(M10, "sheets", "round1.txt"), encoding="utf-8").read() == parts[3] + "\n"
+    assert open(os.path.join(M10, "sheets", "round2.txt"), encoding="utf-8").read() == parts[5] + "\n"
+    r1 = open(os.path.join(M10, "sheets", "reader_r1.txt"), encoding="utf-8").read()
+    r2 = open(os.path.join(M10, "sheets", "reader_r2.txt"), encoding="utf-8").read()
+    assert r1.endswith(lang) and r2.endswith(lang)
+    assert "every block has an id of its own" in seal_t and "every block has an id of its own" in r1
+    assert "{earlier}" in r2 and "{earlier}" not in r1
+
+
+def test_sheet_words_absent():
+    for name in DRV.SHEETS:
+        low = open(os.path.join(M10, "sheets", name), encoding="utf-8").read().lower()
+        for w in DRV.SHEET_WORDS:
+            if w.startswith("."):
+                assert w not in low, (name, w)
+            else:
+                assert not re.search(r"\b" + re.escape(w.lower()) + r"\b", low), (name, w)
+
+
+def test_sheet_digests_filed():
+    inp = json.load(open(os.path.join(M10, "inputs_m10.json"), encoding="utf-8"))
+    sw = next(i["value"] for i in inp["inputs"] if i["role"] == "sheet_words")
+    for name, d in sw["sheets"].items():
+        assert hashlib.sha256(open(os.path.join(M10, "sheets", name), "rb").read()).hexdigest() == d
+
+
+# ------------------------------------------------------------------------------------------------ the seal check
+
+def test_seal_check_codes():
+    bs = {b.id: b for b in L5.parse(open(os.path.join(M10, "fixture_seal_worlds.l5"), encoding="utf-8").read())}
+    exp = EXP["seal_check"]
+    for wid, codes in exp["worlds"].items():
+        assert S.check_world(bs[wid].text)[0] == codes, wid
+    assert S.check_world(S.example_world_text())[0] == exp["Z"]
+    assert S.check_world(bs["S_ok"].text + "\n" + bs["S_years16"].text)[0] == ["not_one_world"]
+    wc = [b for b in L5.parse(open(os.path.join(FIX, "m2", "accounts_m2.l2"), encoding="utf-8").read()) if b.id == "Wc"][0]
+    assert S.check_world(wc.text)[0] == ["not_sexed"]
+    assert S.check_world("")[0] == ["no_reply"]
+
+
+def _run_seal(args: list[str], folder: str, out: str, stdin: str | None = None) -> str:
+    env = {**os.environ, "PYTHONPATH": os.path.join(REPO, "src"), "M10_OUT": out}
+    r = subprocess.run([PY, os.path.join(M10, "seal_m10.py"), *args], input=stdin, capture_output=True, text=True,
+                       env=env, cwd=folder, timeout=600)
+    assert r.returncode == 0, r.stderr
+    return r.stdout
+
+
+def test_seal_pipeline_prints_only_codes(tmp_path):
+    folder, out = str(tmp_path / "sealed"), str(tmp_path / "out")
+    os.makedirs(out)
+    assert _run_seal(["salt", folder], str(tmp_path), out) == ""
+    ok = {b.id: b for b in L5.parse(open(os.path.join(M10, "fixture_seal_worlds.l5"), encoding="utf-8").read())}["S_ok"]
+    reply = json.dumps({"result": "A world.\n\n```\n" + ok.text + "\n```\n", "usage": {"input_tokens": 5, "output_tokens": 7}})
+    assert _run_seal(["capture", folder], str(tmp_path), out, stdin=reply).strip() == "captured tokens_in 5 tokens_out 7"
+    line = _run_seal(["check", folder, "--try", "1"], str(tmp_path), out).strip()
+    assert re.fullmatch(r"accepted [0-9a-f]{64}", line)
+    c = line.split()[1]
+    salt = bytes.fromhex(open(os.path.join(folder, "salt.txt")).read().strip())
+    wb = open(os.path.join(folder, "world.l5"), "rb").read()
+    assert seal.commitment(salt, wb) == c and seal.matches(salt, wb, c)
+    assert not seal.matches(salt, wb + b" ", c) and not seal.matches(bytes(32), wb, c)
+    printed = _run_seal(["draw", folder, "R1", "T1", "T2", "T3"], str(tmp_path), out)
+    assert printed.split("\n")[:4] == ["drawn R1", "drawn T1", "drawn T2", "drawn T3"]
+    assert os.path.exists(os.path.join(out, "draws", "R1.json"))
+    assert not os.path.exists(os.path.join(out, "draws", "T1.json"))      # held out until release
+    assert os.path.exists(os.path.join(folder, "draws", "T1.json"))
+    msg = open(os.path.join(out, "messages", "round1.txt"), encoding="utf-8").read()
+    assert "{records}" not in msg and "moss" in msg and "OF 1" not in msg
+    _run_seal(["release", folder, "T1", "T2", "T3"], str(tmp_path), out)
+    assert os.path.exists(os.path.join(out, "draws", "T3.json"))
+    assert _run_seal(["open", folder, "--try", "1"], str(tmp_path), out).strip() == "opened try1 matches true"
+    com = json.load(open(os.path.join(out, "seal", "commitment.json")))
+    assert com["tries"][0]["commitment"] == c and com["tries"][0]["sent_bytes"] == len(
+        open(os.path.join(M10, "sheets", "sealing.txt"), "rb").read()) - 1
+
+
+# ------------------------------------------------------------------------------------------------ draws
+
+def test_draws_equal_runner_m9_at_the_base_design():
+    for wid in ("G1", "N1"):
+        p = m9_worlds()[wid].parsed
+        for s in range(1, 6):
+            a = D.draw(p, D.BASE_DESIGN, s)["record"]
+            b = R.draw(p, D.BASE_DESIGN, s)["record"]
+            assert a["broods"] == b["broods"] and a["survival"] == b["survival"] and a["years"] == b["years"]
+
+
+def test_design_keys_and_refusals():
+    p = m9_worlds()["G1"].parsed
+    kinds = p["kinds"]
+    d = {"broods": {"per_cross": 8, "young": 10, "parents_year": 1, "crosses": [[kinds[2], kinds[0], 3], [kinds[0], kinds[0], 2]]},
+         "years": {"form": "census", "counted": 50, "which": [5, 2]}}
+    r = D.draw(p, d, 7)["record"]
+    assert [(b[0], b[1]) for b in r["broods"]] == [(kinds[2], kinds[0])] * 3 + [(kinds[0], kinds[0])] * 2
+    assert r["which"] == [5, 2] and "survival" not in r
+    h = m9_worlds()["H1"].parsed
+    assert D.draw(h, {"years": {"form": "census", "counted": 10, "which": [4]}}, 1)["refused"] == "series_ended"
+
+
+def test_kind_renaming_by_year1_share():
+    p = m9_worlds()["G1"].parsed
+    assert D.kind_order(p) == EXP["kind_order"]["G1"]
+    assert D.renaming(p) == dict(zip(EXP["kind_order"]["G1"], D.KIND_NAMES))
+
+
+def test_render_sections_and_headings():
+    t, p = renamed("H1")
+    design = {"broods": {"per_cross": 1, "young": 10, "parents_year": 1}, "survival": {"marked": 10, "year": 1},
+              "years": {"form": "census", "counted": 10}}
+    r = D.draw(p, design, 3)["record"]
+    text = D.render([(r, design)], ["moss", "rust"])
+    assert text == EXP["render"]["H1_text"]
+    two = D.render([(r, design), (r, {"survival": design["survival"]})], ["moss", "rust"])
+    assert "(1 OF 2)" in two and "(2 OF 2)" in two and "\n1. Survival." in two
+
+
+# ------------------------------------------------------------------------------------------------ the claim
+
+def test_h1_worked_figures():
+    p = m9_worlds()["H1"].parsed
+    laws = C.Laws(p, D.BASE_DESIGN)
+    kx, ky = p["kinds"]
+    # S: ky survives with chance 1: 999 of 1000 fails, decisively
+    assert fit.outcome_exact(laws.S[ky], 999, C.ALPHA)["decisive"] is True
+    assert fit.outcome_exact(laws.S[ky], 1000, C.ALPHA)["holds"] is True
+    # B: a kx mother and a ky father give kx young only: 80 of 80
+    assert laws.B[(kx, ky, kx)].pmf[80] == 1
+    # Y, year 3: bounds by fit, checked against the binomial pmf in exact fractions
+    lo, hi = laws.Y[(3, kx)].bounds(C.ALPHA)
+    assert [lo, hi] == EXP["h1"]["year3_kx_bounds"]
+    ser = R.series(p)
+    xt = [Fraction(v) for v in ser["states"][2]]
+    q = xt[0] / sum(xt, Fraction(0))
+    from math import comb
+    pm = [comb(1000, k) * q ** k * (1 - q) ** (1000 - k) for k in range(1001)]
+    half = Fraction(1, 20000)
+    assert sum(pm[:lo + 1]) > half and sum(pm[lo:]) > half
+    assert not (sum(pm[:lo]) > half and sum(pm[lo - 1:]) > half)
+    assert sum(pm[hi:]) > half and not sum(pm[hi + 1:]) > half
+
+
+def test_claim_on_g1_draws():
+    t, p = renamed("G1")
+    laws = C.Laws(p, D.BASE_DESIGN)
+    refused = sum(C.cell(laws, D.draw(p, D.BASE_DESIGN, s)["record"])["verdict"] != "holds" for s in range(1, 21))
+    rates = json.load(open(os.path.join(M10, "calibration", "rates.json")))
+    assert refused <= rates["g1_seeds_1_to_20_bound"]
+    c3t = K.renamed(m9_worlds()["C3"].text)
+    c3 = C.Laws(F.parse_one(c3t), D.BASE_DESIGN)
+    h1 = C.Laws(renamed("H1")[1], D.BASE_DESIGN)
+    for s in range(1, 21):
+        r = D.draw(p, D.BASE_DESIGN, s)["record"]
+        assert C.cell(c3, r)["verdict"] == "fails"
+        c = C.cell(h1, r)
+        assert c["verdict"] == "not applicable" and c["reason"] == "kinds_differ"
+
+
+def test_claim_decisive_and_floor():
+    t, p = renamed("G1")
+    laws = C.Laws(p, D.BASE_DESIGN)
+    r = D.draw(p, D.BASE_DESIGN, 1)["record"]
+    # a brood with a moss young from two parents that cannot have one (G1: moss is YYY; X-rich parents)
+    order = D.kind_order(m9_worlds()["G1"].parsed)
+    assert fit.outcome_normal(1, Fraction(4, 100), Fraction(4, 100))["holds"] is True
+    assert fit.outcome_normal(5, Fraction(4, 100), Fraction(4, 100))["holds"] is False
+    rec = json.loads(json.dumps(r))
+    zero = [k for k, v in laws.B.items() if v is not None and v.pmf[0] == 1]
+    assert zero, "G1 has a cross and kind with no young of that kind"
+    km, kf, k = zero[0]
+    for b in rec["broods"]:
+        if b[0] == km and b[1] == kf:
+            b[2][k] += 1
+            other = next(x for x in b[2] if x != k and b[2][x] > 0)
+            b[2][other] -= 1
+            break
+    c = C.cell(laws, rec)
+    assert c["verdict"] == "fails" and c["counts"]["B"]["decisive"] >= 1
+    del order
+
+
+def test_laws_against_the_independent_law():
+    """22.6: M10's laws at the base design against M9's independent law (indep_law_m9.py, written without reading
+    runner_m9): B's and S's means and B's per-cross variance exactly, Y's shares to binary64, each exact tail's mean
+    against its moment."""
+    import indep_law_m9 as IL
+    des = D.BASE_DESIGN
+    nb, young = des["broods"]["per_cross"], des["broods"]["young"]
+    for wid in ("G1", "G2", "N1", "N2", "H1"):
+        _t, p = renamed(wid)
+        laws, ml = C.Laws(p, des), IL.MyLaw(p)
+        assert laws.na is None, wid
+        for km in laws.kinds:
+            for kf in laws.kinds:
+                mix = ml.cross_mixture(km, kf)
+                for k in laws.kinds:
+                    mean1 = sum((w * young * pk[k] for w, pk in mix), Fraction(0))
+                    ex2 = sum((w * (young * pk[k] * (1 - pk[k]) + (young * pk[k]) ** 2) for w, pk in mix), Fraction(0))
+                    assert laws.Bmoments[(km, kf, k)] == (nb * mean1, nb * (ex2 - mean1 ** 2)), (wid, km, kf, k)
+                    assert abs(float(laws.B[(km, kf, k)].mean()) - float(nb * mean1)) < 1e-9, (wid, km, kf, k)
+        n = des["survival"]["marked"]
+        for k in laws.kinds:
+            ss = [s for s in ml.states if ml.kind[s] == k]
+            sbar = sum(ml.x1[s] * ml.surv[s] for s in ss) / sum(ml.x1[s] for s in ss)
+            assert laws.Smoments[k] == (n * sbar, n * sbar * (1 - sbar)), (wid, k)
+        ref = ml.series_decimal()
+        cnt = des["years"]["counted"]
+        for (t, k), (mu, _v) in laws.Ymoments.items():
+            tot = sum(ref[t - 1].values())
+            assert abs(float(mu) / cnt - float(ref[t - 1][k] / tot)) < 1e-12, (wid, t, k)
+
+
+# ------------------------------------------------------------------------------------------------ the fill
+
+def test_fill_cases():
+    for case in EXP["fill"]["cases"]:
+        rec = json.load(open(os.path.join(M10, case["record"])))["record"]
+        out = F.fill(case["text"], set(case["from_words"]), rec, D.BASE_DESIGN, new_id=case.get("new_id"))
+        assert out is not None
+        assert out["text"] == case["out_text"], case["name"]
+        assert out["not_kept"] == case["not_kept"] and [m["kind"] for m in out["not_met"]] == case["not_met"]
+        q = F.parse_one(out["text"])
+        assert q is not None
+        # lines from words are kept, word for word
+        lines = case["text"].split("\n")
+        for n in case["from_words"]:
+            assert lines[n - 1] in out["text"].split("\n")
+
+
+# ------------------------------------------------------------------------------------------------ units, quotations
+
+def test_units_and_the_readings_quotations():
+    rep = open(os.path.join(M10, "brought_in_reading", "reply_p1_r1.txt"), encoding="utf-8").read()
+    us = U.units(rep)
+    texts = [u["text"] for u in us]
+    assert any(t.endswith("no dominance.") for t in texts)
+    assert any(t.startswith("Moss × moss broods") for t in texts)
+    assert us[0] == {"id": "U1", "text": "What the records suggest", "kind": "heading"}
+    assert sum(1 for u in us if u["kind"] == "list item") == 5
+    st = Q.statements_text(open(os.path.join(M10, "brought_in_reading", "reader_p1_r1_a.txt"), encoding="utf-8").read())[0]
+    rows = U.match_reply(st, U.reply_texts(rep))
+    by = {r["statement"]: r for r in rows}
+    for line in ("locus U: M C", "transmit mother 1", "weight father C 9"):
+        assert by[line]["from_words"] == {"any": True, "single": True}, line
+    assert U.strip_md("a rust *father* passes **the** `C`") == "a rust father passes the C"
+    assert U.strip_md("snake_case and 2*3") == "snake_case and 2*3"
+
+
+# ------------------------------------------------------------------------------------------------ requests
+
+def test_request_rule_cases():
+    for case in EXP["requests"]:
+        assert RQ.rule(case["passage"], case["kinds"]) == case["outcome"], case["passage"]
+
+
+# ------------------------------------------------------------------------------------------------ operators
+
+def test_operators_static_and_outputs():
+    assert variation.static_check(open(os.path.join(M10, "operators_m10.py"), encoding="utf-8").read()) == []
+    for wid, exp in EXP["operators"].items():
+        text = exp.get("text") or renamed(wid)[0]
+        got = []
+        for op in ("mirror_sex", "drop", "shift"):
+            for o in O.OPERATORS[op](wid, text, []):
+                bs = L5.parse(o["text"])
+                same = L5.identity(bs[0]) == L5.identity(L5.parse(text)[0]) if not bs[0].refusals else False
+                got.append([op, o["tag"], sorted({r.code for r in bs[0].refusals}), same])
+        assert got == exp["outputs"], wid
+
+
+def test_guarded_apply_runs_the_family():
+    steps = [{"step": i, "kind": "blind", "operator": op, "sources": ["G1"], "args": []}
+             for i, op in enumerate(("mirror_sex", "drop", "shift"))]
+    req = {"paths": [M10], "module": "operators_m10", "module_path": os.path.join(M10, "operators_m10.py"),
+           "applier_path": os.path.join(REPO, "src", "fable_constructor", "applier.py"), "steps": steps,
+           "sources": {"G1": renamed("G1")[0]}}
+    r = subprocess.run([PY, "-I", "-B", os.path.join(FIX, "m6", "guarded_apply.py")], input=json.dumps(req),
+                       capture_output=True, text=True, timeout=120)
+    assert r.returncode == 0, r.stderr[-2000:]
+    outs = json.loads(r.stdout)["outputs"]
+    assert [o["id"] for o in outs] == ["G1.mirror_sex", "G1.drop_weight_mother_X", "G1.shift_mother", "G1.shift_father"]
+
+
+# ------------------------------------------------------------------------------------------------ parts
+
+def test_parts_and_the_worlds_renaming():
+    import parts_m10 as P
+    w = m9_worlds()
+    g = w["G1"].parsed
+    assert P.compare(g, w["C1"].parsed)["parts"]["transmit"] == "swapped"
+    assert P.compare(g, w["C2"].parsed)["parts"]["weight.mother"] == "swapped"
+    assert P.compare(g, w["C4"].parsed)["parts"]["weight.mother"] is None
+    pq = F.parse_one(w["G1"].text.replace("X", "P").replace("Y", "Q"))
+    c = P.compare(g, pq)["parts"]
+    assert all(v in ("itself", "renaming") for v in c.values()) and c["weight.mother"] == "renaming"
+    # the weight on the other unit drives the other kind: not equal under the world's renaming, though a renaming
+    # chosen for that part alone would make it equal
+    y = F.parse_one(w["G1"].text.replace("weight mother X 5", "weight mother Y 5"))
+    assert P.compare(g, y)["parts"]["weight.mother"] is None
+    assert P.parts(g, {"X": "Y", "Y": "X"})["weight.mother"] == P.parts(y)["weight.mother"]
+
+
+# ------------------------------------------------------------------------------------------------ L6
+
+def test_l6_accounts():
+    src = "\n".join([K.renamed(m9_worlds()["G1"].text).replace("world G1", "world P1R1a.W1"),
+                     L6.account_text("P1R1a.W1")])
+    bs = L6.parse(src)
+    L6.resolve([("one", bs)])
+    assert [b.refusals for b in bs] == [[], []]
+    assert bs[1].parsed["claims"][0]["world"] == "P1R1a.W1" and bs[1].reader == "L6"
+    wc = [b for b in L5.parse(open(os.path.join(FIX, "m2", "accounts_m2.l2"), encoding="utf-8").read()) if b.id == "Wc"][0]
+    bs2 = L6.parse(wc.text + "\n" + L6.account_text("Wc"))
+    L6.resolve([("two", bs2)])
+    assert [r.code for r in bs2[1].refusals] == ["not_a_sexed_world"]
+    bs3 = L6.parse(L6.account_text("nowhere"))
+    L6.resolve([("three", bs3)])
+    assert [r.code for r in bs3[0].refusals] == ["unresolved_reference"]
+    two = L6.parse("account A.x two\n  claim drawn from W\n  claim drawn from V\nend\n")
+    assert [r.code for r in two[0].refusals] == ["second_line"]
+
+
+def test_l6_reads_earlier_sources_as_l5():
+    for path in (os.path.join(FIX, "m9", "m9.l5"), os.path.join(FIX, "m9", "shapes_m9.l5")):
+        a = L5.parse(open(path, encoding="utf-8").read())
+        b = L6.parse(open(path, encoding="utf-8").read())
+        assert [L5.identity(x) for x in a] == [L5.identity(x) for x in b]
+        assert [[r.code for r in x.refusals] for x in a] == [[r.code for r in x.refusals] for x in b]
+
+
+# ------------------------------------------------------------------------------------------------ the record
+
+def _rec(tmp_path) -> Record:
+    return Record(str(tmp_path / "log.jsonl"))
+
+
+def test_record_sealed_draw_and_opening(tmp_path):
+    rec = _rec(tmp_path)
+    me = {"name": "the M10 build agent", "as": "model"}
+    script = {"name": "seal_m10 check", "as": "script"}
+    runner = rec.append("input", me, input_payload("runner", {"name": "draws_m10"}), boundary="inside_beta")
+    design = rec.append("input", me, input_payload("draw_design", D.BASE_DESIGN), boundary="inside_beta")
+    seeds = rec.append("input", me, input_payload("seeds", {"world": [1001]}), boundary="inside_beta")
+    sw = rec.append("input", script, input_payload("sealed_world", {"commitment": "c" * 64, "sheet_sha256": "s", "try": 1}))
+    rec.append("input", script, input_payload("seal_check", {"codes": []}), reads=[sw["digest"]])
+    with pytest.raises(RecordError):
+        rec.append("input", script, input_payload("sealed_world", {"commitment": "c" * 64, "world": "x"}))
+    d = rec.append("draw", {"name": "seal_m10 draw", "as": "runner"},
+                   {"side": "world", "seed": 1001, "runner": {"name": "draws_m10"}, "runner_part": "draw",
+                    "sealed": "c" * 64, "design": design["digest"], "record": {"broods": [["a", "a", {"a": 1}]]}},
+                   reads=[runner["digest"], design["digest"], seeds["digest"], sw["digest"]])
+    with pytest.raises(RecordError):
+        rec.append("draw", {"name": "seal_m10 draw", "as": "runner"},
+                   {"side": "world", "seed": 1001, "runner": {"name": "draws_m10"}, "runner_part": "draw",
+                    "sealed": "d" * 64, "design": design["digest"], "record": {"broods": [["a", "a", {"a": 1}]]}},
+                   reads=[runner["digest"], design["digest"], seeds["digest"], sw["digest"]])
+    text = "world H\nend"
+    content = {"x": 1}
+    pay = {"text": text, "language": "L5", "parser": {"name": "lang_m9"}, "block_kind": "world", "content": content,
+           "content_digest": statement_digest("world", content), "sealed_by": sw["payload"]["content_digest"]}
+    with pytest.raises(RecordError):
+        rec.append("statement", {"name": "the sealing session", "as": "model"}, pay, boundary="inside_beta")
+    op = rec.append("opening", {"name": "seal_m10 open", "as": "script"},
+                    {"salt": "00", "file_sha256": "f", "commitment": "c" * 64, "matches": True}, reads=[sw["digest"]])
+    rec.append("statement", {"name": "the sealing session", "as": "model"}, pay, reads=[op["digest"]], boundary="inside_beta")
+    with pytest.raises(RecordError):
+        rec.append("opening", {"name": "seal_m10 open", "as": "script"},
+                   {"salt": "00", "file_sha256": "f", "commitment": "e" * 64, "matches": True}, reads=[sw["digest"]])
+    Record.load(rec.path)
+    from fable_constructor.replay import sealed_unopened
+    assert sealed_unopened(rec, d) is False     # the opening is on file
+
+
+def test_every_input_role_is_accepted(tmp_path):
+    rec = _rec(tmp_path)
+    me = {"name": "the M10 build agent", "as": "model"}
+    inp = json.load(open(os.path.join(M10, "inputs_m10.json"), encoding="utf-8"))
+    for i in inp["inputs"]:
+        rec.append("input", me, input_payload(i["role"], i["value"]), boundary="inside_beta")
+    rec.append("input", me, input_payload("code_digests", inp["code_digests"]), boundary="inside_beta")
+
+
+def test_driver_names_no_sealed_folder():
+    import ast
+    tree = ast.parse(open(os.path.join(M10, "m10_driver.py"), encoding="utf-8").read())
+    names = {n.attr for n in ast.walk(tree) if isinstance(n, ast.Attribute)} | {
+        n.id for n in ast.walk(tree) if isinstance(n, ast.Name)}
+    assert not names & {"environ", "getenv", "putenv"}
+    mods = {a.name for n in ast.walk(tree) if isinstance(n, ast.Import) for a in n.names} | {
+        n.module for n in ast.walk(tree) if isinstance(n, ast.ImportFrom)}
+    assert "seal_m10" not in mods
+
+
+def test_code_digests_are_those_filed():
+    inp = json.load(open(os.path.join(M10, "inputs_m10.json"), encoding="utf-8"))
+    for f, d in inp["code_digests"]["step_0"].items():
+        assert hashlib.sha256(open(os.path.join(REPO, f), "rb").read()).hexdigest() == d, f
+
+
+# ------------------------------------------------------------------------------------------------ the measurements
+
+def test_measurements_on_file():
+    rates = json.load(open(os.path.join(M10, "calibration", "rates.json")))
+    table = json.load(open(os.path.join(M10, "calibration", "table.json")))
+    named = json.load(open(os.path.join(M10, "calibration", "named.json")))
+    assert set(rates["worlds"]) == {"G1", "G2", "N1", "N2", "H1", "fen", "fen_bykind"}
+    assert all(w["sets"] == 2000 for w in rates["worlds"].values())
+    assert named == K.name_criterion(table)
+    assert EXP["measurements"]["named"] == named["named"]
+
+
+def test_a_rate_replays_from_its_seeds():
+    """G2's verdicts on the first 50 seeds of 7.5's range, drawn twice, are the same: the rates are a function of the
+    seeds on file (the full 2000 a world are recomputed by calibrate_m10.py rates)."""
+    t, p = renamed("G2")
+    laws = C.Laws(p, D.BASE_DESIGN)
+    a = [C.cell(laws, D.draw(p, D.BASE_DESIGN, s)["record"])["verdict"] for s in range(100001, 100051)]
+    b = [C.cell(laws, D.draw(p, D.BASE_DESIGN, s)["record"])["verdict"] for s in range(100001, 100051)]
+    assert a == b
+
+
+# ------------------------------------------------------------------------------------------------ what waits for replies
+
+@pytest.mark.skip(reason="reads the replies and the readers' statements, not yet on file (steps 5 to 10)")
+def test_phase_a():
+    pass
+
+
+@pytest.mark.skip(reason="reads the opened world, not yet on file (step 13)")
+def test_phase_c():
+    pass

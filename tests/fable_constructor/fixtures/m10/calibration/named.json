@@ -1,0 +1,10 @@
+{
+ "s": {
+  "K1": 0.19,
+  "K2": 0.185,
+  "K3": 0.925
+ },
+ "margin": 0.2,
+ "named": "K3",
+ "rule": "s(c) = least over the right mechanisms of r - f; the largest s(c) above 0.2 names the criterion; ties K2, K3, K1; none above 0.2: no criterion names survivors"
+}

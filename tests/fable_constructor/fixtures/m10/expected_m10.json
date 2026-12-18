@@ -1,0 +1,395 @@
+{
+ "what": "M10's expectations (14 specification, section 14), with their sources. Entries marked _filed_after were written after the code they check had run once (section 22).",
+ "writer": "the M10 build agent (LLM-assisted), 2026-12-18",
+ "seal_check": {
+  "_filed_after": "seal_m10.check_world ran on these worlds once before this entry was written; S_years16 gives cannot_draw beside years_not_17, since its series ends before year 17",
+  "worlds": {
+   "S_ok": [],
+   "S_not_parsed": [
+    "not_parsed"
+   ],
+   "S_years16": [
+    "years_not_17",
+    "cannot_draw"
+   ],
+   "S_five_kinds": [
+    "kinds_out_of_range"
+   ],
+   "S_rare": [
+    "kind_too_rare"
+   ],
+   "S_still": [
+    "no_change"
+   ],
+   "S_dead_kind": [
+    "cannot_draw"
+   ],
+   "S_g1_renamed": [
+    "same_as_on_file"
+   ]
+  },
+  "Z": [
+   "years_not_17",
+   "kinds_out_of_range",
+   "cannot_draw",
+   "no_change",
+   "same_as_on_file"
+  ]
+ },
+ "kind_order": {
+  "_filed_after": "draws_m10.kind_order ran once",
+  "G1": [
+   "slate",
+   "rose",
+   "amber"
+  ]
+ },
+ "render": {
+  "_filed_after": "the rendering was not written by hand before render first ran (section 22); this text is render's output, read and checked by eye against 4.3 before it was filed",
+  "H1_text": "RECORDS KEPT ON THE FEN HOPPERS OF THE EAST POOLS\n\nEvery fen hopper is one of two kinds, told apart by eye: moss, rust.\nEach young has one mother and one father. Young are counted at hatching.\n\n1. Broods. For each brood: the mother's kind, the father's kind, and how many of the ten\n   young in the brood were of each kind. Parents were taken from the wild population\n   in year 1 of the records.\n\n   mother   father   |    moss     rust\n   moss     moss     |      10        0\n   moss     rust     |      10        0\n   rust     moss     |       0       10\n   rust     rust     |       0       10\n\n2. Survival. In year 1 of the records, 10 newly hatched young of each kind were marked\n   and followed; the number that lived to breed:\n   moss     3 of 10\n   rust     10 of 10\n\n3. The wild population, counted at hatching each year for 3 years (one generation a year):\n   of 10 young taken at random each year, the number of each kind.\n   year  |    moss     rust\n      1  |       6        4\n      2  |       0       10\n      3  |       2        8\n"
+ },
+ "h1": {
+  "_filed_after": "fit.Tails.bounds ran once; the test checks the bounds against the binomial pmf in exact fractions, a second method",
+  "year3_kx_bounds": [
+   152,
+   251
+  ]
+ },
+ "fill": {
+  "_filed_after": "fill_m10 ran on each case once; each output was read against section 8 before it was filed",
+  "cases": [
+   {
+    "name": "G1 nothing from words",
+    "text": "world G1  # X005's generator, draw_instance(9101, [amber, slate, rose], bias), start rounded to 1/1000\n  sexes female male\n  heredity copying\n  locus U: X Y\n  per-organism 3\n  transmit mother 2\n  transmit father 1\n  weight mother X 5\n  shows chalk: YYY\n  shows moss: XXY XXX\n  shows rust: XYY\n  survive XXX 62/100\n  survive XXY 62/100\n  survive XYY 82/100\n  survive YYY 79/100\n  start XXX 216/1000\n  start XXY 321/1000\n  start XYY 244/1000\n  start YYY 219/1000\n  years 17\nend",
+    "from_words": [],
+    "record": "fixture_records/G1_seed42.json",
+    "out_text": "world G1  # X005's generator, draw_instance(9101, [amber, slate, rose], bias), start rounded to 1/1000\n  sexes female male\n  heredity copying\n  locus U: X Y\n  per-organism 3\n  transmit mother 2\n  transmit father 1\n  weight mother X 5\n  shows chalk: YYY\n  shows moss: XXY XXX\n  shows rust: XYY\n  survive XXX 303/500\n  survive XXY 303/500\n  survive XYY 102/125\n  survive YYY 159/200\n  years 17\n  start XXX 4932/22375\n  start XXY 14659/44750\n  start XYY 49/200\n  start YYY 207/1000\nend",
+    "not_kept": [],
+    "not_met": []
+   },
+   {
+    "name": "fen, survival of BBB and start of BBB and GGG from words",
+    "text": "world fen\n  sexes female male\n  heredity copying\n  locus U: B G\n  per-organism 3\n  transmit mother 1\n  transmit father 2\n  weight father B 3\n  shows rust: GGG\n  shows moss: BGG BBG\n  shows chalk: BBB\n  survive BBB 1/2\n  survive BBG 7/10\n  survive BGG 4/5\n  survive GGG 9/10\n  start BBB 1/10\n  start BBG 1/5\n  start BGG 3/10\n  start GGG 2/5\n  years 17\nend",
+    "from_words": [
+     12,
+     16,
+     19
+    ],
+    "record": "fixture_records/fen_seed43.json",
+    "out_text": "world fen\n  sexes female male\n  heredity copying\n  locus U: B G\n  per-organism 3\n  transmit mother 1\n  transmit father 2\n  weight father B 3\n  shows rust: GGG\n  shows moss: BGG BBG\n  shows chalk: BBB\n  survive BBB 1/2\n  survive BBG 1071/1520\n  survive BGG 153/190\n  survive GGG 451/500\n  start BBB 1/10\n  start GGG 2/5\n  years 17\n  start BBG 1/5\n  start BGG 3/10\nend",
+    "not_kept": [],
+    "not_met": [
+     "rust",
+     "chalk"
+    ]
+   },
+   {
+    "name": "fen, survival differing within a kind kept by ratio",
+    "text": "world fen\n  sexes female male\n  heredity copying\n  locus U: B G\n  per-organism 3\n  transmit mother 1\n  transmit father 2\n  weight father B 3\n  shows rust: GGG\n  shows moss: BGG BBG\n  shows chalk: BBB\n  survive BBB 1/2\n  survive BBG 7/10\n  survive BGG 4/5\n  survive GGG 9/10\n  start BBB 1/10\n  start BBG 1/5\n  start BGG 3/10\n  start GGG 2/5\n  years 17\nend",
+    "from_words": [
+     16,
+     17,
+     18,
+     19
+    ],
+    "record": "fixture_records/fen_seed43.json",
+    "out_text": "world fen\n  sexes female male\n  heredity copying\n  locus U: B G\n  per-organism 3\n  transmit mother 1\n  transmit father 2\n  weight father B 3\n  shows rust: GGG\n  shows moss: BGG BBG\n  shows chalk: BBB\n  survive BBB 517/1000\n  survive BBG 1071/1520\n  survive BGG 153/190\n  survive GGG 451/500\n  start BBB 1/10\n  start BBG 1/5\n  start BGG 3/10\n  start GGG 2/5\n  years 17\nend",
+    "not_kept": [],
+    "not_met": [
+     "rust",
+     "chalk"
+    ]
+   },
+   {
+    "name": "fen, scaled survival would pass 1",
+    "text": "world fen\n  sexes female male\n  heredity copying\n  locus U: B G\n  per-organism 3\n  transmit mother 1\n  transmit father 2\n  weight father B 3\n  shows rust: GGG\n  shows moss: BGG BBG\n  shows chalk: BBB\n  survive BBB 1/2\n  survive BBG 7/10\n  survive BGG 4/5\n  survive GGG 9/10\n  start BBB 1/10\n  start BBG 1/5\n  start BGG 3/10\n  start GGG 2/5\n  years 17\nend",
+    "from_words": [],
+    "record": "fixture_records/fen_seed43_high.json",
+    "out_text": "world fen\n  sexes female male\n  heredity copying\n  locus U: B G\n  per-organism 3\n  transmit mother 1\n  transmit father 2\n  weight father B 3\n  shows rust: GGG\n  shows moss: BGG BBG\n  shows chalk: BBB\n  survive BBB 517/1000\n  survive BBG 39/40\n  survive BGG 1\n  survive GGG 451/500\n  years 17\n  start BBB 47/500\n  start BBG 527/2500\n  start BGG 1581/5000\n  start GGG 379/1000\nend",
+    "not_kept": [
+     "moss"
+    ],
+    "not_met": []
+   }
+  ]
+ },
+ "requests": [
+  {
+   "passage": "Broods with rust fathers counted in larger numbers, to pin down the drive strength.",
+   "kinds": [
+    "moss",
+    "rust",
+    "chalk"
+   ],
+   "outcome": {
+    "drawn": true,
+    "sort": "broods",
+    "part": {
+     "broods": {
+      "per_cross": 24,
+      "young": 10,
+      "parents_year": 1,
+      "crosses": [
+       [
+        "moss",
+        "rust",
+        24
+       ],
+       [
+        "rust",
+        "rust",
+        24
+       ],
+       [
+        "chalk",
+        "rust",
+        24
+       ]
+      ]
+     }
+    }
+   }
+  },
+  {
+   "passage": "The sex of each young in the broods, in case the drive also skews sex ratio.",
+   "kinds": [
+    "moss",
+    "rust",
+    "chalk"
+   ],
+   "outcome": {
+    "drawn": false,
+    "reason": "not_a_sort"
+   }
+  },
+  {
+   "passage": "Survival of chalk young in later years, to see if the cost changes as chalk becomes common.",
+   "kinds": [
+    "moss",
+    "rust",
+    "chalk"
+   ],
+   "outcome": {
+    "drawn": true,
+    "sort": "survival",
+    "part": {
+     "survival": {
+      "marked": 1000,
+      "year": 17
+     }
+    }
+   }
+  },
+  {
+   "passage": "crosses of a moss mother with a chalk father in year 5",
+   "kinds": [
+    "moss",
+    "rust",
+    "chalk"
+   ],
+   "outcome": {
+    "drawn": true,
+    "sort": "broods",
+    "part": {
+     "broods": {
+      "per_cross": 8,
+      "young": 10,
+      "parents_year": 5,
+      "crosses": [
+       [
+        "moss",
+        "chalk",
+        8
+       ]
+      ]
+     }
+    }
+   }
+  },
+  {
+   "passage": "counts in years 3, 9 and 15",
+   "kinds": [
+    "moss",
+    "rust",
+    "chalk"
+   ],
+   "outcome": {
+    "drawn": true,
+    "sort": "counts",
+    "part": {
+     "years": {
+      "form": "census",
+      "counted": 1000,
+      "which": [
+       3,
+       9,
+       15
+      ]
+     }
+    }
+   }
+  },
+  {
+   "passage": "broods in years 2 and 4",
+   "kinds": [
+    "moss",
+    "rust",
+    "chalk"
+   ],
+   "outcome": {
+    "drawn": false,
+    "reason": "two_years"
+   }
+  },
+  {
+   "passage": "what the units are made of",
+   "kinds": [
+    "moss",
+    "rust",
+    "chalk"
+   ],
+   "outcome": {
+    "drawn": false,
+    "reason": "not_a_sort"
+   }
+  }
+ ],
+ "operators": {
+  "G1": {
+   "outputs": [
+    [
+     "mirror_sex",
+     ".mirror_sex",
+     [],
+     false
+    ],
+    [
+     "drop",
+     ".drop_weight_mother_X",
+     [],
+     false
+    ],
+    [
+     "shift",
+     ".shift_mother",
+     [],
+     false
+    ],
+    [
+     "shift",
+     ".shift_father",
+     [],
+     false
+    ]
+   ]
+  },
+  "N1": {
+   "outputs": [
+    [
+     "mirror_sex",
+     ".mirror_sex",
+     [],
+     true
+    ],
+    [
+     "drop",
+     ".drop_eggpass_on",
+     [],
+     false
+    ],
+    [
+     "shift",
+     ".shift_mother",
+     [],
+     false
+    ],
+    [
+     "shift",
+     ".shift_father",
+     [],
+     false
+    ]
+   ]
+  },
+  "N2": {
+   "outputs": [
+    [
+     "mirror_sex",
+     ".mirror_sex",
+     [],
+     false
+    ],
+    [
+     "drop",
+     ".drop_weight_father_X",
+     [],
+     false
+    ],
+    [
+     "shift",
+     ".shift_mother",
+     [],
+     false
+    ],
+    [
+     "shift",
+     ".shift_father",
+     [],
+     false
+    ]
+   ]
+  },
+  "H1": {
+   "outputs": [
+    [
+     "mirror_sex",
+     ".mirror_sex",
+     [],
+     false
+    ],
+    [
+     "shift",
+     ".shift_father",
+     [],
+     false
+    ]
+   ]
+  },
+  "F1": {
+   "outputs": [
+    [
+     "mirror_sex",
+     ".mirror_sex",
+     [],
+     false
+    ],
+    [
+     "drop",
+     ".drop_weight_father_X",
+     [],
+     false
+    ],
+    [
+     "shift",
+     ".shift_mother",
+     [
+      "weight_not_used"
+     ],
+     false
+    ],
+    [
+     "shift",
+     ".shift_father",
+     [],
+     false
+    ]
+   ],
+   "text": "world F1\n  sexes female male\n  heredity copying\n  locus U: X Y\n  per-organism 2\n  transmit mother 1\n  transmit father 1\n  weight father X 3\n  shows moss: XX\n  shows rust: XY\n  shows chalk: YY\n  survive XX 1/2\n  survive XY 1/2\n  survive YY 1/2\n  start XX 1/4\n  start XY 1/2\n  years 17\nend\n"
+  }
+ },
+ "operators_note": "written from the rule of 9.2 and checked against operators_m10's output once (_filed_after): G1's shift_mother parses; H1's shift_mother is not made (b would be -1); H1's mirror_sex parses; N1's drop_eggpass_on parses; F1's shift_mother is refused weight_not_used; N1's mirror_sex is a duplicate of N1 (the last field of each row: equal to its source by content)",
+ "measurements": {
+  "_filed_after": "written after calibrate_m10.py table and name had run (22.2, 22.4): it holds the code to the criterion the rule named then",
+  "named": "K3"
+ }
+}

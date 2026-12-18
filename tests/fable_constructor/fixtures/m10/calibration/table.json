@@ -1,0 +1,483 @@
+{
+ "what": "10.2: the criterion table",
+ "calibrate": "calibrate_m10 1",
+ "runs": 200,
+ "refits": 20,
+ "seconds": 1816,
+ "worlds": {
+  "G1": {
+   "runs_drawn": 200,
+   "neighbours": {
+    "G1.shift_mother": "other numbers from the parents",
+    "G1.shift_father": "other numbers from the parents",
+    "G1.bias_moved": "the bias moved to the other parent",
+    "G1.no_bias": "no bias",
+    "G1.egg_in_place": "an egg factor in its place",
+    "G1.mirror_sex": "the sex mirror"
+   },
+   "criteria": {
+    "K1": {
+     "r": 0.62,
+     "r_interval95": [
+      0.5510671801561923,
+      0.6844099415132637
+     ],
+     "kept": {
+      "G1": 124,
+      "G1.shift_mother": 0,
+      "G1.shift_father": 0,
+      "G1.bias_moved": 0,
+      "G1.no_bias": 0,
+      "G1.egg_in_place": 0,
+      "G1.mirror_sex": 0
+     },
+     "f": 0.0,
+     "f_neighbour": "G1.shift_mother",
+     "f_interval95": [
+      1.734723475976807e-18,
+      0.018845326377266575
+     ],
+     "margin": 0.62
+    },
+    "K2": {
+     "r": 0.965,
+     "r_interval95": [
+      0.9295293884777092,
+      0.9829444579914328
+     ],
+     "kept": {
+      "G1": 193,
+      "G1.shift_mother": 0,
+      "G1.shift_father": 0,
+      "G1.bias_moved": 0,
+      "G1.no_bias": 0,
+      "G1.egg_in_place": 0,
+      "G1.mirror_sex": 0
+     },
+     "f": 0.0,
+     "f_neighbour": "G1.shift_mother",
+     "f_interval95": [
+      1.734723475976807e-18,
+      0.018845326377266575
+     ],
+     "margin": 0.965
+    },
+    "K3": {
+     "r": 0.975,
+     "r_interval95": [
+      0.942821659593358,
+      0.9892752803482386
+     ],
+     "kept": {
+      "G1": 195,
+      "G1.shift_mother": 0,
+      "G1.shift_father": 0,
+      "G1.bias_moved": 0,
+      "G1.no_bias": 0,
+      "G1.egg_in_place": 0,
+      "G1.mirror_sex": 0
+     },
+     "f": 0.0,
+     "f_neighbour": "G1.shift_mother",
+     "f_interval95": [
+      1.734723475976807e-18,
+      0.018845326377266575
+     ],
+     "margin": 0.975
+    }
+   },
+   "filled_not_kept_runs": 0
+  },
+  "G2": {
+   "runs_drawn": 200,
+   "neighbours": {
+    "G2.shift_mother": "other numbers from the parents",
+    "G2.shift_father": "other numbers from the parents",
+    "G2.bias_added": "a bias added"
+   },
+   "criteria": {
+    "K1": {
+     "r": 0.19,
+     "r_interval95": [
+      0.14167171527790676,
+      0.25001238707599854
+     ],
+     "kept": {
+      "G2": 38,
+      "G2.shift_mother": 0,
+      "G2.shift_father": 0,
+      "G2.bias_added": 0
+     },
+     "f": 0.0,
+     "f_neighbour": "G2.shift_mother",
+     "f_interval95": [
+      1.734723475976807e-18,
+      0.018845326377266575
+     ],
+     "margin": 0.19
+    },
+    "K2": {
+     "r": 0.955,
+     "r_interval95": [
+      0.9167032959981803,
+      0.976147456998507
+     ],
+     "kept": {
+      "G2": 191,
+      "G2.shift_mother": 0,
+      "G2.shift_father": 0,
+      "G2.bias_added": 1
+     },
+     "f": 0.005,
+     "f_neighbour": "G2.bias_added",
+     "f_interval95": [
+      0.0008831687156009814,
+      0.02777370439789293
+     ],
+     "margin": 0.95
+    },
+    "K3": {
+     "r": 0.975,
+     "r_interval95": [
+      0.942821659593358,
+      0.9892752803482386
+     ],
+     "kept": {
+      "G2": 195,
+      "G2.shift_mother": 0,
+      "G2.shift_father": 0,
+      "G2.bias_added": 0
+     },
+     "f": 0.0,
+     "f_neighbour": "G2.shift_mother",
+     "f_interval95": [
+      1.734723475976807e-18,
+      0.018845326377266575
+     ],
+     "margin": 0.975
+    }
+   },
+   "filled_not_kept_runs": 0
+  },
+  "N1": {
+   "runs_drawn": 200,
+   "neighbours": {
+    "N1.shift_mother": "other numbers from the parents",
+    "N1.shift_father": "other numbers from the parents",
+    "N1.bias_added": "a bias added"
+   },
+   "criteria": {
+    "K1": {
+     "r": 0.865,
+     "r_interval95": [
+      0.8107086162924745,
+      0.9055342954521209
+     ],
+     "kept": {
+      "N1": 173,
+      "N1.shift_mother": 0,
+      "N1.shift_father": 0,
+      "N1.bias_added": 0
+     },
+     "f": 0.0,
+     "f_neighbour": "N1.shift_mother",
+     "f_interval95": [
+      1.734723475976807e-18,
+      0.018845326377266575
+     ],
+     "margin": 0.865
+    },
+    "K2": {
+     "r": 0.98,
+     "r_interval95": [
+      0.9497129130941735,
+      0.9921955735836505
+     ],
+     "kept": {
+      "N1": 196,
+      "N1.shift_mother": 0,
+      "N1.shift_father": 0,
+      "N1.bias_added": 69
+     },
+     "f": 0.345,
+     "f_neighbour": "N1.bias_added",
+     "f_interval95": [
+      0.2825979437674894,
+      0.4132441074094632
+     ],
+     "margin": 0.635
+    },
+    "K3": {
+     "r": 0.925,
+     "r_interval95": [
+      0.8799563897637055,
+      0.954025082815618
+     ],
+     "kept": {
+      "N1": 185,
+      "N1.shift_mother": 0,
+      "N1.shift_father": 0,
+      "N1.bias_added": 0
+     },
+     "f": 0.0,
+     "f_neighbour": "N1.shift_mother",
+     "f_interval95": [
+      1.734723475976807e-18,
+      0.018845326377266575
+     ],
+     "margin": 0.925
+    }
+   },
+   "filled_not_kept_runs": 0
+  },
+  "N2": {
+   "runs_drawn": 200,
+   "neighbours": {
+    "N2.shift_mother": "other numbers from the parents",
+    "N2.shift_father": "other numbers from the parents",
+    "N2.bias_moved": "the bias moved to the other parent",
+    "N2.no_bias": "no bias",
+    "N2.egg_in_place": "an egg factor in its place",
+    "N2.mirror_sex": "the sex mirror"
+   },
+   "criteria": {
+    "K1": {
+     "r": 0.56,
+     "r_interval95": [
+      0.4907167533465867,
+      0.6270218074881414
+     ],
+     "kept": {
+      "N2": 112,
+      "N2.shift_mother": 0,
+      "N2.shift_father": 0,
+      "N2.bias_moved": 0,
+      "N2.no_bias": 0,
+      "N2.egg_in_place": 0,
+      "N2.mirror_sex": 0
+     },
+     "f": 0.0,
+     "f_neighbour": "N2.shift_mother",
+     "f_interval95": [
+      1.734723475976807e-18,
+      0.018845326377266575
+     ],
+     "margin": 0.56
+    },
+    "K2": {
+     "r": 0.965,
+     "r_interval95": [
+      0.9295293884777092,
+      0.9829444579914328
+     ],
+     "kept": {
+      "N2": 193,
+      "N2.shift_mother": 0,
+      "N2.shift_father": 0,
+      "N2.bias_moved": 46,
+      "N2.no_bias": 10,
+      "N2.egg_in_place": 15,
+      "N2.mirror_sex": 0
+     },
+     "f": 0.23,
+     "f_neighbour": "N2.bias_moved",
+     "f_interval95": [
+      0.17709343259068805,
+      0.2930830436530359
+     ],
+     "margin": 0.735
+    },
+    "K3": {
+     "r": 0.98,
+     "r_interval95": [
+      0.9497129130941735,
+      0.9921955735836505
+     ],
+     "kept": {
+      "N2": 196,
+      "N2.shift_mother": 0,
+      "N2.shift_father": 0,
+      "N2.bias_moved": 4,
+      "N2.no_bias": 0,
+      "N2.egg_in_place": 0,
+      "N2.mirror_sex": 0
+     },
+     "f": 0.02,
+     "f_neighbour": "N2.bias_moved",
+     "f_interval95": [
+      0.0078044264163494685,
+      0.050287086905826436
+     ],
+     "margin": 0.96
+    }
+   },
+   "filled_not_kept_runs": 0
+  },
+  "fen": {
+   "runs_drawn": 200,
+   "neighbours": {
+    "fen.shift_mother": "other numbers from the parents",
+    "fen.shift_father": "other numbers from the parents",
+    "fen.bias_moved": "the bias moved to the other parent",
+    "fen.no_bias": "no bias",
+    "fen.egg_in_place": "an egg factor in its place",
+    "fen.mirror_sex": "the sex mirror"
+   },
+   "criteria": {
+    "K1": {
+     "r": 0.45,
+     "r_interval95": [
+      0.3826406840224836,
+      0.5192438486152432
+     ],
+     "kept": {
+      "fen": 90,
+      "fen.shift_mother": 0,
+      "fen.shift_father": 0,
+      "fen.bias_moved": 0,
+      "fen.no_bias": 0,
+      "fen.egg_in_place": 0,
+      "fen.mirror_sex": 0
+     },
+     "f": 0.0,
+     "f_neighbour": "fen.shift_mother",
+     "f_interval95": [
+      1.734723475976807e-18,
+      0.018845326377266575
+     ],
+     "margin": 0.45
+    },
+    "K2": {
+     "r": 0.945,
+     "r_interval95": [
+      0.9042130012276914,
+      0.9690146582965411
+     ],
+     "kept": {
+      "fen": 189,
+      "fen.shift_mother": 0,
+      "fen.shift_father": 0,
+      "fen.bias_moved": 12,
+      "fen.no_bias": 149,
+      "fen.egg_in_place": 152,
+      "fen.mirror_sex": 0
+     },
+     "f": 0.76,
+     "f_neighbour": "fen.egg_in_place",
+     "f_interval95": [
+      0.6962665902079583,
+      0.8139338400758631
+     ],
+     "margin": 0.18499999999999994
+    },
+    "K3": {
+     "r": 0.98,
+     "r_interval95": [
+      0.9497129130941735,
+      0.9921955735836505
+     ],
+     "kept": {
+      "fen": 196,
+      "fen.shift_mother": 0,
+      "fen.shift_father": 0,
+      "fen.bias_moved": 7,
+      "fen.no_bias": 0,
+      "fen.egg_in_place": 0,
+      "fen.mirror_sex": 0
+     },
+     "f": 0.035,
+     "f_neighbour": "fen.bias_moved",
+     "f_interval95": [
+      0.017055542008567192,
+      0.07047061152229073
+     ],
+     "margin": 0.945
+    }
+   },
+   "filled_not_kept_runs": 0
+  },
+  "fen_bykind": {
+   "runs_drawn": 200,
+   "neighbours": {
+    "fen_bykind.shift_mother": "other numbers from the parents",
+    "fen_bykind.shift_father": "other numbers from the parents",
+    "fen_bykind.bias_moved": "the bias moved to the other parent",
+    "fen_bykind.no_bias": "no bias",
+    "fen_bykind.egg_in_place": "an egg factor in its place",
+    "fen_bykind.mirror_sex": "the sex mirror"
+   },
+   "criteria": {
+    "K1": {
+     "r": 0.43,
+     "r_interval95": [
+      0.36334322333434416,
+      0.4992951223584731
+     ],
+     "kept": {
+      "fen_bykind": 86,
+      "fen_bykind.shift_mother": 0,
+      "fen_bykind.shift_father": 0,
+      "fen_bykind.bias_moved": 0,
+      "fen_bykind.no_bias": 0,
+      "fen_bykind.egg_in_place": 0,
+      "fen_bykind.mirror_sex": 0
+     },
+     "f": 0.0,
+     "f_neighbour": "fen_bykind.shift_mother",
+     "f_interval95": [
+      1.734723475976807e-18,
+      0.018845326377266575
+     ],
+     "margin": 0.43
+    },
+    "K2": {
+     "r": 0.925,
+     "r_interval95": [
+      0.8799563897637055,
+      0.954025082815618
+     ],
+     "kept": {
+      "fen_bykind": 185,
+      "fen_bykind.shift_mother": 0,
+      "fen_bykind.shift_father": 0,
+      "fen_bykind.bias_moved": 14,
+      "fen_bykind.no_bias": 135,
+      "fen_bykind.egg_in_place": 142,
+      "fen_bykind.mirror_sex": 0
+     },
+     "f": 0.71,
+     "f_neighbour": "fen_bykind.egg_in_place",
+     "f_interval95": [
+      0.6436252189922268,
+      0.7684597439293211
+     ],
+     "margin": 0.21500000000000008
+    },
+    "K3": {
+     "r": 0.99,
+     "r_interval95": [
+      0.9642782382838231,
+      0.9972533418664555
+     ],
+     "kept": {
+      "fen_bykind": 198,
+      "fen_bykind.shift_mother": 0,
+      "fen_bykind.shift_father": 0,
+      "fen_bykind.bias_moved": 4,
+      "fen_bykind.no_bias": 0,
+      "fen_bykind.egg_in_place": 0,
+      "fen_bykind.mirror_sex": 0
+     },
+     "f": 0.02,
+     "f_neighbour": "fen_bykind.bias_moved",
+     "f_interval95": [
+      0.0078044264163494685,
+      0.050287086905826436
+     ],
+     "margin": 0.97
+    }
+   },
+   "filled_not_kept_runs": 0
+  }
+ }
+}

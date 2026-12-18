@@ -1,0 +1,141 @@
+{
+ "what": "7.5: each fixture world's own claim (B, S, Y, exact laws, alpha 1e-4) on 2000 record sets of the base design, kinds renamed by the rule",
+ "calibrate": "calibrate_m10 1",
+ "seconds": 252,
+ "worlds": {
+  "G1": {
+   "sets": 2000,
+   "seeds": [
+    100001,
+    102000
+   ],
+   "refused": 6,
+   "rate": 0.003,
+   "interval95": [
+    0.0013756299236301083,
+    0.006529915073935308
+   ],
+   "refused_by_family": {
+    "B": 4,
+    "S": 1,
+    "Y": 1
+   },
+   "decisive": 0
+  },
+  "G2": {
+   "sets": 2000,
+   "seeds": [
+    100001,
+    102000
+   ],
+   "refused": 7,
+   "rate": 0.0035,
+   "interval95": [
+    0.0016964316970424177,
+    0.007207196253241745
+   ],
+   "refused_by_family": {
+    "B": 0,
+    "S": 0,
+    "Y": 7
+   },
+   "decisive": 0
+  },
+  "N1": {
+   "sets": 2000,
+   "seeds": [
+    100001,
+    102000
+   ],
+   "refused": 11,
+   "rate": 0.0055,
+   "interval95": [
+    0.003073897009543817,
+    0.009822062751615332
+   ],
+   "refused_by_family": {
+    "B": 4,
+    "S": 1,
+    "Y": 6
+   },
+   "decisive": 0
+  },
+  "N2": {
+   "sets": 2000,
+   "seeds": [
+    100001,
+    102000
+   ],
+   "refused": 9,
+   "rate": 0.0045,
+   "interval95": [
+    0.0023692806369618345,
+    0.008530513218759823
+   ],
+   "refused_by_family": {
+    "B": 0,
+    "S": 2,
+    "Y": 7
+   },
+   "decisive": 0
+  },
+  "H1": {
+   "sets": 2000,
+   "seeds": [
+    100001,
+    102000
+   ],
+   "refused": 0,
+   "rate": 0.0,
+   "interval95": [
+    1.0842021724855044e-19,
+    0.001917047281252934
+   ],
+   "refused_by_family": {
+    "B": 0,
+    "S": 0,
+    "Y": 0
+   },
+   "decisive": 0
+  },
+  "fen": {
+   "sets": 2000,
+   "seeds": [
+    100001,
+    102000
+   ],
+   "refused": 9,
+   "rate": 0.0045,
+   "interval95": [
+    0.0023692806369618345,
+    0.008530513218759823
+   ],
+   "refused_by_family": {
+    "B": 0,
+    "S": 2,
+    "Y": 7
+   },
+   "decisive": 0
+  },
+  "fen_bykind": {
+   "sets": 2000,
+   "seeds": [
+    100001,
+    102000
+   ],
+   "refused": 12,
+   "rate": 0.006,
+   "interval95": [
+    0.003435594376936234,
+    0.010458448336941664
+   ],
+   "refused_by_family": {
+    "B": 0,
+    "S": 2,
+    "Y": 10
+   },
+   "decisive": 0
+  }
+ },
+ "g1_seeds_1_to_20_bound": 2
+}

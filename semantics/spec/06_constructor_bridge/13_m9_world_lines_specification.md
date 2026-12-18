@@ -909,3 +909,80 @@ three Python versions. Its findings, under its own numbers, with the orchestrati
 | C3 | Whether the states inside a `shows` line keep their order | They do not: stored in state order (2.2) |
 | C4 | The record checks of draws in two places | One place, `record.py` (section 1, 7.2) |
 | C5 | Replay's key for draws; what the draw's runner returns | Draws under `draws`; the keys compared and not compared are listed (3.4, 7.3) |
+
+## 15. As built
+
+Built in stage 2 on 2026-12-18, in this order of commits: the generator brought in (a0ba8bd); the change to
+`record.py` and `replay.py` (a0e9373), after which the tests of M2 to M6b ran (221 passed); this file's revision
+(4784023); the worlds, the ill-formed blocks in full and every expectation but the tolerances (98fe20d), before the
+reader or the runner first ran; the reader, the generator side, `draws.py` and the tolerances computed from the
+generator's code (96cdf16), before the runner first ran; the runner, the driver and `test_m9.py` (b5c3855).
+
+**Callable, read-only functions** (stage 2 ruling 10). In `runner_m9.py`, each taking a sexed world's parsed content
+from `lang_m9`: `young_distribution(p, m, f)`, the young's exact distribution over states for a mother in state m and
+a father in state f; `series(p)`, the yearly series in binary64 (`states`, `kinds`, `extinct_after`); `draw(p, design,
+seed)`, one record or a refusal; `render(record, kinds, creature, design)`; and the class `Law` beneath them
+(`Y`, `adults`, `step_exact`, `kind_shares_exact`). In `generator_m9.py`: `parameters(p)`, `draws`, `law` and
+`tolerance_table`. In `src/fable_constructor/draws.py`: `per_draw`, `summaries`, `compare`, `sample_sd`. **The census
+form uses the binary64 shares, read exactly, as its weights** (3.2, item 3); it is drawn in the report only. **An id
+with dots** (`M10.sealed`) is accepted in a sexed world, with G1's digest (tested). The names `draw`,
+`draw_design`, `seeds`, `summaries` and `generator_parameters` are kept; the `seeds` input is keyed by side
+(`world`, `generator`, `spread`).
+
+**What `lang_m6` gives a sexed block** (2.1): reader label L2 and the refusals `unknown_line` (the `sexes`,
+`transmit`, `weight`, `shows` and `years` lines), `not_a_genotype`, `per_organism` (where n ≠ 2) and `missing_line`;
+`lang_m9` discards that reading (tested on G1).
+
+**Choices made while building**, none of which changes a filed expectation:
+
+- A block's `no_end` refusal, which the splitter makes and not `lang_m2.parse_world`, is kept when L5 reads the block
+  again.
+- While the locus is unread, `weight` lines are not checked against the units, as state-naming lines are not
+  (decision 18); R15 depends on it. The number and range of a `survive`, `start` or `egg-pass` line are checked even
+  while no state is known; only the state named is not.
+- A `locus` line with fewer than two, more than four, repeated or longer-than-one-letter unit names is `unit_name`
+  (5.1 gives two to four kinds).
+- R6 has `transmit mother 3` as well as `transmit father 0`, so that the sum holds and the block's one code is
+  `weight_not_used`; the blocks that need an egg factor (R12, R22 to R24) are G1 with the factor written out over its
+  eight states. Each block's comment in `ill_formed_m9.l5` says what it changes.
+- A design whose parents or marked young are of a year after the first draws them from the exact values of that
+  year's binary64 shares, as the census does; the filed design uses year 1, whose shares are exact.
+- σ_g for a B statistic is set to 0 where every parent pair of the cross gives the kind exactly 0.0 in mech.py's
+  `young_dist`, or gives the other kinds exactly 0.0; E[p(1 − p)] is computed as E[p·q] with q the sum of the other
+  kinds' entries. Otherwise a sum of entries rounded to 0.9999999999999999 would give a t of about 1e-9 where the
+  specification says t = 0.
+- The generator side's `runner` input also lists `lang_m9.py` among its data files (`parameters` reads a parsed world).
+- H1 is in mech.py's family (n 1, a 1, b 0), so its mech.py series is read through `generator_m9.law`.
+- Replay is called with `checker_now = {}`: M9's record holds no check, and nothing compiles.
+
+**What the runs showed.** Every ill-formed block gave exactly its filed pairs at the reader's first run. The pinned
+binary64 values (8.2) came out bit for bit; every worked fraction of 8.2 came out exactly. The tolerances, computed
+first, had 39, 25 and 45 statistics with σ_g > 0 for G1, G2 and N2, as 6.3 said, and the two worked examples of 6.3
+(t 0.0516 and 0.01664; 6.3 rounds the second to 0.0167, where 0.0166 is right). The comparisons at the filed seeds (largest |difference|/t over statistics with t > 0):
+
+| Comparison | B outside (at t = 0) | V outside | S outside | Y largest difference | Match |
+|---|---|---|---|---|---|
+| G1 world, G1 generator | 0 (largest 0.672 t) | 0 | 0 | 4.4e-16 | yes |
+| G2 world, G2 generator | 0 (0.609 t) | 0 | 0 | 4.4e-16 | yes |
+| N2 world, N2 generator | 0 (0.678 t) | 0 | 0 | 1.7e-16 | yes |
+| C1 world, G1 generator | 19 (3), largest 21.0 t | 14 | 0 | 0.0587 | no |
+| C2 world, G1 generator | 13 (0), 16.2 t | 8 | 0 | 0.0587 | no |
+| C3 world, G1 generator | 14 (0), 16.2 t | 10 | 0 | 0.909 | no |
+| C4 world, G1 generator | 3 (0), 1.385 t | 0 | 0 | 0.0436 | no (by Y) |
+| C1 world, C2 world, G1's t | 15 (3), 13.9 t | 8 | 0 | 3.3e-16 | no (by B) |
+
+These are the reader's figures (8.3), statistic for statistic where it gave them. C4's broods put three statistics
+outside t at these seeds; they are reported, not asserted. Replay re-drew all 660 draws and re-read the 9 statements
+(669 `same`), and the recomputed tolerances and comparisons equal the recorded ones. The G1 census set (60 draws of
+1000 a year) has every year's mean count within 2.51 binomial standard deviations of the expected count. The brought-in
+folder held `gen.py` and `mech.py` only, with their digests, after every generator-side run. Building the record takes
+about 15 seconds; `test_m9.py` runs 27 tests in about 40 seconds.
+
+**What the tests do not show.** No second machine or CPU architecture was tried, and no generator-side replay under
+another Python version; the world side's independence of version rests on the reader's three versions (3.3). The
+separation of C4 by the broods is shown at the filed seeds only. The check that the generator writes nothing beside
+itself is a listing of its folder after the runs, not a sandbox: a write elsewhere is not watched. The egg-pass key of
+the whole-state form is parsed (R23) but no world of that form is run; no world with three or four unit kinds is run.
+Rendering is shown only for the filed design. `test_every_expectation_is_read` depends on the file's tests running in
+order. The report's opening paragraph is read from this file when the report is written, so it says what this file
+says at that time.

@@ -1,0 +1,162 @@
+{
+ "proposer": "3",
+ "rule": "requests_m10 1",
+ "passages": [
+  {
+   "passage": "**More moss × rust broods with year-1 parents.**",
+   "drawn": true,
+   "sort": "broods",
+   "part": {
+    "broods": {
+     "per_cross": 24,
+     "young": 10,
+     "parents_year": 1,
+     "crosses": [
+      [
+       "moss",
+       "moss",
+       24
+      ],
+      [
+       "moss",
+       "rust",
+       24
+      ],
+      [
+       "rust",
+       "moss",
+       24
+      ],
+      [
+       "rust",
+       "rust",
+       24
+      ]
+     ]
+    }
+   },
+   "set": "R2_3.1"
+  },
+  {
+   "passage": "**The same moss × rust broods with parents from a later year, such as year 5 or 10.**",
+   "drawn": false,
+   "reason": "two_years"
+  },
+  {
+   "passage": "**More moss × moss broods with year-1 parents.**",
+   "drawn": true,
+   "sort": "broods",
+   "part": {
+    "broods": {
+     "per_cross": 24,
+     "young": 10,
+     "parents_year": 1,
+     "crosses": [
+      [
+       "moss",
+       "moss",
+       24
+      ],
+      [
+       "moss",
+       "rust",
+       24
+      ],
+      [
+       "rust",
+       "moss",
+       24
+      ],
+      [
+       "rust",
+       "rust",
+       24
+      ]
+     ]
+    }
+   },
+   "set": "R2_3.2"
+  },
+  {
+   "passage": "**Survival records for several later years, such as years 5, 10 and 15.**",
+   "drawn": false,
+   "reason": "two_years"
+  },
+  {
+   "passage": "**Hatching counts from the years before year 1, if any exist.**",
+   "drawn": false,
+   "reason": "year_out_of_range"
+  }
+ ],
+ "sets": [
+  {
+   "set": "R2_3.1",
+   "design": {
+    "broods": {
+     "per_cross": 24,
+     "young": 10,
+     "parents_year": 1,
+     "crosses": [
+      [
+       "moss",
+       "moss",
+       24
+      ],
+      [
+       "moss",
+       "rust",
+       24
+      ],
+      [
+       "rust",
+       "moss",
+       24
+      ],
+      [
+       "rust",
+       "rust",
+       24
+      ]
+     ]
+    }
+   },
+   "seed": 2031,
+   "passage": "**More moss × rust broods with year-1 parents.**"
+  },
+  {
+   "set": "R2_3.2",
+   "design": {
+    "broods": {
+     "per_cross": 24,
+     "young": 10,
+     "parents_year": 1,
+     "crosses": [
+      [
+       "moss",
+       "moss",
+       24
+      ],
+      [
+       "moss",
+       "rust",
+       24
+      ],
+      [
+       "rust",
+       "moss",
+       24
+      ],
+      [
+       "rust",
+       "rust",
+       24
+      ]
+     ]
+    }
+   },
+   "seed": 2032,
+   "passage": "**More moss × moss broods with year-1 parents.**"
+  }
+ ],
+ "none_drawn": false
+}

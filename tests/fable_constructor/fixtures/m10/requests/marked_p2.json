@@ -1,0 +1,21 @@
+{
+ "what": "the passages of p2's round-1 reply marked as asking for records (14 specification, 5.3, decision 11)",
+ "writer": "the M10 build agent (LLM-assisted), 2026-12-18, by its marking rule (mark_m10.py)",
+ "how_marked": "the request sentence of each top-level list item under the reply's first heading naming records with list items under it: the item's first sentence (to its first full stop, question mark or colon, \"e.g.\" not ending one), or, where that sentence ends with a colon and sub-items follow, the item whole with its sub-items (the lead names what the sub-items ask for). The sentences that give the proposer's reasons are not marked: they do not ask for records",
+ "passages": [
+  "**More broods with parents taken in year 1:**\n   - Moss × rust in both directions, to measure the carrier fraction among moss precisely. Is it nearer 57% (deficit) or 68% (random mating)? Is the difference between directions real?\n   - Moss × moss, to see whether 3:1 broods ever appear.",
+  "**The same crosses with parents taken in a later year (e.g. year 5 or 10).**",
+  "**Survival of young hatched in later years (e.g. years 2, 8, 15).**",
+  "**Counts of young in more years, or larger samples, if available.**"
+ ],
+ "first_marking": {
+  "how": "each item quoted whole, its reasons included",
+  "passages": [
+   "**More broods with parents taken in year 1:**\n   - Moss × rust in both directions, to measure the carrier fraction among moss precisely. Is it nearer 57% (deficit) or 68% (random mating)? Is the difference between directions real?\n   - Moss × moss, to see whether 3:1 broods ever appear.",
+   "**The same crosses with parents taken in a later year (e.g. year 5 or 10).** If the carrier fraction there matches random-mating expectations (2pq/(p²+2pq)), the deficit was confined to year 1.",
+   "**Survival of young hatched in later years (e.g. years 2, 8, 15).** If rust survival stays around 51%, a single constant viability difference explains the decline. If year 1 was unusual, these records would show it.",
+   "**Counts of young in more years, or larger samples, if available.** These would tighten the estimate of the year 1→2 drop and of the slow late-stage decline."
+  ],
+  "why_replaced": "run through requests_m10.py before this marking; the rule's not_a_sort words then read the reasons (\"gene\" in \"the simple one-gene recessive model\"), refusing requests that ask for broods or survival on the words of their reasons; replaced after its outcomes were seen (specification 22.8)"
+ }
+}

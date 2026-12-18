@@ -13,10 +13,12 @@ The rule, in its order:
    year, every year, over the years). None: `sort_not_decided`; more than one: `sort_not_decided`.
 3. Kinds (broods): "<kind> mother(s)" or "mother(s) (of|that are|who are) (a|the) <kind>" names the mother's
    side, likewise the father's; both sides: that cross; one side: every cross with that side; neither: every cross.
-4. Year: "year <n>", "years <n>, <n> and <n>", "<n>th year", "first year" (1), "last year" or "final year" (17);
+4. Year: "year <n>", "years <n>, <n> and <n>" (also "or", "to" and dashes between), "year-<n>", "years (<n> onward)",
+   "before year 1" (a year 0), "<n>th year", "first year" (1), "last year" or "final year" (17);
    "later" with no number: 17; none: 1. Two or more years for broods or survival: `two_years`; a year outside 1 to
    17: `year_out_of_range`.
-5. Number: a number before broods, young, individuals, hatchlings or marked, capped at 80 broods, 10000 marked,
+5. Number: a number before broods, young, individuals, hatchlings or marked, or "<n> or more" (a ratio such as
+   "3:1" names no number), capped at 80 broods, 10000 marked,
    10000 counted; "more", "larger" or "many" with no number: 24, 3000, 3000; none: 8, 1000, 1000.
 6. Counts' years: the years named, else all 17.
 Each passage drawn is one set R2_<arm><n>.<i>, in the order of the passages, with seed 2000 + 10n + i (main arm) or
@@ -52,7 +54,9 @@ SORTS = {
 }
 MOTHER = r"(mothers?|dams?)"
 FATHER = r"(fathers?|sires?)"
-NUMBER_BEFORE = re.compile(r"\b(\d[\d,]*)\s+(more\s+)?(broods|young|individuals|hatchlings|marked|newly)\b", re.I)
+NUMBER_BEFORE = re.compile(r"(?<![:\d])\b(\d[\d,]*)\s+(more\s+)?(broods|young|individuals|hatchlings|marked|newly)\b", re.I)
+# stage 4 (specification 22.8): "30 or more" names a number; a ratio such as "3:1" names none
+NUMBER_OR_MORE = re.compile(r"(?<![:\d])\b(\d[\d,]*)\s+or\s+more\b", re.I)
 MORE = re.compile(r"\b(more|larger|many)\b", re.I)
 CAPS = {"broods": 80, "survival": 10000, "counts": 10000}
 TRIPLE = {"broods": 24, "survival": 3000, "counts": 3000}
@@ -70,8 +74,12 @@ def _side(text: str, kinds: list[str], parent: str) -> str | None:
 
 def _years(text: str) -> list[int]:
     ys = []
-    for m in re.finditer(r"\byears?\s+((\d+)(\s*(,|and|to|-)\s*\d+)*)", text, re.I):
+    # stage 4 (specification 22.8): "year 5 or 10", "year 15–17", "year-1", "years (18 onward)", "before year 1"
+    for m in re.finditer(r"\byears?[\s-]+((\d+)(\s*(,|and|or|to|-|\u2013|\u2014)\s*\d+)*)", text, re.I):
         ys += [int(x) for x in re.findall(r"\d+", m.group(1))]
+    ys += [int(m.group(1)) for m in re.finditer(r"\byears?\s*\(\s*(\d+)\s+onwards?\b", text, re.I)]
+    if re.search(r"\bbefore year\s+1\b", text, re.I):
+        ys.append(0)
     ys += [int(m.group(1)) for m in re.finditer(r"\b(\d+)(st|nd|rd|th)\s+year\b", text, re.I)]
     if re.search(r"\bfirst year\b", text, re.I):
         ys.append(1)
@@ -97,7 +105,7 @@ def rule(passage: str, kinds: list[str]) -> dict:
     if sort in ("broods", "survival") and len(ys) > 1:
         return {"drawn": False, "reason": "two_years"}
     num = None
-    m = NUMBER_BEFORE.search(t)
+    m = NUMBER_BEFORE.search(t) or NUMBER_OR_MORE.search(t)
     if m:
         num = min(int(m.group(1).replace(",", "")), CAPS[sort])
     elif MORE.search(t):

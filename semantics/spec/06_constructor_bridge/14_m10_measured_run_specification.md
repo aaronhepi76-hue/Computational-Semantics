@@ -1583,3 +1583,31 @@ were marked. A later change to either file is listed by the phase-A record's cod
   sealed draws as not replayed, the readings and orders agree, the filled `fen` is the one account kept under the
   criterion named in each reading, the opening matches, and every phase-A draw of the sealed world is re-drawn the
   same in phase C.
+
+### 22.8 Step 6: the requests of p1 to p4, and what changed in doing it (2026-12-18)
+
+- **The marking.** The build agent first marked each list item under each reply's heading "Records that would help",
+  quoted whole with its reasons. Run through `requests_m10.py`, the rule's `not_a_sort` words then read the reasons:
+  p1's "More moss × moss broods, parents taken in year 1." was refused because its reasons speak of "the simple one-gene
+  recessive model". Section 5.3 has the agent mark "the passages that ask for records", and the reasons ask for none, so
+  the marking was replaced, **after its outcomes had been seen**, by the request sentence of each item (its first
+  sentence; where that sentence ends with a colon and sub-items follow, the item with its sub-items). That rule is
+  written down as `mark_m10.py`, which gives the four markings exactly (asserted), and is what marks the outside
+  arm's replies; a reply it cannot mark (no heading naming records with list items under it) is marked by the build
+  agent by hand. Each `requests/marked_p<n>.json` keeps the first marking beside the one used.
+- **The rule's code changed** (`code_changes.json`, listed again by the phase-A record's code-digest source). Applied to
+  the marked sentences, `requests_m10.py` as filed at step 0 missed forms that the 5.3 table covers: "year 5 or 10" and
+  "year 15–17" were read as one year where 5.3 says two years named is `two_years`; "years (18 onward)" and "before
+  year 1" name years outside 1 to 17 (`year_out_of_range`) and were not read; the ratio "3:1" before "broods" was read
+  as one brood a cross; "30 or more" names a number and was read as "more" (24). Only those forms were added; the word
+  lists are unchanged, the filed request cases give the same outcomes, and the eight outcomes that changed are listed
+  with both values. **What this costs:** under the table as written, every request for broods or survival in later
+  years that a proposer gave as a list of examples ("e.g. years 5, 10, 17") is not drawn, so no R2 set has parents or
+  marked young from a year after 1; the code as filed at step 0 drew three of them, by misreading the years. The
+  orchestrating session may rule otherwise before step 7; the step-0 code is in commit `767bb89`.
+- **The outcomes.** p1: R2_1.1 (broods, every cross, 24 a cross, parents of year 1), R2_1.2 (the same); not drawn
+  `two_years` (2), `year_out_of_range` (1). p2: R2_2.1 (broods, every cross, 24, year 1), R2_2.2 (counts of 3000 in
+  every year); not drawn `two_years` (2). p3: R2_3.1 and R2_3.2 (broods, every cross, 24, year 1); not drawn
+  `two_years` (2), `year_out_of_range` (1). p4: R2_4.1 (broods, every cross, 30, year 1), R2_4.2 (broods, every cross,
+  24, year 1); not drawn `two_years` (2). No passage named a mother's or a father's kind as 5.3 reads it ("moss × rust"
+  names neither side), so every broods set has every cross.

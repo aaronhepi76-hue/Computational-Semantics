@@ -1,0 +1,23 @@
+{
+ "what": "the passages of p1's round-1 reply marked as asking for records (14 specification, 5.3, decision 11)",
+ "writer": "the M10 build agent (LLM-assisted), 2026-12-18, by its marking rule (mark_m10.py)",
+ "how_marked": "the request sentence of each top-level list item under the reply's first heading naming records with list items under it: the item's first sentence (to its first full stop, question mark or colon, \"e.g.\" not ending one), or, where that sentence ends with a colon and sub-items follow, the item whole with its sub-items (the lead names what the sub-items ask for). The sentences that give the proposer's reasons are not marked: they do not ask for records",
+ "passages": [
+  "**More moss × moss broods, parents taken in year 1.**",
+  "**Moss × rust broods with parents from a late year (e.g. year 15–17).**",
+  "**Survival of young hatched in later years (e.g. years 5, 10, 17).**",
+  "**Wild counts for further years (18 onward).**",
+  "**Broods from reverse pairings in larger numbers.**"
+ ],
+ "first_marking": {
+  "how": "each item quoted whole, its reasons included",
+  "passages": [
+   "**More moss × moss broods, parents taken in year 1.** This is the most important one. It tests directly whether carrier × carrier pairs give about 25% rust young. If they still don't, the simple one-gene recessive model needs rethinking.",
+   "**Moss × rust broods with parents from a late year (e.g. year 15–17).** The share of moss parents that are carriers gives the rust gene frequency directly. This shows whether rust copies are hiding in carriers as predicted, with about 20% of moss adults being carriers by year 17.",
+   "**Survival of young hatched in later years (e.g. years 5, 10, 17).** This checks whether the cost of being rust is constant, changes over time, or depends on how common rust is. A rising rust survival as rust gets rare would point to a balance that keeps rust in the population.",
+   "**Wild counts for further years (18 onward).** Under pure recessive selection, rust should keep creeping slowly toward zero, around 1% or below within a few more years. A level floor would suggest something is holding rust in the population, such as a hidden advantage to carriers, new rust arising by mutation, or rust animals arriving from outside.",
+   "**Broods from reverse pairings in larger numbers.** These would settle whether the result depends on which parent is moss. A real difference would hint at sex linkage or an effect passed through the mother."
+  ],
+  "why_replaced": "run through requests_m10.py before this marking; the rule's not_a_sort words then read the reasons (\"gene\" in \"the simple one-gene recessive model\"), refusing requests that ask for broods or survival on the words of their reasons; replaced after its outcomes were seen (specification 22.8)"
+ }
+}

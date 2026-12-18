@@ -1,0 +1,377 @@
+{
+ "what": "changes to code whose digest was filed before the replies, with the run that prompted each (ruling 11; 14 specification, 22.8)",
+ "writer": "the M10 build agent (LLM-assisted), 2026-12-18",
+ "changes": [
+  {
+   "file": "tests/fable_constructor/fixtures/m10/requests_m10.py",
+   "sha256_step_0": "203ffe61135fabe0ad9ac740eb05ccd651aadcad6f910583a08e7a346ba1d56c",
+   "sha256_now": "e26be164ba78fe7e8622f303d0d8d10fa9f056c61472a465d38bb8d2a1d49435",
+   "prompted_by": "step 6: applying the rule to the four main proposers' marked passages",
+   "why": "the code did not read forms the 5.3 table covers: two years joined by 'or' or a dash ('year 5 or 10', 'year 15–17') were read as one year where 5.3 says two years named is two_years; 'years (18 onward)' and 'before year 1' name years outside 1 to 17 (year_out_of_range) and were not read; a ratio '3:1' before 'broods' was read as 1 brood; '30 or more' names a number and was read as 'more' (24). Only these forms were added; the word lists are unchanged and the filed request cases give the same outcomes",
+   "outcomes_that_changed": [
+    {
+     "proposer": "p1",
+     "passage": "**Moss × rust broods with parents from a late year (e.g. year 15–17).**",
+     "step_0_code": {
+      "drawn": true,
+      "sort": "broods",
+      "part": {
+       "broods": {
+        "per_cross": 8,
+        "young": 10,
+        "parents_year": 15,
+        "crosses": [
+         [
+          "moss",
+          "moss",
+          8
+         ],
+         [
+          "moss",
+          "rust",
+          8
+         ],
+         [
+          "rust",
+          "moss",
+          8
+         ],
+         [
+          "rust",
+          "rust",
+          8
+         ]
+        ]
+       }
+      }
+     },
+     "now": {
+      "drawn": false,
+      "reason": "two_years"
+     }
+    },
+    {
+     "proposer": "p1",
+     "passage": "**Wild counts for further years (18 onward).**",
+     "step_0_code": {
+      "drawn": true,
+      "sort": "counts",
+      "part": {
+       "years": {
+        "form": "census",
+        "counted": 1000,
+        "which": [
+         1,
+         2,
+         3,
+         4,
+         5,
+         6,
+         7,
+         8,
+         9,
+         10,
+         11,
+         12,
+         13,
+         14,
+         15,
+         16,
+         17
+        ]
+       }
+      }
+     },
+     "now": {
+      "drawn": false,
+      "reason": "year_out_of_range"
+     }
+    },
+    {
+     "proposer": "p2",
+     "passage": "**More broods with parents taken in year 1:**\n   - Moss × rust in both directions, to measure the carrier fraction among moss precisely. Is it nearer 57% (deficit) or 68% (random mating)? Is the difference between directions real?\n   - Moss × moss, to see whether 3:1 broods ever appear.",
+     "step_0_code": {
+      "drawn": true,
+      "sort": "broods",
+      "part": {
+       "broods": {
+        "per_cross": 1,
+        "young": 10,
+        "parents_year": 1,
+        "crosses": [
+         [
+          "moss",
+          "moss",
+          1
+         ],
+         [
+          "moss",
+          "rust",
+          1
+         ],
+         [
+          "rust",
+          "moss",
+          1
+         ],
+         [
+          "rust",
+          "rust",
+          1
+         ]
+        ]
+       }
+      }
+     },
+     "now": {
+      "drawn": true,
+      "sort": "broods",
+      "part": {
+       "broods": {
+        "per_cross": 24,
+        "young": 10,
+        "parents_year": 1,
+        "crosses": [
+         [
+          "moss",
+          "moss",
+          24
+         ],
+         [
+          "moss",
+          "rust",
+          24
+         ],
+         [
+          "rust",
+          "moss",
+          24
+         ],
+         [
+          "rust",
+          "rust",
+          24
+         ]
+        ]
+       }
+      }
+     }
+    },
+    {
+     "proposer": "p2",
+     "passage": "**The same crosses with parents taken in a later year (e.g. year 5 or 10).**",
+     "step_0_code": {
+      "drawn": true,
+      "sort": "broods",
+      "part": {
+       "broods": {
+        "per_cross": 8,
+        "young": 10,
+        "parents_year": 5,
+        "crosses": [
+         [
+          "moss",
+          "moss",
+          8
+         ],
+         [
+          "moss",
+          "rust",
+          8
+         ],
+         [
+          "rust",
+          "moss",
+          8
+         ],
+         [
+          "rust",
+          "rust",
+          8
+         ]
+        ]
+       }
+      }
+     },
+     "now": {
+      "drawn": false,
+      "reason": "two_years"
+     }
+    },
+    {
+     "proposer": "p3",
+     "passage": "**The same moss × rust broods with parents from a later year, such as year 5 or 10.**",
+     "step_0_code": {
+      "drawn": true,
+      "sort": "broods",
+      "part": {
+       "broods": {
+        "per_cross": 8,
+        "young": 10,
+        "parents_year": 5,
+        "crosses": [
+         [
+          "moss",
+          "moss",
+          8
+         ],
+         [
+          "moss",
+          "rust",
+          8
+         ],
+         [
+          "rust",
+          "moss",
+          8
+         ],
+         [
+          "rust",
+          "rust",
+          8
+         ]
+        ]
+       }
+      }
+     },
+     "now": {
+      "drawn": false,
+      "reason": "two_years"
+     }
+    },
+    {
+     "proposer": "p3",
+     "passage": "**Hatching counts from the years before year 1, if any exist.**",
+     "step_0_code": {
+      "drawn": true,
+      "sort": "counts",
+      "part": {
+       "years": {
+        "form": "census",
+        "counted": 1000,
+        "which": [
+         1
+        ]
+       }
+      }
+     },
+     "now": {
+      "drawn": false,
+      "reason": "year_out_of_range"
+     }
+    },
+    {
+     "proposer": "p4",
+     "passage": "**More moss × moss broods with parents from year 1 (say 30 or more).**",
+     "step_0_code": {
+      "drawn": true,
+      "sort": "broods",
+      "part": {
+       "broods": {
+        "per_cross": 24,
+        "young": 10,
+        "parents_year": 1,
+        "crosses": [
+         [
+          "moss",
+          "moss",
+          24
+         ],
+         [
+          "moss",
+          "rust",
+          24
+         ],
+         [
+          "rust",
+          "moss",
+          24
+         ],
+         [
+          "rust",
+          "rust",
+          24
+         ]
+        ]
+       }
+      }
+     },
+     "now": {
+      "drawn": true,
+      "sort": "broods",
+      "part": {
+       "broods": {
+        "per_cross": 30,
+        "young": 10,
+        "parents_year": 1,
+        "crosses": [
+         [
+          "moss",
+          "moss",
+          30
+         ],
+         [
+          "moss",
+          "rust",
+          30
+         ],
+         [
+          "rust",
+          "moss",
+          30
+         ],
+         [
+          "rust",
+          "rust",
+          30
+         ]
+        ]
+       }
+      }
+     }
+    },
+    {
+     "proposer": "p4",
+     "passage": "**Moss × rust and moss × moss broods with parents from a late year (e.g. year 15–17).**",
+     "step_0_code": {
+      "drawn": true,
+      "sort": "broods",
+      "part": {
+       "broods": {
+        "per_cross": 8,
+        "young": 10,
+        "parents_year": 15,
+        "crosses": [
+         [
+          "moss",
+          "moss",
+          8
+         ],
+         [
+          "moss",
+          "rust",
+          8
+         ],
+         [
+          "rust",
+          "moss",
+          8
+         ],
+         [
+          "rust",
+          "rust",
+          8
+         ]
+        ]
+       }
+      }
+     },
+     "now": {
+      "drawn": false,
+      "reason": "two_years"
+     }
+    }
+   ]
+  }
+ ]
+}

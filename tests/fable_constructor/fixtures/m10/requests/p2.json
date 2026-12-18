@@ -1,0 +1,149 @@
+{
+ "proposer": "2",
+ "rule": "requests_m10 1",
+ "passages": [
+  {
+   "passage": "**More broods with parents taken in year 1:**\n   - Moss × rust in both directions, to measure the carrier fraction among moss precisely. Is it nearer 57% (deficit) or 68% (random mating)? Is the difference between directions real?\n   - Moss × moss, to see whether 3:1 broods ever appear.",
+   "drawn": true,
+   "sort": "broods",
+   "part": {
+    "broods": {
+     "per_cross": 24,
+     "young": 10,
+     "parents_year": 1,
+     "crosses": [
+      [
+       "moss",
+       "moss",
+       24
+      ],
+      [
+       "moss",
+       "rust",
+       24
+      ],
+      [
+       "rust",
+       "moss",
+       24
+      ],
+      [
+       "rust",
+       "rust",
+       24
+      ]
+     ]
+    }
+   },
+   "set": "R2_2.1"
+  },
+  {
+   "passage": "**The same crosses with parents taken in a later year (e.g. year 5 or 10).**",
+   "drawn": false,
+   "reason": "two_years"
+  },
+  {
+   "passage": "**Survival of young hatched in later years (e.g. years 2, 8, 15).**",
+   "drawn": false,
+   "reason": "two_years"
+  },
+  {
+   "passage": "**Counts of young in more years, or larger samples, if available.**",
+   "drawn": true,
+   "sort": "counts",
+   "part": {
+    "years": {
+     "form": "census",
+     "counted": 3000,
+     "which": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15,
+      16,
+      17
+     ]
+    }
+   },
+   "set": "R2_2.2"
+  }
+ ],
+ "sets": [
+  {
+   "set": "R2_2.1",
+   "design": {
+    "broods": {
+     "per_cross": 24,
+     "young": 10,
+     "parents_year": 1,
+     "crosses": [
+      [
+       "moss",
+       "moss",
+       24
+      ],
+      [
+       "moss",
+       "rust",
+       24
+      ],
+      [
+       "rust",
+       "moss",
+       24
+      ],
+      [
+       "rust",
+       "rust",
+       24
+      ]
+     ]
+    }
+   },
+   "seed": 2021,
+   "passage": "**More broods with parents taken in year 1:**\n   - Moss × rust in both directions, to measure the carrier fraction among moss precisely. Is it nearer 57% (deficit) or 68% (random mating)? Is the difference between directions real?\n   - Moss × moss, to see whether 3:1 broods ever appear."
+  },
+  {
+   "set": "R2_2.2",
+   "design": {
+    "years": {
+     "form": "census",
+     "counted": 3000,
+     "which": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15,
+      16,
+      17
+     ]
+    }
+   },
+   "seed": 2022,
+   "passage": "**Counts of young in more years, or larger samples, if available.**"
+  }
+ ],
+ "none_drawn": false
+}

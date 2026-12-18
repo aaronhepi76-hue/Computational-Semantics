@@ -467,9 +467,17 @@ def test_driver_names_no_sealed_folder():
 
 
 def test_code_digests_are_those_filed():
+    """Every file of the step-0 digests is as filed, or is listed in code_changes.json with the digest filed and its
+    digest now (ruling 11: a change is listed with the run that prompted it)."""
     inp = json.load(open(os.path.join(M10, "inputs_m10.json"), encoding="utf-8"))
+    p = os.path.join(M10, "code_changes.json")
+    changed = {c["file"]: c for c in json.load(open(p, encoding="utf-8"))["changes"]} if os.path.exists(p) else {}
     for f, d in inp["code_digests"]["step_0"].items():
-        assert hashlib.sha256(open(os.path.join(REPO, f), "rb").read()).hexdigest() == d, f
+        now = hashlib.sha256(open(os.path.join(REPO, f), "rb").read()).hexdigest()
+        if f in changed:
+            assert changed[f]["sha256_step_0"] == d and changed[f]["sha256_now"] == now, f
+        else:
+            assert now == d, f
 
 
 # ------------------------------------------------------------------------------------------------ the measurements
@@ -583,3 +591,30 @@ def test_driver_digests_before_replies():
     d = json.load(open(os.path.join(M10, "code_digests_before_replies.json")))
     for f, h in d["files"].items():
         assert hashlib.sha256(open(os.path.join(REPO, f), "rb").read()).hexdigest() == h, f
+
+
+def test_request_forms_changed_at_step_6():
+    """22.8: the forms added to the request rule at step 6 give the outcomes code_changes.json records."""
+    ch = json.load(open(os.path.join(M10, "code_changes.json"), encoding="utf-8"))["changes"]
+    kinds = json.load(open(os.path.join(M10, "records", "kinds.json")))["kinds"]
+    rows = [r for c in ch if c["file"].endswith("requests_m10.py") for r in c["outcomes_that_changed"]]
+    assert rows
+    for r in rows:
+        assert RQ.rule(r["passage"], kinds) == r["now"]
+    assert RQ.rule("broods of a moss mother, year 5 or 10", kinds) == {"drawn": False, "reason": "two_years"}
+    assert RQ.rule("counts before year 1", kinds) == {"drawn": False, "reason": "year_out_of_range"}
+    assert RQ.rule("broods showing 3:1 ratios", kinds)["part"]["broods"]["per_cross"] == 8
+
+
+def test_marking_rule_gives_the_marked_passages():
+    """22.8: mark_m10's rule gives each main proposer's marked passages, and requests/p<n>.json is the rule's
+    outcome on them."""
+    import mark_m10 as MK
+    kinds = json.load(open(os.path.join(M10, "records", "kinds.json")))["kinds"]
+    for n in (1, 2, 3, 4):
+        reply = open(os.path.join(M10, "replies", f"p{n}_r1.txt"), encoding="utf-8").read()
+        marked = json.load(open(os.path.join(M10, "requests", f"marked_p{n}.json"), encoding="utf-8"))["passages"]
+        assert MK.mark(reply) == marked
+        got = json.load(open(os.path.join(M10, "requests", f"p{n}.json"), encoding="utf-8"))
+        assert got == RQ.apply("", n, reply, marked, kinds)
+    assert MK.mark("No section here.\n\n- broods\n") is None

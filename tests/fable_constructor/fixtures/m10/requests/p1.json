@@ -1,0 +1,162 @@
+{
+ "proposer": "1",
+ "rule": "requests_m10 1",
+ "passages": [
+  {
+   "passage": "**More moss × moss broods, parents taken in year 1.**",
+   "drawn": true,
+   "sort": "broods",
+   "part": {
+    "broods": {
+     "per_cross": 24,
+     "young": 10,
+     "parents_year": 1,
+     "crosses": [
+      [
+       "moss",
+       "moss",
+       24
+      ],
+      [
+       "moss",
+       "rust",
+       24
+      ],
+      [
+       "rust",
+       "moss",
+       24
+      ],
+      [
+       "rust",
+       "rust",
+       24
+      ]
+     ]
+    }
+   },
+   "set": "R2_1.1"
+  },
+  {
+   "passage": "**Moss × rust broods with parents from a late year (e.g. year 15–17).**",
+   "drawn": false,
+   "reason": "two_years"
+  },
+  {
+   "passage": "**Survival of young hatched in later years (e.g. years 5, 10, 17).**",
+   "drawn": false,
+   "reason": "two_years"
+  },
+  {
+   "passage": "**Wild counts for further years (18 onward).**",
+   "drawn": false,
+   "reason": "year_out_of_range"
+  },
+  {
+   "passage": "**Broods from reverse pairings in larger numbers.**",
+   "drawn": true,
+   "sort": "broods",
+   "part": {
+    "broods": {
+     "per_cross": 24,
+     "young": 10,
+     "parents_year": 1,
+     "crosses": [
+      [
+       "moss",
+       "moss",
+       24
+      ],
+      [
+       "moss",
+       "rust",
+       24
+      ],
+      [
+       "rust",
+       "moss",
+       24
+      ],
+      [
+       "rust",
+       "rust",
+       24
+      ]
+     ]
+    }
+   },
+   "set": "R2_1.2"
+  }
+ ],
+ "sets": [
+  {
+   "set": "R2_1.1",
+   "design": {
+    "broods": {
+     "per_cross": 24,
+     "young": 10,
+     "parents_year": 1,
+     "crosses": [
+      [
+       "moss",
+       "moss",
+       24
+      ],
+      [
+       "moss",
+       "rust",
+       24
+      ],
+      [
+       "rust",
+       "moss",
+       24
+      ],
+      [
+       "rust",
+       "rust",
+       24
+      ]
+     ]
+    }
+   },
+   "seed": 2011,
+   "passage": "**More moss × moss broods, parents taken in year 1.**"
+  },
+  {
+   "set": "R2_1.2",
+   "design": {
+    "broods": {
+     "per_cross": 24,
+     "young": 10,
+     "parents_year": 1,
+     "crosses": [
+      [
+       "moss",
+       "moss",
+       24
+      ],
+      [
+       "moss",
+       "rust",
+       24
+      ],
+      [
+       "rust",
+       "moss",
+       24
+      ],
+      [
+       "rust",
+       "rust",
+       24
+      ]
+     ]
+    }
+   },
+   "seed": 2012,
+   "passage": "**Broods from reverse pairings in larger numbers.**"
+  }
+ ],
+ "none_drawn": false
+}

@@ -1,0 +1,21 @@
+{
+ "what": "the passages of p4's round-1 reply marked as asking for records (14 specification, 5.3, decision 11)",
+ "writer": "the M10 build agent (LLM-assisted), 2026-12-18, by its marking rule (mark_m10.py)",
+ "how_marked": "the request sentence of each top-level list item under the reply's first heading naming records with list items under it: the item's first sentence (to its first full stop, question mark or colon, \"e.g.\" not ending one), or, where that sentence ends with a colon and sub-items follow, the item whole with its sub-items (the lead names what the sub-items ask for). The sentences that give the proposer's reasons are not marked: they do not ask for records",
+ "passages": [
+  "**More moss × moss broods with parents from year 1 (say 30 or more).**",
+  "**Moss × rust and moss × moss broods with parents from a late year (e.g. year 15–17).**",
+  "**Reciprocal moss × rust crosses in larger numbers.**",
+  "**Survival of young hatched in a few later years (e.g. years 8 and 16).**"
+ ],
+ "first_marking": {
+  "how": "each item quoted whole, its reasons included",
+  "passages": [
+   "**More moss × moss broods with parents from year 1 (say 30 or more).** This is the key test. If my reading is right, about 40% should be split broods at roughly 3 moss to 1 rust.",
+   "**Moss × rust and moss × moss broods with parents from a late year (e.g. year 15–17).** The model predicts the carrier share among moss should have fallen to about 20–25%. Far fewer split broods would show that rust is being purged even from carriers.",
+   "**Reciprocal moss × rust crosses in larger numbers.** These would settle whether the mother/father difference is real.",
+   "**Survival of young hatched in a few later years (e.g. years 8 and 16).** These would check whether selection against rust stays at about 0.5. They would also show whether the year 1→2 drop reflects a stronger selection pulse."
+  ],
+  "why_replaced": "run through requests_m10.py before this marking; the rule's not_a_sort words then read the reasons (\"gene\" in \"the simple one-gene recessive model\"), refusing requests that ask for broods or survival on the words of their reasons; replaced after its outcomes were seen (specification 22.8)"
+ }
+}

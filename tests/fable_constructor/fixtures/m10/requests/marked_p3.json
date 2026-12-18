@@ -1,0 +1,23 @@
+{
+ "what": "the passages of p3's round-1 reply marked as asking for records (14 specification, 5.3, decision 11)",
+ "writer": "the M10 build agent (LLM-assisted), 2026-12-18, by its marking rule (mark_m10.py)",
+ "how_marked": "the request sentence of each top-level list item under the reply's first heading naming records with list items under it: the item's first sentence (to its first full stop, question mark or colon, \"e.g.\" not ending one), or, where that sentence ends with a colon and sub-items follow, the item whole with its sub-items (the lead names what the sub-items ask for). The sentences that give the proposer's reasons are not marked: they do not ask for records",
+ "passages": [
+  "**More moss × rust broods with year-1 parents.**",
+  "**The same moss × rust broods with parents from a later year, such as year 5 or 10.**",
+  "**More moss × moss broods with year-1 parents.**",
+  "**Survival records for several later years, such as years 5, 10 and 15.**",
+  "**Hatching counts from the years before year 1, if any exist.**"
+ ],
+ "first_marking": {
+  "how": "each item quoted whole, its reasons included",
+  "passages": [
+   "**More moss × rust broods with year-1 parents.** These reveal directly what share of moss hoppers are carriers. The deficit idea predicts about 57%; random mating predicts about 68%.",
+   "**The same moss × rust broods with parents from a later year, such as year 5 or 10.** The carrier share among moss hoppers should then match random-mating expectations. For year 5 that is about 41%.",
+   "**More moss × moss broods with year-1 parents.** If the true rate is about 1 in 3 pairs showing rust young, more broods would distinguish the explanations.",
+   "**Survival records for several later years, such as years 5, 10 and 15.** These test whether rust survival stays near 0.515 or was lower early on.",
+   "**Hatching counts from the years before year 1, if any exist.** These would show whether year 1 was already out of line with random mating."
+  ],
+  "why_replaced": "run through requests_m10.py before this marking; the rule's not_a_sort words then read the reasons (\"gene\" in \"the simple one-gene recessive model\"), refusing requests that ask for broods or survival on the words of their reasons; replaced after its outcomes were seen (specification 22.8)"
+ }
+}

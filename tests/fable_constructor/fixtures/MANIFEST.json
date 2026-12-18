@@ -225,6 +225,22 @@
    "sha256": "8ba3f8ffe97ae3da3e3e268b6a26f562b3d31d17833bd1e5d0654450ac51bc71",
    "table_prefix": "8ba3f8ffe97ae3da",
    "_writer": "M8 build agent (LLM-assisted), 2026-12-18; the file's own writer is the reader of the M8 specification, who had read its sections 1 and 2 and is no clean reader"
+  },
+  {
+   "path": "brought_in/x005/gen.py",
+   "source": ".superpowers/construction/env/work/experiments/X005_blind_proposers/gen.py",
+   "for": "M9",
+   "sha256": "7b67262854b11b39a940442576f9c1a948dc93a81ad49b03720fced684ae8491",
+   "table_prefix": "7b67262854b11b39",
+   "_writer": "M9 build agent (LLM-assisted), 2026-12-18"
+  },
+  {
+   "path": "brought_in/x005/mech.py",
+   "source": ".superpowers/construction/env/work/experiments/X005_blind_proposers/mech.py",
+   "for": "M9",
+   "sha256": "923d109495565f5174ae2818b5c0f1b614240e46f4e335e98c7b9601159dfdee",
+   "table_prefix": "923d109495565f51",
+   "_writer": "M9 build agent (LLM-assisted), 2026-12-18"
   }
  ]
 }

@@ -1,0 +1,242 @@
+You have a text, below, and the description of a language for writing down how living things of two sexes pass on
+units to their young.
+
+What is wanted: what the text says is going on, written as statements in this language. Where a line comes from
+words of the text, end the line with those words, copied exactly, in double quotation marks after a #. For instance,
+if a text said "each young gets one unit from its father", a line transmit father 1 would read
+  transmit father 1   # "each young gets one unit from its father"
+A line that comes from no words carries no quotation. Where words can be read in more than one way, or the text
+gives more than one account of what is going on, write each as a world of its own.
+
+Put the statements between two lines of three backticks (```). Anything you want to say about them can go outside
+those lines.
+
+The records the text speaks of were kept for 17 years on creatures of these kinds, told apart by eye: moss, rust.
+
+
+THE TEXT
+
+The text is the second of two messages written one after the other about the same records; the first is given
+before it. What is wanted is what the second says is going on, reading the first where the second leaves something
+as it was.
+
+The first message:
+
+A good working hypothesis is **a Mendelian colour polymorphism with strong selection against a recessive homozygote**, plus sampling variation and possibly some drift.
+
+### 1. The broods suggest that moss is dominant and rust recessive
+
+Let \(A\) be the moss allele and \(a\) the rust allele:
+
+- \(AA\) and \(Aa\): moss
+- \(aa\): rust
+
+The crosses then make sense:
+
+| Parents | Expected young |
+|---|---|
+| \(aa\times aa\) | all rust |
+| \(AA\times aa\) | all moss |
+| \(Aa\times aa\) | about half moss, half rust |
+| \(AA\times AA\) or \(AA\times Aa\) | all moss |
+| \(Aa\times Aa\) | about \(3/4\) moss, \(1/4\) rust |
+
+The mixed-phenotype crosses are especially informative: they are either all moss or approximately 1:1, as expected if some moss parents are \(AA\) and others \(Aa\). Overall, 6 of the 16 mixed-phenotype broods are all moss and 10 segregate approximately 1:1.
+
+There are, however, two untidy features:
+
+- None of the eight moss × moss broods is approximately 3:1, although some \(Aa\times Aa\) pairs might have been expected.
+- The two reciprocal moss × rust crosses give rather different numbers of all-moss broods.
+
+These could be accidents of small samples, but they mean that the brood evidence is not completely clean. If the reciprocal difference persisted in a much larger experiment, sex linkage or a parent-of-origin effect would need investigation.
+
+### 2. Rust has substantially lower fitness
+
+The survival records give approximately
+
+\[
+w_{AA}\approx w_{Aa}\approx 1,\qquad w_{aa}\approx 0.515.
+\]
+
+Thus selection is against \(aa\), with selection coefficient about \(s=0.485\). Because \(Aa\) hoppers look moss and survive normally, they are protected carriers of \(a\).
+
+That explains both the rapid initial decline of rust and its long, slow tail. Under approximate random mating and Hardy–Weinberg proportions, if \(q\) is the frequency of \(a\), the rust proportion at hatching is \(q^2\). Selection changes \(q\) approximately according to
+
+\[
+q^{*}=\frac{q(1-sq)}{1-sq^2},
+\]
+
+and the next generation’s rust proportion is \((q^{*})^2\).
+
+For example, year 2 has \(q=\sqrt{0.160}=0.4\). Starting there, this simple recursion predicts rust frequencies of roughly:
+
+- year 3: \(0.122\), observed \(0.127\)
+- year 4: \(0.095\), observed \(0.098\)
+- year 7: \(0.050\), observed \(0.054\)
+- year 10: \(0.030\), observed \(0.031\)
+- year 17: \(0.013\), observed \(0.016\)
+
+That is quite a good quantitative fit.
+
+By year 17, \(q\approx\sqrt{0.016}=0.126\). A population of 1000 young would contain approximately 763 \(AA\), 221 \(Aa\), and only 16 \(aa\). Most remaining \(a\) alleles are therefore hidden in heterozygotes, so selection removes them only slowly. The small late increases in rust numbers need not represent a reversal of selection; sampling and drift are important at these low counts.
+
+The fit is not exact: if year 1 is assumed to be exactly Hardy–Weinberg, the measured survival rates predict about 19.8% rust in year 2, rather than the observed 16.0%. The initial population may not have been in Hardy–Weinberg proportions, mating may not have been completely random, or survival may not be the only component of fitness.
+
+### Most useful additional records
+
+**Controlled broods would help most.**
+
+1. **More moss × moss and reciprocal moss × rust broods**, with parents individually identified. In particular, cross moss parents already shown to be \(Aa\) by having produced rust young:
+   - \(Aa\times Aa\) should give approximately 3:1.
+   - Reciprocal \(Aa\times aa\) crosses should both give approximately 1:1 if inheritance is autosomal.
+   Sexing the young would also help if the reciprocal discrepancy persists.
+
+2. **Testcrosses from a late year, such as year 17.** Cross randomly chosen moss hoppers to known rust \(aa\) hoppers. Under the model, the proportion of moss parents that are \(Aa\) should have fallen from roughly \(68\%\) in year 1 to roughly \(22\%\) in year 17. Consequently, late moss × rust crosses should much more often be all moss. This would directly test whether the allele frequency, not merely the phenotype frequency, has changed.
+
+3. **Repeat survival measurements in a late year**, preferably using young of known genotype. The prediction is approximately normal survival for \(AA\) and \(Aa\), but only about half-normal survival for \(aa\), if selection has remained constant.
+
+4. **Continue the hatching counts.** Further years would distinguish continued slow elimination from a genuine low-frequency equilibrium. A stable rust frequency would suggest mutation, immigration, or some form of balancing selection. More counts alone, however, would be less decisive than the additional testcrosses.
+
+The second message:
+
+The additional broods remove most of the earlier ambiguity. The simplest explanation is now:
+
+> **One autosomal locus with moss dominant and rust recessive, starting with the two alleles at approximately equal frequency, followed by selection of roughly 50% against the rust homozygote. Random sampling—and probably some genetic drift—accounts for the irregularities.**
+
+Let \(A\) produce moss and \(a\) produce rust:
+
+\[
+AA,\ Aa=\text{moss},\qquad aa=\text{rust}.
+\]
+
+## The brood evidence
+
+Treating the year-1 parents as approximately random draws from the wild population:
+
+| Brood type | Observation | Interpretation |
+|---|---|---|
+| rust × rust | All 24 broods entirely rust | \(aa\times aa\) |
+| moss × moss | 17 all-moss broods; 7 segregating broods | All-moss broods involve at least one \(AA\) parent; segregating broods are \(Aa\times Aa\) |
+| moss × rust | 17 all-moss and 31 segregating broods across the reciprocal crosses | \(AA\times aa\) and \(Aa\times aa\), respectively |
+
+The segregating broods give the expected Mendelian ratios:
+
+- The seven moss × moss segregating broods contain **20 rust among 70 young**, or 28.6%, consistent with the expected 25%.
+- The 31 moss × rust segregating broods contain **161 rust among 310 young**, or 51.9%, almost exactly the expected 50%.
+
+The reciprocal crosses are now very similar:
+
+- moss mother × rust father: 9 all-moss, 15 segregating;
+- rust mother × moss father: 8 all-moss, 16 segregating.
+
+Thus there is no longer any reason to invoke sex linkage or a maternal effect.
+
+The broods also indicate the initial allele frequency. If \(q=f(a)=1/2\), the year-1 zygotes should be approximately
+
+\[
+\tfrac14 AA:\tfrac12 Aa:\tfrac14 aa.
+\]
+
+That predicts 25% rust, close to the observed **26.1%**. Among moss parents, the expected ratio is
+
+\[
+AA:Aa=1:2.
+\]
+
+The mixed-phenotype crosses identify **17 \(AA\) and 31 \(Aa\)** moss parents—extremely close to the expected 16 and 32. Seven segregating moss × moss broods rather than the roughly eleven expected is a moderate sampling shortfall, but not a serious contradiction.
+
+## Selection explains the population trajectory
+
+Suppose \(AA\) and \(Aa\) have equal fitness, while \(aa\) has relative fitness \(1-s\). With random mating, if \(q_t\) is the frequency of \(a\) among the parents producing year \(t\),
+
+\[
+q_{t+1}=
+\frac{q_t(1-sq_t)}{1-sq_t^2},
+\qquad
+\text{rust at hatching}=q_t^2.
+\]
+
+Starting with \(q_1=0.5\) and taking \(s\approx0.5\) gives the following approximate numbers of rust young per 1000:
+
+| Year | 1 | 2 | 3 | 4 | 7 | 10 | 17 |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| Simple model | 250 | 184 | 137 | 105 | 53 | 31 | 13 |
+| Observed | 261 | 150 | 150 | 109 | 49 | 26 | 10 |
+
+The fit is not exact generation by generation—year 2 is especially low—but it captures the whole trajectory very well. If the earlier survival record belongs to the same evidence, it independently gives almost exactly this selection strength:
+
+\[
+w_{aa}\approx\frac{515}{1000}=0.515,
+\qquad s\approx0.485.
+\]
+
+Thus selection most simply operates **after hatching and before breeding**, through reduced rust survival. The records alone would also permit some additional fertility selection, but none is needed.
+
+## Why rust declines quickly at first and then lingers
+
+When \(a\) is common, many \(aa\) hoppers are produced and selection is effective. As \(a\) becomes rare, most copies occur in visibly moss \(Aa\) carriers, where selection cannot act against them.
+
+By year 17, the data suggest \(q\) is around \(0.10\)–\(0.11\). Although only about 1% of young look rust, approximately **18–20% could still be heterozygous carriers**. Rust should therefore continue to decline increasingly slowly, with eventual loss likely in a finite population unless mutation or immigration replenishes the allele.
+
+The occasional upward movements in rust counts do not require selection to reverse. Sampling 1000 young, variation in which individuals breed, and genetic drift can all produce such fluctuations, especially when only 10–30 rust young are expected.
+
+So the best overall interpretation is **directional selection against a recessive, visibly rust genotype, with the allele persisting mainly in hidden heterozygotes**—not balancing selection, sex-linked inheritance, or a more complicated genetic system.
+
+
+THE LANGUAGE
+
+Blocks. A world is written as a block. The block starts with a line world <id> and ends with a line end. An id is
+one word of letters, digits and underscores, and every block has an id of its own. There is one statement to a
+line. A # starts a comment, which is not part of the statement. A number is a whole number or a fraction (3, 9/10),
+never written with a decimal point. A block with a line the language does not read is set aside whole; nothing in it
+is filled in from anywhere else.
+
+A world describes a population followed year by year. Each year's young hatch; some live to breed; the adults pair
+at random, a mother with a father, to give the next year's young. Every individual is female or male with even
+chances, whatever else it carries. Each individual carries a fixed number of units, each of one of a few sorts,
+which cannot be seen, and it may carry one factor that only a mother passes on, in her egg. What an individual
+carries is its state; what can be seen of it is its kind, which it has from hatching for life.
+
+  sexes female male                  the two sexes, as above; one line, written so
+  heredity copying                   units are passed on as copies; one line, written so
+  locus <name>: <units>              the sorts of unit, two to four, each named by one letter, as in  locus U: X Y
+  per-organism <n>                   each individual carries n units; n is from 1 to 6
+  transmit mother <a>                a young gets a units from its mother
+  transmit father <b>                and b units from its father; a + b is n; either may be 0
+  weight <mother|father> <unit> <w>  in a parent of that sex the units passed on are drawn one at a time, without
+                                     putting back, and a unit of this sort is drawn w times as readily as a unit
+                                     of a sort with no weight line, whose weight is 1; w is above 0
+  egg <F>: <states>                  a factor F that every individual carries in one of two to four states, each
+                                     named by a word; it is passed on only by the mother, in her egg
+  egg-pass <key> <state> <share>     the chance that a mother of this key puts this state of F in her egg. A key
+                                     is a state of F (every mother carrying it) or a whole state of the mother
+                                     (as XY/on); one world uses one form of key; for each key named the shares
+                                     sum to 1; a mother no key names puts her own state of F in her egg
+  shows <kind>: <states>             the kind, seen by eye, of each state listed; every state is listed once
+                                     over the block's shows lines
+  survive <state> <chance>           the chance that a young in this state lives to breed, from 0 to 1; one line
+                                     for every state
+  start <state> <share>              the share of this state among the young hatched in year 1; for every state
+                                     but the last, which takes the rest, or for all, summing to 1
+  years <n>                          the number of years the population is followed, at least 1
+
+A state is written as its units, n letters in the order of the locus line (with units X and Y and n = 2: XX, XY,
+YY). With a factor F it is the units, a /, and F's state (XY/on). States are ordered units first.
+
+A world written as a block:
+
+  world Z
+    sexes female male
+    heredity copying
+    locus U: X Y
+    per-organism 2
+    transmit mother 1
+    transmit father 1
+    shows plain: XX XY YY
+    survive XX 1/2
+    survive XY 1/2
+    survive YY 1/2
+    start XX 1/4
+    start XY 1/2
+    years 10
+  end

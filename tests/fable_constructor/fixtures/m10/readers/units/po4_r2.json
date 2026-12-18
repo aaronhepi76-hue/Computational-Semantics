@@ -1,0 +1,606 @@
+{
+ "reply": [
+  {
+   "id": "U1",
+   "text": "The additional records make the original simple explanation much more convincing: one autosomal locus with complete dominance, approximately random mating, and constant viability selection against rust.",
+   "kind": "sentence"
+  },
+  {
+   "id": "U2",
+   "text": "The larger moss-by-moss sample largely resolves the earlier difficulty.",
+   "kind": "sentence"
+  },
+  {
+   "id": "U3",
+   "text": "Inheritance",
+   "kind": "heading"
+  },
+  {
+   "id": "U4",
+   "text": "Let \\(M\\) be the moss allele and \\(m\\) the rust allele:",
+   "kind": "sentence"
+  },
+  {
+   "id": "U5",
+   "text": "\\(MM\\): moss",
+   "kind": "list item"
+  },
+  {
+   "id": "U6",
+   "text": "\\(Mm\\): moss",
+   "kind": "list item"
+  },
+  {
+   "id": "U7",
+   "text": "\\(mm\\): rust",
+   "kind": "list item"
+  },
+  {
+   "id": "U8",
+   "text": "Year 1 is consistent with an initial \\(m\\) frequency near one-half.",
+   "kind": "sentence"
+  },
+  {
+   "id": "U9",
+   "text": "Under random mating, rust would then constitute \\(q^2\\approx0.25\\) of hatchlings",
+   "kind": "sentence"
+  },
+  {
+   "id": "U10",
+   "text": "the observed frequency was \\(0.267\\).",
+   "kind": "sentence"
+  },
+  {
+   "id": "U11",
+   "text": "Among moss hoppers, approximately one-third would be \\(MM\\) and two-thirds \\(Mm\\).",
+   "kind": "sentence"
+  },
+  {
+   "id": "U12",
+   "text": "That predicts the following brood types:",
+   "kind": "sentence"
+  },
+  {
+   "id": "U13",
+   "text": "| Cross | Expected offspring |",
+   "kind": "table"
+  },
+  {
+   "id": "U14",
+   "text": "|---|---|",
+   "kind": "table"
+  },
+  {
+   "id": "U15",
+   "text": "| \\(MM\\times MM\\), \\(MM\\times Mm\\) | all moss |",
+   "kind": "table"
+  },
+  {
+   "id": "U16",
+   "text": "| \\(Mm\\times Mm\\) | \\(3/4\\) moss, \\(1/4\\) rust |",
+   "kind": "table"
+  },
+  {
+   "id": "U17",
+   "text": "| \\(MM\\times mm\\) | all moss |",
+   "kind": "table"
+  },
+  {
+   "id": "U18",
+   "text": "| \\(Mm\\times mm\\) | \\(1/2\\) moss, \\(1/2\\) rust |",
+   "kind": "table"
+  },
+  {
+   "id": "U19",
+   "text": "| \\(mm\\times mm\\) | all rust |",
+   "kind": "table"
+  },
+  {
+   "id": "U20",
+   "text": "The enlarged records fit this well:",
+   "kind": "sentence"
+  },
+  {
+   "id": "U21",
+   "text": "Moss × moss: Among the 24 new broods, 12 are all moss and 12 segregate. The segregating broods contain 89 moss and 31 rust, almost exactly 3:1.",
+   "kind": "list item"
+  },
+  {
+   "id": "U22",
+   "text": "Pooling old and new records gives 20 nonsegregating and 12 segregating broods out of 32, close to the approximately 17.8 and 14.2 expected from randomly chosen moss parents.",
+   "kind": "sentence"
+  },
+  {
+   "id": "U23",
+   "text": "Moss × rust and rust × moss: Pooling old and new records, 24 broods are all moss and 40 segregate. The 40 segregating broods contain 195 moss and 205 rust, almost exactly 1:1. The all-moss broods had an \\(MM\\) moss parent; the segregating broods had an \\(Mm\\) moss parent.",
+   "kind": "list item"
+  },
+  {
+   "id": "U24",
+   "text": "Rust × rust: All 320 recorded offspring are rust.",
+   "kind": "list item"
+  },
+  {
+   "id": "U25",
+   "text": "The reciprocal mixed crosses now behave essentially alike, so there is no need for sex linkage, maternal inheritance, or a parental-sex effect.",
+   "kind": "sentence"
+  },
+  {
+   "id": "U26",
+   "text": "The original eight all-moss moss-by-moss broods were an unusually fortunate small sample—or possibly not a perfectly random parental sample—but they no longer require a separate genetic explanation.",
+   "kind": "sentence"
+  },
+  {
+   "id": "U27",
+   "text": "Selection and the wild population",
+   "kind": "heading"
+  },
+  {
+   "id": "U28",
+   "text": "The survival records show an effectively constant disadvantage:",
+   "kind": "sentence"
+  },
+  {
+   "id": "U29",
+   "text": "Year 1: rust survival \\(515/1000\\)",
+   "kind": "list item"
+  },
+  {
+   "id": "U30",
+   "text": "Year 17: rust survival \\(510/1000\\)",
+   "kind": "list item"
+  },
+  {
+   "id": "U31",
+   "text": "Pooling them gives rust survival of \\(1025/2000=0.5125\\), while all 2000 marked moss hoppers survived.",
+   "kind": "sentence"
+  },
+  {
+   "id": "U32",
+   "text": "Thus rust has approximately half the viability of moss, with a selection coefficient of roughly \\(0.49\\)",
+   "kind": "sentence"
+  },
+  {
+   "id": "U33",
+   "text": "a round-value model with rust fitness \\(w=0.5\\) works well.",
+   "kind": "sentence"
+  },
+  {
+   "id": "U34",
+   "text": "Selection occurs after hatching but before breeding.",
+   "kind": "sentence"
+  },
+  {
+   "id": "U35",
+   "text": "Consequently, it does not disturb the Mendelian ratios within broods, but it reduces the frequency of \\(m\\) among breeders and therefore in later hatchlings.",
+   "kind": "sentence"
+  },
+  {
+   "id": "U36",
+   "text": "If \\(q_t\\) is the frequency of \\(m\\) in year \\(t\\)'s hatchlings, random mating and survival \\(w\\) for \\(mm\\) give",
+   "kind": "sentence"
+  },
+  {
+   "id": "U37",
+   "text": "\\[",
+   "kind": "sentence"
+  },
+  {
+   "id": "U38",
+   "text": "q{t+1}",
+   "kind": "sentence"
+  },
+  {
+   "id": "U39",
+   "text": "=\\frac{q_t(1-q_t)+wq_t^2}",
+   "kind": "sentence"
+  },
+  {
+   "id": "U40",
+   "text": "{1-(1-w)q_t^2}.",
+   "kind": "sentence"
+  },
+  {
+   "id": "U41",
+   "text": "\\]",
+   "kind": "sentence"
+  },
+  {
+   "id": "U42",
+   "text": "Starting with \\(q=0.5\\) in year 1 and \\(w=0.5\\), this predicts rust frequencies of approximately",
+   "kind": "sentence"
+  },
+  {
+   "id": "U43",
+   "text": "\\[",
+   "kind": "sentence"
+  },
+  {
+   "id": "U44",
+   "text": "0.250,\\ 0.184,\\ 0.137,\\ 0.105,\\ 0.082,\\ldots",
+   "kind": "sentence"
+  },
+  {
+   "id": "U45",
+   "text": "\\]",
+   "kind": "sentence"
+  },
+  {
+   "id": "U46",
+   "text": "in years 1–5, compared with the observed",
+   "kind": "sentence"
+  },
+  {
+   "id": "U47",
+   "text": "\\[",
+   "kind": "sentence"
+  },
+  {
+   "id": "U48",
+   "text": "0.267,\\ 0.160,\\ 0.127,\\ 0.098,\\ 0.066.",
+   "kind": "sentence"
+  },
+  {
+   "id": "U49",
+   "text": "\\]",
+   "kind": "sentence"
+  },
+  {
+   "id": "U50",
+   "text": "It subsequently predicts about 0.031 rust in year 10 and 0.013 in year 17, compared with the observed 0.031 and 0.016.",
+   "kind": "sentence"
+  },
+  {
+   "id": "U51",
+   "text": "The year-to-year deviations are plausible for samples of 1000 young.",
+   "kind": "sentence"
+  },
+  {
+   "id": "U52",
+   "text": "The later decline slows because most remaining \\(m\\) alleles are carried by \\(Mm\\) moss hoppers, which suffer no disadvantage.",
+   "kind": "sentence"
+  },
+  {
+   "id": "U53",
+   "text": "The model predicts that by year 17 the allele still has a frequency around \\(0.11\\)–\\(0.13\\), and roughly one-fifth of moss hoppers remain carriers, even though only about 1–2% of hatchlings are rust.",
+   "kind": "sentence"
+  },
+  {
+   "id": "U54",
+   "text": "So the population is not necessarily approaching a stable moss–rust balance.",
+   "kind": "sentence"
+  },
+  {
+   "id": "U55",
+   "text": "The simplest expectation is a continuing, increasingly slow decline of \\(m\\), with eventual loss possible in a finite population.",
+   "kind": "sentence"
+  },
+  {
+   "id": "U56",
+   "text": "No mutation, migration, changing selection, or additional genetic mechanism is needed to explain the records.",
+   "kind": "sentence"
+  }
+ ],
+ "earlier": [
+  {
+   "id": "E1",
+   "text": "The best simple explanation is dominant moss, recessive rust, together with strong selection against rust.",
+   "kind": "sentence"
+  },
+  {
+   "id": "E2",
+   "text": "The fit is good overall, although one part of the brood record is surprising.",
+   "kind": "sentence"
+  },
+  {
+   "id": "E3",
+   "text": "1. The inheritance pattern",
+   "kind": "heading"
+  },
+  {
+   "id": "E4",
+   "text": "Let \\(M\\) be the dominant moss allele and \\(m\\) the recessive rust allele:",
+   "kind": "sentence"
+  },
+  {
+   "id": "E5",
+   "text": "| Genotype | Kind |",
+   "kind": "table"
+  },
+  {
+   "id": "E6",
+   "text": "|---|---|",
+   "kind": "table"
+  },
+  {
+   "id": "E7",
+   "text": "| \\(MM\\) | moss |",
+   "kind": "table"
+  },
+  {
+   "id": "E8",
+   "text": "| \\(Mm\\) | moss |",
+   "kind": "table"
+  },
+  {
+   "id": "E9",
+   "text": "| \\(mm\\) | rust |",
+   "kind": "table"
+  },
+  {
+   "id": "E10",
+   "text": "This explains the mixed-kind broods particularly well:",
+   "kind": "sentence"
+  },
+  {
+   "id": "E11",
+   "text": "\\(mm\\times mm\\): all rust, as observed.",
+   "kind": "list item"
+  },
+  {
+   "id": "E12",
+   "text": "\\(MM\\times mm\\): all moss.",
+   "kind": "list item"
+  },
+  {
+   "id": "E13",
+   "text": "\\(Mm\\times mm\\): approximately half moss and half rust.",
+   "kind": "list item"
+  },
+  {
+   "id": "E14",
+   "text": "\\(MM\\times MM\\) or \\(MM\\times Mm\\): all moss.",
+   "kind": "list item"
+  },
+  {
+   "id": "E15",
+   "text": "\\(Mm\\times Mm\\): should give approximately \\(3/4\\) moss and \\(1/4\\) rust.",
+   "kind": "list item"
+  },
+  {
+   "id": "E16",
+   "text": "Among the sixteen moss-by-rust broods, six are all moss and ten segregate.",
+   "kind": "sentence"
+  },
+  {
+   "id": "E17",
+   "text": "The ten segregating broods contain 47 moss and 53 rust, almost exactly 1:1.",
+   "kind": "sentence"
+  },
+  {
+   "id": "E18",
+   "text": "Thus the six all-moss broods probably had an \\(MM\\) moss parent, while the other ten probably had an \\(Mm\\) moss parent.",
+   "kind": "sentence"
+  },
+  {
+   "id": "E19",
+   "text": "The reciprocal-cross difference need not indicate sex linkage.",
+   "kind": "sentence"
+  },
+  {
+   "id": "E20",
+   "text": "In one direction, only one of the eight moss parents appears to have been \\(MM\\)",
+   "kind": "sentence"
+  },
+  {
+   "id": "E21",
+   "text": "in the other, five of eight appear to have been \\(MM\\).",
+   "kind": "sentence"
+  },
+  {
+   "id": "E22",
+   "text": "With so few parents, that could easily be sampling variation.",
+   "kind": "sentence"
+  },
+  {
+   "id": "E23",
+   "text": "Overall, six apparent \\(MM\\) parents and ten \\(Mm\\) parents are close to the \\(1:2\\) ratio expected among moss hoppers when the two alleles are about equally frequent.",
+   "kind": "sentence"
+  },
+  {
+   "id": "E24",
+   "text": "2. Selection and the population counts",
+   "kind": "heading"
+  },
+  {
+   "id": "E25",
+   "text": "Rust survival was \\(515/1000\\), against \\(1000/1000\\) for moss.",
+   "kind": "sentence"
+  },
+  {
+   "id": "E26",
+   "text": "Thus rust viability was about 0.5 relative to moss.",
+   "kind": "sentence"
+  },
+  {
+   "id": "E27",
+   "text": "If mating is approximately random and \\(q\\) is the frequency of \\(m\\), the frequency of rust at hatching is \\(q^2\\).",
+   "kind": "sentence"
+  },
+  {
+   "id": "E28",
+   "text": "Year 1 therefore gives",
+   "kind": "sentence"
+  },
+  {
+   "id": "E29",
+   "text": "\\[",
+   "kind": "sentence"
+  },
+  {
+   "id": "E30",
+   "text": "q \\approx \\sqrt{0.267}=0.52,",
+   "kind": "sentence"
+  },
+  {
+   "id": "E31",
+   "text": "\\]",
+   "kind": "sentence"
+  },
+  {
+   "id": "E32",
+   "text": "close to one-half.",
+   "kind": "sentence"
+  },
+  {
+   "id": "E33",
+   "text": "Selection then reduces \\(q\\) each generation.",
+   "kind": "sentence"
+  },
+  {
+   "id": "E34",
+   "text": "Starting with \\(q\\approx0.5\\) and rust fitness about \\(0.5\\) gives rust hatching frequencies of roughly",
+   "kind": "sentence"
+  },
+  {
+   "id": "E35",
+   "text": "\\[",
+   "kind": "sentence"
+  },
+  {
+   "id": "E36",
+   "text": "25\\%,\\ 18\\%,\\ 14\\%,\\ 10\\%,\\ 8\\%,\\ldots",
+   "kind": "sentence"
+  },
+  {
+   "id": "E37",
+   "text": "\\]",
+   "kind": "sentence"
+  },
+  {
+   "id": "E38",
+   "text": "and eventually around 1–2%, broadly resembling the recorded sequence.",
+   "kind": "sentence"
+  },
+  {
+   "id": "E39",
+   "text": "The annual irregularities are plausible in random samples of 1000 young.",
+   "kind": "sentence"
+  },
+  {
+   "id": "E40",
+   "text": "The later slowdown is also expected.",
+   "kind": "sentence"
+  },
+  {
+   "id": "E41",
+   "text": "When \\(m\\) becomes rare, most copies are carried by \\(Mm\\) moss hoppers, where selection cannot detect them.",
+   "kind": "sentence"
+  },
+  {
+   "id": "E42",
+   "text": "Rust can consequently remain occasional at hatching long after it has become uncommon.",
+   "kind": "sentence"
+  },
+  {
+   "id": "E43",
+   "text": "At year 17, for example, \\(q^2\\approx0.016\\) implies \\(q\\approx0.126\\): the allele is much commoner than the rust phenotype.",
+   "kind": "sentence"
+  },
+  {
+   "id": "E44",
+   "text": "Without migration, mutation, or some advantage to rust at low frequency, the long-term expectation would be continued approach toward loss of \\(m\\), increasingly slowly.",
+   "kind": "sentence"
+  },
+  {
+   "id": "E45",
+   "text": "3. The awkward observation",
+   "kind": "heading"
+  },
+  {
+   "id": "E46",
+   "text": "The 80 moss offspring and no rust offspring from moss-by-moss broods are the least satisfactory part of the fit.",
+   "kind": "sentence"
+  },
+  {
+   "id": "E47",
+   "text": "If those eight pairs were random draws from the population just described, some \\(Mm\\times Mm\\) pairs, and hence some 3:1 broods, would be expected.",
+   "kind": "sentence"
+  },
+  {
+   "id": "E48",
+   "text": "All eight pairs could have included at least one \\(MM\\) parent, or the result could have been a sampling fluke.",
+   "kind": "sentence"
+  },
+  {
+   "id": "E49",
+   "text": "But if the parents really were chosen randomly, this outcome is rather lucky.",
+   "kind": "sentence"
+  },
+  {
+   "id": "E50",
+   "text": "If larger samples continued to show no segregation, the simple one-locus account would be incomplete, or parental choice/mating would have to be strongly nonrandom.",
+   "kind": "sentence"
+  },
+  {
+   "id": "E51",
+   "text": "Records that would help most",
+   "kind": "heading"
+  },
+  {
+   "id": "E52",
+   "text": "Many more randomly chosen moss-by-moss broods, together with testcrosses of individual moss parents to rust.",
+   "kind": "list item"
+  },
+  {
+   "id": "E53",
+   "text": "This would directly distinguish \\(MM\\) from \\(Mm\\), test for the predicted 3:1 families, and show whether the existing all-moss result was chance or biased parental selection.",
+   "kind": "sentence"
+  },
+  {
+   "id": "E54",
+   "text": "Reciprocal mixed crosses using parents of known genotype.",
+   "kind": "list item"
+  },
+  {
+   "id": "E55",
+   "text": "If \\(MM\\) and \\(Mm\\) parents give the same results regardless of sex, the apparent reciprocal effect was sampling.",
+   "kind": "sentence"
+  },
+  {
+   "id": "E56",
+   "text": "Persistent differences would point toward sex linkage, maternal effects, or something more complicated.",
+   "kind": "sentence"
+  },
+  {
+   "id": "E57",
+   "text": "Similar testcrosses in later years, especially years 10 and 17.",
+   "kind": "list item"
+  },
+  {
+   "id": "E58",
+   "text": "These would measure the carrier frequency directly instead of inferring \\(q\\) from rust counts.",
+   "kind": "sentence"
+  },
+  {
+   "id": "E59",
+   "text": "Under the simple model, only about 20–22% of moss hoppers would still be \\(Mm\\) by year 17.",
+   "kind": "sentence"
+  },
+  {
+   "id": "E60",
+   "text": "Survival measurements in later years.",
+   "kind": "list item"
+  },
+  {
+   "id": "E61",
+   "text": "These would test whether rust viability remains about one-half.",
+   "kind": "sentence"
+  },
+  {
+   "id": "E62",
+   "text": "Constant survival would support the straightforward selection model",
+   "kind": "sentence"
+  },
+  {
+   "id": "E63",
+   "text": "changing survival could explain departures from it.",
+   "kind": "sentence"
+  },
+  {
+   "id": "E64",
+   "text": "Further hatching counts would improve precision and show whether rust eventually disappears or persists, but they would be less informative by themselves than the targeted broods.",
+   "kind": "sentence"
+  }
+ ]
+}

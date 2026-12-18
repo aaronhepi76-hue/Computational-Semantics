@@ -1,0 +1,144 @@
+You have a text, below, and the description of a language for writing down how living things of two sexes pass on
+units to their young.
+
+What is wanted: what the text says is going on, written as statements in this language. Where a line comes from
+words of the text, end the line with those words, copied exactly, in double quotation marks after a #. For instance,
+if a text said "each young gets one unit from its father", a line transmit father 1 would read
+  transmit father 1   # "each young gets one unit from its father"
+A line that comes from no words carries no quotation. Where words can be read in more than one way, or the text
+gives more than one account of what is going on, write each as a world of its own.
+
+Put the statements between two lines of three backticks (```). Anything you want to say about them can go outside
+those lines.
+
+The records the text speaks of were kept for 17 years on creatures of these kinds, told apart by eye: moss, rust.
+
+
+THE TEXT
+
+The best simple explanation is **dominant moss, recessive rust, together with strong selection against rust**. The fit is good overall, although one part of the brood record is surprising.
+
+### 1. The inheritance pattern
+
+Let \(M\) be the dominant moss allele and \(m\) the recessive rust allele:
+
+| Genotype | Kind |
+|---|---|
+| \(MM\) | moss |
+| \(Mm\) | moss |
+| \(mm\) | rust |
+
+This explains the mixed-kind broods particularly well:
+
+- \(mm\times mm\): all rust, as observed.
+- \(MM\times mm\): all moss.
+- \(Mm\times mm\): approximately half moss and half rust.
+- \(MM\times MM\) or \(MM\times Mm\): all moss.
+- \(Mm\times Mm\): should give approximately \(3/4\) moss and \(1/4\) rust.
+
+Among the sixteen moss-by-rust broods, six are all moss and ten segregate. The ten segregating broods contain **47 moss and 53 rust**, almost exactly 1:1. Thus the six all-moss broods probably had an \(MM\) moss parent, while the other ten probably had an \(Mm\) moss parent.
+
+The reciprocal-cross difference need not indicate sex linkage. In one direction, only one of the eight moss parents appears to have been \(MM\); in the other, five of eight appear to have been \(MM\). With so few parents, that could easily be sampling variation. Overall, six apparent \(MM\) parents and ten \(Mm\) parents are close to the \(1:2\) ratio expected among moss hoppers when the two alleles are about equally frequent.
+
+### 2. Selection and the population counts
+
+Rust survival was \(515/1000\), against \(1000/1000\) for moss. Thus rust viability was about **0.5 relative to moss**.
+
+If mating is approximately random and \(q\) is the frequency of \(m\), the frequency of rust at hatching is \(q^2\). Year 1 therefore gives
+
+\[
+q \approx \sqrt{0.267}=0.52,
+\]
+
+close to one-half. Selection then reduces \(q\) each generation. Starting with \(q\approx0.5\) and rust fitness about \(0.5\) gives rust hatching frequencies of roughly
+
+\[
+25\%,\ 18\%,\ 14\%,\ 10\%,\ 8\%,\ldots
+\]
+
+and eventually around **1–2%**, broadly resembling the recorded sequence. The annual irregularities are plausible in random samples of 1000 young.
+
+The later slowdown is also expected. When \(m\) becomes rare, most copies are carried by \(Mm\) moss hoppers, where selection cannot detect them. Rust can consequently remain occasional at hatching long after it has become uncommon. At year 17, for example, \(q^2\approx0.016\) implies \(q\approx0.126\): the allele is much commoner than the rust phenotype.
+
+Without migration, mutation, or some advantage to rust at low frequency, the long-term expectation would be continued approach toward loss of \(m\), increasingly slowly.
+
+### 3. The awkward observation
+
+The **80 moss offspring and no rust offspring from moss-by-moss broods** are the least satisfactory part of the fit. If those eight pairs were random draws from the population just described, some \(Mm\times Mm\) pairs, and hence some 3:1 broods, would be expected.
+
+All eight pairs could have included at least one \(MM\) parent, or the result could have been a sampling fluke. But if the parents really were chosen randomly, this outcome is rather lucky. If larger samples continued to show no segregation, the simple one-locus account would be incomplete, or parental choice/mating would have to be strongly nonrandom.
+
+### Records that would help most
+
+1. **Many more randomly chosen moss-by-moss broods**, together with testcrosses of individual moss parents to rust.  
+   This would directly distinguish \(MM\) from \(Mm\), test for the predicted 3:1 families, and show whether the existing all-moss result was chance or biased parental selection.
+
+2. **Reciprocal mixed crosses using parents of known genotype.**  
+   If \(MM\) and \(Mm\) parents give the same results regardless of sex, the apparent reciprocal effect was sampling. Persistent differences would point toward sex linkage, maternal effects, or something more complicated.
+
+3. **Similar testcrosses in later years, especially years 10 and 17.**  
+   These would measure the carrier frequency directly instead of inferring \(q\) from rust counts. Under the simple model, only about **20–22% of moss hoppers** would still be \(Mm\) by year 17.
+
+4. **Survival measurements in later years.**  
+   These would test whether rust viability remains about one-half. Constant survival would support the straightforward selection model; changing survival could explain departures from it.
+
+Further hatching counts would improve precision and show whether rust eventually disappears or persists, but they would be less informative by themselves than the targeted broods.
+
+
+THE LANGUAGE
+
+Blocks. A world is written as a block. The block starts with a line world <id> and ends with a line end. An id is
+one word of letters, digits and underscores, and every block has an id of its own. There is one statement to a
+line. A # starts a comment, which is not part of the statement. A number is a whole number or a fraction (3, 9/10),
+never written with a decimal point. A block with a line the language does not read is set aside whole; nothing in it
+is filled in from anywhere else.
+
+A world describes a population followed year by year. Each year's young hatch; some live to breed; the adults pair
+at random, a mother with a father, to give the next year's young. Every individual is female or male with even
+chances, whatever else it carries. Each individual carries a fixed number of units, each of one of a few sorts,
+which cannot be seen, and it may carry one factor that only a mother passes on, in her egg. What an individual
+carries is its state; what can be seen of it is its kind, which it has from hatching for life.
+
+  sexes female male                  the two sexes, as above; one line, written so
+  heredity copying                   units are passed on as copies; one line, written so
+  locus <name>: <units>              the sorts of unit, two to four, each named by one letter, as in  locus U: X Y
+  per-organism <n>                   each individual carries n units; n is from 1 to 6
+  transmit mother <a>                a young gets a units from its mother
+  transmit father <b>                and b units from its father; a + b is n; either may be 0
+  weight <mother|father> <unit> <w>  in a parent of that sex the units passed on are drawn one at a time, without
+                                     putting back, and a unit of this sort is drawn w times as readily as a unit
+                                     of a sort with no weight line, whose weight is 1; w is above 0
+  egg <F>: <states>                  a factor F that every individual carries in one of two to four states, each
+                                     named by a word; it is passed on only by the mother, in her egg
+  egg-pass <key> <state> <share>     the chance that a mother of this key puts this state of F in her egg. A key
+                                     is a state of F (every mother carrying it) or a whole state of the mother
+                                     (as XY/on); one world uses one form of key; for each key named the shares
+                                     sum to 1; a mother no key names puts her own state of F in her egg
+  shows <kind>: <states>             the kind, seen by eye, of each state listed; every state is listed once
+                                     over the block's shows lines
+  survive <state> <chance>           the chance that a young in this state lives to breed, from 0 to 1; one line
+                                     for every state
+  start <state> <share>              the share of this state among the young hatched in year 1; for every state
+                                     but the last, which takes the rest, or for all, summing to 1
+  years <n>                          the number of years the population is followed, at least 1
+
+A state is written as its units, n letters in the order of the locus line (with units X and Y and n = 2: XX, XY,
+YY). With a factor F it is the units, a /, and F's state (XY/on). States are ordered units first.
+
+A world written as a block:
+
+  world Z
+    sexes female male
+    heredity copying
+    locus U: X Y
+    per-organism 2
+    transmit mother 1
+    transmit father 1
+    shows plain: XX XY YY
+    survive XX 1/2
+    survive XY 1/2
+    survive YY 1/2
+    start XX 1/4
+    start XY 1/2
+    years 10
+  end

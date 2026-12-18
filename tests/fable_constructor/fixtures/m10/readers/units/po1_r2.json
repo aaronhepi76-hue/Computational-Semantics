@@ -1,0 +1,651 @@
+{
+ "reply": [
+  {
+   "id": "U1",
+   "text": "The additional records strongly support the original explanation",
+   "kind": "sentence"
+  },
+  {
+   "id": "U2",
+   "text": "no more complicated mechanism is now needed.",
+   "kind": "sentence"
+  },
+  {
+   "id": "U3",
+   "text": "In particular, the earlier absence of segregation in the eight moss × moss broods looks like an unlucky small sample.",
+   "kind": "sentence"
+  },
+  {
+   "id": "U4",
+   "text": "Inheritance",
+   "kind": "heading"
+  },
+  {
+   "id": "U5",
+   "text": "The simplest model is one autosomal locus with two alleles:",
+   "kind": "sentence"
+  },
+  {
+   "id": "U6",
+   "text": "\\(MM\\) and \\(Mr\\): moss",
+   "kind": "list item"
+  },
+  {
+   "id": "U7",
+   "text": "\\(rr\\): rust",
+   "kind": "list item"
+  },
+  {
+   "id": "U8",
+   "text": "Thus moss is dominant and rust recessive.",
+   "kind": "sentence"
+  },
+  {
+   "id": "U9",
+   "text": "Year 1 is consistent with an initially random-mating population in Hardy–Weinberg proportions, with the rust-allele frequency \\(q\\) approximately \\(1/2\\):",
+   "kind": "sentence"
+  },
+  {
+   "id": "U10",
+   "text": "\\[",
+   "kind": "sentence"
+  },
+  {
+   "id": "U11",
+   "text": "MM:\\;Mr:\\;rr=\\frac14:\\frac12:\\frac14 .",
+   "kind": "sentence"
+  },
+  {
+   "id": "U12",
+   "text": "\\]",
+   "kind": "sentence"
+  },
+  {
+   "id": "U13",
+   "text": "Consequently, among moss parents, approximately \\(1/3\\) are \\(MM\\) and \\(2/3\\) are \\(Mr\\).",
+   "kind": "sentence"
+  },
+  {
+   "id": "U14",
+   "text": "That predicts not only the offspring ratios, but also the proportions of different kinds of brood:",
+   "kind": "sentence"
+  },
+  {
+   "id": "U15",
+   "text": "| New year-1 records | Observation | Prediction under the model |",
+   "kind": "table"
+  },
+  {
+   "id": "U16",
+   "text": "|---|---|---|",
+   "kind": "table"
+  },
+  {
+   "id": "U17",
+   "text": "| Moss × moss | 13 all-moss broods, 11 segregating broods | About 13.3 all-moss and 10.7 segregating |",
+   "kind": "table"
+  },
+  {
+   "id": "U18",
+   "text": "| Segregating moss × moss broods | 84 moss, 26 rust | Approximately 3:1, as expected from \\(Mr\\times Mr\\) |",
+   "kind": "table"
+  },
+  {
+   "id": "U19",
+   "text": "| Moss × rust, reciprocal directions combined | 17 all-moss broods, 31 segregating broods | About 16 all-moss and 32 segregating |",
+   "kind": "table"
+  },
+  {
+   "id": "U20",
+   "text": "| Segregating moss × rust broods | 154 moss, 156 rust | Approximately 1:1, as expected from \\(Mr\\times rr\\) |",
+   "kind": "table"
+  },
+  {
+   "id": "U21",
+   "text": "| Rust × rust | All 240 young rust | Exactly as expected from \\(rr\\times rr\\) |",
+   "kind": "table"
+  },
+  {
+   "id": "U22",
+   "text": "An all-moss moss × rust brood indicates an \\(MM\\) moss parent",
+   "kind": "sentence"
+  },
+  {
+   "id": "U23",
+   "text": "a segregating brood indicates an \\(Mr\\) parent.",
+   "kind": "sentence"
+  },
+  {
+   "id": "U24",
+   "text": "The reciprocal crosses now show no systematic mother–father difference, so there is no reason to invoke sex linkage or maternal inheritance.",
+   "kind": "sentence"
+  },
+  {
+   "id": "U25",
+   "text": "Selection",
+   "kind": "heading"
+  },
+  {
+   "id": "U26",
+   "text": "The survival records show approximately constant selection:",
+   "kind": "sentence"
+  },
+  {
+   "id": "U27",
+   "text": "Moss survival: \\(1000/1000\\) in both years.",
+   "kind": "list item"
+  },
+  {
+   "id": "U28",
+   "text": "Rust survival: \\(515/1000\\) in year 1 and \\(505/1000\\) in year 17.",
+   "kind": "list item"
+  },
+  {
+   "id": "U29",
+   "text": "Pooling the rust experiments gives \\(1020/2000=0.51\\).",
+   "kind": "sentence"
+  },
+  {
+   "id": "U30",
+   "text": "The natural round-value model is therefore",
+   "kind": "sentence"
+  },
+  {
+   "id": "U31",
+   "text": "\\[",
+   "kind": "sentence"
+  },
+  {
+   "id": "U32",
+   "text": "\\text{survival of }MM=\\text{survival of }Mr\\approx1,\\qquad",
+   "kind": "sentence"
+  },
+  {
+   "id": "U33",
+   "text": "\\text{survival of }rr\\approx\\tfrac12 .",
+   "kind": "sentence"
+  },
+  {
+   "id": "U34",
+   "text": "\\]",
+   "kind": "sentence"
+  },
+  {
+   "id": "U35",
+   "text": "This is selection before breeding against the rust homozygote, not a one-off event in year 1.",
+   "kind": "sentence"
+  },
+  {
+   "id": "U36",
+   "text": "With random mating among the survivors, let \\(q_t\\) be the rust-allele frequency at hatching and \\(s\\) the relative survival of rust.",
+   "kind": "sentence"
+  },
+  {
+   "id": "U37",
+   "text": "Then",
+   "kind": "sentence"
+  },
+  {
+   "id": "U38",
+   "text": "\\[",
+   "kind": "sentence"
+  },
+  {
+   "id": "U39",
+   "text": "q{t+1}",
+   "kind": "sentence"
+  },
+  {
+   "id": "U40",
+   "text": "=\\frac{q_t\\left(1-q_t+s q_t\\right)}",
+   "kind": "sentence"
+  },
+  {
+   "id": "U41",
+   "text": "{1-(1-s)q_t^2},",
+   "kind": "sentence"
+  },
+  {
+   "id": "U42",
+   "text": "\\]",
+   "kind": "sentence"
+  },
+  {
+   "id": "U43",
+   "text": "and the expected rust frequency among the next hatchlings is \\(q{t+1}^2\\).",
+   "kind": "sentence"
+  },
+  {
+   "id": "U44",
+   "text": "Using simply \\(q_1=0.5\\) and \\(s=0.5\\) predicts approximately:",
+   "kind": "sentence"
+  },
+  {
+   "id": "U45",
+   "text": "| Year | Expected rust at hatching | Observed |",
+   "kind": "table"
+  },
+  {
+   "id": "U46",
+   "text": "|---|---:|---:|",
+   "kind": "table"
+  },
+  {
+   "id": "U47",
+   "text": "| 1 | 25.0% | 26.7% |",
+   "kind": "table"
+  },
+  {
+   "id": "U48",
+   "text": "| 2 | 18.4% | 16.0% |",
+   "kind": "table"
+  },
+  {
+   "id": "U49",
+   "text": "| 3 | 13.7% | 12.7% |",
+   "kind": "table"
+  },
+  {
+   "id": "U50",
+   "text": "| 10 | 3.1% | 3.1% |",
+   "kind": "table"
+  },
+  {
+   "id": "U51",
+   "text": "| 17 | 1.3% | 1.6% |",
+   "kind": "table"
+  },
+  {
+   "id": "U52",
+   "text": "The rest of the series also tracks this recurrence well.",
+   "kind": "sentence"
+  },
+  {
+   "id": "U53",
+   "text": "The deviations are plausible for samples of 1000 young, with some additional natural fluctuation possible.",
+   "kind": "sentence"
+  },
+  {
+   "id": "U54",
+   "text": "Why rust lingers",
+   "kind": "heading"
+  },
+  {
+   "id": "U55",
+   "text": "Selection acts directly only on \\(rr\\).",
+   "kind": "sentence"
+  },
+  {
+   "id": "U56",
+   "text": "The \\(Mr\\) heterozygotes look moss and survive fully, so they conceal the rust allele from selection.",
+   "kind": "sentence"
+  },
+  {
+   "id": "U57",
+   "text": "As rust becomes rare, an increasing proportion of the remaining \\(r\\) alleles occur in these carriers, and further decline becomes very slow.",
+   "kind": "sentence"
+  },
+  {
+   "id": "U58",
+   "text": "At year 17, the model gives \\(q\\approx0.113\\): only about 1–2% of young are rust, but roughly 20% are still \\(Mr\\) carriers.",
+   "kind": "sentence"
+  },
+  {
+   "id": "U59",
+   "text": "Thus the low, fluctuating rust counts do not indicate a balanced polymorphism or a stable equilibrium.",
+   "kind": "sentence"
+  },
+  {
+   "id": "U60",
+   "text": "The unavailable later-year crosses would have provided another check: by year 17, only about one-fifth of moss × rust broods should segregate, compared with about two-thirds in year 1.",
+   "kind": "sentence"
+  },
+  {
+   "id": "U61",
+   "text": "Their absence is not essential, because the new year-1 broods and the repeated survival measurements already fit the model closely.",
+   "kind": "sentence"
+  },
+  {
+   "id": "U62",
+   "text": "In short: the records are best explained by a recessive rust allele, initially at frequency about \\(0.5\\), dominant moss with full viability, and approximately 50% survival of rust homozygotes to breeding, followed by random mating each generation.",
+   "kind": "sentence"
+  },
+  {
+   "id": "U63",
+   "text": "The records do not reveal the ecological cause of the rust mortality—predation, physiology, disease, or something else—but its genetic and population consequences are clear.",
+   "kind": "sentence"
+  }
+ ],
+ "earlier": [
+  {
+   "id": "E1",
+   "text": "The simplest coherent explanation is Mendelian inheritance at one autosomal locus, followed by selection against rust before breeding.",
+   "kind": "sentence"
+  },
+  {
+   "id": "E2",
+   "text": "Sex linkage or a maternal effect is not needed.",
+   "kind": "sentence"
+  },
+  {
+   "id": "E3",
+   "text": "Inheritance",
+   "kind": "heading"
+  },
+  {
+   "id": "E4",
+   "text": "Let \\(M\\) be the moss allele and \\(r\\) the rust allele:",
+   "kind": "sentence"
+  },
+  {
+   "id": "E5",
+   "text": "\\(MM\\) and \\(Mr\\): moss",
+   "kind": "list item"
+  },
+  {
+   "id": "E6",
+   "text": "\\(rr\\): rust",
+   "kind": "list item"
+  },
+  {
+   "id": "E7",
+   "text": "Thus moss is dominant and rust recessive.",
+   "kind": "sentence"
+  },
+  {
+   "id": "E8",
+   "text": "The year-1 population is consistent with starting approximately in Hardy–Weinberg proportions with \\(q=f(r)=\\tfrac12\\):",
+   "kind": "sentence"
+  },
+  {
+   "id": "E9",
+   "text": "\\[",
+   "kind": "sentence"
+  },
+  {
+   "id": "E10",
+   "text": "\\tfrac14 MM,\\qquad \\tfrac12 Mr,\\qquad \\tfrac14 rr .",
+   "kind": "sentence"
+  },
+  {
+   "id": "E11",
+   "text": "\\]",
+   "kind": "sentence"
+  },
+  {
+   "id": "E12",
+   "text": "That gives 75% moss and 25% rust at hatching",
+   "kind": "sentence"
+  },
+  {
+   "id": "E13",
+   "text": "observing 733 and 267 in a sample of 1000 is quite reasonable.",
+   "kind": "sentence"
+  },
+  {
+   "id": "E14",
+   "text": "Among moss parents, \\(\\tfrac13\\) would be \\(MM\\) and \\(\\tfrac23\\) \\(Mr\\).",
+   "kind": "sentence"
+  },
+  {
+   "id": "E15",
+   "text": "The expected broods are therefore:",
+   "kind": "sentence"
+  },
+  {
+   "id": "E16",
+   "text": "\\(rr\\times rr\\): all rust.",
+   "kind": "list item"
+  },
+  {
+   "id": "E17",
+   "text": "\\(MM\\times rr\\): all moss.",
+   "kind": "list item"
+  },
+  {
+   "id": "E18",
+   "text": "\\(Mr\\times rr\\): approximately half moss, half rust, with substantial variation in broods of only ten.",
+   "kind": "list item"
+  },
+  {
+   "id": "E19",
+   "text": "Moss × moss: all moss unless both parents are \\(Mr\\); \\(Mr\\times Mr\\) gives approximately 3:1 moss:rust.",
+   "kind": "list item"
+  },
+  {
+   "id": "E20",
+   "text": "This explains the mixed crosses well.",
+   "kind": "sentence"
+  },
+  {
+   "id": "E21",
+   "text": "There are six all-moss broods and ten segregating broods among the sixteen moss–rust crosses.",
+   "kind": "sentence"
+  },
+  {
+   "id": "E22",
+   "text": "Pooling the ten segregating broods gives 47 moss and 53 rust, almost exactly 1:1.",
+   "kind": "sentence"
+  },
+  {
+   "id": "E23",
+   "text": "The striking difference between the reciprocal-cross totals can therefore just reflect which moss parents happened to be \\(MM\\), rather than a difference between mothers and fathers.",
+   "kind": "sentence"
+  },
+  {
+   "id": "E24",
+   "text": "Selection explains the population series",
+   "kind": "heading"
+  },
+  {
+   "id": "E25",
+   "text": "Suppose rust young have relative survival \\(s\\approx\\tfrac12\\) to breeding, while moss young survive essentially normally.",
+   "kind": "sentence"
+  },
+  {
+   "id": "E26",
+   "text": "The observed \\(515/1000\\) is entirely compatible with an underlying survival probability of one-half.",
+   "kind": "sentence"
+  },
+  {
+   "id": "E27",
+   "text": "If \\(q\\) is the rust-allele frequency in a newly hatched generation, rust frequency at hatching is \\(q^2\\).",
+   "kind": "sentence"
+  },
+  {
+   "id": "E28",
+   "text": "After selection and random mating, the next generation’s allele frequency is",
+   "kind": "sentence"
+  },
+  {
+   "id": "E29",
+   "text": "\\[",
+   "kind": "sentence"
+  },
+  {
+   "id": "E30",
+   "text": "q'=\\frac{q\\bigl((1-q)+sq\\bigr)}{1-(1-s)q^2}.",
+   "kind": "sentence"
+  },
+  {
+   "id": "E31",
+   "text": "\\]",
+   "kind": "sentence"
+  },
+  {
+   "id": "E32",
+   "text": "Starting with \\(q=\\tfrac12\\) and \\(s=\\tfrac12\\), this predicts approximately:",
+   "kind": "sentence"
+  },
+  {
+   "id": "E33",
+   "text": "| Year | Expected rust per 1000 | Observed |",
+   "kind": "table"
+  },
+  {
+   "id": "E34",
+   "text": "|---|---:|---:|",
+   "kind": "table"
+  },
+  {
+   "id": "E35",
+   "text": "| 1 | 250 | 267 |",
+   "kind": "table"
+  },
+  {
+   "id": "E36",
+   "text": "| 2 | 184 | 160 |",
+   "kind": "table"
+  },
+  {
+   "id": "E37",
+   "text": "| 3 | 137 | 127 |",
+   "kind": "table"
+  },
+  {
+   "id": "E38",
+   "text": "| 5 | 82 | 66 |",
+   "kind": "table"
+  },
+  {
+   "id": "E39",
+   "text": "| 7 | 53 | 54 |",
+   "kind": "table"
+  },
+  {
+   "id": "E40",
+   "text": "| 10 | 31 | 31 |",
+   "kind": "table"
+  },
+  {
+   "id": "E41",
+   "text": "| 13 | 20 | 22 |",
+   "kind": "table"
+  },
+  {
+   "id": "E42",
+   "text": "| 17 | 13 | 16 |",
+   "kind": "table"
+  },
+  {
+   "id": "E43",
+   "text": "The whole series is a close quantitative fit, allowing for sampling only 1000 young each year.",
+   "kind": "sentence"
+  },
+  {
+   "id": "E44",
+   "text": "Rust does not disappear immediately because, as it becomes rare, most remaining \\(r\\) alleles are carried by fully viable, moss-looking \\(Mr\\) heterozygotes.",
+   "kind": "sentence"
+  },
+  {
+   "id": "E45",
+   "text": "Selection then becomes increasingly ineffective.",
+   "kind": "sentence"
+  },
+  {
+   "id": "E46",
+   "text": "Consequently, rust should linger at low frequency with noisy year-to-year counts, rather than vanish in one or two generations.",
+   "kind": "sentence"
+  },
+  {
+   "id": "E47",
+   "text": "What would help check this?",
+   "kind": "heading"
+  },
+  {
+   "id": "E48",
+   "text": "The one awkward feature is that none of the eight moss × moss broods produced rust.",
+   "kind": "sentence"
+  },
+  {
+   "id": "E49",
+   "text": "With independently chosen random year-1 parents, about \\(4/9\\) of such pairs would be \\(Mr\\times Mr\\).",
+   "kind": "sentence"
+  },
+  {
+   "id": "E50",
+   "text": "The absence of segregation could be chance or reflect nonrandom choice or reuse of parents, but it deserves investigation.",
+   "kind": "sentence"
+  },
+  {
+   "id": "E51",
+   "text": "I would therefore request, in order:",
+   "kind": "sentence"
+  },
+  {
+   "id": "E52",
+   "text": "Many more independent year-1 moss × moss broods.",
+   "kind": "list item"
+  },
+  {
+   "id": "E53",
+   "text": "Under the model, some should be \\(Mr\\times Mr\\) and produce about 25% rust.",
+   "kind": "sentence"
+  },
+  {
+   "id": "E54",
+   "text": "Averaged over random moss × moss pairings, about \\(1/9\\) of all young should be rust.",
+   "kind": "sentence"
+  },
+  {
+   "id": "E55",
+   "text": "If hundreds of young remain entirely moss, the random-parent-sampling assumption—and possibly the genetic model—needs revision.",
+   "kind": "sentence"
+  },
+  {
+   "id": "E56",
+   "text": "Moss × rust broods using parents from a later year, such as year 10 or year 17.",
+   "kind": "list item"
+  },
+  {
+   "id": "E57",
+   "text": "The proportion of 1:1 broods should decline as heterozygotes become rarer.",
+   "kind": "sentence"
+  },
+  {
+   "id": "E58",
+   "text": "In year 1 about two-thirds of moss parents should be \\(Mr\\)",
+   "kind": "sentence"
+  },
+  {
+   "id": "E59",
+   "text": "by year 17 only roughly one-fifth should be.",
+   "kind": "sentence"
+  },
+  {
+   "id": "E60",
+   "text": "Most later moss × rust broods should therefore be all moss.",
+   "kind": "sentence"
+  },
+  {
+   "id": "E61",
+   "text": "This would directly test the inferred allele-frequency change.",
+   "kind": "sentence"
+  },
+  {
+   "id": "E62",
+   "text": "A repeated survival record in a later year.",
+   "kind": "list item"
+  },
+  {
+   "id": "E63",
+   "text": "Rust survival should remain about one-half and moss survival near one.",
+   "kind": "sentence"
+  },
+  {
+   "id": "E64",
+   "text": "That would distinguish constant viability selection from a disadvantage peculiar to year 1.",
+   "kind": "sentence"
+  },
+  {
+   "id": "E65",
+   "text": "Further annual counts would be useful but less decisive: the model predicts roughly 1% rust initially after year 17, declining slowly, with substantial sampling fluctuations.",
+   "kind": "sentence"
+  },
+  {
+   "id": "E66",
+   "text": "Overall, the best reconstruction is recessive rust, starting at allele frequency about \\(0.5\\), with approximately 50% survival of rust relative to moss.",
+   "kind": "sentence"
+  }
+ ]
+}

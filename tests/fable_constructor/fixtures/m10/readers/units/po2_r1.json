@@ -1,0 +1,294 @@
+{
+ "reply": [
+  {
+   "id": "U1",
+   "text": "A good working hypothesis is a Mendelian colour polymorphism with strong selection against a recessive homozygote, plus sampling variation and possibly some drift.",
+   "kind": "sentence"
+  },
+  {
+   "id": "U2",
+   "text": "1. The broods suggest that moss is dominant and rust recessive",
+   "kind": "heading"
+  },
+  {
+   "id": "U3",
+   "text": "Let \\(A\\) be the moss allele and \\(a\\) the rust allele:",
+   "kind": "sentence"
+  },
+  {
+   "id": "U4",
+   "text": "\\(AA\\) and \\(Aa\\): moss",
+   "kind": "list item"
+  },
+  {
+   "id": "U5",
+   "text": "\\(aa\\): rust",
+   "kind": "list item"
+  },
+  {
+   "id": "U6",
+   "text": "The crosses then make sense:",
+   "kind": "sentence"
+  },
+  {
+   "id": "U7",
+   "text": "| Parents | Expected young |",
+   "kind": "table"
+  },
+  {
+   "id": "U8",
+   "text": "|---|---|",
+   "kind": "table"
+  },
+  {
+   "id": "U9",
+   "text": "| \\(aa\\times aa\\) | all rust |",
+   "kind": "table"
+  },
+  {
+   "id": "U10",
+   "text": "| \\(AA\\times aa\\) | all moss |",
+   "kind": "table"
+  },
+  {
+   "id": "U11",
+   "text": "| \\(Aa\\times aa\\) | about half moss, half rust |",
+   "kind": "table"
+  },
+  {
+   "id": "U12",
+   "text": "| \\(AA\\times AA\\) or \\(AA\\times Aa\\) | all moss |",
+   "kind": "table"
+  },
+  {
+   "id": "U13",
+   "text": "| \\(Aa\\times Aa\\) | about \\(3/4\\) moss, \\(1/4\\) rust |",
+   "kind": "table"
+  },
+  {
+   "id": "U14",
+   "text": "The mixed-phenotype crosses are especially informative: they are either all moss or approximately 1:1, as expected if some moss parents are \\(AA\\) and others \\(Aa\\).",
+   "kind": "sentence"
+  },
+  {
+   "id": "U15",
+   "text": "Overall, 6 of the 16 mixed-phenotype broods are all moss and 10 segregate approximately 1:1.",
+   "kind": "sentence"
+  },
+  {
+   "id": "U16",
+   "text": "There are, however, two untidy features:",
+   "kind": "sentence"
+  },
+  {
+   "id": "U17",
+   "text": "None of the eight moss × moss broods is approximately 3:1, although some \\(Aa\\times Aa\\) pairs might have been expected.",
+   "kind": "list item"
+  },
+  {
+   "id": "U18",
+   "text": "The two reciprocal moss × rust crosses give rather different numbers of all-moss broods.",
+   "kind": "list item"
+  },
+  {
+   "id": "U19",
+   "text": "These could be accidents of small samples, but they mean that the brood evidence is not completely clean.",
+   "kind": "sentence"
+  },
+  {
+   "id": "U20",
+   "text": "If the reciprocal difference persisted in a much larger experiment, sex linkage or a parent-of-origin effect would need investigation.",
+   "kind": "sentence"
+  },
+  {
+   "id": "U21",
+   "text": "2. Rust has substantially lower fitness",
+   "kind": "heading"
+  },
+  {
+   "id": "U22",
+   "text": "The survival records give approximately",
+   "kind": "sentence"
+  },
+  {
+   "id": "U23",
+   "text": "\\[",
+   "kind": "sentence"
+  },
+  {
+   "id": "U24",
+   "text": "w{AA}\\approx w{Aa}\\approx 1,\\qquad w{aa}\\approx 0.515.",
+   "kind": "sentence"
+  },
+  {
+   "id": "U25",
+   "text": "\\]",
+   "kind": "sentence"
+  },
+  {
+   "id": "U26",
+   "text": "Thus selection is against \\(aa\\), with selection coefficient about \\(s=0.485\\).",
+   "kind": "sentence"
+  },
+  {
+   "id": "U27",
+   "text": "Because \\(Aa\\) hoppers look moss and survive normally, they are protected carriers of \\(a\\).",
+   "kind": "sentence"
+  },
+  {
+   "id": "U28",
+   "text": "That explains both the rapid initial decline of rust and its long, slow tail.",
+   "kind": "sentence"
+  },
+  {
+   "id": "U29",
+   "text": "Under approximate random mating and Hardy–Weinberg proportions, if \\(q\\) is the frequency of \\(a\\), the rust proportion at hatching is \\(q^2\\).",
+   "kind": "sentence"
+  },
+  {
+   "id": "U30",
+   "text": "Selection changes \\(q\\) approximately according to",
+   "kind": "sentence"
+  },
+  {
+   "id": "U31",
+   "text": "\\[",
+   "kind": "sentence"
+  },
+  {
+   "id": "U32",
+   "text": "q^{*}=\\frac{q(1-sq)}{1-sq^2},",
+   "kind": "sentence"
+  },
+  {
+   "id": "U33",
+   "text": "\\]",
+   "kind": "sentence"
+  },
+  {
+   "id": "U34",
+   "text": "and the next generation’s rust proportion is \\((q^{*})^2\\).",
+   "kind": "sentence"
+  },
+  {
+   "id": "U35",
+   "text": "For example, year 2 has \\(q=\\sqrt{0.160}=0.4\\).",
+   "kind": "sentence"
+  },
+  {
+   "id": "U36",
+   "text": "Starting there, this simple recursion predicts rust frequencies of roughly:",
+   "kind": "sentence"
+  },
+  {
+   "id": "U37",
+   "text": "year 3: \\(0.122\\), observed \\(0.127\\)",
+   "kind": "list item"
+  },
+  {
+   "id": "U38",
+   "text": "year 4: \\(0.095\\), observed \\(0.098\\)",
+   "kind": "list item"
+  },
+  {
+   "id": "U39",
+   "text": "year 7: \\(0.050\\), observed \\(0.054\\)",
+   "kind": "list item"
+  },
+  {
+   "id": "U40",
+   "text": "year 10: \\(0.030\\), observed \\(0.031\\)",
+   "kind": "list item"
+  },
+  {
+   "id": "U41",
+   "text": "year 17: \\(0.013\\), observed \\(0.016\\)",
+   "kind": "list item"
+  },
+  {
+   "id": "U42",
+   "text": "That is quite a good quantitative fit.",
+   "kind": "sentence"
+  },
+  {
+   "id": "U43",
+   "text": "By year 17, \\(q\\approx\\sqrt{0.016}=0.126\\).",
+   "kind": "sentence"
+  },
+  {
+   "id": "U44",
+   "text": "A population of 1000 young would contain approximately 763 \\(AA\\), 221 \\(Aa\\), and only 16 \\(aa\\).",
+   "kind": "sentence"
+  },
+  {
+   "id": "U45",
+   "text": "Most remaining \\(a\\) alleles are therefore hidden in heterozygotes, so selection removes them only slowly.",
+   "kind": "sentence"
+  },
+  {
+   "id": "U46",
+   "text": "The small late increases in rust numbers need not represent a reversal of selection",
+   "kind": "sentence"
+  },
+  {
+   "id": "U47",
+   "text": "sampling and drift are important at these low counts.",
+   "kind": "sentence"
+  },
+  {
+   "id": "U48",
+   "text": "The fit is not exact: if year 1 is assumed to be exactly Hardy–Weinberg, the measured survival rates predict about 19.8% rust in year 2, rather than the observed 16.0%.",
+   "kind": "sentence"
+  },
+  {
+   "id": "U49",
+   "text": "The initial population may not have been in Hardy–Weinberg proportions, mating may not have been completely random, or survival may not be the only component of fitness.",
+   "kind": "sentence"
+  },
+  {
+   "id": "U50",
+   "text": "Most useful additional records",
+   "kind": "heading"
+  },
+  {
+   "id": "U51",
+   "text": "Controlled broods would help most.",
+   "kind": "sentence"
+  },
+  {
+   "id": "U52",
+   "text": "More moss × moss and reciprocal moss × rust broods, with parents individually identified. In particular, cross moss parents already shown to be \\(Aa\\) by having produced rust young:",
+   "kind": "list item"
+  },
+  {
+   "id": "U53",
+   "text": "\\(Aa\\times Aa\\) should give approximately 3:1.",
+   "kind": "list item"
+  },
+  {
+   "id": "U54",
+   "text": "Reciprocal \\(Aa\\times aa\\) crosses should both give approximately 1:1 if inheritance is autosomal.",
+   "kind": "list item"
+  },
+  {
+   "id": "U55",
+   "text": "Sexing the young would also help if the reciprocal discrepancy persists.",
+   "kind": "sentence"
+  },
+  {
+   "id": "U56",
+   "text": "Testcrosses from a late year, such as year 17. Cross randomly chosen moss hoppers to known rust \\(aa\\) hoppers. Under the model, the proportion of moss parents that are \\(Aa\\) should have fallen from roughly \\(68\\%\\) in year 1 to roughly \\(22\\%\\) in year 17. Consequently, late moss × rust crosses should much more often be all moss. This would directly test whether the allele frequency, not merely the phenotype frequency, has changed.",
+   "kind": "list item"
+  },
+  {
+   "id": "U57",
+   "text": "Repeat survival measurements in a late year, preferably using young of known genotype. The prediction is approximately normal survival for \\(AA\\) and \\(Aa\\), but only about half-normal survival for \\(aa\\), if selection has remained constant.",
+   "kind": "list item"
+  },
+  {
+   "id": "U58",
+   "text": "Continue the hatching counts. Further years would distinguish continued slow elimination from a genuine low-frequency equilibrium. A stable rust frequency would suggest mutation, immigration, or some form of balancing selection. More counts alone, however, would be less decisive than the additional testcrosses.",
+   "kind": "list item"
+  }
+ ]
+}

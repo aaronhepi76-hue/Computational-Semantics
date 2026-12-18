@@ -183,7 +183,7 @@ table says which.
 | M8, the parser sheet | built; re-run and reviewed by a second agent; fixes made; test run by the orchestrating session | `12_m8_parser_sheet_specification.md`, `tests/fable_constructor/fixtures/m8/` (the sheet, the quoting script, the driver, the two replies, the run of record), `test_m8.py` |
 | M9, world lines for the sealed problem | built; re-run and reviewed by a second agent; fixes made; test run by the orchestrating session | `13_m9_world_lines_specification.md`, `src/fable_constructor/draws.py`, `tests/fable_constructor/fixtures/m9/`, `fixtures/brought_in/x005/` (the generator and its mechanism file only), `test_m9.py` |
 | M10, a measured run on a sealed problem | built and run (main arm, outside arm, opening, closing phase); re-run and read twice by a second agent; fixes made; test run by the orchestrating session | `14_m10_measured_run_specification.md`, `src/fable_constructor/seal.py`, `fit.py`, `tests/fable_constructor/fixtures/m10/` (the sheets, requests, replies, readers' worlds, record, opened world and reports; `report/closing.txt` is the closing report), `test_m10.py` |
-| Second pass, first item: the record's rules as a schema with a checker | specification written and read by a second agent (10 points that change the build, 9 corrections); being revised and built | `15_record_schema_specification.md` |
+| Second pass, first item: the record's rules as a schema with a checker | built; specification read by a second agent; build re-run and reviewed by another; fixes made; tests run by the orchestrating session | `15_record_schema_specification.md`, `src/fable_constructor/schema.py`, `logcheck.py`, `tests/fable_constructor/test_record_schema.py`, `conforms.py`, `raw_writer.py`, `fixtures/record_schema/` |
 
 **M3.** M1's runs were made again with the record on (about 1,900 events: every source, statement, input,
 compile, check and runner cell, each with its writer), and a replay of that record gave the same result for
@@ -400,6 +400,40 @@ was kept, which is a result about M6's operators on this mechanism; the kept cou
 opened world's table are checked against their filed values and not drawn again by the test; which of the
 readers' worlds that were not kept have each part of the hidden world is not built; and the test of first
 staters uses the driver's own code. No model or service is named in the repository. [Marr:A]
+
+**Second pass, first item: record schema 1.** The first build left the record's rules spread over M3's code,
+each milestone's specification and tests by example. They are now one schema held as data (the kinds of event,
+who may write each, what each must hold and may read, the roles of an input) and a list of named properties
+over a log: its chain, its writers, payload references, cells, replay and vary, what an operator's or a
+machine's account may read, what a search's events may read, and stored digests. `append` refuses an event
+that breaks a property within its own log, and a checker reads a whole log to the end and reports every break
+by property and place. Specification 15 also answers each of audit 17's leads on the record, replay and vary.
+The checker was run on the six logs on file (M7's three, M8's, and M10's two): each has breaks, which are
+filed by property and place with why each is left, and none changes a reported value; the thirteen logs the
+tests write again conform with no break, after changes to the drivers of M3 to M10 that the specification
+lists. The reading of the specification found ten points that changed the build and nine corrections. The
+review of the build re-ran every test file (all passed) and found eleven points needing a change, eight
+corrections and four it was unsure of: the checker stopped on a malformed field; a replay that compared
+nothing was accepted; the list of compared keys was tied to the replay code by nothing; M10's count of blocks
+refused by readers would have moved from 1 to 0; and each of five places where the grammar had been made as
+wide as what was built let something through. The fix round answered each, and its new test tying the compared
+keys to the replay code found that a check's re-run was not compared when the first call had settled, now
+fixed. One ruling was carried out otherwise than given: a script may file a restatement judgment in the one
+form M1's specification uses, named narrowly, where the alternative was to change M1's record. The
+orchestrating session ran every touched test file at the final commit (record schema with M4, 68 passed; M3
+29; M5 44; M6 25; M6b 86; the whole of M7 with its live record, 35; M8 40; M9 37; M10 47; M1 8; M2 17; the
+manifest 67) and made four changed copies of its own, each noticed by a test. The second agent did not re-run
+after the fix round. What stands: `append` decides the two cross-log reading rules within one log only, and
+the whole-log checker decides them when the other log is handed in; the rule that an operator's output is
+checked asks for one verdict-bearing read and does not read the text; every reading property is over declared
+reads, so a writer that reads something and does not declare it passes (process isolation of model-written
+operators and searches is the next item); the grammar ratifies some of what was built, a script filing
+certain roles among them; the breaks on the six filed logs are recorded and left, and a re-run of M8's run of
+record would now report a partial replay, naming the checks left out, where the filed report says a replay; a
+rewrite inside a filed log with every digest remapped and the anchors updated in the same commit is held only
+by the repository's history; and the loader record of a spec as the log stores it equals the filed one only up
+to list order in 120 sampled compiles, which does not affect the replays the milestones run because they
+rebuild the spec. [Marr:A]
 
 ## 3. What waits for the owner
 

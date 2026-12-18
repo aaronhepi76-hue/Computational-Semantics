@@ -1,8 +1,8 @@
 ---
-title: "Constructor bridge 15: specification of the record's rules as a schema of events with a checker that runs over a whole log (second pass, first item), revised after its reading and built"
+title: "Constructor bridge 15: specification of the record's rules as a schema of events with a checker that runs over a whole log (second pass, first item), revised after its reading, built, and revised after the review of the build"
 created: 2026-12-18
 status: draft
-method: "LLM-assisted. First written by the agent given the second pass's first item, before any code of it, from the two record specifications (05_m2_language_and_record_specification.md sections 3 and 4, 06_m3_record_as_built.md), the record sections of the M4 to M10 specifications (07 section 5, 08 section 2.1, 09 sections 8 and 10, 10 sections 6, 9.5, 16 and 17, 13 section 7 and 16, 14 decision 2 and section 12), the index's paragraphs on M3 to M10, audit 17 (00_index.md and leads.jsonl), src/fable_constructor/record.py, replay.py, variation.py and derive.py, and the drivers under tests/fable_constructor/fixtures/. A second agent then read it (a scratch checker written from the text alone, hand-made events, and re-runs of M4 and M9), and the coordinator ruled on each point of that reading; this revision carries out the rulings (section 12 answers every point, one row a point) and was then built: the code, tests and fixture files of section 1. The counts in section 7 are the built checker's output on the logs on file and on the logs the changed drivers wrote when their tests ran; what was expected before those runs is filed in tests/fable_constructor/fixtures/record_schema/expected_reports.json, and section 7.6 says where the runs differed from it. M7's, M8's and M10's live runs were not made again (their logs on file are checked as filed); M7's long test was run only in its part that builds no record. Nothing here is approved."
+method: "LLM-assisted. First written by the agent given the second pass's first item, before any code of it, from the two record specifications (05_m2_language_and_record_specification.md sections 3 and 4, 06_m3_record_as_built.md), the record sections of the M4 to M10 specifications (07 section 5, 08 section 2.1, 09 sections 8 and 10, 10 sections 6, 9.5, 16 and 17, 13 section 7 and 16, 14 decision 2 and section 12), the index's paragraphs on M3 to M10, audit 17 (00_index.md and leads.jsonl), src/fable_constructor/record.py, replay.py, variation.py and derive.py, and the drivers under tests/fable_constructor/fixtures/. A second agent then read it (a scratch checker written from the text alone, hand-made events, and re-runs of M4 and M9), and the coordinator ruled on each point of that reading; this revision carries out the rulings (section 12 answers every point, one row a point) and was then built: the code, tests and fixture files of section 1. The counts in section 7 are the built checker's output on the logs on file and on the logs the changed drivers wrote when their tests ran; what was expected before those runs is filed in tests/fable_constructor/fixtures/record_schema/expected_reports.json, and section 7.6 says where the runs differed from it. M7's, M8's and M10's live runs were not made again (their logs on file are checked as filed). A second agent then reviewed the build (probes of its own, re-runs of the milestones' tests), the coordinator ruled on each point, and the code, tests and this file were changed again (section 13 answers every point of that review, one row a point). M7's whole test file, live record included, was run by the coordinating session at the build's first commit set (9b44509); after this round's change to its conformance call only its part that builds no record was run again. Nothing here is approved."
 sources:
   - semantics/spec/06_constructor_bridge/05_m2_language_and_record_specification.md
   - semantics/spec/06_constructor_bridge/06_m3_record_as_built.md
@@ -33,13 +33,15 @@ each decided from the log (section 4), and a **checker** that runs every propert
 every break, not only the first (section 6). Section 5 maps audit 17's leads to properties; section 7 says what
 the checker is run on, what it found and what is done with each break; section 8 what stays with tests by
 example; section 9 the choices; section 10 what the build touched; section 11 what cuts against it; section 12
-answers the reading. [Marr:A]
+answers the reading, and section 13 the review of the build. [Marr:A]
 
 "The M2 specification" is `05_m2_language_and_record_specification.md`; "M3 as built" is
 `06_m3_record_as_built.md`; "M*n* spec" is that milestone's specification in this folder; "audit 17" is
 `semantics/audit/17_leads_on_the_built_milestones/`; "the reading" is the second agent's reading of the first
 version of this file, and "ruling X*n*" the coordinator's ruling on its point X*n* (both kept outside the
-repository; section 12 restates each point). The proposal's files `01`, `02` and `03` stay as they stand (the
+repository; section 12 restates each point). "The review" is the second agent's review of the build, and "ruling
+*n*" (1.1 to 1.11, 2.1 to 2.8) the coordinator's ruling on its point *n*; both are kept outside the repository too,
+and section 13 restates each point. The proposal's files `01`, `02` and `03` stay as they stand (the
 owner); where a choice here is the owner's by theory section 9 it is stated and marked **(the specification's
 own)**. Nothing in this file is approved.
 
@@ -53,10 +55,10 @@ own)**. Nothing in this file is approved.
 | `src/fable_constructor/replay.py` | the changes of section 10 (leads 28, 29, 36 to 38, 41, 90; rulings A3 and A6) |
 | `src/fable_constructor/cells.py` | a call that cannot be repeated from the record (`indices_differ`, `call_not_replayable`) is refused before the timed call, not filed as an error cell (leads 34, 35) |
 | `src/fable_constructor/variation.py` | `record_check` is a call into the schema's O1 to O3 (ruling A4) |
-| `tests/fable_constructor/test_record_schema.py` | the checker on the logs on file against the list of their breaks; the logs' anchors; one control per property; audit 17's record probes written again; the cases the reading found getting through |
+| `tests/fable_constructor/test_record_schema.py` | the checker on the logs on file against the list of their breaks; the logs' anchors; controls for the properties (every property but L4, which the anchors' test holds, and C6 and S1, which M6b's search tests hold, has at least one; rulings 1.1 to 1.9 added those for malformed fields, the cross-log rules, R1, R4, R5, C5, C7, C8, R7, P3.vary, L7's copies, O4, the script-filed subjects and the narrowed widenings); audit 17's record probes written again; the cases the reading and the review found getting through; the test that holds `schema.COMPARED` to what `replay.py` compares (ruling 1.4) |
 | `tests/fable_constructor/raw_writer.py` | the raw writer for test grounds that break schema 1 on purpose (ruling A1) |
-| `tests/fable_constructor/conforms.py` | the one line each milestone's test calls on the record it built |
-| `tests/fable_constructor/fixtures/record_schema/expected_reports.json` | what the checker was expected to report on each log, filed before it was run on the logs written again (section 7.6) |
+| `tests/fable_constructor/conforms.py` | the one line each milestone's test calls on the record it built: `assert_conforms(path, entry, prior=…)` checks the log, with the log its `prior_record` names handed in, against its entry in `expected_reports.json` (breaks and notes); a note that a named log was not handed in fails it (rulings 1.2, 1.11) |
+| `tests/fable_constructor/fixtures/record_schema/expected_reports.json` | what the checker was expected to report on each log, filed before it was run on the logs written again; for the logs written again, the breaks and notes `assert_conforms` asserts (section 7.6, ruling 1.11) |
 | `tests/fable_constructor/fixtures/record_schema/breaks_on_file.json` | the breaks of each log on file, by property and seq, each with why it is left (section 7.2) |
 | `tests/fable_constructor/fixtures/record_schema/logs_on_file.json` | the sha256, number of events and head of each log on file (ruling C; section 7.5) |
 
@@ -127,7 +129,7 @@ property 3.2 names for them (C4 to C7, S1); the required fields below are what G
 |---|---|---|---|
 | `source` | person, model, script | `text` (string), `sha256` (of the text's UTF-8 bytes), `language` (string) | nothing, or `source`, `statement:*`, `draw`, `runner_cell`, `input:code_digests`, `input:prior_record` (M8's quoting sources read the source they quote; M10's messages, sheets, replies and reports read what they show; phase C's controls read the input naming phase A, O4) |
 | `statement` | person, model, script, operator, search | `text`, `language`, `parser`, `block_kind`, `content`, `content_digest`, `id`, `name` | by form, 3.2.1 |
-| `refusal` | any machine writer | `refusals` (list) or `code` (string) | the events refused: `source`, `statement:*`, `input:operator_family`, `input:family`, `opening` (a refused opened world, M10 phase C); and what a compile may read (a compiler's refusal reads what the compile it refuses would have read: M8's checker route, found when M8's test ran, 7.6) |
+| `refusal` | any machine writer | `refusals` (list) or `code` (string); optional `refuses`, the kind refused (a kind of this table; `statement` where absent) | what an event of the kind it refuses may read. A refused statement (every refusal on file): what any form of statement may read (`source`, `statement:*`, `input:operator_family`, `input:fill_rule`, `draw`, `search`, `opening`, `input:prior_record`) and `input:family` (M6's directed request, refused by the family alone, W4). A compiler's refusal names `refuses: compile` and reads what the compile would have read (M8's checker route; ruling on the widenings, 13) |
 | `input` | by role, 3.3 | `role`, `value`, `content_digest` | by role, 3.3 |
 | `acceptance` | person | `event` | exactly the event accepted (record.py) |
 | `admission` | person | `world_content_digest` | the world's statement, and anything the person read |
@@ -162,33 +164,54 @@ A statement's form is told apart by its payload keys and its writer, in this ord
 ### 3.3 Input roles
 
 Every role of `record.INPUT_ROLES` (48 roles; reading B1) is in the grammar. "—" means the input reads nothing.
-The writers were first given as each role was filed by the logs read for the first version; the build widened
-them where M1's record files a role by a `script` (section 7.6), so that every role a person or model may file
-may also be filed by a script, the roles below marked "script" excepted.
+The writers were first given as each role was filed by the logs read for the first version. The build widened
+them where M1's record files a role by a `script` (section 7.6); the review's ruling on that widening narrowed it
+again: a script may file a person-or-model role only where a record on file or written again has a script filing
+it, and each such role is listed here (`schema.SCRIPT_ROLES`) with whether the script **computes** the value or
+**files** a value it states as a fixture:
+
+| Role a script may file | Computes or files | Where |
+|---|---|---|
+| `runner` | computes: the runner's file, sha256 and data files | M3 to M10 |
+| `tolerance` | computes: from the generator parameters, design and seeds | M9 |
+| `draw_design` | computes: from the request rule and the retention criterion | M10 |
+| `seeds`, `subsets` | computes: from earlier seeds, from the sets drawn | M10 |
+| `family` | computes: the members, from the statements it reads | M5, M6, M6b, M10 |
+| `job_family` | computes: one job's family, from the statements it reads | M6b |
+| `operator_family` | computes: the expanded family | M10 |
+| `query`, `contract_provenance`, `assignment` | files: the value M1's fixture script states | M1's record |
+| `scope_exclusion` | files: the exclusions M1's fixture script states | M1, M3, M6, M6b, M8 |
+| `restatement_judgment` | files: only in the form **SCRIPT_JUDGMENT**, a value whose `stated_by` is the script's own name (M1's fixture states "nobody judged it"; M6, M6b and M8 file it so) | M1, M6, M6b, M8 |
+
+The roles that hold a judgment (`restatement_judgment` outside SCRIPT_JUDGMENT, `steering_reading`,
+`retention_criterion`, `criterion_table`, `contrary`, `target`, `base_world`, `state_family`, `set_searched`,
+`stated_worlds`, `built_ir` and every role of the last row not listed above) stay with a person or a model; a
+script filing one breaks W4 (a control). For a script's filing of a "files" role, the writer says who filed the
+input, not who wrote what it holds (section 11).
 
 | Role | Writer (`as`) | Reads | Value checked |
 |---|---|---|---|
-| `base_world` | person, model, script | one `statement:world` (the base); or one `source` whose text holds it (M7) | record.py: a named statement is read |
+| `base_world` | person, model | one `statement:world` (the base); or one `source` whose text holds it (M7) | record.py: a named statement is read |
 | `job_family` | person, model, script | `statement:world` and `statement:problem`; or one `source` (M7: worlds as values) | record.py: named statements are read |
 | `family` | person, model, script | its members: `statement:account` or `input:variant` | C10 |
-| `variant` | person, model, script, operator | —; or `source`, `input:port_naming`, `input:assignment` (M7's anchor maps) | — |
+| `variant` | person, model, script, operator | —; or `source`, `input:port_naming`, `input:assignment` (M7's anchor maps) | —; a script's or operator's `variant` is a subject of O2 and O3 (4.7) |
 | `assignment`, `query` | person, model, script | —; or one `source` (M7) | — |
 | `operator_family` | model, script | —; `statement:account`, `statement:options` (M6: the starts); `input:operator_family`, `statement:world` (M10 expanded) | — |
-| `contrary` | person, model, script | `statement:world` | — |
-| `state_family` | person, model, script | `source` | — |
-| `set_searched`, `stated_worlds` | person, model, script | `statement:world`, and for `set_searched` `statement:problem` | `record._world_list` |
+| `contrary` | person, model | `statement:world` | — |
+| `state_family` | person, model | `source` | — |
+| `set_searched`, `stated_worlds` | person, model | `statement:world`, and for `set_searched` `statement:problem` | `record._world_list` |
 | `separation_bits` | script | one `input:set_searched`; `runner_cell`, `check` | `record._separation_bits` (S1) |
-| `account_block` | script | its `source` | `record._account_block` |
+| `account_block` | script | its `source` | `record._account_block`; a subject of O2 and O3 (4.7) |
 | `generator_parameters` | script | one `statement:world` | — |
-| `tolerance` | person, model, script | —; or `input:` `draw_design`, `generator_parameters`, `seeds`, `summaries` (M9) | — |
+| `tolerance` | person, model, script (computes) | —; or `input:` `draw_design`, `generator_parameters`, `seeds`, `summaries` (M9) | — |
 | `draw_design` | person, model, script | —; or `input:request_rule`, `source`, `input:retention_criterion` (M10) | — |
 | `seeds`, `subsets` | person, model, script | —; or an earlier input of the same role (M10) | — |
 | `sealed_world` | script | —; or one `input:prior_record` (phase C's copy, L7) | holds `commitment`, no world (record.py) |
 | `seal_check` | script | one `input:sealed_world` | — |
 | `survivors` | script | `runner_cell` | — |
 | `prior_record` | script | — | `{event_digest, file, seq, sha256}` (L7) |
-| `target`, `built_ir` | person, model, script | — | — |
-| every other role (`bound_setting`, `code_digests`, `contract_provenance`, `criterion_table`, `fill_rule`, `kind_names`, `participants`, `port_naming`, `prefixes`, `request_rule`, `resource_caps`, `restatement_judgment`, `retention_criterion`, `rounds`, `run`, `runner`, `scope_exclusion`, `seal_conditions`, `series_treatment`, `sheet_words`, `steering_reading`, `summaries`, `target_update`, `units_rule`) | person, model, script | — | — |
+| `target`, `built_ir` | person, model | — | — |
+| every other role (`bound_setting`, `code_digests`, `contract_provenance`, `criterion_table`, `fill_rule`, `kind_names`, `participants`, `port_naming`, `prefixes`, `request_rule`, `resource_caps`, `restatement_judgment`, `retention_criterion`, `rounds`, `run`, `runner`, `scope_exclusion`, `seal_conditions`, `series_treatment`, `sheet_words`, `steering_reading`, `summaries`, `target_update`, `units_rule`) | person, model; and script for those in the table above | — | — |
 
 ### 3.4 Where milestones write one kind differently, and which form the schema takes
 
@@ -216,13 +239,18 @@ the event and the events before it in the log; L4 needs the head (the file besid
 the other log. A property with several rules has a sub-identifier per rule (C1.account, C2.form, …), and a break
 is kept once per sub-identifier per event (ruling A9). Where one place falls under two properties it is reported
 under the more specific (P2 before P1). `record.append` applies every property `check_event` decides (section
-6.4), O3 and S2 included (ruling A4).
+6.4), O3 and S2 included (ruling A4), within its own log: it is handed no other log, so what holds across logs (L7,
+P1's allowance, O3 and S2 through a `prior_record`) is the whole-log checker's with the other log handed in
+(ruling 1.2). A malformed field (a list where a string is asked, an object missing, a value of the wrong type) is
+a break of the property that covers the field, G1 where none does, on the checker and on `append` alike; neither
+stops at it (ruling 1.1).
 
 ### 4.1 The log and its chain (L)
 
-- **L1** Each non-empty line is ASCII JSON and is the canonical serialization of the object it holds.
+- **L1** Each non-empty line is ASCII JSON and is the canonical serialization of the object it holds. A line with a
+  byte outside ASCII is an L1 break and is read on (ruling 1.1).
 - **L2** The object has exactly the ten fields of 3.1.
-- **L3** `seq` is the event's place; `prev` is the stated `digest` of the line before (`null` at 0); `digest` is
+- **L3** `seq` is an integer (not `7.0`) and is the event's place; `prev` is the stated `digest` of the line before (`null` at 0); `digest` is
   the event digest of the other nine fields. The chain is checked against what each line states, so that after a
   break the check restarts at the stated `prev`: each edited event is reported, the first does not hide the next
   (ruling A7).
@@ -232,10 +260,14 @@ under the more specific (P2 before P1). `record.append` applies every property `
 - **L7** A `prior_record` input's value is `{event_digest, file, seq, sha256}` (reading A2's correction). Handed
   the log it names, that log's file has the sha256, its head is `{seq, event_digest}`, and it conforms: it has no
   break other than those listed for it in `breaks_on_file.json` (ruling A2; the checker takes the other log's known
-  list too). An event whose payload has `copied_from: {seq, event_digest, payload_digest}` reads the
-  `prior_record` input, and its payload outside `copied_from` has the canonical sha256 `payload_digest` and equals
-  the payload of the other log's event at `seq` with `event_digest`. Not handed the other log, the checker notes
-  that L7 was not checked (N2).
+  list too). Handed other logs of which none is the one the input names (`file`, matched on its path's last
+  parts), it is an L7 break: the log handed in is not the one named (ruling 1.2). An event whose payload has
+  `copied_from` is a copy: `copied_from` is an object `{seq, event_digest, payload_digest}`, the event reads
+  exactly one `prior_record` input, and its payload outside `copied_from` has the canonical sha256
+  `payload_digest`; a `copied_from` in an event that reads no `prior_record` input (in particular, in a log with
+  none) is an L7 break (ruling 1.6). The copy is checked against the log of the `prior_record` it reads, and
+  against no other: there it equals the payload of the event at `seq` with `event_digest`. Not handed that log, the
+  checker notes that L7 was not checked (N2).
 
 **What makes a log one chain**: L1 to L6 over every line, and L4 against the head. Every event digest held in
 `reads` or, as a whole string, in a payload is of the same log, but at L7's two places. [Marr:I]
@@ -268,8 +300,9 @@ under the more specific (P2 before P1). `record.append` applies every property `
   closure. A digest inside a longer string is text and is not a reference (ruling A8). Exempt: the value of a
   `prior_record` input and a `copied_from` object (both name another log, L7), the places P2 and R1 check, and a
   digest of no event of the log held by an event that reads a `prior_record` input: it names an event of the other
-  log, and is not checked against that log (M10 phase C's one-part replacements name their survivors in phase A;
-  found when M10's test ran, 7.6; section 11).
+  log (M10 phase C's one-part replacements name their survivors in phase A; found when M10's test ran, 7.6). With
+  that log handed in, the digest must be of one of its events, or it is a P1 break; not handed in, it is not
+  checked (ruling 1.2; section 11).
   *Why:* a payload naming an event the event did not read says the event used something the record does not show
   it reading. Read through the closure, so that a search's found entries and the `survivors` input's rows (named
   through what they read) are allowed.
@@ -290,10 +323,12 @@ under the more specific (P2 before P1). `record.append` applies every property `
 - **C1 (compile)** It reads exactly one `job_set` (record.py). Its accounts are the `variant` inputs it reads if
   any, else the `statement:account` and `source` events it reads. **C1.account**: at least one (leads 24, 42: a
   `compile_down` compile reading its job set alone breaks it). **C1.source**: a `one_target` compile's account is
-  not a source (lead 43). **C1.several**: more than one account only as `variant` inputs whose values are equal
+  not a source (lead 43), and an `at_state` compile's source account reaches no verdict-bearing event: an outcome
+  source, or a source reading a cell, is refused there as for `one_target` (ruling on the widenings; 13).
+  **C1.several**: more than one account only as `variant` inputs whose values are equal
   outside `label` (M7).
-- **C2 (check)** What it reads is record.py's rule (one compile, the family of a `one_target` compile holding the
-  compile's account, or one `built_ir`). **C2.form**: its `form` is its compile's job set's form, `built_ir` for a
+- **C2 (check)** **C2.v0**: what it reads is record.py's rule (one compile, the family of a `one_target` compile
+  holding the compile's account, or one `built_ir`), with record.py's other rules on a check's payload. **C2.form**: its `form` is its compile's job set's form, `built_ir` for a
   check of built IR. **C2.rerun**: `rerun` is non-null exactly when `result.status` is `timeout` and the call does
   not say `rerun_on_timeout: false`. **C2.ledger**: the call records `ledger_passed` and
   `new_ledger_entry_passed` false. **C2.indices**: where `indices_passed`, the `indices` are the compile's loader
@@ -301,8 +336,9 @@ under the more specific (P2 before P1). `record.append` applies every property `
   IR; reading B6). C2.ledger and C2.indices keep out of the log the calls replay cannot repeat (leads 34, 35).
 - **C3 (runner cell)** **C3.runner**: it reads exactly one `input:runner`, whose value names the payload's
   `runner` (`file`, `sha256`, and `data_files` where the value lists them). **C3.world**: it reads at least one
-  `statement:world`. **C3.account**: it reads its account, a `statement:account` or the `source` holding the
-  account's block. **C3.verdict**: `verdict` is one of `holds`, `fails`, `not applicable`, `unevaluable`, `read`.
+  `statement:world`. **C3.account**: it reads its account, a `statement:account` or a `source` (the source
+  holding the account's block; the package, being language-free, cannot tell which source holds a block, so any
+  `source` read counts; review 2.4). **C3.verdict**: `verdict` is one of `holds`, `fails`, `not applicable`, `unevaluable`, `read`.
 - **C4 (draw)** `record._draw` as it stands, and a draw of the world side that reads a statement reads a world
   statement (lead 91).
 - **C5 (comparison)** `record._comparison` as it stands.
@@ -324,24 +360,30 @@ under the more specific (P2 before P1). `record.append` applies every property `
 - **R1** A replay holds at least one row; it reads exactly the events its rows name, one row each; and for each
   kind of row (statements, compiles, checks, runner cells, draws), either every event of that kind before the
   replay has a row, or `left_out.kinds` names the kind with a reason (ruling A6). A replay that compares nothing is
-  refused.
+  refused: one with no row, and one whose `left_out` names, for every kind with rows, every key `COMPARED` lists
+  for it, so that no compared key is left to compare (ruling 1.3; the review's probe 2).
 - **R2** Each row's outcome is one of `same`, `different`, `timeout resolved` and `timeout on replay` (check rows
   only), `other version`, `not recompiled`, `sealed, not replayed` (draw rows only, for a draw reading a
   `sealed_world` input that no earlier `opening` reads). As a replay is filed at the end of its log, "no earlier
   opening" is the code's "the record holds no opening" (reading E4).
 - **R3** `summary` counts the rows' outcomes, derived rows included.
-- **R4** `is_replay` is true exactly when every kind is covered (no `left_out.kinds`) and no row is `other
-  version` or `not recompiled` **(the specification's own**; lead 29 and ruling A6: 4.1 (1) asks that every
+- **R4** `is_replay` is true exactly when every kind is covered (no `left_out.kinds`), `left_out` names no key
+  `COMPARED` lists (ruling 1.3), and no row is `other version` or `not recompiled` **(the specification's own**; lead 29 and ruling A6: 4.1 (1) asks that every
   statement be re-parsed and every spec recompiled). `sealed, not replayed` does not make it false: the record says
   why the draw was not replayed.
 - **R5** Every `same` or `different` row of statements, compiles, checks, runner cells and draws holds
-  `replayed_sha256` (M3 as built, B10; leads 36, 37); every derived row holds `recorded` and `replay` (lead 38).
+  `replayed_sha256`, 64 lower-case hexadecimal characters (M3 as built, B10; leads 36, 37; ruling 1.3); every derived row holds `recorded` and `replay` (lead 38).
 - **R6** `left_out` names, for each kind of row, every payload key of the rows' events that replay does not
   compare, each with its reason (`replay.KEY_REASONS`), and for checks `result.secs` (ruling A3). What replay
   compares, by kind (`schema.COMPARED`): a statement's `text` (parsed again), `content`, `content_digest`,
-  `block_kind`; a compile's `spec`, `spec_content_digest`, `loader_record`, `update_component`; a check's `result`
-  and `rerun` through the effective result, `secs` left out; a runner cell's or draw's every key but the filer's
-  (`RUNNER_CELL_META`; for a draw `DRAW_META`, which no longer holds `world`, lead 90) and `secs`.
+  `block_kind`; a compile's `spec`, `spec_content_digest`, `loader_record`; a check's `result` and `rerun` through
+  the effective result, `secs` left out; a runner cell's or draw's every key but the filer's (`RUNNER_CELL_META`;
+  for a draw `DRAW_META`, which no longer holds `world`, lead 90) and `secs`. A compile's `update_component` is not
+  compared (`replay.py` does not recompute it from what the compile reads): it is in `left_out` with its reason
+  (ruling 1.4). **`COMPARED` is a declaration**, and the log cannot show that it is true; what holds it to the code
+  is a test (`test_the_compared_keys_are_what_replay_compares`): on a small record, for each kind and each key
+  `COMPARED` lists, a copy with that stored value changed replays with a row that is not `same`. Before that test,
+  R6 checked `left_out` against a list the same build wrote, which the review called circular (1.4).
 - **R7** A vary reads exactly: its old and new input (the role `changed.role`, the new filed after the old), every
   check its pairs name, and every event `supporting` names. Pairs have distinct keys; a pair's `old` is filed
   before the new input and its `new` after it; either may be `null` (a key on one side only, `replay.py`). Where
@@ -353,17 +395,21 @@ under the more specific (P2 before P1). `record.append` applies every property `
 
 ### 4.7 What an operator's and a machine's account may read (O)
 
-The subjects of O2 and O3 are every event an operator writes and every account statement a machine writer files,
-whatever form of 3.2.1 it takes (ruling A5 (i)): the label on the writer does not decide it.
+The subjects of O2 and O3 are every event an operator writes, every account statement a machine writer files,
+whatever form of 3.2.1 it takes (ruling A5 (i)), and every `variant` or `account_block` input a machine writer
+files (ruling 1.8): the label on the writer, and whether the account is filed as a statement or an input, do not
+decide it.
 
 - **O1** A statement or refusal an operator writes reads exactly one `input:operator_family` and the events its
   operator record names as its `sources`, nothing else, and its operator record says `kind: blind` (M6 B4).
-- **O2** A statement or refusal among the subjects is filed before the first event of a cell kind in its log (M6
+- **O2** A subject is filed before the first event of a cell kind in its log (M6
   10, item 4; M10 12.2's reason for two logs).
 - **O3** No subject has reach 1: its read closure holds no verdict-bearing event (followed into another log
   through `prior_record` when that log is handed in; unknown, a note N2, when not).
-- **O4** An outcome source reads a verdict-bearing event, a draw, or the `prior_record` input naming the log that
-  holds them (ruling A5 (ii)): a machine that states cells' outcomes names the cells it computed them from.
+- **O4** An outcome source reads at least one verdict-bearing event (another outcome source among them), a draw,
+  or a `prior_record` input (ruling A5 (ii), ruling 1.7). **What it does not hold**: that every outcome the text
+  states is among its reads, because the package does not read the text. It asks that a machine stating cells'
+  outcomes name some source of them, not all.
 
 O1 to O4 are what "this operator read no verdict" means in the log: what it was handed, as the record declares
 it. Section 11 says what that leaves out. [Marr:A]
@@ -379,7 +425,8 @@ it. Section 11 says what that leaves out. [Marr:A]
 - **N1** A `family` input filed after a `check` of one of its members (M5's and M6's pair families). The M2
   specification, S5, fixes a family before any check that reads it, which C2 and L5 enforce; a family no check
   reads is not a break **(the specification's own**, theory 9 item 4 (S-5)).
-- **N2** L7 not checked, or O3 or S2 not decided, because a log `prior_record` names was not handed in.
+- **N2** L7 not checked, or O3, S2 or P1's allowance not decided, because a log `prior_record` names was not
+  handed in. The repository's own logs are checked with it handed in: `assert_conforms` fails on an N2 (ruling 1.2).
 - **N3** With `--repo`, each file a parser, compiler or runner reference names whose file in the working tree has
   another sha256 or is missing: what replay would report `other version`.
 
@@ -428,14 +475,17 @@ and 35):
   `m8_record.jsonl.head`; reading B4), or a head handed in (`--head FILE`, `--head-json`; M7's kept records carry
   theirs in `m7_cells.json` and `m7_longcap.json`, key `head`, beside other keys the checker ignores); with
   neither, L4 is noted as not checked;
-- optionally the logs its `prior_record` inputs name (`--prior PATH`), for L7, O3 and S2; each is checked first,
-  against its own entry in the known list;
+- optionally the logs its `prior_record` inputs name (`--prior PATH`), for L7, P1's allowance, O3 and S2; each is
+  checked first, against its own entry in the known list, and is matched to the input naming it by the input's
+  `file` (the last parts of the path); a log handed in that no input names is not used;
 - optionally a known list (`--known breaks_on_file.json`);
 - optionally `--repo PATH`, for N3.
 
 It reads every line and does not stop at a break. A line that is not a JSON object is an L1 break and is skipped;
-an event whose reads name no earlier event is an L5 break, and the properties that need its reads are not
-checked for it.
+a line with a byte outside ASCII is an L1 break and is read on; an event whose reads name no earlier event is an L5
+break, and the properties that need its reads are not checked for it; a field of the wrong form, where a property
+would otherwise fail to run, is a break of that property, G1 where none covers the field (ruling 1.1: the build
+had stopped with an exception at three such lines).
 
 ### 6.2 What it reports
 
@@ -468,8 +518,14 @@ many rows of one event is one break with the counts.
 ### 6.4 The checker beside `append` and `load`
 
 - **`append`** applies record.py's own rules first (they keep their codes, which the milestones' tests assert), then
-  every property `check_event` decides; a break is refused with the property as the code. A driver cannot write
-  an event that breaks schema 1, O3 and S2 included.
+  every property `check_event` decides; a break is refused with the property as the code, a malformed field
+  included (ruling 1.1). It decides O3 and S2 **within its own log only**: it is handed no other log, so a
+  `prior_record` read has reach unknown, and neither O3 nor S2 is broken through it; P1's allowance and L7 are not
+  decided either (ruling 1.2). A driver cannot write an event that breaks schema 1 within the log; what holds
+  across logs is the checker's.
+- **`assert_conforms`** (`tests/fable_constructor/conforms.py`), which every milestone's test calls on the log it
+  wrote, runs the checker with the log the `prior_record` names handed in, and fails on an N2: the repository's
+  own logs are held to the cross-log properties (ruling 1.2).
 - **`load`** keeps schema 0's rules, so that the logs on file, which break schema 1 at the places of 7.2, go on
   loading where tests and drivers load them (M5's copies, M7's kept records, M8's and M10's runs of record).
   `Record.load(path, schema=1)` refuses at the first break of schema 1.
@@ -497,7 +553,11 @@ The six logs on file, by `test_record_schema.py` against `breaks_on_file.json`:
 And every log written again, by one test in each milestone's test file (`conforms.assert_conforms`): M1's record
 with its replay and vary, and M3's second recorded run (`test_m3.py`); M4; M5's copies of M1's and M4's records
 with its pair families; M6; M6b after its searches and replay; M7's live record (only when its long test runs);
-M8's reference and trial runs; M9; M10's fixture run, phases A and C.
+M8's reference and trial runs; M9; M10's fixture run, phases A and C. Each is checked against its entry in
+`expected_reports.json` (breaks and notes), and a log with a `prior_record` input with the named log handed in
+(rulings 1.2, 1.11). M7's live record was built and found to conform once, when the coordinating session ran the
+whole of `test_m7.py` at `9b44509` (35 passed in 3328.25 s, the pins test among them); it was not built again in
+the review's round.
 
 ### 7.2 Breaks on the logs on file, and why each is left
 
@@ -547,22 +607,25 @@ exactly those. Why none of these runs is made again:
 
 ### 7.3 Logs written again: the changes, and what the checker found
 
-| Driver | Breaks the first version expected | Change | Test file, after the change |
+| Driver | Breaks the first version expected | Change | Test file, after the change (first build; then the review's round) |
 |---|---|---|---|
-| `m3_driver.py` (M1's record; the second run) | P2; R5; P3.vary | `statement()` reads its source; `replay.py` | `test_m3.py`: 28 passed (after the grammar changes of 7.6); both records conform |
-| `m4_driver.py` | P2 30; R5 | the statement reads its source | `test_m4.py`: 27 passed; conforms |
-| `m5_driver.py` | N1 only | none | `test_m5.py`: 44 passed; both copies conform, N1 on M1's |
-| `m6_driver.py` | P2 28; R5; N1 | the statement reads its source; the replay names the kinds it leaves out (compiles, checks: M6 10 item 9) | `test_m6.py`: 25 passed; conforms, N1 |
-| `m6b_driver.py` | P2 296; R5 | as M6 | `test_m6b.py`: 83 passed and 2 failed in the whole run; the 2 (its record tests, 7.6) pass with the ground written raw; conforms |
-| `m7_driver.py` | P3.question, C9, C2.form; C2.rerun (long cap) | jobs carry their question; checks carry the job set's form; the long cap's call says `rerun_on_timeout: false` | `test_m7.py` without the 13 tests that build its live record: 22 passed. The live record was not built (about fifty minutes, and another M7 run on the machine is sensitive to load); that it conforms is not shown |
-| `m8_driver.py` | P2; R5 | the statement reads its source; the replay names the checks as left out (decision 23), and its summary carries `left_out_kinds` | `test_m8.py`: 40 passed (first run: 2 errors, 7.6); the reference and trial runs conform |
-| `m9_driver.py` | P2 9; R5 | the statement reads its source | `test_m9.py`: 37 passed; conforms |
-| `m10_driver.py` | C3.runner, W4, R5 | runner cells read `claim_m10`'s runner input; a refused block is filed under the parser (`W_PARSE`) with the reader named; phase C's controls source and its one-part replacements read the `prior_record` input (O4, P1) | `test_m10.py`: 46 passed (first run: 3 failed, 7.6); the fixture run's phases A and C conform |
+| `m3_driver.py` (M1's record; the second run) | P2; R5; P3.vary | `statement()` reads its source; `replay.py` | `test_m3.py`: 28 passed (after the grammar changes of 7.6); both records conform. Review's round: 29 passed (the raw grounds' properties asserted) |
+| `m4_driver.py` | P2 30; R5 | the statement reads its source | `test_m4.py`: 27 passed; conforms. Review's round: 27 passed |
+| `m5_driver.py` | N1 only | none | `test_m5.py`: 44 passed; both copies conform, N1 on M1's. Review's round: 44 passed; N1 8 on M1's copy, as filed in its entry |
+| `m6_driver.py` | P2 28; R5; N1 | the statement reads its source; the replay names the kinds it leaves out (compiles, checks: M6 10 item 9) | `test_m6.py`: 25 passed; conforms, N1. Review's round: 25 passed; N1 7, as filed |
+| `m6b_driver.py` | P2 296; R5 | as M6 | `test_m6b.py`: 83 passed and 2 failed in the whole run; the 2 (its record tests, 7.6) pass with the ground written raw; conforms. Review's round: 86 passed (the raw ground's properties asserted; the replay leaves out compiles and checks, `is_replay` false) |
+| `m7_driver.py` | P3.question, C9, C2.form; C2.rerun (long cap) | jobs carry their question; checks carry the job set's form; the long cap's call says `rerun_on_timeout: false` | `test_m7.py` without the 13 tests that build its live record: 22 passed. The whole file, run by the coordinating session at `9b44509`: 35 passed in 3328.25 s; the live record conforms and the pins of run 2 hold. Review's round: the driver is unchanged; only the conformance call changed (it names its entry), and the file without its 13 live-build tests: 22 passed, 13 deselected |
+| `m8_driver.py` | P2; R5 | the statement reads its source; the replay names the checks as left out (decision 23), and its summary carries `left_out_kinds`; in the review's round, a compiler's refusal names `refuses: compile` | `test_m8.py`: 40 passed (first run: 2 errors, 7.6); the reference and trial runs conform. Review's round: 40 passed (first run: 1 failed, 7.6) |
+| `m9_driver.py` | P2 9; R5 | the statement reads its source | `test_m9.py`: 37 passed; conforms. Review's round: 37 passed |
+| `m10_driver.py` | C3.runner, W4, R5 | runner cells read `claim_m10`'s runner input; a refused block is filed under the parser (`W_PARSE`) with the reader named; phase C's controls source and its one-part replacements read the `prior_record` input (O4, P1); in the review's round, refusals are counted by `refusal_by` (1.5) | `test_m10.py`: 46 passed (first run: 3 failed, 7.6); the fixture run's phases A and C conform. Review's round: 47 passed (the refusal count's test added) |
 
 After these changes the first version expected every log written again to conform with no known list. Two
 consequences of the rulings follow for the milestones' tests: a replay that leaves a kind out now says
-`is_replay` false (R4), so `test_m6b.py`'s and `test_m8.py`'s assertions that their partial replays are replays
-change to assert that they are not, and that `left_out.kinds` names the checks (section 10).
+`is_replay` false (R4). The first build's assertions in `test_m6b.py` and `test_m8.py` passed either way (review
+1.10); they now pin the kinds each run leaves out (ruling 1.10). M6b's record, opened: it holds compiles and checks, and
+its replay's `left_out.kinds` names exactly `compiles` and `checks` (M6 10 item 9), so `is_replay` is false. M8's
+reference and trial runs: the checker route does not run (the test asserts it for the reference run), nothing is
+left out, `is_replay` true; M8's checker case: the route runs, `left_out.kinds` names `checks` alone, `is_replay` false.
 
 ### 7.4 Digests another milestone asserts that the changes move
 
@@ -582,12 +645,32 @@ change to assert that they are not, and that `left_out.kinds` names the checks (
 - **Content digests** do not change: reads are not in a content digest, M7's question goes into the job set (which
   has none) and not into the spec, and `compiled_digests_m7.json` pins specs, which are unchanged.
 
+Reported figures a re-run moves (the review, 1.5 and 2.3):
+
+- **M10's `refusals`** (`report/phase_a_statements.json`): the first build's driver counted a refusal by its writer,
+  so filing a reader's refused block under the parser moved `by_readers` from 1 to 0 and `other` from 0 to 1, and
+  `code_changes.json`'s entry for that change said wrongly that no count changes. **Put back** (ruling 1.5):
+  `summary_statements` counts a refusal as a reader's when its payload names the reader (the form since schema 1)
+  or its writer is a `model` (the form on file); a test holds the count on a case of each form and against the
+  filed figure. A new `code_changes.json` entry names the change and corrects the earlier entry's sentence, which is
+  left as written.
+- **M8's `is_replay`** (`fixtures/m8/report/report.json` and `report.txt`, "is_replay True"): a re-run of the run
+  of record, whose checker route runs, reports `is_replay` false and adds `left_out_kinds` naming the checks.
+  **Left to move**: the filed line rests on the replay event that breaks R4 (7.2), and the re-run's value is the one
+  R4 asks. M8's tests build the reference and trial runs, whose checker route does not run (`is_replay` true,
+  nothing left out), and the checker case, whose route runs (`is_replay` false, the checks left out); the M8 record
+  on file is not made again.
+- **M8's compile refusals** now hold `refuses: compile` (3.2); no figure counts that field.
+
 ### 7.5 What anchors a log
 
 - **A log on file**: its sha256, number of events and head are kept in `logs_on_file.json` and asserted by
   `test_record_schema.py` (ruling C). A rewrite of events in the middle with every later digest remapped passes
   every property of this file (reading C, case 5b); the sha256 is what catches it, and git's history, and for
-  phase A also phase C's `prior_record`.
+  phase A also phase C's `prior_record`. The known list catches some removals too, because its breaks are listed
+  by seq: a removal before a listed break shifts it (new and gone), and the removal of a listed break makes it gone.
+  A removal after the last listed break, or from a log with none, passes the known list; the anchors catch every
+  case (review 2.1).
 - **A log written again**: nothing anchors it but the test that writes it. Each test asserts what its milestone
   expects of the content (its `expected_*.json`) and that the log conforms; neither would see a rewrite of the
   chain made between the writing and the check, which no one is placed to make.
@@ -618,6 +701,33 @@ add. Where the runs differed:
   its id and name. The two logs of phase C on file are unaffected (phase C stopped before making a replacement).
 - `test_m1.py`, `test_m2.py` and `test_manifest.py`: 92 passed together, unchanged.
 
+**The review's round.** `expected_reports.json` now holds, for each log written again, the breaks and notes
+`assert_conforms` asserts (ruling 1.11; thirteen entries: M1's record, M3's second run, M4, M5's two copies, M6,
+M6b, M7's live record, M8's reference and trial runs, M9, M10's phases A and C), filed before the checker ran on
+any of them in this round; the six logs on file keep their entries, unchanged. Every entry's breaks are none; the
+notes are N1 8 on M5's copy of M1's record and N1 7 on M6's. Where the round's runs differed from it, or from what
+was expected of the code:
+
+- **Ruling 1.8's cases met**: none. No record written again in this round files a `variant` or `account_block`
+  input by a script that breaks O2 or O3 (M6b's script-filed account blocks come before its first cell and read
+  sources only), and no driver files a judgment's role by a script outside SCRIPT_JUDGMENT (M1's record, and M6,
+  M6b and M8's restatement judgments, are in that form). No driver was changed and no case named in the grammar
+  beyond 3.3's table. M7's live record was not built in this round; its driver is unchanged, and the three kept
+  records it wrote hold the same breaks as before (7.2).
+- **M8's reference run**: the test first asserted that its checker route runs; it does not (no account of a reply
+  has a route), and the test now asserts that, with nothing left out (1 failed on the first run).
+- **The COMPARED test (ruling 1.4)** found that a check's `rerun`, which `COMPARED` lists, was not compared when the
+  first call did not time out; `replay.py` now makes that row `different`. It was built on M7 run 3's compile and
+  check (seqs 861, 862). Its compile row came out `different` before any change, because the loader record filed
+  is not the one `loader_record` gives for the spec as the log stores it: the loader's lists follow the spec's key
+  order, and the log stores the spec with its keys sorted. In 120 compiles sampled from M7 run 3 and M8's run of
+  record, the two are equal up to the order of lists and never as filed. Replay is unaffected where the recompiler
+  rebuilds the spec, as the milestones' recompilers do (M8's replay of its compiles is `same`); a recompiler that
+  returned the stored spec would make every compile row `different`. The test uses the loader record of the stored
+  spec.
+- `test_record_schema.py`: 41 passed. `test_m1.py`, `test_m2.py` and `test_manifest.py`, run one at a time because
+  `schema.py` changed what `append` refuses: 8, 17 and 67 passed, unchanged.
+
 ## 8. What is left to tests by example, and why no property covers it
 
 - **That a filed result is the one the code returns.** A check's `result`, a runner cell's verdict, a draw's
@@ -639,7 +749,8 @@ add. Where the runs differed:
   sources, not draws or cells; no replay reaches them, and O4 asks only that seq 5 name, by `prior_record`, the log
   whose draws it used.
 - **A rewrite of events with every later digest remapped**, or the last events dropped with the head rewritten
-  (13b, B12): consistent from the log alone; caught for the logs on file by their filed sha256 (7.5) and by git.
+  (13b, B12): consistent from the log alone; caught for the logs on file by their filed sha256 (7.5) and by git, and
+  in some cases by the known list (a removal before a listed break, or of one; 7.5).
 - **Derived statuses** (leads 20, 22, 23, 31), **the cells files** (leads 1, 77, 78), **retention** (lead 57).
 
 ## 9. Choices
@@ -680,10 +791,23 @@ add. Where the runs differed:
 | tests | `test_record_schema.py` (new); `raw_writer.py` and `conforms.py` (new); one conformance test in each of `test_m3.py` to `test_m10.py`; `test_m3.py`'s refusal grounds (`small_record`, `small_cells`, the grounds inside two refusal tests) written raw (A1); `test_m6b.py`'s record ground (`_small`) written raw; `test_m10.py`'s opened statement given its id and name; the assertions on partial replays in `test_m6b.py` and `test_m8.py` |
 | fixtures | `record_schema/expected_reports.json`, `breaks_on_file.json`, `logs_on_file.json` (new) |
 
+The review's round (section 13) touched:
+
+| Code | Change |
+|---|---|
+| `schema.py` (now about 990 lines) | malformed fields as breaks (`guarded`), an integer `seq` (1.1, unsure item); the other log matched by name, P1's allowance against it, a copy's form and its one `prior_record` (1.2, 1.6); R1, R4, R5 by compared keys and 64 hex characters, `update_component` out of `COMPARED` (1.3, 1.4); script-filed `variant` and `account_block` as subjects, O4 as stated (1.7, 1.8); `SCRIPT_ROLES` and SCRIPT_JUDGMENT, a refusal's reads by the kind it names, C1.source by reach (the widenings); `C2.v0` in `PROPERTIES` (2.5) |
+| `logcheck.py` | reads bytes, a non-ASCII line an L1 break (1.1); the other log matched to the input naming it, L7 when none matches; a copy checked against its own `prior_record`'s log (1.2, 1.6) |
+| `replay.py` | `update_component` in `KEY_REASONS` (1.4); a check row is `different` on `rerun` when a re-run is filed beside a first call that did not time out, so that `rerun`, which `COMPARED` lists, is compared (1.4: the COMPARED test found it was not) |
+| `variation.py` | `record_check` takes every blind subject (1.8) |
+| drivers | M8: a compiler's refusal names `refuses: compile` (the widenings); M10: `refusal_by` and `refusal_counts` (1.5), with a new `code_changes.json` entry. The M7 driver is unchanged |
+| tests | `conforms.py` takes the entry and the prior log (1.2, 1.11); every conformance call names its entry; `test_record_schema.py` gains the controls of 1.1 to 1.9, the COMPARED test and the narrowed widenings; `test_m3.py` and `test_m6b.py` assert the checker's properties on their raw grounds (2.2); `test_m6b.py` and `test_m8.py` pin the kinds each replay leaves out (1.10); `test_m10.py` holds the refusal count (1.5) |
+| fixtures | `expected_reports.json`: `written_again` by entry, breaks and notes, asserted (1.11) |
+
 Audit 17's scripts under `semantics/audit/17_leads_on_the_built_milestones/scripts/` are an audit's filed scripts
 and are not changed: they were run against the commit the audit names (`record_probes.py` builds grounds that
 `append` now refuses before its probes are reached). The controls taken from them are written again in
-`test_record_schema.py` (ruling A1).
+`test_record_schema.py` (ruling A1); those for the comparison, opening and admission rules (C5, C7, C8) were not,
+until the review found it (2.8) and ruling 1.9 added them.
 
 The rulings' two items to find out in the build:
 
@@ -701,11 +825,30 @@ The rulings' two items to find out in the build:
 - **"Verdict-bearing" is a list, and an outcome source is found by reading JSON.** A kind added later that holds a
   verdict must be added, and a machine's source that states outcomes in a text that is not JSON, or by other
   words, is not seen.
+- **O4 is weaker than "names the cells".** It asks that an outcome source read at least one verdict-bearing event
+  or a `prior_record`; it does not hold that every outcome the text states is among its reads, because the package
+  does not read the text (ruling 1.7). A source stating a hundred verdicts and reading one cell passes.
 - **The grammar ratifies most of what was built.** Where a milestone wrote something, 3.2 and 3.3 allow it unless a
-  specification said otherwise, and the build widened it further when M1's record broke it (7.6). The narrower
-  choice would have changed more drivers and found more breaks on file.
+  specification said otherwise. The build widened it further when M1's record broke it (7.6); the review's rulings
+  narrowed the widenings again (3.2's refusals by the kind they name, 3.3's script roles, C1.source by reach), but
+  the narrowed grammar still allows every form a record on file or written again holds. The narrower choice would
+  have changed more drivers and found more breaks on file.
+- **A script's filing says who filed, not who wrote.** For the roles 3.3 lists as "files" (M1's fixture values, and
+  a `restatement_judgment` in the form SCRIPT_JUDGMENT), the writer `script` says which process put the input in
+  the log, not who wrote or judged what it holds; the value's own `stated_by`, where there is one, says more, and
+  the log cannot check it (ruling 1.8).
 - **Closure is generous.** P1 allows a payload to name anything in the read closure, and an event reading a
-  `prior_record` input to name any digest that is no event of its own log: the other log is not searched for it.
+  `prior_record` input to name a digest that is no event of its own log; with the other log handed in, the digest
+  must be of one of its events (ruling 1.2), but any of them, not one the event could have used.
+- **What `append` alone lets through** (ruling 1.2). `append` is handed no other log, so a driver can write: an
+  event that reaches a verdict only through a `prior_record` (O3 and S2 see reach unknown, not a break); a digest of
+  no event of either log beside a `prior_record` read (P1's allowance); a `prior_record` input whose sha256 or head
+  is not the named log's, and a copy whose payload is not the other log's (L7). Each is a break when the checker is
+  run with the other log handed in, as `assert_conforms` runs it on every log a milestone's test writes; a log
+  written outside those tests and only loaded is held to none of them.
+- **`rerun_on_timeout` is the call's word.** Only the schema reads the flag (C2.rerun); `cells.with_rerun` and
+  replay do not. Nothing holds it to M7's long cap, the one place it is meant for: any call that says it switches
+  C2.rerun off for itself (the review's unsure item).
 - **Load stays loose.** A log written under schema 1 and then edited to break a property still loads under schema
   0; tests run the checker, a caller that only loads does not.
 - **R1 makes partial replays say so, not stop.** A replay that leaves out a kind with any reason is accepted, with
@@ -715,15 +858,15 @@ The rulings' two items to find out in the build:
 
 | Point | What was done, or why not |
 |---|---|
-| A1 test grounds refused by `append` | Done: `append` is not weakened; grounds that exist to set up a refusal are written by `tests/fable_constructor/raw_writer.py`, and each such test says which property it expects (`test_m3.py`'s grounds; `test_m6b.py`'s probe ground). Audit 17's scripts are left as filed and the controls taken from them written again (section 10) |
+| A1 test grounds refused by `append` | Done: `append` is not weakened; grounds that exist to set up a refusal are written by `tests/fable_constructor/raw_writer.py`, and each such test says which property it expects (`test_m3.py`'s grounds; `test_m6b.py`'s probe ground). Audit 17's scripts are left as filed and the controls taken from them written again (section 10). Corrected after the review (2.2): the docstrings had named the properties partly wrongly and no test asserted them; `test_m3.py` and `test_m6b.py` now assert the checker's set of properties on each raw ground |
 | A2 L7 and "conforms" | Done: conforms means no break other than those listed for that log; the checker takes the other log's known list; the field names are `{event_digest, file, seq, sha256}` (4.1) |
 | A3 R6 | Done: `replay.py` writes a `left_out` naming every key and kind not compared; every replay on file has its R6 line in `breaks_on_file.json`; the sentence that every other property holds is corrected (7.2) |
-| A4 O3 and S2 local | Done: `append` applies them; `variation.record_check` calls the schema with its verdict list. Its outcomes on M6 and M6b: see section 7.3's rows (no change of outcome was found where their tests ran) |
-| A5 what "read no verdict" covers | Done: (i) O2 and O3 apply to every machine-filed account statement (4.7); (ii) O4, an outcome source names the cells; phase C's seq 5 breaks it and is recorded and left, and M10's driver now reads the `prior_record` input there, the nearest thing for draws that live in another log; (iii) section 11 |
-| A6 a replay that compares nothing | Done: R1 asks a row for every event of each kind or a `left_out.kinds` reason; `is_replay` true only when every kind is covered; a replay with no row is refused. M6, M6b and M8's drivers give their reasons |
+| A4 O3 and S2 local | Done within one log: `append` applies them to what its own log decides; across logs they are the checker's with the other log handed in (6.4; ruling 1.2). `variation.record_check` calls the schema with its verdict list, and since ruling 1.8 takes every blind subject (machine-filed account statements, a script's `variant` and `account_block` inputs) where the old one took operator events only. What was compared (review 2.6): its result where it is called, which is empty in each, as the old one's was: on M6's record (`test_m6.py` asserts it), on M10's fixture run (the driver stops on a non-empty result) and on `test_m10.py`'s small case; M6b does not call it. No record was run through both the old and the new |
+| A5 what "read no verdict" covers | (i) Done, widened by ruling 1.8: O2 and O3 apply to every machine-filed account statement and to a machine's `variant` and `account_block` inputs (4.7). (ii) Done to this extent (ruling 1.7): O4 asks that an outcome source read at least one verdict-bearing event or a `prior_record`; it does not hold that every outcome the text states is among its reads, because the package does not read the text (4.7, section 11). Phase C's seq 5 breaks it and is recorded and left, and M10's driver now reads the `prior_record` input there. (iii) Section 11 |
+| A6 a replay that compares nothing | Done after the review (1.3; the first build had accepted a replay whose `left_out` named every compared key, `is_replay` true): R1 asks a row for every event of each kind or a `left_out.kinds` reason, and refuses a replay with no row or with no compared key left to compare; `is_replay` is true only when every kind is covered and `left_out` names no compared key. M6, M6b and M8's drivers give their reasons |
 | A7 L3 restarts | Done (4.1); a control edits two events and both are reported |
 | A8 P1 on digests inside strings | Done: only a string that is wholly a digest is a reference; phase C seq 5's 267 digests in its text are text |
-| A9 C2 sub-identifiers | Done: C2.form, C2.rerun, C2.ledger, C2.indices (and C1, C3, P3 likewise); a break is kept per sub-identifier per event |
+| A9 C2 sub-identifiers | Done: C2.v0 (record.py's own rule on a check, named in 4.5 and in `schema.PROPERTIES` after the review, 2.5), C2.form, C2.rerun, C2.ledger, C2.indices (and C1, C3, P3 likewise); a break is kept per sub-identifier per event |
 | A10 the forms of 3.2.1 | Done: told apart by payload keys in a stated order (3.2.1); a refiling's `source` is checked to be the refiled statement's |
 | B1 61 roles | Corrected: 48 |
 | B2 schema 0 | Corrected (section 2): the rules the logs on file load under, not those all were written under |
@@ -742,12 +885,49 @@ The rulings' two items to find out in the build:
 | D case 2 | Refused by L5 (P2 for a source not read); cannot be made otherwise |
 | D case 3, an empty replay | Now refused by R1 (a control) |
 | D case 4 | Refused by C4 (record.py's `_draw`) and, for 4c, by C4's added rule (a control) |
-| D case 5, a removal with the chain mended | Passes every property, as section 8 grants; caught for logs on file by `logs_on_file.json` (7.5) |
+| D case 5, a removal with the chain mended | Passes every property, as section 8 grants; caught for logs on file by `logs_on_file.json` (7.5), and in some cases by the known list (review 2.1) |
 | E1 `operator_family`'s writer for M6 | Model or script, with the union of the reads (3.3) |
 | E2 "as `record._search`" and the like | Said: G1 asks the fields of 3.2; record.py's rules are reported under C4 to C7 and S1 (3.2) |
 | E3 a `compile_down` compile reading a source and variants | Said: the variants are the accounts when any is read (C1) |
 | E4 R2's "earlier opening" | Said: the same as the code's for a replay filed at the end of its log (R2) |
 | E5 L6 with equal times | Said: allowed (3.1) |
-| E6 O3 across logs | Ruled and built: followed through `prior_record` when the other log is handed in, a note when not (2, 4.7) |
+| E6 O3 across logs | Ruled and built in the checker: followed through `prior_record` when the other log is handed in, a note when not (2, 4.7). Not in `append`, which is handed no other log (6.4, section 11; ruling 1.2); `assert_conforms` hands the other log in and fails on the note |
 | F, what section 10 did not list | Listed now (section 10): the test grounds, `variation.py`, `DRAW_META`, lead 41's change, the `left_out` entries |
 | The unsure items | O3 and S2 across logs: built as ruled. M10's draw runner and `world`, and lead 41's effect on re-runs: found in the build (section 10) |
+
+## 13. The review of the build, point by point
+
+A second agent reviewed the build at `9b44509` (probes of its own, re-runs of the milestones' tests, mutations of
+the fixtures); the coordinator ruled on each point. Every point of the review and every ruling on the widenings of
+7.6 has a row. "Done" means the ruling is carried out as given; "done otherwise" says how and why. [Marr:I]
+
+| Point | What was done, or why not |
+|---|---|
+| 1.1 the checker stops at malformed lines | Done: each check of `check_event` runs guarded, and a field of the wrong form is a break of the property that covers it, G1 where none does, on the checker and on `append` (`RecordError`); a line with a byte outside ASCII is an L1 break and is read on (4, 4.1, 6.1). Controls in `test_malformed_fields_are_breaks_not_errors`: `source` a list (P2), `refiles` a list (P2), `copied_from` not an object (L7), a non-ASCII byte (L1) |
+| 1.2 `append` across logs | Done: `append` decides O3 and S2 within its own log only (4, 6.4, section 12 rows A4 and E6); with the other log handed in, P1's allowance asks a digest of that log's events and a `prior_record` naming a log other than the one handed in is an L7 break (4.1, 4.4); `assert_conforms` hands the other log in and fails on N2 (1, 4.9, 6.4); section 11 says what `append` alone lets through. Control: `test_across_logs_is_the_checkers_with_the_other_log` |
+| 1.3 a replay that compares nothing | Done: R1 refuses a replay with no compared key left to compare; R4 asks that `left_out` name no compared key; R5 asks 64 hexadecimal characters (4.6). Controls in `test_a_replay_compares_something`, the review's probe 2 among them |
+| 1.4 R6 circular; `update_component` | Done: `update_component` is left out with its reason (`replay.py` passes it as filed to both sides of the derivation and does not recompute it); `test_the_compared_keys_are_what_replay_compares` builds a record with one event of each of the five kinds with rows (a statement, a compile, a check, a runner cell and a draw) that replays `same`, changes each compared key in turn (at least fourteen) and finds that row not `same`; R6 says `COMPARED` is a declaration held to the code by that test (4.6). The test found `rerun` not compared, and `replay.py` was changed (10, 7.6) |
+| 1.5 M10's `by_readers` | Done: the count is by the reader the payload names, or a `model` writer for records filed before; `test_refusal_counts_are_the_same_for_either_form` holds both forms and the filed figure; a new `code_changes.json` entry corrects the earlier one's sentence; 7.4 says what moved and was put back |
+| 1.6 L7's copies | Done: a `copied_from` in an event reading no `prior_record` input is an L7 break, and a copy is checked against the log of the `prior_record` it reads, no other (4.1). Controls from probes 4 and 4c′ in `test_copies_are_checked_against_their_own_prior_record` |
+| 1.7 O4 | Done: an outcome source may read another outcome source; the rule is stated as what it is in 4.7 and section 11, and section 12's row A5 (ii) says the ruling is carried out to that extent. Control: `test_o4_as_built` |
+| 1.8 a machine's `variant` or `account_block` | Done: both are subjects of O2 and O3 (4.7; `variation.record_check` too). No record written again broke, so no driver changed and no case was named beyond 3.3's table (7.6); section 11 says that for a script's "files" role the writer says who filed the input. Control: `test_a_scripts_variant_and_account_block_are_subjects` |
+| 1.9 controls for C5, C7, C8, R7, P3.vary | Done: `test_c5_c7_c8`, `test_r7_and_p3_vary` (the review's `probe_vary` cases); and `test_c2_v0` for 2.5 |
+| 1.10 partial replays in M6b and M8 | Done: M6b's record holds compiles and checks, and its replay leaves exactly those out, `is_replay` false; M8's runs with checks assert `left_out.kinds` `{checks}` and `is_replay` false, those without none and true (7.3) |
+| 1.11 `expected_reports.json` | Done by asserting it: `assert_conforms` takes each log's entry and asserts its breaks and notes; `notes_expected` is folded into the entries (1, 7.6) |
+| 2.1 a removal and the known list | Corrected: 7.5, section 8 and section 12's row D case 5 say the known list catches some removals |
+| 2.2 the raw grounds' docstrings | Corrected: the docstrings of `test_m3.py`'s `small_record` and `small_cells` and `test_m6b.py`'s `_small` name what the checker reports, and `test_raw_grounds_break_what_they_say` (M3) and `test_small_ground_breaks_what_it_says` (M6b) assert the set of properties |
+| 2.3 M8's `is_replay` | Corrected: 7.4 lists it as a reported figure a re-run moves, left to move because the filed line rests on the R4 break |
+| 2.4 C3.account | Corrected: "a `statement:account` or a `source`", with why (4.5) |
+| 2.5 `C2.v0` | Corrected: named in 4.5 and in `schema.PROPERTIES` (with every sub-identifier, `schema.SUB_IDS`); a control |
+| 2.6 row A4 | Corrected: the row says what was compared |
+| 2.7 rows A6, E6 and 6.4 | Corrected, with 1.2 and 1.3 carried out |
+| 2.8 "one control per property" | Corrected: section 1 says which properties have controls and where the others are held; section 10 says the C5, C7 and C8 controls came with 1.9 |
+| Unsure: `seq` `7.0` | Done: L3 asks an integer (4.1); control `test_seq_is_an_integer` |
+| Unsure: `rerun_on_timeout` | Left as built; section 11 says nothing holds the flag to M7's long cap |
+| Unsure: M6b's replay | Settled under 1.10 |
+| Unsure: M7's live record | The coordinating session's run of the whole of `test_m7.py` at `9b44509`: 35 passed in 3328.25 s; the live record conforms (7.1, 7.3). This round changed only the test's conformance call (it names its entry), not the driver; the file without its 13 live-build tests was run (7.3). The long test should be run again for the changed call |
+| Widening: a script filing a person-or-model role | Narrowed: a script may file only the roles 3.3's table lists, each marked computes or files; the roles that hold a judgment stay with a person or a model (a control: a script filing `restatement_judgment`, `steering_reading`, `retention_criterion`, `criterion_table`, `contrary`, `target` or `base_world` breaks W4). **Done otherwise in one place**: M1's fixture script files a `restatement_judgment` that says nobody judged it, and M6, M6b and M8 file one so; that is a script filing a judgment's role, which M1's specification has it do. Per ruling 1.8, the grammar names the case narrowly (SCRIPT_JUDGMENT: the value's `stated_by` is the script's own name) rather than changing M1's record |
+| Widening: a refusal's reads | Done: a refusal names the kind it refuses (`refuses`; a statement where absent, as every refusal on file) and may read what that kind may read; a `refuses` that is no kind is G1 (3.2). M8's compiler refusal now names `refuses: compile`. Control in `test_the_widenings_as_narrowed` (the review's probe 7b: a script refusal reading a job set and an account breaks G2 unless it names `compile`) |
+| Widening: a source reading `prior_record` | Stands, under 1.2: with the other log handed in its reach is that log's |
+| Widening: P1's allowance | Stands, under 1.2: with the other log handed in the digest must be one of its events (the review's probes 3 and 3b) |
+| Widening: C1.source | Done: an `at_state` compile's source account must reach no verdict-bearing event (4.5); the review's probe 7c is the control |

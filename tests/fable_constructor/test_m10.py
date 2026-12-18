@@ -979,3 +979,34 @@ def test_replay_notices_a_draw_that_differs(tmp_path):
     rev, _ = REPLAY(rec, REPO, parsers={"lang_m10": L6_.parse_identity},
                     runners={"claim_m10": cells_as_filed, "draws_m10": other}, checker_now={})
     assert rev["payload"]["summary"].get("different", 0) >= n_refits > 0
+
+
+def test_outside_arm_phase_a_kept_apart():
+    """Stage 7 (22.13): the filed phase A holds both arms. The main arm's tables are as filed before the outside arm
+    (64; 22 and 18; 22 and 18), no account of one arm is in a table of the other, the second agent's re-run differs
+    only by the outside arm's cells and kept lists (which it never had), and the survivors under the criterion named
+    have one mechanism across both arms."""
+    import parts_m10 as P
+    rep = json.load(open(os.path.join(M10, "report", "phase_a.json"), encoding="utf-8"))
+    sizes = {k: len({c["account"] for c in cs}) for k, cs in rep["cells"].items()}
+    assert {k: v for k, v in sizes.items() if k.startswith("main")} == {
+        "main K1 any": 64, "main K2 any": 22, "main K2 single": 18, "main K3 any": 22, "main K3 single": 18}
+    for k, cs in rep["cells"].items():
+        outside = k.startswith("outside")
+        assert all(c["account"].startswith("PO") == outside for c in cs), k
+    diffs = rep["rerun"]["differences"]
+    assert diffs and all((x.get("cell") or x.get("kept")).startswith("outside|") and x["rerun"] is None for x in diffs)
+    named = json.load(open(os.path.join(M10, "calibration", "named.json")))["named"]
+    kept = [w for arm in ("main", "outside") for rd in ("any", "single")
+            for w in rep["survivors"]["arms"][arm][f"{named} {rd}"]["kept"]]
+    assert any(w.startswith("PO") for w in kept)
+    texts: dict = {}
+    for line in open(os.path.join(M10, "record", "phase_a.log"), encoding="utf-8"):
+        e = json.loads(line)
+        if e.get("kind") == "statement" and e["payload"].get("id") in kept:
+            texts.setdefault(e["payload"]["id"], e["payload"]["text"])
+    first = L6.parse(texts[kept[0]])[0].parsed
+    for w in kept[1:]:
+        parts = P.compare(first, L6.parse(texts[w])[0].parsed)["parts"]
+        assert all(parts.get(k) in ("itself", "renaming") for k in P.MECHANISM if k in parts), w
+    assert "is not claimed for the outside arm" in open(os.path.join(M10, "report", "phase_a.txt"), encoding="utf-8").read()

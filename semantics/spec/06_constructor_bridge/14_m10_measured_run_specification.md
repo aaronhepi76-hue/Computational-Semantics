@@ -1908,3 +1908,51 @@ arm's filed `requests/p<tag>.json`, the code's digest and commit, and the rule's
     years 1 to 17.
 - **Late-year sets.** Two survival sets (R2_o1.2, R2_o4.2) are of year 17. The main arm's second round has no survival
   set; its sets are broods of year-1 parents and one count of years 1 to 17 (R2_2.2).
+
+### 22.13 The outside arm's phase A (2026-12-18, stage 7)
+
+- **Rulings carried.** The request rule stands as it was run on the outside arm (version 2). Its three departures
+  (22.12) are filed and not repaired, and o3's marking by its numbered items stands. The report says that the outside
+  proposers got less than a person reading them would have given, and names the three cases.
+- **Runs.**
+  - `m10_driver.py phase-a-statements` and then `phase-a-cells`, with the driver unchanged since fix round 1. The
+    statements were committed (52b93e4) before any cell was computed; the cells are in 9692b01.
+  - The driver rebuilds the record from every file on hand, so `record/phase_a.log` and `report/phase_a*` now hold
+    both arms. The record they replace, the main arm's alone, is at a10231c. The message of 52b93e4 says 2339c46,
+    which is wrong.
+- **What this arm cannot claim.** Its statements were filed after T1 to T3 were in the repository. What protects
+  them is that its proposers and readers had no access to the repository, and that the marking and operators read no
+  held-out set. Nothing in 22.5's "not asserted" list is asserted.
+- **Results.** The tables of both arms are in `report/phase_a_outside_arm.txt`. For the outside arm:
+  - 24 reader worlds. 15 of the 16 readers' replies parsed; po4r2b's block was refused for a second `shows moss`
+    line.
+  - 8 fills, all of po4's round-1 worlds. po1 to po3's 20 worlds take every number from the reply's words and have
+    no fill.
+  - 38 operator outputs with accounts.
+  - Kept on T1 to T3:
+    - K1: 20 of 60;
+    - K2 and K3: 4 fills under each reading (two distinct by content);
+    - no operator output is kept.
+  - The survivors under the criterion named have one mechanism in both arms taken together. It is the main arm's:
+    the `shows` lines are the same up to renaming the alleles.
+- **What changed in the filed main-arm outputs, and why.**
+  - Unchanged: the main arm's cells, relations and kept lists, the same as filed at a10231c (1728 cells).
+  - Changed because the outside arm is now on file:
+    - the record's head;
+    - the counts that sum over both arms: worlds, fills, operator outputs, accounts and duplicates;
+    - the replay, now 4248 same and 21 sealed, where it was 2826 and 12. The nine added sealed events are the outside
+      arm's R2 draws;
+    - the number of reader sessions the report states (32, from the larger `readers/started_with.json`);
+    - guess 5, which counts both arms (15 replies with two readers' worlds, none differing; still missed);
+    - the re-run comparison.
+  - The second agent's re-run covered the main arm only, so the driver now counts 1045 differences. All of them are
+    outside-arm cells (1040) and kept lists (5) for which the re-run has no entry; on the main arm there is no
+    difference.
+  - `report/phase_a_changed_driver_comparison.json` is about the superseded record and is left as filed.
+- **Test.** `test_outside_arm_phase_a_kept_apart` checks four things:
+  - the main arm's table sizes are as filed;
+  - no account of one arm is in the other arm's tables;
+  - every re-run difference is an outside-arm entry the re-run lacks;
+  - the named criterion's survivors, across both arms, share one mechanism.
+
+  `test_filed_phase_a_rebuilds_from_its_record` now checks the two-arm record.

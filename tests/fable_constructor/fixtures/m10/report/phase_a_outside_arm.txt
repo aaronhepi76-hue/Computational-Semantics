@@ -1,0 +1,67 @@
+M10 phase A, the outside arm beside the main arm (14 specification, 22.5 and 22.13).
+Written by the M10 build agent (LLM-assisted), 2026-12-18, from report/phase_a.json and report/phase_a_statements.json
+(the driver's run of both arms, commits 52b93e4 and 9692b01). The figures are the driver's; this file arranges them.
+
+What this arm cannot claim. The outside arm's statements were filed after T1 to T3 were in the repository; what
+protects them is that the outside proposers and their readers had no access to the repository and that the marking
+and operators read no held-out set (they are scripts with filed digests). The ordering the main arm has (statements
+committed before T1 to T3 were released) is not claimed for this arm. Under 22.5 nothing is asserted about what its
+proposers state, how its accounts fare, or how they compare with the main arm's; what follows is reported, not
+asserted. The survivors M10 names are the main arm's.
+
+What the outside proposers were given. They got less than a person reading their requests would have given. The
+request rule (version 2) stands as it was run, and three of its readings fall short of what was asked:
+- "Testcross(es)" is not read as naming crosses, so o2's "Testcrosses from a late year, such as year 17" and o4's
+  "Similar testcrosses in later years, especially years 10 and 17" were not drawn (sort_not_decided).
+- "A late year" is not read as "later", so o3's "Repeat survival measurements in an early and a late year" was drawn
+  for year 1 only (R2_o3.2).
+- o2's "Continue the hatching counts" asked for years after 17; the rule has no place for that and drew counts of
+  years 1 to 17 again (R2_o2.2).
+o1 to o3 were marked by hand because mark_m10.py could not mark them (requests/marked_po1.json to po3.json say why);
+o3 was marked by its numbered items (22.12).
+
+Second-round sets. Main arm: R2_1.1 to R2_4.2 (seven brood sets of year-1 parents, one count of years 1 to 17).
+Outside arm: R2_o1.1 to R2_o4.2 (four brood sets of year-1 parents, three survival sets, of years 17, 1 and 17, and
+two counts of years 1 to 17). The outside arm's year-17 survival sets (R2_o1.2, R2_o4.2) are the only second-round
+sets of the run from a year after 1.
+
+Accounts                                  main arm    outside arm
+  readers' replies parsed into worlds      16 of 16    15 of 16 (po4r2b's block refused by the parser:
+                                                                a second `shows moss` line)
+  reader worlds                            26          24 (po1 4, po2 8, po3 7, po4 5)
+  fills                                    36           8 (po4's round-1 worlds; 20 worlds have no fill)
+  operator outputs with an account         42          38
+  accounts                                104          70
+
+Kept on T1, T2 and T3 (accounts in the table)
+                                          main arm    outside arm
+  K1, any and single                       25 of 64    20 of 60
+  K2 any                                   18 of 22     4 of 6
+  K2 single                                18 of 18     4 of 4
+  K3 any (named)                           18 of 22     4 of 6
+  K3 single (named)                        18 of 18     4 of 4
+  operator outputs kept                     0           0
+  kept that also hold on every set of the arm on file:
+    K1                                     23 of 25    17 of 20 (not PO3R2b.single_locus_q526,
+                                                                PO4R1a.dominant_moss_measured, PO4R1b.dominant_moss_q_year1)
+    K2, K3                                 18 of 18 (K2), 16 of 18 (K3)    4 of 4
+
+The outside arm's K2 and K3 survivors are the four fills of po4's two round-1 readers' worlds
+(PO4R1a.dominant_moss_measured, PO4R1a.dominant_moss_rounded, PO4R1b.dominant_moss_q_half,
+PO4R1b.dominant_moss_q_year1), two distinct by content. Every survivor under the criterion named, in both arms, has
+one mechanism: compared part by part with the main arm's first survivor, the outside arm's four have the same units
+and transmission and the same `shows` lines up to a renaming of the alleles (M m for M R). It is the main arm's
+mechanism (one locus, two alleles, one from each parent, moss dominant). Survival and starting shares are numbers, not
+mechanism parts (parts_m10.MECHANISM), and differ among the survivors.
+
+po1 to po3's twenty reader worlds have no fill: every survive and start line of each is taken from the reply's words
+(or its kinds are not the records'), so they can be kept under K1 only; fifteen of them are kept there.
+
+Replay: 4248 events the same, 21 sealed draws not replayed (the main arm's 12 and the outside arm's nine R2 sets).
+The second agent's re-run (rerun/report.json) was of the main arm only: its 1728 cells and five kept lists agree with
+this run with no difference; the 1045 differences the driver counts are the outside arm's 1040 cells and 5 kept lists,
+for which the re-run has no entry.
+
+The driver's guess 5 (two readers' worlds differ in a mechanism part for at least half the replies) now counts both
+arms: 15 replies with two readers' worlds, none differing; it was missed before the outside arm and is missed now.
+Guesses 4, 6 and 7 read the main arm only and are as before; guess 3 counts both arms' requests and holds.

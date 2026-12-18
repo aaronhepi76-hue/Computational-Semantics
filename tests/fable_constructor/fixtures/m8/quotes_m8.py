@@ -12,6 +12,7 @@ Run: PYTHONPATH=src .venv/bin/python tests/fable_constructor/fixtures/m8/quotes_
 """
 from __future__ import annotations
 
+import hashlib
 import json
 import os
 import re
@@ -195,9 +196,18 @@ def sheet_texts() -> tuple[dict[str, list[str]], list[dict], str]:
         open(SHEET_FILE, encoding="utf-8").read()
 
 
+def read_from() -> dict:
+    """Fix round 1, ruling 6: the files M8's listing is made from, by path and sha256, as the record's `quotes_m8` ref
+    names them on each reply's source event."""
+    def one(p: str) -> dict:
+        return {"file": os.path.relpath(p, os.path.abspath(os.path.join(FIX, "..", "..", ".."))),
+                "sha256": hashlib.sha256(open(p, "rb").read()).hexdigest()}
+    return {"script": one(os.path.abspath(__file__)), "units": one(UNITS_FILE), "sheet": one(SHEET_FILE)}
+
+
 def listing(reply: str) -> dict:
     texts, units, sheet = sheet_texts()
-    return quote_listing(texts, units, reply, sheet)
+    return {**quote_listing(texts, units, reply, sheet), "read_from": read_from()}
 
 
 def main(argv: list[str]) -> int:

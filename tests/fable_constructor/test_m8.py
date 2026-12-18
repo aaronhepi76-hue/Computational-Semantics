@@ -37,7 +37,9 @@ from fable_constructor import derive  # noqa: E402
 from fable_constructor.record import Record  # noqa: E402
 
 EXP = json.load(open(os.path.join(M8, "expected_m8.json"), encoding="utf-8"))
-BEFORE, AFTER = EXP["filed_before_runs"], EXP["filed_after_run"]
+BEFORE, AFTER, ROUND1 = EXP["filed_before_runs"], EXP["filed_after_run"], EXP["filed_fix_round_1"]
+MARKED = AFTER["checker_case"]
+CASES_DIR = os.path.join(M8, "cases")
 SPEC = os.path.join(REPO, "semantics", "spec", "06_constructor_bridge", "12_m8_parser_sheet_specification.md")
 REF = os.path.join(M8, "reference_reply.txt")
 CASES = os.path.join(M8, "quote_cases.txt")
@@ -344,7 +346,11 @@ def test_trial_through_the_route(trial_run: dict) -> None:
     _common_record_checks(trial_run["rec"], trial_run["ev"], ["TRIAL"])
     r = rep["replies"]["TRIAL"]
     assert r["parsed"] == a["parsed"] and r["refused"] == a["refused"]
-    assert rep["comparisons"]["against_X"] == a["against_X"]
+    got = rep["comparisons"]["against_X"]
+    assert {n: {k: row[k] for k in a["against_X"][n]} for n, row in got.items()} == a["against_X"]
+    for n, row in got.items():          # filed in fix round 1: one claim per account, so both rules agree
+        for k in ("c1b expressions", "c2 value", "c2 sign"):
+            assert row[f"{k}, first rule"] == row[k], (n, k)
     pool = rep["runner"]["tables"]["pool"]
     for acc in ("TRIAL.G", "TRIAL.T4"):
         marked = [w for w, cl in pool["cells"][acc].items() if "no_receipt" in next(iter(cl.values()))["marks"]["T1"]]
@@ -393,8 +399,9 @@ def test_checker_case_nine(case_run: dict) -> None:
     for a, b in zip(v9["rows"], nine["rows"]):
         for k in ("F", "pres_F", "out_refuted", "out_unsettled", "out_timeout", "out_error"):
             assert a[k] == b[k], (a["F"], k)
-        if a["F"] in (["W1"], ["W5"], ["W1", "W5"]):      # filed after the first run was seen: M5's stated mark
-            assert a["pres_on_marked_cells_only"] == ["G", "O_anch"] and b["pres_on_marked_cells_only"] == ["G"]
+        if a["F"] in MARKED["nine_marked_rows"]:      # filed after the first run was seen: M5's stated mark
+            assert a["pres_on_marked_cells_only"] == MARKED["nine_marked_m5"]
+            assert b["pres_on_marked_cells_only"] == MARKED["nine_marked_m8"]
         else:
             assert a["pres_on_marked_cells_only"] == b["pres_on_marked_cells_only"], a["F"]
     assert len(v9["rows"]) == len(nine["rows"]) == 31
@@ -516,6 +523,11 @@ def test_run_of_record_runner_again(tmp_path) -> None:
            (c["payload"]["verdict"], c["payload"].get("failures"), (c["payload"].get("counts") or {}).get("checks"),
             c["payload"]["runner_part"]["runner_step"]) for c in b["ev"]["cells"]}
     assert got == want
+    # the marks too (fix round 1): derived again from the new cells' runner parts
+    from fable_constructor import retention as R
+    marks = {(c["account"], c["world"], b["rec"].get(c["event"])["payload"]["args"]["claim_index"]): c["marks"]
+             for c in R.runner_cells_of(b["rec"], b["ev"]["cells"])}
+    assert marks == {(c["account"], c["world"], c["claim_index"]): c["marks"] for c in stored}
 
 
 @needs_run
@@ -552,15 +564,41 @@ def test_run_of_record_checker() -> None:
         for a, b in zip(v9["rows"], mine["rows"]):
             for k in ("F", "pres_F", "out_refuted", "out_unsettled", "out_timeout", "out_error"):
                 assert a[k] == b[k], (cfg, a["F"], k)
+            if "pres_on_marked_cells_only" in a and a["F"] not in MARKED["nine_marked_rows"]:
+                assert a["pres_on_marked_cells_only"] == b["pres_on_marked_cells_only"], (cfg, a["F"])
         assert v9["separating"] == mine["separating"] and v9["probe_cells"] == mine["probe_cells"]
+
+
+def test_opening_is_the_specification_s_paragraph() -> None:
+    """Fix round 1, ruling 4: the opening is read from the specification; it says that no one has judged restatement
+    and that the sheet's example is the run length of X008's worlds (added after the review)."""
+    op = "\n".join(D.opening())
+    assert op.startswith("**What M8 does not show, first.**") and op.endswith("[Marr:A]")
+    assert "(Added after the review of the build, fix round 1:)" in op
+    assert "No one has judged whether a reader's account restates X008's or\nthe other reader's" in op
+    assert "`run 40`" in op
+
+
+@needs_replies
+def test_started_with_digests() -> None:
+    """Fix round 1, ruling 3 (review 2.5): started_with.json names the digest of sheet.txt and of what was sent, the
+    sheet's bytes without the last."""
+    sw = json.load(open(STARTED, encoding="utf-8"))
+    raw = open(os.path.join(M8, "sheet.txt"), "rb").read()
+    assert sw["sheet_sha256"] == sha(raw)
+    assert sw["sent_sha256"] == sha(raw[:-1]) and sw["sent_bytes"] == len(raw) - 1 == ROUND1["started_with"]["sent_bytes"]
 
 
 @needs_run
 def test_run_of_record_report_opens_as_decision_26() -> None:
     txt = read(os.path.join(REPORT_DIR, "report.txt"))
-    assert txt.startswith("\n".join(D.OPENING))
+    assert txt.startswith("\n".join(D.opening()) + "\n")
     rep = _stored()
+    assert rep["opening"] == D.opening()
+    assert rep["run"]["FABLE_SLA_SCALE"] == ["2.0"]
+    assert rep["run"]["checks"] == sum(len(g["_cells"]) for g in rep["checker"].values())
     assert rep["started_with"] == json.load(open(STARTED, encoding="utf-8"))
+    assert rep["description"] == json.load(open(os.path.join(REPORT_DIR, "description.json"), encoding="utf-8"))
     assert rep["sheet_sha256"] == sha(open(os.path.join(M8, "sheet.txt"), "rb").read())
     assert rep["guesses"]["filed"] == BEFORE["guesses"]
     assert set(rep["replies"]) == {"R1", "R2"} and "TRIAL" not in rep["comparisons"]["c4"]
@@ -591,3 +629,104 @@ def test_runner_dead_world_is_unevaluable_and_not_applicable_is_not_run() -> Non
     b1 = D.parse_x()["statements.l1"]["B1"]
     out = RN.run_cell(b1.text, L3._plain(L3._content(b1)), L3._plain(L3._content(gb)), 0, D.TOLERANCE)
     assert out["result"]["verdict"] == "not applicable" and out["runner_part"]["runner_step"] == "not run"
+
+
+# ================================================================================================ fix round 1 (ruling 3)
+
+@needs_run
+def test_run_of_record_derived_again(stored_record: Record) -> None:
+    """Ruling 3: every part of report.json that the specification's section 13 quotes, made again from the stored
+    record and the rules with no checker call (each reply's parse and refused list, the quoting listing under both
+    readings and the unquoted units, the as-written and pool tables under each rule and reading, the marks, (c1) to
+    (c4) under each rule, the checker statuses of the reader's account and of the nine, the cells read through a
+    re-run, the guesses' outcomes), against the stored report."""
+    rep = _stored()
+    again = D._canon(D.derived_again(stored_record))
+    for k in D.DERIVED_PARTS:
+        assert again[k] == rep[k], k
+    assert again["guesses_what_happened"] == rep["guesses"]["what_happened"]
+    assert rep["guesses"]["filed"] == BEFORE["guesses"]
+
+
+@needs_run
+def test_run_of_record_cells_json_is_the_record_s(stored_record: Record) -> None:
+    """cells.json against the record: each runner cell's fields and marks, and each checker cell's statuses."""
+    from fable_constructor import retention as R
+    rec = stored_record
+    stored = json.load(open(os.path.join(REPORT_DIR, "cells.json")))
+    plain = {c["event"]: c for c in R.runner_cells_of(rec, rec.of_kind("runner_cell"))}
+    for c in stored["runner"]:
+        p = rec.get(c["event"])["payload"]
+        assert (c["account"], c["world"], c["claim_index"], c["verdict"], c["failures"], c["checks"],
+                c["not_applicable_reason"], c["runner_step"]) == \
+            (p["account"], p["world"], p["args"]["claim_index"], p["verdict"], p.get("failures"),
+             (p.get("counts") or {}).get("checks"), p.get("not_applicable_reason"), p["runner_part"]["runner_step"])
+        assert c["marks"] == plain[c["event"]]["marks"]
+    assert len(stored["runner"]) == len(rec.of_kind("runner_cell"))
+    assert stored["checker"] == {cfg: g["_cells"] for cfg, g in _stored()["checker"].items()}
+
+
+@needs_run
+def test_run_of_record_names_the_quoting_files(stored_record: Record) -> None:
+    """Ruling 6: each reply's source event names the quoting script, units.json and the sheet by digest, the parser's
+    ref names the quoting script, and the listing in the report names the same files: M8's list can be made again
+    from the record."""
+    rep = _stored()
+    for e in stored_record.of_kind("source"):
+        if e["payload"]["language"] != "reply":
+            continue
+        q = e["payload"]["quoting"]
+        assert q["file"] == "tests/fable_constructor/fixtures/m8/quotes_m8.py" and q["sha256"] == D.file_sha256(D.QUOTES)
+        assert [(f["file"], f["sha256"]) for f in q["data_files"]] == \
+            [(os.path.relpath(p, REPO), D.file_sha256(p)) for p in (D.UNITS, D.SHEET)]
+        rf = rep["replies"][e["payload"]["table_prefix"]]["quoting"]["read_from"]
+        assert (rf["script"]["sha256"], rf["units"]["sha256"], rf["sheet"]["sha256"]) == \
+            (q["sha256"], q["data_files"][0]["sha256"], q["data_files"][1]["sha256"])
+        assert Q.listing(e["payload"]["text"]) == rep["replies"][e["payload"]["table_prefix"]]["quoting"]
+    for s in stored_record.of_kind("statement"):
+        assert "tests/fable_constructor/fixtures/m8/quotes_m8.py" in [f["file"] for f in s["payload"]["parser"]["data_files"]]
+
+
+def test_quote_case_apostrophe() -> None:
+    """Ruling 3: a quotation that ends where the sheet's word goes on after an apostrophe quotes nothing."""
+    e = ROUND1["apostrophe"]
+    L = Q.listing(read(os.path.join(REPO, "tests", "fable_constructor", e["file"])))
+    for q, units in e["quoting"].items():
+        assert _units_of(L, q) == units, q
+    assert [x["quotation"] for x in L["quotations_not_found"]] == e["quotations_not_found"]
+
+
+@pytest.fixture(scope="module")
+def several_run(tmp_path_factory) -> dict:
+    e = ROUND1["several_claims"]
+    b = D.build(str(tmp_path_factory.mktemp("m8") / "several.jsonl"),
+                [(e["prefix"], os.path.join(REPO, "tests", "fable_constructor", e["file"]))], checker_configs=[])
+    return {**b, "report": D.report(b, do_replay=False)}
+
+
+def test_several_claims_case(several_run: dict) -> None:
+    """Ruling 3: accounts with several claims, (c1b) and (c2) under each rule."""
+    e = ROUND1["several_claims"]
+    cmp_ = several_run["report"]["comparisons"]
+    got = cmp_["against_X"]
+    assert {n: {k: got[n][k] for k in row} for n, row in e["against_X"].items()} == e["against_X"]
+    for name, pairs in e["within"].items():
+        joined = [sorted(c for c in cl if c.startswith("CASES.")) for cl in cmp_["classes"][name]]
+        assert [c for c in joined if len(c) > 1] == pairs, name
+
+
+def test_marks_case(tmp_path) -> None:
+    """Ruling 3 (review 2.10): no_receipt is decided by the quantity's text, for predicts next and follows change."""
+    e = ROUND1["marks"]
+    b = D.build(str(tmp_path / "marks.jsonl"), [(e["prefix"], os.path.join(REPO, "tests", "fable_constructor", e["file"]))],
+                checker_configs=[])
+    pool = D.report(b, do_replay=False)["runner"]["tables"]["pool"]
+    for a in e["no_receipt_on_every_holding_cell_T1_and_T2"] + e["no_receipt_on_no_cell"]:
+        cl = {w: next(iter(v.values())) for w, v in pool["cells"][a].items()}
+        assert [w for w, c in cl.items() if c["verdict"] == "holds"] == [w for w in pool["worlds"] if w != "X.B1"], a
+        assert cl["X.B1"]["verdict"] == "not applicable", a
+        marked = {t: [w for w, c in cl.items() if "no_receipt" in c["marks"][t]] for t in ("T1", "T2")}
+        if a in e["no_receipt_on_no_cell"]:
+            assert marked == {"T1": [], "T2": []}, a
+        else:
+            assert marked["T1"] == marked["T2"] == [w for w in pool["worlds"] if w != "X.B1"], a

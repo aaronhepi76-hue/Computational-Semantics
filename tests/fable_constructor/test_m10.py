@@ -1010,3 +1010,92 @@ def test_outside_arm_phase_a_kept_apart():
         parts = P.compare(first, L6.parse(texts[w])[0].parsed)["parts"]
         assert all(parts.get(k) in ("itself", "renaming") for k in P.MECHANISM if k in parts), w
     assert "is not claimed for the outside arm" in open(os.path.join(M10, "report", "phase_a.txt"), encoding="utf-8").read()
+
+
+def _check_phase_c_files(files: str) -> None:
+    """Stage 8 (22.14), 12.2 and 11.6 on the filed phase C: the log loads against its head; its `prior_record` names
+    phase A's head and log digest; the accepted try's `sealed_world` is copied unchanged from phase A's; the opening
+    matches the commitment filed in seal/commitment.json; every draw of the sealed world in phase A is drawn again from
+    the opened world, here, and equals its filed payload; H's own claim, run here on those sets, is refused on no more
+    than the 99.9% bound of its filed rate; the report says the same."""
+    from fable_constructor import seal as SEAL
+    from fable_constructor.record import file_sha256, sha256
+    A = Record.load(os.path.join(files, "record", "phase_a.log"))
+    rec = Record.load(os.path.join(files, "record", "phase_c.log"))
+    head = json.load(open(os.path.join(files, "record", "phase_c.log.head")))
+    assert head == {"seq": rec.events[-1]["seq"], "digest": rec.events[-1]["digest"]}
+    pr = rec.inputs("prior_record")[0]["payload"]["value"]
+    assert pr["seq"] == A.events[-1]["seq"] and pr["event_digest"] == A.events[-1]["digest"]
+    assert pr["sha256"] == file_sha256(os.path.join(files, "record", "phase_a.log"))
+    a_sw = {e["payload"]["value"]["try"]: e for e in A.inputs("sealed_world")}
+    for e in rec.inputs("sealed_world"):
+        src = a_sw[e["payload"]["value"]["try"]]
+        assert e["payload"]["value"] == src["payload"]["value"]
+        assert e["payload"]["copied_from"] == {"seq": src["seq"], "event_digest": src["digest"],
+                                               "payload_digest": sha256(src["payload"])}
+    com = json.load(open(os.path.join(files, "seal", "commitment.json")))
+    acc = [t for t in com["tries"] if t["accepted"]]
+    assert len(acc) == 1
+    d = os.path.join(files, "opened", f"try{acc[0]['try']}")
+    wb = open(os.path.join(d, "world.l5"), "rb").read()
+    salt = bytes.fromhex(open(os.path.join(d, "salt.txt")).read().strip())
+    assert SEAL.matches(salt, wb, acc[0]["commitment"])
+    assert [e["payload"]["matches"] for e in rec.of_kind("opening")] == [True]
+    p = L6.parse(wb.decode("utf-8"))[0].parsed
+    m = D.renaming(p)
+    inv = {v: k for k, v in m.items()}
+    kinds = [m[k] for k in D.kind_order(p)]
+    hp = F.parse_one(D.rename_world_text(wb.decode("utf-8"), m))
+    n, refused = 0, 0
+    for e in A.of_kind("draw"):
+        pl = e["payload"]
+        if "sealed" not in pl:
+            continue
+        dz = next(A.get(x) for x in e["reads"] if A.get(x)["payload"].get("role") == "draw_design")
+        design = DRV._design_of(dz["payload"]["value"])
+        got = D.draw(p, DRV.design_in_world_names(design, inv, kinds), pl["seed"])
+        assert "record" in got and "record" in pl, pl["args"]["set"]
+        assert D.rename_record(got["record"], m) == pl["record"], pl["args"]["set"]
+        n += 1
+        refused += C.cell(C.Laws(hp, design), pl["record"])["verdict"] != "holds"
+    rep = json.load(open(os.path.join(files, "report", "phase_c.json"), encoding="utf-8"))
+    assert len(rep["draws_replayed"]) == n and all(r["same"] for r in rep["draws_replayed"])
+    own = rep["H_own"]
+    assert own["refused"] == refused and len(own["cells"]) == n
+    assert own["bound_999"] == K.upper_quantile(n, own["rate_refused"] / own["rate_sets"])
+    assert refused <= own["bound_999"] and own["within"]
+
+
+def test_filed_phase_c(tmp_path):
+    """Stage 8 (22.14): the filed phase C passes `_check_phase_c_files`; a changed opened world, H's own refusals in the
+    report changed, and a phase-A log cut by its last event (so that phase C's prior record names another head) each
+    fail."""
+    import shutil
+    _check_phase_c_files(M10)
+
+    def copy() -> str:
+        dd = str(tmp_path / f"c{len(os.listdir(tmp_path))}")
+        for sub in ("record", "report", "seal", "opened"):
+            shutil.copytree(os.path.join(M10, sub), os.path.join(dd, sub))
+        return dd
+
+    dd = copy()
+    w = os.path.join(dd, "opened", "try1", "world.l5")
+    open(w, "w", encoding="utf-8").write(open(w, encoding="utf-8").read().replace("survive YY 1/2", "survive YY 1/3"))
+    with pytest.raises(AssertionError):
+        _check_phase_c_files(dd)
+    dd = copy()
+    rp = os.path.join(dd, "report", "phase_c.json")
+    x = json.load(open(rp, encoding="utf-8"))
+    x["H_own"]["refused"] += 1
+    json.dump(x, open(rp, "w", encoding="utf-8"))
+    with pytest.raises(AssertionError):
+        _check_phase_c_files(dd)
+    dd = copy()
+    lp = os.path.join(dd, "record", "phase_a.log")
+    lines = open(lp, encoding="utf-8").read().splitlines(keepends=True)
+    open(lp, "w", encoding="utf-8").write("".join(lines[:-1]))
+    last = json.loads(lines[-2])
+    json.dump({"seq": last["seq"], "digest": last["digest"]}, open(lp + ".head", "w"))
+    with pytest.raises(AssertionError):
+        _check_phase_c_files(dd)

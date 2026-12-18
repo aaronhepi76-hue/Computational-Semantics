@@ -1956,3 +1956,69 @@ arm's filed `requests/p<tag>.json`, the code's digest and commit, and the rule's
   - the named criterion's survivors, across both arms, share one mechanism.
 
   `test_filed_phase_a_rebuilds_from_its_record` now checks the two-arm record.
+
+### 22.14 Phase C, after the opening (2026-12-18, stage 8)
+
+- **Run.**
+  - The opening is at 36628a3: try 1, which matched its commitment.
+  - `m10_driver.py phase-c` was run from the repository root, with the driver unchanged since fix round 1 and 3
+    workers. It exited 0 after 210 s.
+  - It wrote `record/phase_c.log` and `.head` (7 events, naming phase A's head, seq 4409) and `report/phase_c.json`
+    and `.txt`.
+  - The closing report is `report/closing.txt`.
+  - While it ran, the kernel killed a process in this session's memory limit. Phase C's table drew all 200 runs and
+    exited 0, so the killed process was not one of its own that it lacked. Which process it was is not known.
+- **What phase C settles.**
+  - **The re-drawn sets.** All 21 phase-A draws of the sealed world, drawn again from the opened world, equal their
+    filed payloads: R1, T1 to T3, the main arm's eight R2 sets and the outside arm's nine.
+  - **Each survivor against H (11.5).** H has one locus with two forms, one from each parent, one form dominant, and
+    the recessive homozygote surviving at 1/2. Every survivor in every table of both arms has every mechanism part of
+    H: `units` and `transmit` as H's own, and `shows` under the world's renaming. So no one-part replacement is
+    listed or made.
+    - The survivors' numbers differ from H's. The main arm's K3 survivors have the recessive's survival at 0.475 to
+      0.515 and its starting share at 0.245 to 0.267; none has H's numbers exactly.
+    - In the outside arm, 2 of its 4 K3 survivors and 11 of its 20 K1 survivors have H's numbers exactly. This is
+      reported under 22.5 and 22.13, not asserted.
+  - **The guesses (14.3).**
+    - Guess 8's first half is missed: survivors have every part of H.
+    - Its second half is not decided: H's sex mirror is H itself, so the table drawn from H has no mirror neighbour.
+    - The others are as in phase A: 3 held; 4 to 7 missed; 1 and 2 not computed.
+  - **H's own refusals against the bound (11.6).**
+    - H's claim is refused on 0 of the 21 sets drawn from it, and the 99.9% bound is 1. The bound comes from H's rate,
+      2 refused in 2000 sets.
+    - The table drawn from H (200 runs):
+
+      | | K1 | K2 | K3 |
+      |---|---|---|---|
+      | r | 0.96 | 0.975 | 0.97 |
+      | f | 0 | 0.395 | 0 |
+
+      K2's f is from H with a bias added. H's neighbours are `shift_mother`, `shift_father` and `bias_added`; the two
+      shifts are kept in no run.
+- **Where this specification's wording and the code as run differ.**
+  - **11.6 and table A18 say 400 runs.** The table drawn from H uses 22.2's 200 (said at 22.7).
+  - **12.2 item 6.** H's controls are filed as counts in a result source, not draw by draw (22.7, 22.10).
+  - **11.5 is built only in part.**
+    - Built: for each survivor, its parts against H, beside phase A's first-stater and shown rows.
+    - Not built: which readers' worlds, kept or not, have each of H's parts, and whether a part appears in the
+      example world Z.
+  - **Decision 26 says the code digests are asserted in phase C.** The driver does not check them; the test
+    `test_code_digests_are_those_filed` does, and passes at this commit.
+  - **Section 15 asks phase C's report to open in a set order.** The order is the paragraph, then the seal tries,
+    started-with records, criterion, code changes and expectations missed. `report/phase_c.txt` opens with the
+    paragraph, then any missed assertion, then the openings, the re-draws and the table (22.10). Guess 8's miss is
+    in its last lines. `report/closing.txt` puts the misses first.
+  - **The replay of the phase-C log** gives `same` for 1 event, the opened world's statement. The other events are
+    inputs, the opening and result sources.
+  - **Guess 8's check counts every table of both arms**, where 14.3 says "survivor". Under the criterion named alone
+    the outcome is the same.
+- **Tests.** `test_filed_phase_c` runs `_check_phase_c_files`, which checks six things:
+  - the log against its head;
+  - `prior_record` against phase A's head and log digest;
+  - the copied `sealed_world` against phase A's;
+  - the opening against `seal/commitment.json`;
+  - every sealed draw of phase A, drawn again in the test from the opened world and compared;
+  - H's claim run in the test on those sets, its count of refusals, and the bound recomputed from the filed rate.
+
+  Three changes each fail it: an opened world with one number changed, H's refusals changed in the report, and a
+  phase-A log cut by its last event.

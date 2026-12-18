@@ -1,0 +1,79 @@
+M10, the run's closing report (14 specification, sections 11.5, 11.6, 14.3, 15 and 22.14).
+Written by the M10 build agent (LLM-assisted), 2026-12-18, from report/phase_a.json, report/phase_c.json and
+opened/try1/world.l5. The figures are the driver's (phase A at 9692b01, phase C at this commit), except where a line
+says it was counted from those files here.
+
+What M10 does not show, first. Read the paragraph of that name at the head of report/phase_a.txt and
+report/phase_c.txt. In short: every session in the run is of one model family, so a proposer that states a part of
+the hidden mechanism may share a prior with the session that wrote it rather than have found it in the records, and
+nothing in M10 can tell those apart. Retention is a test at a stated level on finite records: a kept account is one
+the records do not refute, not one they confirm. This is one run on one sealed problem.
+
+Expectations missed, first.
+- Guess 8, first half: "no survivor has every mechanism part of H". It is missed: every survivor, in every table of
+  both arms, has every mechanism part of H.
+- Guess 8, second half: not decided. H's sex mirror is H itself (H passes one copy from each parent and has no
+  bias), so the table drawn from H has no mirror neighbour.
+- Guesses 4, 5, 6 and 7 were missed in phase A (report/phase_a.txt), and guess 3 held. Guesses 1 and 2 are read in
+  the replies and are not computed.
+- No asserted expectation was missed. H's own claim is refused on 0 of the 21 record sets drawn from it, and the
+  bound is 1.
+
+The opening.
+- One seal try, accepted. Its opened world matches the commitment filed before any proposer ran.
+- The 21 phase-A draws of the sealed world were drawn again from it and are equal, field by field, to their filed
+  payloads. That is R1, T1 to T3, the main arm's eight R2 sets and the outside arm's nine.
+- The hidden world H ("Fade"):
+  - one locus, with two forms, one passed from each parent;
+  - one kind is dominant: XX and XY show dark, and YY shows light;
+  - light young survive at 1/2, and the others at 1;
+  - year 1 starts at 1/4, 1/2 and 1/4;
+  - 17 years.
+- The records name the kinds moss (dark) and rust (light) by the year-1 rule of 4.1.
+
+What M10 found: the main arm, under the criterion named (K3).
+- **Kept on T1 to T3.** 18 fills under each reading of "found", 14 of them distinct by content, from all four
+  proposers' readers. No operator output is kept.
+- **Mechanism.** Every one has H's mechanism: units and transmission as H's, and `shows` as H's under the world's
+  renaming. So H's one-part replacements are an empty list: no survivor has a part that differs from H's.
+- **Numbers** (counted here). Light young survive at 0.475 to 0.515 in the survivors (H: 0.5). The light share at the
+  start is 0.245 to 0.267 (H: 0.25). None of the 18 has H's numbers exactly. Under K1, 1 of the 25 kept worlds has
+  them (P2R2b.selection_total_cost_s_1_2).
+- **First staters of H's parts** (11.3), in the 18 survivors:
+  - `shows` was stated first by a proposer in round 1 in each of the 18;
+  - `transmit` was first stated by a proposer in 13 (p2 and p3 in round 1, p4 in round 2) and by a reader in 5;
+  - `units` was first stated by a proposer alone in 3, by a proposer and a reader together ("mixed") in 11, and by a
+    reader alone in 4.
+
+  Each part a proposer stated first was shown to no source before it in the sense of 11.4. As the first paragraph
+  says, that is an upper bound on newness, not newness.
+- **How far the records decide it.** This is the criterion table drawn from H, 200 runs. Here r is how often the
+  criterion keeps H filled, and f how often it keeps the wrong neighbour that is kept most often.
+  - K3: r 0.97, f 0.
+  - K2: r 0.975, f 0.395. The neighbour is H with a bias added.
+  - K1: r 0.96, f 0.
+  - H's neighbours by the rules of 10.2 are two other-numbers-from-the-parents worlds and a bias added. Neither of
+    the other-numbers worlds is kept under any criterion in any run.
+
+What the outside arm's accounts did, under the limits of 22.5 and 22.13.
+- **The limits.** Its statements were filed after T1 to T3 were in the repository. What protects them is that its
+  proposers and readers had no access to the repository, and that the marking and operators read no held-out set.
+  Nothing is asserted about what its proposers state, how its accounts fare, or how they compare with the main arm.
+  The survivors M10 names are the main arm's. Its proposers also got less than a person reading their requests would
+  have given (testcrosses, "a late year", further counts: report/phase_a_outside_arm.txt).
+- **What its accounts did.** Under K3 it kept 4 fills under each reading, all from po4's round-1 readers. All 4 have
+  H's mechanism. Two have H's numbers exactly (survival 1/2, start 1/4; counted here).
+- **Under K1.** It kept 20 worlds as written, all with H's mechanism. 11 of the 20 have H's numbers exactly, and one
+  more has its survival exactly. This compares with 1 of 25 in the main arm.
+- **What that comparison can and cannot carry.** The comparison is not asserted. It also cannot be read as the
+  outside proposers' doing alone: the readers who wrote their worlds are of the main family (22.5).
+
+What is not built or not reported (22.14).
+- The rest of 11.5 is not built in phase C: which readers' worlds, kept or not, have each part of H, and whether a
+  part appears in the example world Z.
+- H's controls are filed as counts, not one by one.
+- The table drawn from H uses 200 runs, not 11.6's 400.
+- The driver does not check the code digests in phase C. `test_code_digests_are_those_filed` does, at this commit.
+
+Replay of the phase-C log: 1 event the same (the opened world's statement). The rest of the log is the prior record,
+the copied commitment, the opening and two result sources.

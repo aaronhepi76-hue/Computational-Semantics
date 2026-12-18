@@ -490,6 +490,20 @@ def _draw(ev: dict, by: dict[str, dict], seq: int) -> None:
         _need(f in p, "payload", f"a draw names its {f}", seq)
     _need(("record" in p) != ("refused" in p), "payload", "a draw holds a record or a refusal, not both", seq)
     _need(p["side"] in ("world", "generator"), "payload", f"{p['side']!r} is not a side", seq)
+    # fix round 1, ruling 7 (7.2 as amended 2026-12-18): the side is bound to what the draw reads, and the world
+    # digest to the statement read (directly, or through the generator parameters)
+    if p["side"] == "world":
+        _need(src[0]["kind"] == "statement", "reads", "a draw of the world side reads a world statement", seq)
+        stmt = src[0]
+    else:
+        _need(_role_of(src[0]) == "generator_parameters", "reads",
+              "a draw of the generator side reads generator_parameters", seq)
+        stmt = by[src[0]["reads"][0]]
+    _need(p.get("world") == stmt["payload"].get("content_digest"), "payload_ref",
+          "the draw's world is not the content digest of the statement it reads", seq)
+    if "record" in p:
+        _need(isinstance(p["record"], dict) and isinstance(p["record"].get("broods"), list) and bool(p["record"]["broods"]),
+              "payload", "a draw's record holds its broods", seq)
     seeds = next(r for r in rs if _role_of(r) == "seeds")["payload"]["value"]
     _need(isinstance(seeds, dict) and p["seed"] in seeds.get(p["side"], []), "payload",
           f"seed {p['seed']!r} is not among the seeds input's for the {p['side']} side", seq)
@@ -507,3 +521,14 @@ def _comparison(ev: dict, by: dict[str, dict], seq: int) -> None:
     draws = [r for r in rs if r["kind"] == "draw"]
     _need(len(draws) + 2 == len(rs) and draws, "reads", "a comparison reads draws, its summaries and its tolerance, nothing else", seq)
     _need(len({d["payload"]["design"] for d in draws}) == 1, "reads", "the draws a comparison reads have one design", seq)
+    # fix round 1, ruling 7: two sets of draws (by side and world), and, where one set is the generator's, the
+    # tolerance input of that set's world. Two world-side sets (a control against a control) may read any world's
+    # tolerance: the record cannot tell which world the two are controls of.
+    sets = {(d["payload"]["side"], d["payload"]["world"]) for d in draws}
+    _need(len(sets) == 2, "reads", "a comparison reads two sets of draws", seq)
+    tol = next(r for r in rs if _role_of(r) == "tolerance")
+    gps = [by[d] for d in tol["reads"] if _role_of(by[d]) == "generator_parameters"]
+    tw = by[gps[0]["reads"][0]]["payload"].get("content_digest") if len(gps) == 1 else None
+    gen_worlds = {w for side, w in sets if side == "generator"}
+    if gen_worlds:
+        _need(tw in gen_worlds, "reads", "a comparison reads the tolerance input of the generator world it compares", seq)

@@ -1,0 +1,19 @@
+```
+world Fade
+  sexes female male
+  heredity copying
+  locus U: X Y
+  per-organism 2
+  transmit mother 1
+  transmit father 1
+  shows dark: XX XY
+  shows light: YY
+  survive XX 1
+  survive XY 1
+  survive YY 1/2
+  start XX 1/4
+  start XY 1/2
+  start YY 1/4
+  years 17
+end
+```

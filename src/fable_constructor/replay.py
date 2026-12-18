@@ -31,6 +31,8 @@ KEY_REASONS = {
                  "target_content_digest": "a digest of part of the spec, which is compared",
                  "question_content_digest": "a digest of part of the spec, which is compared",
                  "transport_content_digest": "a digest of part of the loader record, which is compared",
+                 "update_component": "passed as filed to both sides of the no_receipt derivation; not recomputed "
+                                     "from what the compile reads, so not compared",
                  "_": "filed beside the compile, not produced by the compiler"},
     "checks": {"result.secs": CHECK_LEFT_OUT["secs"], "call": "what the checker is called with, not its result",
                "checker": "the checker's provenance, gated before replay (4.1 (2)), not compared",
@@ -119,6 +121,10 @@ def compare_check(rec_first: dict, rec_rerun: dict | None, new_first: dict, new_
         outcome, fields = "timeout on replay", ["status"]
     else:
         fields = diff_fields(compared(old_e), compared(new_e))
+        # a re-run filed beside a settled first call is not what replaying the call gives (the review's 1.4); a
+        # timed-out call's re-run is compared through the effective result, as S2 has it
+        if rec_rerun is not None and rec_first.get("status") != "timeout":
+            fields = sorted(set(fields) | {"rerun"})
         outcome = "same" if not fields else "different"
     return {"outcome": outcome, "fields": fields, "timeouts": timeouts,
             "replayed_sha256": sha256(compared(new_e)),

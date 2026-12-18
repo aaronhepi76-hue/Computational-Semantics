@@ -606,3 +606,370 @@ def test_xz_head_beside_strips_the_suffix(tmp_path) -> None:
         g.write(f.read())
     shutil.copy(rec.head_path, str(tmp_path / "x.jsonl.head"))
     assert LC.check_log(str(p))["log"]["head_from"] == "file"
+
+
+# ================================================================================================ the review of the build
+# Each control below is a case of the review's probes (.superpowers/bridge/pass2/review_scratch/, kept outside the
+# repository), written again here; the ruling it answers is named in its docstring.
+
+def test_malformed_fields_are_breaks_not_errors(tmp_path) -> None:
+    """Ruling 1.1: a `source` that is a list, a `refiles` that is a list, a `copied_from` that is not an object and a
+    non-ASCII byte are breaks (P2, P2, L7, L1), on the checker and on `append` (a RecordError)."""
+    rec, x = ground(tmp_path)
+    s = x["src"]["digest"]
+    bad = stmt_payload("world", {"run": 8}, "W8", source=[s])
+    assert "P2" in props(rec, event(rec, "statement", MODEL, bad, reads=[s], boundary=TAG))
+    assert refused(rec, "statement", MODEL, bad, reads=[s], boundary=TAG) is not None
+    ref = stmt_payload("world", {"run": 8}, "W8", source=s, refiles=[1])
+    assert "P2" in props(rec, event(rec, "statement", SCRIPT, ref, reads=[s]))
+    assert refused(rec, "statement", SCRIPT, ref, reads=[s]) is not None      # a RecordError, not a TypeError
+    raw_append(rec, "statement", MODEL, bad, reads=[s], boundary=TAG)
+    assert "P2" in LC.check_log(rec.path)["counts"]
+    cf = dict(input_payload("query", 3), copied_from="seq 0")
+    assert "L7" in props(rec, event(rec, "input", MODEL, cf, boundary=TAG))
+    assert refused(rec, "input", MODEL, cf, boundary=TAG) == "L7"
+    p = str(tmp_path / "nonascii.jsonl")
+    lines = open(rec.path, encoding="ascii").read().splitlines()
+    with open(p, "w", encoding="utf-8") as f:
+        f.write("\n".join(lines[:-1] + [lines[-1].replace('"W8"', '"W\u00e9"', 1)]) + "\n")
+    r = LC.check_log(p)
+    assert any(b["property"] == "L1" and b["required"] == "each line is ASCII" for b in r["breaks"])
+
+
+def test_seq_is_an_integer(tmp_path) -> None:
+    """The review's unsure item: a seq written 7.0 is an L3 break."""
+    rec, _ = ground(tmp_path)
+    assert "L3" in props(rec, event(rec, "input", MODEL, input_payload("query", 1), boundary=TAG,
+                                    seq=float(len(rec.events))))
+
+
+def _two_logs(tmp_path):
+    """Log A: the ground and a script's report of its cell. Log B: a prior_record naming A's head, a script's world
+    statement by rule reading it, and an operator family."""
+    ga = tmp_path / "a"
+    ga.mkdir()
+    ra, xa = ground(ga)
+    rep = ra.append("source", SCRIPT, source_payload(json.dumps({"cells": [{"verdict": "holds"}]})),
+                    reads=[xa["cell"]["digest"]])
+    gb = tmp_path / "b"
+    gb.mkdir()
+    rb = new(gb, "b.log")
+    pr = rb.append("input", SCRIPT, input_payload("prior_record", {"event_digest": rep["digest"], "file": "a/log.jsonl",
+                                                                   "seq": rep["seq"], "sha256": LC.file_sha256(ra.path)}))
+    w = rb.append("statement", SCRIPT, stmt_payload("world", {"run": 1}, "W"), reads=[pr["digest"]])
+    fam = rb.append("input", MODEL, input_payload("operator_family", {"ops": ["drop"]}), boundary=TAG)
+    return ra, xa, rb, {"pr": pr, "w": w, "fam": fam, "rep": rep}
+
+
+def test_across_logs_is_the_checkers_with_the_other_log(tmp_path, monkeypatch) -> None:
+    """Ruling 1.2: `append` decides O3 within its own log (the review's probe 1 is accepted); the checker with the
+    other log handed in reports O3; without it, a note N2, which fails assert_conforms; with the other log handed in,
+    a digest of another log beside a prior_record read must be an event of that log (P1), and a prior_record naming
+    a log other than the one handed in is an L7 break."""
+    from tests.fable_constructor import conforms
+    ra, xa, rb, y = _two_logs(tmp_path)
+    op = stmt_payload("world", {"run": 2}, "W.op", operator={"kind": "blind", "name": "drop", "sources": [y["w"]["digest"]]})
+    rb.append("statement", OPERATOR, op, reads=[y["fam"]["digest"], y["w"]["digest"]])      # within one log: accepted
+    other = LC.check_log(ra.path)
+    assert LC.check_log(rb.path, priors={str(ra.path): other})["counts"] == {"O3": 1}
+    alone = LC.check_log(rb.path)
+    assert alone["counts"] == {} and "N2" in {n["note"] for n in alone["notes"]}
+    monkeypatch.setattr(conforms, "expected", lambda entry: {"breaks": {}, "notes": {}})
+    with pytest.raises(AssertionError):
+        conforms.assert_conforms(rb.path, "a test entry")
+    # P1 with the other log handed in
+    fake = "ev_sha256:" + "f" * 64
+    ok = stmt_payload("world", {"run": 5}, "W5", replaces={"survivor": xa["w"]["digest"]})
+    no = stmt_payload("world", {"run": 6}, "W6", replaces={"survivor": fake})
+    rb.append("statement", SCRIPT, ok, reads=[y["pr"]["digest"]])
+    rb.append("statement", SCRIPT, no, reads=[y["pr"]["digest"]])      # append cannot see log A: accepted
+    r = LC.check_log(rb.path, priors={str(ra.path): other})
+    assert [b["seq"] for b in r["breaks"] if b["property"] == "P1"] == [rb.events[-1]["seq"]]
+    # a log handed in that is not the one the prior_record names
+    gc = tmp_path / "c"
+    gc.mkdir()
+    rc, _ = ground(gc)
+    r = LC.check_log(rb.path, priors={str(rc.path) + ".other": LC.check_log(rc.path)})
+    assert any(b["property"] == "L7" and b["seq"] == 0 for b in r["breaks"])
+
+
+def test_a_replay_compares_something(tmp_path) -> None:
+    """Ruling 1.3: the review's probe 2 (left_out names every key; is_replay true) breaks R1 and R4; a
+    replayed_sha256 that is not 64 hexadecimal characters breaks R5."""
+    rec, x = ground(tmp_path)
+    srows = [{"event": x[k]["digest"], "outcome": "same", "fields": [], "replayed_sha256": "0" * 64}
+             for k in ("w", "w2", "a", "b")]
+    crow = [{"event": x["cell"]["digest"], "outcome": "same", "fields": [], "replayed_sha256": "0" * 64}]
+    everything = {k: "not compared" for k in rec.get(x["w"]["digest"])["payload"]}
+    cell_all = {k: "not compared" for k in rec.get(x["cell"]["digest"])["payload"]}
+    pl = _replay_payload({"statements": srows, "runner_cells": crow,
+                          "left_out": {"statements": everything, "runner_cells": cell_all}})
+    reads = [r["event"] for r in srows + crow]
+    assert {"R1", "R4"} <= props(rec, event(rec, "replay", SCRIPT, pl, reads=reads))
+    assert refused(rec, "replay", SCRIPT, pl, reads=reads) == "R1"
+    # one compared key named as left out: compared otherwise, so no R1, but is_replay must be false
+    one = {"statements": {**{k: "x" for k in ("id", "language", "name", "parser", "source")}, "text": "x"},
+           "runner_cells": {k: "x" for k in ("account", "args", "runner", "runner_part", "world")}}
+    pl1 = _replay_payload({"statements": srows, "runner_cells": crow, "left_out": one})
+    assert props(rec, event(rec, "replay", SCRIPT, pl1, reads=reads)) == {"R4"}
+    assert props(rec, event(rec, "replay", SCRIPT, dict(pl1, is_replay=False), reads=reads)) == set()
+    lo = {"statements": {k: "x" for k in ("id", "language", "name", "parser", "source")},
+          "runner_cells": one["runner_cells"]}
+    pl2 = _replay_payload({"statements": [dict(r, replayed_sha256="not a digest") for r in srows], "runner_cells": crow,
+                           "left_out": lo})
+    assert "R5" in props(rec, event(rec, "replay", SCRIPT, pl2, reads=reads))
+
+
+def _replay_ground(path, mutate: tuple | None = None):
+    """A small record replay can run: a statement (a parser handed in by name), a compile and a check (one of M7's
+    run 3, settled in a tenth of a second), a runner cell and a draw (runners handed in by name), each written raw.
+    `mutate` = (kind, key): that stored value changed when the event is filed. Returns the record and what replay is
+    handed."""
+    import copy
+    from fable_constructor.record import file_sha256
+    run3 = os.path.join(FIX, "m7", "report_run3", "m7_record.jsonl.xz")
+    evs = {e["seq"]: e for e in (json.loads(l) for l in lzma.open(run3, "rt")) if e["seq"] in (861, 862)}
+    comp, chk = copy.deepcopy(evs[861]["payload"]), copy.deepcopy(evs[862]["payload"])
+    # the loader record of the spec as stored: the loader's lists follow the spec's key order, and the log stores the
+    # spec with its keys sorted, so the filed loader record (made from the spec as built) differs from this one in
+    # list order only (section 13 of the 15 specification); this test is about what replay compares, not about that
+    from fable_constructor.cells import loader_record
+    comp["loader_record"] = loader_record(comp["spec"])
+    code = "src/fable_constructor/replay.py"
+    ref = {"name": "handed", "file": code, "sha256": file_sha256(os.path.join(REPO, code))}
+    rec = new(path)
+
+    def file(kind, writer, payload, reads=(), boundary=None):
+        payload = copy.deepcopy(payload)
+        if mutate is not None and mutate[0] == kind:
+            v = payload.get(mutate[1])
+            payload[mutate[1]] = v + "x" if isinstance(v, str) else {"changed": v}
+            if mutate == ("check", "rerun"):
+                payload["rerun"] = dict(payload["result"])
+            if mutate == ("check", "result"):
+                payload["result"] = {**chk["result"], "details_sha256": "0" * 64}
+            if mutate == ("statement", "block_kind"):
+                payload["block_kind"] = "account"
+        return raw_append(rec, kind, writer, payload, reads=reads, boundary=boundary)
+
+    src = file("source", MODEL, source_payload("world W\nend\n"), boundary=TAG)
+    content = {"run": 1}
+    st = file("statement", MODEL, {"text": "world W\nend", "language": "L", "parser": ref, "block_kind": "world",
+                                   "content": content, "content_digest": statement_digest("world", content), "id": "W",
+                                   "name": "", "source": src["digest"]}, reads=[src["digest"]], boundary=TAG)
+    cp = file("compile", SCRIPT, {**comp, "compiler": ref})
+    ck = file("check", CHECKER, chk, reads=[cp["digest"]])
+    cell_out = {"verdict": "holds", "extra": [1, 2]}
+    cell = file("runner_cell", RUNNER, {**cell_out, "runner": ref, "runner_part": "x", "args": {"i": 0}, "account": "A",
+                                        "world": "W"}, reads=[st["digest"]])
+    draw_out = {"side": "world", "seed": 1, "world": "stmt_sha256:w", "design": "ev_sha256:" + "d" * 64,
+                "record": {"broods": [1, 2]}}
+    dr = file("draw", RUNNER, {**draw_out, "runner": ref, "runner_part": "draw", "args": {}})
+    spec = comp["spec"]
+    handed = {"parsers": {"handed": lambda text: statement_digest("world", content) if text == "world W\nend" else "?"},
+              "recompilers": {"handed": lambda args, r, e: copy.deepcopy(spec)},
+              "runners": {"handed": lambda args, r, e: dict(cell_out if e["kind"] == "runner_cell" else draw_out)},
+              "checker_now": chk["checker"]}
+    return rec, {"statement": st, "compile": cp, "check": ck, "runner_cell": cell, "draw": dr}, handed
+
+
+def test_the_compared_keys_are_what_replay_compares(tmp_path) -> None:
+    """Ruling 1.4: schema.COMPARED (with the runner cells' and draws' every key but the filer's) is a declaration of
+    what replay.py compares; here it is held to the code. On a small record every row replays `same`; for each kind
+    and each key the declaration calls compared, a copy with that stored value changed replays with a row for that
+    event that is not `same`. `update_component` is not compared and is named in left_out."""
+    from fable_constructor.replay import DRAW_META, RUNNER_CELL_META, replay
+    d0 = tmp_path / "control"
+    d0.mkdir()
+    rec, ev, h = _replay_ground(d0)
+    rev, _ = replay(rec, REPO, **h)
+    p = rev["payload"]
+    rows = [r for k in ("statements", "compiles", "checks", "runner_cells", "draws") for r in p[k]]
+    assert len(rows) == 5 and {r["outcome"] for r in rows} == {"same"}, rows
+    assert "update_component" in p["left_out"]["compiles"] and p["is_replay"] is True
+    keys = {k: sorted(S.compared_keys(e, DRAW_META if k == "draw" else RUNNER_CELL_META)) for k, e in ev.items()}
+    assert keys["compile"] == ["loader_record", "spec", "spec_content_digest"]
+    tried = 0
+    for kind, ks in keys.items():
+        for key in ks:
+            d = tmp_path / f"{kind}.{key}"
+            d.mkdir()
+            rec, ev2, h = _replay_ground(d, (kind, key))
+            if kind == "compile":
+                # a check whose compile's spec has lost its digest is refused by run_recorded before it runs; the
+                # compile's own row is what this asks about
+                h = dict(h, only=lambda e: e["kind"] != "check",
+                         left_out_kinds={"checks": "their compile was changed on purpose"})
+            rev, _ = replay(rec, REPO, **h)
+            row = next(r for k in ("statements", "compiles", "checks", "runner_cells", "draws")
+                       for r in rev["payload"][k] if r["event"] == ev2[kind]["digest"])
+            assert row["outcome"] != "same", (kind, key, row)
+            tried += 1
+    assert tried == sum(len(v) for v in keys.values()) >= 14
+
+
+def test_copies_are_checked_against_their_own_prior_record(tmp_path) -> None:
+    """Ruling 1.6: a copied_from in a log with no prior_record input is an L7 break (the review's probe 4); with two
+    prior_record inputs, a true copy is checked against the log of the one it reads, and passes (probe 4c')."""
+    rec, x = ground(tmp_path)
+    fake = "ev_sha256:" + "f" * 64
+    q = dict(input_payload("query", 3), copied_from={"seq": 0, "event_digest": fake, "payload_digest": "0" * 64})
+    assert "L7" in props(rec, event(rec, "input", MODEL, q, boundary=TAG))
+    from fable_constructor.record import sha256 as RS
+    ga, gc, gb = tmp_path / "a", tmp_path / "c", tmp_path / "b"
+    for g in (ga, gc, gb):
+        g.mkdir()
+    ra, _ = ground(ga)
+    rc = new(gc)                                  # a log of its own, holding no event of A's
+    rc.append("source", MODEL, source_payload("world C\nend\n"), boundary=TAG)
+    rb = new(gb, "b.log")
+    la, lc_ = ra.events[-1], rc.events[-1]
+    p1 = rb.append("input", SCRIPT, input_payload("prior_record", {"event_digest": la["digest"], "file": "a/log.jsonl",
+                                                                   "seq": la["seq"], "sha256": LC.file_sha256(ra.path)}))
+    rb.append("input", SCRIPT, input_payload("prior_record", {"event_digest": lc_["digest"], "file": "c/log.jsonl",
+                                                              "seq": lc_["seq"], "sha256": LC.file_sha256(rc.path)}))
+    src0 = ra.events[5]                           # A's runner input
+    body = dict(src0["payload"])
+    raw_append(rb, "input", SCRIPT, dict(body, copied_from={"seq": src0["seq"], "event_digest": src0["digest"],
+                                                            "payload_digest": RS(body)}), reads=[p1["digest"]])
+    rep = LC.check_log(rb.path, priors={str(ra.path): LC.check_log(ra.path), str(rc.path): LC.check_log(rc.path)})
+    assert not any(b["property"] == "L7" for b in rep["breaks"]), rep["breaks"]
+    # the same copy said to come from C's event: not C's payload
+    raw_append(rb, "input", SCRIPT, dict(body, copied_from={"seq": src0["seq"], "event_digest": src0["digest"],
+                                                            "payload_digest": RS(body)}), reads=[rb.events[1]["digest"]])
+    rep = LC.check_log(rb.path, priors={str(ra.path): LC.check_log(ra.path), str(rc.path): LC.check_log(rc.path)})
+    assert [b["seq"] for b in rep["breaks"] if b["property"] == "L7"] == [rb.events[-1]["seq"]]
+
+
+def test_o4_as_built(tmp_path) -> None:
+    """Ruling 1.7: an outcome source may read another outcome source (probe 6); one cell read is enough (probe 6b:
+    O4 does not hold that every outcome the text states is among its reads, since the package does not read the
+    text); reading only a world statement is not (O4)."""
+    rec, x = ground(tmp_path)
+    o1 = rec.append("source", SCRIPT, source_payload(json.dumps({"verdict": "holds"})), reads=[x["cell"]["digest"]])
+    assert refused(rec, "source", SCRIPT, source_payload(json.dumps({"summary": {"verdict": "holds"}})),
+                   reads=[o1["digest"]]) is None
+    assert refused(rec, "source", SCRIPT, source_payload(json.dumps({"other": [{"verdict": "fails"}] * 50})),
+                   reads=[x["cell"]["digest"]]) is None
+    assert "O4" in props(rec, event(rec, "source", SCRIPT, source_payload(json.dumps({"verdict": "fails"})),
+                                    reads=[x["w"]["digest"]]))
+
+
+def test_a_scripts_variant_and_account_block_are_subjects(tmp_path) -> None:
+    """Ruling 1.8: the review's probe 1b (a script's variant reading a report of a cell) breaks O3; a script's
+    variant or account_block filed after the first cell breaks O2; a model's variant is no subject."""
+    rec, x = ground(tmp_path)
+    rep = rec.append("source", SCRIPT, source_payload(json.dumps({"rows": [{"verdict": "fails"}]})),
+                     reads=[x["cell"]["digest"]])
+    v = input_payload("variant", {"account": "A", "label": "v"})
+    assert {"O2", "O3"} <= props(rec, event(rec, "input", SCRIPT, v, reads=[rep["digest"]]))
+    assert props(rec, event(rec, "input", SCRIPT, v, reads=[x["src"]["digest"]])) == {"O2"}
+    blk = input_payload("account_block", {"account": "A", "source": x["src"]["digest"], "language": "L1",
+                                          "text": "account A\nend"})
+    assert "O2" in props(rec, event(rec, "input", SCRIPT, blk, reads=[x["src"]["digest"]]))
+    assert props(rec, event(rec, "input", MODEL, v, reads=[rep["digest"]], boundary=TAG)) == set()
+
+
+def test_c5_c7_c8(tmp_path) -> None:
+    """Ruling 1.9: a comparison that reads no draws and no summaries (C5); an opening of something other than a
+    sealed world, an opening naming another commitment, a statement sealed_by an input it reads no opening of (C7);
+    an admission naming another world's digest and an acceptance not reading what it accepts (C8)."""
+    rec, x = ground(tmp_path)
+    tol = rec.append("input", MODEL, input_payload("tolerance", {"t": 1}), boundary=TAG)
+    assert "C5" in props(rec, event(rec, "comparison", SCRIPT, {"match": True}, reads=[tol["digest"]]))
+    sw = rec.append("input", SCRIPT, input_payload("sealed_world", {"commitment": "c" * 64, "try": 1}))
+    op = {"salt": "00", "file_sha256": "f", "commitment": "c" * 64, "matches": True}
+    assert props(rec, event(rec, "opening", SCRIPT, op, reads=[sw["digest"]])) == set()
+    assert "C7" in props(rec, event(rec, "opening", SCRIPT, op, reads=[tol["digest"]]))
+    assert "C7" in props(rec, event(rec, "opening", SCRIPT, dict(op, commitment="e" * 64), reads=[sw["digest"]]))
+    content = {"x": 1}
+    pay = {"text": "world H\nend", "language": "L5", "parser": {}, "block_kind": "world", "content": content,
+           "content_digest": statement_digest("world", content), "sealed_by": sw["payload"]["content_digest"],
+           "id": "H", "name": None}
+    assert "C7" in props(rec, event(rec, "statement", MODEL, pay, boundary=TAG))
+    adm = {"world_content_digest": x["w2"]["payload"]["content_digest"]}
+    assert props(rec, event(rec, "admission", PERSON, {"world_content_digest": x["w"]["payload"]["content_digest"]},
+                            reads=[x["w"]["digest"]], boundary=TAG)) == set()
+    assert "C8" in props(rec, event(rec, "admission", PERSON, adm, reads=[x["w"]["digest"]], boundary=TAG))
+    assert "C8" in props(rec, event(rec, "acceptance", PERSON, {"event": x["w"]["digest"]}, boundary=TAG))
+
+
+def test_r7_and_p3_vary(tmp_path) -> None:
+    """Ruling 1.9, the review's probe_vary: a vary as replay writes it breaks nothing; a whole-payload digest breaks
+    P3.vary; a wrong label, a difference left unsaid, a read too many and the two sides swapped each break R7."""
+    rec, x = _cells_ground(tmp_path)
+    old = rec.append("input", MODEL, input_payload("run", {"cap": 1}), boundary=TAG)
+    c_old = raw_append(rec, "compile", SCRIPT, compile_payload(), reads=[x["js"]["digest"], x["a"]["digest"]])
+    k_old = raw_append(rec, "check", CHECKER, {"result": {"status": "certified", "verdict": "holds"}, "rerun": None},
+                       reads=[c_old["digest"]])
+    new_ = rec.append("input", MODEL, input_payload("run", {"cap": 2}), boundary=TAG)
+    c_new = raw_append(rec, "compile", SCRIPT, compile_payload(target_content_digest="target_sha256:other"),
+                       reads=[x["js"]["digest"], x["a"]["digest"]])
+    k_new = raw_append(rec, "check", CHECKER, {"result": {"status": "certified", "verdict": "fails"}, "rerun": None},
+                       reads=[c_new["digest"]])
+
+    def vary():
+        return {"changed": {"role": "run", "old": {"event": old["digest"], "content_digest": old["payload"]["content_digest"]},
+                            "new": {"event": new_["digest"], "content_digest": new_["payload"]["content_digest"]}},
+                "pairs": [{"key": ["A"], "old": k_old["digest"], "new": k_new["digest"], "label": "different targets",
+                           "fields": ["verdict"], "differ": True}], "supporting": {}}
+    reads = [old["digest"], new_["digest"], k_old["digest"], k_new["digest"]]
+    assert props(rec, event(rec, "vary", SCRIPT, vary(), reads=reads)) == set()
+    bad = vary()
+    bad["changed"]["old"]["content_digest"] = content_digest("input", old["payload"])
+    assert props(rec, event(rec, "vary", SCRIPT, bad, reads=reads)) == {"P3.vary"}
+    bad = vary()
+    bad["pairs"][0]["label"] = "same target"
+    assert props(rec, event(rec, "vary", SCRIPT, bad, reads=reads)) == {"R7"}
+    bad = vary()
+    bad["pairs"][0]["fields"], bad["pairs"][0]["differ"] = [], False
+    assert props(rec, event(rec, "vary", SCRIPT, bad, reads=reads)) == {"R7"}
+    assert props(rec, event(rec, "vary", SCRIPT, vary(), reads=reads + [x["w"]["digest"]])) == {"R7"}
+    bad = vary()
+    bad["pairs"][0]["old"], bad["pairs"][0]["new"] = k_new["digest"], k_old["digest"]
+    assert props(rec, event(rec, "vary", SCRIPT, bad, reads=reads)) == {"R7"}
+
+
+def test_the_widenings_as_narrowed(tmp_path) -> None:
+    """The rulings on the widenings of 7.6: a script filing a judgment's role is refused (W4), but for M1's
+    script-stated judgment; a refusal reads what the kind it names may read; an at_state compile may take a source as
+    its account only when the source reaches no verdict (the review's probe 7c)."""
+    rec, x = ground(tmp_path)
+    for r in ("restatement_judgment", "steering_reading", "retention_criterion", "criterion_table", "target",
+              "base_world"):
+        assert "W4" in props(rec, event(rec, "input", SCRIPT, input_payload(r, {"judged": "by a script"}))), r
+    assert "W4" in props(rec, event(rec, "input", SCRIPT, input_payload("contrary", {"w": 1}), reads=[x["w"]["digest"]]))
+    stated = input_payload("restatement_judgment", {"judgment": "no_component_restates", "stated_by": SCRIPT["name"],
+                                                    "statement": "stated only so that the mode runs; nobody judged it"})
+    assert props(rec, event(rec, "input", SCRIPT, stated)) == set()
+    for r in S.SCRIPT_ROLES:
+        if r not in ("restatement_judgment",):
+            assert "W4" not in props(rec, event(rec, "input", SCRIPT, input_payload(r, {"v": 1}))), r
+    js = raw_append(rec, "job_set", SCRIPT, {"form": "at_state", "target_content_digest": "t",
+                                             "jobs": [{"job": "j", "question": "q"}]})
+    assert "G2" in props(rec, event(rec, "refusal", SCRIPT, {"code": "x"}, reads=[js["digest"], x["a"]["digest"]]))
+    assert props(rec, event(rec, "refusal", SCRIPT, {"code": "x", "refuses": "compile"},
+                            reads=[js["digest"], x["a"]["digest"]])) == set()
+    assert "G1" in props(rec, event(rec, "refusal", SCRIPT, {"code": "x", "refuses": "nothing"}, reads=[x["a"]["digest"]]))
+    d = tmp_path / "c"
+    d.mkdir()
+    rec, x = _cells_ground(d)
+    jsa = raw_append(rec, "job_set", SCRIPT, {"form": "at_state", "target_content_digest": content_digest("target", {"o": 1}),
+                                              "jobs": [{"job": "q", "question": {"question_id": "q"}}]}, reads=[x["w"]["digest"]])
+    outsrc = rec.append("source", SCRIPT, source_payload(json.dumps({"verdict": "fails"})), reads=[x["cell"]["digest"]])
+    assert "C1.source" in props(rec, event(rec, "compile", SCRIPT, compile_payload(), reads=[jsa["digest"], outsrc["digest"]]))
+    assert "C1.source" not in props(rec, event(rec, "compile", SCRIPT, compile_payload(),
+                                               reads=[jsa["digest"], x["src"]["digest"]]))
+
+
+def test_c2_v0(tmp_path) -> None:
+    """Ruling 2.5: record.py's own rule on what a check reads, reported as C2.v0: a check reading no compile, or two."""
+    rec, x = _cells_ground(tmp_path)
+    c1 = raw_append(rec, "compile", SCRIPT, compile_payload(), reads=[x["jsd"]["digest"], x["a"]["digest"]])
+    c2 = raw_append(rec, "compile", SCRIPT, compile_payload(), reads=[x["jsd"]["digest"], x["b"]["digest"]])
+    chk = {"result": {"status": "certified", "verdict": "holds"}, "rerun": None, "form": "compile_down",
+           "call": {"ledger_passed": False, "new_ledger_entry_passed": False}, "checker": {}, "judgment": None,
+           "context": None, "label": None}
+    assert "C2.v0" in props(rec, event(rec, "check", CHECKER, chk, reads=[x["family"]["digest"]]))
+    assert "C2.v0" in props(rec, event(rec, "check", CHECKER, chk, reads=[c1["digest"], c2["digest"]]))
+    assert "C2.v0" not in props(rec, event(rec, "check", CHECKER, chk, reads=[c1["digest"]]))

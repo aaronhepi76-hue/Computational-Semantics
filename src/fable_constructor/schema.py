@@ -75,7 +75,7 @@ REQUIRED = {"source": ("text", "sha256", "language"),
 # 3.2: the tags an event of each kind may read (statements: by form, STATEMENT_READS; inputs: by role, ROLE_READS).
 KIND_READS = {
     "source": ("source", *STATEMENT_REFS, "draw", "runner_cell", "input:code_digests", "input:prior_record"),
-    "refusal": ("source", *STATEMENT_REFS, "input:operator_family", "input:family", "opening"),
+    "refusal": None,        # by the kind it refuses (STATEMENT_REFUSAL_READS, or that kind's reads)
     "acceptance": None,     # exactly the event accepted (C8)
     "admission": None,      # the world's statement and anything the person read
     "job_set": ("input:job_family", "input:base_world", "input:bound_setting", "input:contract_provenance",
@@ -96,38 +96,87 @@ KIND_READS = {
     "comparison": ("draw", "input:summaries", "input:tolerance"),
     "opening": ("input:sealed_world",),
 }
-# a compiler's refusal reads what the compile it refuses would have read (M8's checker route)
-KIND_READS["refusal"] = tuple(dict.fromkeys(KIND_READS["refusal"] + KIND_READS["compile"]))
 _ANY = ("person", "model", "script")
 _NONE: tuple = ()
-# 3.3: role -> (writers, tags it may read). Roles not listed: any of person, model, script; reads nothing.
+_PM = ("person", "model")
+# 3.3: the roles a script may file beside a person or a model, each as a record on file or written again files it:
+# "computes" (the script derives the value from what the input reads or from code) or "files" (the script files a
+# value a person, a model or a fixture script states). Every other role that is not script-only is a person's or a
+# model's: the roles that hold a judgment (restatement_judgment, steering_reading, retention_criterion, contrary,
+# criterion_table and the like) among them. restatement_judgment is the one narrow case: M1's fixture script states
+# one "only so that the mode runs; nobody judged it" (M1's inputs.json), and a script may file it only in that form
+# (SCRIPT_JUDGMENT).
+SCRIPT_ROLES = {
+    "runner": "computes: the runner's file, sha256 and data files (M3 to M10)",
+    "tolerance": "computes: from the generator parameters, design and seeds (M9)",
+    "draw_design": "computes: from the request rule and the retention criterion (M10)",
+    "seeds": "computes: from earlier seeds (M10's refits)",
+    "subsets": "computes: from the sets drawn (M10)",
+    "family": "computes: the members, from the statements it reads (M5, M6, M6b, M10)",
+    "job_family": "computes: one job's family, from the statements it reads (M6b)",
+    "operator_family": "computes: the expanded family (M10)",
+    "query": "files: the value M1's compile script states (M1's record)",
+    "contract_provenance": "files: the value M1's compile script states (M1's record)",
+    "scope_exclusion": "files: the exclusions M1's fixture script states (M1, M3, M6, M6b, M8)",
+    "assignment": "files: the assignment M1's fixture script states (M1's record)",
+    "restatement_judgment": "files: M1's script-stated judgment, nobody's judgment, in the form SCRIPT_JUDGMENT names",
+}
+
+
+def _roles_writers(r: str, base: tuple = _PM) -> tuple:
+    return base + ("script",) if r in SCRIPT_ROLES else base
+
+
 ROLE_RULES = {
-    "base_world": (_ANY, ("statement:world", "source")),
-    "job_family": (_ANY, ("statement:world", "statement:problem", "source")),
-    "family": (_ANY, ("statement:account", "input:variant")),
+    "base_world": (_PM, ("statement:world", "source")),
+    "job_family": (_roles_writers("job_family"), ("statement:world", "statement:problem", "source")),
+    "family": (_roles_writers("family"), ("statement:account", "input:variant")),
+    # a script's variant is allowed as the first version allowed it, and is a subject of O2 and O3 (blind_subject)
     "variant": (("person", "model", "script", "operator"), ("source", "input:port_naming", "input:assignment")),
-    "target": (_ANY, _NONE),
-    "assignment": (_ANY, ("source",)),
-    "query": (_ANY, ("source",)),
+    "target": (_PM, _NONE),
+    "assignment": (_roles_writers("assignment"), ("source",)),
+    "query": (_roles_writers("query"), ("source",)),
     "operator_family": (("model", "script"), ("statement:account", "statement:options", "statement:world",
                                               "input:operator_family")),
-    "contrary": (_ANY, ("statement:world",)),
-    "state_family": (_ANY, ("source",)),
-    "set_searched": (_ANY, ("statement:world", "statement:problem")),
-    "stated_worlds": (_ANY, ("statement:world",)),
+    "contrary": (_PM, ("statement:world",)),
+    "state_family": (_PM, ("source",)),
+    "set_searched": (_PM, ("statement:world", "statement:problem")),
+    "stated_worlds": (_PM, ("statement:world",)),
     "separation_bits": (("script",), ("input:set_searched", "runner_cell", "check")),
     "account_block": (("script",), ("source",)),
     "generator_parameters": (("script",), ("statement:world",)),
-    "tolerance": (_ANY, ("input:draw_design", "input:generator_parameters", "input:seeds", "input:summaries")),
-    "draw_design": (_ANY, ("input:request_rule", "source", "input:retention_criterion")),
-    "seeds": (_ANY, ("input:seeds",)),
-    "subsets": (_ANY, ("input:subsets",)),
+    "tolerance": (_roles_writers("tolerance"), ("input:draw_design", "input:generator_parameters", "input:seeds",
+                                                 "input:summaries")),
+    "draw_design": (_roles_writers("draw_design"), ("input:request_rule", "source", "input:retention_criterion")),
+    "seeds": (_roles_writers("seeds"), ("input:seeds",)),
+    "subsets": (_roles_writers("subsets"), ("input:subsets",)),
     "sealed_world": (("script",), ("input:prior_record",)),
     "seal_check": (("script",), ("input:sealed_world",)),
     "survivors": (("script",), ("runner_cell",)),
     "prior_record": (("script",), _NONE),
-    "built_ir": (_ANY, _NONE),
+    "built_ir": (_PM, _NONE),
 }
+
+
+def role_writers(r: str | None) -> tuple:
+    """W4 for an input: the writers its role allows (roles not in ROLE_RULES: a person or a model, or a script for
+    the roles of SCRIPT_ROLES)."""
+    rr = ROLE_RULES.get(r)
+    return rr[0] if rr else _roles_writers(r)
+
+
+def script_judgment(e: dict) -> bool:
+    """SCRIPT_JUDGMENT: a restatement_judgment a script files is the one whose value says the script stated it
+    (`stated_by` is the writer's name), as M1's fixture states its judgment."""
+    v = e["payload"].get("value")
+    return isinstance(v, dict) and v.get("stated_by") == e["writer"].get("name")
+
+
+# 3.2: a refusal names the kind it refuses (`refuses`; a statement where it names none, as every refusal on file
+# does) and reads what an event of that kind may read. A statement's refusal reads what any form of statement may
+# read, and the family whose request it refuses (M6's directed request, refused by the operator family alone).
+STATEMENT_REFUSAL_READS = ("source", *STATEMENT_REFS, "input:operator_family", "input:family", "opening",
+                           "input:fill_rule", "draw", "search", "input:prior_record")
 
 
 def statement_form(e: dict) -> str:
@@ -185,11 +234,18 @@ class State:
         rv, rvd = self._reach_of_reads(e)
         self.reach_v[d], self.reach_vd[d] = max(own_v, rv), max(own_vd, rvd)
 
+    def other_for(self, file: Any) -> "State | None":
+        """The handed-in log a prior_record's `file` names (see names_log), or None."""
+        for k, other in self.others.items():
+            if names_log(file, k):
+                return other
+        return None
+
     def _reach_of_reads(self, e: dict) -> tuple[int, int]:
         rv = rvd = 0
         if role(e) == "prior_record":
             v = e["payload"].get("value") or {}
-            other = self.others.get(v.get("file")) if isinstance(v, dict) else None
+            other = self.other_for(v.get("file")) if isinstance(v, dict) else None
             if other is None:
                 return 2, 2
             od = v.get("event_digest")
@@ -217,6 +273,18 @@ class State:
                 found.add(x)
             todo += [r for r in self.by[x].get("reads", []) if r in self.by and r not in seen]
         return found
+
+
+def names_log(file: Any, handed: str) -> bool:
+    """A prior_record's `file` (a path from the repository root, or relative to it) names the log handed in under
+    `handed` (its name or path) when, leading `./` and `../` parts dropped, it is `handed` or a tail of `handed` at
+    a folder boundary."""
+    if not isinstance(file, str) or not file:
+        return False
+    parts = [x for x in file.replace("\\", "/").split("/") if x not in ("", ".", "..")]
+    tail = "/".join(parts)
+    h = handed.replace("\\", "/")
+    return bool(tail) and (h == tail or h.endswith("/" + tail))
 
 
 def _worse(a: int, b: int) -> int:
@@ -321,16 +389,24 @@ def check_event(e: dict, st: State, line: str | None = None) -> list[dict]:
         add(brk(v0_property(e, x.code), e, x.reason, x.code))
     except (KeyError, TypeError, IndexError, AttributeError) as x:
         add(brk(v0_property(e, "payload"), e, "the payload has the form record.py's rules read", repr(x)))
-    _grammar(e, st, add)
-    _digests(e, st, add)
-    covered = _payload_refs(e, st, add)
-    _p1(e, st, add, covered)
+    # 1.1 of the review: a malformed field is a break (of the property that covers it, G1 where no other does),
+    # never an exception out of the checker or out of Record.append
+    covered: set[str] = set()
+
+    def guarded(f, *args):
+        try:
+            return f(e, st, add, *args)
+        except (KeyError, TypeError, IndexError, AttributeError, ValueError) as x:
+            add(brk("G1", e, f"the payload has the form {f.__name__.lstrip('_')} reads", repr(x)))
+            return None
+    guarded(_grammar)
+    guarded(_digests)
+    covered = guarded(_payload_refs) or set()
+    guarded(_copied_from)
+    guarded(_p1, covered)
     for f in (_compile, _check, _runner_cell, _draw, _search, _job_set, _family, _refusal, _operator, _source,
               _replay, _vary):
-        try:
-            f(e, st, add)
-        except (KeyError, TypeError, IndexError, AttributeError) as x:
-            add(brk("G1", e, f"the payload has the form {f.__name__[1:]} reads", repr(x)))
+        guarded(f)
     seen, uniq = set(), []
     for b in out:
         if b["property"] not in seen:
@@ -344,7 +420,7 @@ RecordError = R.RecordError
 
 def _envelope(e: dict, st: State, add) -> None:
     prev = st.events[-1] if st.events else None
-    if e.get("seq") != len(st.events):
+    if type(e.get("seq")) is not int or e.get("seq") != len(st.events):
         add(brk("L3", e, "seq is the event's place in the log", e.get("seq"), "seq"))
     if e.get("prev") != (prev.get("digest") if prev else None):
         add(brk("L3", e, "prev is the stated digest of the event before", e.get("prev"), "prev"))
@@ -383,8 +459,10 @@ def _envelope(e: dict, st: State, add) -> None:
         add(brk("G1", e, "kind is one of the sixteen", k, "kind"))
         return
     if k == "input":
-        rr = ROLE_RULES.get(role(e))
-        allowed = rr[0] if rr else _ANY
+        allowed = role_writers(role(e))
+        if role(e) == "restatement_judgment" and w["as"] == "script" and isinstance(e.get("payload"), dict) \
+                and not script_judgment(e):
+            allowed = _PM
     else:
         allowed = KIND_WRITERS.get(k, R.WRITER_AS)
     if w["as"] not in allowed:
@@ -398,6 +476,8 @@ def _grammar(e: dict, st: State, add) -> None:
     if k == "refusal":
         if not ("refusals" in p or "code" in p):
             add(brk("G1", e, "a refusal names its refusals or its code", sorted(p)))
+        if p.get("refuses", "statement") not in R.KINDS:
+            add(brk("G1", e, "a refusal names the kind it refuses", p.get("refuses"), "payload.refuses"))
     else:
         miss = [f for f in REQUIRED.get(k, ()) if f not in p]
         if miss:
@@ -408,6 +488,9 @@ def _grammar(e: dict, st: State, add) -> None:
     elif k == "input":
         rr = ROLE_RULES.get(p.get("role"))
         allowed = rr[1] if rr else _NONE
+    elif k == "refusal":
+        named = p.get("refuses", "statement")
+        allowed = STATEMENT_REFUSAL_READS if named == "statement" else KIND_READS.get(named, ())
     else:
         allowed = KIND_READS.get(k)
     if allowed is None:
@@ -441,7 +524,11 @@ def _payload_refs(e: dict, st: State, add) -> set[str]:
     if k == "statement":
         form = statement_form(e)
         src = p.get("source")
-        if src is not None and form != "found":
+        if src is not None and not isinstance(src, str):
+            add(brk("P2", e, "a statement's source is an event digest", type(src).__name__, "payload.source"))
+        elif "refiles" in p and not isinstance(p["refiles"], str):
+            add(brk("P2", e, "a refiling's refiles is an event digest", type(p["refiles"]).__name__, "payload.refiles"))
+        elif src is not None and form != "found":
             covered.add(src)
             if form == "refiling":
                 ref = p.get("refiles")
@@ -471,6 +558,26 @@ def _payload_refs(e: dict, st: State, add) -> set[str]:
 EXEMPT = ("prior_record",)
 
 
+def _copied_from(e: dict, st: State, add) -> None:
+    """L7, the part one log decides: a copy names {seq, event_digest, payload_digest}, reads exactly one
+    prior_record input (whose log it is checked against, logcheck._l7), and its payload outside `copied_from` has
+    that payload digest. A log with no prior_record input therefore holds no copy."""
+    p = e["payload"]
+    if "copied_from" not in p:
+        return
+    cf = p["copied_from"]
+    if not (isinstance(cf, dict) and set(cf) == {"seq", "event_digest", "payload_digest"}):
+        return add(brk("L7", e, "copied_from is {seq, event_digest, payload_digest}", cf, "payload.copied_from"))
+    prs = [r for r in e["reads"] if role(st.by[r]) == "prior_record"]
+    if len(prs) != 1:
+        add(brk("L7", e, "a copy reads exactly one prior_record input, naming the log it is copied from", len(prs),
+                "reads"))
+    body = {k: v for k, v in p.items() if k != "copied_from"}
+    if R.sha256(body) != cf.get("payload_digest"):
+        add(brk("L7", e, "a copy's payload outside copied_from has the payload digest it names", None,
+                "payload.copied_from.payload_digest"))
+
+
 def _p1(e: dict, st: State, add, covered: set[str]) -> None:
     p = e["payload"]
     if role(e) in EXEMPT:
@@ -487,9 +594,16 @@ def _p1(e: dict, st: State, add, covered: set[str]) -> None:
     found = st.in_closure(e["reads"], rest)
     missing = sorted(rest - found)
     # a digest of no event of this log, held by an event that reads a prior_record input, names an event of the log
-    # that input names (L7); it is not checked against that log here
-    if any(role(st.by[r]) == "prior_record" for r in e["reads"] if r in st.by):
+    # that input names (ruling 1.2 of the review): with that log handed in it must be one of its events; not handed
+    # in, it is not checked (the checker notes N2 on the prior_record input)
+    prs = [st.by[r] for r in e["reads"] if r in st.by and role(st.by[r]) == "prior_record"]
+    if prs:
+        others = [st.other_for((x["payload"].get("value") or {}).get("file")) for x in prs]
+        handed = [o for o in others if o is not None]
+        foreign = [d for d in missing if d not in st.by]
         missing = [d for d in missing if d in st.by]
+        if handed:
+            missing += [d for d in foreign if not any(d in o.by for o in handed)]
     if missing:
         add(brk("P1", e, "every event digest a payload holds is in the event's read closure",
                 f"{len(missing)} not (first {missing[0]})", named[missing[0]]))
@@ -521,6 +635,9 @@ def _compile(e: dict, st: State, add) -> None:
                                  "compile_down a source)", sorted(tag(r) for r in rs)))
     elif any(a["kind"] == "source" for a in acc) and form == "one_target":
         add(brk("C1.source", e, "a one_target compile's account is a statement or a variant, not a source (lead 43)", form))
+    elif any(a["kind"] == "source" and st.reach_v.get(a["digest"], 0) != 0 for a in acc):
+        add(brk("C1.source", e, "a source taken as a compile's account reaches no verdict-bearing event (an outcome "
+                                "source is no account)", form))
     elif len(acc) > 1:
         strip = lambda v: R.canonical({kk: vv for kk, vv in v.items() if kk != "label"}) if isinstance(v, dict) else v  # noqa: E731
         if not all(role(a) == "variant" for a in acc) or len({strip(a["payload"]["value"]) for a in acc}) != 1:
@@ -639,9 +756,14 @@ def _operator_meta(e: dict) -> dict:
     return op if isinstance(op, dict) else e["payload"]
 
 
+SUBJECT_ROLES = ("variant", "account_block")
+
+
 def blind_subject(e: dict) -> bool:
-    """O2 and O3 apply to: every event an operator writes, and every account statement a machine writer files."""
-    return (e.get("writer") or {}).get("as") == "operator" or (tag(e) == "statement:account" and is_machine(e))
+    """O2 and O3 apply to: every event an operator writes, every account statement a machine writer files, and
+    every variant or account_block input a script files (ruling 1.8 of the review)."""
+    return (e.get("writer") or {}).get("as") == "operator" or (tag(e) == "statement:account" and is_machine(e)) or \
+        (role(e) in SUBJECT_ROLES and (e.get("writer") or {}).get("as") == "script")
 
 
 def _operator(e: dict, st: State, add) -> None:
@@ -657,7 +779,8 @@ def _operator(e: dict, st: State, add) -> None:
                     {"families": len(fams), "reads": len(e["reads"]), "sources": len(srcs)}, "reads"))
     if not blind_subject(e):
         return
-    if e["kind"] in ("statement", "refusal") and st.first_cell is not None:
+    o2 = e["kind"] in ("statement", "refusal") or (role(e) in SUBJECT_ROLES and e["writer"]["as"] == "script")
+    if o2 and st.first_cell is not None:
         add(brk("O2", e, "filed before the first job set, compile, check or runner cell",
                 f"the first cell is seq {st.first_cell}"))
     r = st.reach(e["reads"])
@@ -666,16 +789,30 @@ def _operator(e: dict, st: State, add) -> None:
 
 
 def _source(e: dict, st: State, add) -> None:
-    if outcome_source(e) and not any(st.by[r]["kind"] in VERDICT_KINDS + ("draw",) or role(st.by[r]) == "prior_record"
-                                     for r in e["reads"]):
+    # O4 asks that an outcome source read at least one verdict-bearing event (another outcome source included), a
+    # draw, or a prior_record input; it does not hold that every outcome the text states is among its reads, because
+    # the package does not read the text (ruling 1.7 of the review)
+    if outcome_source(e) and not any(verdict_bearing(st.by[r]) or st.by[r]["kind"] == "draw"
+                                     or role(st.by[r]) == "prior_record" for r in e["reads"]):
         add(brk("O4", e, "a machine's source that states cells' outcomes reads the cells it was computed from",
                 sorted(tag(st.by[r]) for r in e["reads"]), "reads"))
 
 
 # Section 4.6 (R6): the payload keys replay compares, by kind; every other key of a row's event is named in left_out.
+# This is a declaration of what replay.py compares, not something the log can check; test_record_schema.py holds it
+# to the code (a copy with each compared key changed replays with a row that is not `same`). A runner cell's and a
+# draw's compared keys are every key but the filer's (replay.RUNNER_CELL_META, DRAW_META) and `secs`.
 COMPARED = {"statement": ("text", "content", "content_digest", "block_kind"),
-            "compile": ("spec", "spec_content_digest", "loader_record", "update_component"),
+            "compile": ("spec", "spec_content_digest", "loader_record"),
             "check": ("result", "rerun")}
+
+
+SHA256_HEX = re.compile(r"^[0-9a-f]{64}$")
+
+
+def _meta(kind: str) -> tuple:
+    from .replay import DRAW_META, RUNNER_CELL_META
+    return DRAW_META if kind == "draw" else RUNNER_CELL_META
 
 
 def compared_keys(e: dict, meta: Iterable[str]) -> set[str]:
@@ -688,7 +825,6 @@ def compared_keys(e: dict, meta: Iterable[str]) -> set[str]:
 def _replay(e: dict, st: State, add) -> None:
     if e["kind"] != "replay":
         return
-    from .replay import DRAW_META, RUNNER_CELL_META
     p = e["payload"]
     rows = {key: p.get(key) if isinstance(p.get(key), list) else [] for key in ROW_KINDS.values()}
     allrows = [r for v in rows.values() for r in v]
@@ -726,21 +862,39 @@ def _replay(e: dict, st: State, add) -> None:
         counts[r.get("outcome")] = counts.get(r.get("outcome"), 0) + 1
     if counts != p.get("summary"):
         add(brk("R3", e, "summary counts the rows' outcomes, derived rows included", p.get("summary"), "payload.summary"))
-    want = not uncovered and not any(r.get("outcome") in ("other version", "not recompiled") for r in allrows)
+    # R1 and R4 against what left_out names (ruling 1.3 of the review): the compared keys of the rows' events that
+    # left_out does not name are what the replay compares
+    compared_left, named_compared = 0, 0
+    for kind, key in ROW_KINDS.items():
+        named_lo = lo.get(key) if isinstance(lo.get(key), dict) else {}
+        meta = _meta(kind)
+        for r in rows[key]:
+            d = st.by.get(r.get("event"))
+            if d is None:
+                continue
+            ck = compared_keys(d, meta)
+            compared_left += len(ck - set(named_lo))
+            named_compared += len(ck & set(named_lo))
+    if allrows and compared_left == 0:
+        add(brk("R1", e, "a replay compares something: some compared key of a kind with rows is not left out", None,
+                "payload.left_out"))
+    want = not uncovered and not named_compared and \
+        not any(r.get("outcome") in ("other version", "not recompiled") for r in allrows)
     if p.get("is_replay") is not want:
-        add(brk("R4", e, "is_replay is true exactly when rows cover every kind and none is other version or not "
-                         "recompiled", p.get("is_replay"), "payload.is_replay"))
-    missing = {key: sum(1 for r in rows[key] if r.get("outcome") in ("same", "different") and "replayed_sha256" not in r)
-               for key in rows}
+        add(brk("R4", e, "is_replay is true exactly when rows cover every kind, left_out names no compared key and no "
+                         "row is other version or not recompiled", p.get("is_replay"), "payload.is_replay"))
+    missing = {key: sum(1 for r in rows[key] if r.get("outcome") in ("same", "different") and not (
+        isinstance(r.get("replayed_sha256"), str) and SHA256_HEX.match(r["replayed_sha256"]))) for key in rows}
     missing = {k: n for k, n in missing.items() if n}
     bad_derived = sum(1 for r in derived if not ("recorded" in r and "replay" in r))
     if missing or bad_derived:
-        add(brk("R5", e, "every same or different row holds replayed_sha256; every derived row its two values",
+        add(brk("R5", e, "every same or different row holds replayed_sha256, 64 hexadecimal characters; every derived "
+                         "row its two values",
                 {**missing, **({"derived": bad_derived} if bad_derived else {})}))
     gaps = {}
     for kind, key in ROW_KINDS.items():
         named_lo = lo.get(key) if isinstance(lo.get(key), dict) else {}
-        meta = DRAW_META if kind == "draw" else RUNNER_CELL_META
+        meta = _meta(kind)
         for r in rows[key]:
             d = st.by.get(r.get("event"))
             if d is None or r.get("outcome") not in ("same", "different", "timeout resolved", "timeout on replay"):
@@ -833,4 +987,8 @@ SECTION = {**{p: "4.1" for p in ("L1", "L2", "L3", "L4", "L5", "L6", "L7")},
            **{p: "4.6" for p in ("R1", "R2", "R3", "R4", "R5", "R6", "R7")},
            **{p: "4.7" for p in ("O1", "O2", "O3", "O4")}, **{p: "4.8" for p in ("S1", "S2")}}
 
-PROPERTIES = tuple(SECTION)
+# every identifier a break can carry, sub-identifiers included (C2.v0 is record.py's own rule on what a check reads,
+# one compile and the family of a one_target compile, or one built_ir input)
+SUB_IDS = ("P3.target", "P3.question", "P3.vary", "C1.account", "C1.source", "C1.several", "C2.v0", "C2.form",
+           "C2.rerun", "C2.ledger", "C2.indices", "C3.runner", "C3.world", "C3.account", "C3.verdict")
+PROPERTIES = tuple(SECTION) + SUB_IDS

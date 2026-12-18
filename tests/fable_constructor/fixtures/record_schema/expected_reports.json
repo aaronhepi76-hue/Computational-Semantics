@@ -1,21 +1,97 @@
 {
- "what": "What the checker (record schema 1) was expected to report on each log, filed before it was run on the logs the drivers write again. Counts of breaks by property. For the six logs on file, the expectation is section 7.2 of the 15 specification (as committed in 375abb0) with the breaks that the rulings on its reading add (A3: an R6 break on every replay; A5 (ii): O4 on phase C seq 5; A6: R1 and R4 on M8's replay, which leaves the checks out with no reason and says is_replay true). The checker had been run once on the six logs on file before this file was written, while it was being built; the M8 R1 and R4 lines were noticed from that run, not foreseen. For the logs the changed drivers write, the expectation is section 7.3: no break.",
+ "what": "What the checker (record schema 1) was expected to report on each log, filed before it was run on the logs the drivers write again. Counts of breaks by property. For the six logs on file, the expectation is section 7.2 of the 15 specification (as committed in 375abb0) with the breaks that the rulings on its reading add (A3: an R6 break on every replay; A5 (ii): O4 on phase C seq 5; A6: R1 and R4 on M8's replay, which leaves the checks out with no reason and says is_replay true). The checker had been run once on the six logs on file before this file was written, while it was being built; the M8 R1 and R4 lines were noticed from that run, not foreseen. For the logs the changed drivers write, the expectation is section 7.3: no break. Second round (the rulings on the review of the build), filed before the checker was run on any log this round changes: the logs on file are expected to report as before (on_file unchanged); each log a milestone's test writes again is expected to report the breaks and notes its entry in written_again gives, and tests/fable_constructor/conforms.py asserts it (assert_conforms takes the entry's name). N2 is never expected: a log with a prior_record input is checked with the other log handed in. The N1 counts of M5 and M6 are the first version's expectation, not yet seen in a report.",
  "on_file": {
-  "tests/fable_constructor/fixtures/m7/report/m7_record.jsonl.xz": {"P3.question": 420, "C9": 88, "C2.form": 420},
-  "tests/fable_constructor/fixtures/m7/report/m7_longcap_record.jsonl.xz": {"P3.question": 20, "C9": 20, "C2.form": 20, "C2.rerun": 20},
-  "tests/fable_constructor/fixtures/m7/report_run3/m7_record.jsonl.xz": {"P3.question": 440, "C9": 88, "C2.form": 440},
-  "tests/fable_constructor/fixtures/m8/report/m8_record.jsonl.xz": {"P2": 43, "R5": 1, "R6": 1, "R1": 1, "R4": 1},
-  "tests/fable_constructor/fixtures/m10/record/phase_a.log": {"C3.runner": 2768, "W4": 1, "R5": 1, "R6": 1},
-  "tests/fable_constructor/fixtures/m10/record/phase_c.log": {"R5": 1, "R6": 1, "O4": 1}
+  "tests/fable_constructor/fixtures/m7/report/m7_record.jsonl.xz": {
+   "P3.question": 420,
+   "C9": 88,
+   "C2.form": 420
+  },
+  "tests/fable_constructor/fixtures/m7/report/m7_longcap_record.jsonl.xz": {
+   "P3.question": 20,
+   "C9": 20,
+   "C2.form": 20,
+   "C2.rerun": 20
+  },
+  "tests/fable_constructor/fixtures/m7/report_run3/m7_record.jsonl.xz": {
+   "P3.question": 440,
+   "C9": 88,
+   "C2.form": 440
+  },
+  "tests/fable_constructor/fixtures/m8/report/m8_record.jsonl.xz": {
+   "P2": 43,
+   "R5": 1,
+   "R6": 1,
+   "R1": 1,
+   "R4": 1
+  },
+  "tests/fable_constructor/fixtures/m10/record/phase_a.log": {
+   "C3.runner": 2768,
+   "W4": 1,
+   "R5": 1,
+   "R6": 1
+  },
+  "tests/fable_constructor/fixtures/m10/record/phase_c.log": {
+   "R5": 1,
+   "R6": 1,
+   "O4": 1
+  }
  },
  "written_again": {
-  "M1 record (m3_driver.build_m1_record, with the vary)": {},
-  "M3's second recorded run (m3_driver.build_m2_record)": {},
-  "M4 (m4_driver.build_record, run_replay)": {},
-  "M5 (its copies of M1's and M4's records, with its pair families)": {},
-  "M6 (m6_driver.build_record, run_replay)": {},
-  "M6b (m6b_driver.build_record, run_searches, run_replay)": {},
-  "M9 (m9_driver.build_record, run_replay)": {}
- },
- "notes_expected": {"M5": "N1 on its pair families (8)", "M6": "N1 on its pair families (7)"}
+  "M1 record (test_m3: m3_driver.build_m1_record, with its replay and vary)": {
+   "breaks": {},
+   "notes": {}
+  },
+  "M3's second recorded run (test_m3: m3_driver.build_m2_record)": {
+   "breaks": {},
+   "notes": {}
+  },
+  "M4 (test_m4: m4_driver.build_record, run_replay)": {
+   "breaks": {},
+   "notes": {}
+  },
+  "M5's copy of M1's record, with its pair families (test_m5)": {
+   "breaks": {},
+   "notes": {
+    "N1": 8
+   }
+  },
+  "M5's copy of M4's record (test_m5)": {
+   "breaks": {},
+   "notes": {}
+  },
+  "M6 (test_m6: m6_driver.build_record, run_replay)": {
+   "breaks": {},
+   "notes": {
+    "N1": 7
+   }
+  },
+  "M6b (test_m6b: m6b_driver.build_record, run_searches, run_replay)": {
+   "breaks": {},
+   "notes": {}
+  },
+  "M7's live record (test_m7, the long test)": {
+   "breaks": {},
+   "notes": {}
+  },
+  "M8's reference run (test_m8)": {
+   "breaks": {},
+   "notes": {}
+  },
+  "M8's trial run (test_m8)": {
+   "breaks": {},
+   "notes": {}
+  },
+  "M9 (test_m9: m9_driver.build_record, run_replay)": {
+   "breaks": {},
+   "notes": {}
+  },
+  "M10's fixture run, phase A (test_m10)": {
+   "breaks": {},
+   "notes": {}
+  },
+  "M10's fixture run, phase C, phase A handed in (test_m10)": {
+   "breaks": {},
+   "notes": {}
+  }
+ }
 }

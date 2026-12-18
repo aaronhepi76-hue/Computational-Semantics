@@ -82,11 +82,12 @@ def record_check(rec: Record, family_digest: str) -> list[str]:
     st = S.State()
     bad = []
     for e in rec.events:
-        if S.blind_subject(e) and e["kind"] in ("statement", "refusal"):
+        if S.blind_subject(e):      # the review's 1.8: a script's variant and account_block inputs too
             out: list[dict] = []
             S._operator(e, st, out.append)
             bad += [f"seq {e['seq']}: {b['property']}: {b['required']}" for b in out]
-            if e["writer"]["as"] == "operator" and family_digest not in e["reads"]:
+            if e["writer"]["as"] == "operator" and e["kind"] in ("statement", "refusal") \
+                    and family_digest not in e["reads"]:
                 bad.append(f"seq {e['seq']}: reads a family of operators other than {family_digest}")
         st.add(e)
     return bad

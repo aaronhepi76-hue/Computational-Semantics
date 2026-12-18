@@ -19,14 +19,14 @@ import os
 import sys
 from typing import Any
 
-from . import record as R
 from . import schema as S
 
 CHECKER_FILE = os.path.abspath(__file__)
 
 
 def _open(path: str):
-    return lzma.open(path, "rt", encoding="ascii") if path.endswith(".xz") else open(path, encoding="ascii")
+    """Binary: a line that is not ASCII is an L1 break, not an error out of the reader."""
+    return lzma.open(path, "rb") if path.endswith(".xz") else open(path, "rb")
 
 
 def file_sha256(path: str) -> str:
@@ -40,8 +40,9 @@ def head_path(path: str) -> str:
 
 def check_log(path: str, head: dict | None = None, priors: dict[str, dict] | None = None,
               known: dict | None = None, repo: str | None = None) -> dict:
-    """The report of section 6.2 for the log at `path`. `priors` maps a file as a prior_record names it to the
-    report of that log (check_log's own output, with its `_state`); `known` is the breaks-on-file entry for this
+    """The report of section 6.2 for the log at `path`. `priors` maps the name or path of a handed-in log to its
+    report (check_log's own output, with its `_state`); a prior_record names it when its `file` is that name or a
+    tail of it (schema.names_log), and a prior_record naming none of the logs handed in is an L7 break; `known` is the breaks-on-file entry for this
     log ({"breaks": [{property, seq}, ...]}) or None."""
     priors = priors or {}
     st = S.State(others={k: v["_state"] for k, v in priors.items()})
@@ -50,9 +51,12 @@ def check_log(path: str, head: dict | None = None, priors: dict[str, dict] | Non
     n = 0
     with _open(path) as f:
         for i, raw in enumerate(f):
-            line = raw.rstrip("\n")
+            line = raw.decode("utf-8", errors="replace").rstrip("\n")
             if not line.strip():
                 continue
+            if not raw.isascii():
+                breaks.append({"property": "L1", "seq": None, "digest": None, "tag": None, "path": f"line {i + 1}",
+                               "required": "each line is ASCII", "found": "a byte outside ASCII"})
             try:
                 e = json.loads(line)
             except json.JSONDecodeError as x:
@@ -116,8 +120,12 @@ def _l7(e: dict, st: S.State, priors: dict, notes: list) -> list[dict]:
     v = e["payload"].get("value")
     if not isinstance(v, dict) or set(v) != {"event_digest", "file", "seq", "sha256"}:
         return [S.brk("L7", e, "a prior_record names {event_digest, file, seq, sha256}", v, "payload.value")]
-    other = priors.get(v["file"])
+    other = next((rep for k, rep in priors.items() if S.names_log(v["file"], k)), None)
     if other is None:
+        if priors:
+            # ruling 1.2 of the review: a log was handed in, and it is not the one this input names
+            return [S.brk("L7", e, "the log handed in is the one the prior_record names", sorted(priors),
+                          "payload.value.file")]
         notes.append({"note": "N2", "seq": e["seq"], "why": f"L7 not checked: {v['file']} was not handed in"})
         return []
     out = []
@@ -129,15 +137,16 @@ def _l7(e: dict, st: S.State, priors: dict, notes: list) -> list[dict]:
     ost: S.State = other["_state"]
     for c in st.events:
         cf = c.get("payload", {}).get("copied_from") if isinstance(c.get("payload"), dict) else None
-        if cf is None:
+        # a copy is checked against the log of the prior_record it reads, and no other (ruling 1.6 of the review);
+        # its form, its one prior_record read and its payload digest are schema._copied_from's
+        if not isinstance(cf, dict) or e["digest"] not in (c.get("reads") or []):
             continue
         src = ost.by.get(cf.get("event_digest"))
         body = {k: x for k, x in c["payload"].items() if k != "copied_from"}
-        ok = src is not None and src.get("seq") == cf.get("seq") and src["payload"] == body and \
-            R.sha256(body) == cf.get("payload_digest") and e["digest"] in c.get("reads", [])
+        ok = src is not None and src.get("seq") == cf.get("seq") and src["payload"] == body
         if not ok:
-            out.append(S.brk("L7", c, "a copy holds the payload of the event it names in the other log and reads the "
-                                      "prior_record", cf, "payload.copied_from"))
+            out.append(S.brk("L7", c, "a copy holds the payload of the event it names in the log of the prior_record it "
+                                      "reads", cf, "payload.copied_from"))
     return out
 
 

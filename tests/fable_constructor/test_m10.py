@@ -496,11 +496,90 @@ def test_a_rate_replays_from_its_seeds():
 
 # ------------------------------------------------------------------------------------------------ what waits for replies
 
-@pytest.mark.skip(reason="reads the replies and the readers' statements, not yet on file (steps 5 to 10)")
-def test_phase_a():
-    pass
+def _driver(args: list[str], files: str, cwd: str) -> str:
+    env = {**os.environ, "PYTHONPATH": os.path.join(REPO, "src"), "M10_OUT": files}
+    r = subprocess.run([PY, os.path.join(M10, "m10_driver.py"), *args, "--files", files], capture_output=True, text=True,
+                       env=env, cwd=cwd, timeout=1800)
+    assert r.returncode == 0, r.stderr[-3000:]
+    return r.stdout
 
 
-@pytest.mark.skip(reason="reads the opened world, not yet on file (step 13)")
-def test_phase_c():
-    pass
+def _fixture_run(tmp: str) -> tuple[str, str]:
+    """A whole run on fixture files, never the repository's: the reading's `fen` sealed as a sealing session would
+    (kinds renamed by the rule), its trial reply as p1's and as the outside arm's po1's, three passages of it marked,
+    a round-2 reply, and readers: the reading's reader's statements (p1r1a, p1r2a, po1r1a, the last with a
+    quotation found nowhere), the weight moved to the mother (p1r1b), and `fen` itself, kinds renamed (p1r2b)."""
+    folder, files = os.path.join(tmp, "sealed"), os.path.join(tmp, "files")
+    os.makedirs(files)
+    _run_seal(["salt", folder], tmp, files)
+    w = open(os.path.join(M10, "brought_in_reading", "world_by_sheet.l5"), encoding="utf-8").read()
+    w = "\n".join(ln for ln in w.split("\n") if not ln.startswith("#"))
+    _run_seal(["capture", folder], tmp, files, stdin=json.dumps({"result": "```\n" + w + "```\n"}))
+    assert _run_seal(["check", folder, "--try", "1"], tmp, files).startswith("accepted ")
+    _run_seal(["draw", folder, "R1", "T1", "T2", "T3"], tmp, files)
+    reply = open(os.path.join(M10, "brought_in_reading", "reply_p1_r1.txt"), encoding="utf-8").read()
+    os.makedirs(os.path.join(files, "replies"))
+    os.makedirs(os.path.join(files, "requests"))
+    kinds = json.load(open(os.path.join(files, "records", "kinds.json")))["kinds"]
+    marked = ["Broods with rust fathers counted in larger numbers, to pin down the drive strength.",
+              "The sex of each young in the broods, in case the drive also skews sex ratio.",
+              "Survival of chalk young in later years, to see if the cost changes as chalk becomes common."]
+    for arm, t in (("", "1"), ("o", "o1")):
+        open(os.path.join(files, "replies", f"p{t}_r1.txt"), "w", encoding="utf-8").write(reply)
+        json.dump(RQ.apply(arm, 1, reply, marked, kinds), open(os.path.join(files, "requests", f"p{t}.json"), "w"))
+    _run_seal(["draw", folder, "R2_1", "R2_o1"], tmp, files)
+    _driver(["round2", "1"], files, tmp)
+    open(os.path.join(files, "replies", "p1_r2.txt"), "w", encoding="utf-8").write("The records fit the drive. " + reply)
+    _driver(["sheets"], files, tmp)
+    rd = open(os.path.join(M10, "brought_in_reading", "reader_p1_r1_a.txt"), encoding="utf-8").read()
+    os.makedirs(os.path.join(files, "readers"), exist_ok=True)
+    p = F.parse_one(w)
+    fen = D.rename_world_text(w, D.renaming(p)).replace("world fen", "world W1")
+    for name, text in (("p1_r1_a", rd), ("p1_r1_b", rd.replace("weight father C 9", "weight mother C 9")),
+                       ("p1_r2_a", rd), ("p1_r2_b", "```\n" + fen.strip() + "\n```\n"),
+                       ("po1_r1_a", rd.replace("transmit mother 1", "transmit mother 1   # \"not in the text\""))):
+        open(os.path.join(files, "readers", name + ".txt"), "w", encoding="utf-8").write(text)
+    return folder, files
+
+
+def test_phase_a_and_c_on_fixture_files(tmp_path):
+    """The phase commands on a fixture run (section 22.7): the record loads; operator outputs precede every cell;
+    each arm's tables hold its own accounts and record sets; the accounts by rule; the cells replay the same and the
+    sealed draws are listed, not replayed; the readings and orders agree; `fen` filled is kept under the criterion
+    named; in phase C the openings match and every phase-A draw of the sealed world is re-drawn the same from it."""
+    tmp = str(tmp_path)
+    folder, files = _fixture_run(tmp)
+    _driver(["phase-a-statements"], files, tmp)
+    st = json.load(open(os.path.join(files, "report", "phase_a_statements.json")))
+    assert st["statements"]["sets"]["main"] == ["R1", "R2_1.1", "R2_1.2", "T1", "T2", "T3"]
+    assert st["statements"]["sets"]["outside"] == ["R1", "R2_o1.1", "R2_o1.2", "T1", "T2", "T3"]
+    assert not os.path.exists(os.path.join(files, "draws", "T1.json"))
+    _run_seal(["release", folder, "T1", "T2", "T3"], tmp, files)
+    _driver(["phase-a-cells"], files, tmp)
+    rec = Record.load(os.path.join(files, "record", "phase_a.log"))
+    fam = [e for e in rec.inputs("operator_family") if e["writer"]["as"] == "script"][0]
+    assert variation.record_check(rec, fam["digest"]) == []
+    accounts = [e for e in rec.of_kind("statement") if e["payload"]["block_kind"] == "account"]
+    assert all(e["writer"]["name"] == "m10 accounts by rule" for e in accounts)
+    rep = json.load(open(os.path.join(files, "report", "phase_a.json")))
+    assert set(rep["replay"]) == {"same", "sealed, not replayed"} and rep["replay"]["sealed, not replayed"] == 8
+    for key, cs in rep["cells"].items():
+        arm = key.split()[0]
+        assert all(c["account"].startswith("PO1" if arm == "outside" else "P1R") for c in cs), key
+    assert all(v["readings_orders_agree"] for v in rep["relations"].values())
+    named = rep["survivors"]["criterion_named"]
+    for rd in ("any", "single"):
+        assert rep["survivors"]["arms"]["main"][f"{named} {rd}"]["kept"] == [f"P1R2b.W1.fill.{rd}"]
+    _run_seal(["open", folder, "--try", "1"], tmp, files)
+    _driver(["phase-c", "--runs", "2", "--rate-sets", "20", "--workers", "1"], files, tmp)
+    pc = json.load(open(os.path.join(files, "report", "phase_c.json")))
+    assert pc["tries"] == {"1": {"matches": True, "accepted": True}}
+    assert pc["draws_replayed"] and all(r["same"] for r in pc["draws_replayed"])
+    Record.load(os.path.join(files, "record", "phase_c.log"))
+
+
+def test_driver_digests_before_replies():
+    """22.3: parts_m10.py and m10_driver.py as filed before the first reply was read."""
+    d = json.load(open(os.path.join(M10, "code_digests_before_replies.json")))
+    for f, h in d["files"].items():
+        assert hashlib.sha256(open(os.path.join(REPO, f), "rb").read()).hexdigest() == h, f

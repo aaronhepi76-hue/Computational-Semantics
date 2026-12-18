@@ -1,0 +1,7 @@
+{
+ "what": "code digests filed before the first reply is read (14 specification, 22.3)",
+ "files": {
+  "tests/fable_constructor/fixtures/m10/parts_m10.py": "53706223b230cd5074c193b0f10cffd97716ef6f548dda7968cbe9341b050e02",
+  "tests/fable_constructor/fixtures/m10/m10_driver.py": "1de1ec719be867c57188c6e06c3fc8080721e443967fd97b139b8c3f19b92d17"
+ }
+}

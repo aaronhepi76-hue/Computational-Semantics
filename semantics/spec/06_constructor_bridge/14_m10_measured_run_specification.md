@@ -1537,3 +1537,49 @@ On 2026-12-18 the owner allowed one outside model service, to be used as much as
 - `parts_m10.py` and the driver's phase commands are written before step 6, and their digests filed then (22.3).
 - The first-stater and shown tables (14.1, "First stater and shown") and "Parts and the world's renaming" are tested
   with `parts_m10.py`.
+
+### 22.7 The driver's phase commands, before any reply was read (2026-12-18, stage 4)
+
+Written by the M10 build agent after steps 1 to 5 of the main arm had run and before it read any reply; the digests of
+`parts_m10.py` and `m10_driver.py` are in `code_digests_before_replies.json`, committed before the requests of step 6
+were marked. A later change to either file is listed by the phase-A record's code-digest source (12.1 item 8) with
+`code_changes.json`, which says why.
+
+- **Commands.** `phase-a-statements` (step 11a: 12.1 items 1 to 8), `phase-a-cells` (step 11c: items 1 to 13, the
+  record rebuilt from item 1), `phase-c` (step 14), `digests-before-replies`. Each takes `--files <dir>` for the run's
+  files (default: the fixture folder), so that the test runs them on a fixture run in a scratch folder; the driver
+  imports nothing that reads the sealed folder (it carries its own copy of `seal_m10`'s design renaming and of the
+  example world's extraction, asserted by the test).
+- **Each arm's tables have the record sets of its own requests**: R1, that arm's R2 sets in order, T1 to T3 (22.5 put
+  the outside arm's accounts in tables of their own; its R2 sets are kept out of the main arm's tables too, so that
+  nothing the outside arm asked for can change the main arm's survivors).
+- **A set the draw refuses** is filed as refused and is not a world of the tables (5.3 lists it as not met).
+- **K1 fills nothing**, so its cells are computed once per arm; its `family` input is filed under each reading of
+  "found" so that every table has both, and the report lists it under `any`.
+- **K3's law is computed for each record set's design.** The refits are drawn once per fill output, at the refit design
+  of 22.2 (seeds and design filed as a second `seeds` and `draw_design` input, since a draw reads exactly one of each);
+  the reader world is refilled from each with the lines that come from words under that output's reading kept (at
+  step 0's table every line was free, the fixture worlds carrying no quotations), and the normal law of each statistic
+  is computed under the design of the set the cell is on. Statistics are those of 7.2 for that design; a statistic the
+  refills do not give falls back to the account's own moments.
+- **A cell is computed from the record alone** (`compute_cell`: the world statement, the draw, and for K3 the reader
+  world, its words and the refits' draws), so the replay runs the same function; replay of a refit draw draws again from
+  the fill output's statement.
+- **A world with every survive and start line from words** has no fill output under that reading (section 8: "or none
+  ... under which nothing is replaced"), so it is in no K2 or K3 table; the report's notes list each.
+- **Phase C as built** files: the `prior_record` input, each try's `sealed_world` copied with `copied_from`, an `opening`
+  per try, the opened world's statement (`sealed_by`) or its refusal, the phase-A draws re-drawn from H and compared
+  (a `source` holding the rows), and the controls of 11.6 and the comparison of 11.5 as a `source` holding their
+  results. *Not as 12.2 item 6 says:* the controls' own draws, accounts and cells are not filed one by one, only their
+  results; H's one-part replacements are listed per survivor part, not run through the table. H's table is drawn at
+  22.2's size (200 runs). These are said again in the report.
+- **Not built:** 10.3's `accommodation`, and 10.4's comparison of the two readers by state on the record sets (by
+  content digest and by mechanism parts is built). Ties among kept accounts and each failing world's operator
+  neighbours holding on its failing held-out set are reported.
+- **Tested** on a fixture run (`test_phase_a_and_c_on_fixture_files`): the reading's `fen` sealed as a sealing session
+  would, its trial reply as p1's and po1's, three passages marked, a round-2 reply, five reader replies (one of them
+  `fen` itself, kinds renamed). It asserts that the record loads, the operator outputs precede every cell, each arm's
+  cells are its own, every account is by rule, the replay gives `same` for every cell and refit and lists the eight
+  sealed draws as not replayed, the readings and orders agree, the filled `fen` is the one account kept under the
+  criterion named in each reading, the opening matches, and every phase-A draw of the sealed world is re-drawn the
+  same in phase C.

@@ -2,7 +2,7 @@
 title: "Constructor bridge 12: specification of milestone M8, the parser: a sheet that hands a reader words and the language, and a script that lists the sentences no line quotes"
 created: 2026-12-17
 status: draft
-revised: "2026-12-18, stage 2 (LLM-assisted): the reading's findings answered by the rulings of stage 2, in the body and in section 12; the sheet now says which lines each block has, that ids are distinct and that a block naming a set-aside block is set aside"
+revised: "2026-12-18, stage 2 (LLM-assisted): the reading's findings answered by the rulings of stage 2, in the body and in section 12; the sheet now says which lines each block has, that ids are distinct and that a block naming a set-aside block is set aside. 2026-12-18, fix round 1 (LLM-assisted): the review of the build answered by the rulings of the round, in the body, in section 13 (corrected where it said more than the run shows) and in section 14"
 method: "LLM-assisted. Written by the agent that builds M8, before any M8 code and before any reader is started, from M8's text in 02_milestones.md (its rules, the first case and M8 itself), the parts of 03_evidence_from_build_sessions.md M8 cites (X018 and X019, the reader's cost in section 1, the table of claims), audit 15's F7 (semantics/audit/15_construction_side/02_what_the_code_builds.md), sections 1, 4.1 to 4.3, 7 and 9 of 01_bridge_theory.md, the M2 specification (its opening sections, sections 2 and 3), the M4 specification (sections 2 and 3), the M3 as-built file, the M5 specification and src/fable_constructor/retention.py, the parsers and accounts on file (tests/fable_constructor/fixtures/m2/, m4/, brought_in/x008/) and the brief of the build. The owner's remarks on writing for a model reader are those the brief records. Nothing here is approved; it changes nothing in the canonical text, the kernel, the harness tests or the other files of the proposal."
 sources:
   - semantics/spec/06_constructor_bridge/02_milestones.md
@@ -36,7 +36,11 @@ written without the answer"; C023), and nothing it reports tests what theory 4.2
 wrong ("Two keyless parsers of one text whose statements differ by more than the parser and the answer holder
 differ"): no reader here is keyless. Every world a reader writes is a conjecture and unadmitted (M2 spec, decisions
 12 and 12a). M8's text leaves out "any claim of independence from the answer"; the report opens with this paragraph.
-[Marr:A]
+(Added after the review of the build, fix round 1:) No one has judged whether a reader's account restates X008's or
+the other reader's, so the comparisons (c1) to (c4) and the pool rows say which accounts agree in text, value, sign and
+behaviour, and nothing on whether agreement is restatement. The sheet's own example of a world line ("for forty
+generations", `run 40`) is the run length of X008's worlds W0 to W6, which one reader (R1) then wrote in both its
+worlds. [Marr:A]
 
 M8 builds a sheet and a script, runs neither reader, and runs on what the readers send back the language's parser,
 the runners, the checker where an account reaches it, and M5. "M8" is the milestone's text in `02_milestones.md`;
@@ -70,10 +74,11 @@ choice this specification is written under and is marked **(the specification's 
 | `tests/fable_constructor/fixtures/m8/reference_reply.txt` | the reference reply of section 6.2, written before any reader runs |
 | `tests/fable_constructor/fixtures/m8/quote_cases.txt` | the quoting cases of section 6.3, written before the script first runs |
 | `tests/fable_constructor/fixtures/m8/checker_case.txt` | two accounts that exercise the checker route (section 6.5) |
-| `tests/fable_constructor/fixtures/m8/expected_m8.json` | every expectation of section 6 as data, filed and committed before the script, the driver or any reader runs |
+| `tests/fable_constructor/fixtures/m8/expected_m8.json` | every expectation of section 6 as data, committed before any reader was started (section 6 says what the history shows of the order) |
 | `tests/fable_constructor/fixtures/m8/start_readers.txt` | what the orchestrating session does (section 5) |
 | `tests/fable_constructor/fixtures/m8/replies/` | `reader_1.txt`, `reader_2.txt` and `started_with.json`, written by the orchestrating session (section 5) |
-| `tests/fable_constructor/fixtures/m8/report/` | `report.json` and `report.txt`, written by the driver after the replies are on file (section 7) |
+| `tests/fable_constructor/fixtures/m8/report/` | `report.json` and `report.txt`, written by the driver after the replies are on file (section 7), with `cells.json`, the record (`m8_record.jsonl.xz` and its head), `description.json` (decision 22) and, from fix round 1, `first_run/cells.json.xz` (the first run of record's cells) |
+| `tests/fable_constructor/fixtures/m8/cases/` | fix round 1: `apostrophe.txt` (a quotation that ends before an apostrophe), `several_claims.txt` ((c1b) and (c2) under both rules), `marks.txt` (`no_receipt` decided by a quantity's text) |
 | `tests/fable_constructor/test_m8.py` | the test: the parts that need no reply run always; the parts that read replies are skipped, saying so, until both are on file |
 | `tests/fable_constructor/fixtures/brought_in/m8_audit/my_reply.txt` | the trial reply (ruling 8 of stage 2): the reply the reader of this specification wrote to the sheet, copied unchanged, with a manifest entry |
 
@@ -403,7 +408,10 @@ content or identity (M2 decision 15).
 The script reads the sheet's units from `units.json`, the sheet from `sheet.txt`, and which blocks are refused from
 `lang_m4.parse` of the statements text followed by `lang_m4.resolve`; it reads nothing else. The rule is the function
 `quote_listing(texts, units, reply, sheet)`, which takes any texts, any list of units and a reply and returns the two
-readings under the names above (ruling 11); `listing(reply)` calls it on M8's sheet. *Why:* M8: "a script that lists the sentences no line quotes"; the other keys
+readings under the names above (ruling 11); `listing(reply)` calls it on M8's sheet and adds `read_from`: the script,
+`units.json` and `sheet.txt`, each by path and sha256 (fix round 1, ruling 6). The record names the same three files on
+each reply's source event (decision 11 item 4), so M8's list can be made again from the record: the reply's text is
+the source, and the script and the units are the files of those digests. *Why:* M8: "a script that lists the sentences no line quotes"; the other keys
 are what a quotation can show beside it (where a line comes from no words, where a reader misquoted).
 
 ## 4. How a reply is filed and what is run on it
@@ -424,7 +432,10 @@ are what a quotation can show beside it (where a line comes from no words, where
    (which it calls for `predicts next` claims), M1's `lang1_m1.py`, X008's `lang1b.py` and `lang1.py`, and the
    driver; and M4's `tolerance` input (`1/1000000000`, writer X009, as M4's driver files it);
 4. for each reply: a `source` event (language `reply`) holding the whole reply and its sha256, reading the sheet's
-   event, writer the reader (decision 12). M2's table of event kinds gives a source no reads; this one reads the
+   event, writer the reader (decision 12); from fix round 1 its payload also names the reply's table prefix
+   (`table_prefix`) and the quoting rule's ref (`quoting`: `quotes_m8.py` with `units.json` and `sheet.txt` as data
+   files; ruling 6), and the parser's ref on every statement lists `quotes_m8.py` among its data files, since the
+   script cuts the statements text a statement is parsed from (decision 7). M2's table of event kinds gives a source no reads; this one reads the
    sheet's source, which `record.py` allows, so that the record says what the reader was answering (B7). Then a
    `statement` event for each parsed block, in the order worlds, problems, accounts, each kind in the order of the
    text (so that each reads, filed before it, the statements its references resolve to: a problem the worlds of its
@@ -440,8 +451,10 @@ and readings are not inputs"): a reply is a source and its blocks statements, wh
 are conjectures written by a model (M2 decision 12a).
 
 **Decision 12 (the reader as writer). (The specification's own**, theory 9 item 2, for the boundary.) Each reader is
-a writer `{"name": "M8 reader <n>, a fresh agent started by the orchestrating session with the sheet alone", "as":
-"model"}`; its acceptor is `null`. The record requires a boundary tag a model states (M2 decision 13); the sheet does
+a writer `{"name": "M8 reader <n>, a fresh agent started by the orchestrating session with the sheet as its one
+message (replies/started_with.json)", "as": "model"}` (reworded in fix round 1, review 2.5: a reader had, beside the
+sheet, what the client adds, which cannot be seen, so the name no longer says "the sheet alone"); its acceptor is
+`null`. The record requires a boundary tag a model states (M2 decision 13); the sheet does
 not ask the reader for one (decision 5: no form beyond the language), so the M8 build agent states `inside_beta` for
 the reader's events, as the M3 to M6b build agents did for theirs ("not a judgment"), and the reply's source event
 records `"boundary_stated_by": "the M8 build agent, not the reader"`. A compiled reader account's
@@ -455,7 +468,10 @@ one the earlier milestones would give; the field says who stated it.
 `lang_m2`; M4 spec 2) and resolved alone: `lang_m4.resolve([("reply", blocks)])`, so a reference resolves
 only to a block of the same reply, earlier or later, as M2 decision 9 gives within one source. Each reply is resolved
 apart from the other and from X008's statements. A block refused for any reason is a `refusal` event and enters
-nothing else. *Why:* the sheet says ids refer to blocks of the same reply; a reader saw no other block, so a
+nothing else. `lang_m4`'s version string is `lang_m4 2` from fix round 1 (ruling 9, review 3.1): `lang_m4.resolve`
+refuses more since `lang_m2 3` (decision 1), and no stored record or digest of an earlier milestone names
+`lang_m4.py`'s digest, so the string was raised; the parser's ref on each statement records it and, as `over`, the
+version of `lang_m2` beneath it. *Why:* the sheet says ids refer to blocks of the same reply; a reader saw no other block, so a
 reference to an id it never saw is not to be resolved to X008's block of that name; two readers' `W1`s are different
 worlds, and resolving them together would refuse one as `duplicate_id`.
 
@@ -516,7 +532,9 @@ M4's runner); X008's part B runner is the one that defines the claim (M2 decisio
 Ob and Cb with, so X's cells here must equal M3's part B cells (section 6.4). The textual mark follows M2 decision 14's
 rule (a verdict fixed by how the runner is written); M5 marked Gb's cells by a stated identity (`stated_marks.json`)
 because M3's part B cells carry no such runner part; here the rule is textual and covers any reader account that
-writes the same ratio.
+writes the same ratio. The mark is decided by the quantity's text (fix round 1, review 2.10): the same quantity with
+its factors in another order carries none, for `follows change` here and for `predicts next` by M4's rule
+(`runner_m4.GRAIN_STEP`); `cases/marks.txt` has both, and the test asserts each.
 
 **Decision 17 (an undecided cell).** M4's runner can return `unevaluable` (M4 decision 17), which M5's
 `runner_relation` does not read (its verdicts are `holds`, `fails`, `not applicable`, `read`). In the plain table
@@ -576,7 +594,14 @@ decisions 16 and 17), with marks as M5 gives them (`no_receipt`; M4's origin mar
 | **pool** | every parsed account of every reply, and X.Gb, X.Ob, X.Cb | the pool's worlds | each world alone; F1; each reply's worlds; each family a parsed problem states; the whole pool |
 
 In an **as written** table, a cell whose world is not in the family the claim names enters as `not applicable`
-(reason: outside the claim's family); the filed pool cell is unchanged. *Why:* "M5 is run on each reader's accounts"
+(reason: outside the claim's family); the filed pool cell is unchanged. From fix round 1 (ruling 2), each as-written
+table is also given under a second rule, added after the result under the first was seen and marked so in the report:
+a claim whose family does not hold the world is **left out** of that world's verdicts, and an account none of whose
+claims names a family holding the world is not comparable there (computed by `retention.world_state` and
+`retention.set_state` on the claims left in; `retention.runner_relation` is not used for it, since it asks for a cell
+of every claim in every world). Under the first rule, reading (i) is "not comparable" in every world for any account
+whose claims are over separate families. The report gives both and asserts neither; which rule an as-written table
+should use is the owner's (section 9). *Why:* "M5 is run on each reader's accounts"
 (M8): as written, a claim says nothing about a world outside its family, which theory 9 item 11 calls a claim that
 does not apply; on the pool, accounts are compared on common worlds. All non-empty subsets of a reader's worlds may
 number more than a million; the subsets are chosen by a rule filed now, before any reply's size is known.
@@ -596,8 +621,13 @@ with the runner (M5 decision 20) is for F1's parts A and B only.
   (The content digest covers the family id, which in each reply names that reply's own family.) The key compares
   text, not claims: it holds the kinds, the `words:` and `unchecked:` lines and the quantity's name, so two accounts
   with one expression under two names differ by it (B6).
-- **(c1b) Expressions.** An account's **expression key**: the canonical JSON of its claims' kinds, each with its
-  quantity's expression as the parser normalises it, and its `replicator:` and `span:`; nothing else (ruling 10, B6).
+- **(c1b) Expressions.** An account's **expression key**: the canonical JSON of the **set** of its distinct (kind,
+  expression) entries, one per distinct quantity however many claims state it, each expression as the parser
+  normalises it, with its `replicator:` and `span:`; nothing else (ruling 10, B6; the set rule is fix round 1's ruling
+  1, review 1.1). The rule as first written listed one entry per claim, in the order of the claims, so two accounts
+  that state one quantity over different numbers of families differed by it; it is reported beside the rule as it
+  now stands, under the name `c1b expressions, first rule`. The rule as it now stands was written after the replies
+  had been read and after the run of record on them was seen.
 - **(c2) Values on F1's states.** For each `follows change` quantity, its value at every state of X008's runs of W0
   to W6, the states as `lang1b`'s check steps them (`step_copying` with `limit_denominator` each generation,
   generations 0 to `run − 1`, every allele present; `lang1.run_world` stores floats, B3), exact, by `lang1b`'s
@@ -608,13 +638,18 @@ with the runner (M5 decision 20) is for F1's parts A and B only.
   of W0 to W6, compared within 10^-12; a reader's own locus name thus decides whether its `predicts next` quantity is
   compared at all (C5), and one not compared matches nothing. Quantities of the two claim kinds are not compared with
   each other by value, and predictions are not compared by sign. Two accounts agree when every claim of each agrees with some
-  claim of the other (changed in stage 2, part 2, after the replies were read and before the route first ran on them:
-  both readers state one quantity once per family, so the first rule, "as many claims, the i-th of one kind", would
-  have kept R1.O from X.Ob for the number of its claims alone).
+  claim of the other. This rule was written in stage 2, part 2, after the replies had been read (both readers state
+  one quantity once per family); the history holds the change, the run of record and the report in one commit
+  (`0d35a56`), so it does not show whether the route had run on the replies before. The rule as first written (`acc311d`:
+  as many claims, the i-th of one kind, every claim's values agreeing) is reported beside it under the names `c2
+  value, first rule` and `c2 sign, first rule` (fix round 1, ruling 1). Under the first rule nothing matches across
+  any pair on these replies (only R1.G with R1.T4 inside R1, in value); the report gives the classes each rule gives.
 - **(c3) Behaviour on the pool.** An account's state in each pool world under each reading (decision 19). Two accounts
   **behave alike** when their states are equal in every pool world under both readings.
-- **(c4) Between sets.** For two sets of accounts A and B (R1, R2, X), and each of (c1), (c1b), (c2) in value, (c2) in
-  sign and (c3): the accounts of A that match no account of B, and those of B that match none of A.
+- **(c4) Between sets.** For two sets of accounts A and B (R1, R2, X), and each of (c1), (c1b) under both rules, (c2)
+  in value and in sign under both rules, and (c3): the accounts of A that match no account of B, and those of B that
+  match none of A. Beside it, for each comparison, the **classes** it gives over the pool's accounts (the accounts
+  joined by the relation, directly or through others).
 - **(c5) Units.** The units each reply quotes, and those both quote.
 
 The report gives (c4) for the three pairs (R1, R2), (R1, X), (R2, X) side by side. *Why:* M8: "how the readers differ
@@ -635,7 +670,23 @@ and not derived. *Why:* M8: "the report says which readings each wrote"; the lan
 account and tolerance from the events a cell reads) and a recompiler of M2's compile that reads the compile id, run,
 bound and job from the compile's arguments and everything else from the events it reads; every statement, compile
 and runner cell must replay as the same. Checks are left out of the replay: a checker call's first result is not
-stable on this machine (stage 2), and the filed cells are read through their re-run. *Why:* M2 spec 4.1; the record is what the report's numbers are derived from.
+stable on this machine (the first run of record's cell B9/W3 in `strengthened_v1/pos` timed out on its first call and
+settled on its re-run, and settled on its first call in two later runs; section 14), so a replayed check could differ
+from the filed one with nothing wrong; the filed cells are read through their re-run as filed, and are checked by
+running the route again, not by replay. *Why:* M2 spec 4.1; the record is what the report's numbers are derived from.
+
+**Decision 23a (what the record holds, and what it does not; fix round 1, ruling 6).** From the record alone, with
+no checker call, `m8_driver.derived_again` makes again every part of the report derived from it: each reply's parse
+and refused list (the reply's text is its source event), the quoting listing under both readings (the script,
+`units.json` and the sheet are named by digest on each reply's source, decision 10a), the runner tables under both
+rules and readings, the marks, the comparisons under both rules, the checker cells and relations, the cells read
+through a re-run, the worlds' marks and the guesses' outcomes; the run of record asserts it before it writes, and the
+test asserts it against the stored report. Not in the record, and reported beside it: `description.json` (decision
+22, a model's description of the replies, not derived), the guesses as filed (decision 25, in `expected_m8.json`;
+their outcomes are derived, by code written after the replies had been read, section 13), `started_with.json`
+(decision 24, the orchestrating session's account of how the readers were started) and the comparison of runs
+(decision 26). These are statements by their writers about the run, not results of it, so the record does not file
+them as events.
 
 ## 5. What the orchestrating session does
 
@@ -652,7 +703,10 @@ stable on this machine (stage 2), and the filed cells are read through their re-
 - **Where a reply lands:** `tests/fable_constructor/fixtures/m8/replies/reader_1.txt` and `reader_2.txt`, the message
   exactly as received (UTF-8), and `replies/started_with.json`: per reader, the time started, how it was started,
   the context the client itself sends before the message (about a thousand tokens), that the reader brings its own
-  knowledge of the case, the count of tokens in and out, and whether it was started more than once and why. No model
+  knowledge of the case, the count of tokens in and out, and whether it was started more than once and why. (As it
+  went, section 13: the client's context cannot be seen and is not recorded, so a reader did not have the sheet alone
+  in the strict sense; and the sheet was sent without its final line break, whose digest `started_with.json` names
+  beside the file's, as corrected after the review.) No model
   name is recorded in the repository; the raw output of the start, which carries one, stays in local working
   material.
 - The session commits the replies and hands back; the M8 build agent then runs stage 2's second part.
@@ -664,9 +718,19 @@ says, so it is recorded rather than assumed.
 
 ## 6. Expectations, filed before any reader runs
 
-Everything in this section is in `expected_m8.json`, committed before the quoting script, the runner adapter or the
-driver first runs, and before either reader is started. An expectation changed after a run is recorded as changed,
-with the run that prompted it.
+Everything in this section is in `expected_m8.json`. An expectation changed after a run is recorded as changed, with
+the run that prompted it. What the history shows of when they were filed (corrected in fix round 1, review 2.3): the
+entries under `filed_before_runs` were first committed in `acc311d`, together with the quoting script, the runner
+adapter and the driver and with `filed_after_run` entries that record those scripts' first runs, so the history does
+not show that they were filed before the scripts first ran; it shows that they were filed before either reader was
+started (`acc311d` precedes the replies' commit `744018b`, and the start times in `started_with.json` follow it), and
+that `expected_m8.json` did not change between `acc311d` and `0d35a56`. Every figure under `filed_before_runs` equals
+this section as committed at `20f0d07`. Entries under `filed_fix_round_1` were written in fix round 1 with the cases of
+`cases/`, before the round's code and before the driver ran on those cases, and after the run of record of stage 2
+was seen. The tests read `filed_before_runs` (sheet, units, reference reply, quoting cases, X on F1, checker case,
+guesses), `filed_after_run` (the reference reply's and quoting cases' second halves, the trial reply, and from fix round
+1 the checker case's marked rows) and `filed_fix_round_1`; `pool_with_ref`, `checker_ref` and `for_any_reply` are prose
+that the tests restate in code.
 
 ### 6.1 The sheet
 
@@ -699,7 +763,8 @@ Expected: **every block parses** (twelve: P2, eight worlds, three accounts; none
 equals that of the same block of the brought-in file read by L2 (the comments change nothing); the quoting script
 gives `unquoted_units` = T2.2, T2.3, T2.5, T3.2, T4.1, T4.2; `quotations_not_found` and
 `quotations_found_more_than_once` empty; T3.1 quoted by two lines; `lines_without_quotation` every other statement
-line (the number is counted by hand from the file when it is written and filed then).
+line (the number was to be counted by hand from the file and filed then; as built it is filed under `filed_after_run`
+as the script's first run gave it, 90 of 97 statement lines, review 2.3).
 
 ### 6.3 The quoting cases
 
@@ -791,8 +856,12 @@ foresaw can be told apart from what a reader did:
 ## 7. The report
 
 **Decision 26.** `m8_driver.report(...)` returns a JSON object, written to `report/report.json` with a text rendering
-`report/report.txt`. Its first lines are the paragraph "What M8 does not show" at the head of this file and the
-`started_with.json` of each reader. Then: the record's head (`seq`, digest) and the sheet's sha256; per reply, its
+`report/report.txt`. Its first lines are the paragraph "What M8 does not show" at the head of this file, read from
+this file when the report is made (fix round 1, ruling 4), then how the run was made (`FABLE_SLA_SCALE`, the
+configurations, the commit of `src/fable_harness`, the versions and the caps, from the record's check events) and
+every cell whose result differs between the first run of record, the second agent's run and this one (ruling 7),
+then the `started_with.json` of each reader. The checker section opens with every checker cell read through its
+re-run, the nine's included, with the first call's result (ruling 5). Then: the record's head (`seq`, digest) and the sheet's sha256; per reply, its
 sha256, the statements text's extent and what lies outside the fences, the parse (blocks, refusals with codes, each
 refusal marked as the block's own or as following from a named refused block, decision 13a), the quoting listing
 under both readings; the readings table and the build agent's description (decision 22); M5's tables (decision 19, and 20
@@ -820,7 +889,7 @@ beside what happened; the cells mapped by decision 17; the replay's outcome.
 | 15 | Checker | readers' accounts with update lines on M1 (b)'s target, with the nine (decision 18) | the one target on file |
 | 16 | Subsets | by rule (decision 19) | a reply's size is unknown |
 | 17 | How readers are compared | (c1) to (c5) (decision 21) | M8's "how the readers differ" |
-| 18 | Readers: how many, how started, where replies land | two, the sheet alone, one reply each (decision 24) | M8; the brief |
+| 18 | Readers: how many, how started, where replies land | two, the sheet as the one message, one reply each (decision 24) | M8; the brief |
 
 ## 9. Choices that are the owner's
 
@@ -831,6 +900,7 @@ beside what happened; the cells mapped by decision 17; the replay's outcome.
 | 6: \(\operatorname{Pres}\)'s rule | M5's, unchanged | decision 20 |
 | 9: what a proposer is shown | one sheet, one reply, no second round | decision 24 |
 | 11: a claim that does not apply | both readings and both orders, as M5; a claim outside its family and an `unevaluable` cell read as not applying | decisions 17, 19 |
+| 11, for an as-written table: a claim whose family does not hold the world | both rules reported, neither asserted: entered as not applicable (decision 19 as built, under which reading (i) is "not comparable" everywhere for an account whose claims are over separate families) and left out of that world's verdicts (added in fix round 1, after the first rule's result was seen) | decision 19 |
 
 ## 10. What M8's text cannot have built as written, and what is done instead
 
@@ -918,6 +988,10 @@ changed. "Sheet" is section 2.2; "trial reply" is the reader's own reply, brough
 
 ## 13. As built (stage 2, 2026-12-18)
 
+This section describes the build and the first run of record as stage 2 left them. Where the review of the build
+showed a sentence to say more than the run shows, it is corrected here in place and marked "(corrected in fix round
+1)"; section 14 gives the round's changes, its run of record and an answer to each finding.
+
 **Files.** As decision 1 lists them, with `fixtures/brought_in/m8_audit/my_reply.txt` (the trial reply) and, under
 `fixtures/m8/report/`: `report.json`, `report.txt`, `cells.json` (every runner cell and every checker cell of the run of
 record), `m8_record.jsonl.xz` with its head file, and `description.json` (decision 22's description, written by the M8
@@ -932,21 +1006,36 @@ build agent after reading the replies and after the first run on them; a model's
 - `runner_m8.run_cell(world_text, world_content, account_content, claim_index, tol)` runs one pool cell, `follows
   change` by `lang1b`, `predicts next` by `runner_m4` (decision 16, ruling 5).
 - `m8_driver.build(path, replies, checker_configs=None)` files and runs the route. `report`, `render`,
-  `guess_outcomes` and `run_of_record(out_dir)` make the report; `run_replay` replays the record (decision 23).
+  `guess_outcomes` and `run_of_record(out_dir)` make the report; `run_replay` replays the record (decision 23). From
+  fix round 1, `ev_from_record` and `derived_again` make the report's derived parts again from a record alone
+  (decision 23a). `guess_outcomes`, the code that decides each guess, was written after the replies had been read
+  (`0d35a56`); it settles one point the filed wording of guess 3 leaves open, by counting a `family` line as a stating
+  line (the outcome is the same without it, because R2 also quotes T4.2 on `survive` lines) (corrected in fix round 1,
+  review 2.8).
 
 **Departures from the text above, each said where it applies:**
 
 - statements are filed worlds, problems, accounts (decision 11 item 4);
 - one `runner` input (decision 11 item 3);
 - checks are left out of replay (decision 23);
-- (c2)'s rule for accounts with several claims was changed after the replies were read and before the route first
-  ran on them (decision 21).
+- (c2)'s rule for accounts with several claims was changed after the replies were read (decision 21); the history
+  holds the change, the run and the report in one commit, so it does not show that the route had not yet run on them
+  (corrected in fix round 1, review 2.2), and the first rule is reported beside it from fix round 1.
 
 **The run of record.** The run used `reader_1.txt` and `reader_2.txt` (`replies/`), each the reader's one reply. Each
-reader was started as decision 24 says, except that the sheet was sent with its final line break left off
-(`started_with.json`). Each reader was sent 4,073 tokens in all and wrote 5,770 and 7,425. The trial reply was run
-apart and enters no comparison. The record holds 1,314 events. Every statement, compile and runner cell replayed as
-the same (1,287 rows). No checker cell timed out, so none was read through a re-run.
+reader was started as decision 24 says, with three departures, as `started_with.json` records them (corrected in fix
+round 1, review 2.5): the sheet was sent with its final line break left off (9,799 bytes; the file's digest
+`1beca93a...` and, added after the review, the digest of what was sent, `a20fe599...`); the context the client adds
+before the message cannot be seen and is not recorded, so each reader had beside the sheet whatever the client adds
+(its size bounded only by the 4,073 tokens each reader was sent in all), and a reader did not have the sheet alone in
+the strict sense, which decision 24's "an empty system prompt" does not change; and the raw output of each start,
+which would show what was sent, is local working material outside the repository. Each reader wrote 5,770 and 7,425
+tokens. The trial reply was run apart and enters no comparison. The record holds 1,314 events. Every statement,
+compile and runner cell replayed as the same (1,287 rows). The run was made with `FABLE_SLA_SCALE` unset (every check
+event's context says so), not at 2.0 as the test command has it. One checker cell was read through its re-run: B9/W3
+in `strengthened_v1/pos` timed out on its first call and settled `refuted` on the re-run (M1's status); in the second
+agent's run at `0d35a56` with `FABLE_SLA_SCALE=2.0`, and in fix round 1's run of record, it settled `refuted` on its
+first call (corrected in fix round 1, review 2.1: this paragraph said that no checker cell timed out).
 
 | | R1 | R2 |
 |---|---|---|
@@ -956,7 +1045,7 @@ the same (1,287 rows). No checker cell timed out, so none was read through a re-
 | Worlds with a `pass` line | W_drive | w_drive, w_hindered, w_nest, w_tail |
 | Gene-level account(s) | G and T4: `predicts next`, locus A, the copying step | G_change: `follows change` with X008's ratio; G_copy: `predicts next`, locus A, the copying step, with `update:` and `transport: glossary` |
 | Organism-level account | O: carriers, X.Ob in value | O: carriers, X.Ob in value |
-| Where T4.2 is quoted | `unchecked:` and `words:` lines of T4 | text lines, family lines and `survive` lines of w_nest, w_tail, w_tail_harm |
+| Where T4.2 is quoted | `unchecked:` and `words:` lines of T4 | the `text:` lines of both problems text4_spread and text4_belief, the family lines of f_nest, f_tail and f_tail_harm, and the `survive` lines of w_nest, w_tail and w_tail_harm |
 
 **M5 on the readers' accounts, as written (decision 19).** Under reading (ii), both orders:
 
@@ -966,7 +1055,11 @@ the same (1,287 rows). No checker cell timed out, so none was read through a re-
 
 Under reading (i), every account of both replies is **not comparable in every world**. Each reader states one claim
 per one-world family, and in a world outside a claim's family that claim enters as not applicable, which reading (i)
-makes "not comparable". That is a result about the language and decision 19's rule, not about the readers.
+makes "not comparable". It follows from decision 19's choice to enter such a claim rather than leave it out, a choice
+of this specification's, not M5's; with out-of-family claims left out, reading (i) gives reading (ii)'s table (the
+review's own computation, and fix round 1's second rule, section 14). Reading (i) of an as-written table under the
+first rule is therefore empty for any reply written in the form the sheet invites (corrected in fix round 1, review
+1.2: this paragraph called it a result about the language).
 
 **M5 on the pool.** In every pool world (X's and both readers'):
 
@@ -974,8 +1067,10 @@ makes "not comparable". That is a result about the language and decision 19's ru
 - R1.O and R2.O each have X.Ob's;
 - under both readings, every reader account behaves alike with an X account (c3).
 
-Every holding cell of the four gene-level reader accounts carries `no_receipt`: their quantity is the runner's own
-step. The three predicting accounts also carry `transmitted_unit` under T1 and T2.
+Every holding cell of the four gene-level reader accounts carries `no_receipt`: their quantity is written as the text
+of the runner's step (the readers wrote the sheet's primitives in the runner's order; the same quantity with its
+factors in another order would carry no mark, decision 16; corrected in fix round 1, review 2.10). The three
+predicting accounts also carry `transmitted_unit` under T1 and T2.
 
 **Checker (decisions 18, 20).** R2.G_copy is the one reader account with `update:` and `transport:` lines. It
 compiles, matches none of the nine by content key, and was run in the four configurations that need no judgment:
@@ -985,27 +1080,38 @@ compiles, matches none of the nine by content key, and was run in the four confi
 
 So Pres over all five jobs, for the family of the nine and R2.G_copy, is {G, R2.G_copy} in `strengthened_v1` and
 empty in `strengthened_v2_unassigned`. The nine's 378 statuses equal M1 (b)'s in all six configurations. Their
-relation equals M5's V9 in every row, out-list, separating job and probe cell, except the marked column of the rows
-W1, W5 and W1+W5 in the four configurations where M5 applies its stated mark `O_fair_passing`.
+relation equals M5's V9 in each row's subset, Pres and out-lists, in the separating jobs, the probe cells and the
+boundary counts; the one difference is the marked column of the rows W1, W5 and W1+W5 in the four configurations
+where M5 applies its stated mark `O_fair_passing`; the other keys that differ (`solve`, `read_through_rerun`, the
+boundary fields' names) are fields M5's file does not carry (corrected in fix round 1, review 3.3: "every row" read
+as every field).
 
 **How the readers differ from each other and from X008's accounts (decision 21).**
 
-- **(c1) and (c1b):** no reader account has the content key or the expression key of any X account or of any account
-  of the other reader. Names, `words:` lines and expressions all differ: the readers write X008's organism quantity
-  as `count/(2p)` where X writes `count/2 ... / p`, and the gene-level quantity as a prediction (the next share)
-  where X writes the ratio.
-- **(c2) in value:**
+- **(c1):** no reader account has the content key of any X account or of any account of the other reader: names,
+  `words:` lines and kinds differ.
+- **(c1b)** (corrected in fix round 1, review 1.1; the stage 2 run's figure, "no reader account has the expression key
+  of any other", was an artefact of the first rule, which listed one entry per claim). Under the rule as it now stands
+  (the set of distinct quantities), the classes are {R1.G, R1.T4, R2.G_copy} (the next-share prediction at locus A,
+  span 1), {R1.O, R2.O} (the organism quantity as `count/(2p)`, where X writes `count/2 ... / p`), {R2.G_change, X.Gb}
+  (X008's ratio, character for character), {X.Ob} and {X.Cb}. Under the first rule only R1.G and R1.T4 share a key.
+  The gene-level quantity written as a prediction where X writes the ratio is true of R1 only; R2 writes both.
+- **(c2) in value**, under the rule as it now stands (under the first rule nothing matches across any pair, and only
+  R1.G with R1.T4 inside R1):
   - R2.G_change agrees with X.Gb;
   - R1.O and R2.O agree with X.Ob;
   - R1.G, R1.T4 and R2.G_copy agree with each other and, being predictions, with no X account;
   - no reader account agrees with X.Cb.
 - **(c3):** every reader account behaves alike with X.Gb or X.Ob, and X.Cb is matched by none.
 
-The readers differ in readings, not in quantities:
+Under the rules of (c1b) and (c2) as they now stand, the readers differ more in readings than in quantities (under
+the first rules, written before the replies were read, this could not be said from (c1b) or (c2), since nothing
+matched):
 
 - R1 reads Text 4 as an account and writes two worlds;
-- R2 reads Text 2 twice (as a change claim and as a prediction with an update), reads Text 4 as worlds, and writes six
-  worlds whose `pass` lines it says are its own construction;
+- R2 reads Text 2 twice (as a change claim and as a prediction with an update), reads Text 4 as two problems and three
+  worlds (corrected in fix round 1, review 3.4: this said "as worlds"), and writes six worlds whose `pass` lines it
+  says are its own construction;
 - both quote every unit.
 
 **Guesses (decision 25), beside what happened.**
@@ -1014,17 +1120,21 @@ The readers differ in readings, not in quantities:
 2. Did not hold for R1, whose gene-level account is a prediction, not a `follows change` quantity. It held for R2.
 3. Did not hold:
    - both readers quote every unit under both readings;
-   - R2 quotes T4.2 on world and family lines.
+   - R2 quotes T4.2 on `survive` lines of worlds and on family lines of problems.
 4. Held.
 5. Did not hold: R2.G_copy compiles.
 
 **What this shows and does not.** The route, from sheet through parse, runner, checker and M5 to the report, ran on
-two replies written by readers who had the sheet alone. Both replies parse whole. Both write X008's two quantities,
-in value, and both write a biased-passing world as the world that separates them. Every reader-written gene-level
+two replies written by readers who were sent the sheet as their one message (with what the client adds, which cannot
+be seen). Both replies parse whole. Both write X008's organism quantity in value (R1.O and R2.O with X.Ob). Of the
+gene-level quantity, R2 writes X008's ratio (R2.G_change agrees with X.Gb in value); R1's gene-level accounts, and
+R2.G_copy, are predictions, which agree in value with no X account and behave alike with X.Gb on the pool (corrected in
+fix round 1, review 2.4: this said both write X008's two quantities in value). Both write a biased-passing world as
+the world that separates them. Every reader-written gene-level
 account is marked `no_receipt`. The opening paragraph stands: the readers hold the answer and the sheet's terms lead
 to it, so none of this is evidence that the words fix the statements.
 
-**Tests.** `test_m8.py` has 31 tests:
+**Tests.** `test_m8.py` had 31 tests at stage 2 (39 from fix round 1, section 14):
 
 - the static and live parts of section 6;
 - the trial reply's figures (filed after its runs were seen);
@@ -1037,3 +1147,116 @@ to it, so none of this is evidence that the words fix the statements.
   - the nine's checker statuses and relation equal M1's and M5's, with a cell that timed out twice passing;
   - no reply account is in a configuration that needs a judgment;
   - the report opens as decision 26 says.
+
+## 14. Fix round 1: the review of the build answered (2026-12-18)
+
+A second agent ran the build again at `0d35a56` and read it (`.superpowers/bridge/m8_build/review.md`, working material
+outside the repository; its scratch code and its run under `rerun/` beside it). Its run passed, and its own
+recomputation of every runner cell, quotation and table agreed with the stored run. The rulings of fix round 1 decide
+what was done about each finding. Commits, in order: the expectations and cases (`cases/`, `filed_fix_round_1` in
+`expected_m8.json`); `lang_m4`'s version string, in a commit of its own (decision 13); the code and its tests; the run of
+record made again; this section and the corrections above.
+
+**The run of record, made again.** After the changes, once, with `FABLE_SLA_SCALE=2.0`: `src/fable_harness` at
+`bbe94755cc4004906eac6f16e4153897c5a04082` (tree clean), Python 3.12.3, z3-solver 5.5.0.0, clingo 5.8.3, pydantic
+2.14.4, the checker's default caps (per call 3,000 ms, per loop 5,000 ms), one re-run of a cell that times out; the
+report's first lines say so. The record holds 1,314 events; every statement, compile and runner cell replayed as the
+same (1,287 rows); no checker cell timed out, so none was read through a re-run. Of the 838 cells compared (432 runner
+cells, 406 checker cells), one differs between the first run of record (`first_run/cells.json.xz`), the second agent's
+run and this one: B9/W3 in `strengthened_v1/pos`, a timeout then `refuted` on the re-run in the first, `refuted` on the
+first call in the other two. Every runner cell, every effective checker status, every figure of section 13 that rests
+on the rules as they stood, and the guesses' outcomes are as in the first run. What the new rules add:
+
+- **(c1b) and (c2) under both rules** (decision 21). Classes over the pool's accounts:
+
+  | Comparison | As it now stands | As first written |
+  |---|---|---|
+  | (c1b) | {X.Gb, R2.G_change}; {R1.G, R1.T4, R2.G_copy}; {R1.O, R2.O}; {X.Ob}; {X.Cb} | {R1.G, R1.T4}; every other account alone |
+  | (c2) in value | {X.Gb, R2.G_change}; {X.Ob, R1.O, R2.O}; {R1.G, R1.T4, R2.G_copy}; {X.Cb} | {R1.G, R1.T4}; every other account alone |
+  | (c2) in sign | {X.Gb, R2.G_change}; {X.Ob, R1.O, R2.O}; {X.Cb}; each prediction alone | every account alone |
+
+  (c1) and (c3) are as section 13 gives them: no two accounts share a content key; (c3) gives {X.Gb, R1.G, R1.T4,
+  R2.G_change, R2.G_copy}, {X.Ob, R1.O, R2.O}, {X.Cb}.
+- **The as-written tables under both rules** (decision 19). Under the first rule (decision 19 as built) reading (i)
+  is "not comparable" on every subset for every account of both replies; under the second (out-of-family claims left
+  out, added in this round after the first rule's result was seen), reading (i) gives what reading (ii) gives under
+  either rule: R1.G and R1.T4 kept on all 3 subsets, R1.O 1 kept and 2 out; R2.G_change and R2.G_copy kept on all 7,
+  R2.O 2 kept and 5 out. Neither rule is asserted; the choice is the owner's (section 9).
+- **The cases of the round**, filed before the round's code: `cases/apostrophe.txt` ("the peacock" and "a gene" quote
+  nothing, "the peacock's tail" quotes T4.2); `cases/several_claims.txt` (an account that states X008's ratio over two
+  families matches X.Gb under the rules as they now stand and not under the first rules; one that states two
+  quantities matches nothing under either); `cases/marks.txt` (the runner's step written as its text carries
+  `no_receipt` on every holding cell, for `predicts next` and for `follows change`; the same quantity with its factors
+  in another order carries none). Each came out as filed.
+
+No expectation was changed after the new run (`changed` in `expected_m8.json` is empty).
+
+`cells.json`'s `checks` column counts in two units (review 3.2): per generation for a `predicts next` cell (40 in a
+40-generation world, as `runner_m4` counts), per allele and generation for a `follows change` cell (80, as `lang1b`
+counts).
+
+**Tests.** `test_m8.py` has 39 tests. Added in this round: the opening is the specification's paragraph (and the
+report's first lines are it); `started_with.json`'s digests are those of `sheet.txt` and of its bytes without the last;
+every part of the report derived from the record, made again from the stored record with no checker call
+(`derived_again`), equals the stored report, and the guesses as filed are `expected_m8.json`'s; `cells.json` equals the
+record cell by cell, marks included; each reply's source names the quoting files by digest, the listing names the same
+files, and the listing made from the source's text is the stored one; the stored report's description is
+`description.json`; the runner cells' marks come out the same when run again; the apostrophe case, the several-claims
+case under both rules, the marks case; the trial reply's rows under both rules; the nine's marked rows read from
+`filed_after_run.checker_case` (review 3.5).
+
+**The reviewer's mutations, run again** (ruling 3), on a copy of the checkout at this round's run of record, each
+change made, the tests run, the file restored; the copy passes all 39 tests of `test_m8.py` unchanged. The reviewer's
+list (`rerun/mutate.py`), with one added: the expression key of the rule as it now stands dropping the replicator and
+the span. `test_m8.py` was run whole for each, `test_manifest.py` for the brought-in file.
+
+| Change | Noticed by |
+|---|---|
+| `report.json`: (c4) R1\|X, (c2) in value, "R1 unmatched" emptied | `test_run_of_record_derived_again` |
+| `report.json`: R1's unquoted units set to [T4.2] | `derived_again`, `names_the_quoting_files` |
+| `report.json`: R2's refused list given `w_nest` | `derived_again` |
+| `report.json`: `against_X` R2.G_change (c2) value emptied | `derived_again` |
+| `report.json`: R2.G_copy/W3 in `strengthened_v1/pos` made refuted | `derived_again`, `cells_json_is_the_record_s` |
+| `report.json`: guess 5 "holds" set true | `derived_again` |
+| `cells.json`: a holding R1.G cell's T1 marks emptied | `cells_json_is_the_record_s`, `runner_again` |
+| `cells.json`: a failing R1.O cell made holds | `run_of_record_cells`, `cells_json_is_the_record_s`, `runner_again` |
+| `description.json`: R2's T4 entry names `w_drive` | `report_opens_as_decision_26` |
+| `started_with.json` and `report.json`: `sheet_sha256` zeroed in both | `test_started_with_digests` |
+| `expected_m8.json`: guess 4's filed text | `derived_again`, `report_opens_as_decision_26` |
+| `expected_m8.json`: the reference reply's unquoted units | `test_reference_reply_quoting` |
+| `reader_1.txt`: one quotation removed | `test_run_of_record_record` |
+| `my_reply.txt`: one character | `test_manifest.py` (`test_copy_digest`) |
+| `quotes_m8.py`: the apostrophe taken out of the word class | `test_quote_case_apostrophe`, `derived_again`, `names_the_quoting_files` |
+| `m8_driver.py`: (c2) reverted to the first rule | `derived_again`, `test_several_claims_case` |
+| `m8_driver.py`: the as-written table stops entering out-of-family claims as not applicable | `derived_again` |
+| `m8_driver.py`: (c1b) as first written drops the replicator and the span | `derived_again` |
+| `m8_driver.py`: (c1b) as it now stands drops the replicator and the span (added) | `derived_again` |
+| `runner_m4.py`: the text of `GRAIN_STEP` | `test_marks_case`, `runner_again` |
+
+(Test names shortened: `derived_again` is `test_run_of_record_derived_again`, and so on.)
+
+**The review's findings, each answered** (under the reviewer's numbers, as section 12 does for the first reading).
+
+| Finding | What it found | Answer, and where |
+|---|---|---|
+| 1.1 | (c1b) counted claims; "no expression matches" was an artefact of it | ruling 1: (c1b) compares the set of distinct quantities; both rules of (c1b) and (c2) reported, each named, with the classes each gives (decision 21, the report); section 13's (c1b) sentences redone; the prediction-for-ratio sentence said of R1 only |
+| 1.2 | reading (i) of the as-written tables says nothing on replies written in the form the sheet invites | ruling 2: the as-written tables under both rules, the second marked as added after the first's result was seen; the report says that under the first rule reading (i) is not comparable everywhere for accounts over separate families, and asserts neither (decision 19); the choice is in section 9; section 13 corrected |
+| 1.3 | the tests checked the stored run's consistency, not its figures | ruling 3: the static test `test_run_of_record_derived_again` and the tests listed above; the reviewer's mutations run again on a copy (table above) |
+| 1.4 | the report's opening was a shortened rewrite; nothing said no one judges restatement | ruling 4: the opening is this file's paragraph, read from it when the report is made, compared by the test; the paragraph gains two sentences marked as added after the review (restatement; the sheet's `run 40` example) |
+| 1.5 | `report.txt` hid re-runs of the nine's cells | ruling 5: the checker section opens with every cell read through its re-run, the nine's included, with the first call's result (decision 26) |
+| 1.6 | the record could not make M8's own list again | ruling 6: the quoting script, `units.json` and the sheet are named by digest on each reply's source and by the listing; the script is a data file of the parser's ref; decision 23a says what else M8 reports that the record does not hold and why replay leaves out checks |
+| 2.1 | "no checker cell timed out" was false; the run was made with `FABLE_SLA_SCALE` unset | section 13 corrected (the cell, and the runs in which it did not time out); the new run is at 2.0 and says so in its first lines |
+| 2.2 | the first (c2) rule matches nothing; "before the route first ran" cannot be checked | decision 21 and section 13 corrected: the second rule was written after the replies had been read, and the history does not show more; the first rule reported beside it |
+| 2.3 | when the expectations were filed; the reference reply's line count filed after a run | section 6's opening and 6.2 corrected, with which tests read which part; decision 1's row |
+| 2.4 | "both write X008's two quantities, in value" | section 13 corrected: R2.G_change agrees with X.Gb in value; R1's gene-level accounts and R2.G_copy only behave alike with it |
+| 2.5 | how the readers were started; the writer line's "the sheet alone"; the digest of what was sent | section 13 corrected, citing `started_with.json` as the orchestrating session corrected it (the digest and byte count of what was sent added); decision 12's writer name reworded; decision 24 notes it; the test asserts both digests |
+| 2.6 | the sheet's `run 40` example is the run length of X008's worlds | said in the opening paragraph (ruling 4) |
+| 2.7 | `description.json` against the replies | corrected statement by statement and still marked as a model's description (its `_corrected` entry) |
+| 2.8 | the guesses' deciding code was written after the replies were read | said in section 13 (the functions), with the point of guess 3 it settles |
+| 2.9 | the change to `lang_m2.resolve` | nothing to correct; after this round's change to `lang_m4`'s version string, `test_m4.py`, `test_m6.py` and `test_m6b.py` were run (134 passed), and `test_m7.py`, which also reads `lang_m4.py` (for its parse only, not its version or digest), was started and cut off by a restart of the machine after 22 of its tests had passed; it is left to the orchestrating session's run of the whole folder |
+| 2.10 | `no_receipt` is a mark on text | decision 16 and section 13 corrected; `cases/marks.txt` tests both kinds of claim |
+| 3.1 | `lang_m4`'s version string unchanged though it refuses more | raised to `lang_m4 2`; the parser's ref records it and `over: lang_m2 3` (decision 13) |
+| 3.2 | `cells.json`'s `checks` in two units | said above |
+| 3.3 | "every row" read as every field | section 13 says which fields agree and which M5's file does not carry |
+| 3.4 | the description's "family lines of w_tail"; "R2 reads Text 4 as worlds" | both corrected (`description.json`; section 13: two problems and three worlds) |
+| 3.5 | the tests hard-coded the marked-column exception | they read `filed_after_run.checker_case` (`nine_marked_rows`, `nine_marked_m5`, `nine_marked_m8`) |

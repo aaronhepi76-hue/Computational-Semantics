@@ -2022,3 +2022,74 @@ arm's filed `requests/p<tag>.json`, the code's digest and commit, and the rule's
 
   Three changes each fail it: an opened world with one number changed, H's refusals changed in the report, and a
   phase-A log cut by its last event.
+
+### 22.15 Fix round C: the reading of the outside arm, the opening and phase C (2026-12-18)
+
+The reading is `.superpowers/bridge/m10_build/review_phase_c.md` and the rulings are `fix_round_c.md`, beside it. The
+changes are in ae57991. There is one row per point.
+
+| Point | What was done, or why it stands |
+|---|---|
+| 1. H against Z | 11.5's comparison with Z is built in `closing_m10.py` (below). H is Z with `shows` (dominance) and `survive XX 1`, `survive XY 1` and `years 17` changed. Its `units`, `transmit`, `survive YY 1/2` and start shares are Z's. `report/closing.txt` opens with this and what follows from it (the paragraph is under the table). |
+| 2. Tests read no finding | `closing.txt` and `closing.json` are generated from the filed files, and four tests check the findings (below). All eleven of the reader's changed copies are noticed (below). |
+| 3. The outside arm's paragraph | It now leads with the parts of H its proposers state, by the first-stater rule, with whether each part was on the sheet. The exact-number comparison is below it, marked as reported and not asserted. The paragraph says those numbers are the proposers' own roundings ("the natural round-value model", po1_r2; q_1 = 0.5 and s about 0.5, po2_r2), and that they are Z's numbers as well as H's. |
+| 4. K3 survivors failing a set on file | The report gives them: `P4R2a.from_broods` and `P4R2b.brood_carrier_share` (fills under each reading). Each fails R1 and R2_2.2. |
+| 5. The table drawn from H | The report says its neighbours are two worlds in which one parent passes both units (refuted outright by the broods) and one with a bias in transmission. No neighbour has H's mechanism with other numbers, so f = 0 says nothing about telling H's values from near values. The driver labels the shifts "other numbers from the parents"; the report says what they are. |
+| 6. The re-run comparison | Changed in `m10_driver.py`'s `report_text` only; `code_changes.json` lists it, chained to fix round 1's entry. It now prints "0 differences among the entries both have; 1045 entries of this run and 0 of the re-run without a counterpart". `report/phase_a.txt` is regenerated from the filed `phase_a.json`, and a test asserts the regeneration. The record and `phase_a.json` are unchanged. The regenerated text also differs from the old one in key order inside three printed dicts, because the filed JSON is key-sorted. `phase_a_outside_arm.txt` is corrected the same way. |
+| 7. M9 3.2's x_1 | A dated correction is added in M9's specification after 3.2 item 2: read x_t of the design's year. No code changes. The code already takes the design's year: `draws_m10.py` lines 52 and 81 (`R._year_weights(L, ser, br["parents_year"])` and `sv["year"]`) and `runner_m9.py` lines 247 and 270. `_year_weights` (`runner_m9.py` line 227) is exact for year 1 and gives the binary64 shares read exactly after it. |
+| 8. 22.9's line | The closing report gives the second-round sets from a year after 1 by arm: none in the main arm, and R2_o1.2 and R2_o4.2 in the outside arm. |
+| 9. The replay line | It says the 21 re-draws are a check made by the driver and the test, not part of the replay. |
+| Not sure: first staters | `test_first_staters_from_the_quotations` rebuilds the first stater, what it was shown and where each part appears, from the replies, the readers' replies and their quotations. It does this by running the driver's statements part on a scratch record. For all 133 survivor rows the result equals `phase_a.json`. It uses the driver's own code (`parts_m10.first_stater`), not a second implementation. |
+| Not sure: survivors to texts | The driver maps a survivor to its world text by the statement's **event digest** (`row["statement"]`, read with `_world_text_of`), not by the payload's `id`. `closing_m10.py` and the new tests do the same. Stage 7's `test_outside_arm_phase_a_kept_apart` maps by `id`. The two agree here, because each `id` is filed once. |
+
+- **`closing_m10.py`.** It writes `report/closing.json` (every figure) and `report/closing.txt` from:
+  - `phase_a.json`, `phase_c.json`, `record/phase_a.log`;
+  - the opened world and its reply;
+  - `sheets/sealing.txt`'s Z;
+  - `requests/*.json`;
+  - the outside replies.
+
+  For H it gives each line as Z's line, Z's by content (Z leaves YY's start as the rest, 1/4), or not Z's, with Z's
+  line beside. For every survivor of both arms it gives:
+  - each mechanism part: equal to H's, and equal to Z's;
+  - each survive and start number, with the survivor's states named as H's: equal to H's, Z's, both, or neither;
+  - the first stater, from the survivor rows.
+
+  Not built: which readers' worlds that were not kept have each part of H.
+- **What the files say on why H is close to Z.** The sealing session's reply (`opened/try1/reply.txt`) is the world
+  between two lines of backticks and nothing else, as the sheet asked. It says nothing on why. The report says that,
+  notes that Z itself does not meet the sheet's conditions, and goes no further.
+- **Tests added.**
+  - `test_phase_a_reports_regenerate`.
+  - `test_closing_report_regenerates`.
+  - `test_first_staters_from_the_quotations`.
+  - `test_phase_c_findings_recomputed`, which checks five things against what they rest on:
+    - each survivor's parts against H, recomputed from its statement in the phase-A record and the opened world;
+    - guess 8, by the test's own count, with `m10_driver.guess_8` on the filed inputs compared with it;
+    - the tries, against the phase-C openings and `seal/commitment.json`;
+    - the one-part replacements, which must be none because no part differs;
+    - the table drawn from H: its neighbours recomputed from H; r, f and f's neighbour derived from its kept counts in
+      the driver's neighbour order; and runs 0 to 4 drawn again, each consistent with the filed counts (a count of 0
+      means not kept in that run, a count of 200 means kept). **Held only by the filed value:** the kept counts of the
+      other 195 runs, and H's refusal rate (2 in 2000), since 2000 sets take about two minutes.
+- **The eleven changed copies.** The reader's `mutate_c.py` was run on a worktree of ae57991, one case at a time
+  under `ulimit -v 4000000`. The only change to the script was the closing-report case's text, now "(main arm: 1 of
+  25)" changed to "3 of 25". After the fix every case is noticed:
+
+  | Changed copy | Noticed by |
+  |---|---|
+  | `guess_8.first_half_held` true | `test_closing_report_regenerates`, `test_phase_c_findings_recomputed` |
+  | K3's r 0.5 | both of those |
+  | a survivor's `H_parts.shows` none | `test_phase_c_findings_recomputed` |
+  | a member dropped from `survivors_with_every_part_of_H` | `test_phase_c_findings_recomputed` |
+  | a count in `closing.txt` | `test_closing_report_regenerates` |
+  | a re-draw marked differing | `test_filed_phase_c`, `test_closing_report_regenerates` |
+  | `tries.1.matches` false | `test_closing_report_regenerates`, `test_phase_c_findings_recomputed` |
+  | `one_part_replacements.runs` 400 | `test_phase_c_findings_recomputed` |
+  | the driver's re-draw stop removed | `test_phase_c_stops_on_a_differing_draw_and_runs_one_part_replacements` |
+  | the driver's match stop removed | `test_phase_a_and_c_on_fixture_files` |
+  | the driver's `guess_8` always "held", digest refiled | `test_phase_c_findings_recomputed` |
+
+- **Standing.** The closing report's numbers (survival 0.475 to 0.515, and so on) are now exact fractions counted by
+  `closing_m10.py` and no longer the build agent's counts by hand. Its table figures are `phase_c.json`'s, with the
+  limits above.

@@ -89,6 +89,9 @@ def _factors(node: ast.AST, power: int = 1) -> list[tuple[ast.AST, int]]:
     if isinstance(node, ast.BinOp) and isinstance(node.op, ast.Mult):
         return _factors(node.left, power) + _factors(node.right, power)
     if isinstance(node, ast.BinOp) and isinstance(node.op, ast.Div):
+        if _has_call(node.right):                    # the compile divides by integer subexpressions only, at any depth
+            raise CompileRefusal("update_not_compiled",
+                                 f"`{ast.unparse(node.right)}` divides; the compile divides by integers only")
         return _factors(node.left, power) + _factors(node.right, -power)
     return [(node, power)]
 

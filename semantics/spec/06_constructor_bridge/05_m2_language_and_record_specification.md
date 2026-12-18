@@ -822,3 +822,47 @@ specification stands. Rows that report one thing point to one answer.
 | 3.2, two meanings of "restatement" | As audit 1, A11. |
 | 3.3, `operator` undefined | Changed: 3.1. |
 | 3.4, M3's "Exists" cites `ReplayLogEntry` at the ledger's lines (in `02_milestones.md`) | Stands here: the proposal's files are not revised in this round; listed for the next revision in the build report. |
+
+### 9.3 Correction of 2026-12-18: a primitive in the divisor of a divisor
+
+*What the code did.* Section 2.5 says the compile divides by integer subexpressions only and refuses other
+updates with `update_not_compiled`. `fixtures/m2/compile_m2.py` refused a primitive with a negative power, and
+`_factors` passed the right operand of a division with its power negated; so a primitive under two divisions came
+back with power +1 and was taken as a factor. `sum(freq(g)*survive(g)/(1/share(g,R))) / sum(freq(g)*survive(g))`
+compiled to the relation of `sum(freq(g)*survive(g)*share(g,R)) / sum(freq(g)*survive(g))`, though the runner
+holds the written expression undefined where a share is 0. A single division by a primitive was refused, as the
+section says.
+
+*The specification was right; the code now holds to it.* `_factors` refuses a division whose right operand holds
+a call, at any depth, before the power is negated. Divisions whose right operand is integers only are unchanged,
+so every update on file compiles as before.
+
+*Where the lead came from.* An outside model reported it; the orchestrating session checked it through the
+repository's own code (on a copying world with two alleles, survival weights 1, start 1/2, a base and an edit
+differing in one passing share, 1/2 against 3/4, the job was `certified` under `strengthened_v1` and
+`strengthened_v2_assigned` in both bound settings), and the agent of this correction confirmed before the
+change that the nested form compiled to the plain product's relation.
+
+*What the tests now hold* (`test_m2.py`, section "a divisor with a primitive"): the nested case, built as a base
+world, an edit world and an account, is refused by `compile_spec` with `update_not_compiled` in both runs and both
+bound settings; a primitive in a divisor is refused under one to four nested divisions, including the even
+numbers of divisions under which the power comes back to +1; division by `2` and by `(1+1)` compiles to the
+relation of multiplying by 1/2, and by `(1/2)` to that of multiplying by 2; O's update compiles as filed. Before the change, eight of these failed: the
+four cells of the nested case and the four divisors whose primitive came back with power +1 (the others were
+already refused).
+
+*What on file depends on the file's bytes.* Its sha256 is named in the 406 compile events of M8's run of record
+(`fixtures/m8/report/m8_record.jsonl.xz`), with `lang_m2.py` and `m8_driver.py` as data files. A replay of a
+copy of that record reports all 881 rows `other version` before the change and after it: `m8_driver.py` changed
+after the run (record schema 1, 15 specification, 7.4), and now `compile_m2.py` is named beside it on the 406
+compiles. In the tree in which the record was made (`b56e003`), the replay is `same` throughout (1287 rows,
+the 406 derived `no_receipt` rows included); with the changed file it reports the 406 compiles `other version`
+and the 475 statement and runner rows `same`, and with the file check set aside all 1287 rows are `same` again:
+every filed compile gives its filed spec. No other log on file names the file. The drivers of M3, M6, M6b and M8 import
+it and write it into logs written again; their `expected_*.json`, filed reports and figures do not change. M8 has
+no `code_changes.json` and no equivalent place; this entry is where the change is written (7.4 of the 15
+specification states the same for `m8_driver.py`).
+
+*Statements on file.* No `update:` line in the statement files (`*.l1` to `*.l6`, and the replies, sheet and
+checker case of M8) has a divisor that holds a primitive: 19 update lines in six files, every division inside a
+sum by an integer.

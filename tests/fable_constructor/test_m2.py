@@ -342,3 +342,104 @@ end
     by = {b.id: b for b in bs}
     assert [r.code for r in by["P1b"].refusals] == ["duplicate_id"]
     assert not by["P1"].refusals and not by["P1c"].refusals and not by["G"].refusals
+
+
+# ------------------------------------------------------------------------------- a divisor with a primitive
+
+_NESTED_SRC = """world Nb
+  heredity copying
+  locus A: D d
+  per-organism 2
+  survive DD 1
+  survive Dd 1
+  survive dd 1
+  pass Dd D 1/2
+  start D 1/2
+  run 5
+end
+world Ne
+  heredity copying
+  locus A: D d
+  per-organism 2
+  survive DD 1
+  survive Dd 1
+  survive dd 1
+  pass Dd D 3/4
+  start D 1/2
+  run 5
+end
+problem PN
+  text: a base and an edit that differ in one passing share
+  family FN: Ne
+  rivals: N
+end
+account N nested division
+  kind replicator: something of which copies are made
+  quantity copies(R) = p(R)
+  claim follows change copies over FN
+  update: next(R) = sum(freq(g)*survive(g)/(1/share(g,R))) / sum(freq(g)*survive(g))
+  transport: glossary
+end
+"""
+
+
+def _nested_setting():
+    bs = L2.parse(_NESTED_SRC)
+    L2.resolve([("nested", bs)])
+    by = {b.id: b for b in bs}
+    assert not any(b.refusals for b in bs), {b.id: [r.as_dict() for r in b.refusals] for b in bs}
+    base_world, edit = by["Nb"].parsed, by["Ne"].parsed
+    CM.same_locus(base_world, {"Ne": edit})
+    return by["N"].parsed, base_world, CM.state(base_world), {"Ne": CM.state(edit)}
+
+
+@pytest.mark.parametrize("run", ["strengthened_v1", "strengthened_v2_assigned"])
+@pytest.mark.parametrize("bound", ["pos", "nopos"])
+def test_nested_division_by_a_primitive_refused(run, bound) -> None:
+    """Section 2 ("The update"): the compile divides by integer subexpressions only. A primitive in the divisor of
+    a divisor (`/(1/share(g,R))`) is refused with `update_not_compiled`, as a single division by it is; before the
+    correction of 2026-12-18 it compiled as a product by `share(g,R)`."""
+    account, base_world, base, worlds = _nested_setting()
+    mode, assigned = INPUTS["runs"]["values"][run]
+    with pytest.raises(CM.CompileRefusal) as e:
+        CM.compile_spec(TARGET_UPDATE, "N", account, "N_", mode, assigned, {"judgment": "j", "stated_by": "s",
+                        "statement": "t"}, "inside_beta", base_world, base, worlds, bound, "Ne",
+                        {"reason_kind": "k", "rationale_template": "{edit}"})
+    assert e.value.code == "update_not_compiled"
+
+
+@pytest.mark.parametrize("body", [
+    "freq(g)*survive(g)/share(g,R)",                       # a single division by a primitive
+    "freq(g)*survive(g)/(1/share(g,R))",                   # the nested case: two divisions, the power back to +1
+    "freq(g)*survive(g)/(2*(1/share(g,R)))",
+    "freq(g)*survive(g)/(1/(1/share(g,R)))",               # three divisions
+    "freq(g)/(survive(g)/(1/share(g,R)))",
+    "freq(g)*survive(g)/(1/(2/(1/share(g,R))))",           # four divisions: the power back to +1
+    "freq(g)*survive(g)/(1/p(R))",
+])
+def test_primitive_in_any_divisor_refused(setting, body) -> None:
+    upd, _ = L2.read_update(f"next(R) = sum({body}) / sum(freq(g)*survive(g))")
+    with pytest.raises(CM.CompileRefusal) as e:
+        CM.update_relation(upd, setting["base_world"], lambda n: n, "pos")
+    assert e.value.code == "update_not_compiled"
+
+
+@pytest.mark.parametrize("divided, multiplied", [
+    ("freq(g)*survive(g)*count(g,R)/2", "freq(g)*survive(g)*count(g,R)*(1/2)"),     # division by an integer
+    ("freq(g)*survive(g)*count(g,R)/(1+1)", "freq(g)*survive(g)*count(g,R)*(1/2)"),
+    ("freq(g)*survive(g)*share(g,R)/(1/2)", "freq(g)*survive(g)*share(g,R)*2"),     # integers only, nested
+    ("freq(g)*survive(g)*share(g,R)/(1/(1/2))", "freq(g)*survive(g)*share(g,R)*(1/2)"),
+])
+def test_division_by_integers_compiles(setting, divided, multiplied) -> None:
+    rel = {}
+    for k, body in (("div", divided), ("mul", multiplied)):
+        upd, _ = L2.read_update(f"next(R) = sum({body}) / sum(freq(g)*survive(g))")
+        rel[k] = CM.update_relation(upd, setting["base_world"], lambda n: n, "pos")
+    assert rel["div"] == rel["mul"]
+
+
+def test_division_by_two_compiles_as_filed(setting) -> None:
+    """O's update, `.../2`, compiles as before (the filed comparisons with M1 (b) above hold it in full)."""
+    upd = setting["acc"]["O_anch"].parsed["update"]
+    rel, reads = CM.update_relation(upd, setting["base_world"], lambda n: n, "pos")
+    assert reads == ["p0", "sAA", "sAa", "saa"] and "(1/2)" in rel

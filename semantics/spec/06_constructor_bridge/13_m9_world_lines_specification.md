@@ -2,7 +2,7 @@
 title: "Constructor bridge 13: specification of milestone M9, world lines for the sealed problem (sexes, parent-of-origin transmission, unequal numbers from the two parents, a factor carried by the egg, a yearly series), records drawn from such a world, and their comparison with the bench generator's"
 created: 2026-12-17
 status: draft
-method: "LLM-assisted. Written by the agent that builds M9, before any M9 code, from M9's text and its row of the bring-in table in 02_milestones.md (with the rules for every milestone and M10), the parts of 03_evidence_from_build_sessions.md M9 cites (X005, X006, X015 to X021 in section 4, X020 in section 3), sections 3, 4.1 to 4.5 and 9 of 01_bridge_theory.md, the M2 specification (opening sections, sections 2 and 3), the M4 specification (sections 2, 3 and 5), the M6 specification (sections 1 to 3), the M3 record as built and src/fable_constructor/ (record.py, replay.py), and the bench generator: gen.py and mech.py of X005 with its README.md and L0_notation.txt (read; X005's hidden/ folder, its records files and its baseline outputs were not opened). The generator's draw_instance was run from a scratch copy at two seeds the agent chose, and the generator's mech.py functions were run from that copy to compute the laws, spreads and control figures of sections 4 to 8; no code of M9 exists yet. Nothing here is approved; it changes nothing in the canonical text, the kernel, the harness tests, the files of M1 to M8 or the other files of the proposal."
+method: "LLM-assisted. Written by the agent that builds M9, before any M9 code, from M9's text and its row of the bring-in table in 02_milestones.md (with the rules for every milestone and M10), the parts of 03_evidence_from_build_sessions.md M9 cites (X005, X006 and X015 to X019 in section 4; X020 and X021 in section 3), sections 3, 4.1 to 4.5 and 9 of 01_bridge_theory.md, the M2 specification (opening sections, sections 2 and 3), the M4 specification (sections 2, 3 and 5), the M6 specification (sections 1 to 3), the M3 record as built and src/fable_constructor/ (record.py, replay.py), and the bench generator: gen.py and mech.py of X005 with its README.md and L0_notation.txt (read; X005's hidden/ folder, its records files and its baseline outputs were not opened). The generator's draw_instance was run from a scratch copy at two seeds the agent chose, and the generator's mech.py functions were run from that copy to compute the laws, spreads and control figures of sections 4 to 8; no code of M9 existed then. Revised in stage 2 after a reading by a second agent (its findings and their answers are section 14), under the orchestrating session's rulings for stage 2; the revision was written before any M9 code ran, and section 15 records the build. Nothing here is approved; it changes nothing in the canonical text, the kernel, the harness tests, the files of M1 to M8 or the other files of the proposal."
 sources:
   - semantics/spec/06_constructor_bridge/02_milestones.md
   - semantics/spec/06_constructor_bridge/01_bridge_theory.md
@@ -23,17 +23,20 @@ layer: semantics (specification for a proposal; see ADR-0005)
 
 # Constructor bridge 13: specification of M9
 
-**What M9 does not show, first.** Every world below was written by an agent that had read the generator and its
-README, which states the shape of X005's instance A (three units, two from the mother and one from the father, a
-bias for X in mothers); so every world here is an answer holder's world (C002), a conjecture and unadmitted (M2
-spec, decisions 12 and 12a). A match shows that the lines and the runner restate the generator's family and its
-way of drawing records within the filed tolerance; it does not show that anyone without the generator would write
-such a world, and it shows nothing about M10's newness. A match is statistical and partial: at the filed number of
-draws the broods do not separate the generator's world from one whose mother's weight is 4 instead of 5 (control
-C4, predicted), and the yearly series cannot tell "two units from the mother, bias in mothers" from "two units from
-the father, bias in fathers" (controls C1 and C2 give the same series, section 6.5). The generator's instances
-compared are drawn at seeds this agent chose, not X005's instances A and B, whose parameters are the bench's answer
-key (decision 4). Nothing is compiled to the checker. The report opens with this paragraph. [Marr:A]
+**What M9 does not show, first.** For any change of a world's values the match with the generator is decided by
+the yearly series, which has no noise, and not by the draws: every control but one differs from the generator's world
+in its series, and the series is compared within 1e-12. The draws test the runner's way of drawing records and the
+one pair of worlds the series cannot tell apart (C1, two units from the father with the bias in mothers, against C2,
+two units from the mother with the bias in fathers: the same series, told apart by the broods). The controls'
+survival rows repeat G1's draw for draw and are no test. A control whose mother's weight is 4 instead of 5 (C4) is
+near the line in the tolerance's unit (its largest brood difference is about 1.1 tolerances) and is separated by the
+broods in most sets of draws, not in all. Every world below was written by an agent that had read the generator and
+its README, which states the shape of X005's instance A, so every world here is an answer holder's world (C002), a
+conjecture and unadmitted (M2 spec, decisions 12 and 12a); a match does not show that anyone without the generator
+would write such a world, and it shows nothing about M10's newness. The generator's instances compared are drawn at
+seeds this agent chose, not X005's instances A and B, whose parameters are the bench's answer key (decision 4). M9
+gives no way to keep a world statement from a reader of the record, and runs no claim in a sexed world; both are
+M10's to specify. Nothing is compiled to the checker. The report opens with this paragraph. [Marr:A]
 
 M9 adds to the constructor's language a kind of world, the **sexed world**, with lines for two sexes,
 parent-of-origin transmission, unequal numbers of units from the two parents, a factor carried by the egg and a
@@ -62,20 +65,22 @@ specification's own)** and listed in section 11.
 | `tests/fable_constructor/fixtures/brought_in/x005/gen.py`, `mech.py` | the generator, copied unchanged (sha256 prefixes `7b67262854b11b39`, `923d109495565f51`), with entries in `fixtures/MANIFEST.json`; nothing else of X005 is copied |
 | `tests/fable_constructor/fixtures/m9/lang_m9.py` | the reader of L5 (section 2): its own reader for sexed worlds; every other block handed to `lang_m6.parse` unchanged |
 | `tests/fable_constructor/fixtures/m9/runner_m9.py` | the runner (sections 2.4 and 3): the exact law of a sexed world, its yearly series in binary64, and draws |
-| `tests/fable_constructor/fixtures/m9/generator_m9.py` | the generator side (section 4.5): derives the generator's parameters from a sexed world, calls the brought-in generator, computes the tolerances' spreads (section 6.3) |
+| `tests/fable_constructor/fixtures/m9/generator_m9.py` | the generator side (section 4.5): derives the generator's parameters from a sexed world; runs the brought-in generator in a process of its own (`python -I -B`), which writes nothing beside it; computes the tolerances' spreads (section 6.3) |
 | `tests/fable_constructor/fixtures/m9/m9.l5` | the worlds G1, G2 (the generator's), N1, N2, H1 and the controls C1 to C4 (sections 4 and 5) |
-| `tests/fable_constructor/fixtures/m9/ill_formed_m9.l5` | the ill-formed blocks of section 2.5, filed before the reader first runs |
+| `tests/fable_constructor/fixtures/m9/ill_formed_m9.l5` | the ill-formed blocks of section 2.5, written out in full, with their exact (line, code) pairs in `expected_m9.json`, filed before the reader first runs |
 | `tests/fable_constructor/fixtures/m9/expected_m9.json` | every expectation of section 8 with its source, and the per-statistic tolerances of section 6.3, filed and committed before `runner_m9` first runs |
 | `tests/fable_constructor/fixtures/m9/m9_driver.py` | files statements and inputs, makes the draws on both sides, files the comparisons, replays, writes the report |
-| `src/fable_constructor/draws.py` | language-free and case-free: the summaries of a set of draw payloads, the comparison of two sets under a tolerance table, and the record check of a draw and a comparison (section 6) |
+| `src/fable_constructor/draws.py` | language-free and case-free: the summaries of a set of draw payloads and the comparison of two sets under a tolerance table (section 6); the record's rules for a draw and a comparison are in `record.py` (7.2) |
 | `tests/fable_constructor/test_m9.py` | the test |
 
 **Decision 2: a change to M3's record**, in its own commit before M9's code, with the M2 to M8 tests run after it:
 `record.py` gains the event kinds `draw` and `comparison`, their writers in `WRITERS_OF_KIND` (`draw`: `runner`;
 `comparison`: a machine), their read rules (section 7.2), and the input roles `draw_design`, `seeds`, `summaries`
-and `generator_parameters`; `replay.py` replays a `draw` as it replays a `runner_cell` (the same branch, by the
-runner's name and sha256, comparing every payload key outside `RUNNER_CELL_META`) and lists draws among the events a
-replay reads. Nothing else in either file changes. *Why:* the record refuses an unknown kind or role (M2 spec,
+and `generator_parameters` (the role `tolerance` is M4's, reused with another value, 7.1); `replay.py` replays a
+`draw` as it replays a `runner_cell` (the same branch, by the runner's name and sha256, comparing every payload key
+outside `RUNNER_CELL_META`), lists its rows under a key of their own, `draws`, compares a generator-side draw's years
+within the series' tolerance (3.3), and lists draws among the events a replay reads. Nothing else in either file
+changes. *Why:* the record refuses an unknown kind or role (M2 spec,
 section 3.2); a draw is not a claim's cell (it has no claim and no verdict) and a comparison reads two sets of
 draws, so filing either as a `runner_cell` would give that kind's `verdict` field a second meaning that M5 (which
 raises on an unknown verdict) would meet. M6b added the `search` kind the same way. Because other agents commit in
@@ -94,11 +99,14 @@ decisions 9, 10 and 15). [Marr:A]
 
 ### 2.1 The reader and its routing
 
-`lang_m9.py` (`PARSER_VERSION = "lang_m9 1"`, reader label `L5`) reads a whole source with `lang_m6`'s block
-splitter. **A `world` block goes to L5 if one of its lines, comments removed, has the first word `sexes`.** Every
-other block (worlds without such a line, accounts, problems, options) is handed to `lang_m6.parse` exactly: the same
-reader label (L2, L3 or L4), refusals and content digest. References are resolved by `lang_m2.resolve` over every
-source in filing order, as M6 does. No earlier source on file has a line whose first word is `sexes`, so no block
+`lang_m9.py` (`PARSER_VERSION = "lang_m9 1"`, reader label `L5`) reads a whole source by running `lang_m6.parse`
+on it, so that every block keeps the line numbers, reader label (L2, L3 or L4), refusals and content digest
+`lang_m6` gives it. **A `world` block with a line, comments removed, whose first word is `sexes` is then read again by
+L5's reader in its place**: its refusals and parsed content are cleared and L5's are put there, with reader label
+`L5`. (`lang_m6` itself hands such a block to `lang_m2.parse_world`, which refuses its `sexes`, `transmit` and
+other new lines as `unknown_line` and reads the rest as an L2 world; that reading is discarded.) References are
+resolved by `lang_m2.resolve` over every source in filing order, as M6 does. A block's id is the header's second
+word, whatever it holds: an id with dots (`M10.sealed`) is accepted in a sexed world, as in any block. No earlier source on file has a line whose first word is `sexes`, so no block
 filed before M9 changes reader (asserted, section 8.1).
 
 ### 2.2 The lines of a sexed world
@@ -108,28 +116,30 @@ filed before M9 changes reader (asserted, section 8.1).
 | sexes | `sexes female male` | yes, once | Two sexes. Each young is female or male with chance 1/2, independently of its state; its mother is an adult female and its father an adult male; adults mate at random. Nothing but transmission depends on sex. Any other words: `unknown_line` (and then `missing_line`) |
 | heredity | `heredity copying` | yes | As L2. `blending`: `sexed_not_run` (and then `missing_line`) |
 | locus | `locus <L>: <units>` | yes, once | The kinds of hidden unit, at least two, each named by **one letter** (`unit_name` otherwise); their order is the line's. A second `locus` line: `sexed_one_locus` (at the line; the first is used) |
-| per-organism | `per-organism <n>` | yes | Each individual carries n units, 1 ≤ n ≤ 6 (`value_out_of_range`; and then `missing_line`) |
-| transmit | `transmit mother <a>`, `transmit father <b>` | both | A young gets a units from its mother and b from its father, a, b ≥ 0 integers; a + b = n (`transmit_sum`, block level). **Unequal numbers from the two parents** are a ≠ b; a parent may give none |
+| per-organism | `per-organism <n>` | yes | Each individual carries n units, an integer 1 ≤ n ≤ 6 (a fraction such as `3/2`, or n outside: `value_out_of_range`; and then `missing_line`) |
+| transmit | `transmit mother <a>`, `transmit father <b>` | both | A young gets a units from its mother and b from its father, a, b ≥ 0 integers (a fraction: `value_out_of_range`, and then `missing_line`; a word other than `mother` or `father`: `unknown_line`); a + b = n (`transmit_sum`, block level). **Unequal numbers from the two parents** are a ≠ b; a parent may give none |
 | weight | `weight <mother|father> <unit> <w>` | no | **Parent-of-origin transmission**: in a parent of that sex, a unit of that kind is drawn with weight w > 0 against the weights of the other kinds (`value_out_of_range` for w ≤ 0; `not_an_allele` for a unit the locus lacks; `weight_not_used` when that sex transmits 0 units; a second line for the same sex and unit, `second_line`). A unit kind with no line has weight 1 in that sex: the runner's rule, as L2's unstated `pass` is 1/2 (decision 9) |
-| egg | `egg <F>: <states>` | no, at most once | **A factor carried by the egg**: every individual carries the factor F in one of its states (two to four, word names without `/`; fewer: `value_out_of_range`, and the factor is then absent); it is passed only from the mother, in her egg |
-| egg-pass | `egg-pass <key> <state> <share>` | no | The chance that a mother of the key puts that state of F in her egg. A key is either a state of F (every mother carrying it) or a whole state (section 2.3) of the mother (`AA/on`), so that the mother's units may set the egg; one world uses one form of key (`egg_keys_mixed`). For each key named, the shares over F's states sum to exactly 1 (`value_out_of_range`, block level); a mother no key names puts her own state of F in her egg (the runner's rule, decision 9). Without an `egg` line: `not_an_egg_state` |
-| shows | `shows <kind>: <states>` | yes | The kind seen by eye, at hatching and for life, of each state listed. Every state is listed exactly once over the block's `shows` lines (`missing_line`; a second listing, `second_line`); a name that is no state, `not_a_state`; a kind named in two `shows` lines, `second_line`. Kinds are ordered by first `shows` line |
+| egg | `egg <F>: <states>` | no, at most once | **A factor carried by the egg**: every individual carries the factor F in one of its states (two to four, word names without `/`, each once; otherwise `value_out_of_range`); it is passed only from the mother, in her egg. An `egg` line without the colon after F, or with no state, is `unknown_line`. A refused `egg` line leaves the factor absent (the slot is empty and the factor is optional, so no `missing_line` follows): states are then bare genotypes |
+| egg-pass | `egg-pass <key> <state> <share>` | no | The chance that a mother of the key puts that state of F in her egg. A key is either a state of F (every mother carrying it) or a whole state (section 2.3) of the mother (`AA/on`), so that the mother's units may set the egg; a key that is neither is `not_a_state`, a second state that is no state of F `not_an_egg_state`, a share outside [0, 1] `value_out_of_range`; one world uses one form of key, the form of its first `egg-pass` line read, and a line of the other form is refused at the line (`egg_keys_mixed`). For each key named, the shares over F's states sum to exactly 1 (`value_out_of_range`, block level); a mother no key names puts her own state of F in her egg (the runner's rule, decision 9). Without an `egg` line: `not_an_egg_state` |
+| shows | `shows <kind>: <states>` | yes | The kind seen by eye, at hatching and for life, of each state listed. Every state is listed exactly once over the block's `shows` lines (`missing_line`, one per state not listed, block level). **A `shows` line is read whole or refused whole**: a line naming a state listed by an earlier line, or a kind named by an earlier line, is `second_line`; a line naming something that is no state is `not_a_state`; a refused line lists none of its states, so a state it named that no other line lists is also `missing_line`. Kinds are ordered by their `shows` lines; the states inside one line are stored in state order (2.3), not as written |
 | survive | `survive <state> <chance>` | every state | The chance that a young in that state lives to breed, in [0, 1] (`value_out_of_range`; in a sexed world a survival is a chance, not L2's weight) |
 | start | `start <state> <share>` | every state but the last, or all | The shares of the states among young at hatching in year 1, as L2's start shares over states |
 | years | `years <n>` | yes | **A yearly series**: one generation a year, the population counted at hatching each year, for years 1 to n, n ≥ 1 (`value_out_of_range`; and then `missing_line`). `run` is not read in a sexed world (`unknown_line`) |
 
 A `pass` line in a sexed world is refused (`sexed_not_run`): transmission there is by `transmit` and `weight` lines.
-A line of any other kind is `unknown_line`. Repeated lines are `second_line` as in L2. Survival and start lines
-name states (2.3); while the locus, the per-organism count or (where the block has an `egg` line that was read) the
-factor is not read, no state is known and those lines are not checked; the block is refused by the code that left
-the slot empty and by `missing_line` (decision 18).
+A line of any other kind is `unknown_line`; a number not written as an exact number is `number_not_read`. Repeated
+lines are `second_line` as in L2. The `egg-pass`, `shows`, `survive` and `start` lines name states (2.3); while the
+locus or the per-organism count is not read, no state is known and those lines are not checked: the block is refused
+by the code that left the slot empty and by its `missing_line` (decision 18).
 
 **Parsed content** (its digest by M2's rule, over `{kind, content}` without id, name words, line numbers or
 comments): `sexes`, `heredity`, `locus`, `units`, `per_organism`, `transmit` (`{mother, father}`), `weight` (only the
 stated lines, `{mother: {unit: w}, father: {unit: w}}`), `egg` (`{name, states}` or `null`), `egg_pass` (only the
 stated lines, `{key: {state: share}}`), `states` (2.3), `shows` (`[[kind, [states]], ...]` in the written order),
 `kinds`, `survive`, `start` (stated lines only), `years`. A world that states `weight father X 1` and one that leaves
-it out run the same and have different digests: identity is textual (M2 decision 15).
+it out run the same and have different digests: identity is textual (M2 decision 15). The order of the `shows` lines
+is kept (it is the kinds' order); the order of the states within a `shows` line and of the `survive`, `start`,
+`weight` and `egg-pass` lines is not.
 
 ### 2.3 States and their order
 
@@ -161,10 +171,14 @@ no later year is defined; the series ends there and says so (`extinct_after: t`)
 
 **Arithmetic.** Y(m, f) is computed **exactly**, in fractions, from the world's exact values. The series is
 computed in **binary64**: every world value and every entry of Y is converted once by correct rounding, and each
-year is computed in this order, which is `mech.next_gen`'s: `adult[s] = x[s]*surv[s]` in state order; `S` their sum
-left to right from `0.0`; `adult[s] = adult[s]/S`; then for m in state order (skipping `adult[m] == 0`), for f in
-state order (likewise), `p = adult[m]*adult[f]` and for s in state order `out[s] += p*Y[m][f][s]`. A kind's share is
-the sum of its states' shares in state order. *Why binary64:* exact fractions over sixteen years grow without bound
+year is computed in this order, which is `mech.next_gen`'s except for one sum: `adult[s] = x[s]*surv[s]` in state
+order; `S` their sum **in an explicit loop**, left to right from `0.0` (`mech.next_gen` uses the builtin `sum`, which
+since Python 3.12 adds floats with compensation, so its result depends on the Python version; the runner uses the
+builtin `sum` nowhere in the series); `adult[s] = adult[s]/S`; then for m in state order (skipping `adult[m] == 0`),
+for f in state order (likewise), `p = adult[m]*adult[f]` and for s in state order `out[s] += p*Y[m][f][s]`. A kind's
+share is the sum of its states' shares in state order, in an explicit loop; a test pins one year's binary64 value
+(8.2). *Why binary64:*
+ exact fractions over sixteen years grow without bound
 (M4 decision 2; M6 section 3). *Why exact Y:* the draws (section 3) need exact chances.
 
 ### 2.5 Refusals and the ill-formed blocks
@@ -173,8 +187,9 @@ New codes: `sexed_not_run` (`heredity blending`, a `pass` line, in a sexed world
 `transmit_sum`, `weight_not_used`, `not_a_state`, `not_an_egg_state`, `egg_keys_mixed`; L2's `unknown_line`,
 `missing_line`, `second_line`, `value_out_of_range`, `number_not_read`, `not_an_allele` (M6's) with their meanings.
 Refusals cascade as in L2 to L4: a refused line leaves its slot empty, and a required slot left empty is also
-`missing_line`. **`ill_formed_m9.l5`**, filed before the reader first runs, each block's exact (line, code) pairs in
-`expected_m9.json` (a block-level refusal with line `null`); every block otherwise well formed:
+`missing_line`. **`ill_formed_m9.l5`** writes each block out in full; it and each block's exact (line, code) pairs in
+`expected_m9.json` (a block-level refusal with line `null`, compared as a sorted list) are filed and committed before
+the reader first runs. Every block is G1 (4.2) with the change named, unless the row says otherwise:
 
 | Block | What is wrong | Codes |
 |---|---|---|
@@ -185,22 +200,27 @@ Refusals cascade as in L2 to L4: a refused line leaves its slot empty, and a req
 | R5 | `weight father X 0` | `value_out_of_range` |
 | R6 | `weight father X 2` with `transmit father 0` | `weight_not_used` |
 | R7 | a state in no `shows` line | `missing_line` |
-| R8 | a state in two `shows` lines | `second_line` |
+| R8 | `shows rose: XYY XXY` (XXY already listed by `shows slate: XXY XXX`) | `second_line` (line); `missing_line` (block: XYY is then in no line read) |
 | R9 | an extra line `shows teal: XXZ` | `not_a_state` |
 | R10 | `survive XXY 6/5` | `value_out_of_range`; `missing_line` |
 | R11 | a second `locus` line | `sexed_one_locus` |
-| R12 | `egg-pass on on 9/10` and no other line for `on` | `value_out_of_range` |
+| R12 | `egg-pass on on 9/10` and no other line for `on` | `value_out_of_range` (block) |
 | R13 | `egg-pass on on 1` with no `egg` line | `not_an_egg_state` |
 | R14 | `per-organism 7` | `value_out_of_range`; `missing_line` |
 | R15 | `locus U: XX YY` | `unit_name`; `missing_line` |
 | R16 | `heredity blending` | `sexed_not_run`; `missing_line` |
 | R17 | a `pass XXY X 3/5` line | `sexed_not_run` |
 | R18 | `sexes female` | `unknown_line`; `missing_line` |
-| R19 | start shares summing to 11/10 | `value_out_of_range` |
+| R19 | all four start shares stated, summing to 11/10 | `value_out_of_range` (block) |
 | R20 | `years 0` | `value_out_of_range`; `missing_line` |
 | R21 | `egg F: on` (one state), states written as bare genotypes | `value_out_of_range` |
 | R22 | an `egg` line, and `survive XXY 1/2` with no egg state | `not_a_state`; `missing_line` |
-| R23 | `egg-pass on on 1` and `egg-pass XXY/off on 1` in one world | `egg_keys_mixed` |
+| R23 | `egg-pass on on 1` and then `egg-pass XXY/off on 1` in one world | `egg_keys_mixed` (at the second line) |
+| R24 | `egg-pass XXY on 1` in a world with an egg factor (a bare genotype as key) | `not_a_state` |
+| R25 | `egg F on off` (no colon), states written as bare genotypes | `unknown_line` |
+| R26 | `per-organism 3/2` | `value_out_of_range`; `missing_line` |
+| R27 | `transmit father 1/2` | `value_out_of_range`; `missing_line` |
+| R28 | `transmit sister 1` in place of `transmit father 1` | `unknown_line`; `missing_line` |
 
 ### 2.6 How L5 sits with L2 to L4
 
@@ -217,6 +237,11 @@ Refusals cascade as in L2 to L4: a refused line leaves its slot empty, and a req
   sexed world (references resolve), but no runner on file runs L2's, L3's or L4's claims in one, and M9 files no
   claim cell. How an account is set against records drawn from a sexed world is M10's; the comparison of section 6
   is the form on file for setting one sexed world's draws against another's.
+- **Sealing.** A world statement is an event of the record, readable by anyone who reads the log; M9 gives no way to
+  keep a world (M10's hidden mechanism) from a proposer, from M8's parser or from M6's operators. That is M10's to
+  specify. M6's operators act on L2 to L4 blocks and M5's retention reads runner and checker cells; neither reads a
+  sexed world or a draw.
+
 - **Checker.** Nothing compiles: sexed worlds are not parameter edits of one one-locus target (theory S-1; M2
   decision 5 refuses them as `not_one_target`).
 
@@ -259,7 +284,9 @@ w_k (in a stated order) takes one U and picks the first i with U·W < w_1 + ... 
 2. Survival, kinds in order; per marked young: one U for its state (weights x_1(s) over the kind's states), then one
    U; it lives if U < surv(state).
 3. Years: form `expected` takes no random number; form `census`, for t = 1 to n, K categorical draws over the states
-   with weights the exact values of the binary64 shares x_t.
+   with weights the exact values of the binary64 shares x_t (so the census does use the binary64 shares, read
+   exactly, as its weights).
+
 
 If a kind has no adult weight in year `parents_year` (a brood's parent cannot be drawn) or no hatchling share in year
 `year`, the draw is refused (`no_parent`, `no_hatchling`), filed as a draw with its refusal and no record. If the
@@ -272,30 +299,45 @@ module whose sequence its documentation promises not to change across versions; 
 random number into an outcome is exact on fractions, so a draw does not depend on floating-point rounding at all.
 The binary64 series depends only on IEEE 754 operations Python's floats perform correctly rounded (`+`, `*`, `/`,
 conversion from a fraction) in the fixed order of 2.4, which every platform CPython runs on gives alike. So the same
-world, design and seed give the same record, bit for bit, on another machine and another Python 3. The test pins
-the stream: `random.Random(1).random()` gives 0.13436424411240122, 0.8474337369372327, 0.763774618976614 (known
-values, filed). Replay re-draws every recorded draw with the recorded runner and compares the payload; the second
-agent's re-run is the second machine. The generator side (4.5) uses `random.choices` with float weights, which is
-deterministic on one Python version but not promised across versions; its draws are replayed and the Python version
-is recorded beside them.
+world, design and seed should give the same record, bit for bit, on another machine and another Python 3. The test
+pins the stream: `random.Random(1).random()` gives 0.13436424411240122, 0.8474337369372327, 0.763774618976614 (known
+values, filed), and pins one year's binary64 share (8.2). Replay re-draws every recorded draw with the recorded
+runner and compares the payload. **What has been shown of this:** the reader of this specification drew from its own
+implementation of the world side under Python 3.11.18, 3.12.3 and 3.13.18 on this machine and got the same records
+bit for bit; that is the nearest thing to a second machine done here. A second CPU architecture has not been tried,
+and a second agent's re-run in this container is a re-run on the same platform, not a second machine.
+
+**The generator side differs between Python versions**, for two reasons: it draws with `random.choices` over float
+weights, deterministic on one version but not promised across versions, and its series is `mech.history`, which sums
+with the builtin `sum` (compensated since 3.12; the reader found G1's year-17 amber share 8.39508365051911e-09 under
+3.11 and 8.395083650519123e-09 under 3.12, with the broods and survival the same). A generator-side draw therefore
+records the Python version it was made under (`python`), and its replay compares the broods and survival exactly and
+the years within the series' tolerance, 1e-12 (`years_abs`, 7.3).
 
 ### 3.4 What a draw holds
 
 The payload: `side` (`world` or `generator`), `world` (the world statement's content digest), `seed`, the design's
 digest, and the **record**: `broods` (a list of `[mother_kind, father_kind, {kind: count}]` in drawing order),
 `survival` (`{kind: survivors}`), `years` (a list of `{kind: share}` as JSON numbers, binary64, unrounded, or counts
-for a census) and `extinct_after` (`null` or a year); or `refused` with its code. **No hidden state is filed**: the
-parents' and young's states are not in the record, as a describer could not keep them. `runner`, `runner_part` and
-`args` as M3's runner cells carry them (`args`: the world's statement digest or the generator parameters' input, the
-seed, the side).
+for a census) and `extinct_after` (`null` or a year); or `refused` with its code. A generator-side draw also holds
+`python` (the version it was made under) and `years_abs` (`"1e-12"`). **No hidden state is filed**: the parents' and
+young's states are not in the record, as a describer could not keep them. `runner`, `runner_part` and `args` as M3's
+runner cells carry them (`args`: the world's statement digest or the generator parameters' input event, the seed,
+the side). Of these, `side`, `seed`, `design`, `world`, the record or refusal, and on the generator side `years_abs`
+are outside `RUNNER_CELL_META` and are compared on replay; `runner`, `runner_part` and `args` are not; `python` is
+recorded and not compared.
 
 ### 3.5 Rendering a record as text
 
 `runner_m9.render(record, kinds, creature)` writes a record in the generator's layout (`write_records`, gen.py lines
-90 to 116: its three sections, column widths and three-decimal years). For a generator-side draw, the rendering of
-the record the generator returned equals, byte for byte, the file `write_records` wrote (asserted). *Why:* M10 shows
-proposers records, and the form on file that proposers were shown is this one; rendering is not filed in the record
-and decides nothing in the comparison.
+90 to 116: its three sections, column widths and three-decimal years). The layout's words are the generator's and
+hold only for the filed design (8 broods of 10 per cross, 1000 marked, years at hatching), three kinds and seventeen
+years ("three kinds", "ten young", "17 years" are written into it), so `render` refuses any other record
+(`render_not_fit`). `creature` is a pair of words stated by the caller; the test states ("the creatures of world G1",
+"creature") for G1 and likewise for G2 and N2. For a generator-side draw, the rendering of the record the generator
+returned equals, byte for byte, the file `write_records` wrote (asserted). *Why:* M10 shows proposers records, and
+the form on file that proposers were shown is this one; rendering is not filed in the record and decides nothing in
+the comparison.
 
 ## 4. The generator's mechanism as worlds in these lines
 
@@ -308,8 +350,9 @@ worlds compared are drawn at **seeds 9101 (bias, kinds amber, slate, rose) and 9
 plum)**, chosen by the M9 build agent before any draw. *Why not X005's seeds 501 and 502:* their output is the bench's
 answer key, which "is not brought in, and nothing a proposer or reader sees may be derived from it" (milestones,
 after the bring-in table); writing it as a world would put the key in the repository. **Rounding.** The start the
-generator draws is four floats; the worlds write each share but the last rounded to the nearest 1/1000 and the last
-as 1 minus the others. Both draws' criteria (`vstock` at least 0.08 per kind; for 9101, X's share rises by more than
+generator draws is four floats, `stock[0]` to `stock[3]` by count of X; the worlds write `stock[0]` to `stock[2]`
+rounded to the nearest 1/1000 and `stock[3]` (XXX, the last in the generator's order and the first in L5's state
+order) as 1 minus the others (for G1, 216/1000 = 1 − 0.219 − 0.244 − 0.321, where `stock[3]` itself rounds to 0.217). Both draws' criteria (`vstock` at least 0.08 per kind; for 9101, X's share rises by more than
 0.15 and mean survival falls by more than 0.03 over the sixteen steps; for 9102, some year's change in X's share is
 at least 0.005) hold again at the rounded start (computed: 9101, X 0.5113 to 0.9979 and survival 0.706 to 0.620;
 9102, X 0.589 to 0.783). The generator side is run at the rounded values (4.5), so the comparison is of one
@@ -353,7 +396,7 @@ end
 | `per-organism 3` | `n = 3` (gen.py line 33) |
 | `transmit mother 2`, `transmit father 1` | `a, b = (2, 1)` (gen.py line 34); `young_dist` draws `a` from the mother, `b` from the father (mech.py lines 41 to 49) |
 | `weight mother X 5`; no `weight father` line | `wm = 5.0`, `wf = 1.0` (gen.py lines 38 to 44); `draw_dist`'s weight w on X against 1 on Y (mech.py lines 21 to 37) |
-| the three `shows` lines | `vis = [amber, rose, slate, slate]`: c X units shows `vis[c]` (gen.py line 35; mech.py `visible`); the kind order is `kinds` (gen.py line 125) |
+| the three `shows` lines | `vis = [amber, rose, slate, slate]`: c X units shows `vis[c]` (gen.py line 35; mech.py `visible`); the kind order is the `kinds` argument `draw_instance` and `write_records` are called with, here the world's `shows` order (amber, slate, rose; line 125 is instance A's, unused) |
 | the four `survive` lines | `surv[kind]`, by kind (gen.py line 45; mech.py line 55): each state's chance is its kind's |
 | the four `start` lines | `stock[c]` (gen.py lines 46 to 47), rounded (4.1); YYY is c = 0 |
 | `years 17` | `history(stock, mech, 16)`: years 1 to 17 (gen.py lines 52 and 110 to 115) |
@@ -404,12 +447,21 @@ and `wf` likewise (a ratio, since the draw depends on weights only through their
 survivals are the exact values converted to binary64. These are filed as an input of role `generator_parameters`,
 writer the M9 driver (`script`), reading the world's statement.
 
-A generator-side draw with seed s calls the brought-in `gen.write_records(name, creature, kinds, mech, stock, hist, s)`
-with `hist = mech.history(stock, mech, years − 1)`, and with the module's `HERE` set, for the call only, to a scratch
-directory, so that the file it writes goes there and nothing is written into the fixtures (asserted: the brought-in
-folder's files keep their sha256). It returns the generator's broods (whose hidden `cm`, `cf` are dropped before
-filing) and survival counts, drawn by `random.Random(s + 1000)` as the generator draws; the years are
-`mech.visible` of `hist`. Every line of the generator that draws is the generator's own.
+**The generator runs in a process of its own**: `generator_m9.py` starts `python -I -B generator_m9.py child` (no
+bytecode written, no environment or user site read), which puts the brought-in folder on its path, imports `gen` and
+`mech`, and answers one request (a list of draws, the law, or the spread draws of 6.3) as JSON on its standard
+output. In it, a generator-side draw with seed s calls the brought-in `gen.write_records(name, creature, kinds, mech,
+stock, hist, s)` with `hist = mech.history(stock, mech, years − 1)` and with the module's `HERE` set to a temporary
+directory made for the call and removed after it, so that the file it writes goes there. It returns the generator's
+broods (whose hidden `cm`, `cf` are dropped before filing), its survival counts, drawn by `random.Random(s + 1000)` as
+the generator draws, the years as `mech.visible` of `hist`, the text of the file written, and the Python version.
+Every line of the generator that draws is the generator's own. The test asserts after all generator-side work that
+the brought-in folder holds exactly `gen.py` and `mech.py` (its listing) and that both keep their sha256.
+
+**A kind the generator cannot draw from.** `families` calls `rng.choices` over the adult weights of a kind's
+states; with no adult weight it raises `ValueError` (or `IndexError` with no state of that kind). The generator side
+files such a draw as refused with `no_parent`, as the world side does (3.2); no world compared here has such a kind.
+
 
 ## 5. Other worlds the lines state
 
@@ -493,20 +545,37 @@ world H1  # worked by hand: one unit, from the mother only
 end
 ```
 
-N1 is outside mech.py's family (an egg factor); its kind of part, a factor in the egg that changes what a young looks
-like, is the bench proposers' commonest rival on file (X005's replies placed the sex split "in the egg"; X006 ran "a
-mother-only factor" and "a mother's masking"; X019 translated "the r1 replies' patched egg-factor theory"). N2 is in
+N1 is outside mech.py's family (an egg factor). The egg factor is built because M9's text names it ("a factor
+carried by the egg"); the generator has none. The evidence file says of X005's proposers that none stated the
+off-menu parts and that "all housed the father/mother split elsewhere" (section 4); a factor passed by the mother is
+one place such a split can be housed, which is why a line kind for it lets a proposer's account of that shape be
+written as a world. N2 is in
 mech.py's family, so the generator's code runs it and it is compared like G1 and G2; `draw_instance` cannot draw it
 (n = 4). All three were written by the M9 build agent (`model`), conjectures, unadmitted.
 
 ### 5.3 Controls: G1 with one part changed
 
-| World | Change from G1 | What the generator's code predicts (stage 1, N = 60, law spreads) |
-|---|---|---|
-| C1 | the transmit lines swapped (`mother 1`, `father 2`) | broods: 18 statistics beyond 8 spreads (largest 118, slate × amber, slate); years differ by up to 0.0587 |
-| C2 | `weight father X 5` in place of `weight mother X 5` | broods: 13 beyond 8 (largest 40); years differ by up to 0.0587, **the same series as C1** |
-| C3 | no `weight` line | broods: 12 beyond 8 (largest 38); years differ by up to 0.909 |
-| C4 | `weight mother X 4` | broods: 2 beyond 4, none beyond 8 (largest 4.02); years differ by up to 0.0436 |
+Figures are B statistics (brood shares) by the generator's law, in **the tolerance's unit t** of 6.3 (the law
+difference between the control and G1 divided by G1's t for that statistic, N = 60); they say where the expected
+difference lies, not what a set of draws gives.
+
+| World | Change from G1 | B by the law, in t | Years, largest difference |
+|---|---|---|---|
+| C1 | the transmit lines swapped (`mother 1`, `father 2`) | 19 statistics beyond 1 t, 18 beyond 2 t, 3 of them where G1's t is 0 (G1 gives the kind no chance in that cross) and C1's chance is not | 0.0587 |
+| C2 | `weight father X 5` in place of `weight mother X 5` | 14 beyond 1 t, 13 beyond 2 t; largest 16.4 t (rose × amber, amber) | 0.0587, **the same series as C1** |
+| C3 | no `weight` line | 14 beyond 1 t, 14 beyond 2 t; largest 16.4 t (rose × amber, amber) | 0.909 |
+| C4 | `weight mother X 4` | 2 beyond 1 t (largest 1.095 t, rose × amber, amber and rose: one statistic counted twice, B1), none beyond 2 t | 0.0436 |
+
+The reader of this specification simulated 400 pairs of 60 G1-generator and 60 C4-generator draw sets: B alone
+separated them in 326 (82%), B or V in 349 (87%); at the filed seeds it found 3 B statistics of C4 outside t (largest
+1.39 t). In the first draft these figures were in another unit, the pooled standard deviation of the difference
+(√((σ_g² + σ_C²)/N)), and the draft's opening paragraph drew from them that the broods do not separate C4, which is
+false in t's unit (finding A2).
+
+The controls' **survival** rows are no test: G1 and C1 to C4 are drawn at the same seeds with the same number of
+random numbers before the survival draws and have the same survival chances, so their survival counts are the same
+draw for draw, and every control's S row repeats G1-world against G1-generator.
+
 
 C1 and C2 have the same yearly series (largest difference 4.4e-16 over 17 years): with both sexes' adults alike, a
 young draws one unit with weight 5 from one parent and two fairly from the other in both, and the series does not
@@ -545,11 +614,11 @@ Computed by `draws.py` from a set of N draw payloads with one design and one kin
 **N = 60 draws on each side of each comparison.** "At least 12 draws each" is read as: each world compared and each
 side of the comparison (the world in the lines, and the generator at that world's parameters) has its own N draws.
 World-side seeds are 1 to 60; generator-side seeds are 1 to 60, which the generator turns into `Random(1001)` to
-`Random(1060)`. The controls are compared with G1's generator-side draws. *Why 60:* the tolerance of 6.3 shrinks as 1/√N; for
-the amber × slate brood share it is about 0.115 at N = 12 and 0.052 at N = 60. C1 to C3 would be separated at 12 as
-well (their largest predicted differences are 17 to 53 spreads there), but a difference of a few hundredths in a
-brood share, C4's size, would pass unseen at 12 and is at the line at 60 (5.3). 60 draws of both sides of eight
-comparisons take seconds, so the larger number costs nothing; it is still a choice, and C4 shows its limit.
+`Random(1060)`. The controls are compared with G1's generator-side draws. *Why 60:* t shrinks as 1/√N; for the
+amber × slate brood share it is about 0.115 at N = 12 and 0.052 at N = 60, so a law difference that is 1.1 t at 60
+(C4's largest) is about 0.5 t at 12 and would rarely be seen. C1 to C3 are separated at either number. 60 draws on
+both sides cost seconds; it is still a choice, and C4 shows its limit. For Y the number of draws is idle: the
+`expected` form gives one series in every draw, and Y decides every control but C1 against C2 (opening paragraph).
 
 ### 6.3 The tolerance, and its reason **(the specification's own**, theory 9, item 12)
 
@@ -558,9 +627,10 @@ A statistic of B, V or S matches when |mean_world − mean_generator| ≤ t, wit
   t = 4 · σ_g · √(2/N),
 
 σ_g the standard deviation of the per-draw statistic under the generator's mechanism. For B and S σ_g is computed
-exactly from the generator's law with mech.py's functions: for B, the variance of a brood's count of kind k is
-young·E[p(1 − p)] + young²·Var(p), p the chance of kind k given the parents' states, over the parents' draw, divided
-by per_cross·young²; for S, s(1 − s)/marked. For V, σ_g is the sample standard deviation of V over 4000
+from the generator's law with mech.py's functions (in binary64, as mech.py computes): for B, σ_g is the square root
+of the variance of the per-draw share, which is the variance of one brood's count of kind k, young·E[p(1 − p)] +
+young²·Var(p) (p the chance of kind k given the parents' states, over the parents' draw), divided by
+per_cross·young²; for S, σ_g = √(s(1 − s)/marked). For V, σ_g is the sample standard deviation of V over 4000
 generator-side draws at seeds 100001 to 104000 (none used in a comparison). Where σ_g = 0 (a kind no young of that
 cross can have, or the only kind it can have), t = 0 and the means must be equal. **Y** matches when every value
 differs by at most 1e-12 (the two sides compute one series in binary64 in different orders of states; the bench's
@@ -571,8 +641,12 @@ in `expected_m9.json` and committed **before `runner_m9` first runs**; at filing
 
 *Why.* Theory 4.3 makes what counts as passing an input; C010 asks a tolerance on observed targets, and none is on
 file for records. Four standard errors of a difference of two means of N draws makes a mismatch by chance, if the
-world is the generator's mechanism, about 6·10⁻⁵ per statistic; over the 30 to 40 statistics of a world with σ_g > 0
-about 0.3% in all, by the normal approximation (V's per-draw distribution is skewed, so its share is less certain).
+world is the generator's mechanism, about 6·10⁻⁵ per statistic; G1 has 39 statistics with σ_g > 0 (18 B, 18 V, 3
+S), G2 25 and N2 45, which gives at most about 0.3% in all, by the normal approximation (V's per-draw distribution is
+skewed, so its share is less certain). The bound is an upper one: in a cross where only two kinds can occur, the two
+B statistics are one statistic (their shares sum to 1) and the two V statistics are equal, so such tests are counted
+twice. The reader of this specification simulated two independent sets of 60 generator draws under the filed t 1500
+times for each world and found 2 (G1), 5 (G2) and 2 (N2) mismatches.
 The seeds are fixed, so the outcome is fixed: a mismatch on G1, G2 or N2 would be reported as such and not re-drawn.
 A spread from the generator's law rather than from the draws makes t a number filed first, not one computed from
 the draws it judges. Example (G1): the amber × slate cross gives amber with chance 0.1993, σ_g 0.0707, so t =
@@ -584,6 +658,11 @@ A world **matches** the generator when every statistic of B, V and S is within i
 gives, per comparison, each family apart (B, V, S, Y) with the number of statistics outside tolerance and the largest
 |difference|/t, so that "broods alone" and "years alone" can be read off: X006 found the broods did not separate
 replies the yearly series did (evidence, section 4), and M10 has to file a treatment of the yearly series.
+
+**Two worlds compared with each other** (C1 against C2, ruling 2 of stage 2): the comparison reads the `tolerance`
+input of the generator world the two are controls of, G1's, and applies its t to the difference of the two worlds'
+means; Y is compared within 1e-12 as for any pair.
+
 
 ### 6.5 The law, compared exactly beside the draws
 
@@ -610,7 +689,7 @@ the law check shows the world and the generator are one mechanism where they are
 | `seeds` | `{world: [1..60], generator: [1..60], spread: [100001..104000]}` | M9 build agent, `model` | — |
 | `summaries` | the families B, V, S, Y of 6.1, N, the rule of 6.3 with z = 4 and the series' 1e-12, and the match rule of 6.4 | M9 build agent, `model` | — |
 | `generator_parameters` | per world G1, G2, N2 (and G1's for C1 to C4): 4.5 | M9 driver, `script` | the world's statement |
-| `tolerance` | per generator world, each statistic's σ_g and t (6.3) | M9 driver, `script` | that world's `generator_parameters`, `draw_design`, `seeds`, `summaries` |
+| `tolerance` (M4's role, reused here with another value: not M4's single number but a table) | per generator world, each statistic's σ_g and t, and the series' 1e-12 (6.3) | M9 driver, `script` | that world's `generator_parameters`, `draw_design`, `seeds`, `summaries` |
 
 3. `draw` events, writer `runner`: world side `{name: "runner_m9", as: "runner"}`, 60 per world for G1, G2, N1, N2,
    C1 to C4 (480); generator side `{name: "X005 gen.py via generator_m9", as: "runner"}`, 60 for each of G1, G2, N2
@@ -618,9 +697,10 @@ the law check shows the world and the generator are one mechanism where they are
    `generator_parameters` input. The 4000 spread draws per generator world are not filed: their result is the
    `tolerance` input, which replay recomputes (7.3).
 4. `comparison` events, writer `{name: "draws.py via the M9 driver", as: "script"}`: G1, G2, N2 world against
-   generator; C1 to C4 world against G1's generator side; C1 against C2 (Y only, and B, V, S reported). Payload: the
-   two sides' statistics with their means and standard deviations, each statistic's t, difference and outcome, each
-   family's counts, and `match`. Reads: the draws of both sides, the `summaries` input and the `tolerance` input.
+   generator; C1 to C4 world against G1's generator side; C1 world against C2 world, reading G1's `tolerance` input
+   (6.4). Payload: the two sides' statistics with their means and standard deviations, each statistic's t, difference
+   and outcome, each family's counts, and `match`. Reads: the draws of both sides, the `summaries` input and the one
+   `tolerance` input.
 5. A `replay` event (M3's replay with decision 2's change): statements re-parsed, draws re-drawn; the driver then
    recomputes every comparison from the replayed draws and the tolerance from the generator, compares each with the
    recorded one, and reports a difference.
@@ -638,9 +718,11 @@ load like the others (M3 as built).
 
 ### 7.3 Replay
 
-World-side draws are deterministic everywhere (3.3); a replayed draw is `same` only if every payload key outside
-`RUNNER_CELL_META` is equal. Generator-side draws are replayed with the recorded `gen.py` and `mech.py` (sha256
-checked first, as M3 does for any runner file). The tolerance is recomputed by `generator_m9.py` and compared with
+Replayed draws are listed under the replay payload's key `draws`, apart from `runner_cells`. World-side draws are
+deterministic (3.3); a replayed world-side draw is `same` only if every payload key outside `RUNNER_CELL_META` is
+equal. Generator-side draws are replayed with the recorded `gen.py` and `mech.py` (sha256 checked first, as M3 does
+for any runner file); since they carry `years_abs`, their broods, survival and other keys are compared exactly and
+their years share by share within 1e-12, and `python` is not compared (3.3). The tolerance is recomputed by `generator_m9.py` and compared with
 the recorded input; the comparisons are recomputed from the replayed draws and compared field by field.
 
 ## 8. Expectations, filed before the first run
@@ -664,8 +746,15 @@ after a run is recorded as changed, with the run that prompted it.
 - **The random stream**: `Random(1).random()` gives 0.13436424411240122, 0.8474337369372327, 0.763774618976614.
 - **Transmission**: in G1, a mother XXY draws two units with X weighted 5: X then X with 10/11 · 5/6 = 25/33; one X
   with 10/11 · 1/6 + 1/11 · 1 = 8/33. With a father YYY, Y(XXY, YYY) = {XXY: 25/33, XYY: 8/33}. A father XXY (weight 1,
-  one unit) with a mother YYY: {XYY: 2/3, YYY: 1/3}. With weight 3 (mech.py's `draw_dist(2, 3, 2, 3.0)`): {2 X: 9/14,
-  1 X: 5/14}.
+  one unit) with a mother YYY: {XYY: 2/3, YYY: 1/3}. With weight 2 (mech.py's `draw_dist(2, 3, 2, 2.0)`, two units
+  drawn from a parent XXY): X then X with 4/5 · 2/3 = 8/15; one X with 4/5 · 1/3 + 1/5 · 1 = 7/15; so {2 X: 8/15,
+
+  1 X: 7/15}. (The first draft's example used weight 3, the weight X005's README gives instance A; it is replaced so
+  that this file states no value of that instance.)
+- **One year's binary64 value, pinned** (ruling 3 of stage 2; filed after the reader's run was seen: the value is
+  the reader's implementation's, written from the specification's text): G1's amber share at hatching in year 17 is
+  `8.395083650519115e-09` and its slate share in year 2 `0.562896929574824`, bit for bit; N1's pale share in year 2
+  is `0.12272727272727271` (27/220 rounded once at each step of the stated order, not 27/220's own nearest double).
 - **H1's series** of X at hatching: years 1 to 3, exactly 1/2, 1/3, 1/5 (adults X: (1/2·1/2)/(1/4 + 1/2) = 1/3; then
   (1/3·1/2)/(1/6 + 2/3) = 1/5); the binary64 series within 1e-15. mech.py's `history` at the same values (n 1, a 1, b 0, X's kind
   surviving 0.5) gives X's share 0.5, 0.3333, 0.2000: the same.
@@ -694,10 +783,13 @@ after a run is recorded as changed, with the run that prompted it.
 | C1 world, G1 generator | no match; at least one B statistic outside t; Y outside 1e-12 |
 | C2 world, G1 generator | no match; at least one B statistic outside t; Y outside 1e-12 |
 | C3 world, G1 generator | no match; at least one B statistic outside t; Y outside 1e-12 |
-| C4 world, G1 generator | Y outside 1e-12 (so no match); B, V, S **reported, not asserted** (predicted largest about 4 spreads) |
-| C1 world, C2 world | Y within 1e-12 (the same series); B outside t somewhere (asserted) |
+| C4 world, G1 generator | Y outside 1e-12 (so no match); B, V, S **reported, not asserted** (by the law its largest B difference is 1.095 t; the reader's simulation separated C4 by B in 82% of draw sets, and found 3 B statistics outside t at the filed seeds) |
+| C1 world, C2 world, with G1's tolerance | Y within 1e-12 (the same series); B outside t somewhere (asserted; **filed after the reader's run was seen**, which found 15 B statistics outside, three where G1's t is 0) |
 
-The predicted margins for C1 to C3 (5.3: 12 to 18 statistics beyond 8 spreads) make the asserted mismatches safe;
+The predicted margins for C1 to C3 (5.3: 13 to 18 B statistics beyond 2 t by the law) make the asserted mismatches
+safe; at the filed seeds the reader found 19, 13 and 14 B statistics outside t, and Y apart by 0.0587, 0.0587 and
+0.909 (filed after the reader's run was seen: these counts are reported beside the run, not asserted);
+
 the chance that G1, G2 or N2 fails to match although it is the generator's mechanism is about 0.3% each (6.3) and is
 not hedged: a failure is reported and the expectation is not changed.
 
@@ -723,7 +815,7 @@ expectation missed, first; then the tables.
 | 3 | What "parent-of-origin transmission" is | A weight per sex and unit kind in a sequential draw without replacement (2.4) | The generator's `wm`, `wf` and `draw_dist`; imprinted expression is not stated (5.4) |
 | 4 | Which instances are compared | `draw_instance` at seeds 9101 and 9102, start rounded to 1/1000; not X005's 501 and 502 | The bench's answer key is not brought in and nothing a proposer or reader sees may be derived from it (4.1) |
 | 5 | What "unequal numbers" is | `transmit` lines, a + b = n, zeros allowed | gen.py lines 33 to 34; a zero gives uniparental units (H1) |
-| 6 | What "a factor carried by the egg" is | A factor with states, passed only by the mother, set by her state of it or her whole state; it may change kind and survival through the states | Not in the generator: it is the bench proposers' commonest rival (5.2), which M10's proposers may state; the whole-state key lets a mother's units set her eggs (a maternal effect) |
+| 6 | What "a factor carried by the egg" is | A factor with states, passed only by the mother, set by her state of it or her whole state; it may change kind and survival through the states | M9's text names it; the generator has none. A mother-passed factor is one place a proposer can house the father/mother split (5.2); the whole-state key lets a mother's units set her eggs (a maternal effect) |
 | 7 | What "a yearly series" is | A world line `years n` (one generation a year, counted at hatching), the series being expected shares; the record's form is in the design | The generator's `history` and section 3 of its records; the census form is built for M10's choice |
 | 8 | Survival in a sexed world | A chance per state in [0, 1] | Records count survivors of marked young; by state, so that an egg factor can cost survival; the generator's is by kind, written as equal chances within a kind |
 | 9 | Defaults | An unstated weight is 1; a mother no `egg-pass` key names passes her own state of F; neither is filled into the content | L2's precedent for `pass` ("the runner's rule"); the content keeps what was stated |
@@ -738,7 +830,7 @@ expectation missed, first; then the tables.
 | 18 | Lines naming states when no state is known | Not checked; the block is refused by the code that emptied the slot and `missing_line` | Otherwise one fault gives a refusal per state line, and the codes would depend on the fault's position |
 | 19 | Who writes the worlds and the inputs | 4.4, 5.2, 7.1 | M3 B4; theory 4.3 |
 | 20 | A law check beside the statistical one | Asserted (6.5) | The draws' comparison has limited power (C4) |
-| 21 | Where the generator writes | A scratch directory, by setting `gen.HERE` for the call | Nothing writes into the fixtures or the build sessions' workspace |
+| 21 | Where the generator runs and writes | In a process of its own (`python -I -B`), with `gen.HERE` set to a temporary directory for each call; the brought-in folder's listing and digests are asserted | Importing gen.py in the test's process would write `__pycache__` beside it and change `sys.path` (finding A6) |
 | 22 | Record kinds | `draw`, `comparison`, four input roles; replay of draws by M3's runner branch (decision 2) | A draw has no claim or verdict |
 
 ## 11. Choices that are the owner's
@@ -756,7 +848,9 @@ expectation missed, first; then the tables.
   other seeds (4.1), and at the parameters of N2, which it did not draw.
 - **"Within a tolerance filed first"**: both sides are random, so a tolerance is a rule with a spread, and a match is
   a statement at a stated chance of error, not a proof that the world is the generator's mechanism (C4 at 60 draws;
-  C1 and C2 on the years alone). The law check (6.5) is added for that reason.
+  C1 and C2 on the years alone). The law check (6.5) is added for that reason. And for any change of a world's
+  values the match is decided by the noise-free series, not by the draws: the draw comparison tests the runner's
+  drawing and the one pair the series cannot tell apart, not the mechanism's values.
 - **"World lines the bench's kind of mechanism needs"**: of the five things M9 names, a factor carried by the egg is
   not in the generator, and a yearly series is a part of the records more than of the mechanism. The first is built
   as the proposers' kind of part (5.2); the second as a world line for the census plus a design input for the record.
@@ -774,7 +868,44 @@ expectation missed, first; then the tables.
   (about 99% of every total, evidence section 3); M9 compares it exactly and leaves its treatment to M10.
 - Rounding the start to 1/1000 changes the generator's instance; the comparison is at the rounded values on both
   sides, so it does not hide a difference, but G1 and G2 are not exactly what `draw_instance` returned.
-- `random.choices` on the generator side is not promised stable across Python versions; a generator-side replay on
-  another version may differ while the world side cannot.
+- `random.choices` and the builtin `sum` (through `mech.history`) make the generator side depend on the Python
+  version; a generator-side replay on another version compares its years within 1e-12 and may still differ in its
+  broods if `random.choices` changed. The world side's independence of version rests on the reader's runs under three
+  versions on one machine; a second architecture has not been tried.
+- M9 gives no way to keep a world statement from a reader of the record and runs no claim in a sexed world (2.6);
+  M10 needs both.
+
 - Whether a statistical match between two worlds' draws is the right relation for M10's retention, or only a fit, is
   not settled here (evidence: "on the bench retention was by fit", section 7).
+
+## 14. The reading's findings and their answers
+
+A second agent read the first draft before anything was built, wrote a reader, runner and generator side from its
+text alone (in `.superpowers/bridge/m9_build/audit_scratch/`), and ran the whole comparison at the filed seeds. It
+confirmed the instances, G1 and G2 line for line against the generator, every worked figure of 8.2, the law check
+(to 1e-16), every comparison of 8.3 and the error rate (by simulation), and found world-side draws identical under
+three Python versions. Its findings, under its own numbers, with the orchestrating session's rulings for stage 2:
+
+| Finding | What it said | Answer, and where |
+|---|---|---|
+| A1 | C1 against C2: 7.1 reported its broods, 8.3 asserted them, and no t was named for it | It reads G1's `tolerance` input (6.4, 7.1); Y is asserted equal, B asserted outside t somewhere, filed after the reader's run (8.3) |
+| A2 | 5.3's figures were in the pooled unit; in t's unit C4 is past the line and the broods catch it in most draw sets; the opening paragraph would be filed false | The opening paragraph is rewritten (ruling 1): the match is decided by the series for any change of values; the draws test the drawing and the C1/C2 pair; C4 is near the line and separated in most draw sets. 5.3 gives every figure in t's unit; 6.2 likewise; C4's B stays reported. My own figures in t's unit give C2's and C3's largest as 16.4 t, not the 65.7 the finding gives (rose × amber, amber: law difference 0.2857, t 0.0174) |
+| A3 | `mech.next_gen` uses the builtin `sum`, compensated since 3.12; the generator side's years differ between versions | The runner sums in explicit loops and uses `sum` nowhere in the series (2.4); one year's value is pinned (8.2); 3.3 and 13 name `sum` beside `random.choices`; a generator-side draw records `python` and replays its years within 1e-12 (3.4, 7.3, `replay.py`) |
+| A4 | `lang_m6.parse` takes a whole source; there is no per-block entry | `lang_m9` runs `lang_m6.parse` on the whole source and reads the sexed blocks again in their place; what `lang_m6` gives such a block is said (2.1) |
+| A5 | Ill-formed blocks whose codes depend on how they are written; cases with no code or level | The blocks are written out in full with exact pairs, filed before the reader runs (2.5); R8's rule is one: a `shows` line is read or refused whole, and its states then lie in no line (2.2); R12, R19 block level, R23 at the second line; a key that is neither form is `not_a_state` (R24); an `egg` line without its colon is `unknown_line` and leaves the factor absent (R25); a fraction in `per-organism` or `transmit` is `value_out_of_range` (R26, R27); the contradictory parenthesis is gone |
+| A6 | Importing the generator writes `__pycache__` beside it; only two digests were to be checked | The generator runs in a process of its own with `-I -B`; the folder's listing is asserted as well (4.5; decision 21 in section 10) |
+| A7 | The generator's layout hard-codes words; `creature` comes from nowhere; a kind with no adult has no outcome on the generator side | `render` is restricted to the filed design, three kinds and seventeen years, and refuses others (`render_not_fit`); the creature is stated by the caller (3.5); the generator side files `no_parent` (4.5) |
+| B1 | Counts of statistics, and pairs that are one statistic | Corrected (39, 25, 45) and the bound called an upper one (6.3); C4's two statistics are one (5.3) |
+| B2 | σ_g was written as a variance, and mech.py computes in floats | Corrected (6.3) |
+| B3 | The egg factor's quoted provenance and "commonest" are not in any cited source | Removed; the egg factor is built because M9's text names it, and the evidence file's sentence is cited for what it says (5.2; section 10, item 6) |
+| B4 | "17 to 53 spreads" and "at the line" were in the pooled unit | 6.2 rewritten in t's unit |
+| B5 | A second agent's re-run in this container is no second machine | Said; the reader's three-version runs cited as the nearest thing done; a second architecture not tried (3.3, 13) |
+| B6 | gen.py line 125 is instance A's `kinds` | Corrected: the order is the `kinds` argument, the world's `shows` order (4.2) |
+| B7 | The controls' survival rows repeat G1's draw for draw | Said in 5.3 and in the opening paragraph |
+| B8 | M9 keeps no world from a reader and runs no claim in a sexed world; 8.2's weight-3 example is instance A's | Both said to be M10's (opening paragraph, 2.6, 13); the example replaced by weight 2 (8.2) |
+| B9 | `tolerance` is M4's role | Said: M4's role reused with another value (decision 2, 7.1) |
+| C1 | "The last" start share | Said: `stock[3]`, XXX, last in the generator's order (4.1) |
+| C2 | The parenthesis on an unread `egg` line contradicts itself | Replaced by the rule in 2.2 (a refused `egg` line leaves the factor absent) |
+| C3 | Whether the states inside a `shows` line keep their order | They do not: stored in state order (2.2) |
+| C4 | The record checks of draws in two places | One place, `record.py` (section 1, 7.2) |
+| C5 | Replay's key for draws; what the draw's runner returns | Draws under `draws`; the keys compared and not compared are listed (3.4, 7.3) |

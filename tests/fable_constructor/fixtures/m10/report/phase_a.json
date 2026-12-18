@@ -50471,8 +50471,11 @@
   "same": 2826,
   "sealed, not replayed": 12
  },
- "rerun": null,
- "seconds": 46,
+ "rerun": {
+  "cells_compared": 1728,
+  "differences": []
+ },
+ "seconds": 44,
  "statements": {
   "accounts": 104,
   "code": {
@@ -50861,8 +50864,8 @@
   "duplicates": 144,
   "fills": 36,
   "head": {
-   "digest": "ev_sha256:cd12570ab36946eeb006abb03b7df59f0f58ed83b59cf470e53bd5d92c0a2d66",
-   "seq": 2924
+   "digest": "ev_sha256:6b193ddd969f4c0d6341dd39271dc86a274eda59a252b3e76879396e3ef0a0b3",
+   "seq": 2926
   },
   "log": "tests/fable_constructor/fixtures/m10/record/phase_a.log",
   "notes": [
@@ -51148,7 +51151,7 @@
      "rows": [
       {
        "account": "A.P1R1a.fen_hopper_recessive",
-       "account_statement": "ev_sha256:eaa705a72678b5afc6e24aae632055cbb0a918993fb8a3b91f6624379d337791",
+       "account_statement": "ev_sha256:9b94f881c20f46671b8875e719d8e30a5a629e2ed602a54e9ad1ae42f8389cbe",
        "lineage": [
         "P1R1a.fen_hopper_recessive"
        ],
@@ -51247,7 +51250,7 @@
          ]
         }
        },
-       "statement": "ev_sha256:4d49faa184571c098fbc7972e155bc4dcd068f739f544e94211845de3c9b3c5d",
+       "statement": "ev_sha256:933ed3babe8fca22c2cb943f72458f0172b838494fa56bd479c003c9ec9f03e2",
        "values": {
         "start": [
          [
@@ -51338,7 +51341,7 @@
       },
       {
        "account": "A.P1R1b.recessive_rust",
-       "account_statement": "ev_sha256:b0f37726082c0f44202b77fba34dc0e8f3815de650f8488cdf0684d1e73bd0ea",
+       "account_statement": "ev_sha256:1b8e6b54526230e4d6690e05d977f60c10b9daed2c26313e434b865c2b2ca114",
        "lineage": [
         "P1R1b.recessive_rust"
        ],
@@ -51438,7 +51441,7 @@
          ]
         }
        },
-       "statement": "ev_sha256:e73f549098d088ae992f9dd01a8ac0eb1ba8eac266aa5d77701dc0b913d07229",
+       "statement": "ev_sha256:12806482bc337ed444b949efa1acc08b61f4899613473fdacff5b4116b429309",
        "values": {
         "start": [
          [
@@ -51529,7 +51532,7 @@
       },
       {
        "account": "A.P1R2a.fen_hopper_recessive_rust",
-       "account_statement": "ev_sha256:de8e2a660d3c971bf6ffc56a81d382b02e7d00b383f0e23cae64332f485d98ec",
+       "account_statement": "ev_sha256:93170f579962a246e3e2323b2b54a33b963480bcc3e85eed34964247ec488d6e",
        "lineage": [
         "P1R2a.fen_hopper_recessive_rust"
        ],
@@ -51631,7 +51634,7 @@
          ]
         }
        },
-       "statement": "ev_sha256:7d656c281107f003a91a2cd1ee84035aa5dc099589ce7701fb63f9eec0aa0d78",
+       "statement": "ev_sha256:c9a5aa3258d031522d9a5c48b567015261b8822872c1c4d8c8ed5b6b85d2a2ab",
        "values": {
         "start": [
          [
@@ -51722,7 +51725,7 @@
       },
       {
        "account": "A.P1R2b.fen_hopper_recessive",
-       "account_statement": "ev_sha256:a28c9e0d6f58d2250991d522f5cf431b7dc09b8f2c0fed6661e950a53ff92f64",
+       "account_statement": "ev_sha256:6d5d0184dcb462e988910728df79d7fa8b60bfc16d118a7bcff517b31071212d",
        "lineage": [
         "P1R2b.fen_hopper_recessive"
        ],
@@ -51824,7 +51827,7 @@
          ]
         }
        },
-       "statement": "ev_sha256:1182ad8b258539a98d94700ada70d81fac71470e82ae4c9f963f9e7b407974ef",
+       "statement": "ev_sha256:16908adcf3baaa8484c79a50892cbf7096c2e755c4b64aa492af2d990b6896aa",
        "values": {
         "start": [
          [
@@ -51915,7 +51918,7 @@
       },
       {
        "account": "A.P2R1a.heterozygote_deficit_year1",
-       "account_statement": "ev_sha256:d4e18893aa935bd9f79814c627b30441351b60b5a32881df030ebed072276319",
+       "account_statement": "ev_sha256:a2231f50e9e8a45f515115b66d627911fcd9a4e20234ba845dc3483daa2ebc7a",
        "lineage": [
         "P2R1a.heterozygote_deficit_year1"
        ],
@@ -52015,7 +52018,7 @@
          ]
         }
        },
-       "statement": "ev_sha256:0e6b143f29d10e00a103737c742cd87dbf27be86e4532c97212aa1f7f0bcda4c",
+       "statement": "ev_sha256:d112697e5fa7596f308d5948412d6b3577ed30fc74f0016a9acc1b081b2fa876",
        "values": {
         "start": [
          [
@@ -52106,7 +52109,7 @@
       },
       {
        "account": "A.P2R1a.random_mating_year1_fluke",
-       "account_statement": "ev_sha256:1ab7cea0912a99e6e97a185e8aa56fae9e3d0c1e4c508b07becf422db664d2b6",
+       "account_statement": "ev_sha256:abb2ccd759f4d668acc2da2b9ff940c8cf0a17ed99839bec850d52b0f447eeeb",
        "lineage": [
         "P2R1a.random_mating_year1_fluke"
        ],
@@ -52206,7 +52209,7 @@
          ]
         }
        },
-       "statement": "ev_sha256:aaa7fadedd1584539d423cdc3b658925a50542220306de22c1c58efcb705a650",
+       "statement": "ev_sha256:70c6d4da9b365f67c4ada2bd5555b5dd34ad5b265a336c88508b45d5ac50e456",
        "values": {
         "start": [
          [
@@ -52297,7 +52300,7 @@
       },
       {
        "account": "A.P2R1b.deficit_year1",
-       "account_statement": "ev_sha256:f2161b908445fd1916f83b54fcd6a94ac8f19adeb4e8478e21d01dd09e9778dc",
+       "account_statement": "ev_sha256:1137d11ba5872465071a0ff3c5590afdb22fb0ad582dda66d0179c10586d4c96",
        "lineage": [
         "P2R1b.deficit_year1"
        ],
@@ -52396,7 +52399,7 @@
          ]
         }
        },
-       "statement": "ev_sha256:0b70c32929b6089f1d9441e5c57842fdf2017b634b19d3293ffd550f75ca6dc8",
+       "statement": "ev_sha256:0c567a3931fa9a89be331f366cb142d339a04eb283c0299cb659552b688f8866",
        "values": {
         "start": [
          [
@@ -52487,7 +52490,7 @@
       },
       {
        "account": "A.P2R1b.random_mating_year1",
-       "account_statement": "ev_sha256:e1274ab895106426d1f703450778c8ff2d73a43edcf9e514590a69f425b1a9e4",
+       "account_statement": "ev_sha256:e2b9f2f189a1cddc64602c27c8b9f6451e94042b852b0ec66c1e64b054778a30",
        "lineage": [
         "P2R1b.random_mating_year1"
        ],
@@ -52586,7 +52589,7 @@
          ]
         }
        },
-       "statement": "ev_sha256:f3e675fa5731cedfecf1b8db9386ac3cee4f79670e7397fb4ab41ff977713efc",
+       "statement": "ev_sha256:3fddb6aeb2d5a82362478adda842e63e52ad9dda818f70801b6ef7cb5218b540",
        "values": {
         "start": [
          [
@@ -52677,7 +52680,7 @@
       },
       {
        "account": "A.P2R2a.survival_only",
-       "account_statement": "ev_sha256:b9db9e15e05726b68ff48dac7c630310821c4d968853d293febd8dd5165f079b",
+       "account_statement": "ev_sha256:f371c9903f93e05dd53e4d74725331f8a5e5ea20c7d208e40b86382360da1e68",
        "lineage": [
         "P2R2a.survival_only"
        ],
@@ -52776,7 +52779,7 @@
          ]
         }
        },
-       "statement": "ev_sha256:ad49d5f1b3b1f91a2b4a0413dfeaf36fcd3a18a59bcd4c533bcf07a67252a962",
+       "statement": "ev_sha256:9bdfe4d296911f656427d9110244a7b008050e8ae84aaaf03f2f4e3a6c2cdff5",
        "values": {
         "start": [
          [
@@ -52867,7 +52870,7 @@
       },
       {
        "account": "A.P2R2a.larger_total_cost",
-       "account_statement": "ev_sha256:7e18ff115e2b6c973d25110e9868a9f94749fdd9e1086686e8c115b8d10900ec",
+       "account_statement": "ev_sha256:ee09607bb381f1de7cc0d1722a72cec5db3e686f968cc99489b246eb6bace6bb",
        "lineage": [
         "P2R2a.larger_total_cost"
        ],
@@ -52966,7 +52969,7 @@
          ]
         }
        },
-       "statement": "ev_sha256:4a1193cea2b2c995ee18bceb5270677bac497d5f8e360782fda552b2bf85abba",
+       "statement": "ev_sha256:e6104dab8b40bb89b47dcd4565ebf48b1b9d78e130dc85296576f6b800692638",
        "values": {
         "start": [
          [
@@ -53057,7 +53060,7 @@
       },
       {
        "account": "A.P2R2b.selection_survival_only",
-       "account_statement": "ev_sha256:ba3e62baf70728ae2ca2648adf0853259131eb94a878946d68e6d7b505f1917f",
+       "account_statement": "ev_sha256:ead5c9d8c97fc871b726ecc69a3ba9526ee468d7476cfdc99533de2c696aa313",
        "lineage": [
         "P2R2b.selection_survival_only"
        ],
@@ -53159,7 +53162,7 @@
          ]
         }
        },
-       "statement": "ev_sha256:16606557ea94876b90d8fa6bc9bddf5edceac5cd2aa9c93ef777e7e4063e95bb",
+       "statement": "ev_sha256:e45d719c515ab01f7af3c1ebd0375aeb8e425aba23796e3dc71edf04d193b093",
        "values": {
         "start": [
          [
@@ -53250,7 +53253,7 @@
       },
       {
        "account": "A.P2R2b.selection_total_cost_s_1_2",
-       "account_statement": "ev_sha256:5234c32351b69c5544c9c6c8aa3a5261b831d5018aa64afe7d5a0c8832d807b4",
+       "account_statement": "ev_sha256:323d9aeddba42408e13dc9a689334ab7ac031f8d18750cbae4296a3996de2463",
        "lineage": [
         "P2R2b.selection_total_cost_s_1_2"
        ],
@@ -53352,7 +53355,7 @@
          ]
         }
        },
-       "statement": "ev_sha256:8404deecc0b2c15c4bf532ec4565fa5187a2de5cde9da6cff87021671d7ad10e",
+       "statement": "ev_sha256:7cbfc2bcc44f84abe0d430d70cc63c326155b1f3943a459832a3291389ace1e7",
        "values": {
         "start": [
          [
@@ -53443,7 +53446,7 @@
       },
       {
        "account": "A.P3R1a.carrier_deficit",
-       "account_statement": "ev_sha256:dd8a98de45212ceea0f137ec61c2d3bed32c248502f5d9e35c50fb23ef61719b",
+       "account_statement": "ev_sha256:e5514b39dd128bec86292fc8c70ba1b291bf717103f09ed6f566b59182326aa3",
        "lineage": [
         "P3R1a.carrier_deficit"
        ],
@@ -53545,7 +53548,7 @@
          ]
         }
        },
-       "statement": "ev_sha256:7718deef167c24991b6ea3a1199719b9ca4b8ea02b5cdb385238ec03981bcece",
+       "statement": "ev_sha256:eb9f19fab861b596bdea2e69103852b89cc45f5fc1c663b13bd79f3d7baf577a",
        "values": {
         "start": [
          [
@@ -53636,7 +53639,7 @@
       },
       {
        "account": "A.P3R1a.random_mating_start",
-       "account_statement": "ev_sha256:c509bb0c8e42bf97e6c1f7112120d2193b9bdd666d3688a27bfd1e962213fc09",
+       "account_statement": "ev_sha256:05de120622fa58288ea9fb9401dc72b59c16fa31f83bafc9a82acdbf7db76d0f",
        "lineage": [
         "P3R1a.random_mating_start"
        ],
@@ -53738,7 +53741,7 @@
          ]
         }
        },
-       "statement": "ev_sha256:5d71303855964c5432b6d0ef77787adf3d452190b1bded450828a5d68d3232ac",
+       "statement": "ev_sha256:96c1b434308bc79e5b1aacc7777717e05f51598053dc31f317d227f203eb0a82",
        "values": {
         "start": [
          [
@@ -53829,7 +53832,7 @@
       },
       {
        "account": "A.P3R1b.carrier_deficit",
-       "account_statement": "ev_sha256:27a394fab23690cff8bf04e0d08c2e229bdbb05777dad527119dec597da546c4",
+       "account_statement": "ev_sha256:531f63763a1c024a48bc30c469a9eec2967a9139a637cf418980ca52bbb7f8af",
        "lineage": [
         "P3R1b.carrier_deficit"
        ],
@@ -53928,7 +53931,7 @@
          ]
         }
        },
-       "statement": "ev_sha256:21017e3921bf5186b5844ea872dffa4f48f90f0e5f0e6918b10aa9e18860737d",
+       "statement": "ev_sha256:a9d5337f613bc091ffda49025de8e7090b7b1921a9c30708064def3bad75cd64",
        "values": {
         "start": [
          [
@@ -54019,7 +54022,7 @@
       },
       {
        "account": "A.P3R1b.random_mating_start",
-       "account_statement": "ev_sha256:2fffb37f485de712ed169687ffe2362ad0b9a08fc168259c89d6a54ad6ef7a9c",
+       "account_statement": "ev_sha256:19669652c0fbc20cae7d6fedb01be4410b0a4978d5cba79c6832ea10074d57d4",
        "lineage": [
         "P3R1b.random_mating_start"
        ],
@@ -54118,7 +54121,7 @@
          ]
         }
        },
-       "statement": "ev_sha256:e6bbda74f83076c0c9cdaac2245f2855e2f2469deb08f7771f405f9fc57635e9",
+       "statement": "ev_sha256:28b4d17945b7d238b024551d52d72e49054d9038cfacaba56dec1a2c2af15c38",
        "values": {
         "start": [
          [
@@ -54209,7 +54212,7 @@
       },
       {
        "account": "A.P3R2a.one_gene_random_mating",
-       "account_statement": "ev_sha256:8db043f794cf3f35e710e67d66432d12d0ede3cf93ad0794d620c1faeb57d583",
+       "account_statement": "ev_sha256:104870b57a309135ea0e432408340f0ac89e20fa205f351df8e649270b2e04e3",
        "lineage": [
         "P3R2a.one_gene_random_mating"
        ],
@@ -54311,7 +54314,7 @@
          ]
         }
        },
-       "statement": "ev_sha256:4a6868cd50d85f4ba2746a422f1b83e83653e0f42d65e27a62087059cd6c2c66",
+       "statement": "ev_sha256:f317c667924bf1063171eef6b16a2d1f1aa6f13bacfaa57bd31e79fc09e00c28",
        "values": {
         "start": [
          [
@@ -54402,7 +54405,7 @@
       },
       {
        "account": "A.P3R2b.random_mating",
-       "account_statement": "ev_sha256:7948a0aae2c74b16e28f7e024865504b88d2ab2f0c419b34a675670d41889894",
+       "account_statement": "ev_sha256:161eee2267398397186d92db59d3fb6571376ac9aa647dbdaf8009b20a63a5be",
        "lineage": [
         "P3R2b.random_mating"
        ],
@@ -54504,7 +54507,7 @@
          ]
         }
        },
-       "statement": "ev_sha256:e3e863a43cdbfc00cb376b85813bec468866f47461f2bbb41fd166eebd227958",
+       "statement": "ev_sha256:c1b5946f32bac385a72be7c3e91bbb49c770574b621b67f0d73d0f75e3143cb3",
        "values": {
         "start": [
          [
@@ -54595,7 +54598,7 @@
       },
       {
        "account": "A.P3R2b.noise_year1",
-       "account_statement": "ev_sha256:726c49bddacc654e1f50cab1bc41a13cefc10ef31690760904831e2949e8289b",
+       "account_statement": "ev_sha256:275afdbc42ba14bea8078d0481bbe88d41e1f0f688ba741aad2808e0d445e665",
        "lineage": [
         "P3R2b.noise_year1"
        ],
@@ -54697,7 +54700,7 @@
          ]
         }
        },
-       "statement": "ev_sha256:502a278b8d5d99382e14da8f802ef6a434ce75964af40888e318e6b9d9dca472",
+       "statement": "ev_sha256:a7e25cae4549c5b17cedb00f94b4e1ce142d129e002134a33c282851e845409f",
        "values": {
         "start": [
          [
@@ -54788,7 +54791,7 @@
       },
       {
        "account": "A.P4R1a.fen_hoppers_recessive_rust",
-       "account_statement": "ev_sha256:089d034e0ef392306b762259fe19339ed2603d17ddbcaca3a6bce86868eba703",
+       "account_statement": "ev_sha256:02b2ab108fc048ba720c2314d338db63d05646615119c01559b144f71608a449",
        "lineage": [
         "P4R1a.fen_hoppers_recessive_rust"
        ],
@@ -54888,7 +54891,7 @@
          ]
         }
        },
-       "statement": "ev_sha256:bca6f36dac609ce7506d71943ca474434cf1e8d73344443e37e1274f4def9582",
+       "statement": "ev_sha256:7e40a35303aa28398f3b62a56859834829e89804654b8bbcc766ef649cf98f01",
        "values": {
         "start": [
          [
@@ -54979,7 +54982,7 @@
       },
       {
        "account": "A.P4R1b.fen_hoppers",
-       "account_statement": "ev_sha256:4c7795aaafecfccb7b205e38582ca111f1b43ca787d99c0ad47ff84a95f1bc42",
+       "account_statement": "ev_sha256:1ca9f42f2ef7f1d3ed5418f5fbbb05bd89dec69f3782194412ecb56bd7bf6612",
        "lineage": [
         "P4R1b.fen_hoppers"
        ],
@@ -55079,7 +55082,7 @@
          ]
         }
        },
-       "statement": "ev_sha256:732e9d640dd4df97254e57e1a733ac56e2c2edcacbfbdcbec8dc55d0ff82c3d9",
+       "statement": "ev_sha256:96a1e0c82daef19c36c2cce37d12666cdcd9365ce89c0e854448adfc828e7d7d",
        "values": {
         "start": [
          [
@@ -55170,7 +55173,7 @@
       },
       {
        "account": "A.P4R2a.from_counts",
-       "account_statement": "ev_sha256:6c9bab8bd3f2a53a5fc5f06bba9b118f21905acc0bd0e13226ad5590fc76a4a9",
+       "account_statement": "ev_sha256:0e0e181bba6f6820fbacecdec71c096581baa0414334b16608a48ecb243c974e",
        "lineage": [
         "P4R2a.from_counts"
        ],
@@ -55271,7 +55274,7 @@
          ]
         }
        },
-       "statement": "ev_sha256:333677042601fb7d0e72aa6030d77a28e43f101dfa0fc29fd07fb9b657489b53",
+       "statement": "ev_sha256:3150998455e6bee7e67791edb6cc8ff948138af72d8b46054b9c673e8a3aa0ce",
        "values": {
         "start": [
          [
@@ -55362,7 +55365,7 @@
       },
       {
        "account": "A.P4R2a.from_broods",
-       "account_statement": "ev_sha256:51e19bdf8e77ff7f07d8137ff8ac03b0c8ba7fb595e6711cd3f9c196c98fe446",
+       "account_statement": "ev_sha256:4b955e0f1db89fb903a34aed6ecc65de842b8b29ff4a8bee0634bc86735de9aa",
        "lineage": [
         "P4R2a.from_broods"
        ],
@@ -55463,7 +55466,7 @@
          ]
         }
        },
-       "statement": "ev_sha256:8fc9dcfa5c14a47d09b07eb4724c1d12bba5da86fe04bd03529c97e3fd456da9",
+       "statement": "ev_sha256:18f2c54012c259d33ff2f88e041f8730e4a4e02eaab0256eba391b4d793a3b0d",
        "values": {
         "start": [
          [
@@ -55554,7 +55557,7 @@
       },
       {
        "account": "A.P4R2b.counts_carrier_share",
-       "account_statement": "ev_sha256:eedf35de783874f861c930d05f682e545a1cef8bac5e9625cd94e40ef4a51c74",
+       "account_statement": "ev_sha256:9aa51d1844059cf76e379316e26abaf5f1d33336c462d02c3af2d669b7c3fb7e",
        "lineage": [
         "P4R2b.counts_carrier_share"
        ],
@@ -55656,7 +55659,7 @@
          ]
         }
        },
-       "statement": "ev_sha256:de624f9d541d8984d70304f83327ab28880acd18e6b5b86c285579b5754d3e53",
+       "statement": "ev_sha256:fc97052f5f5407d2edaa10c9a10db820750fb2a0d868e9bb96521ec8fb830c8d",
        "values": {
         "start": [
          [
@@ -55747,7 +55750,7 @@
       },
       {
        "account": "A.P4R2b.brood_carrier_share",
-       "account_statement": "ev_sha256:834152c4e4efde6bba624c007bc6e99494453e7423e6fbdcf7174ce6ed4913fa",
+       "account_statement": "ev_sha256:2ed5dffebf5f84960c9a8ffb8fc1dfb79b79c007a103918cd91e0d662fe0b15a",
        "lineage": [
         "P4R2b.brood_carrier_share"
        ],
@@ -55849,7 +55852,7 @@
          ]
         }
        },
-       "statement": "ev_sha256:4ddd25f0a373c546c77346ab46eab914519ea273def35afec17976c709dbddb7",
+       "statement": "ev_sha256:66f0fc1dd30693dc6241c4cacc7907c1c6d1661e0b00b3b1011a27343a058ed7",
        "values": {
         "start": [
          [
@@ -55966,7 +55969,7 @@
      "rows": [
       {
        "account": "A.P1R1a.fen_hopper_recessive.fill.any",
-       "account_statement": "ev_sha256:797e4c15ef31ca6766fc31b932ec3c8431b25b7822f5aa6d11b6e899d5932aa1",
+       "account_statement": "ev_sha256:08c2cc3164c921fee4db3ba7e8ee6ede2c29bc38151846605b7957f03fbc24bc",
        "lineage": [
         "P1R1a.fen_hopper_recessive.fill.any",
         "P1R1a.fen_hopper_recessive"
@@ -56066,7 +56069,7 @@
          ]
         }
        },
-       "statement": "ev_sha256:ce9a5bcbaa8045cdf2ca7e8bd588ce72950efbb71f86b608b545dc3c24aa2add",
+       "statement": "ev_sha256:46e555f6a566f0a8adad9657a5a5b9663e9124afd6fc984a47a2641e3107cd7e",
        "values": {
         "start": [
          [
@@ -56157,7 +56160,7 @@
       },
       {
        "account": "A.P1R1b.recessive_rust.fill.any",
-       "account_statement": "ev_sha256:2c3396e47257eb5a7a721e345e0733bb1a1fba1ed17f13d27348dee50b4d63c4",
+       "account_statement": "ev_sha256:521cc0e4a3befdcc7b89a361c8768c451c08dec4c2a94449887dafbd1bf9a80c",
        "lineage": [
         "P1R1b.recessive_rust.fill.any",
         "P1R1b.recessive_rust"
@@ -56258,7 +56261,7 @@
          ]
         }
        },
-       "statement": "ev_sha256:f47fb1341929255dcdbfca2ad89e285c6d3533ce85254eada1ecaa1eedbd3672",
+       "statement": "ev_sha256:dfad1aec5f93537ee532c0f72ac24f285100961bba18d365fa2c46d6aa031824",
        "values": {
         "start": [
          [
@@ -56349,7 +56352,7 @@
       },
       {
        "account": "A.P2R1a.heterozygote_deficit_year1.fill.any",
-       "account_statement": "ev_sha256:1d3491529f0fee394a4b4ec0599e215c3189c344b9fa1fbecfb029ed6e7aeed5",
+       "account_statement": "ev_sha256:8c8a20eae892e6d066e28941185e9376241a859d6322fa46b752b9d66e161aac",
        "lineage": [
         "P2R1a.heterozygote_deficit_year1.fill.any",
         "P2R1a.heterozygote_deficit_year1"
@@ -56450,7 +56453,7 @@
          ]
         }
        },
-       "statement": "ev_sha256:bd8a596f255c0175ce10f372a1be3204af330e8f77d2e5bb030d3675b5b8b9a2",
+       "statement": "ev_sha256:5a2612c5de375de4b7c8bb021d3471b8ac2b05a294c9b53735008b38208d3722",
        "values": {
         "start": [
          [
@@ -56541,7 +56544,7 @@
       },
       {
        "account": "A.P2R2a.survival_only.fill.any",
-       "account_statement": "ev_sha256:2ca3dcade01bc5ed73c65a9a5ff4bf251bed091ff8222b0b20e13f544d648bbf",
+       "account_statement": "ev_sha256:c4389449db86907eb3985896d0bf57bae49a5f7654b2eb982ac7b3be017742b0",
        "lineage": [
         "P2R2a.survival_only.fill.any",
         "P2R2a.survival_only"
@@ -56641,7 +56644,7 @@
          ]
         }
        },
-       "statement": "ev_sha256:769e7d26c3f88c03c16fccffb710a40c0dd492b434fac032905545c5ef5917d0",
+       "statement": "ev_sha256:afae4942de309fd757ac7c67271d05bc65a7b081374526218a5ec41974e4dfaa",
        "values": {
         "start": [
          [
@@ -56732,7 +56735,7 @@
       },
       {
        "account": "A.P2R2a.larger_total_cost.fill.any",
-       "account_statement": "ev_sha256:89e6e1a1db845aaad0bb19f97db234758af029b24c6ba4052e210894db52683b",
+       "account_statement": "ev_sha256:b0fa02b452792bd11e0ebf820542f422bac5f2882a9c571d4f0c3ac8ab95ca77",
        "lineage": [
         "P2R2a.larger_total_cost.fill.any",
         "P2R2a.larger_total_cost"
@@ -56832,7 +56835,7 @@
          ]
         }
        },
-       "statement": "ev_sha256:8e10514ae1e5827a49a1c557e3419fdefbf4fbb0723696709932e6303ccfef00",
+       "statement": "ev_sha256:0a97b7db08fe6ac6bd69e2a745fbc82a61131c862771ff2ba9519559a3311334",
        "values": {
         "start": [
          [
@@ -56923,7 +56926,7 @@
       },
       {
        "account": "A.P3R1a.carrier_deficit.fill.any",
-       "account_statement": "ev_sha256:016fd500d182731f7ec55efd1f7041d890173abc14e3d8d538e040bf663773a6",
+       "account_statement": "ev_sha256:c8dedbc6dd9b9128073f3a9b17229afd2d587941e40c4ff7b490a0873bbda38c",
        "lineage": [
         "P3R1a.carrier_deficit.fill.any",
         "P3R1a.carrier_deficit"
@@ -57026,7 +57029,7 @@
          ]
         }
        },
-       "statement": "ev_sha256:69e76c5ed8ccbbe99918b8484ebd31e0db767d7abb89d9512315ed845b1a6ca9",
+       "statement": "ev_sha256:7a0f7909abf7027e77c32fd04d0f1a32048bd20060f04e381a2704f0d760e6a4",
        "values": {
         "start": [
          [
@@ -57117,7 +57120,7 @@
       },
       {
        "account": "A.P3R1a.random_mating_start.fill.any",
-       "account_statement": "ev_sha256:d27c762c358d71920e4c6b2e328dffaf27182fe819b5774cfd2c67adc50ea4ce",
+       "account_statement": "ev_sha256:0f3f5ba6aaa7cd77a7af907e4b4f0655a7ff8473d5f82673b8b40dd95eccd0d6",
        "lineage": [
         "P3R1a.random_mating_start.fill.any",
         "P3R1a.random_mating_start"
@@ -57220,7 +57223,7 @@
          ]
         }
        },
-       "statement": "ev_sha256:7ce16d8d6bf3a6b8bbe412fa4b83dd150fc61720131f14dd043b03fc210af453",
+       "statement": "ev_sha256:b557ab0a9a16e0e65dcb13dc215aaefdc15f340d1bec5d6ee2c94f8fe3bad940",
        "values": {
         "start": [
          [
@@ -57311,7 +57314,7 @@
       },
       {
        "account": "A.P3R1b.carrier_deficit.fill.any",
-       "account_statement": "ev_sha256:f749515870a717086daa87af2691d2cbe493dfd5876a7c86bb60dd41d2e05f09",
+       "account_statement": "ev_sha256:04cfe49ebcec8aa6cb9c54414da3dba69a4c6787c728acd13b8ccee72f5960c5",
        "lineage": [
         "P3R1b.carrier_deficit.fill.any",
         "P3R1b.carrier_deficit"
@@ -57411,7 +57414,7 @@
          ]
         }
        },
-       "statement": "ev_sha256:eb4eab388d293c07eb7a6800392baf40dd0e5ac2a1791195729b891ee4b4a86a",
+       "statement": "ev_sha256:c7201698c7c6e6b073014cd2f29e9e29d64075c40190eba08b405ad1f80b30df",
        "values": {
         "start": [
          [
@@ -57502,7 +57505,7 @@
       },
       {
        "account": "A.P3R1b.random_mating_start.fill.any",
-       "account_statement": "ev_sha256:dab0c9dfa506dd3f0acdc212d7459425f84556e9a12c6f20bb4920cf117bd37b",
+       "account_statement": "ev_sha256:df707f6c5dc3ca35730bfcba8483d59b9c6a994559419858736223211cfc341f",
        "lineage": [
         "P3R1b.random_mating_start.fill.any",
         "P3R1b.random_mating_start"
@@ -57602,7 +57605,7 @@
          ]
         }
        },
-       "statement": "ev_sha256:acff04cd35775629a7f9f17ca40fbac5fc4a07d2eb0dfe30301ec18e04943195",
+       "statement": "ev_sha256:f49e24cbadf4e847c0279186801cebb81b80703eca708051ad7b592ab6b403f4",
        "values": {
         "start": [
          [
@@ -57693,7 +57696,7 @@
       },
       {
        "account": "A.P3R2a.one_gene_random_mating.fill.any",
-       "account_statement": "ev_sha256:509672193144957a5357b2c0440e0d9b7e684ae5de45e41086df1628bcbd6b1e",
+       "account_statement": "ev_sha256:70fec229dc7e3de0a73b6e40c0fd927518167759f2475d33adf2d152b3c798c1",
        "lineage": [
         "P3R2a.one_gene_random_mating.fill.any",
         "P3R2a.one_gene_random_mating"
@@ -57796,7 +57799,7 @@
          ]
         }
        },
-       "statement": "ev_sha256:008f24dc002ebf5d7518a0b25afef51efec78cb55b29948c50d98add313a658c",
+       "statement": "ev_sha256:c6cea68855f33320be58263131ea3ad72b19b5aa91e00d1352ddbc3dc247a55c",
        "values": {
         "start": [
          [
@@ -57887,7 +57890,7 @@
       },
       {
        "account": "A.P3R2b.random_mating.fill.any",
-       "account_statement": "ev_sha256:58ad51ab42d7f329ae97529fd102e59b6ce9cbabd811a0446b1b724ba96cd0b8",
+       "account_statement": "ev_sha256:c9f6e322f6cae09441925fcf15f20b4eda0338170b704121eba114ba3502f004",
        "lineage": [
         "P3R2b.random_mating.fill.any",
         "P3R2b.random_mating"
@@ -57990,7 +57993,7 @@
          ]
         }
        },
-       "statement": "ev_sha256:208be83a8ad0e13b57a406a023c7cd2bb418f889ceabb222df970bed437b41cc",
+       "statement": "ev_sha256:d0dfe23501cf25e4179a3fe8697dc4a75d4c87f3b38199fc988b59d2f59539d7",
        "values": {
         "start": [
          [
@@ -58081,7 +58084,7 @@
       },
       {
        "account": "A.P3R2b.noise_year1.fill.any",
-       "account_statement": "ev_sha256:69541797c3444d1080a31c74cb5cec8ae92ec75c7abec30e9ee8fc5f8ac49b31",
+       "account_statement": "ev_sha256:23b7b7b731ded3d76649e4ba97f91b0b0b8f89b2990fb9925b44571c58a52ef0",
        "lineage": [
         "P3R2b.noise_year1.fill.any",
         "P3R2b.noise_year1"
@@ -58184,7 +58187,7 @@
          ]
         }
        },
-       "statement": "ev_sha256:d33991743cb6f1dda05ae6036e699c9bbeff170dff82c9c25708147113a270d0",
+       "statement": "ev_sha256:d4cc6153832b632ed373f8cfbaaac013bb2bd5e5f63293002448d18ea6595f21",
        "values": {
         "start": [
          [
@@ -58275,7 +58278,7 @@
       },
       {
        "account": "A.P4R1a.fen_hoppers_recessive_rust.fill.any",
-       "account_statement": "ev_sha256:85720be28e2b8ee72cf8b03f6afa1a6e5029ad2258d241e8860733d13935124c",
+       "account_statement": "ev_sha256:a65c8425f285ba3798fd807f4ef514299b5ab7b55de35cce564650c54ea1ae7f",
        "lineage": [
         "P4R1a.fen_hoppers_recessive_rust.fill.any",
         "P4R1a.fen_hoppers_recessive_rust"
@@ -58376,7 +58379,7 @@
          ]
         }
        },
-       "statement": "ev_sha256:1403400fc7b398c745c3fddc6cf1f188f145d7b95354156251b9e5cdbdf58f9d",
+       "statement": "ev_sha256:b22e1e5e86ae51ef16474df0a176040efddb479fb305e7599ed2980b844f8884",
        "values": {
         "start": [
          [
@@ -58467,7 +58470,7 @@
       },
       {
        "account": "A.P4R1b.fen_hoppers.fill.any",
-       "account_statement": "ev_sha256:b506aa9de665e63f73b39c4b1a7e7b2eb9acf8c07f9cd96d15e6cfe131d8cf5f",
+       "account_statement": "ev_sha256:370b7927254b071d9e67c07420fabaa958e56638e69c8c3d182ad67638ee5b7a",
        "lineage": [
         "P4R1b.fen_hoppers.fill.any",
         "P4R1b.fen_hoppers"
@@ -58568,7 +58571,7 @@
          ]
         }
        },
-       "statement": "ev_sha256:b63f16dc173fbb0bf599920f4ef83702239d9c76fb413b93aa9b6c0e08ef08f4",
+       "statement": "ev_sha256:a62800be4bafd0a00608fa28ce13b42bc3eddb04620254aff31cbf38a5b3ed64",
        "values": {
         "start": [
          [
@@ -58659,7 +58662,7 @@
       },
       {
        "account": "A.P4R2a.from_counts.fill.any",
-       "account_statement": "ev_sha256:92801c6011e11bffe9a3c2fbf9a81a77f9604ceb9c689b48c8d21152859584db",
+       "account_statement": "ev_sha256:bcb9dc9b4deb1517b6220951adb55283129e6a0e763c4a67ae2c8353fc411671",
        "lineage": [
         "P4R2a.from_counts.fill.any",
         "P4R2a.from_counts"
@@ -58761,7 +58764,7 @@
          ]
         }
        },
-       "statement": "ev_sha256:d32711db60216ed23cb652084aa99d64c71f2fcee98197db4263f37aff188f4c",
+       "statement": "ev_sha256:00f2e91c714e2baee01500c1ce9f9729b785ab1ba998dd4e4bcddf5eaac29489",
        "values": {
         "start": [
          [
@@ -58852,7 +58855,7 @@
       },
       {
        "account": "A.P4R2a.from_broods.fill.any",
-       "account_statement": "ev_sha256:528d49a2021d91ec2f2e92aa3e7200be4f5756f8161f0482042d91b2ae54e2b7",
+       "account_statement": "ev_sha256:f0f622ee9148af374d90cd7fec2ed00f382c7930e4feacea9c21c331d711d929",
        "lineage": [
         "P4R2a.from_broods.fill.any",
         "P4R2a.from_broods"
@@ -58954,7 +58957,7 @@
          ]
         }
        },
-       "statement": "ev_sha256:57abfb3eae84dc64b52d71c4053678734a6d8a1017f3ba4b02ace862282987be",
+       "statement": "ev_sha256:1da50c3d651058d1127155fc6c2b5735b9e9f2c4457d86143f17b5ee4741f1ba",
        "values": {
         "start": [
          [
@@ -59045,7 +59048,7 @@
       },
       {
        "account": "A.P4R2b.counts_carrier_share.fill.any",
-       "account_statement": "ev_sha256:33b175ca89c78a52db05da682fa9e1da476ee00f1d0697649576b2d577c2cb1c",
+       "account_statement": "ev_sha256:b077c8df3db4a0b771d5039367d7357c4513d1055b2099c3f3facf09fff83397",
        "lineage": [
         "P4R2b.counts_carrier_share.fill.any",
         "P4R2b.counts_carrier_share"
@@ -59148,7 +59151,7 @@
          ]
         }
        },
-       "statement": "ev_sha256:a526171508ec706f8c8aac75717d2fb1957033357ada86346be9081f2fd58c3f",
+       "statement": "ev_sha256:c27983e68e4a3d345dd1604ef633cfefd85d94b11d22f2df9696fe62a47bd92b",
        "values": {
         "start": [
          [
@@ -59239,7 +59242,7 @@
       },
       {
        "account": "A.P4R2b.brood_carrier_share.fill.any",
-       "account_statement": "ev_sha256:90347b94ab9c92df39a6a20bd42cded8f2220f0f278553641024a2ed87554704",
+       "account_statement": "ev_sha256:4c16b916a475114d39e3cd6a5b6fc832ee5ced8d8b6ab3cc67a2db5e57a01c72",
        "lineage": [
         "P4R2b.brood_carrier_share.fill.any",
         "P4R2b.brood_carrier_share"
@@ -59342,7 +59345,7 @@
          ]
         }
        },
-       "statement": "ev_sha256:3c48f3fe34c2c21494336bb51abb059ea178c5320928067eaf473f93b49dece5",
+       "statement": "ev_sha256:40230a2597e1caf612d362cf870ad4f0c7a8d5b68de115a6659bde368b26595e",
        "values": {
         "start": [
          [
@@ -59459,7 +59462,7 @@
      "rows": [
       {
        "account": "A.P1R1a.fen_hopper_recessive.fill.single",
-       "account_statement": "ev_sha256:41cf934d40c86591c7ca3b97679fe40cb8da16f7022edeed4ddd8e68f9ab3732",
+       "account_statement": "ev_sha256:2deb5ceee925b1637a46120587bf1c2839c94d9c70fe60afdaeafc1d2a0e5dcb",
        "lineage": [
         "P1R1a.fen_hopper_recessive.fill.single",
         "P1R1a.fen_hopper_recessive"
@@ -59559,7 +59562,7 @@
          ]
         }
        },
-       "statement": "ev_sha256:71291ebef386e4c653b62f5827fe47ecaa3b8d99cf4df4c7b6dd0d8dbcda83bc",
+       "statement": "ev_sha256:85b935440575e0067972c6dc102bbebb29593e0362491626522952ad8a82d494",
        "values": {
         "start": [
          [
@@ -59650,7 +59653,7 @@
       },
       {
        "account": "A.P1R1b.recessive_rust.fill.single",
-       "account_statement": "ev_sha256:3f7a14a716b129a81fe788ea353729aa1be26a910e92126c461c6fdde0e0df36",
+       "account_statement": "ev_sha256:5e93a5fa5cce2fa2ca421b42030434056773fc9996a6e59801493dbaf3ee6276",
        "lineage": [
         "P1R1b.recessive_rust.fill.single",
         "P1R1b.recessive_rust"
@@ -59751,7 +59754,7 @@
          ]
         }
        },
-       "statement": "ev_sha256:1ee35e08b8b189497f14069e3181318244af1699d78452321dbf0340c58d2991",
+       "statement": "ev_sha256:810d6db1bcae0a93883fb75fc4ea11094c6b47bd512589809cba689ce5a209b7",
        "values": {
         "start": [
          [
@@ -59842,7 +59845,7 @@
       },
       {
        "account": "A.P2R1a.heterozygote_deficit_year1.fill.single",
-       "account_statement": "ev_sha256:0329cd346707e606874e41593f193f1fa1c832d20e558a09e83a52179ce9e934",
+       "account_statement": "ev_sha256:0440283ebbee23a00627702f5e73ea74a6319885dffec8d467dab56d43e47cac",
        "lineage": [
         "P2R1a.heterozygote_deficit_year1.fill.single",
         "P2R1a.heterozygote_deficit_year1"
@@ -59943,7 +59946,7 @@
          ]
         }
        },
-       "statement": "ev_sha256:804e4c5083ed3d0f63ff599e63906feb7ecc5a33c87e3a9985f0feed4269551a",
+       "statement": "ev_sha256:eebbd557a68e36d24f4aae54665046f75e1a6c310c3f9406256b833e06324a16",
        "values": {
         "start": [
          [
@@ -60034,7 +60037,7 @@
       },
       {
        "account": "A.P2R2a.survival_only.fill.single",
-       "account_statement": "ev_sha256:dd843dcb1f1eea6c8ef5278f05f20894cc5237863becadee69f0d74834582a8a",
+       "account_statement": "ev_sha256:525189c61a98d8119df174ef3b9baaed6e67f3e2020f8418fb21a1b1ce74192e",
        "lineage": [
         "P2R2a.survival_only.fill.single",
         "P2R2a.survival_only"
@@ -60134,7 +60137,7 @@
          ]
         }
        },
-       "statement": "ev_sha256:de19438a742cc047bb91820dc616863776d081aaa162615b01c6adb7dd8503d3",
+       "statement": "ev_sha256:8927c6b33001469988c8edd7483465ff1d9a4dd773719e366f9a51d6237cde10",
        "values": {
         "start": [
          [
@@ -60225,7 +60228,7 @@
       },
       {
        "account": "A.P2R2a.larger_total_cost.fill.single",
-       "account_statement": "ev_sha256:89e4e66714c6a9275cd391a59545c7eab83b136f90ac1b47e25065e58b45e91f",
+       "account_statement": "ev_sha256:c179c5f980b72b4aba66d42286370cf5bc8939645705de30eceae5539c97cc10",
        "lineage": [
         "P2R2a.larger_total_cost.fill.single",
         "P2R2a.larger_total_cost"
@@ -60325,7 +60328,7 @@
          ]
         }
        },
-       "statement": "ev_sha256:49cce4b31d45ec4ca1cf68d5cedfe3ddf7e3bcc7b1b80f181a7a370a86a20eb4",
+       "statement": "ev_sha256:ce21643c6a99f617cd2f79ecc58ea73babefba989aca3a3f184bea7fb027663f",
        "values": {
         "start": [
          [
@@ -60416,7 +60419,7 @@
       },
       {
        "account": "A.P3R1a.carrier_deficit.fill.single",
-       "account_statement": "ev_sha256:e403687ce563d500a00d4047ee6a58542840714b81a55cfd059722ef85e9de2f",
+       "account_statement": "ev_sha256:410234dd494b8c2c0e6f2d5829c5f93aaeddd7ae64e016061133ae7ec03fa3e7",
        "lineage": [
         "P3R1a.carrier_deficit.fill.single",
         "P3R1a.carrier_deficit"
@@ -60519,7 +60522,7 @@
          ]
         }
        },
-       "statement": "ev_sha256:293b9d0328822eb98cf83076559c3f790d843c4814dc1d1b92eed8275075ff89",
+       "statement": "ev_sha256:91e6afbc8d48c1288682dfaa267d0a23dfd380dd82107956f20ed05c648d5aac",
        "values": {
         "start": [
          [
@@ -60610,7 +60613,7 @@
       },
       {
        "account": "A.P3R1a.random_mating_start.fill.single",
-       "account_statement": "ev_sha256:1acd46f7cf68c7712b9be0007f28db418f1b09f92e7e9f08686c55a15ad45af7",
+       "account_statement": "ev_sha256:17093282c4263ef16406515d167c7dd2ef3b84c2f55c54de4d95790c180476df",
        "lineage": [
         "P3R1a.random_mating_start.fill.single",
         "P3R1a.random_mating_start"
@@ -60713,7 +60716,7 @@
          ]
         }
        },
-       "statement": "ev_sha256:d65d7df7a522ab7a892c0232c8c9f69e1d16e4432c1597d45882de72eb6ad82b",
+       "statement": "ev_sha256:d9e76eca052533419a22c6a55aca743dc576cbb2ca809383cf03956cef654b21",
        "values": {
         "start": [
          [
@@ -60804,7 +60807,7 @@
       },
       {
        "account": "A.P3R1b.carrier_deficit.fill.single",
-       "account_statement": "ev_sha256:73f5e72b6cbfcc12d2cfc18dc2b0d5d9248b1aeb79bcd57c1f2347d09059f906",
+       "account_statement": "ev_sha256:9e51e45ccca7b0960c7b65639aaab1f7c2e7a86d13fff5829d8221cf90435d2c",
        "lineage": [
         "P3R1b.carrier_deficit.fill.single",
         "P3R1b.carrier_deficit"
@@ -60904,7 +60907,7 @@
          ]
         }
        },
-       "statement": "ev_sha256:26c2f96d800f93aaa699d6e763c2817efffb373c6eaa2a1bf8b4edf364ec1ca5",
+       "statement": "ev_sha256:5c1ae03d18dd180f41fa9171f18124b6d8a0c734357ddc40a3742880cd228903",
        "values": {
         "start": [
          [
@@ -60995,7 +60998,7 @@
       },
       {
        "account": "A.P3R1b.random_mating_start.fill.single",
-       "account_statement": "ev_sha256:f8601fe488a9abb1ce30e9faf418b279ab6bf38933932c283f5ed5343bcff9d0",
+       "account_statement": "ev_sha256:47fdaf1023f5bb561b08d609d2a241e61440e8ad195861b870e495353a3b99b0",
        "lineage": [
         "P3R1b.random_mating_start.fill.single",
         "P3R1b.random_mating_start"
@@ -61095,7 +61098,7 @@
          ]
         }
        },
-       "statement": "ev_sha256:e062195deb468a24445037826daced758ca702c0152f67a4b833a353d9ab9b3b",
+       "statement": "ev_sha256:1949b39a28996a09e02f60c452b835890068338269af746273d8712fabaabce8",
        "values": {
         "start": [
          [
@@ -61186,7 +61189,7 @@
       },
       {
        "account": "A.P3R2a.one_gene_random_mating.fill.single",
-       "account_statement": "ev_sha256:d9e0748789317496dd33ad6af289a9ab80362a73483ff1876fb9fdade7ef9adf",
+       "account_statement": "ev_sha256:07c464ff15e2cf61d4c7f88306ef65c4cdcc2861833bc303d1dc15c771e58d50",
        "lineage": [
         "P3R2a.one_gene_random_mating.fill.single",
         "P3R2a.one_gene_random_mating"
@@ -61287,7 +61290,7 @@
          ]
         }
        },
-       "statement": "ev_sha256:14608eb0520c99895a1276a0e79925617eb93a29717410fe01cdf655452d718e",
+       "statement": "ev_sha256:4d54fc476d3e99bfcb0951d537e9e1d67eac4f011bc77cc411d99f342387adb3",
        "values": {
         "start": [
          [
@@ -61378,7 +61381,7 @@
       },
       {
        "account": "A.P3R2b.random_mating.fill.single",
-       "account_statement": "ev_sha256:676ff3cf1eedb65ae86058237562365be11df46d0d39448bd3a7a2755e062ac4",
+       "account_statement": "ev_sha256:a74c1df43c4b365bdfdd80b2b95c3e6a1d6182e04430f364f5a726a3f4ed7775",
        "lineage": [
         "P3R2b.random_mating.fill.single",
         "P3R2b.random_mating"
@@ -61479,7 +61482,7 @@
          ]
         }
        },
-       "statement": "ev_sha256:38ab5153e7278458613d40ed0d3280c4ba9158ef732abb5f0f22044b2b58e236",
+       "statement": "ev_sha256:de0582a31d9974a754e32075142f6446879e77e1ea54862ae6b6b6f9ffa778b0",
        "values": {
         "start": [
          [
@@ -61570,7 +61573,7 @@
       },
       {
        "account": "A.P3R2b.noise_year1.fill.single",
-       "account_statement": "ev_sha256:9c901a0f229df82d686fa4a55efaf06dc135ac4dcc3726363f882fa137f6c8cb",
+       "account_statement": "ev_sha256:86acc8a8da612962835e07072edbb2aca2f9ca16e1c5104d73907196cdbeada3",
        "lineage": [
         "P3R2b.noise_year1.fill.single",
         "P3R2b.noise_year1"
@@ -61671,7 +61674,7 @@
          ]
         }
        },
-       "statement": "ev_sha256:df40cbcac7a9c6245426b377d20414e524f65d251f3a4617528a7cbec3386f05",
+       "statement": "ev_sha256:00c94fdec92c7c335d79cd6adeb2c89b8e68162ad3ebde02b6861b44dd59dfe6",
        "values": {
         "start": [
          [
@@ -61762,7 +61765,7 @@
       },
       {
        "account": "A.P4R1a.fen_hoppers_recessive_rust.fill.single",
-       "account_statement": "ev_sha256:ae160b016d457ace2f2ec20d8ea19f5774761e7af65514aa5ac6148c5b8c0ac1",
+       "account_statement": "ev_sha256:9a7071c2e4cc3be126b0b09cca3c974bffdb4221b007d67472b8d8db69381e61",
        "lineage": [
         "P4R1a.fen_hoppers_recessive_rust.fill.single",
         "P4R1a.fen_hoppers_recessive_rust"
@@ -61863,7 +61866,7 @@
          ]
         }
        },
-       "statement": "ev_sha256:aac3edcf43f08c87af863b69b95712ce2020abd29d884b3b3996ff2acd1b82d4",
+       "statement": "ev_sha256:3bfef3e778a0269ab8573bec98ad78bdcff27feec4ce751ed63a0e301ff59b73",
        "values": {
         "start": [
          [
@@ -61954,7 +61957,7 @@
       },
       {
        "account": "A.P4R1b.fen_hoppers.fill.single",
-       "account_statement": "ev_sha256:ba9c31c0473cc7307f68cd2d83c72b8a421e65b10885bd39f1a792c1dfb49f1d",
+       "account_statement": "ev_sha256:dbbab58142b791e9002500168ef69fe7d7951ced1f096b8db264f362ad6d56cc",
        "lineage": [
         "P4R1b.fen_hoppers.fill.single",
         "P4R1b.fen_hoppers"
@@ -62055,7 +62058,7 @@
          ]
         }
        },
-       "statement": "ev_sha256:9cf81a354abc9af33c5f0dce8caa407aeca69f8161e63706366f534fea7d4990",
+       "statement": "ev_sha256:82dd3c0e3213a78da8fc7d2a9bd3983c1af23d74ff8bce1d48a99f56e3480b0c",
        "values": {
         "start": [
          [
@@ -62146,7 +62149,7 @@
       },
       {
        "account": "A.P4R2a.from_counts.fill.single",
-       "account_statement": "ev_sha256:23212555d0f123d03b8eeca9724d142d3506a54b1f2207db7d36ec9cf97881de",
+       "account_statement": "ev_sha256:8efeab08d9dc9a4bad5ce379298d3a779e593a24e0c6c5f909829181d4aac363",
        "lineage": [
         "P4R2a.from_counts.fill.single",
         "P4R2a.from_counts"
@@ -62248,7 +62251,7 @@
          ]
         }
        },
-       "statement": "ev_sha256:144bf9297d091e204776b2e0a81c34359448118f787fdeac5d9c39792f1c4b3d",
+       "statement": "ev_sha256:aacb0c24fd354e215f0f3f12a2116347f48698de5972a4b30b6a15f39a50dc6a",
        "values": {
         "start": [
          [
@@ -62339,7 +62342,7 @@
       },
       {
        "account": "A.P4R2a.from_broods.fill.single",
-       "account_statement": "ev_sha256:40995361144b476a79b5acfee9a61f5e1de169876c1e5088eb3068cba9caff2f",
+       "account_statement": "ev_sha256:78cb2ee8e24c794549039688bf719d8ebc0e5305415d161680521f384a4e6d07",
        "lineage": [
         "P4R2a.from_broods.fill.single",
         "P4R2a.from_broods"
@@ -62441,7 +62444,7 @@
          ]
         }
        },
-       "statement": "ev_sha256:0fddede62232cd5ccfbaf518b6cbdace9338a7f0ba821ce4b9c1a3587f6fbbf9",
+       "statement": "ev_sha256:e149a28924e00746ca501c4399f19f03a5d624a0f4370c2e5e068d302526e783",
        "values": {
         "start": [
          [
@@ -62532,7 +62535,7 @@
       },
       {
        "account": "A.P4R2b.counts_carrier_share.fill.single",
-       "account_statement": "ev_sha256:da7a5210b414704694124e5b340b520e58054e19f65a2568b142580f7878d22f",
+       "account_statement": "ev_sha256:812e42092e8855d2a407c7aeae24245d58278f1d816471218f93bcb50ddf662e",
        "lineage": [
         "P4R2b.counts_carrier_share.fill.single",
         "P4R2b.counts_carrier_share"
@@ -62636,7 +62639,7 @@
          ]
         }
        },
-       "statement": "ev_sha256:410fcdc0964fad0036f161e47fa0030af466f54a82d611409b033d7efb5a2a59",
+       "statement": "ev_sha256:54057eb533c1eb90088e5c978e7185a3cfc2b3731c98bdee361bc54bbb589fb2",
        "values": {
         "start": [
          [
@@ -62727,7 +62730,7 @@
       },
       {
        "account": "A.P4R2b.brood_carrier_share.fill.single",
-       "account_statement": "ev_sha256:2cf5e5f79224faf4fa38d9393363e6318ace94ab5d82a87a307845e91f8eb36f",
+       "account_statement": "ev_sha256:5dd782f71e108f99c8f9b713d0f675df13223266050a45f5ae14e00bfc7b2ce6",
        "lineage": [
         "P4R2b.brood_carrier_share.fill.single",
         "P4R2b.brood_carrier_share"
@@ -62831,7 +62834,7 @@
          ]
         }
        },
-       "statement": "ev_sha256:9fbe865b047c054aa8cfe446bf8457832fd00b76ac3d4107c6da0fc45cf13db9",
+       "statement": "ev_sha256:a072c39a0046b1c3c1077f0f35c33897bcac4a6ae6e987341bfdc70ca5886fd5",
        "values": {
         "start": [
          [
@@ -62948,7 +62951,7 @@
      "rows": [
       {
        "account": "A.P1R1a.fen_hopper_recessive.fill.any",
-       "account_statement": "ev_sha256:797e4c15ef31ca6766fc31b932ec3c8431b25b7822f5aa6d11b6e899d5932aa1",
+       "account_statement": "ev_sha256:08c2cc3164c921fee4db3ba7e8ee6ede2c29bc38151846605b7957f03fbc24bc",
        "lineage": [
         "P1R1a.fen_hopper_recessive.fill.any",
         "P1R1a.fen_hopper_recessive"
@@ -63048,7 +63051,7 @@
          ]
         }
        },
-       "statement": "ev_sha256:ce9a5bcbaa8045cdf2ca7e8bd588ce72950efbb71f86b608b545dc3c24aa2add",
+       "statement": "ev_sha256:46e555f6a566f0a8adad9657a5a5b9663e9124afd6fc984a47a2641e3107cd7e",
        "values": {
         "start": [
          [
@@ -63139,7 +63142,7 @@
       },
       {
        "account": "A.P1R1b.recessive_rust.fill.any",
-       "account_statement": "ev_sha256:2c3396e47257eb5a7a721e345e0733bb1a1fba1ed17f13d27348dee50b4d63c4",
+       "account_statement": "ev_sha256:521cc0e4a3befdcc7b89a361c8768c451c08dec4c2a94449887dafbd1bf9a80c",
        "lineage": [
         "P1R1b.recessive_rust.fill.any",
         "P1R1b.recessive_rust"
@@ -63240,7 +63243,7 @@
          ]
         }
        },
-       "statement": "ev_sha256:f47fb1341929255dcdbfca2ad89e285c6d3533ce85254eada1ecaa1eedbd3672",
+       "statement": "ev_sha256:dfad1aec5f93537ee532c0f72ac24f285100961bba18d365fa2c46d6aa031824",
        "values": {
         "start": [
          [
@@ -63331,7 +63334,7 @@
       },
       {
        "account": "A.P2R1a.heterozygote_deficit_year1.fill.any",
-       "account_statement": "ev_sha256:1d3491529f0fee394a4b4ec0599e215c3189c344b9fa1fbecfb029ed6e7aeed5",
+       "account_statement": "ev_sha256:8c8a20eae892e6d066e28941185e9376241a859d6322fa46b752b9d66e161aac",
        "lineage": [
         "P2R1a.heterozygote_deficit_year1.fill.any",
         "P2R1a.heterozygote_deficit_year1"
@@ -63432,7 +63435,7 @@
          ]
         }
        },
-       "statement": "ev_sha256:bd8a596f255c0175ce10f372a1be3204af330e8f77d2e5bb030d3675b5b8b9a2",
+       "statement": "ev_sha256:5a2612c5de375de4b7c8bb021d3471b8ac2b05a294c9b53735008b38208d3722",
        "values": {
         "start": [
          [
@@ -63523,7 +63526,7 @@
       },
       {
        "account": "A.P2R2a.survival_only.fill.any",
-       "account_statement": "ev_sha256:2ca3dcade01bc5ed73c65a9a5ff4bf251bed091ff8222b0b20e13f544d648bbf",
+       "account_statement": "ev_sha256:c4389449db86907eb3985896d0bf57bae49a5f7654b2eb982ac7b3be017742b0",
        "lineage": [
         "P2R2a.survival_only.fill.any",
         "P2R2a.survival_only"
@@ -63623,7 +63626,7 @@
          ]
         }
        },
-       "statement": "ev_sha256:769e7d26c3f88c03c16fccffb710a40c0dd492b434fac032905545c5ef5917d0",
+       "statement": "ev_sha256:afae4942de309fd757ac7c67271d05bc65a7b081374526218a5ec41974e4dfaa",
        "values": {
         "start": [
          [
@@ -63714,7 +63717,7 @@
       },
       {
        "account": "A.P2R2a.larger_total_cost.fill.any",
-       "account_statement": "ev_sha256:89e6e1a1db845aaad0bb19f97db234758af029b24c6ba4052e210894db52683b",
+       "account_statement": "ev_sha256:b0fa02b452792bd11e0ebf820542f422bac5f2882a9c571d4f0c3ac8ab95ca77",
        "lineage": [
         "P2R2a.larger_total_cost.fill.any",
         "P2R2a.larger_total_cost"
@@ -63814,7 +63817,7 @@
          ]
         }
        },
-       "statement": "ev_sha256:8e10514ae1e5827a49a1c557e3419fdefbf4fbb0723696709932e6303ccfef00",
+       "statement": "ev_sha256:0a97b7db08fe6ac6bd69e2a745fbc82a61131c862771ff2ba9519559a3311334",
        "values": {
         "start": [
          [
@@ -63905,7 +63908,7 @@
       },
       {
        "account": "A.P3R1a.carrier_deficit.fill.any",
-       "account_statement": "ev_sha256:016fd500d182731f7ec55efd1f7041d890173abc14e3d8d538e040bf663773a6",
+       "account_statement": "ev_sha256:c8dedbc6dd9b9128073f3a9b17229afd2d587941e40c4ff7b490a0873bbda38c",
        "lineage": [
         "P3R1a.carrier_deficit.fill.any",
         "P3R1a.carrier_deficit"
@@ -64008,7 +64011,7 @@
          ]
         }
        },
-       "statement": "ev_sha256:69e76c5ed8ccbbe99918b8484ebd31e0db767d7abb89d9512315ed845b1a6ca9",
+       "statement": "ev_sha256:7a0f7909abf7027e77c32fd04d0f1a32048bd20060f04e381a2704f0d760e6a4",
        "values": {
         "start": [
          [
@@ -64099,7 +64102,7 @@
       },
       {
        "account": "A.P3R1a.random_mating_start.fill.any",
-       "account_statement": "ev_sha256:d27c762c358d71920e4c6b2e328dffaf27182fe819b5774cfd2c67adc50ea4ce",
+       "account_statement": "ev_sha256:0f3f5ba6aaa7cd77a7af907e4b4f0655a7ff8473d5f82673b8b40dd95eccd0d6",
        "lineage": [
         "P3R1a.random_mating_start.fill.any",
         "P3R1a.random_mating_start"
@@ -64202,7 +64205,7 @@
          ]
         }
        },
-       "statement": "ev_sha256:7ce16d8d6bf3a6b8bbe412fa4b83dd150fc61720131f14dd043b03fc210af453",
+       "statement": "ev_sha256:b557ab0a9a16e0e65dcb13dc215aaefdc15f340d1bec5d6ee2c94f8fe3bad940",
        "values": {
         "start": [
          [
@@ -64293,7 +64296,7 @@
       },
       {
        "account": "A.P3R1b.carrier_deficit.fill.any",
-       "account_statement": "ev_sha256:f749515870a717086daa87af2691d2cbe493dfd5876a7c86bb60dd41d2e05f09",
+       "account_statement": "ev_sha256:04cfe49ebcec8aa6cb9c54414da3dba69a4c6787c728acd13b8ccee72f5960c5",
        "lineage": [
         "P3R1b.carrier_deficit.fill.any",
         "P3R1b.carrier_deficit"
@@ -64393,7 +64396,7 @@
          ]
         }
        },
-       "statement": "ev_sha256:eb4eab388d293c07eb7a6800392baf40dd0e5ac2a1791195729b891ee4b4a86a",
+       "statement": "ev_sha256:c7201698c7c6e6b073014cd2f29e9e29d64075c40190eba08b405ad1f80b30df",
        "values": {
         "start": [
          [
@@ -64484,7 +64487,7 @@
       },
       {
        "account": "A.P3R1b.random_mating_start.fill.any",
-       "account_statement": "ev_sha256:dab0c9dfa506dd3f0acdc212d7459425f84556e9a12c6f20bb4920cf117bd37b",
+       "account_statement": "ev_sha256:df707f6c5dc3ca35730bfcba8483d59b9c6a994559419858736223211cfc341f",
        "lineage": [
         "P3R1b.random_mating_start.fill.any",
         "P3R1b.random_mating_start"
@@ -64584,7 +64587,7 @@
          ]
         }
        },
-       "statement": "ev_sha256:acff04cd35775629a7f9f17ca40fbac5fc4a07d2eb0dfe30301ec18e04943195",
+       "statement": "ev_sha256:f49e24cbadf4e847c0279186801cebb81b80703eca708051ad7b592ab6b403f4",
        "values": {
         "start": [
          [
@@ -64675,7 +64678,7 @@
       },
       {
        "account": "A.P3R2a.one_gene_random_mating.fill.any",
-       "account_statement": "ev_sha256:509672193144957a5357b2c0440e0d9b7e684ae5de45e41086df1628bcbd6b1e",
+       "account_statement": "ev_sha256:70fec229dc7e3de0a73b6e40c0fd927518167759f2475d33adf2d152b3c798c1",
        "lineage": [
         "P3R2a.one_gene_random_mating.fill.any",
         "P3R2a.one_gene_random_mating"
@@ -64778,7 +64781,7 @@
          ]
         }
        },
-       "statement": "ev_sha256:008f24dc002ebf5d7518a0b25afef51efec78cb55b29948c50d98add313a658c",
+       "statement": "ev_sha256:c6cea68855f33320be58263131ea3ad72b19b5aa91e00d1352ddbc3dc247a55c",
        "values": {
         "start": [
          [
@@ -64869,7 +64872,7 @@
       },
       {
        "account": "A.P3R2b.random_mating.fill.any",
-       "account_statement": "ev_sha256:58ad51ab42d7f329ae97529fd102e59b6ce9cbabd811a0446b1b724ba96cd0b8",
+       "account_statement": "ev_sha256:c9f6e322f6cae09441925fcf15f20b4eda0338170b704121eba114ba3502f004",
        "lineage": [
         "P3R2b.random_mating.fill.any",
         "P3R2b.random_mating"
@@ -64972,7 +64975,7 @@
          ]
         }
        },
-       "statement": "ev_sha256:208be83a8ad0e13b57a406a023c7cd2bb418f889ceabb222df970bed437b41cc",
+       "statement": "ev_sha256:d0dfe23501cf25e4179a3fe8697dc4a75d4c87f3b38199fc988b59d2f59539d7",
        "values": {
         "start": [
          [
@@ -65063,7 +65066,7 @@
       },
       {
        "account": "A.P3R2b.noise_year1.fill.any",
-       "account_statement": "ev_sha256:69541797c3444d1080a31c74cb5cec8ae92ec75c7abec30e9ee8fc5f8ac49b31",
+       "account_statement": "ev_sha256:23b7b7b731ded3d76649e4ba97f91b0b0b8f89b2990fb9925b44571c58a52ef0",
        "lineage": [
         "P3R2b.noise_year1.fill.any",
         "P3R2b.noise_year1"
@@ -65166,7 +65169,7 @@
          ]
         }
        },
-       "statement": "ev_sha256:d33991743cb6f1dda05ae6036e699c9bbeff170dff82c9c25708147113a270d0",
+       "statement": "ev_sha256:d4cc6153832b632ed373f8cfbaaac013bb2bd5e5f63293002448d18ea6595f21",
        "values": {
         "start": [
          [
@@ -65257,7 +65260,7 @@
       },
       {
        "account": "A.P4R1a.fen_hoppers_recessive_rust.fill.any",
-       "account_statement": "ev_sha256:85720be28e2b8ee72cf8b03f6afa1a6e5029ad2258d241e8860733d13935124c",
+       "account_statement": "ev_sha256:a65c8425f285ba3798fd807f4ef514299b5ab7b55de35cce564650c54ea1ae7f",
        "lineage": [
         "P4R1a.fen_hoppers_recessive_rust.fill.any",
         "P4R1a.fen_hoppers_recessive_rust"
@@ -65358,7 +65361,7 @@
          ]
         }
        },
-       "statement": "ev_sha256:1403400fc7b398c745c3fddc6cf1f188f145d7b95354156251b9e5cdbdf58f9d",
+       "statement": "ev_sha256:b22e1e5e86ae51ef16474df0a176040efddb479fb305e7599ed2980b844f8884",
        "values": {
         "start": [
          [
@@ -65449,7 +65452,7 @@
       },
       {
        "account": "A.P4R1b.fen_hoppers.fill.any",
-       "account_statement": "ev_sha256:b506aa9de665e63f73b39c4b1a7e7b2eb9acf8c07f9cd96d15e6cfe131d8cf5f",
+       "account_statement": "ev_sha256:370b7927254b071d9e67c07420fabaa958e56638e69c8c3d182ad67638ee5b7a",
        "lineage": [
         "P4R1b.fen_hoppers.fill.any",
         "P4R1b.fen_hoppers"
@@ -65550,7 +65553,7 @@
          ]
         }
        },
-       "statement": "ev_sha256:b63f16dc173fbb0bf599920f4ef83702239d9c76fb413b93aa9b6c0e08ef08f4",
+       "statement": "ev_sha256:a62800be4bafd0a00608fa28ce13b42bc3eddb04620254aff31cbf38a5b3ed64",
        "values": {
         "start": [
          [
@@ -65641,7 +65644,7 @@
       },
       {
        "account": "A.P4R2a.from_counts.fill.any",
-       "account_statement": "ev_sha256:92801c6011e11bffe9a3c2fbf9a81a77f9604ceb9c689b48c8d21152859584db",
+       "account_statement": "ev_sha256:bcb9dc9b4deb1517b6220951adb55283129e6a0e763c4a67ae2c8353fc411671",
        "lineage": [
         "P4R2a.from_counts.fill.any",
         "P4R2a.from_counts"
@@ -65743,7 +65746,7 @@
          ]
         }
        },
-       "statement": "ev_sha256:d32711db60216ed23cb652084aa99d64c71f2fcee98197db4263f37aff188f4c",
+       "statement": "ev_sha256:00f2e91c714e2baee01500c1ce9f9729b785ab1ba998dd4e4bcddf5eaac29489",
        "values": {
         "start": [
          [
@@ -65834,7 +65837,7 @@
       },
       {
        "account": "A.P4R2a.from_broods.fill.any",
-       "account_statement": "ev_sha256:528d49a2021d91ec2f2e92aa3e7200be4f5756f8161f0482042d91b2ae54e2b7",
+       "account_statement": "ev_sha256:f0f622ee9148af374d90cd7fec2ed00f382c7930e4feacea9c21c331d711d929",
        "lineage": [
         "P4R2a.from_broods.fill.any",
         "P4R2a.from_broods"
@@ -65936,7 +65939,7 @@
          ]
         }
        },
-       "statement": "ev_sha256:57abfb3eae84dc64b52d71c4053678734a6d8a1017f3ba4b02ace862282987be",
+       "statement": "ev_sha256:1da50c3d651058d1127155fc6c2b5735b9e9f2c4457d86143f17b5ee4741f1ba",
        "values": {
         "start": [
          [
@@ -66027,7 +66030,7 @@
       },
       {
        "account": "A.P4R2b.counts_carrier_share.fill.any",
-       "account_statement": "ev_sha256:33b175ca89c78a52db05da682fa9e1da476ee00f1d0697649576b2d577c2cb1c",
+       "account_statement": "ev_sha256:b077c8df3db4a0b771d5039367d7357c4513d1055b2099c3f3facf09fff83397",
        "lineage": [
         "P4R2b.counts_carrier_share.fill.any",
         "P4R2b.counts_carrier_share"
@@ -66130,7 +66133,7 @@
          ]
         }
        },
-       "statement": "ev_sha256:a526171508ec706f8c8aac75717d2fb1957033357ada86346be9081f2fd58c3f",
+       "statement": "ev_sha256:c27983e68e4a3d345dd1604ef633cfefd85d94b11d22f2df9696fe62a47bd92b",
        "values": {
         "start": [
          [
@@ -66221,7 +66224,7 @@
       },
       {
        "account": "A.P4R2b.brood_carrier_share.fill.any",
-       "account_statement": "ev_sha256:90347b94ab9c92df39a6a20bd42cded8f2220f0f278553641024a2ed87554704",
+       "account_statement": "ev_sha256:4c16b916a475114d39e3cd6a5b6fc832ee5ced8d8b6ab3cc67a2db5e57a01c72",
        "lineage": [
         "P4R2b.brood_carrier_share.fill.any",
         "P4R2b.brood_carrier_share"
@@ -66324,7 +66327,7 @@
          ]
         }
        },
-       "statement": "ev_sha256:3c48f3fe34c2c21494336bb51abb059ea178c5320928067eaf473f93b49dece5",
+       "statement": "ev_sha256:40230a2597e1caf612d362cf870ad4f0c7a8d5b68de115a6659bde368b26595e",
        "values": {
         "start": [
          [
@@ -66441,7 +66444,7 @@
      "rows": [
       {
        "account": "A.P1R1a.fen_hopper_recessive.fill.single",
-       "account_statement": "ev_sha256:41cf934d40c86591c7ca3b97679fe40cb8da16f7022edeed4ddd8e68f9ab3732",
+       "account_statement": "ev_sha256:2deb5ceee925b1637a46120587bf1c2839c94d9c70fe60afdaeafc1d2a0e5dcb",
        "lineage": [
         "P1R1a.fen_hopper_recessive.fill.single",
         "P1R1a.fen_hopper_recessive"
@@ -66541,7 +66544,7 @@
          ]
         }
        },
-       "statement": "ev_sha256:71291ebef386e4c653b62f5827fe47ecaa3b8d99cf4df4c7b6dd0d8dbcda83bc",
+       "statement": "ev_sha256:85b935440575e0067972c6dc102bbebb29593e0362491626522952ad8a82d494",
        "values": {
         "start": [
          [
@@ -66632,7 +66635,7 @@
       },
       {
        "account": "A.P1R1b.recessive_rust.fill.single",
-       "account_statement": "ev_sha256:3f7a14a716b129a81fe788ea353729aa1be26a910e92126c461c6fdde0e0df36",
+       "account_statement": "ev_sha256:5e93a5fa5cce2fa2ca421b42030434056773fc9996a6e59801493dbaf3ee6276",
        "lineage": [
         "P1R1b.recessive_rust.fill.single",
         "P1R1b.recessive_rust"
@@ -66733,7 +66736,7 @@
          ]
         }
        },
-       "statement": "ev_sha256:1ee35e08b8b189497f14069e3181318244af1699d78452321dbf0340c58d2991",
+       "statement": "ev_sha256:810d6db1bcae0a93883fb75fc4ea11094c6b47bd512589809cba689ce5a209b7",
        "values": {
         "start": [
          [
@@ -66824,7 +66827,7 @@
       },
       {
        "account": "A.P2R1a.heterozygote_deficit_year1.fill.single",
-       "account_statement": "ev_sha256:0329cd346707e606874e41593f193f1fa1c832d20e558a09e83a52179ce9e934",
+       "account_statement": "ev_sha256:0440283ebbee23a00627702f5e73ea74a6319885dffec8d467dab56d43e47cac",
        "lineage": [
         "P2R1a.heterozygote_deficit_year1.fill.single",
         "P2R1a.heterozygote_deficit_year1"
@@ -66925,7 +66928,7 @@
          ]
         }
        },
-       "statement": "ev_sha256:804e4c5083ed3d0f63ff599e63906feb7ecc5a33c87e3a9985f0feed4269551a",
+       "statement": "ev_sha256:eebbd557a68e36d24f4aae54665046f75e1a6c310c3f9406256b833e06324a16",
        "values": {
         "start": [
          [
@@ -67016,7 +67019,7 @@
       },
       {
        "account": "A.P2R2a.survival_only.fill.single",
-       "account_statement": "ev_sha256:dd843dcb1f1eea6c8ef5278f05f20894cc5237863becadee69f0d74834582a8a",
+       "account_statement": "ev_sha256:525189c61a98d8119df174ef3b9baaed6e67f3e2020f8418fb21a1b1ce74192e",
        "lineage": [
         "P2R2a.survival_only.fill.single",
         "P2R2a.survival_only"
@@ -67116,7 +67119,7 @@
          ]
         }
        },
-       "statement": "ev_sha256:de19438a742cc047bb91820dc616863776d081aaa162615b01c6adb7dd8503d3",
+       "statement": "ev_sha256:8927c6b33001469988c8edd7483465ff1d9a4dd773719e366f9a51d6237cde10",
        "values": {
         "start": [
          [
@@ -67207,7 +67210,7 @@
       },
       {
        "account": "A.P2R2a.larger_total_cost.fill.single",
-       "account_statement": "ev_sha256:89e4e66714c6a9275cd391a59545c7eab83b136f90ac1b47e25065e58b45e91f",
+       "account_statement": "ev_sha256:c179c5f980b72b4aba66d42286370cf5bc8939645705de30eceae5539c97cc10",
        "lineage": [
         "P2R2a.larger_total_cost.fill.single",
         "P2R2a.larger_total_cost"
@@ -67307,7 +67310,7 @@
          ]
         }
        },
-       "statement": "ev_sha256:49cce4b31d45ec4ca1cf68d5cedfe3ddf7e3bcc7b1b80f181a7a370a86a20eb4",
+       "statement": "ev_sha256:ce21643c6a99f617cd2f79ecc58ea73babefba989aca3a3f184bea7fb027663f",
        "values": {
         "start": [
          [
@@ -67398,7 +67401,7 @@
       },
       {
        "account": "A.P3R1a.carrier_deficit.fill.single",
-       "account_statement": "ev_sha256:e403687ce563d500a00d4047ee6a58542840714b81a55cfd059722ef85e9de2f",
+       "account_statement": "ev_sha256:410234dd494b8c2c0e6f2d5829c5f93aaeddd7ae64e016061133ae7ec03fa3e7",
        "lineage": [
         "P3R1a.carrier_deficit.fill.single",
         "P3R1a.carrier_deficit"
@@ -67501,7 +67504,7 @@
          ]
         }
        },
-       "statement": "ev_sha256:293b9d0328822eb98cf83076559c3f790d843c4814dc1d1b92eed8275075ff89",
+       "statement": "ev_sha256:91e6afbc8d48c1288682dfaa267d0a23dfd380dd82107956f20ed05c648d5aac",
        "values": {
         "start": [
          [
@@ -67592,7 +67595,7 @@
       },
       {
        "account": "A.P3R1a.random_mating_start.fill.single",
-       "account_statement": "ev_sha256:1acd46f7cf68c7712b9be0007f28db418f1b09f92e7e9f08686c55a15ad45af7",
+       "account_statement": "ev_sha256:17093282c4263ef16406515d167c7dd2ef3b84c2f55c54de4d95790c180476df",
        "lineage": [
         "P3R1a.random_mating_start.fill.single",
         "P3R1a.random_mating_start"
@@ -67695,7 +67698,7 @@
          ]
         }
        },
-       "statement": "ev_sha256:d65d7df7a522ab7a892c0232c8c9f69e1d16e4432c1597d45882de72eb6ad82b",
+       "statement": "ev_sha256:d9e76eca052533419a22c6a55aca743dc576cbb2ca809383cf03956cef654b21",
        "values": {
         "start": [
          [
@@ -67786,7 +67789,7 @@
       },
       {
        "account": "A.P3R1b.carrier_deficit.fill.single",
-       "account_statement": "ev_sha256:73f5e72b6cbfcc12d2cfc18dc2b0d5d9248b1aeb79bcd57c1f2347d09059f906",
+       "account_statement": "ev_sha256:9e51e45ccca7b0960c7b65639aaab1f7c2e7a86d13fff5829d8221cf90435d2c",
        "lineage": [
         "P3R1b.carrier_deficit.fill.single",
         "P3R1b.carrier_deficit"
@@ -67886,7 +67889,7 @@
          ]
         }
        },
-       "statement": "ev_sha256:26c2f96d800f93aaa699d6e763c2817efffb373c6eaa2a1bf8b4edf364ec1ca5",
+       "statement": "ev_sha256:5c1ae03d18dd180f41fa9171f18124b6d8a0c734357ddc40a3742880cd228903",
        "values": {
         "start": [
          [
@@ -67977,7 +67980,7 @@
       },
       {
        "account": "A.P3R1b.random_mating_start.fill.single",
-       "account_statement": "ev_sha256:f8601fe488a9abb1ce30e9faf418b279ab6bf38933932c283f5ed5343bcff9d0",
+       "account_statement": "ev_sha256:47fdaf1023f5bb561b08d609d2a241e61440e8ad195861b870e495353a3b99b0",
        "lineage": [
         "P3R1b.random_mating_start.fill.single",
         "P3R1b.random_mating_start"
@@ -68077,7 +68080,7 @@
          ]
         }
        },
-       "statement": "ev_sha256:e062195deb468a24445037826daced758ca702c0152f67a4b833a353d9ab9b3b",
+       "statement": "ev_sha256:1949b39a28996a09e02f60c452b835890068338269af746273d8712fabaabce8",
        "values": {
         "start": [
          [
@@ -68168,7 +68171,7 @@
       },
       {
        "account": "A.P3R2a.one_gene_random_mating.fill.single",
-       "account_statement": "ev_sha256:d9e0748789317496dd33ad6af289a9ab80362a73483ff1876fb9fdade7ef9adf",
+       "account_statement": "ev_sha256:07c464ff15e2cf61d4c7f88306ef65c4cdcc2861833bc303d1dc15c771e58d50",
        "lineage": [
         "P3R2a.one_gene_random_mating.fill.single",
         "P3R2a.one_gene_random_mating"
@@ -68269,7 +68272,7 @@
          ]
         }
        },
-       "statement": "ev_sha256:14608eb0520c99895a1276a0e79925617eb93a29717410fe01cdf655452d718e",
+       "statement": "ev_sha256:4d54fc476d3e99bfcb0951d537e9e1d67eac4f011bc77cc411d99f342387adb3",
        "values": {
         "start": [
          [
@@ -68360,7 +68363,7 @@
       },
       {
        "account": "A.P3R2b.random_mating.fill.single",
-       "account_statement": "ev_sha256:676ff3cf1eedb65ae86058237562365be11df46d0d39448bd3a7a2755e062ac4",
+       "account_statement": "ev_sha256:a74c1df43c4b365bdfdd80b2b95c3e6a1d6182e04430f364f5a726a3f4ed7775",
        "lineage": [
         "P3R2b.random_mating.fill.single",
         "P3R2b.random_mating"
@@ -68461,7 +68464,7 @@
          ]
         }
        },
-       "statement": "ev_sha256:38ab5153e7278458613d40ed0d3280c4ba9158ef732abb5f0f22044b2b58e236",
+       "statement": "ev_sha256:de0582a31d9974a754e32075142f6446879e77e1ea54862ae6b6b6f9ffa778b0",
        "values": {
         "start": [
          [
@@ -68552,7 +68555,7 @@
       },
       {
        "account": "A.P3R2b.noise_year1.fill.single",
-       "account_statement": "ev_sha256:9c901a0f229df82d686fa4a55efaf06dc135ac4dcc3726363f882fa137f6c8cb",
+       "account_statement": "ev_sha256:86acc8a8da612962835e07072edbb2aca2f9ca16e1c5104d73907196cdbeada3",
        "lineage": [
         "P3R2b.noise_year1.fill.single",
         "P3R2b.noise_year1"
@@ -68653,7 +68656,7 @@
          ]
         }
        },
-       "statement": "ev_sha256:df40cbcac7a9c6245426b377d20414e524f65d251f3a4617528a7cbec3386f05",
+       "statement": "ev_sha256:00c94fdec92c7c335d79cd6adeb2c89b8e68162ad3ebde02b6861b44dd59dfe6",
        "values": {
         "start": [
          [
@@ -68744,7 +68747,7 @@
       },
       {
        "account": "A.P4R1a.fen_hoppers_recessive_rust.fill.single",
-       "account_statement": "ev_sha256:ae160b016d457ace2f2ec20d8ea19f5774761e7af65514aa5ac6148c5b8c0ac1",
+       "account_statement": "ev_sha256:9a7071c2e4cc3be126b0b09cca3c974bffdb4221b007d67472b8d8db69381e61",
        "lineage": [
         "P4R1a.fen_hoppers_recessive_rust.fill.single",
         "P4R1a.fen_hoppers_recessive_rust"
@@ -68845,7 +68848,7 @@
          ]
         }
        },
-       "statement": "ev_sha256:aac3edcf43f08c87af863b69b95712ce2020abd29d884b3b3996ff2acd1b82d4",
+       "statement": "ev_sha256:3bfef3e778a0269ab8573bec98ad78bdcff27feec4ce751ed63a0e301ff59b73",
        "values": {
         "start": [
          [
@@ -68936,7 +68939,7 @@
       },
       {
        "account": "A.P4R1b.fen_hoppers.fill.single",
-       "account_statement": "ev_sha256:ba9c31c0473cc7307f68cd2d83c72b8a421e65b10885bd39f1a792c1dfb49f1d",
+       "account_statement": "ev_sha256:dbbab58142b791e9002500168ef69fe7d7951ced1f096b8db264f362ad6d56cc",
        "lineage": [
         "P4R1b.fen_hoppers.fill.single",
         "P4R1b.fen_hoppers"
@@ -69037,7 +69040,7 @@
          ]
         }
        },
-       "statement": "ev_sha256:9cf81a354abc9af33c5f0dce8caa407aeca69f8161e63706366f534fea7d4990",
+       "statement": "ev_sha256:82dd3c0e3213a78da8fc7d2a9bd3983c1af23d74ff8bce1d48a99f56e3480b0c",
        "values": {
         "start": [
          [
@@ -69128,7 +69131,7 @@
       },
       {
        "account": "A.P4R2a.from_counts.fill.single",
-       "account_statement": "ev_sha256:23212555d0f123d03b8eeca9724d142d3506a54b1f2207db7d36ec9cf97881de",
+       "account_statement": "ev_sha256:8efeab08d9dc9a4bad5ce379298d3a779e593a24e0c6c5f909829181d4aac363",
        "lineage": [
         "P4R2a.from_counts.fill.single",
         "P4R2a.from_counts"
@@ -69230,7 +69233,7 @@
          ]
         }
        },
-       "statement": "ev_sha256:144bf9297d091e204776b2e0a81c34359448118f787fdeac5d9c39792f1c4b3d",
+       "statement": "ev_sha256:aacb0c24fd354e215f0f3f12a2116347f48698de5972a4b30b6a15f39a50dc6a",
        "values": {
         "start": [
          [
@@ -69321,7 +69324,7 @@
       },
       {
        "account": "A.P4R2a.from_broods.fill.single",
-       "account_statement": "ev_sha256:40995361144b476a79b5acfee9a61f5e1de169876c1e5088eb3068cba9caff2f",
+       "account_statement": "ev_sha256:78cb2ee8e24c794549039688bf719d8ebc0e5305415d161680521f384a4e6d07",
        "lineage": [
         "P4R2a.from_broods.fill.single",
         "P4R2a.from_broods"
@@ -69423,7 +69426,7 @@
          ]
         }
        },
-       "statement": "ev_sha256:0fddede62232cd5ccfbaf518b6cbdace9338a7f0ba821ce4b9c1a3587f6fbbf9",
+       "statement": "ev_sha256:e149a28924e00746ca501c4399f19f03a5d624a0f4370c2e5e068d302526e783",
        "values": {
         "start": [
          [
@@ -69514,7 +69517,7 @@
       },
       {
        "account": "A.P4R2b.counts_carrier_share.fill.single",
-       "account_statement": "ev_sha256:da7a5210b414704694124e5b340b520e58054e19f65a2568b142580f7878d22f",
+       "account_statement": "ev_sha256:812e42092e8855d2a407c7aeae24245d58278f1d816471218f93bcb50ddf662e",
        "lineage": [
         "P4R2b.counts_carrier_share.fill.single",
         "P4R2b.counts_carrier_share"
@@ -69618,7 +69621,7 @@
          ]
         }
        },
-       "statement": "ev_sha256:410fcdc0964fad0036f161e47fa0030af466f54a82d611409b033d7efb5a2a59",
+       "statement": "ev_sha256:54057eb533c1eb90088e5c978e7185a3cfc2b3731c98bdee361bc54bbb589fb2",
        "values": {
         "start": [
          [
@@ -69709,7 +69712,7 @@
       },
       {
        "account": "A.P4R2b.brood_carrier_share.fill.single",
-       "account_statement": "ev_sha256:2cf5e5f79224faf4fa38d9393363e6318ace94ab5d82a87a307845e91f8eb36f",
+       "account_statement": "ev_sha256:5dd782f71e108f99c8f9b713d0f675df13223266050a45f5ae14e00bfc7b2ce6",
        "lineage": [
         "P4R2b.brood_carrier_share.fill.single",
         "P4R2b.brood_carrier_share"
@@ -69813,7 +69816,7 @@
          ]
         }
        },
-       "statement": "ev_sha256:9fbe865b047c054aa8cfe446bf8457832fd00b76ac3d4107c6da0fc45cf13db9",
+       "statement": "ev_sha256:a072c39a0046b1c3c1077f0f35c33897bcac4a6ae6e987341bfdc70ca5886fd5",
        "values": {
         "start": [
          [

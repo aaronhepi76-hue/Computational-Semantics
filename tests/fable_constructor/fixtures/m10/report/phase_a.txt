@@ -13,6 +13,7 @@ main arm, K3 any (named): kept on T1-T3: 18: P1R1a.fen_hopper_recessive.fill.any
 main arm, K3 single (named): kept on T1-T3: 18: P1R1a.fen_hopper_recessive.fill.single, P1R1b.recessive_rust.fill.single, P2R1a.heterozygote_deficit_year1.fill.single, P2R2a.survival_only.fill.single, P2R2a.larger_total_cost.fill.single, P3R1a.carrier_deficit.fill.single, P3R1a.random_mating_start.fill.single, P3R1b.carrier_deficit.fill.single, P3R1b.random_mating_start.fill.single, P3R2a.one_gene_random_mating.fill.single, P3R2b.random_mating.fill.single, P3R2b.noise_year1.fill.single, P4R1a.fen_hoppers_recessive_rust.fill.single, P4R1b.fen_hoppers.fill.single, P4R2a.from_counts.fill.single, P4R2a.from_broods.fill.single, P4R2b.counts_carrier_share.fill.single, P4R2b.brood_carrier_share.fill.single
 
 Replay: {'same': 2826, 'sealed, not replayed': 12}
+Second agent's re-run: 1728 cells compared, 0 differences
 
 Notes:
 - P1R2a.fen_hopper_recessive_rust: no fill under `any` (every survive and start line from words, or the world's kinds are not the records')

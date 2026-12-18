@@ -2,6 +2,7 @@
 title: "Constructor bridge 12: specification of milestone M8, the parser: a sheet that hands a reader words and the language, and a script that lists the sentences no line quotes"
 created: 2026-12-17
 status: draft
+revised: "2026-12-18, stage 2 (LLM-assisted): the reading's findings answered by the rulings of stage 2, in the body and in section 12; the sheet now says which lines each block has, that ids are distinct and that a block naming a set-aside block is set aside"
 method: "LLM-assisted. Written by the agent that builds M8, before any M8 code and before any reader is started, from M8's text in 02_milestones.md (its rules, the first case and M8 itself), the parts of 03_evidence_from_build_sessions.md M8 cites (X018 and X019, the reader's cost in section 1, the table of claims), audit 15's F7 (semantics/audit/15_construction_side/02_what_the_code_builds.md), sections 1, 4.1 to 4.3, 7 and 9 of 01_bridge_theory.md, the M2 specification (its opening sections, sections 2 and 3), the M4 specification (sections 2 and 3), the M3 as-built file, the M5 specification and src/fable_constructor/retention.py, the parsers and accounts on file (tests/fable_constructor/fixtures/m2/, m4/, brought_in/x008/) and the brief of the build. The owner's remarks on writing for a model reader are those the brief records. Nothing here is approved; it changes nothing in the canonical text, the kernel, the harness tests or the other files of the proposal."
 sources:
   - semantics/spec/06_constructor_bridge/02_milestones.md
@@ -24,8 +25,12 @@ layer: semantics (specification for a proposal; see ADR-0005)
 
 **What M8 does not show, first.** Every reader that can be started here knows the case: the gene-level account of
 natural selection and its organism-level rival are widely written about, and the readers are the same kind of model
-as the build sessions that wrote X008. Two of the four texts handed to them (Texts 2 and 3) are the answer holder's
-own words (C002), and the fourth is a summary written by an agent of this repository. So nothing M8 runs shows that
+as the build sessions that wrote X008. Three of the four texts handed to them (Texts 1, 2 and 3) are the answer
+holder's own words (C002; Text 1 is P1's two `text:` lines, written by X008), and the fourth is a summary written by
+an agent of this repository. The sheet's descriptions of the language's own terms (`freq`, `survive`, `share`) carry
+the gene-level form: a reader who follows them arrives at X008's quantity, and the trial reply (ruling 8 of stage 2)
+shows it, its G quantity being X008's ratio character for character. The second unit of the passage (T4.2) cannot be
+stated in the language (B4, section 12). So nothing M8 runs shows that
 words can be read into statements without the answer (theory 7, "Whether a reading of a problem's words can be
 written without the answer"; C023), and nothing it reports tests what theory 4.2 says would show the model-as-parser
 wrong ("Two keyless parsers of one text whose statements differ by more than the parser and the answer holder
@@ -56,7 +61,7 @@ choice this specification is written under and is marked **(the specification's 
 
 | File | What |
 |---|---|
-| `tests/fable_constructor/fixtures/m8/sheet.txt` | the sheet, exactly the text of section 2.2, UTF-8, ending in one newline |
+| `tests/fable_constructor/fixtures/m8/sheet.txt` | the sheet: the source bytes of this file between the two `=====` lines of section 2.2 (not a rendering of them), UTF-8, ending in one newline |
 | `tests/fable_constructor/fixtures/m8/passage.txt` | the chosen passage (decision 3), copied from its source line, with no newline |
 | `tests/fable_constructor/fixtures/m8/units.json` | the twelve units of section 3.2, each with its text, its text number on the sheet, its source file, line and the sha256 of that line |
 | `tests/fable_constructor/fixtures/m8/quotes_m8.py` | the quoting script (section 3): reads a reply, writes a JSON listing |
@@ -70,13 +75,15 @@ choice this specification is written under and is marked **(the specification's 
 | `tests/fable_constructor/fixtures/m8/replies/` | `reader_1.txt`, `reader_2.txt` and `started_with.json`, written by the orchestrating session (section 5) |
 | `tests/fable_constructor/fixtures/m8/report/` | `report.json` and `report.txt`, written by the driver after the replies are on file (section 7) |
 | `tests/fable_constructor/test_m8.py` | the test: the parts that need no reply run always; the parts that read replies are skipped, saying so, until both are on file |
+| `tests/fable_constructor/fixtures/brought_in/m8_audit/my_reply.txt` | the trial reply (ruling 8 of stage 2): the reply the reader of this specification wrote to the sheet, copied unchanged, with a manifest entry |
 
-Nothing is added to `src/fable_constructor/`, and no earlier milestone's code is changed. *Why:* M3 B1 keeps the
-package free of any language and case; the quoting script reads the language's comment and block rules, and the
-runner adapter reads L2's claim, so both are fixture code like M2's parse script. The record's existing event kinds
-and input roles suffice (section 4.1). Nothing is brought in from the build sessions' workspace (M8 has no row in
-the milestones' table), so `fixtures/MANIFEST.json` is not changed; the passage's source is a tracked file and its
-digest is asserted from `units.json`.
+Nothing is added to `src/fable_constructor/`. One earlier milestone's file is changed, in a commit of its own:
+`lang_m2.resolve` refuses a family id stated a second time with other worlds within one source, as M2 decision 9
+says (ruling 4, finding A4), with a test in `test_m2.py`. `fixtures/MANIFEST.json` gets the trial reply's entry, and
+`test_manifest.py`'s count of M1's rows leaves its folder out. *Why:* M3 B1 keeps the package free of any language
+and case; the quoting script reads the language's comment and block rules, and the runner adapter reads L2's claim,
+so both are fixture code like M2's parse script. The record's existing event kinds and input roles suffice (section
+4.1). The passage's source is a tracked file and its digest is asserted from `units.json`.
 
 ## 2. The sheet
 
@@ -84,7 +91,7 @@ digest is asserted from `units.json`.
 
 M8: "Takes in: P1's problem text; the words of X008's accounts G and O; one passage the owner chooses."
 
-| On the sheet | Source | Lines | sha256 of each line (first 16 hex digits) |
+| On the sheet | Source | Lines | sha256 of each line without its newline, leading spaces included (first 16 hex digits) |
 |---|---|---|---|
 | Text 1 | `tests/fable_constructor/fixtures/brought_in/x008/statements.l1` (sha256 `5e8237bdb0029d0d`), P1's `text:` lines | 6, 7 | `c59de12b617939de`, `ebadef726cf0e4ce` |
 | Text 2 heading | the same file, G's header | 124 | `bab9fec994e51e3a` |
@@ -162,24 +169,27 @@ Evolution optimizes neither species nor individual function but a gene's ability
 THE LANGUAGE
 
 Blocks. Statements come in blocks. A block starts with a line `problem <id>`, `world <id>` or
-`account <id> <name words>`, and ends with a line `end`. An id is one word of letters, digits and underscores. There
-is one statement to a line. A `#` starts a comment, which is not part of the statement. In world lines a number is a
+`account <id> <name words>`, and ends with a line `end`. An id is one word of letters, digits and underscores, and
+every block has an id of its own: no two blocks share one. There is one statement to a line. A `#` starts a comment, which is not part of the statement. In world lines a number is a
 whole number or a fraction (`3`, `9/10`); in expressions every number is a whole number. Numbers are never written
 with a decimal point. A block with a line the language does not read is set aside whole; nothing in it is filled in
 from anywhere else.
 
-Ids refer to blocks of the same reply: a family names worlds, a claim names a family of a problem.
+Ids refer to blocks of the same reply: a family names worlds, a claim names a family of a problem. A block that
+names a block that is set aside is set aside too: a problem whose family names a world that is set aside, and an
+account whose claim names a family of a problem that is set aside.
 
-A problem block:
+A problem block has at least one `text:` line, at least one `family` line and one `rivals:` line:
 
-  text: <words>                       the problem in words; one or more
-  family <id>: <world ids>            a named set of worlds; one or more; each names at least one world
+  text: <words>                       the problem in words
+  family <id>: <world ids>            a named set of worlds; each names at least one world; a family id is
+                                      stated once
   rivals: <account ids>               the accounts proposed for the problem; they need not all be written
 
 A world block, with one locus. A world is run generation by generation from its start. In each generation organisms
 are formed by pairing copies at random at their current shares; each organism survives in proportion to its
 genotype's weight; the survivors pass on copies; the shares of the next generation are the shares among the copies
-passed on.
+passed on. A world block of this kind has each line below; a `pass` line is written only where it is wanted.
 
   heredity copying
   locus <name>: <alleles>             the locus and its alleles, each a single letter, as in  locus A: D d
@@ -192,7 +202,7 @@ passed on.
                                       (the last takes the rest) or for all (summing to 1)
   run <n>                             the number of generations, 1 or more
 
-A world block with two loci has two `locus` lines and no `pass` line. Its other lines:
+A world block with two loci has two `locus` lines and no `pass` line. It has each of its other lines:
 
   survive <genotype> <weight>         one line for every genotype of each locus (AA, Aa, aa, BB, Bb, bb)
   survive-across-loci product         an organism's weight is the product of its two genotypes' weights
@@ -203,7 +213,8 @@ A world block with two loci has two `locus` lines and no `pass` line. Its other 
 
 with `heredity copying`, `per-organism 2` and `run <n>` as above.
 
-A world block with blending heredity, in which each young takes the mean of its two parents' values:
+A world block with blending heredity, in which each young takes the mean of its two parents' values, has each of
+these lines:
 
   heredity blending
   trait <name>
@@ -346,20 +357,27 @@ division by line and `; ` is fixed before any reply, follows X008's own lines an
   a block, `end` closes it, a header inside an open block closes that block and opens the next; M2 spec 2.1) and is
   not empty once its comment is removed, and is not `end`. A header is a statement line.
 - **Quotations.** A statement line's quotations are read from its comment (the text after its first `#`): every
-  stretch between two double quotation marks, straight (`"`) or curly (`“` `”`), in order. A quotation that contains
+  stretch between two double quotation marks, straight (`"`) or curly (`“` `”`). The marks pair in order, the first
+  with the second, the third with the fourth; an unpaired last mark opens no quotation, and the line is listed under
+  `unpaired_marks`. A quotation that contains
   `...` or `…` is split there into pieces, each read as a quotation of its own. A comment-only line, a line outside
   any block and the `end` line quote nothing, whatever their comments hold.
 - **Matching.** Each text of the sheet is one string: its handed lines joined by single spaces. Both a quotation and
   the text are normalised: lower case; curly apostrophes and quotation marks made straight; every run of white space
   made one space. The quotation is stripped of white space and of `.`, `,`, `;`, `:`, `!`, `?` at either end. It is
   *found* at each place where it occurs in a text, starting and ending at a word boundary (the character before and
-  the character after are not letters, digits or apostrophes, or are the string's ends). A quotation that is empty
-  after stripping is not read.
+  the character after are not letters, digits or apostrophes, or are the string's ends). An apostrophe is part of a
+  word: `"the peacock"` is not found in "the peacock's tail", as `"rival"` is not found in "rivals". A quotation that
+  is empty after stripping is not read. A quotation found in no text is looked for in the whole sheet; one found
+  there (in a heading, say) is listed under `quotations_found_elsewhere_on_sheet`, apart from one found nowhere.
 - **What a quotation quotes.** Each place it is found covers a stretch of its text; it quotes every unit whose stretch
-  that place overlaps. A quotation found at more than one place quotes the units of every place, and is listed as
-  found more than once.
-- **Refused blocks.** A line of a block the parser refuses still quotes; the listing marks the units quoted only by
-  lines of refused blocks.
+  that place overlaps. A quotation found at more than one place is listed as found more than once. What it quotes is
+  given under two readings side by side (ruling 7): **any_place**, in which it quotes the units of every place it is
+  found at, and **single_place**, in which only a quotation found at exactly one place quotes anything. No smallest
+  length is set.
+- **Refused blocks.** A block is refused when `lang_m4.parse` followed by `lang_m4.resolve([("reply", blocks)])`
+  refuses it (as the driver files it, decision 13). A line of a refused block still quotes; the listing marks the
+  units quoted only by lines of refused blocks.
 
 *Why:* the sheet asks for words "copied exactly"; normalising case, white space and quotation marks keeps a quotation
 copied from the sheet exact in what matters to a reader's eye and cannot join words the text does not join; the word
@@ -372,15 +390,20 @@ content or identity (M2 decision 15).
 
 | Key | What |
 |---|---|
-| `unquoted_units` | the ids of the units no statement line quotes, in the order of section 3.2: **M8's list** |
-| `units` | per unit: its id, words, the statement lines that quote it (block id, line numbers, the quotation), and `only_refused` (true when every line quoting it is in a refused block) |
+| `unquoted_units` | under each reading (`any_place`, `single_place`), the ids of the units no statement line quotes, in the order of section 3.2: **M8's list**, under two readings |
+| `only_refused` | under each reading, the units quoted only by lines of refused blocks |
+| `units` | per unit: its id, words, and the statement lines that quote it under `any_place` (block id, line numbers, the quotation, the number of places it is found at, whether the block is refused) |
 | `lines_without_quotation` | the statement lines with no quotation that is found (block id, line numbers, line) |
-| `quotations_not_found` | each quotation found nowhere (block id, line numbers, quotation) |
+| `quotations_not_found` | each quotation found nowhere on the sheet (block id, line numbers, quotation) |
+| `quotations_found_elsewhere_on_sheet` | each quotation found in no text and elsewhere on the sheet |
+| `unpaired_marks` | each statement line whose comment has an unpaired last quotation mark |
 | `quotations_found_more_than_once` | each such quotation with the units of each place |
 | `outside_blocks` | the non-empty, non-comment lines outside any block, and the lines outside the fences, counted |
 
-The script reads the sheet's units from `units.json` and the parser's refusals from `lang_m4.parse` of the
-statements text; it reads nothing else. *Why:* M8: "a script that lists the sentences no line quotes"; the other keys
+The script reads the sheet's units from `units.json`, the sheet from `sheet.txt`, and which blocks are refused from
+`lang_m4.parse` of the statements text followed by `lang_m4.resolve`; it reads nothing else. The rule is the function
+`quote_listing(texts, units, reply, sheet)`, which takes any texts, any list of units and a reply and returns the two
+readings under the names above (ruling 11); `listing(reply)` calls it on M8's sheet. *Why:* M8: "a script that lists the sentences no line quotes"; the other keys
 are what a quotation can show beside it (where a line comes from no words, where a reader misquoted).
 
 ## 4. How a reply is filed and what is run on it
@@ -392,17 +415,24 @@ are what a quotation can show beside it (where a line comes from no words, where
 
 1. a `source` event for the sheet (language `sheet`), writer `{"name": "the M8 build agent", "as": "model"}`;
 2. the reference statements (section 4.3): `statements.l1` and `statements_b.l1` as `source` events (language L1 and
-   L1b), writer X008 (build session 6), model; and, read by L2 from those texts, the world statements W0 to W6 and B1
-   and the account statements Gb, Ob and Cb, each a `statement` event under X008 as writer, reading its source (M3 B3
-   files worlds so);
-3. the runner inputs: `runner` inputs for `runner_m8.py` and M4's `runner_m4.py` (file and sha256), and M4's
-   `tolerance` input (`1/1000000000`, writer X009, as M4's driver files it);
+   L1b), writer X008 (build session 6), model; and, read by `lang_m4` from those texts resolved together, the world
+   statements W0 to W6 and B1 and the problem statement P1 of `statements.l1`, and the problem statement P2 and the
+   account statements Gb, Ob and Cb of `statements_b.l1`, each a `statement` event under X008 as writer naming its
+   source. What each reads (A12): a world nothing; P1 and P2 the worlds of their family F1; Gb, Ob and Cb both P1 and
+   P2, the parsed problems that state F1;
+3. the runner input: one `runner` input for `runner_m8.py`, whose ref lists among its data files M4's `runner_m4.py`
+   (which it calls for `predicts next` claims), M1's `lang1_m1.py`, X008's `lang1b.py` and `lang1.py`, and the
+   driver; and M4's `tolerance` input (`1/1000000000`, writer X009, as M4's driver files it);
 4. for each reply: a `source` event (language `reply`) holding the whole reply and its sha256, reading the sheet's
-   event, writer the reader (decision 12); then, for each block of the statements text in order, a `statement` event
-   (writer the reader; `reads` the statements its references resolve to and, through `payload.source`, the reply) or
-   a `refusal` event (writer `{"name": "lang_m4", "as": "script"}`, as M4's driver files refusals);
-5. runner cells (4.4), then, for accounts that reach the checker, M3's compile inputs, a `family` input, job sets,
-   compiles and checks (4.5);
+   event, writer the reader (decision 12). M2's table of event kinds gives a source no reads; this one reads the
+   sheet's source, which `record.py` allows, so that the record says what the reader was answering (B7). Then a
+   `statement` event for each parsed block, in the order worlds, problems, accounts, each kind in the order of the
+   text (so that each reads, filed before it, the statements its references resolve to: a problem the worlds of its
+   families, an account the parsed problems of the same reply that state its claims' families), writer the reader,
+   naming the reply through `payload.source`; then a `refusal` event for each refused block, in the order of the
+   text, writer `{"name": "lang_m4.parse", "as": "script"}`, as M4's driver files refusals (C6);
+5. runner cells (4.4); then, if an account of a reply reaches the checker, the checker route's statements, inputs,
+   compile refusals, families, job sets, compiles and checks (4.5);
 6. a `replay` event (4.8).
 
 Admission is never filed. No event kind or input role is added. *Why:* M2 spec 3.1 and 3.2; theory 4.3 ("Accounts
@@ -422,7 +452,7 @@ one the earlier milestones would give; the field says who stated it.
 ### 4.2 The parse
 
 **Decision 13.** The statements text of each reply is parsed by `lang_m4.parse` (L3, which hands L2's blocks to
-`lang_m2` unchanged; M4 spec 2) and resolved alone: `lang_m4.resolve([("reply", blocks)])`, so a reference resolves
+`lang_m2`; M4 spec 2) and resolved alone: `lang_m4.resolve([("reply", blocks)])`, so a reference resolves
 only to a block of the same reply, earlier or later, as M2 decision 9 gives within one source. Each reply is resolved
 apart from the other and from X008's statements. A block refused for any reason is a `refusal` event and enters
 nothing else. *Why:* the sheet says ids refer to blocks of the same reply; a reader saw no other block, so a
@@ -430,7 +460,15 @@ reference to an id it never saw is not to be resolved to X008's block of that na
 worlds, and resolving them together would refuse one as `duplicate_id`.
 
 Names in tables are the source's prefix and the block's id: `R1.` and `R2.` for the readers, `X.` for X008's
-statements, `REF.` for the reference reply (`R1.W3`, `X.Gb`).
+statements, `REF.` for the reference reply, `TRIAL.` for the trial reply, `CASE.` for the checker case (`R1.W3`,
+`X.Gb`); on the checker side the nine of `accounts_m2.l2` are named as M1 (b) names them (`G`, `O_anch`, ...).
+
+**Decision 13a (refusals that follow from a refusal; ruling 3, A2).** The sheet says that a block naming a block that
+is set aside is set aside too. The report marks each refusal of each refused block as the block's own or as following
+from a named refused block of the same reply: an `unresolved_reference` of a problem's family that names a refused
+world block, or of an account's claim whose family a refused problem block of the reply states. For a block whose
+refusals all follow, the report says whether its text parses taken by itself (`lang_m4.parse` of the block's text
+alone gives no refusal).
 
 ### 4.3 The reference statements
 
@@ -454,18 +492,24 @@ not run again.
 **Decision 16 (which runner).**
 
 - `claim predicts next` (L3, an account with a `replicator:` line): `runner_m4.run_cell` with the tolerance input,
-  as M4 runs it, on the world's parsed content.
+  as M4 runs it, on the world's parsed content, called by `runner_m8.run_cell`.
 - `claim follows change` (L2): `runner_m8.run_cell`, which gives the claim to X008's `lang1b.check_follows_defined`
   (fractions, `limit_denominator` each generation, as part B ran), with the world read from the world statement's
   text by M1's copy of X008's library (`lang1_m1.parse`, as M6b's `l1_world` does) and the account built from the
   statement's parsed quantities by `lang1b`'s own expression reader. A two-locus world is not read by that library:
   the cell is `not applicable` with the reason "a two-locus world: this claim's runner takes one-locus worlds". A
-  blending world is `not applicable` by `lang1b`'s rule.
-- The runner part (M2 spec 3.3; `derive.no_receipt` compares `quantity_from` with `runner_step`): for `predicts
-  next`, M4's `runner_part`; for `follows change`, `quantity_from` is `step_copying` when the quantity, as the parser
-  normalises it, is the text of X008's ratio `sum(freq(g)*survive(g)*share(g,R)) / (p(R) * sum(freq(g)*survive(g)))`
-  (Gb's `copies`, X008 result 2: the copying step written as a ratio), and `quantity <text>` otherwise; `runner_step`
-  is `step_copying`.
+  blending world is `not applicable` by `lang1b`'s rule. A world whose mean survival is 0 at some generation (L2
+  allows weights of 0) makes `lang1`'s step divide by zero; the cell is then `unevaluable`, with the generation, as
+  M4's runner gives it (ruling 5, A6). A one-locus world L2 reads and X008's library refuses is `not applicable`, the
+  library's refusal as the reason.
+- The runner part (M2 spec 3.3; `derive.no_receipt` compares `quantity_from` with `runner_step`): where the runner
+  returns `not applicable`, the step is not run: `runner_step` is `not run`, so no mark is derived for that cell, as
+  M4's runner part does for a blending world (ruling 5, A5). Otherwise, for `predicts next`, M4's `runner_part`; for
+  `follows change`, `quantity_from` is `step_copying` when the quantity is the text of X008's ratio
+  `sum(freq(g)*survive(g)*share(g,R)) / (p(R) * sum(freq(g)*survive(g)))` (Gb's `copies`, X008 result 2: the copying
+  step written as a ratio), both sides compared after `ast.unparse` (the parser's normalised text is
+  `sum(freq(g) * survive(g) * share(g, R)) / (p(R) * sum(freq(g) * survive(g)))`; C4), and `quantity <text>`
+  otherwise; `runner_step` is `step_copying`.
 
 *Why:* L2's claim has no runner in the package or in M4 (M4 decision 5; M6 decision 11 leaves L2's claims unrun on
 M4's runner); X008's part B runner is the one that defines the claim (M2 decision 4 cites it) and the one M3 ran Gb,
@@ -477,26 +521,46 @@ writes the same ratio.
 **Decision 17 (an undecided cell).** M4's runner can return `unevaluable` (M4 decision 17), which M5's
 `runner_relation` does not read (its verdicts are `holds`, `fails`, `not applicable`, `read`). In the plain table
 handed to M5, a cell whose verdict is `unevaluable` enters as `not applicable`; the filed cell keeps `unevaluable`, and
-the report lists every such cell. *Why:* theory 9 item 11 treats a claim "whose verdict is neither holds nor fails"
-as a claim that does not apply, under both its readings, and M5's two readings treat `not applicable` so (M5
-decisions 15 and 16). `retention.py` is not changed.
+the report lists every such cell. *Why:* theory 9 item 11's reading (ii) drops a claim "whose verdict is neither holds
+nor fails" as it drops one that does not apply; under reading (i), `retention.world_state` makes any verdict other
+than holds or fails "not comparable", so entering `unevaluable` as `not applicable` gives the same state there too (B2). `retention.py` is not changed.
 
 ### 4.5 Checker cells
 
-**Decision 18.** An account statement of a reply that has `update:` and `transport:` lines is compiled by M2's
-`compile_m2.compile_spec` as a candidate on M1 (b)'s one target (W0 as base, jobs W1 to W5), with the inputs of M1's
-`inputs.json` filed as M3's second recorded run files them (M3 as built, section 6), in each of M1 (b)'s six
-configurations (M5 decision 5). An account the compile refuses (`not_one_target`, `update_not_compiled`, an anchor
-not in the target, ...) is a `refusal` event and gets no cell. If at least one reader account compiles, the family of
-each configuration's job set is the compiled reader accounts and the nine accounts of `accounts_m2.l2` (G and the
-eight variants of O of M1 (b), written in L2), filed as statements from that file before the family input; the
-nine's cells are run in the same job set. A reader account whose content digest equals one of the nine's is a
-duplicate filing (M2 decision 15) and enters the family once, as that account. If no reader account compiles, no
-checker cell is run, and the report says so. *Why:* the checker takes only worlds that are parameter edits of one
-target (theory S-1; M2 decision 5), and M1 (b)'s is the one on file; M5's relation is taken over the cells of one
-job set (M5 decision 2a), so X's accounts are checked again beside the readers'. The nine are M2's transcription of
-X008's G and of M1 (b)'s variants of O, not X008's own text; on the checker side nothing of X008's own is on file in
-L2.
+**Decision 18 (ruling 6).** An account statement of a reply that has `update:` and `transport:` lines is compiled by
+M2's `compile_m2.compile_spec` as a candidate on M1 (b)'s one target: W0 as base and **seven jobs**, W1 to W5, Wc and
+Wt (P1t's family F1t in `accounts_m2.l2`), of which M5's 31 checker subsets read the five W1 to W5 and the other two
+are probe jobs (A7 (a)). Filed for it, as M3's second recorded run files them (with the problem statement P1t and
+the world statements Wc and Wt of `accounts_m2.l2`, P1t reading its seven worlds): the base world, the job family,
+the target, the prefixes, the runs, the bound settings, the scope exclusion, the query, the contract provenance,
+and M1's `restatement_judgment` (stated by the M1 fixture script, "nobody judged it").
+
+- **Configurations (A7 (b)).** No one has judged whether a reader's account restates anything, and M1's
+  script-stated judgment was written for other accounts. A reply's account is therefore run in the four
+  configurations that need no judgment (`strengthened_v1` and `strengthened_v2_unassigned`, each with bound `pos`
+  and `nopos`); the two `strengthened_v2_assigned` configurations are not run for it, and the report says so and why.
+  The nine of `accounts_m2.l2` (G and the eight variants of O of M1 (b), written in L2, each statement reading P1 and
+  P2) are run in all six, with M1's script-stated judgment in the two that need one, marked `script_stated`.
+- **Names (A7 (c)).** A reply's account `<id>` of table name `<prefix>.<id>` is compiled under the compile id
+  `<prefix>_<id>`: candidate `cand_<prefix>_<id>`, prefix `<prefix>_<id>_` (filed in the `prefixes` input beside the
+  nine's), so that no two filed candidates share a name. The compile's arguments name the compile id, the run, the
+  bound setting and the job. Checker cells are named by table name, not by statement id.
+- **Duplicates (A7 (d)).** A reply's account whose content key (c1, the family id left out) equals one of the nine's
+  is a duplicate filing (M2 decision 15) and enters the family once, as that account.
+- **Refusals.** Each other account is compiled once (`strengthened_v1`, `pos`, W1) before any job set is filed; an
+  account the compile refuses (`no_route`, `not_one_target`, `update_not_compiled`, an anchor not in the target, ...)
+  is a `refusal` event (writer `{"name": "compile_m2.compile_spec", "as": "script"}`, reading the account statement)
+  and gets no cell.
+- **Families and job sets.** If at least one reply account compiles: one `family` input holds the nine and the
+  compiled reply accounts, read by the checks of the four configurations without a judgment; another holds the nine
+  alone, read by the checks of the two with one. One job set per configuration (its questions depend on the mode).
+  If no reply account compiles, no checker cell is run, and the report says so.
+
+Checker cells are read through one re-run (`cells.file_check` re-runs a cell that times out once); a cell that times
+out on both calls is filed as a timeout. *Why:* the checker takes only worlds that are parameter edits of one target
+(theory S-1; M2 decision 5), and M1 (b)'s is the one on file; M5's relation is taken over the cells of one job set
+(M5 decision 2a), so X's accounts are checked again beside the readers'. The nine are M2's transcription of X008's G
+and of M1 (b)'s variants of O, not X008's own text; on the checker side nothing of X008's own is on file in L2.
 
 ### 4.6 M5
 
@@ -517,9 +581,10 @@ In an **as written** table, a cell whose world is not in the family the claim na
 does not apply; on the pool, accounts are compared on common worlds. All non-empty subsets of a reader's worlds may
 number more than a million; the subsets are chosen by a rule filed now, before any reply's size is known.
 
-**Decision 20 (the checker relation).** If checker cells were run (decision 18): `retention.checker_cells_of_job_set`
-and `retention.checker_relation` per configuration over M1's 31 checker subsets, as M5 computes them, for the family
-of decision 18 and for each reader's compiled accounts alone. Nothing is set beside it; M5's pairing of a checker row
+**Decision 20 (the checker relation).** If checker cells were run (decision 18): `retention.checker_cells_of` on
+each configuration's checks (variants renamed to table names, decision 18) and `retention.checker_relation` per
+configuration over M1's 31 checker subsets with Wc and Wt as probe jobs, as M5 computes them, for the family of
+decision 18, for the nine alone, and for each reply's compiled accounts alone. Nothing is set beside it; M5's pairing of a checker row
 with the runner (M5 decision 20) is for F1's parts A and B only.
 
 ### 4.7 Comparisons
@@ -528,17 +593,26 @@ with the runner (M5 decision 20) is for F1's parts A and B only.
 
 - **(c1) Identity.** A world's content digest (M2 decision 13a). An account's **content key**: the canonical JSON of
   its parsed content without id, name, comments and line numbers, with every claim's family id replaced by `*`.
-  (The content digest covers the family id, which in each reply names that reply's own family.)
+  (The content digest covers the family id, which in each reply names that reply's own family.) The key compares
+  text, not claims: it holds the kinds, the `words:` and `unchecked:` lines and the quantity's name, so two accounts
+  with one expression under two names differ by it (B6).
+- **(c1b) Expressions.** An account's **expression key**: the canonical JSON of its claims' kinds, each with its
+  quantity's expression as the parser normalises it, and its `replicator:` and `span:`; nothing else (ruling 10, B6).
 - **(c2) Values on F1's states.** For each `follows change` quantity, its value at every state of X008's runs of W0
-  to W6 (`lang1.run_world`, generations 0 to `run − 1`, every allele present), exact, by `lang1b`'s evaluator; two
+  to W6, the states as `lang1b`'s check steps them (`step_copying` with `limit_denominator` each generation,
+  generations 0 to `run − 1`, every allele present; `lang1.run_world` stores floats, B3), exact, by `lang1b`'s
+  evaluator; two
   quantities **agree in value** when every value is equal, and **agree in sign** when every sign of the value minus 1
   is equal (what the claim reads). A division by zero is a value of its own (`undefined`). For each `predicts next`
   quantity whose replicator is `locus A` (F1's locus), its one-step prediction from every state of `runner_m4`'s runs
-  of W0 to W6, compared within 10^-12. Quantities of the two claim kinds are not compared with each other by value.
+  of W0 to W6, compared within 10^-12; a reader's own locus name thus decides whether its `predicts next` quantity is
+  compared at all (C5), and one not compared matches nothing. Quantities of the two claim kinds are not compared with
+  each other by value, and predictions are not compared by sign. Two accounts agree when they have as many claims, the
+  i-th of one kind, and every claim's values agree.
 - **(c3) Behaviour on the pool.** An account's state in each pool world under each reading (decision 19). Two accounts
   **behave alike** when their states are equal in every pool world under both readings.
-- **(c4) Between sets.** For two sets of accounts A and B (R1, R2, X), and each of (c1), (c2) in value, (c2) in sign
-  and (c3): the accounts of A that match no account of B, and those of B that match none of A.
+- **(c4) Between sets.** For two sets of accounts A and B (R1, R2, X), and each of (c1), (c1b), (c2) in value, (c2) in
+  sign and (c3): the accounts of A that match no account of B, and those of B that match none of A.
 - **(c5) Units.** The units each reply quotes, and those both quote.
 
 The report gives (c4) for the three pairs (R1, R2), (R1, X), (R2, X) side by side. *Why:* M8: "how the readers differ
@@ -555,24 +629,30 @@ and not derived. *Why:* M8: "the report says which readings each wrote"; the lan
 
 ### 4.8 Replay
 
-**Decision 23.** M3's `replay` on the record, with the parser `lang_m4`, the runners `runner_m8` and `runner_m4`
-(each taking world, account and tolerance from the events a cell reads), and M3's recompiler for compiles; every cell
-must replay as the same. *Why:* M2 spec 4.1; the record is what the report's numbers are derived from.
+**Decision 23.** M3's `replay` on the record, with the parser `lang_m4`, the runner `runner_m8` (taking world,
+account and tolerance from the events a cell reads) and a recompiler of M2's compile that reads the compile id, run,
+bound and job from the compile's arguments and everything else from the events it reads; every statement, compile
+and runner cell must replay as the same. Checks are left out of the replay: a checker call's first result is not
+stable on this machine (stage 2), and the filed cells are read through their re-run. *Why:* M2 spec 4.1; the record is what the report's numbers are derived from.
 
 ## 5. What the orchestrating session does
 
-**Decision 24.** `start_readers.txt` says, for the orchestrating session:
+**Decision 24 (ruling 1, A11).** `start_readers.txt` says, for the orchestrating session:
 
-- **Two readers** (M8: "two readers' replies"), each a fresh agent, started apart; neither sees the other's reply.
-- **What each is started with:** the whole of `sheet.txt` as its prompt, nothing added before or after it. The
-  wanted condition is an agent with no file, shell or web tools and no instructions from this repository; where the
-  session cannot start an agent so, it starts it as near to that as it can and records what it could not remove.
+- **Two readers** (M8: "two readers' replies"), each a fresh agent, started apart; neither sees the other's reply. No
+  third: a reply that the cascade of decision 13a empties is a result and is reported as one.
+- **How each is started:** from the command line, in an empty folder outside this repository, with no tools of any
+  kind, no connected servers, no settings or instruction files and an empty system prompt; the whole of `sheet.txt`
+  as the one message, nothing added before or after it; one turn. The orchestrating session has tried this and can
+  start a reader so. With no tools, a reader reads no file, so no reply is classified by the files it read.
 - **One reply each.** The reader's last message is the reply. No follow-up is sent; a question in place of statements
   is the reply. A reader is started again only if it ends with no message or a technical error, and that is recorded.
 - **Where a reply lands:** `tests/fable_constructor/fixtures/m8/replies/reader_1.txt` and `reader_2.txt`, the message
-  exactly as received (UTF-8), and `replies/started_with.json`: per reader, the time started, how it was started (the
-  tools it had, whether this repository's instructions were in its context, its working directory), whether it was
-  started more than once and why, and its token count where the session can see one. No model name is recorded.
+  exactly as received (UTF-8), and `replies/started_with.json`: per reader, the time started, how it was started,
+  the context the client itself sends before the message (about a thousand tokens), that the reader brings its own
+  knowledge of the case, the count of tokens in and out, and whether it was started more than once and why. No model
+  name is recorded in the repository; the raw output of the start, which carries one, stays in local working
+  material.
 - The session commits the replies and hands back; the M8 build agent then runs stage 2's second part.
 
 *Why:* the brief: the readers are "fresh agents the orchestrating session starts with the sheet and nothing else";
@@ -621,9 +701,9 @@ line (the number is counted by hand from the file when it is written and filed t
 
 ### 6.3 The quoting cases
 
-`quote_cases.txt`, a reply written before the script first runs, with one world block, one account block that
-parses, one account block the parser refuses, a comment-only line and a line outside any block, carrying these
-quotations:
+`quote_cases.txt`, a reply written before the script first runs, with one problem block (which the parsing account
+needs, A8 (b)), one world block, one account block that parses, one account block the parser refuses, a comment-only
+line and a line outside any block, carrying these quotations:
 
 | Case | Quotation, and where | Expected |
 |---|---|---|
@@ -639,8 +719,10 @@ quotations:
 | Q10 | `"what is counted"` on a comment-only line | nothing (T2.5 stays unquoted) |
 | Q11 | `"leaves young that resemble it"` on a line outside any block | nothing (counted in `outside_blocks`) |
 | Q12 | `"do not spread."` | T1.2 (the full stop stripped) |
+| Q13 | `"gene-level"` on the parsing account's claim line (added at stage 2, filed after the first run was seen) | nothing; found only in Text 2's heading: `quotations_found_elsewhere_on_sheet` |
 
-Expected `unquoted_units`: T2.1, T2.3, T2.5, T3.1. (T2.2 is quoted, by a refused block only.)
+Expected `unquoted_units` under `any_place`: T2.1, T2.3, T2.5, T3.1. (T2.2 is quoted, by a refused block only.) Under
+`single_place` (filed after the first run was seen): T2.1, T2.3, T2.5, T3.1, T3.3 (Q6 is found at two places).
 
 ### 6.4 M5 for X008's accounts as written in the language
 
@@ -666,8 +748,10 @@ problem with a family of one world: `Nq`, whose update is `next(R) = sum(freq(g)
 selection), and `Pq`, whose update is `next(R) = p(R)`. Expected: both parse; `Pq` is refused by the compile
 (`update_not_compiled`: not of the form `sum(N) / sum(D)`); `Nq` compiles; run in one configuration
 (`strengthened_v1`, bound setting `pos`) in the test, the nine accounts of `accounts_m2.l2` give in the shared job set
-the statuses `expected_m1.json` files for that configuration, and \(\operatorname{Pres}\) over the nine alone is M5
-spec 8.1's for that configuration. `Nq`'s cells are reported, not asserted. (The full six configurations are run on
+of seven jobs the statuses M1 (b) files for that configuration (`m1/report/m1_cells.json`), each cell read through
+its re-run, and \(\operatorname{Pres}\) over the nine alone is M5 spec 8.1's for that configuration (rows, out-lists,
+separating jobs, probe cells; the marked column differs where M5 applies its stated mark `O_fair_passing`, which M8
+does not: filed after the first run was seen). `Nq`'s cells are reported, not asserted. (The full six configurations are run on
 the readers' accounts only.)
 
 ### 6.6 For any reply, asserted once replies are on file
@@ -678,7 +762,8 @@ the readers' accounts only.)
   claim, account and pool world); every cell with a verdict replays as the same.
 - The record loads with its chain and head checked; every reader event has the reader as writer, `as` `model`,
   acceptor `null`; no admission is filed; every world is reported unadmitted and a conjecture.
-- The quoting script's `unquoted_units` is a subset of the twelve, in order; running it twice gives the same listing.
+- The quoting script's `unquoted_units` under each reading is a subset of the twelve, in order; running it twice
+  gives the same listing.
 
 ### 6.7 Reported, not asserted
 
@@ -694,7 +779,10 @@ foresaw can be told apart from what a reader did:
 1. each reply has at least one block that parses and at least one that is refused;
 2. each reply has an account whose `follows change` quantity agrees in value with X.Gb's on F1's states, and one that
    agrees in value with X.Ob's;
-3. neither reply quotes every unit; T4.2 is unquoted in at least one;
+3. neither reply quotes every unit under the `single_place` reading; a line that quotes T4.2, if any, is a `text:`,
+   `kind`, `unchecked:` or `words:` line or a header, never a world line, a quantity or a claim (reworded at stage 2,
+   ruling 9: T4.2 cannot be stated in the language, B4; as filed at stage 1: "neither reply quotes every unit; T4.2
+   is unquoted in at least one");
 4. at least one reply writes a world with a `pass` line;
 5. no reply has an account with an `update:` line that compiles.
 
@@ -703,8 +791,9 @@ foresaw can be told apart from what a reader did:
 **Decision 26.** `m8_driver.report(...)` returns a JSON object, written to `report/report.json` with a text rendering
 `report/report.txt`. Its first lines are the paragraph "What M8 does not show" at the head of this file and the
 `started_with.json` of each reader. Then: the record's head (`seq`, digest) and the sheet's sha256; per reply, its
-sha256, the statements text's extent and what lies outside the fences, the parse (blocks, refusals with codes), the
-quoting listing; the readings table and the build agent's description (decision 22); M5's tables (decision 19, and 20
+sha256, the statements text's extent and what lies outside the fences, the parse (blocks, refusals with codes, each
+refusal marked as the block's own or as following from a named refused block, decision 13a), the quoting listing
+under both readings; the readings table and the build agent's description (decision 22); M5's tables (decision 19, and 20
 if run), each world marked unadmitted and a conjecture; the comparisons (decision 21); the guesses of decision 25
 beside what happened; the cells mapped by decision 17; the replay's outcome.
 
@@ -764,14 +853,18 @@ beside what happened; the cells mapped by decision 17; the replay's outcome.
 - **"Shown doable by: keyless readers wrote runnable programs from replies (X018, X019)".** Those readers lacked the
   key; the readers here do not (introduction). M8 shows the machinery of sheet, quotation, parse and retention on
   replies, not keyless parsing.
+- **"hands ... the language's specification".** M8's "Built" hands a reader the language's specification; the sheet
+  hands its own description of the language instead (decision 4), since the specifications carry an authority's
+  voice and accounts written by answer holders (B5).
 - **"About 119,000 tokens a reader".** That was a reader as served in the build sessions, most of it before its sheet
   was opened (evidence, section 1). The sheet here is a few thousand tokens; the cost is recorded where the session
   can see it (decision 24), not foreseen.
 
 ## 11. What this specification does not settle, and what cuts against it
 
-- **The readers hold the answer, and the texts carry it.** Texts 2 and 3 are the answer holder's words; Text 4 states
-  the gene-level view; the headings name both levels. A reply that matches X008's accounts shows that a reader who
+- **The readers hold the answer, and the texts carry it.** Texts 1, 2 and 3 are the answer holder's words; Text 4
+  states the gene-level view; the headings name both levels; the sheet's descriptions of `freq`, `survive` and
+  `share` lead to X008's ratio. A reply that matches X008's accounts shows that a reader who
   knows the case can write them in L3, not that the words fix them.
 - **Two readers of one sheet are "closer to one opinion than to two"** (the build sessions' brief, quoted in theory
   4.2): agreement between R1 and R2 is weak evidence of anything; disagreement is informative about the sheet and the
@@ -785,3 +878,38 @@ beside what happened; the cells mapped by decision 17; the replay's outcome.
 - **The checker side, if run, is on X008's worlds alone** (M1 (b)'s target), whatever worlds the reader wrote.
 - **Nothing here is evidence about selection.** Every world is a conjecture, unadmitted; the comparisons are of
   statements, and the guesses of decision 25 are an answer holder's.
+
+## 12. The reading of this specification: each finding answered (stage 2)
+
+A second agent read this specification before anything was built from it (`.superpowers/bridge/m8_build/audit.md`).
+Each of its findings is answered here under its own number, by the ruling of stage 2 that decides it and what was
+changed. "Sheet" is section 2.2; "trial reply" is the reader's own reply, brought in by ruling 8.
+
+| Finding | What it found | Answer, and where |
+|---|---|---|
+| A1 | the sheet does not say a problem needs a `rivals:` line; without one every account is refused | ruling 2: the sheet says which lines each kind of block has (a problem: at least one `text:`, at least one `family`, one `rivals:`; a world: each of its lines, `pass` where wanted) |
+| A2 | one refused world empties the problem and every account; the sheet says only the first step, and the report does not tell a first refusal from one it caused | ruling 3: the sheet says a block naming a set-aside block is set aside too; decision 13a marks each refusal as the block's own or as following from a named block, and says whether a following block parses by itself |
+| A3 | "each reading as a block of its own" invites two blocks with one id | ruling 2: the sheet says every block has an id of its own |
+| A4 | two problems in one source may state one family id with other worlds, and both parse | ruling 4: `lang_m2.resolve` refuses the second, as M2 decision 9 says, in a commit of its own with a test; M2 to M6b's tests run after it (decision 1) |
+| A5 | decision 16's textual mark marks X.Gb's not-applicable B1 cell, against 6.4 | ruling 5: where the runner returns `not applicable`, the step is not run and no mark is derived (decision 16); 6.4 holds as written |
+| A6 | `runner_m8` raises on a world whose mean survival is 0 | ruling 5: the cell is `unevaluable`, with the generation, as in M4 (decision 16), and enters M5 as decision 17 says |
+| A7 | the checker route: seven jobs, not five; the assigned configurations need a judgment; no prefix for a reader's account; the duplicate test reads the family id | ruling 6: seven jobs, five read by M5's subsets; readers' accounts run only in the four configurations that need no judgment, the nine in six with M1's script-stated judgment; compile ids `<prefix>_<id>`; duplicates matched by the content key (decision 18) |
+| A8 | the quoting script's refusals come from `parse` alone; the quoting cases lack the problem block their parsing account needs | ruling 7: `parse` then `resolve` (decision 9); `quote_cases.txt` has problem P9 (6.3) |
+| A9 | a quotation found only in a heading is listed as not found | ruling 7: listed apart, under `quotations_found_elsewhere_on_sheet` (decisions 9, 10a); case Q13; the trial reply's "an account named G" is listed so |
+| A10 | a short quotation found at many places empties M8's list | ruling 7: two readings side by side, `any_place` and `single_place`, the report leading with both; no smallest length (decisions 9, 10a) |
+| A11 | readers started in the repository with file and search tools can read the answer and the expectations | ruling 1: the readers are started outside the repository, with no tools, servers, settings, instruction files or system prompt, the sheet as the one message, one turn (decision 24, `start_readers.txt`); what stays (the client's context, the reader's own knowledge) is recorded in `started_with.json`; no classification by files read is needed; two readers, no third |
+| A12 | the problem statements the reference accounts and the nine need are not filed | ruling 6 (d): decision 11 item 2 files P1 and P2 and says what each statement reads; decision 18 files P1t, Wc and Wt and the nine reading P1 and P2 |
+| B1 | three of the four texts are the answer holder's, not two | ruling 9: the opening paragraph and section 11 say Texts 1, 2 and 3 |
+| B2 | theory 9 item 11 names "neither holds nor fails" in reading (ii) only | decision 17's reason corrected: reading (ii) drops such a claim; under reading (i) `world_state` gives the same state |
+| B3 | `lang1.run_world` stores floats, not exact states | decision 21 (c2): the states as `lang1b`'s check steps them |
+| B4 | T4.2 cannot be stated in the language | ruling 9: said in the opening paragraph and the report's first lines; guess 3 reworded to what can still be open (decision 25) |
+| B5 | section 10 leaves out that the sheet hands its own description, not the language's specification | section 10 has it |
+| B6 | (c1) compares text, not claims | ruling 10: the content key is kept and decision 21 says what it compares; (c1b) compares the claims' expressions alone |
+| B7 | a reply's source reads the sheet's, against M2's table | decision 11 item 4 says it departs from M2's table and why |
+| C1 | say that each line's sha256 is of the line without its newline | section 2.1's table heading says so |
+| C2 | in rendered Markdown the sheet's closing `=====` makes a heading | decision 1: `sheet.txt` is the source bytes between the two `=====` lines, not a rendering |
+| C3 | say how quotation marks pair and what an unpaired mark does | decision 9 says it; `unpaired_marks` lists such lines |
+| C4 | the ratio is compared with the parser's normalised text | decision 16: both compared after `ast.unparse` |
+| C5 | a reader's locus name decides whether its prediction is compared | decision 21 (c2) says so |
+| C6 | M4's driver files refusals under `lang_m4.parse` | decision 11 item 4: writer `{"name": "lang_m4.parse", "as": "script"}` |
+| C7 | the apostrophe is a word character | decision 9 says so beside the "rival" example |

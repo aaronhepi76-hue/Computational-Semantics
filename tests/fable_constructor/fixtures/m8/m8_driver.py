@@ -1,0 +1,904 @@
+"""M8 fixture driver (semantics/spec/06_constructor_bridge/12_m8_parser_sheet_specification.md, section 4): files the
+sheet, X008's statements and each reply in a record; parses each reply alone; runs every claim of every account in
+every world of the pool; compiles and checks, on M1 (b)'s target, the accounts of a reply that have `update:` and
+`transport:` lines; computes M5's relations and the comparisons (c1) to (c5); replays; writes the report.
+
+A reply is given as (prefix, path, writer). The prefixes on file: R1 and R2 (the readers), REF (the reference
+reply), TRIAL (the reader of the specification's own reply, ruling 8), CASE (the checker case). X is X008.
+
+Fixture code for a test. Writer: the M8 build agent (LLM-assisted), 2026-12-18. It imports M2's, M3's, M4's and
+M5's fixture code and X008's files read-only, and the package fable_constructor.
+"""
+from __future__ import annotations
+
+import ast
+import hashlib
+import json
+import os
+import sys
+from fractions import Fraction
+from itertools import combinations
+from typing import Any
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+FIX = os.path.dirname(HERE)
+REPO = os.path.abspath(os.path.join(FIX, "..", "..", ".."))
+X008 = os.path.join(FIX, "brought_in", "x008")
+M1 = os.path.join(FIX, "m1")
+M2 = os.path.join(FIX, "m2")
+M3 = os.path.join(FIX, "m3")
+M4 = os.path.join(FIX, "m4")
+for p in (HERE, M4, M3, M2, M1, X008):
+    if p not in sys.path:
+        sys.path.insert(0, p)
+
+import compile_m2 as CM  # noqa: E402
+import lang1_m1 as L1  # noqa: E402
+import lang1b as LB  # noqa: E402
+import lang_m4 as L3  # noqa: E402
+import m3_driver as M3D  # noqa: E402
+import quotes_m8 as Q  # noqa: E402
+import runner_m4 as RM  # noqa: E402
+import runner_m8 as RN  # noqa: E402
+
+from fable_constructor import derive, retention as R  # noqa: E402
+from fable_constructor.cells import call_record, checker_provenance, effective, file_check, file_compile  # noqa: E402
+from fable_constructor.derive import reads_of, world_status  # noqa: E402
+from fable_constructor.record import Record, canonical, content_digest, file_sha256, input_payload  # noqa: E402
+from fable_constructor.replay import replay  # noqa: E402
+
+TAG = "inside_beta"   # stated by the M8 build agent for every model event (decision 12); not a judgment
+DRIVER = os.path.abspath(__file__)
+SHEET = os.path.join(HERE, "sheet.txt")
+X_SRC = {"statements.l1": os.path.join(X008, "statements.l1"), "statements_b.l1": os.path.join(X008, "statements_b.l1")}
+M2_SRC = os.path.join(M2, "accounts_m2.l2")
+F1 = ["W0", "W1", "W2", "W3", "W4", "W5", "W6", "B1"]
+X_WORLDS = F1
+X_PROBLEMS = {"statements.l1": ["P1"], "statements_b.l1": ["P2"]}
+X_ACCOUNTS = ["Gb", "Ob", "Cb"]
+JOBS = ["W1", "W2", "W3", "W4", "W5", "Wc", "Wt"]     # ruling 6 (a): seven jobs; M5's 31 subsets read W1 to W5
+SUBSET_JOBS = ["W1", "W2", "W3", "W4", "W5"]
+PROBES = ["Wc", "Wt"]
+CONFIGS = [("strengthened_v1", "pos"), ("strengthened_v1", "nopos"), ("strengthened_v2_assigned", "pos"),
+           ("strengthened_v2_assigned", "nopos"), ("strengthened_v2_unassigned", "pos"),
+           ("strengthened_v2_unassigned", "nopos")]
+NEEDS_JUDGMENT = {"strengthened_v2_assigned"}
+TOLERANCE = "1/1000000000"
+PRED_TOL = 1e-12
+
+W_M8 = {"name": "the M8 build agent", "as": "model"}
+W_X008 = {"name": "X008 (build session 6)", "as": "model"}
+W_TOL = {"name": "X009 (build session 7)", "as": "model"}
+W_SCRIPT = {"name": "the M8 build agent's driver (m8_driver.py)", "as": "script"}
+W_RUNNER = {"name": "runner_m8", "as": "runner"}
+W_PARSER = {"name": "lang_m4.parse", "as": "script"}          # C6: the refusal's writer is the parse
+W_COMPILE_REFUSAL = {"name": "compile_m2.compile_spec", "as": "script"}
+W_JOBSET = {"name": "the M8 driver, filing the job set of M1 (b)'s target for one configuration", "as": "script"}
+BOUNDARY_STATED_BY = "the M8 build agent, not the reader"
+
+
+def reader_writer(n: int) -> dict:
+    return {"name": f"M8 reader {n}, a fresh agent started by the orchestrating session with the sheet alone",
+            "as": "model"}
+
+
+WRITERS = {
+    "R1": reader_writer(1), "R2": reader_writer(2),
+    "REF": {"name": "the M8 build agent (reference_reply.txt), who holds the answer", "as": "model"},
+    "TRIAL": {"name": "the reader of the M8 specification (audit), who had read its sections 1 and 2 and is no clean "
+                      "reader (my_reply.txt)", "as": "model"},
+    "CASE": {"name": "the M8 build agent (checker_case.txt)", "as": "model"},
+}
+
+
+def rel(path: str) -> str:
+    return os.path.relpath(path, REPO)
+
+
+def ref(name: str, path: str, data: tuple = (), **extra) -> dict:
+    out = {"name": name, "file": rel(path), "sha256": file_sha256(path), **extra}
+    if data:
+        out["data_files"] = [{"file": rel(p), "sha256": file_sha256(p)} for p in data]
+    return out
+
+
+PARSER = ref("lang_m4", os.path.join(M4, "lang_m4.py"), data=(os.path.join(M2, "lang_m2.py"), DRIVER),
+             version=L3.PARSER_VERSION)
+RUNNER = ref("runner_m8", os.path.join(HERE, "runner_m8.py"),
+             data=(os.path.join(M4, "runner_m4.py"), os.path.join(M1, "lang1_m1.py"), os.path.join(X008, "lang1b.py"),
+                   os.path.join(X008, "lang1.py"), DRIVER),
+             arithmetic="fractions (follows change, lang1b); binary64 (predicts next, runner_m4)")
+COMPILE_M2 = ref("compile_m2", os.path.join(M2, "compile_m2.py"), data=(os.path.join(M2, "lang_m2.py"), DRIVER))
+
+
+def sha(text: str) -> str:
+    return hashlib.sha256(text.encode("utf-8")).hexdigest()
+
+
+# ================================================================================================ parsing
+
+def parse_reply(text: str) -> dict:
+    """Decision 13: the statements text (decision 7) parsed by lang_m4 and resolved alone."""
+    st, where, fences = Q.statements_text(text)
+    bs = L3.parse(st)
+    L3.resolve([("reply", bs)])
+    return {"statements_text": st, "reply_lines": where, "fences": fences, "blocks": bs}
+
+
+def parse_x() -> dict:
+    srcs = [(k, L3.parse(open(X_SRC[k], encoding="utf-8").read())) for k in X_SRC]
+    L3.resolve(srcs)
+    return {k: {b.id: b for b in bs} for k, bs in srcs}
+
+
+def own_refusals(b) -> list[dict]:
+    """The refusals of a block's own text taken by itself (parse alone, no resolve)."""
+    bs = [x for x in L3.parse(b.text) if x.kind != "?"]
+    return [r.as_dict() for x in bs for r in x.refusals]
+
+
+def refusal_origins(blocks: list) -> list[dict]:
+    """Ruling 3: each refusal of each refused block, marked as the block's own or as following from a named refused
+    block of the same reply; for a block whose refusals all follow, whether it parses taken by itself."""
+    refused = {b.id: b for b in blocks if b.refusals and b.kind != "?"}
+    parsed_ids = {b.id for b in blocks if not b.refusals and b.kind != "?"}
+    fam_of = {}
+    for b in blocks:
+        if b.kind == "problem":
+            for f, ws in (b.parsed.get("families") or {}).items():
+                fam_of.setdefault(f, []).append(b)
+    out = []
+    for b in blocks:
+        if not b.refusals:
+            continue
+        rows = []
+        for r in b.refusals:
+            d = r.as_dict()
+            follows = None
+            if r.code == "unresolved_reference":
+                if b.kind == "problem":
+                    names = [w for ws in (b.parsed.get("families") or {}).values() for w in ws]
+                    follows = sorted({w for w in names if w in refused and w not in parsed_ids})
+                elif b.kind == "account":
+                    fams = [c["family"] for c in b.parsed.get("claims", [])]
+                    follows = sorted({p.id for f in fams for p in fam_of.get(f, []) if p.id in refused})
+            rows.append({**L3._plain(d), "follows_from": follows or None})
+        all_follow = all(x["follows_from"] for x in rows)
+        own = own_refusals(b) if b.kind != "?" else None
+        out.append({"block": b.id, "kind": b.kind, "refusals": rows,
+                    "own": [x for x in rows if not x["follows_from"]],
+                    "following": [x for x in rows if x["follows_from"]],
+                    "parses_by_itself": (not own) if all_follow and b.kind != "?" else None})
+    return out
+
+
+# ================================================================================================ filing
+
+def _source(rec: Record, path: str, writer: dict, language: str, reads=(), **extra) -> dict:
+    raw = open(path, "rb").read()
+    return rec.append("source", writer, {"file": rel(path), "text": raw.decode("utf-8"), "sha256": file_sha256(path),
+                                         "language": language, **extra}, reads=list(reads), boundary=TAG)
+
+
+def _statement(rec: Record, b, writer: dict, src_ev: dict, reads: list[str]) -> dict:
+    return rec.append("statement", writer, {
+        "text": b.text, "language": b.reader, "parser": PARSER, "id": b.id, "name": b.name, "block_kind": b.kind,
+        "content": L3._plain(L3._content(b)), "content_digest": L3.identity(b), "source": src_ev["digest"]},
+        reads=reads, boundary=TAG)
+
+
+def _refusal(rec: Record, b, src_ev: dict) -> dict:
+    return rec.append("refusal", W_PARSER, {"block": b.id, "parser": PARSER, "reader": b.reader,
+                                            "refusals": L3._plain([r.as_dict() for r in b.refusals])},
+                      reads=[src_ev["digest"]])
+
+
+KIND_ORDER = {"world": 0, "problem": 1, "account": 2}
+
+
+def file_blocks(rec: Record, prefix: str, blocks: list, writer: dict, src_ev: dict, only: list[str] | None = None) -> dict:
+    """Statements in the order worlds, problems, accounts (so that each reads what it names, filed before it), each
+    group in the order of the text; refusals in the order of the text, after the statements. Returns table name ->
+    event, and the refusal events."""
+    S: dict[str, dict] = {}
+    names = {}
+    keep = [b for b in blocks if only is None or b.id in only]
+    parsed = sorted([b for b in keep if not b.refusals and b.kind in KIND_ORDER],
+                    key=lambda b: (KIND_ORDER[b.kind], keep.index(b)))
+    for b in parsed:
+        if b.kind == "world":
+            reads = []
+        elif b.kind == "problem":
+            reads = [S[f"{prefix}.{w}"]["digest"] for ws in b.parsed["families"].values() for w in ws]
+        else:
+            fams = {c["family"] for c in b.parsed["claims"]}
+            reads = [S[n]["digest"] for n, e in S.items() if e["payload"]["block_kind"] == "problem"
+                     and fams & set(e["payload"]["content"]["families"])]
+        name = f"{prefix}.{b.id}"
+        S[name] = _statement(rec, b, writer, src_ev, list(dict.fromkeys(reads)))
+        names[name] = b
+    refs = [_refusal(rec, b, src_ev) for b in keep if b.refusals]
+    return {"stmt": S, "refusals": refs, "blocks": names}
+
+
+def build(path: str, replies: list[tuple[str, str]], checker_configs: list[tuple[str, str]] | None = None,
+          progress=None) -> dict:
+    """Decision 11. `replies` is [(prefix, path)]; `checker_configs` the configurations the checker route runs (all
+    six by default; the nine run in every one named, a reply's accounts only in those that need no judgment)."""
+    say = progress or (lambda *_: None)
+    rec = Record(path)
+    ev: dict[str, Any] = {"stmt": {}, "refusals": {}, "replies": {}, "cells": []}
+    ev["sheet"] = _source(rec, SHEET, W_M8, "sheet")
+    # X008's statements (decision 14)
+    xb = parse_x()
+    ev["x_src"] = {k: _source(rec, X_SRC[k], W_X008, "L1" if k == "statements.l1" else "L1b") for k in X_SRC}
+    blocks_l1 = list(xb["statements.l1"].values())
+    blocks_l1b = list(xb["statements_b.l1"].values())
+    a = file_blocks(rec, "X", blocks_l1, W_X008, ev["x_src"]["statements.l1"], only=X_WORLDS + X_PROBLEMS["statements.l1"])
+    ev["stmt"].update(a["stmt"])
+    # Gb, Ob, Cb read P1 and P2 (both state F1); P2 reads the worlds of statements.l1
+    for b in blocks_l1b:
+        if b.id not in X_PROBLEMS["statements_b.l1"] + X_ACCOUNTS:
+            continue
+        if b.kind == "problem":
+            reads = [ev["stmt"][f"X.{w}"]["digest"] for ws in b.parsed["families"].values() for w in ws]
+        else:
+            reads = [ev["stmt"]["X.P1"]["digest"], ev["stmt"]["X.P2"]["digest"]]
+        ev["stmt"][f"X.{b.id}"] = _statement(rec, b, W_X008, ev["x_src"]["statements_b.l1"], reads)
+    ev["x_blocks"] = {f"X.{b.id}": b for b in blocks_l1 + blocks_l1b}
+    # the runner inputs
+    ev["runner"] = rec.append("input", W_SCRIPT, input_payload("runner", RUNNER), boundary=TAG)
+    ev["tolerance"] = rec.append("input", W_TOL, input_payload("tolerance", TOLERANCE), boundary=TAG)
+    # each reply
+    for prefix, rpath in replies:
+        say(f"filing {prefix}")
+        text = open(rpath, encoding="utf-8").read()
+        pr = parse_reply(text)
+        src = _source(rec, rpath, WRITERS[prefix], "reply", reads=[ev["sheet"]["digest"]],
+                      boundary_stated_by=BOUNDARY_STATED_BY)
+        f = file_blocks(rec, prefix, pr["blocks"], WRITERS[prefix], src)
+        ev["stmt"].update(f["stmt"])
+        ev["replies"][prefix] = {"path": rpath, "text": text, "source": src, "parse": pr, "stmt": list(f["stmt"]),
+                                 "refusals": f["refusals"], "blocks": f["blocks"]}
+    # the pool (decision 15)
+    pool_worlds = [n for n in ev["stmt"] if ev["stmt"][n]["payload"]["block_kind"] == "world"]
+    pool_accounts = [n for n in ev["stmt"] if ev["stmt"][n]["payload"]["block_kind"] == "account"]
+    ev["pool_worlds"], ev["pool_accounts"] = pool_worlds, pool_accounts
+    say(f"runner: {len(pool_accounts)} accounts x {len(pool_worlds)} worlds")
+    for an in pool_accounts:
+        acc = ev["stmt"][an]
+        for i, _c in enumerate(acc["payload"]["content"]["claims"]):
+            for wn in pool_worlds:
+                ev["cells"].append(file_cell(rec, ev, an, i, wn))
+    # the checker route (decision 18, ruling 6)
+    ev["checker"] = checker_route(rec, ev, CONFIGS if checker_configs is None else checker_configs, say)
+    return {"rec": rec, "ev": ev}
+
+
+def file_cell(rec: Record, ev: dict, an: str, i: int, wn: str) -> dict:
+    a, w = ev["stmt"][an], ev["stmt"][wn]
+    out = RN.run_cell(w["payload"]["text"], w["payload"]["content"], a["payload"]["content"], i, TOLERANCE)
+    claim = {"index": i, **a["payload"]["content"]["claims"][i]}
+    return rec.append("runner_cell", W_RUNNER, {
+        "account": an, "claim": claim, "world": wn, "runner": RUNNER, "runner_part": out["runner_part"],
+        "args": {"account": an, "claim_index": i, "world": wn, "scope": "pool"}, **RN._plain(out["result"])},
+        reads=[w["digest"], a["digest"], ev["runner"]["digest"], ev["tolerance"]["digest"]])
+
+
+# ================================================================================================ the checker route
+
+M2_INPUTS = M3D.M2_INPUTS
+NINE_NAME = M3D.M1_NAME          # the nine's ids in accounts_m2.l2 -> M1's variant names (Gu -> G)
+
+
+def has_route(content: dict) -> bool:
+    return content.get("update") is not None and content.get("transport") is not None
+
+
+def compile_id(table_name: str) -> str:
+    """Ruling 6 (c): a reply's account is compiled under `<prefix>_<id>` (candidate `cand_<prefix>_<id>`, prefix
+    `<prefix>_<id>_`), so that no two filed candidates share a name."""
+    return table_name.replace(".", "_")
+
+
+def _spec(args: dict, rec: Record, evs: list[dict], js_evs: list[dict]) -> tuple[dict, str]:
+    """M2's compile of one cell (as m3_driver._m2_spec), the account's compile id and the configuration read from the
+    compile's arguments, the judgment from the restatement_judgment input where the configuration needs one."""
+    acc = next(e for e in evs if e["kind"] == "statement" and e["payload"]["block_kind"] == "account")
+    role = {e["payload"]["role"]: e["payload"]["value"] for e in evs if e["kind"] == "input"}
+    js_role = {e["payload"]["role"]: e["payload"]["value"] for e in js_evs if e["kind"] == "input"}
+    fam = js_role["job_family"]
+    base_world = M3D.world_of_content(rec.get(fam["base"])["payload"]["content"])
+    worlds = {w["id"]: M3D.world_of_content(rec.get(w["statement"])["payload"]["content"]) for w in fam["worlds"]}
+    CM.same_locus(base_world, worlds)
+    states = {w: CM.state(v) for w, v in worlds.items()}
+    cid = args["account"]
+    mode, assigned = role["run"][args["run"]]
+    judgment = role.get("restatement_judgment") if assigned else None
+    prefix = role["prefixes"][cid]
+    spec = CM.compile_spec(M3D.L2.read_update(role["target"]["update"])[0], cid, acc["payload"]["content"], prefix,
+                           mode, assigned, judgment, acc["boundary"], base_world, CM.state(base_world), states,
+                           args["bound"], args["job"], js_role["scope_exclusion"])
+    return spec, prefix
+
+
+def recompile(args: dict, rec: Record, ev: dict) -> dict:
+    evs = [rec.get(r) for r in ev["reads"]]
+    js = next(e for e in evs if e["kind"] == "job_set")
+    return _spec(args, rec, evs, [rec.get(r) for r in js["reads"]])[0]
+
+
+def content_key(content: dict) -> str:
+    """(c1): the canonical JSON of the parsed content, every claim's family id replaced by `*`."""
+    c = json.loads(json.dumps(content))
+    for cl in c.get("claims", []):
+        cl["family"] = "*"
+    return canonical(c).decode("ascii")
+
+
+def expression_key(content: dict) -> str:
+    """(c1b), B6: the claims' kinds with their quantities' expressions, the replicator and the span; nothing else."""
+    claims = [{"kind": cl["kind"], "expression": content["quantities"][cl["q"]]} for cl in content.get("claims", [])]
+    return canonical({"claims": claims, "replicator": content.get("replicator"), "span": content.get("span")}).decode("ascii")
+
+
+def checker_route(rec: Record, ev: dict, configs: list[tuple[str, str]], say) -> dict:
+    out: dict[str, Any] = {"run": False, "reply_accounts_with_route": [], "compile_refusals": [], "duplicates": {},
+                           "configurations": {}, "checks": []}
+    cands = [n for n in ev["pool_accounts"] if not n.startswith("X.") and has_route(ev["stmt"][n]["payload"]["content"])]
+    out["reply_accounts_with_route"] = cands
+    if not cands:
+        out["why_not"] = "no account of a reply has update: and transport: lines"
+        return out
+    # the nine and the probe worlds, from accounts_m2.l2 (with statements.l1 for the worlds and F1)
+    src_m2 = _source(rec, M2_SRC, {"name": "the M2 build agent (accounts_m2.l2)", "as": "model"}, "L2")
+    srcs = [(k, L3.parse(open(X_SRC[k], encoding="utf-8").read())) for k in X_SRC] + \
+           [("accounts_m2.l2", L3.parse(open(M2_SRC, encoding="utf-8").read()))]
+    L3.resolve(srcs)
+    m2 = {b.id: b for b in srcs[-1][1] if not b.refusals}
+    st = M2_INPUTS["statements"]
+    S = ev["stmt"]
+    for w in ("Wc", "Wt"):
+        S[f"M2.{w}"] = _statement(rec, m2[w], M3D.W(st["worlds_Wc_Wt"]["writer"]), src_m2, [])
+    S["M2.P1t"] = _statement(rec, m2["P1t"], M3D.W(M2_INPUTS["job_family"]["writer"]), src_m2,
+                             [S[f"X.{w}"]["digest"] for w in SUBSET_JOBS] + [S["M2.Wc"]["digest"], S["M2.Wt"]["digest"]])
+    nine = [b.id for b in srcs[-1][1] if b.kind == "account" and not b.refusals]
+    for a in nine:
+        S[f"M2.{a}"] = _statement(rec, m2[a], M3D.W(st["Gu"]["writer"] if a == "Gu" else st["O_variants"]["writer"]),
+                                  src_m2, [S["X.P1"]["digest"], S["X.P2"]["digest"]])
+    jobw = {w: S[f"X.{w}"] if w in SUBSET_JOBS else S[f"M2.{w}"] for w in JOBS}
+
+    def inp(role, value, writer, reads=()):
+        return rec.append("input", M3D.W(writer) if isinstance(writer, str) else writer, input_payload(role, value),
+                          reads=list(reads), boundary=TAG)
+
+    I = {}
+    I["base"] = inp("base_world", {"id": "W0", "statement": S["X.W0"]["digest"]}, M2_INPUTS["base_world"]["writer"],
+                    [S["X.W0"]["digest"]])
+    I["job_family"] = inp("job_family", {"problem": "P1t", "family": M2_INPUTS["job_family"]["family"],
+                                         "base": S["X.W0"]["digest"],
+                                         "worlds": [{"id": w, "statement": jobw[w]["digest"]} for w in JOBS]},
+                          M2_INPUTS["job_family"]["writer"], [S["M2.P1t"]["digest"], S["X.W0"]["digest"]] +
+                          [jobw[w]["digest"] for w in JOBS])
+    I["target"] = inp("target", M3D.M2_TARGET_UPDATE_INPUT, M2_INPUTS["target"]["writer"])
+    nine_key = {content_key(S[f"M2.{a}"]["payload"]["content"]): a for a in nine}
+    members_cid = {a: a for a in nine}          # compile id -> table name
+    reply_members = []
+    for n in cands:
+        k = content_key(S[n]["payload"]["content"])
+        if k in nine_key:
+            out["duplicates"][n] = NINE_NAME[nine_key[k]]
+            continue
+        reply_members.append(n)
+    prefixes = {k: v for k, v in M2_INPUTS["prefixes"].items() if k not in ("writer", "acceptor")}
+    prefixes.update({compile_id(n): compile_id(n) + "_" for n in reply_members})
+    I["prefixes"] = inp("prefixes", prefixes, f"{M2_INPUTS['prefixes']['writer']}; the readers' by ruling 6 (c), "
+                        "stated by the M8 build agent")
+    I["runs"] = inp("run", M2_INPUTS["runs"]["values"], M2_INPUTS["runs"]["writer"])
+    I["bounds"] = inp("bound_setting", {"values": M2_INPUTS["bound_settings"]["values"]}, M2_INPUTS["bound_settings"]["writer"])
+    I["exclusion"] = inp("scope_exclusion", M3D.INPUTS["scope_exclusions"], M3D.INPUTS["scope_exclusions"]["writer"])
+    I["query"] = inp("query", CM.QUERY, "the M2 specification, section 2.9 (compile_m2.QUERY)")
+    I["provenance"] = inp("contract_provenance", "declared", "the M2 specification, section 2.9 (compile_m2.question)")
+    j = M3D.INPUTS["restatement_judgment"]
+    I["judgment"] = inp("restatement_judgment", {"judgment": j["judgment"], "stated_by": j["stated_by"],
+                                                 "statement": j["statement"]}, j["stated_by"])
+    common = [I["target"]["digest"], I["prefixes"]["digest"], I["runs"]["digest"], I["bounds"]["digest"]]
+    js_reads = [I["job_family"]["digest"], I["exclusion"]["digest"], I["query"]["digest"], I["provenance"]["digest"],
+                I["bounds"]["digest"], I["runs"]["digest"]]
+    # compile refusals: each reply account tried once (strengthened_v1, pos, W1) before any job set is filed
+    compiled = []
+    for n in reply_members:
+        try:
+            _spec({"account": compile_id(n), "run": "strengthened_v1", "bound": "pos", "job": "W1"}, rec,
+                  [S[n], *[rec.get(d) for d in common]], [rec.get(d) for d in js_reads])
+            compiled.append(n)
+        except CM.CompileRefusal as e:
+            r = rec.append("refusal", W_COMPILE_REFUSAL, {"block": S[n]["payload"]["id"], "account": n,
+                                                          "compiler": COMPILE_M2, "code": e.code, "reason": e.reason},
+                           reads=[S[n]["digest"], *common])
+            out["compile_refusals"].append({"account": n, "code": e.code, "reason": e.reason, "event": r["digest"]})
+    out["compiled"] = compiled
+    if not compiled:
+        out["why_not"] = "no account of a reply that has update: and transport: lines compiles"
+        return out
+    out["run"] = True
+    fam_all = inp("family", {"members": [{"name": NINE_NAME[a], "event": S[f"M2.{a}"]["digest"]} for a in nine] +
+                             [{"name": n, "event": S[n]["digest"]} for n in compiled]},
+                  "the M8 build agent: the nine of accounts_m2.l2 and the replies' compiled accounts (decision 18)",
+                  [S[f"M2.{a}"]["digest"] for a in nine] + [S[n]["digest"] for n in compiled])
+    fam_nine = inp("family", {"members": [{"name": NINE_NAME[a], "event": S[f"M2.{a}"]["digest"]} for a in nine]},
+                   "the M8 build agent: the nine of accounts_m2.l2, for the configurations that need a judgment "
+                   "(ruling 6 (b))", [S[f"M2.{a}"]["digest"] for a in nine])
+    out["families"] = {"all": fam_all["digest"], "nine": fam_nine["digest"]}
+    checker = checker_provenance(REPO)
+    for run, bound in configs:
+        cfg = f"{run}/{bound}"
+        say(f"checker: {cfg}")
+        members = [(a, f"M2.{a}", NINE_NAME[a]) for a in nine]
+        if run not in NEEDS_JUDGMENT:
+            members += [(compile_id(n), n, n) for n in compiled]
+        fam = fam_nine if run in NEEDS_JUDGMENT else fam_all
+        first = [S["M2.Gu"], *[rec.get(d) for d in common]] + ([I["judgment"]] if run in NEEDS_JUDGMENT else [])
+        probe = {jb: _spec({"account": "Gu", "run": run, "bound": bound, "job": jb}, rec, first,
+                           [rec.get(d) for d in js_reads])[0] for jb in JOBS}
+        js = rec.append("job_set", W_JOBSET, {"form": "one_target",
+                                              "target_content_digest": content_digest("target", probe[JOBS[0]]["target_org"]),
+                                              "jobs": [{"job": jb, "question": probe[jb]["question"]} for jb in JOBS]},
+                        reads=js_reads)
+        checks = []
+        for cid, sname, tname in members:
+            for jb in JOBS:
+                args = {"account": cid, "run": run, "bound": bound, "job": jb}
+                reads = [js["digest"], S[sname]["digest"], *common] + ([I["judgment"]["digest"]] if run in NEEDS_JUDGMENT else [])
+                spec, prefix = _spec(args, rec, [rec.get(d) for d in reads], [rec.get(d) for d in js["reads"]])
+                comp = file_compile(rec, spec, COMPILE_M2, args, reads,
+                                    update_component={"target": "Gen", "candidate": prefix + "Gen", "prefix": prefix})
+                call = call_record(comp["payload"]["loader_record"]["loaded"]["indices"], indices_passed=True)
+                judgment = None
+                if run in NEEDS_JUDGMENT:
+                    judgment = {"judgment": j["judgment"], "stated_by": j["stated_by"], "script_stated": True}
+                checks.append((tname, file_check(rec, comp, call, checker, reads_extra=[fam["digest"]], judgment=judgment,
+                                                 form="one_target", label={"variant": tname, "job": jb, "run": run,
+                                                                           "bound": bound})))
+        out["configurations"][cfg] = {"job_set": js["digest"], "family": fam["digest"],
+                                      "members": [t for _c, _s, t in members], "checks": [c["digest"] for _t, c in checks],
+                                      "names": {c["digest"]: t for t, c in checks}}
+    return out
+
+
+def checker_cells(rec: Record, cfg: dict) -> list[dict]:
+    """retention.checker_cells_of, with each variant named by its table name (ruling 6 (c)): the statement id the
+    package reads is not unique across replies."""
+    checks = [rec.get(d) for d in cfg["checks"]]
+    cells = R.checker_cells_of(rec, checks)
+    for c in cells:
+        c["variant"] = cfg["names"][c["event"]]
+    return cells
+
+
+def checker_relations(rec: Record, ev: dict, subsets: list[list[str]]) -> dict:
+    """Decision 20: per configuration, over M1's 31 subsets with Wc and Wt as probe jobs: the whole family, the nine
+    alone, and each reply's compiled accounts alone."""
+    out = {}
+    ch = ev["checker"]
+    for cfg, c in ch.get("configurations", {}).items():
+        cells = checker_cells(rec, c)
+        nine = [NINE_NAME[a] for a in NINE_NAME]
+        groups = {"family": c["members"], "nine": [m for m in c["members"] if m in nine]}
+        for prefix in sorted({m.split(".")[0] for m in c["members"] if "." in m}):
+            groups[prefix] = [m for m in c["members"] if m.startswith(prefix + ".")]
+        out[cfg] = {g: R.checker_relation(R.restrict(cells, ms), ms, SUBSET_JOBS, subsets, probe_jobs=PROBES)
+                    for g, ms in groups.items() if ms}
+        out[cfg]["_cells"] = {f"{x['variant']}/{x['job']}": {"status": (x["result"] or {}).get("status"),
+                                                             "rerun": (x["rerun"] or {}).get("status") if x["rerun"] else None,
+                                                             "effective": effective(x["result"], x["rerun"])["status"]}
+                              for x in cells}
+    return out
+
+
+# ================================================================================================ M5's runner relation
+
+def plain_cells(rec: Record, ev: dict) -> tuple[list[dict], list[dict]]:
+    """Decisions 17 and 19: the pool cells as M5's plain table; `unevaluable` enters as `not applicable`, listed."""
+    cells = R.runner_cells_of(rec, ev["cells"])
+    mapped = []
+    for c in cells:
+        if c["verdict"] == "unevaluable":
+            mapped.append({"account": c["account"], "world": c["world"], "claim": c["claim"], "event": c["event"]})
+            c["verdict"] = "not applicable"
+    return cells, mapped
+
+
+def family_worlds(ev: dict, prefix: str) -> dict[str, list[str]]:
+    """The families the parsed problems of a source state, as table names."""
+    out = {}
+    for n, e in ev["stmt"].items():
+        if n.startswith(prefix + ".") and e["payload"]["block_kind"] == "problem":
+            for f, ws in e["payload"]["content"]["families"].items():
+                out.setdefault(f, [f"{prefix}.{w}" for w in ws])
+    return out
+
+
+def _dedupe(lists: list[list[str]]) -> list[list[str]]:
+    seen, out = set(), []
+    for s in lists:
+        t = tuple(s)
+        if s and t not in seen:
+            seen.add(t)
+            out.append(list(s))
+    return out
+
+
+def runner_tables(rec: Record, ev: dict, m1_runner_lists: list[list[str]]) -> dict:
+    cells, mapped = plain_cells(rec, ev)
+    out: dict[str, Any] = {"unevaluable_as_not_applicable": mapped, "tables": {}}
+    prefixes = list(ev["replies"])
+    # as written, one per reply
+    for p in prefixes:
+        accs = [n for n in ev["pool_accounts"] if n.startswith(p + ".")]
+        ws = [n for n in ev["pool_worlds"] if n.startswith(p + ".")]
+        if not accs or not ws:
+            out["tables"][f"as written {p}"] = {"not_made": f"the reply has {len(accs)} parsed accounts and "
+                                                             f"{len(ws)} parsed worlds"}
+            continue
+        fams = family_worlds(ev, p)
+        tc = []
+        for c in cells:
+            if c["account"] in accs and c["world"] in ws:
+                fam = json.loads(c["claim"])["family"]
+                c2 = dict(c)
+                if c["world"] not in fams.get(fam, []):
+                    c2["verdict"] = "not applicable"
+                tc.append(c2)
+        subsets = _dedupe([[w] for w in ws] + [f for f in fams.values()] + [ws])
+        out["tables"][f"as written {p}"] = {"subsets": subsets, **R.runner_relation(tc, accs, ws, subsets)}
+    # X on F1
+    xw = [f"X.{w}" for w in F1]
+    xa = [f"X.{a}" for a in X_ACCOUNTS]
+    xs = [[f"X.{w}" for w in s] for s in m1_runner_lists]
+    out["tables"]["X on F1"] = {"subsets": xs, "subsets_from": "M1's runner lists",
+                                **R.runner_relation([c for c in cells if c["account"] in xa and c["world"] in xw], xa, xw, xs)}
+    # the pool
+    subsets = [[w] for w in ev["pool_worlds"]] + [xw]
+    for p in prefixes:
+        subsets.append([n for n in ev["pool_worlds"] if n.startswith(p + ".")])
+        subsets += list(family_worlds(ev, p).values())
+    subsets.append(list(ev["pool_worlds"]))
+    subsets = _dedupe(subsets)
+    out["tables"]["pool"] = {"subsets": subsets, **R.runner_relation(cells, ev["pool_accounts"], ev["pool_worlds"], subsets)}
+    return out
+
+
+def counts(table: dict, account: str) -> dict:
+    """Kept/out/not comparable over a table's subsets, per reading and order."""
+    out = {}
+    for rd, r in table["readings"].items():
+        for o, x in r["orders"].items():
+            rows = x["rows"]
+            out[f"{rd}/{o}"] = [sum(account in row[k] for row in rows) for k in ("kept", "out", "not_comparable")]
+    return out
+
+
+# ================================================================================================ comparisons
+
+def _x_world(ev: dict, w: str) -> dict:
+    return RN.l1_world(ev["stmt"][f"X.{w}"]["payload"]["text"])
+
+
+def f1_states(ev: dict) -> dict[str, list[dict]]:
+    """(c2): the states of X008's runs of W0 to W6 as lang1b's check steps them (B3)."""
+    out = {}
+    for w in F1[:-1]:
+        world = _x_world(ev, w)
+        p = L1.start_shares(world)
+        sts = []
+        for _t in range(world["run"]):
+            sts.append(p)
+            st = L1.step_copying(world, p)
+            p = {a: v.limit_denominator(L1.LIM) for a, v in st["next"].items()}
+        out[w] = sts
+    return out
+
+
+def follows_values(ev: dict, q: str, states: dict) -> dict:
+    tree = ast.parse(q, mode="eval")
+    vals = {}
+    for w, sts in states.items():
+        world = _x_world(ev, w)
+        row = []
+        for p in sts:
+            for R_ in world["alleles"]:
+                if p[R_] == 0:
+                    continue
+                try:
+                    v = LB.evaluate(tree, world, p, R_)
+                    row.append(str(Fraction(v)))
+                except ZeroDivisionError:
+                    row.append("undefined")
+                except Exception as e:  # noqa: BLE001 -- a quantity lang1b's evaluator cannot read
+                    return {"not_compared": f"{type(e).__name__}: {e}"}
+        vals[w] = row
+    return vals
+
+
+def _sign(v: str) -> str:
+    if v == "undefined":
+        return v
+    d = Fraction(v) - 1
+    return "+" if d > 0 else ("-" if d < 0 else "0")
+
+
+def predicts_values(ev: dict, content: dict, ci: int) -> dict:
+    rep = content.get("replicator") or {}
+    if rep.get("form") != "locus" or rep.get("loci") != ["A"]:
+        return {"not_compared": "the replicator is not locus A"}
+    q = content["quantities"][content["claims"][ci]["q"]]
+    tree = ast.parse(q, mode="eval")
+    vals = {}
+    for w in F1[:-1]:
+        world = RM.World(ev["stmt"][f"X.{w}"]["payload"]["content"])
+        grain = RM.Grain(world, rep)
+        xs, _ = world.trajectory()
+        row = []
+        for x in xs:
+            try:
+                y = RM.predict(grain, tree, x, 1)
+                row.append([y[u] for u in grain.units])
+            except RM.Unevaluable:
+                row.append("unevaluable")
+        vals[w] = row
+    return vals
+
+
+def _close(a, b) -> bool:
+    if isinstance(a, list) and isinstance(b, list):
+        return len(a) == len(b) and all(_close(x, y) for x, y in zip(a, b))
+    if isinstance(a, float) and isinstance(b, float):
+        return abs(a - b) <= PRED_TOL
+    return a == b
+
+
+def profiles(ev: dict) -> dict[str, list[dict]]:
+    """(c2) per account: per claim, its kind and its values on F1's states (or why it is not compared)."""
+    states = f1_states(ev)
+    cache: dict = {}
+    out = {}
+    for n in ev["pool_accounts"]:
+        c = ev["stmt"][n]["payload"]["content"]
+        prof = []
+        for i, cl in enumerate(c["claims"]):
+            if cl["kind"] == "follows":
+                q = c["quantities"][cl["q"]]
+                if q not in cache:
+                    cache[q] = follows_values(ev, q, states)
+                prof.append({"kind": "follows", "values": cache[q]})
+            else:
+                prof.append({"kind": "predicts", "values": predicts_values(ev, c, i)})
+        out[n] = prof
+    return out
+
+
+def agree(pa: list[dict], pb: list[dict], how: str) -> bool:
+    """Two accounts agree in value (or in sign) when they have as many claims, the i-th of one kind, and every
+    claim's values agree; a claim not compared agrees with nothing."""
+    if len(pa) != len(pb) or not pa:
+        return False
+    for x, y in zip(pa, pb):
+        if x["kind"] != y["kind"] or "not_compared" in x["values"] or "not_compared" in y["values"]:
+            return False
+        if x["kind"] == "follows":
+            if how == "value" and x["values"] != y["values"]:
+                return False
+            if how == "sign" and {w: [_sign(v) for v in vs] for w, vs in x["values"].items()} != \
+                    {w: [_sign(v) for v in vs] for w, vs in y["values"].items()}:
+                return False
+        elif how == "sign" or not _close(x["values"], y["values"]):     # predictions are compared in value only
+            return False
+    return True
+
+
+def comparisons(ev: dict, pool_table: dict, listings: dict) -> dict:
+    """Decision 21: (c1), (c1b), (c2) in value and in sign, (c3) on the pool under both readings, (c4) for each pair
+    of sets, (c5) units."""
+    S = ev["stmt"]
+    accs = ev["pool_accounts"]
+    ck = {n: content_key(S[n]["payload"]["content"]) for n in accs}
+    ek = {n: expression_key(S[n]["payload"]["content"]) for n in accs}
+    prof = profiles(ev)
+    per = {rd: pool_table["readings"][rd]["per_world"] for rd in R.READINGS}
+    behave = {n: canonical({rd: per[rd][n] for rd in R.READINGS}).decode("ascii") for n in accs}
+    rel_ = {
+        "c1 content key": lambda a, b: ck[a] == ck[b],
+        "c1b expressions": lambda a, b: ek[a] == ek[b],
+        "c2 value": lambda a, b: agree(prof[a], prof[b], "value"),
+        "c2 sign": lambda a, b: agree(prof[a], prof[b], "sign"),
+        "c3 behave alike": lambda a, b: behave[a] == behave[b],
+    }
+    sets = {p: [n for n in accs if n.startswith(p + ".")] for p in list(ev["replies"]) + ["X"]}
+    pairs = [(a, b) for a, b in combinations(list(ev["replies"]), 2)] + [(p, "X") for p in ev["replies"]]
+    c4 = {}
+    for a, b in pairs:
+        row = {}
+        for name, f in rel_.items():
+            row[name] = {f"{a} unmatched": [x for x in sets[a] if not any(f(x, y) for y in sets[b])],
+                         f"{b} unmatched": [y for y in sets[b] if not any(f(x, y) for x in sets[a])]}
+        c4[f"{a}|{b}"] = row
+    x_rows = {}
+    for n in accs:
+        if n.startswith("X."):
+            continue
+        x_rows[n] = {name: [x for x in sets["X"] if f(n, x)] for name, f in rel_.items()}
+    unit_ids = [u["id"] for u in Q.sheet_texts()[1]]
+    c5 = {p: {r: [u for u in unit_ids if u not in listings[p]["unquoted_units"][r]] for r in Q.READINGS}
+          for p in listings}
+    if len(listings) >= 2:
+        ps = list(listings)
+        for a, b in combinations(ps, 2):
+            c5[f"{a}&{b}"] = {r: [u for u in c5[a][r] if u in c5[b][r]] for r in Q.READINGS}
+    return {"content_keys": ck, "expression_keys": ek, "against_X": x_rows, "c4": c4, "c5_units_quoted": c5,
+            "profiles_not_compared": {n: [i for i, p in enumerate(prof[n]) if "not_compared" in p["values"]]
+                                      for n in accs if any("not_compared" in p["values"] for p in prof[n])}}
+
+
+# ================================================================================================ replay
+
+def _stmt_of(rec: Record, cell: dict, kind: str) -> dict:
+    ss = [e for e in reads_of(rec, cell, "statement") if e["payload"]["block_kind"] == kind]
+    assert len(ss) == 1, f"event {cell['seq']} reads {len(ss)} {kind} statements"
+    return ss[0]
+
+
+def runner_from_record(args: dict, rec: Record, cell: dict) -> dict:
+    """What replay calls: world, account and tolerance taken from the events the cell reads."""
+    w = _stmt_of(rec, cell, "world")["payload"]
+    a = _stmt_of(rec, cell, "account")["payload"]
+    tol = reads_of(rec, cell, "input", "tolerance")[0]["payload"]["value"]
+    out = RN.run_cell(w["text"], w["content"], a["content"], args["claim_index"], tol)
+    return {**RN._plain(out["result"]), "runner_part": out["runner_part"]}
+
+
+def parse_identity(text: str) -> str:
+    bs = [b for b in L3.parse(text) if b.kind != "?"]
+    return L3.identity(bs[0]) if len(bs) == 1 else "not one block"
+
+
+def run_replay(rec: Record) -> dict:
+    """Decision 23: statements, compiles and runner cells (checks are left out: a checker call's first result is not
+    stable on this machine; their cells are read through one re-run as filed)."""
+    rev, _results = replay(rec, REPO, parsers={"lang_m4": parse_identity}, runners={"runner_m8": runner_from_record},
+                           recompilers={"compile_m2": recompile}, only=lambda e: e["kind"] != "check")
+    return {"event": rev["digest"], "summary": rev["payload"]["summary"], "is_replay": rev["payload"]["is_replay"],
+            "not_same": [r for k in ("statements", "compiles", "runner_cells", "derived") for r in rev["payload"][k]
+                         if r["outcome"] != "same"]}
+
+
+# ================================================================================================ the report
+
+OPENING = [
+    "What M8 does not show, first.",
+    "Three of the four texts handed to the readers are the answer holder's words: Texts 2 and 3 are X008's own "
+    "lines (C002), and Text 4 is a summary written by an agent of this repository. Every reader that can be started "
+    "here knows the case. Nothing M8 runs shows that words can be read into statements without the answer, and no "
+    "reader here is keyless.",
+    "The sheet's descriptions of the language's own terms (freq, survive, share) carry the gene-level form: a reader "
+    "who follows them arrives at X008's quantity, and the trial reply shows it (its G quantity is X008's ratio "
+    "character for character).",
+    "The second unit of the passage (T4.2: the nesting date and the peacock's tail) cannot be stated in the language: "
+    "it names no heredity, survival or start a world line takes, and it is not a claim the language has.",
+    "Every world a reader writes is a conjecture and unadmitted.",
+]
+
+
+def worlds_marks(rec: Record, ev: dict) -> dict:
+    out = {}
+    for n in ev["pool_worlds"]:
+        s = world_status(rec, ev["stmt"][n]["payload"]["content_digest"])
+        out[n] = {"admitted": s["admitted"], "conjecture": s["conjecture"]}
+    return out
+
+
+def reply_summary(ev: dict, prefix: str, listing: dict) -> dict:
+    r = ev["replies"][prefix]
+    pr = r["parse"]
+    bs = [b for b in pr["blocks"]]
+    return {"sha256": sha(r["text"]), "file": rel(r["path"]),
+            "statements_text": {"lines": len(pr["statements_text"].split("\n")), **pr["fences"]},
+            "blocks": [{"id": b.id, "kind": b.kind, "parsed": not b.refusals,
+                        "codes": [x.code for x in b.refusals]} for b in bs],
+            "parsed": [b.id for b in bs if not b.refusals],
+            "refused": [b.id for b in bs if b.refusals],
+            "refusal_origins": refusal_origins(bs),
+            "quoting": listing}
+
+
+def readings_table(ev: dict, prefix: str, listing: dict) -> dict:
+    """Decision 22: for each unit, the blocks whose statement lines quote it, by kind, parsed or refused."""
+    blocks = {b.id: b for b in ev["replies"][prefix]["parse"]["blocks"]}
+    out = {}
+    for u in listing["units"]:
+        by: dict[str, list] = {}
+        for row in u["quoted_by"]:
+            b = blocks.get(row["block"])
+            kind = b.kind if b is not None else "?"
+            by.setdefault(kind, [])
+            ent = {"block": row["block"], "parsed": not row["refused_block"]}
+            if ent not in by[kind]:
+                by[kind].append(ent)
+        out[u["id"]] = {k: {"blocks": v, "read_in_parsed_blocks": sum(1 for x in v if x["parsed"])} for k, v in by.items()}
+    return out
+
+
+def report(built: dict, guesses: dict | None = None, started_with: dict | None = None, description: dict | None = None,
+           do_replay: bool = True) -> dict:
+    rec, ev = built["rec"], built["ev"]
+    m1 = json.load(open(os.path.join(M1, "expected_m1.json")))["subset_lists"]
+    listings = {p: Q.listing(r["text"]) for p, r in ev["replies"].items()}
+    rt = runner_tables(rec, ev, m1["runner_lists"])
+    checker = checker_relations(rec, ev, m1["checker_lists"]) if ev["checker"]["run"] else {}
+    out = {
+        "opening": OPENING,
+        "started_with": started_with,
+        "head": {"seq": rec.events[-1]["seq"], "digest": rec.events[-1]["digest"]},
+        "sheet_sha256": file_sha256(SHEET),
+        "replies": {p: reply_summary(ev, p, listings[p]) for p in ev["replies"]},
+        "readings": {p: readings_table(ev, p, listings[p]) for p in ev["replies"]},
+        "description": description or {"_note": "written by the M8 build agent after reading the replies, a model's "
+                                                "description and not derived; none yet"},
+        "runner": rt,
+        "checker_route": {k: v for k, v in ev["checker"].items() if k not in ("configurations",)},
+        "checker": checker,
+        "comparisons": comparisons(ev, rt["tables"]["pool"], listings),
+        "worlds": worlds_marks(rec, ev),
+        "guesses": guesses,
+    }
+    if do_replay:
+        out["replay"] = run_replay(rec)
+    return out
+
+
+def render(rep: dict) -> str:
+    lines = list(rep["opening"]) + [""]
+    if rep.get("started_with"):
+        lines += ["Started with:", json.dumps(rep["started_with"], indent=1, ensure_ascii=False), ""]
+    lines.append(f"Record head: seq {rep['head']['seq']}, {rep['head']['digest']}; sheet sha256 {rep['sheet_sha256']}")
+    for p, r in rep["replies"].items():
+        q = r["quoting"]
+        lines += ["", f"== {p} ({r['file']}, sha256 {r['sha256'][:16]})",
+                  f"parsed: {', '.join(r['parsed']) or '(none)'}", f"refused: {', '.join(r['refused']) or '(none)'}"]
+        for o in r["refusal_origins"]:
+            lines.append(f"  {o['block']}: own {[x['code'] for x in o['own']]}, following "
+                         f"{[(x['code'], x['follows_from']) for x in o['following']]}, parses by itself: {o['parses_by_itself']}")
+        for rd in Q.READINGS:
+            lines.append(f"unquoted ({rd}): {', '.join(q['unquoted_units'][rd]) or '(none)'}")
+        lines.append(f"quotations not found: {[x['quotation'] for x in q['quotations_not_found']]}")
+        lines.append(f"found elsewhere on the sheet: {[x['quotation'] for x in q['quotations_found_elsewhere_on_sheet']]}")
+        lines.append(f"lines without quotation: {len(q['lines_without_quotation'])} of {q['statement_lines']}")
+    lines += ["", "== runner tables"]
+    for name, t in rep["runner"]["tables"].items():
+        if "not_made" in t:
+            lines.append(f"{name}: not made ({t['not_made']})")
+            continue
+        lines.append(f"{name}: {len(t['accounts'])} accounts, {len(t['worlds'])} worlds, {len(t['subsets'])} subsets")
+        for a in t["accounts"]:
+            lines.append(f"  {a}: " + "; ".join(f"{k} {v[0]}/{v[1]}/{v[2]}" for k, v in counts(t, a).items()))
+    lines.append(f"unevaluable cells entered as not applicable: {len(rep['runner']['unevaluable_as_not_applicable'])}")
+    cr = rep["checker_route"]
+    lines += ["", "== checker route", f"run: {cr['run']}" + (f" ({cr.get('why_not')})" if not cr["run"] else "")]
+    for x in cr.get("compile_refusals", []):
+        lines.append(f"  compile refused {x['account']}: {x['code']} ({x['reason']})")
+    for cfg, groups in rep["checker"].items():
+        for g, rel_ in groups.items():
+            if g.startswith("_"):
+                continue
+            lines.append(f"  {cfg} {g}: Pres(all five) = {rel_['rows'][-1]['pres_F']}")
+    lines += ["", "== comparisons (c4)"]
+    for pair, rows in rep["comparisons"]["c4"].items():
+        for name, v in rows.items():
+            lines.append(f"  {pair} {name}: {v}")
+    if rep.get("replay"):
+        lines += ["", f"== replay: {rep['replay']['summary']}, is_replay {rep['replay']['is_replay']}"]
+    return "\n".join(lines) + "\n"
+
+
+__all__ = ["build", "report", "render", "run_replay", "parse_reply", "refusal_origins", "content_key",
+           "expression_key", "checker_relations", "runner_tables", "WRITERS"]

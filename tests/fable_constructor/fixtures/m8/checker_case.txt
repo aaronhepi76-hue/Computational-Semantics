@@ -1,0 +1,34 @@
+The checker case of the M8 specification (section 6.5), written by the M8 build agent before the driver first ran: two accounts with update and transport lines, one the compile takes and one it refuses, and a problem whose family has one world.
+
+```
+problem PQ
+  text: a case for the checker route
+  family FQ: WQ
+  rivals: Nq Pq
+end
+
+world WQ
+  heredity copying
+  locus A: D d
+  per-organism 2
+  survive DD 1
+  survive Dd 1
+  survive dd 1
+  start D 1/10
+  run 40
+end
+
+account Nq no selection
+  quantity counted(R) = sum(freq(g)*count(g,R)/2) / p(R)
+  claim follows change counted over FQ
+  update: next(R) = sum(freq(g)*count(g,R)/2) / sum(freq(g))
+  transport: glossary
+end
+
+account Pq the share stays
+  quantity same(R) = p(R) / p(R)
+  claim follows change same over FQ
+  update: next(R) = p(R)
+  transport: glossary
+end
+```

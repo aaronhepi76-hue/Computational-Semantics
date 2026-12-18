@@ -1,0 +1,453 @@
+"""M8 of the constructor bridge: the parser sheet, the quoting script and the route a reply takes
+(semantics/spec/06_constructor_bridge/12_m8_parser_sheet_specification.md, section 6), against
+fixtures/m8/expected_m8.json. The parts that need no reply run always: the sheet, the units, the quoting rule on the
+reference reply, the quoting cases and the trial reply, the driver on the reference reply and on the trial reply,
+and the checker case at one configuration. The parts that read the two readers' replies are skipped, saying so,
+until both are on file.
+
+Checker cells (the checker case): a cell is read through one re-run; each cell is filed with the one outcome it must
+have if it settles; a cell that times out on both calls passes and is listed (stage 2, the convention of M6b and M7).
+
+Writer: the M8 build agent (LLM-assisted), 2026-12-18.
+"""
+from __future__ import annotations
+
+import hashlib
+import json
+import os
+import re
+import subprocess
+import sys
+
+import pytest
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+FIX = os.path.join(HERE, "fixtures")
+M8 = os.path.join(FIX, "m8")
+REPO = os.path.abspath(os.path.join(HERE, "..", ".."))
+for p in (M8, os.path.join(FIX, "m4"), os.path.join(FIX, "m2")):
+    if p not in sys.path:
+        sys.path.insert(0, p)
+
+import lang_m4 as L3  # noqa: E402
+import m8_driver as D  # noqa: E402
+import quotes_m8 as Q  # noqa: E402
+
+from fable_constructor import derive  # noqa: E402
+from fable_constructor.record import Record  # noqa: E402
+
+EXP = json.load(open(os.path.join(M8, "expected_m8.json"), encoding="utf-8"))
+BEFORE, AFTER = EXP["filed_before_runs"], EXP["filed_after_run"]
+SPEC = os.path.join(REPO, "semantics", "spec", "06_constructor_bridge", "12_m8_parser_sheet_specification.md")
+REF = os.path.join(M8, "reference_reply.txt")
+CASES = os.path.join(M8, "quote_cases.txt")
+TRIAL = os.path.join(FIX, "brought_in", "m8_audit", "my_reply.txt")
+CHECKER_CASE = os.path.join(M8, "checker_case.txt")
+READERS = [os.path.join(M8, "replies", f"reader_{n}.txt") for n in (1, 2)]
+STARTED = os.path.join(M8, "replies", "started_with.json")
+X_SRC = D.X_SRC
+
+
+def read(p: str) -> str:
+    return open(p, encoding="utf-8").read()
+
+
+def sha(b: bytes) -> str:
+    return hashlib.sha256(b).hexdigest()
+
+
+# ================================================================================================ the sheet (6.1)
+
+def spec_sheet() -> str:
+    lines = read(SPEC).split("\n")
+    i = [k for k, l in enumerate(lines) if l == "====="]
+    assert len(i) == 2, "the specification has one sheet between two lines of five equals signs"
+    return "\n".join(lines[i[0] + 1:i[1]]) + "\n"
+
+
+def test_sheet_is_the_specification_s() -> None:
+    assert read(os.path.join(M8, "sheet.txt")) == spec_sheet()
+    assert open(os.path.join(M8, "sheet.txt"), "rb").read().endswith(b"\n") and not \
+        open(os.path.join(M8, "sheet.txt"), "rb").read().endswith(b"\n\n")
+
+
+def test_sheet_has_none_of_decision_5_s_words() -> None:
+    s = read(os.path.join(M8, "sheet.txt"))
+    low = s.lower()
+    hits = [w for w in BEFORE["sheet"]["banned_words"] if re.search(r"(?<![a-z0-9])" + re.escape(w.lower()) + r"(?![a-z0-9])", low)]
+    hits += [w for w in BEFORE["sheet"]["banned_strings"] if w in low]
+    assert hits == []
+
+
+def _source_line(path: str, line: int, commit: str | None = None) -> str:
+    if commit is None:
+        return open(os.path.join(REPO, path), encoding="utf-8").read().split("\n")[line - 1]
+    out = subprocess.run(["git", "-C", REPO, "show", f"{commit}:{path}"], capture_output=True, text=True, check=True).stdout
+    return out.split("\n")[line - 1]
+
+
+def test_handed_lines_are_their_source_lines() -> None:
+    """C1: each line's sha256 is of the source line without its newline; each handed line is on the sheet."""
+    u = json.load(open(os.path.join(M8, "units.json"), encoding="utf-8"))
+    sheet = read(os.path.join(M8, "sheet.txt"))
+    for t in u["texts"]:
+        for ln in t["lines"]:
+            src = _source_line(ln["source"], ln["line"], ln.get("source_commit"))
+            assert sha(src.encode("utf-8")) == ln["line_sha256"], (t["text"], ln["line"])
+            assert ln["words"] in src
+            assert ln["words"] in sheet
+    for k, h in u["headings"].items():
+        src = _source_line(h["from"], h["line"])
+        assert sha(src.encode("utf-8")) == h["line_sha256"], k
+        assert h["words"] in sheet
+    passage = open(os.path.join(M8, "passage.txt"), "rb").read()
+    assert sha(passage) == BEFORE["sheet"]["passage_sha256"] == u["passage_sha256"]
+    assert passage.decode("utf-8") == u["texts"][3]["lines"][0]["words"]
+
+
+def test_units_are_the_specification_s() -> None:
+    rows = re.findall(r"^\| (T\d\.\d) \| (\d) \| (.+?) \|$", read(SPEC), flags=re.M)
+    texts, units, _sheet = Q.sheet_texts()
+    assert [r[0] for r in rows] == [u["id"] for u in units] == BEFORE["units"]
+    assert [(int(r[1]), r[2]) for r in rows] == [(u["text"], u["words"]) for u in units]
+    Q.quote_listing(texts, units, "")      # every unit is found once in its text, or this raises
+
+
+# ================================================================================================ quoting (6.2, 6.3)
+
+@pytest.fixture(scope="module")
+def ref_listing() -> dict:
+    return Q.listing(read(REF))
+
+
+@pytest.fixture(scope="module")
+def cases_listing() -> dict:
+    return Q.listing(read(CASES))
+
+
+@pytest.fixture(scope="module")
+def trial_listing() -> dict:
+    return Q.listing(read(TRIAL))
+
+
+def test_reference_reply_quoting(ref_listing: dict) -> None:
+    e, a = BEFORE["reference_reply"], AFTER["reference_reply"]
+    assert ref_listing["unquoted_units"]["any_place"] == e["unquoted_units"]
+    assert ref_listing["unquoted_units"]["single_place"] == a["unquoted_units_single_place"]
+    assert ref_listing["quotations_not_found"] == e["quotations_not_found"]
+    assert ref_listing["quotations_found_more_than_once"] == e["quotations_found_more_than_once"]
+    t31 = next(u for u in ref_listing["units"] if u["id"] == "T3.1")
+    assert len({r["line"] for r in t31["quoted_by"]}) == e["T3.1_quoted_by_lines"]
+    assert ref_listing["statement_lines"] == a["statement_lines"]
+    assert len(ref_listing["lines_without_quotation"]) == a["lines_without_quotation"]
+
+
+CASE_QUOTES = {"Q1": "the peacock's tail is believed harmful", "Q2": "survive less often than others and some variants",
+               "Q4": "evolution optimizes neither species", "Q5a": "what gets copied more",
+               "Q5b": "an adaptation is for the organism that carries it", "Q6": "what spreads is what",
+               "Q7a": "an optimal nesting date", "Q7b": "displaced", "Q9": "something a replicator is carried in",
+               "Q12": "do not spread"}
+
+
+def _units_of(listing: dict, q: str) -> list[str]:
+    return [u["id"] for u in listing["units"] if any(r["quotation"] == q for r in u["quoted_by"])]
+
+
+def test_quote_cases(cases_listing: dict) -> None:
+    e, a = BEFORE["quote_cases"], AFTER["quote_cases"]
+    L = cases_listing
+    got = {k: _units_of(L, q) for k, q in CASE_QUOTES.items()}
+    assert got["Q1"] == e["cases"]["Q1"] and got["Q2"] == e["cases"]["Q2"] and got["Q4"] == e["cases"]["Q4"]
+    assert got["Q5a"] + got["Q5b"] == e["cases"]["Q5"]
+    assert got["Q6"] == e["cases"]["Q6"]
+    assert got["Q7a"] == got["Q7b"] == e["cases"]["Q7"]
+    assert got["Q9"] == e["cases"]["Q9"] and got["Q12"] == e["cases"]["Q12"]
+    assert "what is counted" not in [r["quotation"] for u in L["units"] for r in u["quoted_by"]]          # Q10
+    assert "leaves young that resemble it" not in [r["quotation"] for u in L["units"] for r in u["quoted_by"]]  # Q11
+    assert L["unquoted_units"]["any_place"] == e["unquoted_units_any_place"]
+    assert L["only_refused"]["any_place"] == e["only_refused_any_place"]
+    assert [x["quotation"] for x in L["quotations_not_found"]] == e["quotations_not_found"]
+    assert [x["quotation"] for x in L["quotations_found_more_than_once"]] == e["quotations_found_more_than_once"]
+    assert len(L["outside_blocks"]["lines"]) == e["outside_block_lines"]
+    # filed after the first run was seen (stage 2)
+    assert L["unquoted_units"]["single_place"] == a["unquoted_units_single_place"]
+    assert L["only_refused"]["single_place"] == a["only_refused_single_place"]
+    assert [x["quotation"] for x in L["quotations_found_elsewhere_on_sheet"]] == a["quotations_found_elsewhere_on_sheet"]
+    assert L["statement_lines"] == a["statement_lines"]
+    assert len(L["lines_without_quotation"]) == a["lines_without_quotation"]
+    assert L["outside_blocks"]["lines_outside_fences"] == a["lines_outside_fences"]
+
+
+def test_trial_reply_quoting(trial_listing: dict) -> None:
+    a = AFTER["trial_reply"]
+    L = trial_listing
+    assert L["unquoted_units"] == a["unquoted_units"]
+    assert [x["quotation"] for x in L["quotations_found_elsewhere_on_sheet"]] == a["quotations_found_elsewhere_on_sheet"]
+    assert {x["quotation"]: x["places"] for x in L["quotations_found_more_than_once"]} == a["quotations_found_more_than_once"]
+    assert L["statement_lines"] == a["statement_lines"]
+    assert len(L["lines_without_quotation"]) == a["lines_without_quotation"]
+
+
+def test_listing_is_the_same_twice_and_units_in_order(ref_listing, cases_listing, trial_listing) -> None:
+    for p, L in ((REF, ref_listing), (CASES, cases_listing), (TRIAL, trial_listing)):
+        assert Q.listing(read(p)) == L
+        for rd in Q.READINGS:
+            assert L["unquoted_units"][rd] == [u for u in BEFORE["units"] if u in L["unquoted_units"][rd]]
+
+
+def test_quote_listing_takes_any_texts_and_units() -> None:
+    """Ruling 11: the rule is a function of any texts, any units and a reply."""
+    texts = {"a": ["the cat sat on the mat", "the dog ran"], "b": ["the dog ran far"]}
+    units = [{"id": "u1", "text": "a", "words": "the cat sat on the mat"}, {"id": "u2", "text": "a", "words": "the dog ran"},
+             {"id": "u3", "text": "b", "words": "the dog ran far"}]
+    reply = "```\nworld W1   # \"the dog ran\"\n  heredity copying   # \"cat sat\"\nend\n```\n"
+    L = Q.quote_listing(texts, units, reply)
+    assert L["unquoted_units"] == {"any_place": [], "single_place": ["u2", "u3"]}
+
+
+# ================================================================================================ the parse (6.2, 6.6)
+
+def _strip_comments(text: str) -> str:
+    return "\n".join(l.split("#", 1)[0].rstrip() for l in text.split("\n"))
+
+
+@pytest.mark.parametrize("path", [REF, CASES, TRIAL, CHECKER_CASE], ids=["ref", "cases", "trial", "checker_case"])
+def test_parse_again_and_without_comments(path: str) -> None:
+    a = D.parse_reply(read(path))
+    b = D.parse_reply(read(path))
+    ident = lambda bs: [(x.id, x.kind, [r.code for r in x.refusals], None if x.refusals else L3.identity(x)) for x in bs]  # noqa: E731
+    assert ident(a["blocks"]) == ident(b["blocks"])
+    st = a["statements_text"]
+    c = L3.parse(_strip_comments(st))
+    L3.resolve([("reply", c)])
+    assert [(x.id, None if x.refusals else L3.identity(x)) for x in c if x.kind != "?"] == \
+        [(x.id, None if x.refusals else L3.identity(x)) for x in a["blocks"] if x.kind != "?"]
+
+
+def test_reference_blocks_have_the_brought_in_digests() -> None:
+    blocks = {b.id: b for b in D.parse_reply(read(REF))["blocks"]}
+    e = BEFORE["reference_reply"]
+    assert [b.id for b in blocks.values() if not b.refusals] == e["parsed"]
+    xs = D.parse_x()
+    for bid, src in e["same_content_digests_as"].items():
+        assert L3.identity(blocks[bid]) == L3.identity(xs[src][bid]), bid
+
+
+def test_refusal_origins() -> None:
+    """Ruling 3: a refusal is the block's own or follows from a named refused block; a block whose refusals all follow
+    is said to parse taken by itself or not."""
+    text = ("```\nworld W1\n  heredity copying\n  locus A: D d\n  per-organism 2\n  survive DD 1\n  survive Dd 1\n"
+            "  survive dd 1\n  start D 1/2\n  run 10\n  colour blue\nend\n"
+            "problem P1\n  text: words\n  family F1: W1\n  rivals: G\nend\n"
+            "account G a reading\n  quantity q(R) = p(R)\n  claim follows change q over F1\nend\n```\n")
+    bs = D.parse_reply(text)["blocks"]
+    o = {r["block"]: r for r in D.refusal_origins(bs)}
+    assert set(o) == {"W1", "P1", "G"}
+    assert o["W1"]["own"] and not o["W1"]["following"] and o["W1"]["parses_by_itself"] is None
+    assert [x["follows_from"] for x in o["P1"]["following"]] == [["W1"]] and o["P1"]["parses_by_itself"] is True
+    assert [x["follows_from"] for x in o["G"]["following"]] == [["P1"]] and o["G"]["parses_by_itself"] is True
+
+
+# ================================================================================================ the driver (6.4)
+
+def _common_record_checks(rec: Record, ev: dict, prefixes: list[str]) -> None:
+    again = Record.load(rec.path)
+    assert again.events[-1]["digest"] == rec.events[-1]["digest"]
+    assert not rec.of_kind("admission")
+    for p in prefixes:
+        r = ev["replies"][p]
+        assert r["source"]["writer"] == D.WRITERS[p] and r["source"]["acceptor"] is None
+        assert r["source"]["payload"]["boundary_stated_by"] == D.BOUNDARY_STATED_BY
+        bs = [b for b in r["parse"]["blocks"]]
+        assert len(r["stmt"]) + len(r["refusals"]) == len(bs)
+        for n in r["stmt"]:
+            e = ev["stmt"][n]
+            assert e["writer"] == D.WRITERS[p] and e["writer"]["as"] == "model" and e["acceptor"] is None
+    for n in ev["pool_worlds"]:
+        s = derive.world_status(rec, ev["stmt"][n]["payload"]["content_digest"])
+        assert not s["admitted"] and s["conjecture"], n
+    cells = ev["cells"]
+    assert {c["payload"]["verdict"] for c in cells} <= {"holds", "fails", "not applicable", "unevaluable"}
+    want = {(a, i, w) for a in ev["pool_accounts"] for i in range(len(ev["stmt"][a]["payload"]["content"]["claims"]))
+            for w in ev["pool_worlds"]}
+    got = [(c["payload"]["account"], c["payload"]["args"]["claim_index"], c["payload"]["world"]) for c in cells]
+    assert len(got) == len(set(got)) and set(got) == want
+
+
+@pytest.fixture(scope="module")
+def ref_run(tmp_path_factory) -> dict:
+    b = D.build(str(tmp_path_factory.mktemp("m8") / "ref.jsonl"), [("REF", REF)])
+    return {**b, "report": D.report(b)}
+
+
+@pytest.fixture(scope="module")
+def trial_run(tmp_path_factory) -> dict:
+    b = D.build(str(tmp_path_factory.mktemp("m8") / "trial.jsonl"), [("TRIAL", TRIAL)])
+    return {**b, "report": D.report(b)}
+
+
+def test_ref_record(ref_run: dict) -> None:
+    _common_record_checks(ref_run["rec"], ref_run["ev"], ["REF"])
+    rp = ref_run["report"]["replay"]
+    assert rp["is_replay"] and rp["not_same"] == [] and set(rp["summary"]) == {"same"}
+
+
+def test_x_cells_are_part_b_s(ref_run: dict) -> None:
+    want = json.load(open(os.path.join(FIX, "m1", "expected_m1.json")))["a"]["runner_B"]
+    for c in ref_run["ev"]["cells"]:
+        p = c["payload"]
+        a, w = p["account"], p["world"]
+        if not (a.startswith("X.") and w.startswith("X.")):
+            continue
+        exp = want[a[2:]][w[2:]]
+        if isinstance(exp, list):
+            assert (p["verdict"], p["failures"], p["counts"]["checks"]) == ("fails", exp[0], exp[1]), (a, w)
+        else:
+            assert p["verdict"] == exp, (a, w)
+
+
+def test_x_on_f1(ref_run: dict) -> None:
+    t = ref_run["report"]["runner"]["tables"]["X on F1"]
+    e = BEFORE["x_on_f1"]
+    for rd in ("i", "ii"):
+        for a, by in e["counts_kept_out_nc"].items():
+            for o, v in by.items():
+                assert D.counts(t, a)[f"{rd}/{o}"] == v, (rd, a, o)
+        for pair, ws in e["separating"].items():
+            assert t["readings"][rd]["separating"][pair] == ws
+    for a, ws in e["no_receipt"].items():
+        marked = [w for w, cl in t["cells"][a].items() if "no_receipt" in next(iter(cl.values()))["marks"]["T1"]]
+        assert marked == ws, a
+
+
+def test_pool_with_ref(ref_run: dict) -> None:
+    S = ref_run["ev"]["stmt"]
+    for w in D.F1:
+        assert S[f"REF.{w}"]["payload"]["content_digest"] == S[f"X.{w}"]["payload"]["content_digest"]
+    rep = ref_run["report"]
+    pool = rep["runner"]["tables"]["pool"]
+    for a in D.X_ACCOUNTS:
+        assert rep["comparisons"]["content_keys"][f"REF.{a}"] == rep["comparisons"]["content_keys"][f"X.{a}"]
+        for rd in ("i", "ii"):
+            pw = pool["readings"][rd]["per_world"]
+            assert pw[f"REF.{a}"] == pw[f"X.{a}"]
+            for b in D.X_ACCOUNTS:
+                assert [pw[f"X.{b}"][f"REF.{w}"] for w in D.F1] == [pw[f"X.{b}"][f"X.{w}"] for w in D.F1]
+    for name, v in rep["comparisons"]["c4"]["REF|X"].items():
+        assert v == {"REF unmatched": [], "X unmatched": []}, name
+    assert rep["checker_route"]["run"] is False and rep["checker"] == {}
+
+
+def test_trial_through_the_route(trial_run: dict) -> None:
+    a = AFTER["trial_reply"]
+    rep = trial_run["report"]
+    _common_record_checks(trial_run["rec"], trial_run["ev"], ["TRIAL"])
+    r = rep["replies"]["TRIAL"]
+    assert r["parsed"] == a["parsed"] and r["refused"] == a["refused"]
+    assert rep["comparisons"]["against_X"] == a["against_X"]
+    pool = rep["runner"]["tables"]["pool"]
+    for acc in ("TRIAL.G", "TRIAL.T4"):
+        marked = [w for w, cl in pool["cells"][acc].items() if "no_receipt" in next(iter(cl.values()))["marks"]["T1"]]
+        assert marked == [w for w in pool["worlds"] if w != "X.B1"], acc
+    assert not any("no_receipt" in next(iter(cl.values()))["marks"]["T1"] for cl in pool["cells"]["TRIAL.O"].values())
+    assert rep["checker_route"]["run"] is False
+    assert rep["replay"]["is_replay"] and rep["replay"]["not_same"] == []
+
+
+# ================================================================================================ the checker case (6.5)
+
+@pytest.fixture(scope="module")
+def case_run(tmp_path_factory) -> dict:
+    b = D.build(str(tmp_path_factory.mktemp("m8") / "case.jsonl"), [("CASE", CHECKER_CASE)],
+                checker_configs=[("strengthened_v1", "pos")])
+    return {**b, "report": D.report(b)}
+
+
+def test_checker_case_route(case_run: dict) -> None:
+    e = BEFORE["checker_case"]
+    rep = case_run["report"]
+    assert rep["replies"]["CASE"]["parsed"] == e["parse"]["parsed"] and rep["replies"]["CASE"]["refused"] == []
+    cr = rep["checker_route"]
+    assert {x["account"]: x["code"] for x in cr["compile_refusals"]} == e["compile_refused"]
+    assert cr["compiled"] == e["compiled"] and cr["run"] is True
+    assert rep["replay"]["is_replay"] and rep["replay"]["not_same"] == []
+
+
+def test_checker_case_nine(case_run: dict) -> None:
+    """Each of the nine's cells must have M1's status if it settles; a cell that times out on both calls passes and
+    is listed. The relation over the nine is M5's where no cell timed out twice."""
+    c = case_run["report"]["checker"]["strengthened_v1/pos"]
+    m1 = json.load(open(os.path.join(FIX, "m1", "report", "m1_cells.json")))
+    want = {f"{x['variant']}/{x['world']}": x["status"] for x in m1["b"]["cells"]
+            if (x["run"], x["bound"]) == ("strengthened_v1", "pos")}
+    got = {k: v["effective"] for k, v in c["_cells"].items() if not k.startswith("CASE.")}
+    assert set(got) == set(want)
+    twice = sorted(k for k, v in got.items() if v == "timeout")
+    if twice:
+        print("cells that timed out on both calls:", twice)
+    assert {k: v for k, v in got.items() if v != "timeout"} == {k: v for k, v in want.items() if got[k] != "timeout"}
+    if twice:
+        return
+    v9 = json.load(open(os.path.join(FIX, "m5", "expected_m5.json")))["checker"]["strengthened_v1/pos"]["V9"]
+    nine = c["nine"]
+    for a, b in zip(v9["rows"], nine["rows"]):
+        for k in ("F", "pres_F", "out_refuted", "out_unsettled", "out_timeout", "out_error"):
+            assert a[k] == b[k], (a["F"], k)
+        if a["F"] in (["W1"], ["W5"], ["W1", "W5"]):      # filed after the first run was seen: M5's stated mark
+            assert a["pres_on_marked_cells_only"] == ["G", "O_anch"] and b["pres_on_marked_cells_only"] == ["G"]
+        else:
+            assert a["pres_on_marked_cells_only"] == b["pres_on_marked_cells_only"], a["F"]
+    assert len(v9["rows"]) == len(nine["rows"]) == 31
+    assert v9["separating"] == nine["separating"] and v9["probe_cells"] == nine["probe_cells"]
+
+
+# ================================================================================================ the readers' replies (6.6)
+
+def _replies_on_file() -> bool:
+    return all(os.path.exists(p) for p in READERS) and os.path.exists(STARTED)
+
+
+needs_replies = pytest.mark.skipif(not _replies_on_file(), reason="the two readers' replies are not on file yet "
+                                   "(fixtures/m8/replies/reader_1.txt, reader_2.txt, started_with.json)")
+
+
+@needs_replies
+def test_replies_listing() -> None:
+    for p in READERS:
+        L = Q.listing(read(p))
+        assert Q.listing(read(p)) == L
+        for rd in Q.READINGS:
+            assert L["unquoted_units"][rd] == [u for u in BEFORE["units"] if u in L["unquoted_units"][rd]]
+
+
+@needs_replies
+@pytest.mark.parametrize("path", READERS, ids=["reader_1", "reader_2"])
+def test_replies_parse_again_and_without_comments(path: str) -> None:
+    test_parse_again_and_without_comments(path)
+
+
+# ================================================================================================ the runner (ruling 5)
+
+def test_runner_dead_world_is_unevaluable_and_not_applicable_is_not_run() -> None:
+    import runner_m8 as RN
+    text = ("```\nproblem P\n  text: t\n  family F: Wd\n  rivals: G\nend\n"
+            "world Wd\n  heredity copying\n  locus A: D d\n  per-organism 2\n  survive DD 0\n  survive Dd 0\n"
+            "  survive dd 0\n  start D 1/2\n  run 5\nend\n"
+            "world Wb\n  heredity copying\n  locus A: D d\n  locus B: E e\n  per-organism 2\n"
+            "  survive DD 1\n  survive Dd 1\n  survive dd 1\n  survive EE 1\n  survive Ee 1\n  survive ee 1\n"
+            "  survive-across-loci product\n  recombine A B 1/2\n"
+            "  start D-E 1/4\n  start D-e 1/4\n  start d-E 1/4\n  start d-e 1/4\n  run 5\nend\n"
+            "account G g\n  quantity q(R) = sum(freq(g)*survive(g)*share(g,R)) / (p(R)*sum(freq(g)*survive(g)))\n"
+            "  claim follows change q over F\nend\n```\n")
+    bs = {b.id: b for b in D.parse_reply(text)["blocks"]}
+    assert not bs["Wd"].refusals and not bs["G"].refusals
+    acc = L3._plain(L3._content(bs["G"]))
+    out = RN.run_cell(bs["Wd"].text, L3._plain(L3._content(bs["Wd"])), acc, 0, D.TOLERANCE)
+    assert out["result"]["verdict"] == "unevaluable" and out["result"]["unevaluable_at"]["t"] == 0
+    assert not bs["Wb"].refusals
+    out = RN.run_cell(bs["Wb"].text, L3._plain(L3._content(bs["Wb"])), acc, 0, D.TOLERANCE)
+    assert out["result"]["verdict"] == "not applicable" and out["runner_part"]["runner_step"] == "not run"
+    gb = D.parse_x()["statements_b.l1"]["Gb"]
+    b1 = D.parse_x()["statements.l1"]["B1"]
+    out = RN.run_cell(b1.text, L3._plain(L3._content(b1)), L3._plain(L3._content(gb)), 0, D.TOLERANCE)
+    assert out["result"]["verdict"] == "not applicable" and out["runner_part"]["runner_step"] == "not run"

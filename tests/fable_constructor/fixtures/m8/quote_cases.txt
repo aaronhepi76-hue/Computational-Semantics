@@ -1,0 +1,28 @@
+The quoting cases of the M8 specification (section 6.3), written by the M8 build agent before the quoting script first ran.
+
+```
+some words   # "leaves young that resemble it"
+problem P9
+  text: a problem for the cases   # "do not spread."
+  family F9: W1
+  rivals: A
+end
+world W1
+  heredity copying   # "the peacock’s tail is believed harmful"
+  locus A: D d   # "survive less often than others and some variants"
+  per-organism 2   # "organisms that carry it survive less often"
+  survive DD 1   # "evolution optimizes neither species"
+  survive Dd 1   # "what gets copied more" "an adaptation is for the organism that carries it"
+  survive dd 1   # "what spreads is what"
+  # "what is counted"
+  start D 1/2   # "an optimal nesting date ... displaced"
+  run 10   # "spread against rival"
+end
+account A ok
+  quantity q(R) = p(R)
+  claim follows change q over F9   # "gene-level"
+end
+account B refused
+  nonsense line   # "something a replicator is carried in"
+end
+```

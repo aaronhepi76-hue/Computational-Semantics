@@ -1,0 +1,154 @@
+You have four short texts, below, and the description of a language for writing about worlds in which living things
+carry copies that they pass on to their young.
+
+What is wanted: what the texts say, written as statements in this language. Where a line comes from words of the
+texts, end the line with those words, copied exactly, in double quotation marks after a `#`. For instance, if a text
+said "for forty generations", a line `run 40` would read `  run 40   # "for forty generations"`. A line that comes
+from no words carries no quotation. Where words can be read in more than one way, write each reading as a block of
+its own.
+
+Put the statements between two lines of three backticks (```). Anything you want to say about them can go outside
+those lines.
+
+
+THE TEXTS
+
+Text 1
+
+some heritable variants spread while the organisms that carry them survive less often than others
+and some variants that help their carriers survive do not spread
+
+Text 2, an account named G, gene-level
+
+replicator: something of which copies are made, each copy made from an earlier copy, whose make-up can affect how many copies are made
+vehicle: something a replicator is carried in, which lives or dies with the replicators in it
+an adaptation is for the replicators whose copying it raises, which need not be the vehicle's survival
+what spreads is what gets copied more; the organism is how copies are made and carried, not what is counted
+
+Text 3, an account named O, organism-level
+
+organism: something that lives or dies and leaves young that resemble it
+an adaptation is for the organism that carries it
+what spreads is what helps the organisms that carry it to survive and leave young
+
+Text 4
+
+Evolution optimizes neither species nor individual function but a gene's ability to spread against rivals; an optimal nesting date can be displaced, and the peacock's tail is believed harmful
+
+
+THE LANGUAGE
+
+Blocks. Statements come in blocks. A block starts with a line `problem <id>`, `world <id>` or
+`account <id> <name words>`, and ends with a line `end`. An id is one word of letters, digits and underscores, and
+every block has an id of its own: no two blocks share one. There is one statement to a line. A `#` starts a comment, which is not part of the statement. In world lines a number is a
+whole number or a fraction (`3`, `9/10`); in expressions every number is a whole number. Numbers are never written
+with a decimal point. A block with a line the language does not read is set aside whole; nothing in it is filled in
+from anywhere else.
+
+Ids refer to blocks of the same reply: a family names worlds, a claim names a family of a problem. A block that
+names a block that is set aside is set aside too: a problem whose family names a world that is set aside, and an
+account whose claim names a family of a problem that is set aside.
+
+A problem block has at least one `text:` line, at least one `family` line and one `rivals:` line:
+
+  text: <words>                       the problem in words
+  family <id>: <world ids>            a named set of worlds; each names at least one world; a family id is
+                                      stated once
+  rivals: <account ids>               the accounts proposed for the problem; they need not all be written
+
+A world block, with one locus. A world is run generation by generation from its start. In each generation organisms
+are formed by pairing copies at random at their current shares; each organism survives in proportion to its
+genotype's weight; the survivors pass on copies; the shares of the next generation are the shares among the copies
+passed on. A world block of this kind has each line below; a `pass` line is written only where it is wanted.
+
+  heredity copying
+  locus <name>: <alleles>             the locus and its alleles, each a single letter, as in  locus A: D d
+  per-organism 2                      each organism carries two copies
+  survive <genotype> <weight>         one line for every genotype; a genotype is its two alleles written in the
+                                      locus line's order (DD, Dd, dd); a weight is 0 or more
+  pass <genotype> <allele> <share>    for a genotype of two different alleles: the share of the copies it passes on
+                                      that are that allele; without this line each allele is passed with share 1/2
+  start <allele> <share>              the allele's share among copies at the start, for every allele but the last
+                                      (the last takes the rest) or for all (summing to 1)
+  run <n>                             the number of generations, 1 or more
+
+A world block with two loci has two `locus` lines and no `pass` line. It has each of its other lines:
+
+  survive <genotype> <weight>         one line for every genotype of each locus (AA, Aa, aa, BB, Bb, bb)
+  survive-across-loci product         an organism's weight is the product of its two genotypes' weights
+  recombine <locus> <locus> <r>       the chance, from 0 to 1/2, that a copy passed on joins the first locus of one
+                                      of the parent's two strands to the second locus of the other
+  start <allele>-<allele> <share>     the share of a strand at the start: an allele of the first locus joined to
+                                      one of the second (A-B, A-b, a-B, a-b); every strand but the last, or all
+
+with `heredity copying`, `per-organism 2` and `run <n>` as above.
+
+A world block with blending heredity, in which each young takes the mean of its two parents' values, has each of
+these lines:
+
+  heredity blending
+  trait <name>
+  survive <trait> <a> <b>             an organism with value z survives in proportion to the larger of 0 and a + b*z
+  start <value>:<share> ...           the values at the start and their shares, summing to 1
+  run <n>
+
+An account block:
+
+  kind <name>: <words>                a kind of thing the account speaks of
+  quantity <name>(R) = <expression>   a quantity of R, defined by the account; each name once
+  claim follows change <quantity> over <family>
+                                      in every world of the family, at every generation, for every allele present:
+                                      the allele's share rises where the quantity is above 1, falls where it is
+                                      below 1, and stays where it is 1
+  replicator: locus <L>               what the account's claims are about: the alleles of locus L,
+  replicator: stretch <L1>-<L2>       or the strands over two loci
+  span: <n>                           how many generations ahead each claim reaches
+  claim predicts next <quantity> over <family>
+                                      in every world of the family that has the replicator, from the run's shares at
+                                      each generation t: the quantity applied span times (each time reading the
+                                      shares the last application gave) gives the run's shares at generation
+                                      t + span, for every allele or strand, to within 1/1000000000
+  update: next(R) = <expression>      the account's own rule for R's share in the next generation; it goes with one
+  transport: glossary                 transport line, which says which parts of a world the rule's parts stand for:
+  transport: anchors <entry>; ...     glossary, each to the world's part of the same kind; or anchors, each entry
+                                      `<part> -> <part> <part> ...`, a part of the account and the world's parts it
+                                      stands for, a part written update, start(<allele>), survive(<genotype>) or
+                                      pass(<genotype>,<allele>); the entry `parameters -> same` sends each start,
+                                      survive and pass part to the world's part of the same name. Anchors name the
+                                      update, and, for each kind of part the rule reads (start shares through freq
+                                      or p, weights through survive, passing through share), an entry or
+                                      `parameters -> same`
+  unchecked: <words>                  what the account says lies beyond its families
+  words: <words>                      the account in words
+
+An account has at least one claim. An account with a `replicator:` line makes only `predicts next` claims and needs
+a `span:` line; an account without one makes only `follows change` claims.
+
+Expressions are built from whole numbers, + - * /, brackets and these:
+
+  p(R)                 R's share now
+  sum(<expression>)    the sum over the genotypes g of the locus; no sum inside a sum. Only inside a sum:
+    freq(g)            g's share among organisms before survival, by random pairing at the current shares
+    survive(g)         g's weight
+    share(g,R)         R's share among the copies g passes on
+    count(g,R)         the number of copies of R in g
+
+In an account with a `replicator:` line these are read at the replicator: for a stretch, g runs over pairs of
+strands, survive(g) is the product of the two loci's weights, and share(g,R) is the copies of strand R in g over 2
+(the strand passed on whole). Such an account may also use `run_sum(<expression>)`, the sum over the genotypes as
+the run forms them, inside which `run_freq(g)`, `run_survive(g)`, `run_share(g,R)` (as the run passes copies on,
+recombination included), `count(g,R)` and `p(R)` are read; a quantity with `run_sum` is applied once only, so a claim
+over it has span 1. A quantity's name does not appear in an expression.
+
+A world written as a block:
+
+  world Z
+    heredity copying
+    locus B: B b
+    per-organism 2
+    survive BB 1
+    survive Bb 1
+    survive bb 1
+    start B 1/2
+    run 10
+  end

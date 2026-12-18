@@ -1,0 +1,202 @@
+{
+ "_what": "The sheet's four texts as handed (12_m8 specification, sections 2.1 and 3.2) and its twelve units, each with its source file, line and the sha256 of that line (without its newline, leading spaces included). Headings are on the sheet and in no text.",
+ "_writer": "the M8 build agent (LLM-assisted), 2026-12-18",
+ "_acceptor": null,
+ "texts": [
+  {
+   "text": 1,
+   "lines": [
+    {
+     "words": "some heritable variants spread while the organisms that carry them survive less often than others",
+     "source": "tests/fable_constructor/fixtures/brought_in/x008/statements.l1",
+     "line": 6,
+     "line_sha256": "c59de12b617939dea6e559f6e0492c4ab3addaa4c5580f36fd95b9336d167a9e"
+    },
+    {
+     "words": "and some variants that help their carriers survive do not spread",
+     "source": "tests/fable_constructor/fixtures/brought_in/x008/statements.l1",
+     "line": 7,
+     "line_sha256": "ebadef726cf0e4ceacdb649acd11277b3b7e037e6e3a3ed6475875d8d58c782c"
+    }
+   ]
+  },
+  {
+   "text": 2,
+   "lines": [
+    {
+     "words": "replicator: something of which copies are made, each copy made from an earlier copy, whose make-up can affect how many copies are made",
+     "source": "tests/fable_constructor/fixtures/brought_in/x008/statements.l1",
+     "line": 125,
+     "line_sha256": "06f891b3ac26b5198e880e762cffb5bb0bef1e960d5e1ea62b9796f144c97396"
+    },
+    {
+     "words": "vehicle: something a replicator is carried in, which lives or dies with the replicators in it",
+     "source": "tests/fable_constructor/fixtures/brought_in/x008/statements.l1",
+     "line": 126,
+     "line_sha256": "19958f55084e5ce2e23e5cd8e5f1afcc4861b5549540dcf963f7b069ab67b58e"
+    },
+    {
+     "words": "an adaptation is for the replicators whose copying it raises, which need not be the vehicle's survival",
+     "source": "tests/fable_constructor/fixtures/brought_in/x008/statements.l1",
+     "line": 131,
+     "line_sha256": "949befa28ceabb3b10491cb74765e0219e967e7467a39d9b685a5dffac161b62"
+    },
+    {
+     "words": "what spreads is what gets copied more; the organism is how copies are made and carried, not what is counted",
+     "source": "tests/fable_constructor/fixtures/brought_in/x008/statements.l1",
+     "line": 132,
+     "line_sha256": "45a96d2ddde2210bf0c8f9fbe3dcbf0ea4673773758fd5e5829011b1b1550ee7"
+    }
+   ]
+  },
+  {
+   "text": 3,
+   "lines": [
+    {
+     "words": "organism: something that lives or dies and leaves young that resemble it",
+     "source": "tests/fable_constructor/fixtures/brought_in/x008/statements.l1",
+     "line": 136,
+     "line_sha256": "3e1f396bc6fee0248af2783c65ae2dfa3b18000327a2550a0905f95710811657"
+    },
+    {
+     "words": "an adaptation is for the organism that carries it",
+     "source": "tests/fable_constructor/fixtures/brought_in/x008/statements.l1",
+     "line": 139,
+     "line_sha256": "4f81e38e1a15e96b33ac5abba5a0a389c976fe873baa987c7b76fc86f67d33f8"
+    },
+    {
+     "words": "what spreads is what helps the organisms that carry it to survive and leave young",
+     "source": "tests/fable_constructor/fixtures/brought_in/x008/statements.l1",
+     "line": 140,
+     "line_sha256": "13433649f9632ef53b91c0f3fba437f58ece5a47ebdc1876709279092d527b3e"
+    }
+   ]
+  },
+  {
+   "text": 4,
+   "lines": [
+    {
+     "words": "Evolution optimizes neither species nor individual function but a gene's ability to spread against rivals; an optimal nesting date can be displaced, and the peacock's tail is believed harmful",
+     "source": "semantics/audit/09_revision_stocktake/09_source_text_ch01_04.md",
+     "line": 126,
+     "line_sha256": "c503e0602a761d10cb497881a5aebef73f7dbd96f1264500f2d27e46fe054fba",
+     "cut": "from 'Evolution' to 'harmful'",
+     "source_commit": "ec1d238"
+    }
+   ]
+  }
+ ],
+ "units": [
+  {
+   "id": "T1.1",
+   "text": 1,
+   "words": "some heritable variants spread while the organisms that carry them survive less often than others",
+   "source": "tests/fable_constructor/fixtures/brought_in/x008/statements.l1",
+   "line": 6,
+   "line_sha256": "c59de12b617939dea6e559f6e0492c4ab3addaa4c5580f36fd95b9336d167a9e"
+  },
+  {
+   "id": "T1.2",
+   "text": 1,
+   "words": "and some variants that help their carriers survive do not spread",
+   "source": "tests/fable_constructor/fixtures/brought_in/x008/statements.l1",
+   "line": 7,
+   "line_sha256": "ebadef726cf0e4ceacdb649acd11277b3b7e037e6e3a3ed6475875d8d58c782c"
+  },
+  {
+   "id": "T2.1",
+   "text": 2,
+   "words": "replicator: something of which copies are made, each copy made from an earlier copy, whose make-up can affect how many copies are made",
+   "source": "tests/fable_constructor/fixtures/brought_in/x008/statements.l1",
+   "line": 125,
+   "line_sha256": "06f891b3ac26b5198e880e762cffb5bb0bef1e960d5e1ea62b9796f144c97396"
+  },
+  {
+   "id": "T2.2",
+   "text": 2,
+   "words": "vehicle: something a replicator is carried in, which lives or dies with the replicators in it",
+   "source": "tests/fable_constructor/fixtures/brought_in/x008/statements.l1",
+   "line": 126,
+   "line_sha256": "19958f55084e5ce2e23e5cd8e5f1afcc4861b5549540dcf963f7b069ab67b58e"
+  },
+  {
+   "id": "T2.3",
+   "text": 2,
+   "words": "an adaptation is for the replicators whose copying it raises, which need not be the vehicle's survival",
+   "source": "tests/fable_constructor/fixtures/brought_in/x008/statements.l1",
+   "line": 131,
+   "line_sha256": "949befa28ceabb3b10491cb74765e0219e967e7467a39d9b685a5dffac161b62"
+  },
+  {
+   "id": "T2.4",
+   "text": 2,
+   "words": "what spreads is what gets copied more",
+   "source": "tests/fable_constructor/fixtures/brought_in/x008/statements.l1",
+   "line": 132,
+   "line_sha256": "45a96d2ddde2210bf0c8f9fbe3dcbf0ea4673773758fd5e5829011b1b1550ee7"
+  },
+  {
+   "id": "T2.5",
+   "text": 2,
+   "words": "the organism is how copies are made and carried, not what is counted",
+   "source": "tests/fable_constructor/fixtures/brought_in/x008/statements.l1",
+   "line": 132,
+   "line_sha256": "45a96d2ddde2210bf0c8f9fbe3dcbf0ea4673773758fd5e5829011b1b1550ee7"
+  },
+  {
+   "id": "T3.1",
+   "text": 3,
+   "words": "organism: something that lives or dies and leaves young that resemble it",
+   "source": "tests/fable_constructor/fixtures/brought_in/x008/statements.l1",
+   "line": 136,
+   "line_sha256": "3e1f396bc6fee0248af2783c65ae2dfa3b18000327a2550a0905f95710811657"
+  },
+  {
+   "id": "T3.2",
+   "text": 3,
+   "words": "an adaptation is for the organism that carries it",
+   "source": "tests/fable_constructor/fixtures/brought_in/x008/statements.l1",
+   "line": 139,
+   "line_sha256": "4f81e38e1a15e96b33ac5abba5a0a389c976fe873baa987c7b76fc86f67d33f8"
+  },
+  {
+   "id": "T3.3",
+   "text": 3,
+   "words": "what spreads is what helps the organisms that carry it to survive and leave young",
+   "source": "tests/fable_constructor/fixtures/brought_in/x008/statements.l1",
+   "line": 140,
+   "line_sha256": "13433649f9632ef53b91c0f3fba437f58ece5a47ebdc1876709279092d527b3e"
+  },
+  {
+   "id": "T4.1",
+   "text": 4,
+   "words": "Evolution optimizes neither species nor individual function but a gene's ability to spread against rivals",
+   "source": "semantics/audit/09_revision_stocktake/09_source_text_ch01_04.md",
+   "line": 126,
+   "line_sha256": "c503e0602a761d10cb497881a5aebef73f7dbd96f1264500f2d27e46fe054fba"
+  },
+  {
+   "id": "T4.2",
+   "text": 4,
+   "words": "an optimal nesting date can be displaced, and the peacock's tail is believed harmful",
+   "source": "semantics/audit/09_revision_stocktake/09_source_text_ch01_04.md",
+   "line": 126,
+   "line_sha256": "c503e0602a761d10cb497881a5aebef73f7dbd96f1264500f2d27e46fe054fba"
+  }
+ ],
+ "headings": {
+  "2": {
+   "words": "Text 2, an account named G, gene-level",
+   "from": "tests/fable_constructor/fixtures/brought_in/x008/statements.l1",
+   "line": 124,
+   "line_sha256": "bab9fec994e51e3a7a61bf28f5a33113dfc3b5b095a7cbb8a484b599bd854028"
+  },
+  "3": {
+   "words": "Text 3, an account named O, organism-level",
+   "from": "tests/fable_constructor/fixtures/brought_in/x008/statements.l1",
+   "line": 135,
+   "line_sha256": "abc8621bf6b9f7a8bfee9c31c7f96d1058c6578d6d01794a3bb8a176540b57d8"
+  }
+ },
+ "passage_sha256": "de02dce60283af986ebb29d5c81c483be109b98787c76282c9bbf5f69f0a8727"
+}

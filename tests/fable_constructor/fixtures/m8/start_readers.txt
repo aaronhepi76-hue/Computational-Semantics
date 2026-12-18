@@ -1,0 +1,29 @@
+How the two readers of M8 are started (semantics/spec/06_constructor_bridge/12_m8_parser_sheet_specification.md,
+decision 24, as ruling 1 of stage 2 states it). Written by the M8 build agent (LLM-assisted), 2026-12-18, for the
+orchestrating session.
+
+1. Two readers, and no third. Each is started apart from the other; neither sees the other's reply.
+
+2. Each reader is started from the command line, in an empty folder outside this repository, with no tools of any
+   kind, no connected servers, no settings or instruction files, and an empty system prompt. The one message is
+   the whole of tests/fable_constructor/fixtures/m8/sheet.txt, nothing added before or after it. One turn.
+
+3. The reader's last message is its reply. No follow-up is sent. A question in place of statements is the reply.
+   A reader is started again only if it ends with no message or with a technical error; that is recorded.
+
+4. Where a reply lands:
+   - tests/fable_constructor/fixtures/m8/replies/reader_1.txt and reader_2.txt: the message exactly as received,
+     UTF-8.
+   - tests/fable_constructor/fixtures/m8/replies/started_with.json: per reader, the time started; how it was
+     started (as in point 2); the context the client itself sends before the message (about a thousand tokens),
+     as far as it can be seen; that the reader brings its own knowledge of the case; the count of tokens in and
+     out; whether it was started more than once and why.
+
+5. No model name is recorded in the repository. The raw output of the start, which carries one, stays in local
+   working material.
+
+6. A reply that the parser empties (every block refused, or refused by following a refused block) is a result
+   and is reported as one; no reader is added for it.
+
+7. The session commits the replies and started_with.json and sends word; the M8 build agent then runs the second
+   part of stage 2.

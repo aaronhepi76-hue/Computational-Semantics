@@ -1,0 +1,118 @@
+{
+ "_what": "The expectations of M8 (semantics/spec/06_constructor_bridge/12_m8_parser_sheet_specification.md, section 6) as data. Entries under `filed_before_runs` were written from the specification before the quoting script, the runner adapter or the driver first ran. Entries under `filed_after_run` were written after a run of this build or of the specification's reader was seen, and say which run (stage 2 of the brief: an expectation filed about something already run is marked so). Nothing here was changed after a run except where `changed` says so.",
+ "_writer": "the M8 build agent (LLM-assisted), 2026-12-18, as model; it holds the answer",
+ "_acceptor": null,
+ "filed_before_runs": {
+  "sheet": {
+   "source": "section 2.2 of the specification, between the two lines of five equals signs, ending in one newline",
+   "passage_sha256": "de02dce60283af986ebb29d5c81c483be109b98787c76282c9bbf5f69f0a8727",
+   "banned_words": ["test", "grade", "score", "correct", "expected", "answer", "verdict", "checker", "parser", "script",
+                    "milestone", "M8", "fixtures"],
+   "banned_strings": [".py", ".md", ".json"]
+  },
+  "units": ["T1.1", "T1.2", "T2.1", "T2.2", "T2.3", "T2.4", "T2.5", "T3.1", "T3.2", "T3.3", "T4.1", "T4.2"],
+  "reference_reply": {
+   "parsed": ["P2", "W0", "W1", "W2", "W3", "W4", "W5", "W6", "B1", "Gb", "Ob", "Cb"],
+   "refused": [],
+   "same_content_digests_as": {"P2": "statements_b.l1", "W0": "statements.l1", "W1": "statements.l1",
+                               "W2": "statements.l1", "W3": "statements.l1", "W4": "statements.l1",
+                               "W5": "statements.l1", "W6": "statements.l1", "B1": "statements.l1",
+                               "Gb": "statements_b.l1", "Ob": "statements_b.l1", "Cb": "statements_b.l1"},
+   "unquoted_units": ["T2.2", "T2.3", "T2.5", "T3.2", "T4.1", "T4.2"],
+   "quotations_not_found": [],
+   "quotations_found_more_than_once": [],
+   "T3.1_quoted_by_lines": 2
+  },
+  "quote_cases": {
+   "cases": {"Q1": ["T4.2"], "Q2": ["T1.1", "T1.2"], "Q3": "not found", "Q4": ["T4.1"], "Q5": ["T2.4", "T3.2"],
+             "Q6": ["T2.4", "T3.3"], "Q7": ["T4.2"], "Q8": "not found", "Q9": ["T2.2"], "Q10": [], "Q11": [],
+             "Q12": ["T1.2"]},
+   "unquoted_units_any_place": ["T2.1", "T2.3", "T2.5", "T3.1"],
+   "only_refused_any_place": ["T2.2"],
+   "quotations_not_found": ["organisms that carry it survive less often", "spread against rival"],
+   "quotations_found_more_than_once": ["what spreads is what"],
+   "outside_block_lines": 1
+  },
+  "x_on_f1": {
+   "cells_equal": "expected_m1.json a.runner_B",
+   "counts_kept_out_nc": {
+    "X.Gb": {"failure_first": [127, 0, 128], "nc_first": [127, 0, 128]},
+    "X.Ob": {"failure_first": [7, 240, 8], "nc_first": [7, 120, 128]},
+    "X.Cb": {"failure_first": [3, 248, 4], "nc_first": [3, 124, 128]}
+   },
+   "separating": {"X.Gb|X.Ob": ["X.W2", "X.W3", "X.W4", "X.W6"], "X.Gb|X.Cb": ["X.W2", "X.W3", "X.W4", "X.W5", "X.W6"],
+                  "X.Ob|X.Cb": ["X.W5"]},
+   "no_receipt": {"X.Gb": ["X.W0", "X.W1", "X.W2", "X.W3", "X.W4", "X.W5", "X.W6"], "X.Ob": [], "X.Cb": []}
+  },
+  "pool_with_ref": {
+   "worlds_same_digest": true,
+   "accounts_same_key_and_behave_alike": true,
+   "c4_REF_X_unmatched": "none, under every comparison"
+  },
+  "checker_ref": "no checker cell: REF's accounts have no update: line",
+  "checker_case": {
+   "parse": {"parsed": ["PQ", "WQ", "Nq", "Pq"], "refused": []},
+   "compile_refused": {"CASE.Pq": "update_not_compiled"},
+   "compiled": ["CASE.Nq"],
+   "configuration_in_test": "strengthened_v1/pos",
+   "nine_statuses": "m1/report/m1_cells.json, compile (b), strengthened_v1 and pos, by variant and world",
+   "nine_relation": "expected_m5.json checker['strengthened_v1/pos']['V9']: the rows' F, pres_F and out-lists, the separating jobs and the probe cells",
+   "Nq": "reported, not asserted"
+  },
+  "for_any_reply": [
+   "every block of the statements text is filed as a statement or a refusal; parsing again gives the same blocks, refusals and content digests; removing every comment changes no content digest",
+   "every runner cell's verdict is holds, fails, not applicable or unevaluable; one pool cell per claim, account and pool world; every runner cell replays as the same",
+   "the record loads with its chain and head; every reader event has the reader as writer, as model, acceptor null; no admission is filed; every world is unadmitted and a conjecture",
+   "unquoted_units under each reading is a subset of the twelve, in order; the listing is the same when run twice"
+  ],
+  "guesses": {
+   "_note": "decision 25: the M8 build agent's, who holds the answer; reported beside what happened, never asserted. Guess 3 reworded at stage 2 (ruling 9): T4.2 cannot be stated in the language.",
+   "1": "each reply has at least one block that parses and at least one that is refused",
+   "2": "each reply has an account whose follows change quantity agrees in value with X.Gb's on F1's states, and one that agrees in value with X.Ob's",
+   "3": "neither reply quotes every unit under the single_place reading; a line that quotes T4.2, if any, is a text:, kind, unchecked: or words: line or a header, never a world line, a quantity or a claim",
+   "3_as_filed_at_stage_1": "neither reply quotes every unit; T4.2 is unquoted in at least one",
+   "4": "at least one reply writes a world with a pass line",
+   "5": "no reply has an account with an update: line that compiles"
+  }
+ },
+ "filed_after_run": {
+  "reference_reply": {
+   "_run": "the quoting script's first run on reference_reply.txt (2026-12-18), seen before this entry",
+   "statement_lines": 97,
+   "lines_without_quotation": 90,
+   "unquoted_units_single_place": ["T2.2", "T2.3", "T2.5", "T3.2", "T4.1", "T4.2"]
+  },
+  "quote_cases": {
+   "_run": "the quoting script's first run on quote_cases.txt (2026-12-18), seen before this entry; the single_place reading (ruling 7) and Q13 were added at stage 2",
+   "Q13": "\"gene-level\" on account A's header line: found on the sheet only in Text 2's heading, listed in quotations_found_elsewhere_on_sheet",
+   "unquoted_units_single_place": ["T2.1", "T2.3", "T2.5", "T3.1", "T3.3"],
+   "only_refused_single_place": ["T2.2"],
+   "quotations_found_elsewhere_on_sheet": ["gene-level"],
+   "statement_lines": 18,
+   "lines_without_quotation": 10,
+   "lines_outside_fences": 1
+  },
+  "trial_reply": {
+   "_run": "the specification's reader ran this reply through its own scratch parse and quoting (audit.md, section 1) before ruling 8 brought it in; this build's driver ran it on 2026-12-18 before this entry was written",
+   "parsed": ["P1", "W1", "W2", "G", "O", "T4"],
+   "refused": [],
+   "unquoted_units": {"any_place": [], "single_place": []},
+   "quotations_found_elsewhere_on_sheet": ["an account named g"],
+   "quotations_found_more_than_once": {"spread": 3},
+   "statement_lines": 42,
+   "lines_without_quotation": 19,
+   "against_X": {
+    "TRIAL.G": {"c1 content key": [], "c1b expressions": ["X.Gb"], "c2 value": ["X.Gb"], "c2 sign": ["X.Gb"], "c3 behave alike": ["X.Gb"]},
+    "TRIAL.O": {"c1 content key": [], "c1b expressions": [], "c2 value": ["X.Ob"], "c2 sign": ["X.Ob"], "c3 behave alike": ["X.Ob"]},
+    "TRIAL.T4": {"c1 content key": [], "c1b expressions": ["X.Gb"], "c2 value": ["X.Gb"], "c2 sign": ["X.Gb"], "c3 behave alike": ["X.Gb"]}
+   },
+   "no_receipt_pool_worlds": {"TRIAL.G": "every pool world but X.B1", "TRIAL.T4": "every pool world but X.B1", "TRIAL.O": "none"},
+   "checker": "no checker cell: no account has update: and transport: lines"
+  },
+  "checker_case": {
+   "_run": "the driver's first run on checker_case.txt at strengthened_v1/pos (2026-12-18), seen before this entry",
+   "nine_marked_column": "pres_on_marked_cells_only differs from expected_m5.json's V9 in the rows W1, W5 and W1+W5 only, where M5 adds O_anch by its stated mark O_fair_passing (stated_marks.json), which M8 does not apply; the textual mark alone gives G there"
+  }
+ },
+ "changed": []
+}

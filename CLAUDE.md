@@ -115,6 +115,8 @@ of the later text is `semantics/audit/12_later_text_audit/` (start with its `00_
 The repair is under `semantics/spec/05_revision/` (start with its `00_index.md`); the owner's
 decisions on it are at the end of section 8 of the ledger. A first attack on the text's rule
 against a restated answer is in `semantics/audit/14_rule_attack_round/`.
+A check of 79 leads on the canonical text from bulk reading passes by a second reader (which stand, which do
+not, which turn on a reading; with two scripts) is `semantics/audit/16_leads_on_the_canonical_text/`.
 The audit of the construction side (what is stated, specified, built and shown to work on how
 questions, conjectures and accounts are produced, as distinct from checked) is
 `semantics/audit/15_construction_side/` (start with its `00_summary.md`).

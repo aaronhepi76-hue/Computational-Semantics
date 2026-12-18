@@ -29,6 +29,7 @@ import runner_m4 as RM  # noqa: E402
 from fable_constructor.derive import no_receipt  # noqa: E402
 from fable_constructor.origin import origin  # noqa: E402
 from fable_constructor.record import Record  # noqa: E402
+from tests.fable_constructor.conforms import assert_conforms  # noqa: E402
 
 EXP = json.load(open(os.path.join(M4, "expected_m4.json")))
 X9 = D.X9
@@ -400,3 +401,8 @@ def test_report(built, tmp_path_factory) -> None:
         json.dump(rep, f, indent=1)
     print(json.dumps(rep, indent=1))
     assert set(rep["origin_by_reading"]) == {f"{a} {w}" for a, w in EXP["origin_reported_not_asserted"]}
+
+
+def test_record_conforms_to_record_schema_1(built) -> None:
+    """The 15 specification, 7.1: the record built here (with its replay, filed above) breaks no property."""
+    assert_conforms(built["rec"].path)

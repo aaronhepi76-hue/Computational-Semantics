@@ -103,7 +103,7 @@ def file_statement(rec: Record, b, writer: dict, source_digest: str) -> dict:
     payload = {"text": b.text, "language": b.reader, "parser": PARSER, "id": b.id, "name": b.name,
                "block_kind": b.kind, "content": L5._plain(L5._content(b)), "content_digest": L5.identity(b),
                "source": source_digest}
-    return rec.append("statement", writer, payload, boundary=TAG)
+    return rec.append("statement", writer, payload, reads=[source_digest], boundary=TAG)   # 15, 3.4
 
 
 def inp(rec: Record, role: str, value, writer: dict, reads=()) -> dict:

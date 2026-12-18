@@ -39,6 +39,7 @@ import runner_m9 as R  # noqa: E402
 
 from fable_constructor import draws as DR  # noqa: E402
 from fable_constructor.record import Record, RecordError, file_sha256, input_payload  # noqa: E402
+from tests.fable_constructor.conforms import assert_conforms  # noqa: E402
 
 EXP = D.expected()
 READ: set = set()
@@ -673,3 +674,8 @@ def test_every_expectation_has_its_tests() -> None:
             fn = getattr(mod, name)
             src = inspect.getsource(fn)
             assert f'"{key}"' in src or f"'{key}'" in src or key in ("design",), (key, name)
+
+
+def test_record_conforms_to_record_schema_1(built) -> None:
+    """The 15 specification, 7.1."""
+    assert_conforms(built["path"])

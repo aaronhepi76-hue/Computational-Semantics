@@ -26,6 +26,7 @@ import m5_driver as D  # noqa: E402
 
 from fable_constructor import retention as R  # noqa: E402
 from fable_constructor.record import RecordError, input_payload  # noqa: E402
+from tests.fable_constructor.conforms import assert_conforms  # noqa: E402
 
 E = json.load(open(os.path.join(M5, "expected_m5.json")))
 H = json.load(open(os.path.join(M5, "hand_tables.json")))
@@ -487,3 +488,11 @@ def test_report(res, rep) -> None:
     log(f"M5 report: {path}")
     log(lines[0])
     assert rep["clingo"]["version"] == "5.8.3"
+
+
+def test_records_conform_to_record_schema_1(res) -> None:
+    """The 15 specification, 7.1: M5's copies of M1's and M4's records, with its pair families, break no property
+    (the pair families filed after the checks are notes, N1)."""
+    for name in ("m1_record", "m4_record"):
+        r = assert_conforms(os.path.join(res["dir"], name + ".jsonl"))
+        assert name == "m4_record" or any(n["note"] == "N1" for n in r["notes"])

@@ -51,6 +51,7 @@ import units_m10 as U  # noqa: E402
 
 from fable_constructor import fit, seal, variation  # noqa: E402
 from fable_constructor.record import Record, RecordError, input_payload, statement_digest  # noqa: E402
+from tests.fable_constructor.conforms import assert_conforms  # noqa: E402
 
 EXP = json.load(open(os.path.join(M10, "expected_m10.json"), encoding="utf-8"))
 SPEC = os.path.join(REPO, "semantics", "spec", "06_constructor_bridge", "14_m10_measured_run_specification.md")
@@ -494,7 +495,8 @@ def test_record_sealed_draw_and_opening(tmp_path):
     text = "world H\nend"
     content = {"x": 1}
     pay = {"text": text, "language": "L5", "parser": {"name": "lang_m9"}, "block_kind": "world", "content": content,
-           "content_digest": statement_digest("world", content), "sealed_by": sw["payload"]["content_digest"]}
+           "content_digest": statement_digest("world", content), "sealed_by": sw["payload"]["content_digest"],
+           "id": "H", "name": None}      # the 15 specification, G1: a statement holds its id and name
     with pytest.raises(RecordError):
         rec.append("statement", {"name": "the sealing session", "as": "model"}, pay, boundary="inside_beta")
     op = rec.append("opening", {"name": "seal_m10 open", "as": "script"},
@@ -700,6 +702,9 @@ def test_phase_a_and_c_on_fixture_files(tmp_path):
     assert pc["draws_replayed"] and all(r["same"] for r in pc["draws_replayed"])
     assert pc["H_own"]["within"] and pc["H_own"]["asserted"]
     Record.load(os.path.join(files, "record", "phase_c.log"))
+    # the 15 specification, 7.1: both logs of the fixture run break no property (phase C with phase A handed in)
+    assert_conforms(os.path.join(files, "record", "phase_a.log"))
+    assert_conforms(os.path.join(files, "record", "phase_c.log"), prior=os.path.join(files, "record", "phase_a.log"))
     txt = open(os.path.join(files, "report", "phase_a.txt"), encoding="utf-8").read()
     assert txt.split("\n")[2].startswith("What M10 does not show, first.")
     assert txt.index("Seal tries:") < txt.index("How each session was started:") < txt.index(

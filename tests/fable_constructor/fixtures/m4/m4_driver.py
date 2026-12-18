@@ -102,7 +102,7 @@ def build_record(path: str) -> dict:
             ev["stmt"][bid] = rec.append("statement", writer_of(k, bid), {
                 "text": b.text, "language": b.reader, "parser": PARSER, "id": b.id, "name": b.name,
                 "block_kind": b.kind, "content": L3._plain(L3._content(b)), "content_digest": L3.identity(b),
-                "source": ev["src"][k]["digest"]}, boundary=TAG)
+                "source": ev["src"][k]["digest"]}, reads=[ev["src"][k]["digest"]], boundary=TAG)   # 15, 3.4
     ev["runner"] = rec.append("input", W_SCRIPT, input_payload("runner", RUNNER), boundary=TAG)
     ev["tolerance"] = rec.append("input", W_TOL, input_payload("tolerance", TOLERANCE), boundary=TAG)
     plan = [(a, X9) for a in ("Gm", "Gl", "Gh", "Gr", "Gl5", "Gh5", "Gl20", "Gh20")] + [(a, F1) for a in ("Gc", "Gcm")]

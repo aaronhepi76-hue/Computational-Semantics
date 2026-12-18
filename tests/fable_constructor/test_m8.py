@@ -35,6 +35,7 @@ import quotes_m8 as Q  # noqa: E402
 
 from fable_constructor import derive  # noqa: E402
 from fable_constructor.record import Record  # noqa: E402
+from tests.fable_constructor.conforms import assert_conforms  # noqa: E402
 
 EXP = json.load(open(os.path.join(M8, "expected_m8.json"), encoding="utf-8"))
 BEFORE, AFTER, ROUND1 = EXP["filed_before_runs"], EXP["filed_after_run"], EXP["filed_fix_round_1"]
@@ -282,6 +283,13 @@ def ref_run(tmp_path_factory) -> dict:
     return {**b, "report": D.report(b)}
 
 
+def _replay_as_ruled(rp: dict) -> bool:
+    """The 15 specification, R1 and R4: a live replay leaves the checks out where there are any (decision 23), says so
+    with its reason, and is then not a replay; with no checks in the record it is one."""
+    kinds = rp["left_out_kinds"]
+    return set(kinds) <= {"checks"} and all(kinds.values()) and rp["is_replay"] is (not kinds)
+
+
 @pytest.fixture(scope="module")
 def trial_run(tmp_path_factory) -> dict:
     b = D.build(str(tmp_path_factory.mktemp("m8") / "trial.jsonl"), [("TRIAL", TRIAL)])
@@ -291,7 +299,7 @@ def trial_run(tmp_path_factory) -> dict:
 def test_ref_record(ref_run: dict) -> None:
     _common_record_checks(ref_run["rec"], ref_run["ev"], ["REF"])
     rp = ref_run["report"]["replay"]
-    assert rp["is_replay"] and rp["not_same"] == [] and set(rp["summary"]) == {"same"}
+    assert _replay_as_ruled(rp) and rp["not_same"] == [] and set(rp["summary"]) == {"same"}
 
 
 def test_x_cells_are_part_b_s(ref_run: dict) -> None:
@@ -357,7 +365,7 @@ def test_trial_through_the_route(trial_run: dict) -> None:
         assert marked == [w for w in pool["worlds"] if w != "X.B1"], acc
     assert not any("no_receipt" in next(iter(cl.values()))["marks"]["T1"] for cl in pool["cells"]["TRIAL.O"].values())
     assert rep["checker_route"]["run"] is False
-    assert rep["replay"]["is_replay"] and rep["replay"]["not_same"] == []
+    assert _replay_as_ruled(rep["replay"]) and rep["replay"]["not_same"] == []
 
 
 # ================================================================================================ the checker case (6.5)
@@ -376,7 +384,7 @@ def test_checker_case_route(case_run: dict) -> None:
     cr = rep["checker_route"]
     assert {x["account"]: x["code"] for x in cr["compile_refusals"]} == e["compile_refused"]
     assert cr["compiled"] == e["compiled"] and cr["run"] is True
-    assert rep["replay"]["is_replay"] and rep["replay"]["not_same"] == []
+    assert _replay_as_ruled(rep["replay"]) and rep["replay"]["not_same"] == []
 
 
 def test_checker_case_nine(case_run: dict) -> None:
@@ -730,3 +738,9 @@ def test_marks_case(tmp_path) -> None:
             assert marked == {"T1": [], "T2": []}, a
         else:
             assert marked["T1"] == marked["T2"] == [w for w in pool["worlds"] if w != "X.B1"], a
+
+
+def test_records_conform_to_record_schema_1(ref_run: dict, trial_run: dict) -> None:
+    """The 15 specification, 7.1 (live runs; the run of record is checked in test_record_schema.py)."""
+    for run in (ref_run, trial_run):
+        assert_conforms(run["rec"].path)

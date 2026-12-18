@@ -28,6 +28,8 @@ from fable_constructor import Record, RecordError, canonical, content_digest, ev
 from fable_constructor import derive as DV  # noqa: E402
 from fable_constructor.cells import checker_provenance, effective, versions_string  # noqa: E402
 from fable_constructor.replay import NotAReplay, replay  # noqa: E402
+from tests.fable_constructor.conforms import assert_conforms  # noqa: E402
+from tests.fable_constructor.raw_writer import raw_append  # noqa: E402
 
 E = json.load(open(os.path.join(M3, "expected_m3.json")))
 
@@ -340,8 +342,11 @@ WORLD_X = {"survive": {"DD": "1"}}
 
 
 def small_record(tmp_path) -> tuple[Record, dict]:
+    """The ground of the refusal tests, written raw (tests/fable_constructor/raw_writer.py): its statement has no id
+    and no name, which record schema 1 refuses (G1); the probes after it expect record.py's own codes, which
+    `Record.append` applies first."""
     rec = Record(str(tmp_path / "small.jsonl"), clock=lambda: "2026-12-17T00:00:00+00:00")
-    w = rec.append("statement", MODEL, {"text": "world X", "language": "L2", "parser": {}, "block_kind": "world",
+    w = raw_append(rec, "statement", MODEL, {"text": "world X", "language": "L2", "parser": {}, "block_kind": "world",
                                         "content": WORLD_X, "content_digest": statement_digest("world", WORLD_X)},
                    boundary="inside_beta")
     return rec, w
@@ -354,17 +359,18 @@ def _compile_payload(spec: dict) -> dict:
 
 def small_cells(rec: Record, w: dict) -> dict:
     """A job family, two variants, a family of the first, a job set, a compile of the first variant, and a check
-    of it: what the record accepts, as the ground for the refusals after the review."""
+    of it: what record.py's rules accept, as the ground for the refusals after the review. Written raw: the job set
+    has no jobs (C9), the compile and the check bare payloads (G1, D3), which record schema 1 refuses."""
     ev = {"w": w}
-    ev["fam"] = rec.append("input", MODEL, input_payload("job_family", {}), boundary="inside_beta")
-    ev["var"] = rec.append("input", MODEL, input_payload("variant", {"name": "v"}), boundary="inside_beta")
-    ev["var2"] = rec.append("input", MODEL, input_payload("variant", {"name": "v2"}), boundary="inside_beta")
-    ev["family"] = rec.append("input", MODEL, input_payload("family", {"members": [{"name": "v", "event": ev["var"]["digest"]}]}),
+    ev["fam"] = raw_append(rec, "input", MODEL, input_payload("job_family", {}), boundary="inside_beta")
+    ev["var"] = raw_append(rec, "input", MODEL, input_payload("variant", {"name": "v"}), boundary="inside_beta")
+    ev["var2"] = raw_append(rec, "input", MODEL, input_payload("variant", {"name": "v2"}), boundary="inside_beta")
+    ev["family"] = raw_append(rec, "input", MODEL, input_payload("family", {"members": [{"name": "v", "event": ev["var"]["digest"]}]}),
                               reads=[ev["var"]["digest"]], boundary="inside_beta")
-    ev["js"] = rec.append("job_set", SCRIPT, {"form": "one_target", "target_content_digest": "target_sha256:x", "jobs": []},
+    ev["js"] = raw_append(rec, "job_set", SCRIPT, {"form": "one_target", "target_content_digest": "target_sha256:x", "jobs": []},
                           reads=[ev["fam"]["digest"]])
-    ev["comp"] = rec.append("compile", SCRIPT, _compile_payload({}), reads=[ev["js"]["digest"], ev["var"]["digest"]])
-    ev["check"] = rec.append("check", CHECKER, {"result": {}, "call": {}, "checker": {}},
+    ev["comp"] = raw_append(rec, "compile", SCRIPT, _compile_payload({}), reads=[ev["js"]["digest"], ev["var"]["digest"]])
+    ev["check"] = raw_append(rec, "check", CHECKER, {"result": {}, "call": {}, "checker": {}},
                              reads=[ev["comp"]["digest"], ev["family"]["digest"]])
     return ev
 
@@ -394,10 +400,10 @@ def test_c_refused_on_append(tmp_path) -> None:
             refused.append(name)
         assert len(rec.events) == n
     # a check of the one_target form without its family
-    fam = rec.append("input", MODEL, input_payload("job_family", {}), boundary="inside_beta")
-    var = rec.append("input", MODEL, input_payload("variant", {"name": "v"}), boundary="inside_beta")
-    js = rec.append("job_set", SCRIPT, {"form": "one_target", "target_content_digest": "target_sha256:x", "jobs": []}, reads=[fam["digest"]])
-    comp = rec.append("compile", SCRIPT, _compile_payload({}), reads=[js["digest"], var["digest"]])
+    fam = raw_append(rec, "input", MODEL, input_payload("job_family", {}), boundary="inside_beta")
+    var = raw_append(rec, "input", MODEL, input_payload("variant", {"name": "v"}), boundary="inside_beta")
+    js = raw_append(rec, "job_set", SCRIPT, {"form": "one_target", "target_content_digest": "target_sha256:x", "jobs": []}, reads=[fam["digest"]])
+    comp = raw_append(rec, "compile", SCRIPT, _compile_payload({}), reads=[js["digest"], var["digest"]])
     try:
         rec.append("check", CHECKER, {"result": {}, "call": {}, "checker": {}}, reads=[comp["digest"]])
     except RecordError:
@@ -430,8 +436,8 @@ def test_c_refused_on_append_after_review(tmp_path) -> None:
     rec, w = small_record(tmp_path)
     ev = small_cells(rec, w)
     d = {k: e["digest"] for k, e in ev.items()}
-    empty = rec.append("input", MODEL, input_payload("family", {"members": []}), boundary="inside_beta")
-    other = rec.append("input", MODEL, input_payload("family", {"members": [{"name": "v2", "event": d["var2"]}]}),
+    empty = raw_append(rec, "input", MODEL, input_payload("family", {"members": []}), boundary="inside_beta")
+    other = raw_append(rec, "input", MODEL, input_payload("family", {"members": [{"name": "v2", "event": d["var2"]}]}),
                        reads=[d["var2"]], boundary="inside_beta")
     chk = {"result": {"status": "certified"}, "call": {}, "checker": {}}
     rc = {"verdict": "holds", "runner": {}, "runner_part": {}}
@@ -697,3 +703,9 @@ def test_m2_run_replay(m2rec) -> None:
     assert all(r["outcome"] == "same" for r in rows) is E["m2_run"]["replay_every_row_same"], [r for r in rows if r["outcome"] != "same"][:5]
     assert len(p["statements"]) == len(rec.of_kind("statement")) and p["is_replay"] is True
     Record.load(rec.path)
+
+
+def test_records_conform_to_record_schema_1(m1rec, varied, m2rec) -> None:
+    """The 15 specification, 7.1: M1's record with its replay and vary, and the second recorded run."""
+    assert_conforms(m1rec["path"])
+    assert_conforms(m2rec["path"])

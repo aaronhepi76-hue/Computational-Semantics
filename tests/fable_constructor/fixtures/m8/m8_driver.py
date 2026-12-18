@@ -193,7 +193,7 @@ def _statement(rec: Record, b, writer: dict, src_ev: dict, reads: list[str]) -> 
     return rec.append("statement", writer, {
         "text": b.text, "language": b.reader, "parser": PARSER, "id": b.id, "name": b.name, "block_kind": b.kind,
         "content": L3._plain(L3._content(b)), "content_digest": L3.identity(b), "source": src_ev["digest"]},
-        reads=reads, boundary=TAG)
+        reads=[src_ev["digest"], *[r for r in reads if r != src_ev["digest"]]], boundary=TAG)   # 15, 3.4
 
 
 def _refusal(rec: Record, b, src_ev: dict) -> dict:
@@ -890,8 +890,11 @@ def run_replay(rec: Record) -> dict:
     """Decision 23: statements, compiles and runner cells (checks are left out: a checker call's first result is not
     stable on this machine; their cells are read through one re-run as filed)."""
     rev, _results = replay(rec, REPO, parsers={"lang_m4": parse_identity}, runners={"runner_m8": runner_from_record},
-                           recompilers={"compile_m2": recompile}, only=lambda e: e["kind"] != "check")
+                           recompilers={"compile_m2": recompile}, only=lambda e: e["kind"] != "check",
+                           left_out_kinds={"checks": "decision 23: a checker call's first result is not stable on this "
+                                                     "machine; the checks' cells are read through one re-run as filed"})
     return {"event": rev["digest"], "summary": rev["payload"]["summary"], "is_replay": rev["payload"]["is_replay"],
+            "left_out_kinds": rev["payload"]["left_out"].get("kinds", {}),
             "not_same": [r for k in ("statements", "compiles", "runner_cells", "derived") for r in rev["payload"][k]
                          if r["outcome"] != "same"]}
 

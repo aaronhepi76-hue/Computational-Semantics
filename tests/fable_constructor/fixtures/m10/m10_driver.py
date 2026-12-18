@@ -266,6 +266,7 @@ W_SEAL = {"name": "seal_m10 check", "as": "script"}
 W_DRAW = {"name": "seal_m10 draw", "as": "runner"}
 W_REFIT = {"name": "draws_m10 (K3 refits)", "as": "runner"}
 W_CLAIM = {"name": "claim_m10", "as": "runner"}
+W_PARSE = {"name": "the parser (lang_m10), refusing a block", "as": "script"}
 W_RET = {"name": "m10 retention", "as": "script"}
 W_OPEN = {"name": "seal_m10 open", "as": "script"}
 READINGS_FOUND = ("any", "single")
@@ -524,6 +525,10 @@ class PhaseA:
 
     def refusal(self, b, writer, reads=(), **extra):
         import lang_m10 as L6
+        if writer.get("as") in ("model", "person"):
+            # the 15 specification, W4: a refusal is the parser's act; the reader whose block it refuses is named
+            extra = {"reader": dict(writer), **extra}
+            writer = W_PARSE
         return self.rec.append("refusal", writer, {"block": b.id, "parser": self.R["parser"],
                                                    "refusals": L6.L5._plain([r.as_dict() for r in b.refusals]), **extra},
                                reads=list(reads), boundary=TAG if writer.get("as") in ("model", "person") else None)
@@ -890,7 +895,8 @@ class PhaseA:
                     d = self.ev["draw"][s]["event"]
                     args = {"criterion": c, "account": acc["digest"], "world_statement": wst["digest"], "draw": d["digest"]}
                     reads = [acc["digest"], wst["digest"], d["digest"], self.ev["input"]["summaries"]["digest"],
-                             self.ev["input"]["tolerance"]["digest"]]
+                             self.ev["input"]["tolerance"]["digest"],
+                             self.ev["input"]["runner_claim"]["digest"]]   # the 15 specification, C3
                     if c == "K3":
                         fid = wid if nd["kind"] == "fill" else nd["source"]
                         fnd = self.nodes[fid]
@@ -1636,9 +1642,9 @@ def cmd_phase_c(workers: int = 3, runs: int | None = None, rate_sets: int = 2000
             if o["accepted"]:
                 H = {"p": b.parsed, "text": b.text, "statement": st, "try": v["try"]}
         elif b is not None:
-            rec.append("refusal", who, {"block": b.id, "parser": R_["parser"],
-                                        "refusals": L6.L5._plain([r.as_dict() for r in b.refusals])},
-                       reads=[op["digest"]], boundary=TAG)
+            rec.append("refusal", W_PARSE, {"block": b.id, "parser": R_["parser"], "reader": dict(who),
+                                            "refusals": L6.L5._plain([r.as_dict() for r in b.refusals])},
+                       reads=[op["digest"]])   # the 15 specification, W4: the parser's act, the reader named
         out["tries"][v["try"]] = {"matches": o["ok"], "accepted": o["accepted"]}
     # 5. every phase-A draw of the sealed world re-drawn from H and compared (all equal: checked above)
     out["draws_replayed"] = rows
@@ -1698,7 +1704,7 @@ def cmd_phase_c(workers: int = 3, runs: int | None = None, rate_sets: int = 2000
                                 "block_kind": "world", "content": L6.L5._plain(L6.L5._content(bs[0])), "content_digest": cd,
                                 "replaces": {"part": part, "from_survivor": row["world"],
                                              "survivor_statement_in_phase_a": row["statement"]}},
-                                reads=[H["statement"]["digest"]])
+                                reads=[H["statement"]["digest"], pr["digest"]])   # 15, P1: names phase A's event
                             ab = L6.parse(L6.account_text(rid))
                             L6.resolve([("replacement", bs), ("account", ab)])
                             ac = rec.append("statement", W_ACCOUNTS, {
@@ -1720,7 +1726,7 @@ def cmd_phase_c(workers: int = 3, runs: int | None = None, rate_sets: int = 2000
     rec.append("source", W_SCRIPT, {"text": json.dumps(plain(out), indent=1, sort_keys=True), "sha256": hashlib.sha256(
         json.dumps(plain(out), indent=1, sort_keys=True).encode()).hexdigest(), "language": "json",
         "what": "the controls of 11.6 (the table's cells as counts) and the comparison of 11.5"},
-        reads=[H["statement"]["digest"]])
+        reads=[H["statement"]["digest"], pr["digest"]])   # 15, O4: the draws' log, which prior_record names
     rev, _ = REPLAY(rec, REPO, parsers={"lang_m10": L6.parse_identity}, runners={}, checker_now={})
     out["replay"] = rev["payload"]["summary"]
     out["seconds"] = round(__import__("time").time() - t0)

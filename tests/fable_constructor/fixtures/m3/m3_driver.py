@@ -326,7 +326,7 @@ def statement(rec: Record, b, writer: str, source_ev: dict) -> dict:
     return rec.append("statement", W(writer), {
         "text": b.text, "language": "L2", "parser": PARSER, "id": b.id, "name": b.name, "block_kind": b.kind,
         "content": L2._plain(L2._content(b)), "content_digest": L2.identity(b), "source": source_ev["digest"]},
-        reads=[], boundary=TAG)
+        reads=[source_ev["digest"]], boundary=TAG)   # the 15 specification, 3.4: a statement reads its source
 
 
 def source(rec: Record, key: str, language: str, writer: str) -> dict:

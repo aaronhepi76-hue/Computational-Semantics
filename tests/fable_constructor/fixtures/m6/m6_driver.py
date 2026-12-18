@@ -145,6 +145,7 @@ def file_statement(rec: Record, b, writer: dict, source_digest: str | None, extr
                "block_kind": b.kind, "content": L4._plain(L4._content(b)), "content_digest": L4.identity(b)}
     if source_digest is not None:
         payload["source"] = source_digest
+        reads = [source_digest, *[r for r in reads if r != source_digest]]   # the 15 specification, 3.4
     payload.update(extra or {})
     return rec.append("statement", writer, payload, reads=list(reads), boundary=TAG)
 
@@ -443,10 +444,15 @@ def runner_from_record(args: dict, rec: Record, cell: dict) -> dict:
     return {**out["result"], "runner_part": out["runner_part"]}
 
 
+# R1 of the 15 specification: the kinds this replay leaves out, with the reason
+LEFT_OUT_KINDS = {"compiles": "section 10 item 9: statements and runner cells are replayed; compiles are not re-run",
+                  "checks": "section 10 item 9: statements and runner cells are replayed; checks are not re-run"}
+
+
 def run_replay(rec: Record) -> dict:
     """Section 10 item 9: statements and runner cells replayed (the checks are not re-run)."""
     rev, _ = replay(rec, REPO, parsers={"lang_m6": L4.parse_identity}, runners={"runner_m6": runner_from_record},
-                    only=lambda e: e["kind"] in ("statement", "runner_cell"))
+                    only=lambda e: e["kind"] in ("statement", "runner_cell"), left_out_kinds=LEFT_OUT_KINDS)
     return rev
 
 

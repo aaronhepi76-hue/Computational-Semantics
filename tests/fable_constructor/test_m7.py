@@ -42,6 +42,7 @@ import m7_driver as D  # noqa: E402
 
 from fable_constructor import footprint as FP  # noqa: E402
 from fable_constructor.record import Record, file_sha256  # noqa: E402
+from tests.fable_constructor.conforms import assert_conforms  # noqa: E402
 
 EXP = D.expected()
 REPORT = os.path.join(M7, "report")             # run 2, the run of record of the cells of stage 2
@@ -473,3 +474,8 @@ def test_reproduces_the_pins_of_run_2(built):
             if c[f] != p[f]:
                 wrong.append((key, f, c[f], p[f]))
     assert not wrong, wrong
+
+
+def test_record_conforms_to_record_schema_1(built) -> None:
+    """The 15 specification, 7.1 (a live run only; the kept records are checked in test_record_schema.py)."""
+    assert_conforms(built["path"])

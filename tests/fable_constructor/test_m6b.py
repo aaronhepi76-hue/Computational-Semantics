@@ -35,6 +35,8 @@ from fable_constructor import derive, retention as RT, separation as SEP  # noqa
 from fable_constructor.cells import effective  # noqa: E402
 from fable_constructor.record import Record, RecordError, input_payload, statement_digest  # noqa: E402
 from fable_constructor.search import Differ, sweep  # noqa: E402
+from tests.fable_constructor.conforms import assert_conforms  # noqa: E402
+from tests.fable_constructor.raw_writer import raw_append  # noqa: E402
 
 EXP = D.expected()
 FR = EXP["fix_round_1"]
@@ -619,36 +621,41 @@ TAG = "inside_beta"
 
 def _small(tmp_path) -> tuple[Record, dict]:
     """A small record with two world statements, three account statements, a source holding an account block, a
-    variant input, two sets, a cell on each world, bits over the first set and two account blocks."""
+    variant input, two sets, a cell on each world, bits over the first set and two account blocks.
+
+    The ground is written by the raw writer (the 15 specification, ruling A1): its statements name no source and its
+    cells no runner, so record schema 1 refuses them (G1, C3.runner, C3.account). The tests below append only the
+    events under test with `Record.append`, and expect record.py's search rules (reported by schema 1 as S1, C6 and
+    P2) to refuse the probes and to accept the searches as their rule states."""
     r = Record(str(tmp_path / "small.jsonl"))
     x: dict = {}
 
     def stmt(i, kind, content):
-        return r.append("statement", M, {"text": i, "language": "L2", "parser": {}, "id": i, "name": None,
+        return raw_append(r, "statement", M, {"text": i, "language": "L2", "parser": {}, "id": i, "name": None,
                                          "block_kind": kind, "content": content,
                                          "content_digest": statement_digest(kind, content)}, boundary=TAG)
 
     x["w1"], x["w2"] = stmt("w1", "world", {"a": 1}), stmt("w2", "world", {"a": 2})
     x["a1"], x["a2"], x["a3"] = (stmt(i, "account", {"id": i}) for i in ("A1", "A2", "A3"))
     text = "world w0\n  a 1\nend\naccount G gene\n  kind x\nend\naccount O org\n  kind y\nend\n"
-    x["src"] = r.append("source", M, {"file": "s", "text": text, "sha256": hashlib.sha256(text.encode()).hexdigest(),
+    x["src"] = raw_append(r, "source", M, {"file": "s", "text": text, "sha256": hashlib.sha256(text.encode()).hexdigest(),
                                       "language": "L1"}, boundary=TAG)
-    x["var"] = r.append("input", M, input_payload("variant", {"table": {"w1": "holds"}}), boundary=TAG)
+    x["var"] = raw_append(r, "input", M, input_payload("variant", {"table": {"w1": "holds"}}), boundary=TAG)
 
     def setin(ws):
-        return r.append("input", M, input_payload("set_searched", {"worlds": [{"id": w["payload"]["id"], "statement": w["digest"]} for w in ws]}),
+        return raw_append(r, "input", M, input_payload("set_searched", {"worlds": [{"id": w["payload"]["id"], "statement": w["digest"]} for w in ws]}),
                         reads=[w["digest"] for w in ws], boundary=TAG)
 
     x["set1"], x["set2"] = setin([x["w1"]]), setin([x["w2"]])
-    x["cell1"] = r.append("runner_cell", {"name": "r", "as": "runner"}, {"verdict": "holds", "runner": {}, "runner_part": {}},
+    x["cell1"] = raw_append(r, "runner_cell", {"name": "r", "as": "runner"}, {"verdict": "holds", "runner": {}, "runner_part": {}},
                           reads=[x["w1"]["digest"]])
-    x["cell2"] = r.append("runner_cell", {"name": "r", "as": "runner"}, {"verdict": "holds", "runner": {}, "runner_part": {}},
+    x["cell2"] = raw_append(r, "runner_cell", {"name": "r", "as": "runner"}, {"verdict": "holds", "runner": {}, "runner_part": {}},
                           reads=[x["w2"]["digest"]])
-    x["bits1"] = r.append("input", SCRIPT, input_payload("separation_bits", {"set": x["set1"]["digest"], "bits": [True]}),
+    x["bits1"] = raw_append(r, "input", SCRIPT, input_payload("separation_bits", {"set": x["set1"]["digest"], "bits": [True]}),
                           reads=[x["set1"]["digest"], x["cell1"]["digest"]])
-    x["bG"] = r.append("input", SCRIPT, input_payload("account_block", {"account": "G", "source": x["src"]["digest"],
+    x["bG"] = raw_append(r, "input", SCRIPT, input_payload("account_block", {"account": "G", "source": x["src"]["digest"],
                        "language": "L1", "text": "account G gene\n  kind x\nend"}), reads=[x["src"]["digest"]])
-    x["bO"] = r.append("input", SCRIPT, input_payload("account_block", {"account": "O", "source": x["src"]["digest"],
+    x["bO"] = raw_append(r, "input", SCRIPT, input_payload("account_block", {"account": "O", "source": x["src"]["digest"],
                        "language": "L1", "text": "account O org\n  kind y\nend"}), reads=[x["src"]["digest"]])
     return r, x
 
@@ -753,6 +760,14 @@ def test_the_record_refuses_what_the_review_found_accepted(tmp_path):
 def test_replay_of_statements_and_runner_cells(built):
     rev = D.run_replay(built["rec"])
     p = rev["payload"]
-    assert p["is_replay"] is True
+    # the 15 specification, R1 and R4: a replay that leaves a kind out says which and why, and is not a replay
+    kinds = p["left_out"].get("kinds", {})
+    assert set(kinds) <= {"compiles", "checks"} and all(kinds.values()), kinds
+    assert p["is_replay"] is (not kinds)
     assert set(p["summary"]) == {"same"}, p["summary"]
     assert len(p["runner_cells"]) == EXP["record"]["runner_cells"]
+
+
+def test_record_conforms_to_record_schema_1(built) -> None:
+    """The 15 specification, 7.1: after the searches and the replay filed above."""
+    assert_conforms(built["rec"].path)

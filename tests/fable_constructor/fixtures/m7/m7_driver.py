@@ -150,9 +150,13 @@ def file_check_m7(rec: Record, comp: dict, call: dict, checker: dict, rerun: boo
     if rerun:
         first, again = CL.with_rerun(fn)
     else:
+        # the long cap is run once by design; the call says so (15 specification, C2)
+        call = {**call, "rerun_on_timeout": False}
         first, again = CL._timed(fn), None
     subsets += [None] * (1 + (again is not None) - len(subsets))
-    payload = {"form": None, "label": None, "result": first, "rerun": again, "call": call, "checker": checker,
+    js = [r for r in comp["reads"] if rec.get(r)["kind"] == "job_set"]
+    form = rec.get(js[0])["payload"]["form"] if js else None   # the job set's form (15 specification, C2)
+    payload = {"form": form, "label": None, "result": first, "rerun": again, "call": call, "checker": checker,
                "judgment": None, "context": CL.context(),
                "m7_subset": {"result": subsets[0], "rerun": subsets[1] if again is not None else None,
                              "why": "F1Counterexample.subset_U, kept by M7's cell (ruling 7); read_verdict drops it"}}
@@ -399,7 +403,8 @@ def build_record(path: str, say=None) -> dict:
                 tgt = C.Org(tag, a["base"], bound, a["form"]).build("", "true")[0]
                 js[(alt, tag, bound)] = fl.job_set("compile_down", {
                     "alternative": alt, "world": tag, "bound": bound, "base": C.base_of(tag, a["base"])[0],
-                    "jobs": [{"job": f"q_{tag}", "contract_pairs": C.question(tag, a["order"], False)["contract_pairs"]}]},
+                    "jobs": [{"job": f"q_{tag}", "contract_pairs": C.question(tag, a["order"], False)["contract_pairs"],
+                              "question": C.question(tag, a["order"], False)}]},   # 15 specification, C9 and P3
                     tgt, [fl.ev["job_family"]["digest"], fl.ev["base_world"]["digest"]])
     for form in ("spec", "x010"):
         for tag in C.TAGS:
@@ -407,11 +412,13 @@ def build_record(path: str, say=None) -> dict:
                 tgt = C.Org(tag, "x010", bound, form, True).build("", "true")[0]
                 js[("at", form, tag, bound)] = fl.job_set("at_state", {
                     "form": "at_state", "target_form": form, "world": tag, "bound": bound,
-                    "jobs": [{"job": "q_at_state", "contract_pairs": ["id"]}]}, tgt, [fl.ev["job_family"]["digest"]])
+                    "jobs": [{"job": "q_at_state", "contract_pairs": ["id"], "question": C.question(tag, "ie", True)}]},
+                    tgt, [fl.ev["job_family"]["digest"]])
     for tag in C.TAGS:
         tgt = C.control_spec(tag, "Gm")["target_org"]
         js[("control", tag)] = fl.job_set("compile_down", {"alternative": "control", "world": tag,
-                                                           "jobs": [{"job": f"q_{C.WORLDS[tag]['id']}_1"}]},
+                                                           "jobs": [{"job": f"q_{C.WORLDS[tag]['id']}_1",
+                                                                     "question": C.control_spec(tag, "Gm")["question"]}]},
                                           tgt, [fl.ev["job_family"]["digest"], fl.ev["base_world"]["digest"],
                                                 fl.ev["run_v4.py"]["digest"]])
     # ---- main and alternative cells
@@ -591,7 +598,7 @@ def run_longcap(path: str, say=None) -> dict:
         for bound in a["bounds"]:
             tgt = C.Org(tag, "x010", bound, "spec").build("", "true")[0]
             js = fl.job_set("compile_down", {"alternative": "A0, long second cap", "world": tag, "bound": bound,
-                                             "jobs": [{"job": f"q_{tag}"}]}, tgt,
+                                             "jobs": [{"job": f"q_{tag}", "question": C.question(tag, "ie", False)}]}, tgt,
                             [fl.ev["job_family"]["digest"], fl.ev["base_world"]["digest"]])
             v = next(x for x in V[("spec", "x010", tag, False, "Gm")] if x["name"] == "Gm-A")
             spec = C.cell_spec(tag, "spec", "x010", "ie", bound, "Gm", v["lam"], v["name"])

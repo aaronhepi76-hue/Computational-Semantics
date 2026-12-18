@@ -40,6 +40,7 @@ import runner_m6 as R6  # noqa: E402
 from fable_constructor import derive, retention as RT, variation as V  # noqa: E402
 from fable_constructor.origin import origin  # noqa: E402
 from fable_constructor.record import Record, input_payload  # noqa: E402
+from tests.fable_constructor.conforms import assert_conforms  # noqa: E402
 
 EXP = D.expected()
 EXP_M4 = json.load(open(os.path.join(FIX, "m4", "expected_m4.json")))
@@ -600,3 +601,7 @@ def test_report(built, tmp_path) -> None:
     assert back["idle_rows"] == EXP["idle_rows"]
     assert back["guard"] and back["what_m6_does_not_show"]
 
+
+def test_record_conforms_to_record_schema_1(built) -> None:
+    """The 15 specification, 7.1."""
+    assert_conforms(built["rec"].path)

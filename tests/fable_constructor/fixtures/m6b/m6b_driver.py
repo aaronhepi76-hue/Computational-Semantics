@@ -269,6 +269,7 @@ def file_statement(rec: Record, b, writer: dict, source_digest: str | None, read
                "block_kind": b.kind, "content": L4._plain(L4._content(b)), "content_digest": L4.identity(b)}
     if source_digest is not None:
         payload["source"] = source_digest
+        reads = [source_digest, *[r for r in reads if r != source_digest]]   # the 15 specification, 3.4
     return rec.append("statement", writer, payload, reads=list(reads), boundary=TAG)
 
 
@@ -601,7 +602,8 @@ def run_searches(rec: Record) -> dict:
 
 def run_replay(rec: Record) -> dict:
     rev, _ = replay(rec, REPO, parsers={"lang_m6": L4.parse_identity}, runners=RUNNERS,
-                    only=lambda e: e["kind"] in ("statement", "runner_cell"))
+                    only=lambda e: e["kind"] in ("statement", "runner_cell"),
+                    left_out_kinds={k: f"M6b replays as M6 does: {v}" for k, v in M6.LEFT_OUT_KINDS.items()})
     return rev
 
 

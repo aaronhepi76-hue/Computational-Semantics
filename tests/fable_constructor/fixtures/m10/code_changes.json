@@ -405,6 +405,14 @@
    "prompted_by": "fix round C, ruling 6: the second agent's reading of the outside arm, the opening and phase C",
    "why": "report_text's line on the second agent's re-run counted entries one side lacks (the outside arm's 1040 cells and 5 kept lists) as differences; it now gives the differences among the entries both have (0) and the entries without a counterpart on each side. Only the report's wording changes: the record, the cells, the kept lists and phase_a.json are untouched, and report/phase_a.txt is regenerated from the filed phase_a.json by report_text (a test asserts the regeneration)",
    "outcomes_that_changed": []
+  },
+  {
+   "file": "tests/fable_constructor/fixtures/m10/m10_driver.py",
+   "sha256_before": "83fe77cb96ca9f63d2fb1b30bb35a7b161f63caffdbf71bc4154166a41a8b4d9",
+   "sha256_now": "b21f6fc2d42c8d57e8147c65790cbd45eae1753315493f25f0f4bac01e157f81",
+   "prompted_by": "record schema 1 (semantics/spec/06_constructor_bridge/15_record_schema_specification.md, revised after its reading)",
+   "why": "so that a record the driver writes conforms to record schema 1: each runner cell reads the runner input (C3.runner); a reader's refused block is filed under the parser's script with the reader named in the payload (W4); phase C's controls source reads the prior_record input naming the log whose draws it used (O4), and so does each one-part replacement, which names its survivor's statement in phase A (P1). Only what the record declares changes: no cell, verdict, kept list or count. The phase A and phase C logs on file are not made again; their breaks are recorded in tests/fable_constructor/fixtures/record_schema/breaks_on_file.json and left",
+   "outcomes_that_changed": []
   }
  ]
 }

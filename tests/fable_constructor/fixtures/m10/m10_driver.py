@@ -1092,9 +1092,11 @@ class PhaseA:
             return False
         a = self.nodes[ws[0]]["p"]
         for w in ws[1:]:
-            c = P.compare(a, self.nodes[w]["p"])["parts"]
-            if any(c.get(k) not in ("itself", "renaming") for k in P.MECHANISM if k in P.parts(a) or k in c):
-                return False
+            b = self.nodes[w]["p"]
+            # in both directions (audit 18, lead 25): a part only the later world has is not shared
+            for c in (P.compare(a, b)["parts"], P.compare(b, a)["parts"]):
+                if any(c.get(k) not in ("itself", "renaming") for k in P.MECHANISM if k in P.parts(a) or k in P.parts(b) or k in c):
+                    return False
         return True
 
     def operators_on_this_run(self) -> dict:
@@ -1584,8 +1586,9 @@ def cmd_phase_c(workers: int = 3, runs: int | None = None, rate_sets: int = 2000
     for sw in A.inputs("sealed_world"):
         v = sw["payload"]["value"]
         d = fpath("opened", f"try{v['try']}")
-        if not os.path.exists(os.path.join(d, "world.l5")):
-            print(f"phase C stopped: opened/try{v['try']} is not on file", file=sys.stderr)
+        missing = [f for f in ("world.l5", "salt.txt") if not os.path.exists(os.path.join(d, f))]
+        if missing:     # audit 18, lead 24: either opened file that phase C reads
+            print(f"phase C stopped: opened/try{v['try']}/{' and '.join(missing)} not on file", file=sys.stderr)
             return PHASE_C_STOPPED
         wb = open(os.path.join(d, "world.l5"), "rb").read()
         salt = bytes.fromhex(_text(os.path.join(d, "salt.txt")).strip())

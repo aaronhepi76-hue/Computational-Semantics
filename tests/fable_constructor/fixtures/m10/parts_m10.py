@@ -98,20 +98,21 @@ def best_renaming(S: dict, T: dict, swap: bool) -> dict:
 
 
 def compare(S: dict, T: dict) -> dict:
-    """For each mechanism part of S: `itself`, `renaming`, `swapped` (only with the sexes swapped) or None, with the
-    renamings used."""
+    """For each mechanism part of S or of T: `itself`, `renaming`, `swapped` (only with the sexes swapped) or None
+    (a part of T is compared as one of S is: audit 18, lead 25), with the renamings used."""
     tp = parts(T)
     ident = parts(S)
     b0, b1 = best_renaming(S, T, False), best_renaming(S, T, True)
     out = {}
     for k in MECHANISM:
-        if k not in ident:
+        if k not in ident and k not in tp:
             continue
         if ident.get(k) == tp.get(k):
             out[k] = "itself"
         elif k in b0["equal"]:
             out[k] = "renaming"
-        elif SWAPPED_NAME.get(k, k) in b1["equal"]:
+        elif (SWAPPED_NAME.get(k, k) if k in ident else k) in b1["equal"]:
+            # a part of T alone is `swapped` when S's part in the other sex, swapped, equals it
             out[k] = "swapped"
         else:
             out[k] = None

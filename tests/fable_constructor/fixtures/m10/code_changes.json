@@ -421,6 +421,30 @@
    "prompted_by": "the rulings on the review of the build of record schema 1 (1.5)",
    "why": "a correction to the entry above, which is left as written: its sentence that no count changes was wrong for one reported figure. summary_statements counted refusals by their writer, so filing a reader's refused block under the parser's script moved the reported refusals.by_readers (report/phase_a_statements.json) from 1 to 0 and other from 0 to 1 on a re-run. The count is now made by refusal_by, which counts a refusal as a reader's when its payload names a reader (the form since record schema 1) or its writer is the reader (the form on file), so the figure filed stands for either form; a test (test_refusal_counts_are_the_same_for_either_form) holds both forms and the filed figure. The record, cells, verdicts and kept lists are untouched",
    "outcomes_that_changed": []
+  },
+  {
+   "file": "tests/fable_constructor/fixtures/m10/fill_m10.py",
+   "sha256_step_0": "4308143571168a70e4143887369d82a207c21ffd603c6e0a9d00f0a02a81433f",
+   "sha256_now": "382fd433908afccee94f6cd29daeb711f5afd047cc7ce50ddf55a5274cd350cf",
+   "prompted_by": "audit 18 (semantics/audit/18_leads_on_the_measured_run_and_the_text/), ruling 2 of the fix round on it: the code changed to what the specification says, where no filed value, digest or log line moves (lead 11)",
+   "why": "section 8 lists a kind as not_met when the states from words put it where the others cannot reach; _scale gave no flag when every free state of the kind carries no weight and the target is missed. It now gives not_met there (the values are unchanged). None of the 44 fills on file takes that path, so no filed fill moves.",
+   "outcomes_that_changed": []
+  },
+  {
+   "file": "tests/fable_constructor/fixtures/m10/parts_m10.py",
+   "sha256_before_replies": "53706223b230cd5074c193b0f10cffd97716ef6f548dda7968cbe9341b050e02",
+   "sha256_now": "6878607e6ab108eb59216f3611a43486f29463ba6d523a21c3cbc1d9bb20b434",
+   "prompted_by": "audit 18 (semantics/audit/18_leads_on_the_measured_run_and_the_text/), ruling 2 of the fix round on it: the code changed to what the specification says, where no filed value, digest or log line moves (lead 25)",
+   "why": "compare read only the mechanism parts of its first world, so a part only the second world has was not compared; it now compares the parts of either (a part of the second alone is swapped when the first's part in the other sex, swapped, equals it, and None otherwise). On file the readers' comparisons, the survivors' rows, beside_kept and phase C's parts against H recompute to the filed values (test_phase_a_figures_recomputed, test_phase_c_findings_recomputed).",
+   "outcomes_that_changed": []
+  },
+  {
+   "file": "tests/fable_constructor/fixtures/m10/m10_driver.py",
+   "sha256_before": "9c7d7b60b6f096d640fbcee469dc79a0d2e552d59501310f2ddfae146ac9ad43",
+   "sha256_now": "a56ed5ffdd02372d89ca4c88e9aac74c8d9e2a020f5054c784fa792cd4dbb4fe",
+   "prompted_by": "audit 18 (semantics/audit/18_leads_on_the_measured_run_and_the_text/), ruling 2 of the fix round on it: the code changed to what the specification says, where no filed value, digest or log line moves (leads 24 and 25)",
+   "why": "phase C checked only world.l5 of an opened try and read salt.txt unguarded (an exception, exit 1); it now stops with exit 4 before any output when either is missing (reply.txt is not read by phase C). one_mechanism compared the first kept world with each other in one direction; it now compares each pair both ways. On file every opened file is present and the kept lists' one_mechanism values recompute to the filed ones.",
+   "outcomes_that_changed": []
   }
  ]
 }

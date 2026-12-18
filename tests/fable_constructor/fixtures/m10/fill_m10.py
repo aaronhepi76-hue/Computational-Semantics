@@ -88,8 +88,9 @@ def _scale(states: list[str], fixed: dict[str, Fraction], own: dict[str, Fractio
         if not rest:
             return {s: Fraction(1) for s in free}, "not_met"
         if den == 0:
-            # the free states carry no weight: their values do not change the kind's survival
-            return {s: min(base[s], Fraction(1)) for s in free}, flag
+            # the free states carry no weight: their values do not change the kind's survival, so a target the
+            # others miss is not met (audit 18, lead 11)
+            return {s: min(base[s], Fraction(1)) for s in free}, ("not_met" if got != 0 else flag)
         c = got / den
         if c < 0:
             return {**{s: Fraction(0) for s in rest}, **{s: Fraction(1) for s in capped}}, "not_met"

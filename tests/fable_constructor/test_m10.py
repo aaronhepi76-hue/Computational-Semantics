@@ -295,6 +295,14 @@ def test_laws_against_the_independent_law():
         for (t, k), (mu, _v) in laws.Ymoments.items():
             tot = sum(ref[t - 1].values())
             assert abs(float(mu) / cnt - float(ref[t - 1][k] / tot)) < 1e-12, (wid, t, k)
+        # audit 18, lead 31: S's and Y's exact tails, like B's, against their moments
+        n_exact = 0
+        for table, mom in ((laws.S, laws.Smoments), (laws.Y, laws.Ymoments)):
+            for key, tl in table.items():
+                if hasattr(tl, "mean"):
+                    assert abs(float(tl.mean()) - float(mom[key][0])) < 1e-9, (wid, key)
+                    n_exact += 1
+        assert n_exact > 0, wid
 
 
 # ------------------------------------------------------------------------------------------------ the fill
@@ -459,11 +467,23 @@ def test_l6_accounts():
 
 
 def test_l6_reads_earlier_sources_as_l5():
-    for path in (os.path.join(FIX, "m9", "m9.l5"), os.path.join(FIX, "m9", "shapes_m9.l5")):
-        a = L5.parse(open(path, encoding="utf-8").read())
-        b = L6.parse(open(path, encoding="utf-8").read())
-        assert [L5.identity(x) for x in a] == [L5.identity(x) for x in b]
-        assert [[r.code for r in x.refusals] for x in a] == [[r.code for r in x.refusals] for x in b]
+    """14.1, "every source filed by M2 to M9 parses under `lang_m10` as under `lang_m9`" (audit 18, lead 29): every
+    statements file under the fixtures of M2 to M9 and the statements text of M8's two readers' replies, block by
+    block (id, content digest, refusal codes); none has a `claim drawn from` line."""
+    import glob
+    files = sorted(f for m in ("m2", "m3", "m4", "m5", "m6", "m6b", "m7", "m8", "m9") for ext in ("l2", "l3", "l4", "l5")
+                   for f in glob.glob(os.path.join(FIX, m, "**", f"*.{ext}"), recursive=True))
+    texts = [(f, open(f, encoding="utf-8").read()) for f in files]
+    for r in ("reader_1.txt", "reader_2.txt"):
+        texts.append((r, Q.statements_text(open(os.path.join(FIX, "m8", "replies", r), encoding="utf-8").read())[0]))
+    assert len(texts) == 19
+    assert os.path.join(FIX, "m9", "m9.l5") in files and os.path.join(FIX, "m9", "shapes_m9.l5") in files
+    for name, t in texts:
+        a, b = L5.parse(t), L6.parse(t)
+        assert a, name
+        assert [(x.id, L5.identity(x), sorted(r.code for r in x.refusals)) for x in a] == [
+            (x.id, L5.identity(x), sorted(r.code for r in x.refusals)) for x in b], name
+        assert not any(ln.split()[:3] == ["claim", "drawn", "from"] for ln in t.split("\n")), name
 
 
 # ------------------------------------------------------------------------------------------------ the record
@@ -952,6 +972,22 @@ def test_phase_c_stops_on_a_differing_draw_and_runs_one_part_replacements(tmp_pa
     json.dump(rep, open(rp, "w"))
     assert DRV.cmd_phase_c(1, 2, 20) == 0
     pc = json.load(open(os.path.join(files, "report", "phase_c.json")))
+    assert pc["H_own"]["within"] is True
+    # audit 18, lead 52: with the bound set below H's own refusals, the command writes everything, says so in the
+    # report's first lines and exits 5; nothing is redrawn (the run is the one above, made again)
+    monkeypatch.setattr(K, "upper_quantile", lambda n, rate, q=0.999: -1)
+    assert DRV.cmd_phase_c(1, 2, 20) == DRV.PHASE_C_ASSERTION_FAILED
+    pc5 = json.load(open(os.path.join(files, "report", "phase_c.json")))
+    assert pc5["H_own"]["within"] is False and pc5["H_own"]["bound_999"] == -1
+    assert {k: v for k, v in pc5.items() if k not in ("H_own", "seconds", "one_part_replacements")} == {
+        k: v for k, v in pc.items() if k not in ("H_own", "seconds", "one_part_replacements")}
+    for k in ("made", "kept_under_each_criterion", "runs"):     # the items name events of a log written again
+        assert pc5["one_part_replacements"][k] == pc["one_part_replacements"][k]
+    txt5 = open(os.path.join(files, "report", "phase_c.txt"), encoding="utf-8").read().split("\n")
+    assert txt5[4].startswith("EXPECTATION MISSED (asserted, 11.6): H's own claim is refused on ")
+    assert txt5[4].endswith("Nothing was redrawn.")
+    assert os.path.exists(os.path.join(files, "record", "phase_c.log"))
+    monkeypatch.undo()
     items = pc["one_part_replacements"]["items"]
     mine = [it for it in items if it["survivor"] == moved["payload"]["id"]]
     assert "weight.mother" in {it["part"] for it in mine} and any("statement" in it for it in mine)
@@ -1235,3 +1271,333 @@ def test_refusal_counts_are_the_same_for_either_form() -> None:
     with open(os.path.join(M10, "record", "phase_a.log"), encoding="ascii") as f:
         refusals = [e for e in (json.loads(l) for l in f) if e["kind"] == "refusal"]
     assert DRV.refusal_counts(refusals) == filed
+
+
+# ------------------------------------------------------------------------------------------------ audit 18
+
+def test_an_empty_design_is_drawn_not_refused():
+    """Audit 18, lead 3 (ruling 2, not done): 4.1 says a design may leave out any of its three sections but not all.
+    `draws_m10.draw` is left as the run used it, since its digest is the `draws` runner's in every draw event of the
+    filed record and a changed file makes M3's replay of those draws `other version`
+    (test_replay_notices_a_draw_that_differs): a design with none of the sections is drawn as a record of
+    `extinct_after` alone, and the claim on it is `not applicable`, not a refusal. No design on file is empty."""
+    p = m9_worlds()["G1"].parsed
+    assert D.draw(p, {}, 1) == {"record": {"extinct_after": None}}
+    assert C.cell(C.Laws(p, {}), {"extinct_after": None})["verdict"] == "not applicable"
+    rec = Record.load(os.path.join(M10, "record", "phase_a.log"))
+    designs = [e["payload"]["value"] for e in rec.inputs("draw_design")]
+    assert designs and all(any(k in d.get("design", d) for k in ("broods", "survival", "years")) for d in designs)
+
+
+def test_scale_with_no_weight_on_the_free_states_is_not_met():
+    """Audit 18, lead 11 (ruling 2): section 8, "the others are set to the bound and the kind is listed as `not_met`":
+    where the free states carry no weight, their values cannot move the kind's survival, so a target the fixed states
+    miss is `not_met` (the free states keep W's own values, capped at 1); a target they meet gives no flag."""
+    half, three_tenths = Fraction(1, 2), Fraction(3, 10)
+    states = ["s1", "s2"]
+    own = {"s1": half, "s2": three_tenths}
+    w = {"s1": Fraction(1), "s2": Fraction(0)}
+    vals, flag = F._scale(states, {"s1": half}, own, w, Fraction(4, 5))
+    assert vals == {"s2": three_tenths} and flag == "not_met"
+    vals, flag = F._scale(states, {"s1": half}, own, w, half)
+    assert vals == {"s2": three_tenths} and flag is None
+    # the control: with weight on the free state the same target is met, or set to the bound and listed
+    vals, flag = F._scale(states, {"s1": half}, own, {"s1": Fraction(1), "s2": Fraction(1)}, Fraction(4, 5))
+    assert flag == "not_met" and vals == {"s2": Fraction(1)}
+
+
+def test_phase_c_stops_when_the_salt_is_missing(tmp_path, monkeypatch):
+    """Audit 18, lead 24 (ruling 2): 22.11, "when a try's opened files are missing": phase C stops with exit 4, before
+    any output, when an opened try's `salt.txt` is not on file (as for `world.l5`); `reply.txt` is not read by phase C
+    and its absence is not a stop."""
+    import shutil
+    files = str(tmp_path / "files")
+    os.makedirs(os.path.join(files, "record"))
+    for f in ("phase_a.log", "phase_a.log.head"):
+        shutil.copy(os.path.join(M10, "record", f), os.path.join(files, "record", f))
+    os.makedirs(os.path.join(files, "opened", "try1"))
+    shutil.copy(os.path.join(M10, "opened", "try1", "world.l5"), os.path.join(files, "opened", "try1", "world.l5"))
+    monkeypatch.setattr(DRV, "FILES", files)
+    assert DRV.cmd_phase_c(1, 2, 20) == DRV.PHASE_C_STOPPED
+    assert sorted(os.listdir(files)) == ["opened", "record"]
+    assert sorted(os.listdir(os.path.join(files, "record"))) == ["phase_a.log", "phase_a.log.head"]
+
+
+def test_one_mechanism_and_compare_in_both_directions():
+    """Audit 18, lead 25 (ruling 2): a mechanism part that only the second world has is a part the two do not share:
+    `compare` lists it (None), and `one_mechanism` gives the same answer in either order."""
+    import parts_m10 as P
+    w = m9_worlds()
+    g = w["G1"].parsed
+    bare = F.parse_one(w["G1"].text.replace("  weight mother X 5\n", ""))
+    assert "weight.mother" in P.parts(g) and "weight.mother" not in P.parts(bare)
+    assert P.compare(bare, g)["parts"]["weight.mother"] is None
+    assert P.compare(g, bare)["parts"]["weight.mother"] is None
+    ph = DRV.PhaseA.__new__(DRV.PhaseA)
+    ph.nodes = {"a": {"p": bare}, "b": {"p": g}, "c": {"p": F.parse_one(w["G1"].text.replace("X", "P").replace("Y", "Q"))}}
+    assert ph.one_mechanism(["a", "b"]) is False and ph.one_mechanism(["b", "a"]) is False
+    assert ph.one_mechanism(["b", "c"]) is True and ph.one_mechanism(["c", "b"]) is True
+
+
+def _phase_a_figures(files: str, scratch: str) -> dict:
+    """Audit 18, ruling 5: the figures of report/phase_a.json that rest on more than the cells, recomputed from the
+    filed record, replies, readers' replies and cells. The statements part is run again on a scratch record from the
+    files (as test_first_staters_from_the_quotations does); the cells are read back from the filed record's
+    `runner_cell` events, in filing order, and M5's relation is run over them by the driver's own `relations`. Every
+    figure is then compared with the filed report: the relation rows on every subset (lead 47), the survivors, the
+    readers compared and the ties and neighbourhoods (`beside`, leads 54 and 55 through the guesses), the kept lists'
+    contents, mechanisms, operator outputs and no-fill worlds (`beside_kept`, leads 56, 62 and 66), the operators'
+    counts (leads 63 to 65), the second agent's re-run against the record's cells (lead 49), the refills, section 15's
+    first lines but for `code_changed` (lead 53's tool calls among them) and the statements' summary but for `code`,
+    `log` and `head` (which name the files and code of the run that wrote them). Returns what the checks hold beside."""
+    old = DRV.FILES
+    DRV.FILES = files
+    try:
+        rep = json.load(open(os.path.join(files, "report", "phase_a.json"), encoding="utf-8"))
+        ph = DRV.PhaseA(os.path.join(scratch, "phase_a_again.log"))
+        ph.statements_part()
+        rec = Record.load(os.path.join(files, "record", "phase_a.log"))
+        ph.cells_of = {}
+        for e in rec.of_kind("runner_cell"):
+            pl = e["payload"]
+            c = pl["criterion"]
+            ph.cells_of.setdefault((pl["arm"], c, "any" if c == "K1" else pl["reading"]), []).append(
+                {"account": pl["account"][2:], "world": pl["world"], "claim": pl["claim"], "verdict": pl["verdict"],
+                 "marks": {}, "event": e["digest"], "counts": pl.get("counts"), "reason": pl.get("reason"),
+                 "refills_used": pl.get("refills_used")})
+        rels = ph.relations()
+
+        def by_id(r: Record) -> dict:
+            return {e["digest"]: f"{e['kind']} {e['payload']['id']}" for e in r.of_kind("statement")}
+
+        ours, filed = by_id(ph.rec), by_id(rec)
+
+        def norm(x, ids):
+            """A statement's event digest differs between the scratch record and the filed one (their earlier events
+            differ): both are read as the statement's kind and id."""
+            if isinstance(x, dict):
+                return {k: norm(v, ids) for k, v in x.items()}
+            if isinstance(x, list):
+                return [norm(v, ids) for v in x]
+            return ids.get(x, x) if isinstance(x, str) else x
+
+        def P(x):
+            return norm(DRV.plain(x), ours)
+
+        rep = {k: (norm(v, filed) if k in ("survivors", "beside", "beside_kept") else v) for k, v in rep.items()}
+        assert {f"{a} {c} {r}": P({"kept": v["kept"], "readings_orders_agree": v["readings_orders_agree"],
+                                   "rows": v["relation"]["readings"]["i"]["orders"]["failure_first"]["rows"]})
+                for (a, c, r), v in rels.items()} == rep["relations"]
+        # 10.1 (lead 14): with one claim an account the readings give the same state in every set and the orders the
+        # same kept set, on every row of every table
+        for v in rels.values():
+            rd_ = v["relation"]["readings"]
+            assert rd_["i"]["per_world"] == rd_["ii"]["per_world"]
+            kept = {(r_, o): [x["kept"] for x in rd_[r_]["orders"][o]["rows"]]
+                    for r_ in ("i", "ii") for o in ("failure_first", "nc_first")}
+            assert len({json.dumps(x) for x in kept.values()}) == 1
+            assert v["readings_orders_agree"] is True
+        surv = ph.survivors(rels)
+        assert P(surv) == rep["survivors"]
+        beside = ph.beside(rels)
+        assert P(beside) == rep["beside"]
+        bk = ph.beside_kept(rels)
+        assert P(bk) == rep["beside_kept"]
+        ops = ph.operators_on_this_run()
+        assert P(ops) == rep["operators_on_this_run"]
+        ph.source = lambda *a, **k: {"digest": None}     # the comparison only: its sources are the filed record's
+        rr = ph.rerun(rels)
+        assert P(rr) == rep["rerun"]
+        k3 = [x for (a, c, r), cs in ph.cells_of.items() if c == "K3" for x in cs]
+        used = [x["refills_used"] for x in k3 if x.get("refills_used") is not None]
+        assert {"cells": len(k3), "least": min(used), "most": max(used), "filed": K.REFITS,
+                "refused": sum(1 for x in k3 if x.get("reason") == "refused: refills_short"),
+                "by_account": {f"{a} {r} {x['account']}": x["refills_used"]
+                               for (a, c, r), cs in ph.cells_of.items() if c == "K3" for x in cs}} == rep["refills"]
+        fl = P(DRV.first_lines(ph, {"survivors": surv, "beside": beside, "beside_kept": bk}))
+        assert {k: v for k, v in fl.items() if k != "code_changed"} == {
+            k: v for k, v in rep["first_lines"].items() if k != "code_changed"}
+        st = P(DRV.summary_statements(ph))
+        assert {k: v for k, v in st.items() if k not in ("code", "log", "head")} == {
+            k: v for k, v in rep["statements"].items() if k not in ("code", "log", "head")}
+        return {"ph": ph, "rels": rels, "rep": rep}
+    finally:
+        DRV.FILES = old
+
+
+def test_phase_a_figures_recomputed(tmp_path):
+    """Audit 18, ruling 5: the filed report's figures are those recomputed from the filed record, replies and cells
+    (_phase_a_figures), and the figures section 22 quotes from them are these (main arm, as quoted)."""
+    got = _phase_a_figures(M10, str(tmp_path))
+    ph, rels, rep = got["ph"], got["rels"], got["rep"]
+    # lead 47 (22.12): on R1 alone K1 keeps 23, K2 (`any`) 18 and K3 (`any`) 16
+    r1 = {k: len(next(r for r in v["relation"]["readings"]["i"]["orders"]["failure_first"]["rows"]
+                      if r["S"] == ["R1"])["kept"]) for k, v in rels.items() if k[0] == "main"}
+    assert (r1[("main", "K1", "any")], r1[("main", "K2", "any")], r1[("main", "K3", "any")]) == (23, 18, 16)
+    # lead 49: 1728 main-arm cells and the five main kept lists agree with the second agent's re-run
+    main_cells = sum(len(cs) for (a, _c, _r), cs in ph.cells_of.items() if a == "main")
+    assert main_cells == 1728
+    assert not [d for d in rep["rerun"]["differences"] if (d.get("cell") or d.get("kept")).startswith("main")]
+    # lead 56: distinct contents, K1 18 of 25; K2 and K3 14 of 18 under each reading
+    bk = rep["beside_kept"]
+    assert (len(bk["main K1 any"]["distinct_contents"]), bk["main K1 any"]["kept"]) == (18, 25)
+    for k in ("main K2 any", "main K2 single", "main K3 any", "main K3 single"):
+        assert (len(bk[k]["distinct_contents"]), bk[k]["kept"]) == (14, 18), k
+    # lead 62: eight main-arm worlds with no fill (twenty in the outside arm)
+    assert len(bk["main K3 any"]["no_fill_worlds"]) == 8 and len(bk["outside K3 any"]["no_fill_worlds"]) == 20
+    # leads 63 to 65: main arm, mirror_sex 62 made, all duplicates; drop none; shift 124, 82 duplicates, 42 accounts
+    main_ops: dict = {}
+    for w, nd in ph.nodes.items():
+        if nd["kind"] == "operator" and nd["arm"] == "main":
+            m = main_ops.setdefault(nd["operator"], [0, 0])
+            m[0] += 1
+            m[1] += 1 if nd["duplicate"] else 0
+    assert main_ops == {"mirror_sex": [62, 62], "shift": [124, 82]}
+    assert rep["operators_on_this_run"]["by_operator"]["drop"]["made"] == 0
+    # lead 64, its reason: no source of the operators (reader worlds and fills, both arms) has a weight or egg-pass line
+    srcs = [nd["text"] for nd in ph.nodes.values() if nd["kind"] in ("reader", "fill")]
+    assert srcs and not any(ln.split()[:1] in (["weight"], ["egg-pass"]) for t in srcs for ln in t.split("\n"))
+    # lead 66: K1 38 operator outputs, every one failing a held-out set; K2 and K3 `any` 4 each, likewise; none under
+    # `single`
+    for k, n in (("main K1 any", 38), ("main K2 any", 4), ("main K3 any", 4), ("main K2 single", 0),
+                 ("main K3 single", 0)):
+        oo = bk[k]["operator_outputs"]
+        assert (oo["in_table"], oo["failing_on_a_held_out_set"]) == (n, n), k
+    # lead 54: guess 5, 15 replies with worlds from both readers, none differing in a mechanism part
+    ex = rep["first_lines"]["expectations"]
+    assert ex["details"]["5_counts"] == {"replies_with_two_readers": 15, "differ": 0}
+    assert ex["guesses"]["5"]["held"] is False and "5" in ex["missed"]
+    assert sum(len(v["parts"]) for v in rep["beside"]["readers"].values() if v["worlds"]["a"] and v["worlds"]["b"]) == 43
+    # lead 55: guess 7, the parts shown to no source have first staters proposer and mixed
+    assert ex["details"]["7_staters"] == ["mixed", "proposer"] and ex["guesses"]["7"]["held"] is False
+    by_stater: dict = {}
+    for per in rep["survivors"]["arms"].values():       # every survivor row, both arms, every table
+        for v in per.values():
+            for row in v["rows"]:
+                for x in row["parts"].values():
+                    res = x["shown"]["result"]
+                    if "shown to no source before its first stater" in (res.values() if isinstance(res, dict) else [res]):
+                        by_stater[x["first_stater"]["stater"]] = by_stater.get(x["first_stater"]["stater"], 0) + 1
+    assert by_stater == {"proposer": 230, "mixed": 97}
+    # lead 53: p2's round-2 reply holds three tool calls written as text, and says it worked them out by hand
+    tc = {t["reply"]: t for t in rep["first_lines"]["tool_calls_as_text"]}
+    assert tc["p2_r2"]["tool_calls_as_text"] == 3
+    assert "I worked them out by hand, because my quick script's output didn't display" in tc["p2_r2"]["says"][0]
+
+
+def test_h1_hand_made_records_through_the_cell():
+    """14.1 (audit 18, lead 43): "a hand-made record that holds and one that fails at a year-3 count outside the filed
+    bounds", on H1 (7.7) under a design of counts only (the base design's `years`): every year's count of the first
+    kind is the nearest whole number to its mean, which holds; the same record with year 3's count one above the
+    filed upper bound fails, on that statistic alone."""
+    p = m9_worlds()["H1"].parsed
+    des = {"years": D.BASE_DESIGN["years"]}
+    laws = C.Laws(p, des)
+    kx, ky = p["kinds"]
+    n = des["years"]["counted"]
+    years = []
+    for t in range(1, len(R.series(p)["states"]) + 1):
+        c = round(laws.Ymoments[(t, kx)][0])
+        years.append({kx: c, ky: n - c})
+    rec = {"years": years, "extinct_after": None}
+    c = C.cell(laws, rec)
+    assert c["verdict"] == "holds", [s for s in c["statistics"] if not s["holds"]]
+    lo, hi = EXP["h1"]["year3_kx_bounds"]
+    assert lo <= years[2][kx] <= hi
+    bad = json.loads(json.dumps(rec))
+    bad["years"][2] = {kx: hi + 1, ky: n - hi - 1}
+    c = C.cell(laws, bad)
+    assert c["verdict"] == "fails"
+    # year 3's two counts are one statistic each, and both are moved
+    assert [(s["family"], s["key"]) for s in c["statistics"] if not s["holds"]] == [("Y", [3, kx]), ("Y", [3, ky])]
+    bad["years"][2] = {kx: hi, ky: n - hi}
+    assert C.cell(laws, bad)["verdict"] == "holds"
+
+
+def test_first_stater_and_shown_through_an_operator():
+    """11.3 and 11.4 (audit 18, leads 28 and 44): the operator branch of `first_stater`, which no filed survivor
+    takes, on a hand case: G1 (kinds renamed) as a reader's world with every line from words under `any` and none
+    under `single`, and its `mirror_sex` output. A part the mirror changed (`transmit`, and `weight.father`, which
+    only the output has) has the operator as first stater, shown `swapped` in its source; a part it kept (`units`)
+    goes back to the reader's world: the proposer under `any`, the reader under `single`. The driver's `shown_to`
+    gives the same for each."""
+    import parts_m10 as P
+    t = K.renamed(m9_worlds()["G1"].text)
+    p = F.parse_one(t)
+    mo = O.OPERATORS["mirror_sex"]("G1", t, [])[0]
+    q = F.parse_one(mo["text"])
+    mid = "G1" + mo["tag"]
+    every = {n for ls in P.part_lines(t).values() for n in ls}
+    nodes = {"G1": {"kind": "reader", "p": p, "text": t, "proposer": "p1", "round": 1,
+                    "from_words": {"any": every, "single": set()}, "earlier_only": {"any": set(), "single": set()}},
+             mid: {"kind": "operator", "source": "G1", "operator": "mirror_sex", "p": q, "text": mo["text"]}}
+    assert "weight.father" in P.parts(q) and "weight.father" not in P.parts(p)
+    for rd in ("any", "single"):
+        for part in ("transmit", "weight.father"):
+            assert P.first_stater(mid, part, nodes, rd) == {"stater": "operator", "operator": "mirror_sex", "world": mid}
+            assert P.shown(part, q, [p]) == "swapped" and P.shown(part, q, []) is None
+    assert P.first_stater(mid, "units", nodes, "any") == {"stater": "proposer", "proposer": "p1", "round": 1, "world": "G1"}
+    assert P.first_stater(mid, "units", nodes, "single") == {"stater": "reader", "world": "G1"}
+    assert P.shown("units", q, [p]) == "itself"
+    ph = DRV.PhaseA.__new__(DRV.PhaseA)
+    ph.nodes = nodes
+    z = DRV._z_parsed()
+    fs = P.first_stater(mid, "transmit", nodes, "any")
+    assert ph.shown_to(fs, "transmit", q, "any", z) == {"to": "operator", "result": "swapped"}
+    fs = P.first_stater(mid, "units", nodes, "any")
+    assert ph.shown_to(fs, "units", q, "any", z) == {"to": "proposer",
+                                                     "result": {"proposer": "shown to no source before its first stater"}}
+    fs = P.first_stater(mid, "units", nodes, "single")
+    assert P.shown("units", q, [z]) is None      # Z has two units an organism, G1 three
+    assert ph.shown_to(fs, "units", q, "single", z) == {
+        "to": "reader", "result": {"reader": "shown to no source before its first stater"}}
+
+
+SPEC_NUMBER_WORDS = re.compile(r"\d|%|\b(one|two|three|four|five|six|seven|eight|nine|ten|half|halves|third|thirds|"
+                               r"quarter|quarters|fifth|fifths|tenth|tenths)\b", re.I)
+
+
+def test_number_not_in_words_under_each_rule():
+    """Audit 18, leads 7 and 8 (ruling 1): `number_not_in_words` as built (units_m10: raised when a line carries a
+    number and a quotation, found or not, and no quotation holds a numeral, fraction word, percentage or one of none,
+    all, every, no, twice, double) gives the filed 72 lines in 37 worlds; recomputed from the filed replies and
+    readers' replies, the same flag gives 122 lines in 44 worlds under the specification's own word list (numerals,
+    fraction words, percentages), and, under the reading in use (the line comes from words under that reading, and
+    only the quotations found under it are read), 72 in 37 under `any` and 69 in 34 under `single` with the build's
+    word list, 122 in 44 and 119 in 44 with the specification's."""
+    st = json.load(open(os.path.join(M10, "report", "phase_a_statements.json"), encoding="utf-8"))["statements"]
+    worlds = {w for v in st["readers"].values() for w in v}
+    got: dict = {k: {} for k in ("built", "spec_words", "any", "single", "spec_any", "spec_single")}
+    for name in sorted(os.listdir(os.path.join(M10, "readers"))):
+        m = re.fullmatch(r"p(o?\d)_r(\d)_([ab])\.txt", name)
+        if not m:
+            continue
+        tag, r, a = m.group(1), int(m.group(2)), m.group(3)
+        reply = open(os.path.join(M10, "replies", f"p{tag}_r{r}.txt"), encoding="utf-8").read()
+        earlier = open(os.path.join(M10, "replies", f"p{tag}_r1.txt"), encoding="utf-8").read() if r == 2 else None
+        stext = Q.statements_text(open(os.path.join(M10, "readers", name), encoding="utf-8").read())[0]
+        header = {b.header_line: b.id for b in L6.parse(stext)}
+        for rw in U.match_reply(stext, U.reply_texts(reply, earlier)):
+            wid = f"P{tag.upper()}R{r}{a}.{header.get(rw['header'])}"
+            if wid not in worlds:
+                continue
+            num = bool(re.search(r"\d", rw["statement"].split(None, 1)[-1]))
+            qs = rw["quotations"]
+
+            def under(rd):
+                return [f for f in qs if (f["places"] == 1 if rd == "single" else f["places"] >= 1)]
+
+            flags = {"built": rw["number_not_in_words"],
+                     "spec_words": num and bool(qs) and not any(SPEC_NUMBER_WORDS.search(f["quotation"]) for f in qs)}
+            assert flags["built"] == (num and bool(qs) and not any(U.NUMBERISH.search(f["quotation"]) for f in qs))
+            for rd in ("any", "single"):
+                flags[rd] = num and rw["from_words"][rd] and not any(U.NUMBERISH.search(f["quotation"]) for f in under(rd))
+                flags[f"spec_{rd}"] = num and rw["from_words"][rd] and not any(
+                    SPEC_NUMBER_WORDS.search(f["quotation"]) for f in under(rd))
+            for k, v in flags.items():
+                if v:
+                    got[k].setdefault(wid, []).append(rw["line"] - rw["header"] + 1)
+    assert got["built"] == st["number_not_in_words"]
+    counts = {k: (sum(len(v) for v in g.values()), len(g)) for k, g in got.items()}
+    assert counts == {"built": (72, 37), "spec_words": (122, 44), "any": (72, 37), "single": (69, 34),
+                      "spec_any": (122, 44), "spec_single": (119, 44)}

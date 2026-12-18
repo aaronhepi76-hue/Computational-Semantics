@@ -182,7 +182,7 @@ table says which.
 | M7, how much of a claim the checker can settle | built; re-run and reviewed by a second agent; fixes made; test run by the orchestrating session | `11_m7_checker_share_specification.md`, `src/fable_constructor/footprint.py`, `tests/fable_constructor/fixtures/m7/`, `fixtures/brought_in/x010/`, `test_m7.py` |
 | M8, the parser sheet | built; re-run and reviewed by a second agent; fixes made; test run by the orchestrating session | `12_m8_parser_sheet_specification.md`, `tests/fable_constructor/fixtures/m8/` (the sheet, the quoting script, the driver, the two replies, the run of record), `test_m8.py` |
 | M9, world lines for the sealed problem | built; re-run and reviewed by a second agent; fixes made; test run by the orchestrating session | `13_m9_world_lines_specification.md`, `src/fable_constructor/draws.py`, `tests/fable_constructor/fixtures/m9/`, `fixtures/brought_in/x005/` (the generator and its mechanism file only), `test_m9.py` |
-| M10, a measured run on a sealed problem | specification written, read (19 points that change the build or the run) and revised; not built | `14_m10_measured_run_specification.md` |
+| M10, a measured run on a sealed problem | built and run (main arm, outside arm, opening, closing phase); re-run and read twice by a second agent; fixes made; test run by the orchestrating session | `14_m10_measured_run_specification.md`, `src/fable_constructor/seal.py`, `fit.py`, `tests/fable_constructor/fixtures/m10/` (the sheets, requests, replies, readers' worlds, record, opened world and reports; `report/closing.txt` is the closing report), `test_m10.py` |
 
 **M3.** M1's runs were made again with the record on (about 1,900 events: every source, statement, input,
 compile, check and runner cell, each with its writer), and a replay of that record gave the same result for
@@ -357,6 +357,48 @@ reading of the owner's answer; the mistake began in that session's brief. What s
 the specification's own and by theory section 9 the owner's; the draws under other interpreter versions are
 the second agent's check, held by no test; a comparison of two world-side sets may read any world's tolerance;
 and M9 gives no way to keep a world statement from a reader of the record, which is M10's to specify. [Marr:A]
+
+**M10.** One run on one sealed problem. A session with no tools wrote a hidden world in M9's lines from a
+sheet; the world was kept in a folder outside the repository under a commitment filed here, and opened only
+after every statement of the first phase was filed. Proposers with no tools were shown records drawn from the
+world and no statement, could ask for further records through a rule, and wrote their accounts in their own
+words over two rounds; readers turned those words into world statements on M8's kind of sheet; numbers the
+words did not give were filled from the first records; M6's operators were run on the results; and everything
+was tested on record sets held out from every source, under a criterion named before any reply from a table of
+fixture worlds. The specification was read before the build (19 points that change the build or the run).
+The main arm (four proposers, sessions of the same model family as everything else here) gave 26 reader
+worlds, 36 fills and 42 operator outputs, 104 accounts in all; under the criterion named, 18 were kept, no
+operator output among them, and all 18 state one mechanism. An outside arm, whose proposers were sessions of
+an outside model service, gave 70 accounts with 4 kept under the same criterion; its statements were filed
+after the held-out sets were in the repository, so it is reported beside the main arm and names no survivors.
+At the opening the commitment matched at the first try, all 21 record sets drawn again from the opened world
+equal the filed ones, and every survivor of both arms has every mechanism part of the hidden world: one locus
+with two kinds of unit, one unit from each parent, one kind of unit dominant in what shows, and a survival
+cost on the other form. The guess filed beforehand, that no survivor would have every part, was missed. The
+survivors' numbers are not the hidden world's (in the main arm none of the 18 has every number; survival of
+the costly form runs from 19/40 to 103/200 against 1/2), and the held-out sets do not decide among them. What
+the second agent's two readings found is what limits this. The first, of the main arm, found that the closing
+phase asserted nothing, that no test read what the run produced, that the three criteria decide nothing
+between worlds of one mechanism with other numbers, and that the sealing script wrote into the repository by
+default; a fix round answered each before the outside arm and the opening. The second found that the hidden
+world is the example world of the sealing sheet, which was also on every reader's sheet, with a dominance and
+a survival cost added: of its three mechanism parts only what shows was on no sheet, and it was first stated
+by a proposer in all 18 survivors; for the other two the run cannot tell a reader who found them in the
+records from one who kept the sheet's example. It also found that eight of eleven changes made to copies of
+the filed reports and the driver passed the tests unnoticed. After the last fix round the closing report is
+generated from the filed files and opens with the comparison of the hidden world with the sheet's example,
+the tests recompute the closing phase's findings, and the builder reports all eleven changes noticed; the
+orchestrating session ran the test (46 passed) and made four changed copies of its own, each noticed. The
+second agent did not re-run after that round. What stands: every session that wrote, proposed, read, built or
+checked is of one model family, so a proposer that states a part of the hidden world may share a prior with
+the session that wrote it; the files cannot tell whether the hidden world's closeness to the sheet's example
+is the sealing session's choice or the sheet's conditions; the table drawn from the opened world has no
+neighbour of the same mechanism with other numbers, so it says nothing about the only competition among the
+survivors; two of the 18 fail a record set on file that is not among the held-out sets; no operator output
+was kept, which is a result about M6's operators on this mechanism; the kept counts of most runs of the
+opened world's table are checked against their filed values and not drawn again by the test; which of the
+readers' worlds that were not kept have each part of the hidden world is not built; and the test of first
+staters uses the driver's own code. No model or service is named in the repository. [Marr:A]
 
 ## 3. What waits for the owner
 

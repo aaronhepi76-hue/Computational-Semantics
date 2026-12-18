@@ -634,8 +634,10 @@ is not yet peer reviewed.
 
 *One syntax or many?* The research note observed that "many LoTs" is ambiguous between many
 vocabularies over one shared syntax and genuinely different syntaxes. Bracketing in
-arithmetic was reported to prime relative-clause attachment and the reverse, across
-languages [@scheepers2011structural; @scheepers2019hierarchical; @pozniak2018cross]; music
+arithmetic was reported to prime relative-clause attachment across languages
+[@scheepers2011structural; @scheepers2019hierarchical; @pozniak2018cross], and left- or
+right-branching equations and adjective–noun–noun compounds to prime each other in both
+directions [@scheepers2014bidirectional] [corrected by verifier]; music
 and action structure were reported to prime across domains while flat sequences did not
 [@vandecavey2016domain] [Marr:A]. A dual-task result, that visual recursion is acquired as
 well under heavy verbal interference [@martins2015representing], has also been cited for this
@@ -1681,3 +1683,9 @@ Independent adversarial check of the relation section, 2026-12-08 (LLM-assisted)
 - Removed "Checked, not tensions" to keep the section under 1,000 words; genuine tensions are listed, and ℓ versus Marr is stated in the opening.
 - Replaced "Spec", "Research" and "Audit" shorthands with full `semantics/` paths; labelled CFS-S01 to CFS-S12 as candidates in the opening.
 - Editorial alignment (2026-12-08): the editorial pass (item E01) restated Sutter et al.'s result in §11 (assumptions including a network that solves the task, an existence proof, random networks aligned, an alignment found for the trained and not a random network with disjoint names) and added Geiger, Harding and Icard's reply; Tension 1 now states the result in those terms instead of "any network to any algorithm", and the first follow-up names their predictive restriction (`geiger2025causalb`, now cited in §11) as one candidate bound on π. E06 (§1.2, relevance) does not touch Tension 3, which draws on the unchanged frame-problem sentence. For length: "Part IV, Transports" paraphrased more briefly, item 7 points to item 1, the audit follow-up points to item 5's findings (LLM-assisted).
+
+### Claim check against notes and sources, chapters 12 and 13 (2026-12-18)
+
+Check of leads from a bulk reading pass against the notes, the verification records and, where needed, the sources (LLM-assisted; records in `bibliography/verification/review_claim_check_p1.json`).
+
+- 2026-12-18, `scheepers2011structural`: lead L18, corrected: the reverse direction of priming was attributed to the arithmetic-to-relative-clause papers; it belongs to scheepers2014bidirectional (equations and adjective-noun-noun compounds), now cited for it.

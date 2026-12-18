@@ -378,7 +378,9 @@ ordering IDs in low-rank subspaces. Binding and answer "lookbacks" then retrieve
 state's ID and its value; when a sentence states that one character can or cannot observe
 the other, a visibility lookback updates the observer's belief. The analysis used 80
 correctly answered items, evidence that the mechanism generalises to BigToM is only
-preliminary, and most smaller models did not solve the task reliably
+preliminary, because BigToM lacks the structure for causal analysis and not all the
+experiments run on the authors' own dataset could be replicated on it [corrected by
+verifier], and most smaller models did not solve the task reliably
 [@prakash2026language]. [Marr:A/I] Linking inference: interchange interventions on residual
 streams (I) align with a pointer-dereference causal model (A). Belief status is also
 linearly decodable, and manipulating it changes theory-of-mind performance
@@ -412,7 +414,11 @@ supplies.
 induction. The task is to continue ABA or ABB sequences built from arbitrary tokens, a
 paradigm first used to argue for rule learning over variables in seven-month-old infants
 [@marcus1999rule]. (The infant looking-time effect itself has failed close and
-multi-laboratory replications [@geambasu2023robustness; @visser2026manybabies] [Marr:C].
+multi-laboratory replications [@geambasu2023robustness; @visser2026manybabies] [Marr:C],
+although an earlier meta-analysis had found a small overall effect, strongest with
+meaningful, communicative stimuli such as speech [@rabagliati2019profile]; ManyBabies 3
+found no moderation by procedure, so that profile does not restore the effect
+[@visser2026manybabies] [corrected by verifier].
 The available symbolic-camp response cites newborn neural sensitivity to repetition
 structure [@gervain2008neonate] [Marr:I], but a neural response to repetition does not by
 itself identify a variable-based rule rather than an identity detector at the algorithmic
@@ -1039,7 +1045,9 @@ variables carry token-specific information and weaken on error trials [@yang2025
 binding mixes three schemes [@gurarieh2026mixing]; memorised-role shortcuts pass standard
 interventions (preprint) [@zhang2026emergent]; and arithmetic and world models receive the
 mixed verdicts of Sections 12.6 and 12.8. A philosophical synthesis of mechanistic findings
-argues that they make the picture of language models as mere imitators untenable, yet finds that
+argues that they make the picture of language models as mere imitators "increasingly
+untenable", but only once the findings are integrated within a theoretical account of
+understanding [corrected by verifier], yet finds that
 the internal organisations they reveal diverge from human cognition in their "parallel
 exploitation of heterogeneous mechanisms" [@beckmann2025mechanistic]. [Marr:A/I] On this
 reading the mechanisms are neither a full symbolic system nor evidence against the need for
@@ -1447,3 +1455,11 @@ Independent check of the editorial fix to group A (E01; LLM-assisted), against t
 - Tensions: added "Illusions and parasites (constrains)" (dormant and parasite pathways pass change-based checks; CFS supplies no rule for which edits a contract admits); map class marked as the strongest tension; added that (R)'s provenance clause would block representation, not fidelity, for a random network; the "Checked, not found" bullet removed ("CFS claims nothing about machines" misstated Part 0; Clock and Pizza went to item 3).
 - Graded values: added the §12.10 locus for the graded-binding reading; follow-ups gained normal conditions for intervention contracts. Section kept under 1,000 words; no change outside the section and this log.
 - Editorial alignment (2026-12-08): the editorial pass (item E01) restated Sutter et al.'s result in §12.8 and Table 12.2 (an existence proof assuming a network that solves the task; random networks aligned, but no alignment found for a random model with disjoint names); the map-class tension no longer says unconstrained maps "trivialise IIA" but states the theorem's key assumption, its existence-proof status, the random-network alignment and the disjoint-names result. To stay within 1,000 words, item 4's quotation of Part IV was replaced by its locus, item 5's Part XIII quotation paraphrased, and item 6's "Slice 2 would need K1–K10" dropped (the follow-ups keep it) (LLM-assisted).
+
+### Claim check against notes and sources, chapters 12 and 13 (2026-12-18)
+
+Check of leads from a bulk reading pass against the notes, the verification records and, where needed, the sources (LLM-assisted; records in `bibliography/verification/review_claim_check_p1.json`).
+
+- 2026-12-18, `prakash2026language`: lead L03, corrected: the BigToM caveat now gives the authors' reason (BigToM lacks the structure for causal analysis, and not all experiments could be replicated on it; arXiv 2505.14685v3, Appendix M), as note 19 records.
+- 2026-12-18, `visser2026manybabies`: lead L04, corrected: the parenthesis on the infant replications now gives the camp's meta-analytic evidence (rabagliati2019profile, small effect strongest with meaningful stimuli) and why it does not restore the effect (no moderation by procedure in ManyBabies 3), as note 05 and chapter 05 record.
+- 2026-12-18, `beckmann2025mechanistic`: lead L17, corrected: the abstract says mechanistic findings render the mere-imitator picture "increasingly untenable", and only once integrated within a theoretical account of understanding; the chapter had 'untenable' without the qualification.

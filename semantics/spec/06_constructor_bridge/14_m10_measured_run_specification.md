@@ -1611,3 +1611,28 @@ were marked. A later change to either file is listed by the phase-A record's cod
   `two_years` (2), `year_out_of_range` (1). p4: R2_4.1 (broods, every cross, 30, year 1), R2_4.2 (broods, every cross,
   24, year 1); not drawn `two_years` (2). No passage named a mother's or a father's kind as 5.3 reads it ("moss × rust"
   names neither side), so every broods set has every cross.
+
+### 22.9 Step 11c: the phase-A cells, and two points the report must carry (2026-12-18, stage 5)
+
+- **What ran.** The phase-A statements were committed at step 11a (`b5b8cfc`, 470 events); T1 to T3 were released
+  after that commit (`27befd0`); then `m10_driver.py phase-a-cells` ran with the driver and the parts as filed in
+  `code_digests_before_replies.json` (the record is `record/phase_a.log`, 2925 events; the report is
+  `report/phase_a.json` and `.txt`). Replay: 2826 events the same, 12 sealed draws listed "sealed, not replayed".
+  Under each criterion, readings (i) and (ii) and both orders of `retention.runner_relation` agree in every table.
+- **Kept on T1, T2 and T3, main arm.** K1 (`any` only): 25 of 64 (every reader world but
+  `P2R2b.selection_total_cost_s_11_20`; no operator output). K2: 18 of 22 under `any`, 18 of 18 under `single`. K3,
+  the criterion named by the rule of 10.2: 18 of 22 under `any`, 18 of 18 under `single`. Under K2 and K3 the
+  survivors are the same eighteen fills under each reading, and no operator output survives. On R1 alone K1 keeps
+  23, K2 (`any`) 18 and K3 (`any`) 16. The outside arm's tables (R1, T1 to T3) are empty: its replies were not filed
+  when this ran.
+- **No second-round set from a year after 1.** No second-round set has parents or marked young from a year after 1.
+  The proposers asked for such sets (each of p1 to p4 asked for broods or survival in later years). The words of the
+  rule that refused them are, in 5.3's table, two years named (`two_years`: lists of examples such as "e.g. years 5,
+  10, 17", "year 15–17", "year 5 or 10") and a year outside 1 to 17 (`year_out_of_range`: "years (18 onward)",
+  "before year 1"). Section 22.8 gives the counts and what the change of the rule's code cost.
+- **The outside arm's ordering.** The last sentence of 22.5 ("Nothing about the order of sealing, filing and opening
+  changes for it") does not hold for the outside arm's statements. Under the orchestrating session's ruling: the
+  outside arm's statements will be filed after T1 to T3 are in the repository; what protects them is that the outside
+  proposers and their readers have no access to the repository and that the marking and operators are scripts with
+  filed digests. The ordering the main arm has (statements committed before T1 to T3 are released) is not claimed
+  for the outside arm.

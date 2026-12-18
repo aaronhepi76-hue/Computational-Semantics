@@ -58,6 +58,14 @@ def draw_fields_differing(a: dict, b: dict) -> list[str]:
     return sorted(out)
 
 
+def sealed_unopened(rec: Record, e: dict) -> bool:
+    """M10: the draw reads a sealed_world input and the record holds no opening of that input."""
+    sealed = [d for d in e["reads"] if rec.get(d)["kind"] == "input" and rec.get(d)["payload"].get("role") == "sealed_world"]
+    if not sealed:
+        return False
+    return not any(o["reads"] == [sealed[0]] for o in rec.of_kind("opening"))
+
+
 def compare_check(rec_first: dict, rec_rerun: dict | None, new_first: dict, new_rerun: dict | None) -> dict:
     """S2: compared through the effective result; the same is a match with timeouts reported beside it; a
     recorded timeout that replay decides is `timeout resolved`; the reverse `timeout on replay`."""
@@ -164,7 +172,10 @@ def replay(rec: Record, repo: str, parsers: dict[str, Callable[[str], str]] | No
             key = "runner_cells" if e["kind"] == "runner_cell" else "draws"
             ref = p["runner"]
             bad = files_differing(repo, ref)
-            if bad:
+            if e["kind"] == "draw" and sealed_unopened(rec, e):
+                # M10 (14 specification, decision 2): a draw of a sealed world is not replayed before its opening
+                out[key].append({"event": e["digest"], "outcome": "sealed, not replayed"})
+            elif bad:
                 out[key].append({"event": e["digest"], "outcome": "other version", "files": bad})
             elif ref["name"] not in runners:
                 out[key].append({"event": e["digest"], "outcome": "not recompiled"})

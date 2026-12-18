@@ -97,6 +97,98 @@
       "tokens_out": 39010,
       "started_more_than_once": false,
       "why_started_again": null
+    },
+    "po1_r2": {
+      "file": "po1_r2.txt",
+      "message_file": "tests/fable_constructor/fixtures/m10/messages/round2_po1.txt",
+      "message_sha256": "a9c7b128476ef09b4d3fd072686dac39636e152922058158b367d07a13a2aec1",
+      "sent_sha256": "690cf1f56cf1b22c8de7cbe5852172c27bfae0a097aa53ce445c928dd2c4e4b9",
+      "sent_bytes": 5379,
+      "conversation_sent_sha256": [
+        "8c92745e288f95324ed5c13b8d1530c5e3a1e74bcdd82969b5e4f1597916cc25",
+        "1daffa8d356068b5518abe92e97317988c1933864ca67bdf55c9449af77d0efa",
+        "690cf1f56cf1b22c8de7cbe5852172c27bfae0a097aa53ce445c928dd2c4e4b9"
+      ],
+      "reply_sha256": "849c8c04d8dc00b65e9bfc1586d6ac601d534624acc4f75aecebf20ccaf7fbdc",
+      "reply_chars": 4114,
+      "finish": "stop",
+      "time_started_utc": "2026-12-18T10:41:02Z",
+      "time_ended_utc": "2026-12-18T10:47:33Z",
+      "requests_made": 1,
+      "turns": 1,
+      "tokens_in": 3776,
+      "tokens_out": 16540,
+      "started_more_than_once": false,
+      "why_started_again": null
+    },
+    "po2_r2": {
+      "file": "po2_r2.txt",
+      "message_file": "tests/fable_constructor/fixtures/m10/messages/round2_po2.txt",
+      "message_sha256": "617e7649438246dd266a70af7ad6ce9c193e3026a68915800eac6e5064a47a67",
+      "sent_sha256": "7a0ff1e42d971d2a1bf674f0459679e051caa5a0ee344a1663436fa4f94e6f66",
+      "sent_bytes": 5996,
+      "conversation_sent_sha256": [
+        "8c92745e288f95324ed5c13b8d1530c5e3a1e74bcdd82969b5e4f1597916cc25",
+        "a7fd04f76b8587c6d246f2809afddfe8aaf17e71152fec2bf4b2cc5146f1bddb",
+        "7a0ff1e42d971d2a1bf674f0459679e051caa5a0ee344a1663436fa4f94e6f66"
+      ],
+      "reply_sha256": "28d189c8393c422d5fe84e08f38f25c21ce6caa88c5ecdcd62824d0c2d760551",
+      "reply_chars": 4316,
+      "finish": "stop",
+      "time_started_utc": "2026-12-18T10:41:02Z",
+      "time_ended_utc": "2026-12-18T10:48:07Z",
+      "requests_made": 1,
+      "turns": 1,
+      "tokens_in": 4173,
+      "tokens_out": 18377,
+      "started_more_than_once": false,
+      "why_started_again": null
+    },
+    "po3_r2": {
+      "file": "po3_r2.txt",
+      "message_file": "tests/fable_constructor/fixtures/m10/messages/round2_po3.txt",
+      "message_sha256": "a6d54c4eac7154eb2dfa36a26a485b2f425f15da886b456f79770fd48c7598ed",
+      "sent_sha256": "1f971324bb1f49e64a7e45421fb6d39c4c0d9b4ee323945ec62d364e3f4de8bf",
+      "sent_bytes": 6278,
+      "conversation_sent_sha256": [
+        "8c92745e288f95324ed5c13b8d1530c5e3a1e74bcdd82969b5e4f1597916cc25",
+        "3efaa60d46d6070b00b392d0a4e5815807cae2a906fcfdd55d508f42babeab7f",
+        "1f971324bb1f49e64a7e45421fb6d39c4c0d9b4ee323945ec62d364e3f4de8bf"
+      ],
+      "reply_sha256": "4615d1edfde52f7d030b316628693e1e3ca27d43d4d2c200a9ef707525497da1",
+      "reply_chars": 3686,
+      "finish": "stop",
+      "time_started_utc": "2026-12-18T10:41:02Z",
+      "time_ended_utc": "2026-12-18T10:48:06Z",
+      "requests_made": 1,
+      "turns": 1,
+      "tokens_in": 4382,
+      "tokens_out": 20012,
+      "started_more_than_once": false,
+      "why_started_again": null
+    },
+    "po4_r2": {
+      "file": "po4_r2.txt",
+      "message_file": "tests/fable_constructor/fixtures/m10/messages/round2_po4.txt",
+      "message_sha256": "21da68e4bc27c77c72a90055972be51bf3004c96dd28826deb7bf0de29e729c5",
+      "sent_sha256": "6ad422eca272ef685b39ba62f0e65cef9b57fb42d591183df14dafb0a1c6359c",
+      "sent_bytes": 5427,
+      "conversation_sent_sha256": [
+        "8c92745e288f95324ed5c13b8d1530c5e3a1e74bcdd82969b5e4f1597916cc25",
+        "d3e769ac5fa2e355d72c51c35dad8b77a4433c228545459aa71577a2497a33c2",
+        "6ad422eca272ef685b39ba62f0e65cef9b57fb42d591183df14dafb0a1c6359c"
+      ],
+      "reply_sha256": "9e822beb6bb7f1355279f326f8f02fb8ed7919cccd95ee3a81db1a2e7bfe9ddd",
+      "reply_chars": 3943,
+      "finish": "stop",
+      "time_started_utc": "2026-12-18T10:41:02Z",
+      "time_ended_utc": "2026-12-18T10:47:40Z",
+      "requests_made": 1,
+      "turns": 1,
+      "tokens_in": 3800,
+      "tokens_out": 17682,
+      "started_more_than_once": false,
+      "why_started_again": null
     }
   }
 }

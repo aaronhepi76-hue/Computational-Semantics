@@ -1,0 +1,70 @@
+The larger brood series strongly supports the same basic explanation, and fills the main gap in the earlier evidence: **a single autosomal locus, with moss dominant and rust recessive, together with selection against rust before breeding.**
+
+A simple model is:
+
+- \(MM\) and \(Mm\): moss, with survival to breeding effectively 1.
+- \(mm\): rust, with survival to breeding about \(0.5\).
+- The survivors mate approximately at random, with equal fertility.
+- The rust allele initially had a frequency near \(1/2\).
+
+## What the broods now establish
+
+### Moss × moss
+
+Sixteen broods segregated, and those sixteen together produced:
+
+\[
+120\text{ moss}:40\text{ rust}=3:1.
+\]
+
+These are readily interpreted as \(Mm\times Mm\) broods. The other eight were all moss, consistent with at least one parent being \(MM\). This supplies the missing direct evidence that moss parents can be heterozygous.
+
+### Moss × rust, in both directions
+
+Among the 48 reciprocal testcrosses:
+
+- 18 were all moss, indicating an \(MM\) moss parent;
+- 30 segregated, indicating an \(Mm\) moss parent.
+
+The 30 segregating broods together produced **148 moss and 152 rust**, essentially exactly 1:1, as expected from \(Mm\times mm\).
+
+All 48 testcrosses together produced **328 moss and 152 rust**, close to 2:1. That overall ratio is expected if approximately one-third of moss parents are \(MM\) and two-thirds are \(Mm\):
+
+\[
+\frac13(\text{all moss})+\frac23\left(\frac12\text{ moss},\frac12\text{ rust}\right)
+=\frac23\text{ moss}:\frac13\text{ rust}.
+\]
+
+The two reciprocal crosses behave similarly, so there is no need to invoke sex linkage or maternal inheritance. Rust × rust remaining entirely rust is also exactly as expected.
+
+## The population trajectory fits the same model
+
+At hatching, suppose the rust-allele frequency is \(q\), so random mating gives a rust proportion \(q^2\). With rust viability \(w\approx0.5\), the allele frequency among the survivors that breed is
+
+\[
+q^*=\frac{q(1-q+wq)}{1-(1-w)q^2}.
+\]
+
+Random mating among those survivors then gives a rust proportion \((q^*)^2\) in the next hatchling generation.
+
+Starting simply with \(q=0.5\) and \(w=0.5\) gives the following expected numbers of rust young per 1000:
+
+| Year | Expected | Recorded |
+|---:|---:|---:|
+| 1 | 250 | 277 |
+| 2 | 184 | 196 |
+| 3 | 137 | 128 |
+| 4 | 105 | 104 |
+| 5 | 82 | 79 |
+| 8 | 44 | 42 |
+| 10 | 31 | 36 |
+| 14 | 18 | 14 |
+| 17 | 13 | 16 |
+
+Given sampling of only 1000 young each year, and possibly a slightly different starting frequency, this is a good fit. The year-1 sample alone would suggest \(q=\sqrt{0.277}\approx0.526\), so there is no reason to insist that the true starting value was exactly 0.5.
+
+The characteristic trajectory also makes sense: selection removes rust homozygotes efficiently at first, but later most remaining rust alleles occur in phenotypically normal \(Mm\) moss hoppers. Selection therefore becomes increasingly ineffective, and rust persists at low frequency rather than disappearing promptly. The late fluctuations are consistent with sampling, and possibly genetic drift.
+
+One mildly untidy feature is that 16 of the 24 moss × moss pairs segregated. With \(q=0.5\) and strictly random pairing, only about \(4/9\) of such pairs—roughly 11 of 24—would be \(Mm\times Mm\). That could be chance or a consequence of how experimental parents were chosen. It does not undermine the genetic interpretation, but it means random pairing in the experiments should not be regarded as demonstrated.
+
+**Overall:** the records are well explained by a recessive rust allele with approximately 50% viability being gradually purged from the population. No additional mechanism is needed.

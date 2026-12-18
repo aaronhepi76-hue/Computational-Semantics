@@ -1,0 +1,76 @@
+The additional records strongly support the original explanation; no more complicated mechanism is now needed. In particular, the earlier absence of segregation in the eight moss × moss broods looks like an unlucky small sample.
+
+## Inheritance
+
+The simplest model is one autosomal locus with two alleles:
+
+- \(MM\) and \(Mr\): moss
+- \(rr\): rust
+
+Thus **moss is dominant and rust recessive**.
+
+Year 1 is consistent with an initially random-mating population in Hardy–Weinberg proportions, with the rust-allele frequency \(q\) approximately \(1/2\):
+
+\[
+MM:\;Mr:\;rr=\frac14:\frac12:\frac14 .
+\]
+
+Consequently, among moss parents, approximately \(1/3\) are \(MM\) and \(2/3\) are \(Mr\). That predicts not only the offspring ratios, but also the proportions of different kinds of brood:
+
+| New year-1 records | Observation | Prediction under the model |
+|---|---|---|
+| Moss × moss | 13 all-moss broods, 11 segregating broods | About 13.3 all-moss and 10.7 segregating |
+| Segregating moss × moss broods | 84 moss, 26 rust | Approximately 3:1, as expected from \(Mr\times Mr\) |
+| Moss × rust, reciprocal directions combined | 17 all-moss broods, 31 segregating broods | About 16 all-moss and 32 segregating |
+| Segregating moss × rust broods | 154 moss, 156 rust | Approximately 1:1, as expected from \(Mr\times rr\) |
+| Rust × rust | All 240 young rust | Exactly as expected from \(rr\times rr\) |
+
+An all-moss moss × rust brood indicates an \(MM\) moss parent; a segregating brood indicates an \(Mr\) parent. The reciprocal crosses now show no systematic mother–father difference, so there is no reason to invoke sex linkage or maternal inheritance.
+
+## Selection
+
+The survival records show approximately constant selection:
+
+- Moss survival: \(1000/1000\) in both years.
+- Rust survival: \(515/1000\) in year 1 and \(505/1000\) in year 17.
+
+Pooling the rust experiments gives \(1020/2000=0.51\). The natural round-value model is therefore
+
+\[
+\text{survival of }MM=\text{survival of }Mr\approx1,\qquad
+\text{survival of }rr\approx\tfrac12 .
+\]
+
+This is selection before breeding against the rust homozygote, not a one-off event in year 1.
+
+With random mating among the survivors, let \(q_t\) be the rust-allele frequency at hatching and \(s\) the relative survival of rust. Then
+
+\[
+q_{t+1}
+=\frac{q_t\left(1-q_t+s q_t\right)}
+{1-(1-s)q_t^2},
+\]
+
+and the expected rust frequency among the next hatchlings is \(q_{t+1}^2\).
+
+Using simply \(q_1=0.5\) and \(s=0.5\) predicts approximately:
+
+| Year | Expected rust at hatching | Observed |
+|---|---:|---:|
+| 1 | 25.0% | 26.7% |
+| 2 | 18.4% | 16.0% |
+| 3 | 13.7% | 12.7% |
+| 10 | 3.1% | 3.1% |
+| 17 | 1.3% | 1.6% |
+
+The rest of the series also tracks this recurrence well. The deviations are plausible for samples of 1000 young, with some additional natural fluctuation possible.
+
+## Why rust lingers
+
+Selection acts directly only on \(rr\). The \(Mr\) heterozygotes look moss and survive fully, so they conceal the rust allele from selection. As rust becomes rare, an increasing proportion of the remaining \(r\) alleles occur in these carriers, and further decline becomes very slow.
+
+At year 17, the model gives \(q\approx0.113\): only about 1–2% of young are rust, but roughly **20% are still \(Mr\) carriers**. Thus the low, fluctuating rust counts do not indicate a balanced polymorphism or a stable equilibrium.
+
+The unavailable later-year crosses would have provided another check: by year 17, only about one-fifth of moss × rust broods should segregate, compared with about two-thirds in year 1. Their absence is not essential, because the new year-1 broods and the repeated survival measurements already fit the model closely.
+
+**In short:** the records are best explained by a recessive rust allele, initially at frequency about \(0.5\), dominant moss with full viability, and approximately 50% survival of rust homozygotes to breeding, followed by random mating each generation. The records do not reveal the ecological cause of the rust mortality—predation, physiology, disease, or something else—but its genetic and population consequences are clear.

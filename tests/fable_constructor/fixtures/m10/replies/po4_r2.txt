@@ -1,0 +1,69 @@
+The additional records make the original simple explanation much more convincing: **one autosomal locus with complete dominance, approximately random mating, and constant viability selection against rust**. The larger moss-by-moss sample largely resolves the earlier difficulty.
+
+## Inheritance
+
+Let \(M\) be the moss allele and \(m\) the rust allele:
+
+- \(MM\): moss
+- \(Mm\): moss
+- \(mm\): rust
+
+Year 1 is consistent with an initial \(m\) frequency near one-half. Under random mating, rust would then constitute \(q^2\approx0.25\) of hatchlings; the observed frequency was \(0.267\). Among moss hoppers, approximately one-third would be \(MM\) and two-thirds \(Mm\).
+
+That predicts the following brood types:
+
+| Cross | Expected offspring |
+|---|---|
+| \(MM\times MM\), \(MM\times Mm\) | all moss |
+| \(Mm\times Mm\) | \(3/4\) moss, \(1/4\) rust |
+| \(MM\times mm\) | all moss |
+| \(Mm\times mm\) | \(1/2\) moss, \(1/2\) rust |
+| \(mm\times mm\) | all rust |
+
+The enlarged records fit this well:
+
+- **Moss × moss:** Among the 24 new broods, 12 are all moss and 12 segregate. The segregating broods contain **89 moss and 31 rust**, almost exactly 3:1.  
+  Pooling old and new records gives 20 nonsegregating and 12 segregating broods out of 32, close to the approximately 17.8 and 14.2 expected from randomly chosen moss parents.
+
+- **Moss × rust and rust × moss:** Pooling old and new records, 24 broods are all moss and 40 segregate. The 40 segregating broods contain **195 moss and 205 rust**, almost exactly 1:1. The all-moss broods had an \(MM\) moss parent; the segregating broods had an \(Mm\) moss parent.
+
+- **Rust × rust:** All 320 recorded offspring are rust.
+
+The reciprocal mixed crosses now behave essentially alike, so there is no need for sex linkage, maternal inheritance, or a parental-sex effect. The original eight all-moss moss-by-moss broods were an unusually fortunate small sample—or possibly not a perfectly random parental sample—but they no longer require a separate genetic explanation.
+
+## Selection and the wild population
+
+The survival records show an effectively constant disadvantage:
+
+- Year 1: rust survival \(515/1000\)
+- Year 17: rust survival \(510/1000\)
+
+Pooling them gives rust survival of \(1025/2000=0.5125\), while all 2000 marked moss hoppers survived. Thus rust has approximately **half the viability of moss**, with a selection coefficient of roughly \(0.49\); a round-value model with rust fitness \(w=0.5\) works well.
+
+Selection occurs after hatching but before breeding. Consequently, it does not disturb the Mendelian ratios within broods, but it reduces the frequency of \(m\) among breeders and therefore in later hatchlings.
+
+If \(q_t\) is the frequency of \(m\) in year \(t\)'s hatchlings, random mating and survival \(w\) for \(mm\) give
+
+\[
+q_{t+1}
+=\frac{q_t(1-q_t)+wq_t^2}
+{1-(1-w)q_t^2}.
+\]
+
+Starting with \(q=0.5\) in year 1 and \(w=0.5\), this predicts rust frequencies of approximately
+
+\[
+0.250,\ 0.184,\ 0.137,\ 0.105,\ 0.082,\ldots
+\]
+
+in years 1–5, compared with the observed
+
+\[
+0.267,\ 0.160,\ 0.127,\ 0.098,\ 0.066.
+\]
+
+It subsequently predicts about **0.031 rust in year 10** and **0.013 in year 17**, compared with the observed **0.031 and 0.016**. The year-to-year deviations are plausible for samples of 1000 young.
+
+The later decline slows because most remaining \(m\) alleles are carried by \(Mm\) moss hoppers, which suffer no disadvantage. The model predicts that by year 17 the allele still has a frequency around \(0.11\)–\(0.13\), and roughly **one-fifth of moss hoppers remain carriers**, even though only about 1–2% of hatchlings are rust.
+
+So the population is not necessarily approaching a stable moss–rust balance. The simplest expectation is a continuing, increasingly slow decline of \(m\), with eventual loss possible in a finite population. No mutation, migration, changing selection, or additional genetic mechanism is needed to explain the records.

@@ -1,0 +1,74 @@
+A good working hypothesis is **a Mendelian colour polymorphism with strong selection against a recessive homozygote**, plus sampling variation and possibly some drift.
+
+### 1. The broods suggest that moss is dominant and rust recessive
+
+Let \(A\) be the moss allele and \(a\) the rust allele:
+
+- \(AA\) and \(Aa\): moss
+- \(aa\): rust
+
+The crosses then make sense:
+
+| Parents | Expected young |
+|---|---|
+| \(aa\times aa\) | all rust |
+| \(AA\times aa\) | all moss |
+| \(Aa\times aa\) | about half moss, half rust |
+| \(AA\times AA\) or \(AA\times Aa\) | all moss |
+| \(Aa\times Aa\) | about \(3/4\) moss, \(1/4\) rust |
+
+The mixed-phenotype crosses are especially informative: they are either all moss or approximately 1:1, as expected if some moss parents are \(AA\) and others \(Aa\). Overall, 6 of the 16 mixed-phenotype broods are all moss and 10 segregate approximately 1:1.
+
+There are, however, two untidy features:
+
+- None of the eight moss × moss broods is approximately 3:1, although some \(Aa\times Aa\) pairs might have been expected.
+- The two reciprocal moss × rust crosses give rather different numbers of all-moss broods.
+
+These could be accidents of small samples, but they mean that the brood evidence is not completely clean. If the reciprocal difference persisted in a much larger experiment, sex linkage or a parent-of-origin effect would need investigation.
+
+### 2. Rust has substantially lower fitness
+
+The survival records give approximately
+
+\[
+w_{AA}\approx w_{Aa}\approx 1,\qquad w_{aa}\approx 0.515.
+\]
+
+Thus selection is against \(aa\), with selection coefficient about \(s=0.485\). Because \(Aa\) hoppers look moss and survive normally, they are protected carriers of \(a\).
+
+That explains both the rapid initial decline of rust and its long, slow tail. Under approximate random mating and Hardy–Weinberg proportions, if \(q\) is the frequency of \(a\), the rust proportion at hatching is \(q^2\). Selection changes \(q\) approximately according to
+
+\[
+q^{*}=\frac{q(1-sq)}{1-sq^2},
+\]
+
+and the next generation’s rust proportion is \((q^{*})^2\).
+
+For example, year 2 has \(q=\sqrt{0.160}=0.4\). Starting there, this simple recursion predicts rust frequencies of roughly:
+
+- year 3: \(0.122\), observed \(0.127\)
+- year 4: \(0.095\), observed \(0.098\)
+- year 7: \(0.050\), observed \(0.054\)
+- year 10: \(0.030\), observed \(0.031\)
+- year 17: \(0.013\), observed \(0.016\)
+
+That is quite a good quantitative fit.
+
+By year 17, \(q\approx\sqrt{0.016}=0.126\). A population of 1000 young would contain approximately 763 \(AA\), 221 \(Aa\), and only 16 \(aa\). Most remaining \(a\) alleles are therefore hidden in heterozygotes, so selection removes them only slowly. The small late increases in rust numbers need not represent a reversal of selection; sampling and drift are important at these low counts.
+
+The fit is not exact: if year 1 is assumed to be exactly Hardy–Weinberg, the measured survival rates predict about 19.8% rust in year 2, rather than the observed 16.0%. The initial population may not have been in Hardy–Weinberg proportions, mating may not have been completely random, or survival may not be the only component of fitness.
+
+### Most useful additional records
+
+**Controlled broods would help most.**
+
+1. **More moss × moss and reciprocal moss × rust broods**, with parents individually identified. In particular, cross moss parents already shown to be \(Aa\) by having produced rust young:
+   - \(Aa\times Aa\) should give approximately 3:1.
+   - Reciprocal \(Aa\times aa\) crosses should both give approximately 1:1 if inheritance is autosomal.
+   Sexing the young would also help if the reciprocal discrepancy persists.
+
+2. **Testcrosses from a late year, such as year 17.** Cross randomly chosen moss hoppers to known rust \(aa\) hoppers. Under the model, the proportion of moss parents that are \(Aa\) should have fallen from roughly \(68\%\) in year 1 to roughly \(22\%\) in year 17. Consequently, late moss × rust crosses should much more often be all moss. This would directly test whether the allele frequency, not merely the phenotype frequency, has changed.
+
+3. **Repeat survival measurements in a late year**, preferably using young of known genotype. The prediction is approximately normal survival for \(AA\) and \(Aa\), but only about half-normal survival for \(aa\), if selection has remained constant.
+
+4. **Continue the hatching counts.** Further years would distinguish continued slow elimination from a genuine low-frequency equilibrium. A stable rust frequency would suggest mutation, immigration, or some form of balancing selection. More counts alone, however, would be less decisive than the additional testcrosses.

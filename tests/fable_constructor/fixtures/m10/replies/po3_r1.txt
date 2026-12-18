@@ -1,0 +1,88 @@
+## Most likely explanation
+
+The simplest mechanism is **one autosomal locus with two alleles**, together with selection against the recessive homozygote:
+
+- \(MM\) and \(Mm\): **moss**, with essentially normal survival.
+- \(mm\): **rust**, with survival to breeding of about \(0.515\).
+- Moss is therefore dominant, but moss hoppers are of two genetically different sorts: \(MM\), which breed true when crossed to rust, and \(Mm\), which do not.
+
+Assuming roughly equal fertility and random mating among the survivors, the rust allele is gradually being removed by selection.
+
+### Why the broods indicate this
+
+The expected broods are:
+
+| Parental genotypes | Expected young |
+|---|---|
+| \(mm\times mm\) | all rust |
+| \(MM\times mm\) | all moss |
+| \(Mm\times mm\) | about half moss, half rust |
+| \(MM\times MM\) or \(MM\times Mm\) | all moss |
+| \(Mm\times Mm\) | about \(3/4\) moss, \(1/4\) rust |
+
+This fits the records closely:
+
+- All rust × rust broods are rust.
+- Six of the sixteen moss–rust pairings are all-moss, consistent with an \(MM\) moss parent.
+- The other ten split approximately 1:1, consistent with an \(Mm\) moss parent.
+- Pooling all sixteen mixed-kind crosses gives **107 moss and 53 rust**, almost exactly 2:1.
+
+That pooled result is particularly suggestive. If year 1 started with approximately equal allele frequencies, \(q=\Pr(m)\approx 1/2\), and Hardy–Weinberg proportions, then
+
+\[
+MM:Mm:mm \approx 1:2:1.
+\]
+
+This gives 75% moss and 25% rust, close to the observed 733:267. Among moss parents, one-third would be \(MM\) and two-thirds \(Mm\). Testcrossing such a mixture to rust gives, overall,
+
+\[
+\frac23\text{ moss}:\frac13\text{ rust},
+\]
+
+almost exactly the observed 107:53.
+
+The different reciprocal-cross results need not indicate sex linkage: the moss mothers happened to include more heterozygotes than the moss fathers.
+
+One awkward feature is that none of the eight moss × moss broods reveals an \(Mm\times Mm\) pairing. If those pairs were randomly chosen, that is rather lucky. It may reflect the small, possibly nonrandom choice of parents, but it deserves checking.
+
+## Why rust declines increasingly slowly
+
+Let \(q\) be the rust-allele frequency at hatching, \(p=1-q\), and let rust survival be \(w=0.515\). After survival, the allele frequency among prospective breeders is
+
+\[
+q_*=\frac{q(p+wq)}{p^2+2pq+wq^2}
+    =\frac{q(p+wq)}{1-0.485q^2}.
+\]
+
+With random mating, the next generation’s rust proportion at hatching is approximately \(q_*^2\).
+
+This produces the right general trajectory. For example, merely taking year 2 as a starting point, where rust \(=0.160\) and hence \(q=0.4\), gives approximately:
+
+| | Year 3 | Year 4 | Year 5 | Year 10 | Year 17 |
+|---|---:|---:|---:|---:|---:|
+| Predicted rust | 122 | 95 | 76 | 30 | 13 |
+| Recorded rust | 127 | 98 | 66 | 31 | 16 |
+
+The fit is not exact—especially around the first transition—but it is good enough that sampling, an initial departure from Hardy–Weinberg proportions, and possibly variation in survival or fertility need not invite a more elaborate mechanism.
+
+The long tail is exactly what selection against a recessive phenotype should produce. When \(m\) is common, many \(mm\) young are born and selection is effective. When it becomes rare, most remaining \(m\) alleles are carried by \(Mm\) moss hoppers, whose survival is unimpaired. Selection then removes the allele only slowly. The fluctuations among 8, 13, and 16 rust young late in the records are small-count sampling noise, not evidence that selection has reversed.
+
+## Which further records would help most?
+
+**1. More targeted broods would be the most informative.**
+
+- Obtain moss parents demonstrated by testcrosses to be \(Mm\), and breed \(Mm\times Mm\). These should produce approximately **3 moss : 1 rust**. This directly checks the unexplained absence of such broods.
+- Make many large moss × rust testcrosses, using several broods per moss parent where possible, so that \(MM\) and \(Mm\) parents can be distinguished reliably.
+- Repeat random testcrosses with moss parents taken in a late year, such as year 17. Under the model, only roughly **one-fifth** of moss parents should then be heterozygous. Thus about four-fifths of testcrosses should be all-moss and one-fifth should split 1:1, rather than the approximately one-third/two-thirds division suggested for year 1.
+
+That late-year testcross result would be a strong, independent test of the claimed change in allele frequency.
+
+**2. Repeat survival measurements in an early and a late year.**
+
+The model predicts that rust survival remains about 0.515 and moss survival remains near 1. Ideally, survival would also be followed for young of known \(MM\), \(Mm\), and \(mm\) parentage, to check that the two moss genotypes really have equal viability.
+
+**3. Additional yearly counts would be useful but are lower priority.**
+
+They would mainly refine the population trajectory or reveal whether rust eventually reaches a persistent plateau, which might suggest migration, mutation, or some additional balancing process.
+
+In short: **rust is most plausibly a recessive, subviable trait being selected against, while its allele persists increasingly inconspicuously in heterozygous moss hoppers.**

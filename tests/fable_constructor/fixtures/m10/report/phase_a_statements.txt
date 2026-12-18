@@ -1,9 +1,52 @@
 M10 phase A (14 specification, 12.1). Written by m10_driver.py.
 
+What M10 does not show, first. M10 is one run on one sealed problem. The session that writes the hidden mechanism, the proposers, the readers and every agent that builds or checks the run are of one model family, so a proposer that states a part of the hidden mechanism may share a prior with the session that wrote it rather than have found it in the records; nothing in M10 can tell those apart. The lines the hidden mechanism is written in (M9's L5) were chosen by agents who knew the bench's mechanism and its rivals (M9 spec, section 13), and the session that writes it is handed those lines as a list, with conditions it cannot check without computing a series, which push it towards strong effects (section 3.2); so the family the measurement ranges over was shaped by holders of the bench's answer. Whether a part of a survivor appears in anything a source was shown is an upper bound on newness, not (New) (theory, section 5): it cannot see what a proposer already knew, and the proposers are shown records and no statement, so every mechanism part they state passes that check by construction; read literally, "appears in anything any source was shown" marks every part of every reader's world (section 11.4). Retention is a test at a stated level on finite records: a kept account is one the records do not refute at that level, not one they confirm. Numbers the proposers' words do not give are filled from the first records, and how often the right mechanism, so filled, is kept, and how often its wrong neighbours are, was measured on fixture worlds before any reply (section 10.2) and is measured again on the opened mechanism (section 11.6); on the reading's trial the right mechanism and wrong ones were kept at comparable rates under some criteria, and the criterion the survivors are named under was chosen by a filed rule from that table. Nothing compiles to the checker, so \(\operatorname{Pres}\) is not computed. The record shows what each event read and that no statement of the hidden mechanism was filed before the opening; it cannot show that no agent with file tools read the sealed folder or the held-out records out of band: that rests on the procedure of section 3.3. Every world is a conjecture and unadmitted, and nothing here is evidence about any natural process. The report opens with this paragraph. [Marr:A]
+
+Seal tries:
+- try 1: accepted (tokens in 2534, out 524)
+
+How each session was started:
+- proposers, main arm: 8 sessions; from the command line, one start per session, each in an empty folder of its own outside this repository; none started again
+- proposers, outside arm: 8 sessions; by the orchestrating session's script, one request per proposer and round, to an outside model service; none started again
+- readers: 32 sessions; from the command line, one start per session, each in an empty folder of its own outside this repository; none started again
+- p2_r2: a proposer started with no tools wrote 3 tool calls as text in its reply and said: "I worked them out by hand, because my quick script's output didn't display"; the reply is filed as received
+
+The criterion named before any reply: K3 (s: {"K1": 0.19, "K2": 0.185, "K3": 0.925}; margin 0.2). Rule: s(c) = least over the right mechanisms of r - f; the largest s(c) above 0.2 names the criterion; ties K2, K3, K1; none above 0.2: no criterion names survivors.
+Its table (r: the right world filled kept on T; f: the worst wrong neighbour):
+- G1: K1 r 0.620 f 0.000 (G1.shift_mother); K2 r 0.965 f 0.000 (G1.shift_mother); K3 r 0.975 f 0.000 (G1.shift_mother)
+- G2: K1 r 0.190 f 0.000 (G2.shift_mother); K2 r 0.955 f 0.005 (G2.bias_added); K3 r 0.975 f 0.000 (G2.shift_mother)
+- N1: K1 r 0.865 f 0.000 (N1.shift_mother); K2 r 0.980 f 0.345 (N1.bias_added); K3 r 0.925 f 0.000 (N1.shift_mother)
+- N2: K1 r 0.560 f 0.000 (N2.shift_mother); K2 r 0.965 f 0.230 (N2.bias_moved); K3 r 0.980 f 0.020 (N2.bias_moved)
+- fen: K1 r 0.450 f 0.000 (fen.shift_mother); K2 r 0.945 f 0.760 (fen.egg_in_place); K3 r 0.980 f 0.035 (fen.bias_moved)
+- fen_bykind: K1 r 0.430 f 0.000 (fen_bykind.shift_mother); K2 r 0.925 f 0.710 (fen_bykind.egg_in_place); K3 r 0.990 f 0.020 (fen_bykind.bias_moved)
+What the table measured: the table's wrong neighbours are other mechanisms (other numbers from the parents, the bias moved, removed or added, an egg factor, the sex mirror); none is the same mechanism with other numbers.
+
+Code changed after a run (code_changes.json): tests/fable_constructor/fixtures/m10/requests_m10.py, tests/fable_constructor/fixtures/m10/seal_m10.py, tests/fable_constructor/fixtures/m10/m10_driver.py
+- requests_m10.py: prompted by step 6: applying the rule to the four main proposers' marked passages
+- seal_m10.py: prompted by fix round 1, ruling 3 (review A3): the outputs were written to the fixture folder by default, release checked nothing, and open compared the world with the sealed folder's own check.json
+- requests_m10.py: prompted by fix round 1, ruling 9 (review A10): the rule read against 5.3's table again before the outside arm's requests are drawn
+- m10_driver.py: prompted by fix round 1 (rulings 1, 2, 5, 7 and 8, and the request rule's version by arm): the second agent's review of the main arm's phase A
+
+Expectations missed: none of those the record decides
+- guess 1: every proposer, in round 1, states a unit passed from parents to young that cannot be seen: not computed by the driver: read in the replies
+- guess 2: at least one proposer states, in round 1, a difference between what mothers and fathers pass on: not computed by the driver: read in the replies
+- guess 3: at least one request is not drawn: True
+- guess 4: under K1 no reader's world is kept: not decided by this part of the run
+- guess 5: for at least half the replies, the two readers' worlds differ in a mechanism part: not decided by this part of the run
+- guess 6: more accounts are kept under K2 than under K3: not decided by this part of the run
+- guess 7: at least one survivor has a part shown to no source before its first stater, every such part's first stater a proposer, shift or mirror_sex: not decided by this part of the run
+- guess 8: after the opening (phase C): phase C
+  the expectations of 14.1 are asserted by test_m10.py, not by this report
+
+Second-round sets from a year after 1: R2_o1.2, R2_o4.2.
+The proposers asked for such sets (11 passages); the rule refused them as two_years and year_out_of_range (5.3: two years named; a year outside 1 to 17).
+
+The outside arm's statements will be filed after T1 to T3 are in the repository; what protects them is that the outside proposers and their readers have no access to the repository and that the marking and operators are scripts with filed digests. The ordering the main arm has (statements committed before T1 to T3 were released) is not claimed for the outside arm.
+
 Record sets of the main arm's tables: R1, R2_1.1, R2_1.2, R2_2.1, R2_2.2, R2_3.1, R2_3.2, R2_4.1, R2_4.2, T1, T2, T3
-Record sets of the outside arm's tables: R1, T1, T2, T3
-Proposers: p1, p2, p3, p4
-Reader worlds 26, fills 36, operator outputs 42 (144 duplicates), accounts 104
+Record sets of the outside arm's tables: R1, R2_o1.1, R2_o1.2, R2_o2.1, R2_o2.2, R2_o3.1, R2_o3.2, R2_o3.3, R2_o4.1, R2_o4.2, T1, T2, T3
+Proposers: p1, p2, p3, p4, po1, po2, po3, po4
+Reader worlds 50, fills 44, operator outputs 80 (202 duplicates), accounts 174
 
 Notes:
 - P1R2a.fen_hopper_recessive_rust: no fill under `any` (every survive and start line from words, or the world's kinds are not the records')
@@ -22,3 +65,43 @@ Notes:
 - P2R2b.selection_total_cost_s_1_2: no fill under `single` (every survive and start line from words, or the world's kinds are not the records')
 - P2R2b.selection_total_cost_s_11_20: no fill under `any` (every survive and start line from words, or the world's kinds are not the records')
 - P2R2b.selection_total_cost_s_11_20: no fill under `single` (every survive and start line from words, or the world's kinds are not the records')
+- PO1R1a.mendelian_recessive_rust_selection: no fill under `any` (every survive and start line from words, or the world's kinds are not the records')
+- PO1R1a.mendelian_recessive_rust_selection: no fill under `single` (every survive and start line from words, or the world's kinds are not the records')
+- PO1R1b.recessive_rust_selection: no fill under `any` (every survive and start line from words, or the world's kinds are not the records')
+- PO1R1b.recessive_rust_selection: no fill under `single` (every survive and start line from words, or the world's kinds are not the records')
+- PO1R2a.recessive_rust_selection: no fill under `any` (every survive and start line from words, or the world's kinds are not the records')
+- PO1R2a.recessive_rust_selection: no fill under `single` (every survive and start line from words, or the world's kinds are not the records')
+- PO1R2b.recessive_rust_selection: no fill under `any` (every survive and start line from words, or the world's kinds are not the records')
+- PO1R2b.recessive_rust_selection: no fill under `single` (every survive and start line from words, or the world's kinds are not the records')
+- PO2R1a.moss_rust_from_year1: no fill under `any` (every survive and start line from words, or the world's kinds are not the records')
+- PO2R1a.moss_rust_from_year1: no fill under `single` (every survive and start line from words, or the world's kinds are not the records')
+- PO2R1a.moss_rust_from_year2: no fill under `any` (every survive and start line from words, or the world's kinds are not the records')
+- PO2R1a.moss_rust_from_year2: no fill under `single` (every survive and start line from words, or the world's kinds are not the records')
+- PO2R1b.mendel_hw_year1: no fill under `any` (every survive and start line from words, or the world's kinds are not the records')
+- PO2R1b.mendel_hw_year1: no fill under `single` (every survive and start line from words, or the world's kinds are not the records')
+- PO2R1b.mendel_from_year2: no fill under `any` (every survive and start line from words, or the world's kinds are not the records')
+- PO2R1b.mendel_from_year2: no fill under `single` (every survive and start line from words, or the world's kinds are not the records')
+- PO2R2a.moss_dominant_s_half: no fill under `any` (every survive and start line from words, or the world's kinds are not the records')
+- PO2R2a.moss_dominant_s_half: no fill under `single` (every survive and start line from words, or the world's kinds are not the records')
+- PO2R2a.moss_dominant_survival_record: no fill under `any` (every survive and start line from words, or the world's kinds are not the records')
+- PO2R2a.moss_dominant_survival_record: no fill under `single` (every survive and start line from words, or the world's kinds are not the records')
+- PO2R2b.selection_half: no fill under `any` (every survive and start line from words, or the world's kinds are not the records')
+- PO2R2b.selection_half: no fill under `single` (every survive and start line from words, or the world's kinds are not the records')
+- PO2R2b.selection_survival_record: no fill under `any` (every survive and start line from words, or the world's kinds are not the records')
+- PO2R2b.selection_survival_record: no fill under `single` (every survive and start line from words, or the world's kinds are not the records')
+- PO3R1a.hoppers_year1: no fill under `any` (every survive and start line from words, or the world's kinds are not the records')
+- PO3R1a.hoppers_year1: no fill under `single` (every survive and start line from words, or the world's kinds are not the records')
+- PO3R1a.hoppers_from_year2: no fill under `any` (every survive and start line from words, or the world's kinds are not the records')
+- PO3R1a.hoppers_from_year2: no fill under `single` (every survive and start line from words, or the world's kinds are not the records')
+- PO3R1b.one_locus_from_year1: no fill under `any` (every survive and start line from words, or the world's kinds are not the records')
+- PO3R1b.one_locus_from_year1: no fill under `single` (every survive and start line from words, or the world's kinds are not the records')
+- PO3R1b.one_locus_from_year2: no fill under `any` (every survive and start line from words, or the world's kinds are not the records')
+- PO3R1b.one_locus_from_year2: no fill under `single` (every survive and start line from words, or the world's kinds are not the records')
+- PO3R2a.rust_recessive_half_viable: no fill under `any` (every survive and start line from words, or the world's kinds are not the records')
+- PO3R2a.rust_recessive_half_viable: no fill under `single` (every survive and start line from words, or the world's kinds are not the records')
+- PO3R2b.single_locus: no fill under `any` (every survive and start line from words, or the world's kinds are not the records')
+- PO3R2b.single_locus: no fill under `single` (every survive and start line from words, or the world's kinds are not the records')
+- PO3R2b.single_locus_q526: no fill under `any` (every survive and start line from words, or the world's kinds are not the records')
+- PO3R2b.single_locus_q526: no fill under `single` (every survive and start line from words, or the world's kinds are not the records')
+- PO4R2a.autosomal_dominant_moss: no fill under `any` (every survive and start line from words, or the world's kinds are not the records')
+- PO4R2a.autosomal_dominant_moss: no fill under `single` (every survive and start line from words, or the world's kinds are not the records')

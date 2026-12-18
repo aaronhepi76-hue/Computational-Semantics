@@ -1285,6 +1285,7 @@ every commitment matched and every draw replayed equal from the opened world, an
 | 12: tolerance (C010) | α = 10⁻⁴ on exact laws; z = 4 with a floor under K3; the records are a world's, not observations | 7.4 |
 | Ruling 2: in the owner's place | the three criteria, the level, the criterion table, the rule naming a criterion, the margin 0.2 | 10.2 |
 | Q005 | the default as in theory 9 item 9 | 5.4 |
+| Fix round 1, ruling 5 (added 2026-12-18) | the kept rule reads only T1 to T3; R1 and the R2 sets enter reported rows only, so a survivor can fail a set on file outside T (in this run, two K1 survivors and two fills under K3 do). Whether evidence on file outside T1 to T3 should enter the kept rule is open | 10.1, 22.10 |
 
 ## 18. What M10's text cannot have built as written, and what is done instead
 
@@ -1636,3 +1637,235 @@ were marked. A later change to either file is listed by the phase-A record's cod
   proposers and their readers have no access to the repository and that the marking and operators are scripts with
   filed digests. The ordering the main arm has (statements committed before T1 to T3 are released) is not claimed
   for the outside arm.
+
+### 22.10 Fix round 1: the second agent's review, the rulings on it, and what changed (2026-12-18)
+
+The second agent's review (`.superpowers/bridge/m10_build/review.md`) found no wrong cell: its recomputation agreed
+with the build on all 1728 cells and the five kept lists. Its points changed what the run shows and what is built. The
+orchestrating session ruled on them (`fix_round_1.md` beside it); this section says what was done for each ruling and
+corrects the claims of the text above that the review showed wrong. The main arm's phase A had run when this was done.
+The outside arm had not, and the opening waits for it.
+
+**The driver changed, and what shows that the main arm's result did not.** Rulings 1, 2, 5, 7 and 8 changed
+`m10_driver.py`. The digests filed before the replies stay on file (`code_digests_before_replies.json`) as the record
+of what ran phase A for the main arm. The change is listed in `code_changes.json` with that digest, the digest now and
+the reason. The changed driver was run once on copies of the filed run's files in a scratch folder (`phase-a-statements`,
+then `phase-a-cells`). Its `report/phase_a.json` was compared with the filed one by a script: every cell's verdict keyed
+by table, account and record set; each kept list on T1 to T3; the replay's summary. The script asserted them equal:
+1728 of 1728 cells, the five kept lists, and replay `{same: 2826, sealed, not replayed: 12}`. The second agent's report
+was compared again in that run (1728 cells, 0 differences). The result is filed as
+`report/phase_a_changed_driver_comparison.json`, with the driver's digest. `test_filed_phase_a_rebuilds_from_its_record`
+(ruling 4) also rebuilds the filed report from the filed record.
+
+**The request rule's version in the record.** Phase A's `request_rule` input is the value filed in `inputs_m10.json`.
+Its `summary` is the rule's text at step 0, which is neither the text of the code that made the main arm's requests
+(changed at step 6, 22.8) nor that of the code that will make the outside arm's (changed at this round, ruling 9). The
+input now keeps that summary, says what it is, and adds `by_arm`. For each arm it gives the version named in that
+arm's filed `requests/p<tag>.json`, the code's digest and commit, and the rule's text, read from
+`requests/rule_versions.json`: `requests_m10 1` (step 6's code, `e26be164…`) for the main arm, and `requests_m10 2`
+(this round's) for the outside arm.
+
+- **Ruling 1 (review A1): phase C.**
+  - **Stopping.** `phase-c` now stops with exit 4 before writing anything, when the accepted try's opened world does
+    not match its commitment, when it is refused by the parser, when a try's opened files are missing, or when any
+    phase-A draw of the sealed world re-drawn from it differs from its filed payload. The old log is not removed
+    either.
+  - **H's own refusals (11.6).** These are checked against the bound. Past it, the report's first lines say so, and
+    the command exits 5 after writing everything, without redrawing anything.
+  - **H's one-part replacements (12.2 item 6)** are built. For each mechanism part of each survivor that differs from
+    H's under the comparison of 11.5, H's lines for that part are replaced by the survivor's (`one_part_replacement`).
+    A result that does not parse is listed as not made, with the reason. Each one made is filed as a statement
+    (writer `m10_driver one-part replacement`, as script) with its account by rule, and is run through the same draws
+    as the table drawn from H.
+  - **Filed as counts.** As for the table (22.7), the table's cells are filed as counts in a result source, not one
+    by one. A replacement is not counted as a wrong neighbour when the table's f is taken.
+  - **Tests.** A false `matches` (a changed opened world: exit 4, no phase-C file touched), a re-drawn set that
+    differs (exit 4, no phase-C file written), and a survivor whose weight is on the other parent (a replacement
+    made, with its statement and account in the record and its counts in the table).
+- **Ruling 2 (A2): the report in section 15's order.** `report/phase_a.txt` now opens with these, in order:
+  1. The paragraph "What M10 does not show, first", read from this specification.
+  2. The sentence of ruling 5.
+  3. The seal tries and their codes.
+  4. How each session was started, from the started-with records. This includes a proposer started with no tools
+     that wrote tool calls as text in its reply: p2's round-2 reply holds three, and says "I worked them out by hand,
+     because my quick script's output didn't display". The reply is filed as received.
+  5. The criterion named beside its table, and what the table measured (ruling 6).
+  6. The code changed after a run.
+  7. Expectations missed.
+  8. 22.9's two points.
+
+  Phase C's report opens with the same paragraph, then any missed assertion, then the openings and re-draws.
+- **Expectations missed.** 14.3 says the build agent's guesses are filed in `expected_m10.json`. They are not there:
+  their filed form is this specification's text of 14.3, committed before any reply. The report checks those the
+  record decides:
+  - Guess 3 held.
+  - Guess 4 missed: K1 keeps 25 reader worlds.
+  - Guess 5 missed: no reply's two readers differ in a mechanism part.
+  - Guess 6 missed: K2 and K3 each keep 18.
+  - Guess 7 missed: the parts shown to no source have first staters `proposer` and `mixed`, and `mixed` is not among
+    those the guess names.
+  - Guesses 1 and 2 are not computed (they are read in the replies), and guess 8 is phase C's.
+- **Ruling 3 (A3)** is in 22.11 below.
+- **Ruling 4 (A4).** `test_filed_phase_a_rebuilds_from_its_record`:
+  - It loads `record/phase_a.log` against its head.
+  - From the record's `runner_cell` events it rebuilds every cell of `report/phase_a.json` and, with M5's relation on
+    the record's `subsets` input, every kept list (relations and survivors).
+  - It checks the replay's summary against the record's `replay` event, and `seal/commitment.json`'s accepted
+    commitment against the record's `sealed_world` input of the accepted try.
+  - The reviewer's four unnoticed changes to filed outputs, and a changed filed commitment, are cases that fail it.
+- **Ruling 5 (A5).** Beside each kept list the report gives:
+  - the kept worlds by distinct content: K1 18 of 25; K2 and K3 14 of 18 under each reading;
+  - whether each also holds on every set of its arm on file (R1, its R2 sets, T1 to T3);
+  - whether they share one mechanism.
+
+  Under K3 (named), 16 of 18 hold on every set on file; `P4R2a.from_broods` and `P4R2b.brood_carrier_share` (filled)
+  fail a set on file outside T. Under K1, 23 of 25 do, and the same two reader worlds do not. The report's first lines
+  carry the sentence: every survivor has one mechanism, and the held-out sets do not decide between their values. The
+  survivors named are unchanged. Whether evidence on file outside T1 to T3 should enter the kept rule is in section 17
+  as a question for the owner.
+- **Ruling 6 (A6): what the criterion table measured.**
+  - **What its neighbours are.** The table's wrong neighbours (other numbers from the parents, the bias moved, removed
+    or added, an egg factor, the sex mirror) are other mechanisms. None is the same mechanism with other numbers, and
+    that is the only difference among this run's survivors. So the table measured a power to tell mechanisms apart
+    that the run's survivors never needed, and says nothing of telling values apart.
+  - **G2's low K1 rate.** I checked the reviewer's account with a script of my own
+    (`calibration/sensitivity_m10.py`, output `calibration/sensitivity.json`). For each right world of the table, it
+    adds 1/100 to one state's survival and gives the largest change of a kind's census share over 17 years, in
+    standard deviations of a count of 1000.
+  - **What it found.** G1 at most 0.66, N1 0.52, N2 0.78, `fen` 1.48, `fen_bykind` 1.42; G2 3.89 (XXX) and 2.93
+    (XYY). This is what the review reports for G1, G2, N1 and N2. G2's census is several times more sensitive to a
+    survival estimate than the others'. K1's stand-in rounds R1's estimates to 1/100, and R1's sampling noise is about
+    ±0.013 on 1000 marked (8), so G2 filled that way fails its own census often. That is a property of G2's series, not
+    a sign that K1 refuses wrong mechanisms. K1's s of 0.19, just under the 0.2 margin, rests on it.
+- **Ruling 7 (A7).** Each K3 cell records the number of refills its law was computed from (`refills_used`). A K3
+  cell with fewer than the 20 filed is filed `not applicable` with the reason `refused: refills_short` and the number
+  used, and is not computed. This run has no such cell: 480 K3 cells, every one on 20 refills (the report's line
+  "K3 refills" and its `refills` field).
+- **Ruling 8 (A8, A9).**
+  - **No-fill worlds.** Beside each K2 and K3 kept list, the report names the eight worlds with no fill (every number
+    in them quoted). They can be kept under K1 only.
+  - **What the operators made on this mechanism.**
+    - `mirror_sex` made 62 outputs, all duplicates.
+    - `drop` made none: no world has a weight or egg line it could drop.
+    - `shift` made 124, of which 82 are duplicates, leaving 42 accounts.
+  - **Which tables they entered.** K1 38 (every one failing a held-out set: clonal worlds the broods refute); K2 and
+    K3 `any` 4 each, failing likewise; none under `single`.
+  - **Filing order.** Which account a duplicate content gets depends on the order of filing. The report says so.
+- **Ruling 9 (A10)** is in 22.11 below.
+- **Ruling 10 (A11).** The end-to-end fixture test runs every driver command through a wrapper that installs
+  `sys.addaudithook` on the `open` event before the driver is loaded. It asserts that every path opened is in the
+  repository, the interpreter's own folders, or the run's files folder. The allowed scratch is not the whole scratch
+  space, which also holds the fixture's sealed folders. A test runs the same wrapper on a script that opens a file
+  under `/etc` and sees it refused. The name check (`test_driver_names_no_sealed_folder`) stays beside it. The hook
+  sees the driver's own process only: the guarded operator process has its own hook (M6), and phase C's worker
+  processes are not watched.
+- **Ruling 11 (A12): fixture cases.**
+  - **Covered now:**
+    - a false `matches` (phase C stops);
+    - a re-drawn set that differs (phase C stops);
+    - two tries, the first refused (`years_not_17,cannot_draw`), both opened, the second used;
+    - a reply `mark_m10.py` cannot mark: exit 3, nothing filed (`mark_m10.py` now takes `--files`);
+    - a survivor differing from H in one part.
+  - **What a real run can meet that no fixture covers:**
+    - in phase C, an opened world refused by L6 (stops, but not tested);
+    - an H whose kinds rename otherwise than the fixture's (the driver's copy of the renaming is now compared
+      directly with `seal_m10`'s on four designs, ruling 12);
+    - refits refused on H's fills;
+    - H's own refusals past the bound (exit 5, not tested);
+    - a replacement of `units` or `shows`, which will usually not parse and is listed as not made.
+  - **In the outside arm:**
+    - replies marked by hand;
+    - passages of the forms ruling 9 added (cased, but not met on real replies yet);
+    - readers of replies longer, or headed differently, than the main arm's;
+    - statements filed after T1 to T3 are in the repository (22.9).
+- **Ruling 12 (B1 to B8): corrections to the text above.**
+  - **B1.** M10's "Done when" (whether each part of each survivor, or a relabelling of it, appears in anything any
+    source was shown) is met only by the per-source column of 11.3 (`shown`). The literal union of 11.4 (`appears`) is
+    "itself" for every part row by construction, since every reader's and fill's world, the survivor's own included,
+    is among the worlds compared. Neither column measures newness: 11.3's marks every round-1 proposer part "shown to
+    no source" by construction, because proposers are shown records and no statement.
+  - **B2.** Section 8's "a filled world is never tested on the set it was filled from" should read "never kept on" it:
+    cells of fills on R1 are computed, recorded and reported (22.9's "on R1 alone"), and do not enter the kept rule.
+  - **B3.** 22.3 and 22.7 say the driver's digests were filed before the first reply was read. In the repository's
+    order, the round-1 replies were committed at 06:32:11 (61e0049) and `code_digests_before_replies.json` at 06:46:41
+    (2e2e0a5): the orchestrating session ran step 5 before the phase commands were built. So "before the first reply
+    is read" rests on the build agent's word, not on the order of commits. `test_driver_digests_before_replies` cannot
+    tell when a digest was filed.
+  - **B4.** 22.7's "asserted by the test", for the driver's copies of the design renaming and the example world's
+    extraction, was true only indirectly (the end-to-end test). `test_design_renaming_copies_agree` now compares them
+    directly.
+  - **B5.** 22.8's "only those forms were added; the word lists are unchanged" was true, and left the rule short of
+    5.3's table in the forms of A10. After ruling 9 (22.11) the rule reads 5.3's table as listed there. It reads
+    "<kind> × <kind>" and "<kind> parents" as naming neither side, as the main arm's requests were read.
+  - **B6.** 22.9 gives the record as 2925 events. The filed log has 2927: the last two are the second agent's report
+    and the comparison (`source` events), added when `phase-a-cells` was run again at step 12 (a10231c).
+  - **B7.** Section 8 should carry 22.3's order: start is filled first, and survival is weighted by the filled
+    year-1 shares within a kind. The second agent read W's own shares; the two readings give the same cells in this
+    run.
+  - **B8.** What each proposer was told holds under the rule's reading of "moss × moss" as naming neither side (22.8).
+    So p1, who asked for "More moss × moss broods", was told that broods of all four pairings were kept, and its set
+    has all four. p3 and p4 (moss × moss and moss × rust) were told the same of theirs.
+- **Ruling 13 (C1 to C3).**
+  - **C2.** 5.3 keeps "could not be kept" for sets the draw refuses. 5.4's template tells refusals by the rule (such
+    as `two_years`) in the same words, and the main arm received them so. 5.3 is read with 5.4: both kinds of request
+    not met are told "These could not be kept", and the template is left as the main arm received it so that both
+    arms get the same words.
+  - **C3.** The test file's header now says which asserted values are regression values (`_filed_after`), which are
+    checked by a second method (`h1`), and which were written from this text before the code ran (the request cases).
+  - **C1.** The round-2 messages quote refused passages with their markdown (`"**Moss × rust broods … (e.g. year
+    15–17).**"`), where 5.4 says the passage's quotation. The messages stay as sent.
+- **The reviewer's changed copies that passed unnoticed, and what notices each now:**
+  - a cell's verdict, a kept list's member, or the replay count in `report/phase_a.json`: notices it,
+    `test_filed_phase_a_rebuilds_from_its_record`;
+  - a `runner_cell` verdict in the log: notices it, the same test (the log no longer loads);
+  - the commitment in `seal/commitment.json`: notices it, the same test, and `seal_m10 release` refuses it
+    (`commitment_differs`);
+  - `replay.py`'s draw comparison made always "same": notices it, `test_replay_notices_a_draw_that_differs`;
+  - phase C's commitment check made always true: notices it, the end-to-end test (a changed opened world must stop
+    phase C);
+  - the driver reading a sealed path given on its command line: notices it, the open hook (the sealed folders are
+    outside the allowed files folder);
+  - the driver reading the environment by `getattr`: noticed only if what it reads leads to a file opened outside the
+    allowed folders; reading the environment itself is not watched;
+  - the driver changed and its digest refiled: not noticed by any test. The filed digests are in git history, and
+    `test_driver_digests_before_replies` now asks that a change be listed in `code_changes.json` with the digest filed
+    before the replies. A change listed there with a new digest passes, as it should.
+
+### 22.11 Fix round 1, rulings 3 and 9: the seal script and the request rule (2026-12-18)
+
+- **`seal_m10.py` (ruling 3, A3).**
+  - **No default output.** `check`, `draw`, `release` and `open` write only into the folder `--files` names, and
+    without it they refuse (`refused <command> no_files_folder`, exit 1, nothing written). The variable `M10_OUT` and
+    its default, the fixture folder, are gone. `salt` and `capture` write only into the sealed folder.
+  - **`release`** copies only when:
+    - `report/phase_a_statements.json` exists;
+    - the phase-A record loads and holds that report's head;
+    - the record's accepted `sealed_world` commitment is the accepted one in `seal/commitment.json`;
+    - the folder's salt and world give it;
+    - each T draw names it.
+  - **`open`** compares with the commitment filed in `seal/commitment.json` and prints which.
+  - **Tests.** `test_seal_commands_refuse_without_a_files_folder` runs the default and sees the refusals, with the
+    fixture folder untouched; `test_seal_release_and_open_refuse` covers each refusal.
+  - **The main arm's release.** T1 to T3 of the main arm were released (27befd0) under the earlier code, so these
+    checks did not stand behind that release.
+- **`requests_m10.py`, version `requests_m10 2` (ruling 9, A10).** The rule as now read from 5.3's table:
+  - **`not_a_sort` only where 5.3 says so.**
+    - A number of years counts only above 17 (10 to 17 years are not refused).
+    - Units, genes, alleles and genotypes refuse only when they are being measured: a measuring word before them,
+      "what/which units", DNA, or genotyping.
+    - Brood sizes other than 10 are `not_a_sort`, where they were read as numbers of broods.
+    - Larger or smaller broods, parents chosen otherwise than by kind and year (carriers, heterozygous parents, known
+      genotype or parentage), marking parents, and broods of broods are `not_a_sort`.
+  - **Sort.** The young of parents of named kinds are broods.
+  - **Years.**
+    - Ordinal words ("the twelfth year") are read.
+    - Number words are read.
+    - A range of years names every year of it.
+  - **Numbers.** A number after its noun ("30 of them", "30 per cross") is read.
+  - **Kinds.** `kind_not_known` is built: a word joined by "×" or "x" that is not among the records' kinds.
+  - **Cases.** 21 cases written from 5.3's table are in `expected_m10.json`.
+  - **The main arm.** `test_main_arm_requests_unchanged_by_fix_round_1` asserts that each of the main arm's 18 marked
+    passages has the same outcome under version 2 as filed under version 1. The main arm's files keep `requests_m10 1`.
+  - **The outside arm.** After `mark_m10.py` and `requests_m10.py` have run on its replies and before its draw, the
+    build agent reads each marking against its reply and files what it finds (agreed, or marked by hand with both
+    kept).
